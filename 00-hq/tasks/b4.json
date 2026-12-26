@@ -929,24 +929,21 @@
   "owner": "Kalpa",
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-25T23:50:36Z",
+  "updated": "2026-12-26T00:20:38Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
+   "accuracy": 5,
+   "usefulness": 4,
    "complete": 5,
-   "rules": 4
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Mark specific UI paths (e.g., \"Settings → History\", \"Sync across devices\") as UNVERIFIED; they are not in the repo files.\n- Remove \"UNKNOWN\" labels; use \"UNVERIFIED\" as per KALPA RULES.\n- Clarify \"free 14-day pilot\" vs \"free plan\"; repo says \"Tab Lifeboat free plan\" exists, but \"14-day pilot\" is not explicitly defined in the provided text (though BotBhai has a pilot, Tab Lifeboat's \"free plan\" is listed under \"Free today\"). Ensure consistency with \"Free today: ... Tab Lifeboat free plan\".\n- \"First-10 early-list\" is not in the repo; mark as UNVERIFIED or remove if not a decided fact.\n- Ensure \"Pro\" features (12 slots) are clearly marked as decided facts from COMPANY FACTS, but specific UI behaviors (like \"advanced restore options\") are UNVERIFIED.",
-  "draft_prev": "**Tab Lifeboat – Quick‑Help (≤ 80 words each)**  \n\n1. **Tabs vanished after a crash** – Tab Lifeboat auto‑saves sessions every few minutes. After restarting Chrome, open the extension and tap **Recover last session**. If nothing appears, go to **Settings → History** and enable **Show saved sessions**. (If auto‑save is disabled, you must turn it on – UNKNOWN).  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n2. **Restore a single window** – Open Tab Lifeboat, find the **Saved Windows** section, click the window name you need, then press **Restore**. Only windows saved before closing are listed; windows beyond the free‑plan limit may not appear – UNKNOWN.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n3. **Move tabs to another computer** – Install Tab Lifeboat on the new device, sign in with your Kalpa account, and enable **Sync across devices** in Settings. Your saved tabs will populate under **My Tabs**. Free core sync is limited to three slots – UNKNOWN for higher limits.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n4. **Import from OneTab** – In OneTab, choose **Export → Copy URLs**. Open Tab Lifeboat, click **Import from OneTab**, paste the list, and hit **Add**. Imported tabs count against your current plan’s slot limit – UNKNOWN for exact numbers.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n5. **What Free vs. Pro keeps** – **Free core**: up to 3 tab slots, auto‑save, basic restore, local‑device sync. **Pro**: up to 12 slots, cross‑device sync, advanced restore options, priority backup. Detailed feature matrix is in the Business doc – UNKNOWN for any additional items.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*",
-  "best_rank": 14,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/OW-tlb-help-pages.md"
  },
  {
   "id": "W-chats-help-pages",
@@ -955,7 +952,7 @@
   "owner": "Kavi",
   "title": "SearchMyAIChats: five help answers for new users",
   "details": "Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/chat-vault/PLAN.md",
    "04-extensions/chat-vault/HANDOVER.md"
@@ -964,8 +961,17 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T14:53:12Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T00:22:08Z",
+  "kind": "long",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-chats-help-pages.md"
  },
  {
   "id": "W-first-eng-integration",

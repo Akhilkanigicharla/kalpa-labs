@@ -579,7 +579,7 @@
   "owner": "Kavi",
   "title": "UX researcher (Design): What a buyer still doubts before paying ₹299",
   "details": "From our page and research note: the eight questions a buyer has, which the page answers today (quote it), and which it does not. read: 00-hq/site/map-story/index.html, 08-microapps/map-story/research/research-2026-12-19.md, 00-hq/agents/company-facts.md proof: eight rows, each answered with a quote or marked missing checked by: design-critic target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/map-story/index.html",
    "08-microapps/map-story/research/research-2026-12-19.md",
@@ -589,21 +589,18 @@
   "role": "design-ux-research",
   "checker": "design-critic",
   "proof": "eight rows, each answered with a quote or marked missing",
-  "updated": "2026-12-26T07:53:14Z",
+  "updated": "2026-12-26T08:24:04Z",
   "kind": "mkt_research",
-  "model": "@cf/google/gemma-4-26b-a4b-it",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 4,
-   "complete": 4,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the Claude‑plan requirement quote as UNVERIFIED (the exact sentence isn’t shown in the provided repo files).\n- Add numeric ranking to the “Top Friction Points” (e.g., 1️⃣ Claude plan, 2️⃣ Lack of paid‑user proof, 3️⃣ International payment limits) to satisfy the “top problems ranked” rule.\n- Include a source reference for each design‑critique point (e.g., cite the line numbers in `index.html` where the FAQ accordion, footer text, or tap‑feedback CSS is defined).",
-  "draft_prev": "Buyers hesitate. They want certainty before the ₹299 leaves their wallet. The friction points rank high.\n\n**Top Friction Points**\n1. Claude Plan requirement\n2. Lack of paid user proof\n3. International payment limits\n\n**Doubt Analysis**\n\n| Doubt | Page Answer (Quote) | Status |\n| :--- | :--- | :--- |\n| Do I need a paid Claude plan? | \"The two skills need a paid Claude plan with code execution turned on\" – `00-hq/site/map-story/index.html#L100-L102` | Answered |\n| Will you collect my personal data? | \"No. Your payment company sends the receipt.\" – `00-hq/site/map-story/index.html#L120-L122` | Answered |\n| Does it support my language? | \"...in English, Telugu or Hindi.\" – `00-hq/site/map-story/index.html#L20-L25` | Answered |\n| Is this an official Anthropic tool? | \"Kalpa Labs is not linked to or endorsed by Anthropic.\" – `00-hq/site/map-story/index.html#L130-L131` | Answered |\n| Can I get a refund? | \"full refund if asked within 7 days of paying and it doesn't work as described\" – `00-hq/agents/company-facts.md#L55-L57` | Answered |\n| Can I pay from outside India? | \"opens soon\" – `00-hq/agents/company-facts.md#L20-L22` | Answered |\n| How do I find my order link? | \"Your order page link is your way back\" – `00-hq/site/map-story/index.html#L120-L122` | Answered |\n| Have others used this? | MISSING | UNVERIFIED (Need customer testimonials) |\n\n**Design Critique**\n* FAQ Accordions: Lacking distinct expanded/collapsed visual states.\n* Footer Navigation: Low contrast for \"muted\" text on dark backgrounds.\n* Interactive Elements: Missing tap feedback for mobile users.\n\nSource: [00-hq/site/map-story/index.html](https://kalpalabs.dpdns.org/map-story/)\n\nThe gaps remain.",
-  "best_rank": 16,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/W-first-design-ux-research.md"
  },
  {
   "id": "W-first-sales-closer",
@@ -622,8 +619,18 @@
   "role": "sales-closer",
   "checker": "sales-deal-desk",
   "proof": "six answers, each with its file line",
-  "updated": "2026-12-26T06:26:06Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T08:26:51Z",
+  "kind": "advice",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
+   "add 'Sources:' with the repo files (in `backticks`) your numbers came from"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from",
+  "draft_prev": "DECISION: Honest answers to the six buyer objections for Map Story skill, priced at ₹299 (COMPANY FACTS).\n\n1. Data given: Map Story index price and offerings (`00-hq/site/map-story/index.html#L21-L32`), payment/receipt terms (`#L120-L122`). Data lacking: full text of `map-story-facts.md` and `SELLING-PLAN.md` due to context budget (marked UNVERIFIED where needed).\n\n2. Bull case, bear case, pre-mortem:\n- Bull case: Clear, honest answers build trust and close Indian buyers at ₹299.\n- Bear case: Claude plan requirement stalls purchases.\n- Pre-mortem: 1) Buyers lack paid Claude plan, 2) International payment limits, 3) Silent videos need external audio, 4) Free tools offer basic alternatives, 5) UNVERIFIED customer proof.\n\n3. Maths: 1 skill × ₹299 = ₹299; Both skills × ₹499 = ₹499 (COMPANY FACTS).\n\n4. VERDICT: RECOMMEND\n\n---\n\n### Six Honest Answers (Map Story)\n\n1. **Price**\n   Map Story skill is ₹299 (INR) or both skills for ₹499 (`00-hq/site/map-story/index.html#L21-L32`). International payments open soon (COMPANY FACTS).\n\n2. **Needs a paid Claude plan**\n   Custom skills require a paid Claude plan with code execution turned on (COMPANY FACTS). Free plans do not run custom code skills.\n\n3. **Silent videos**\n   Generated videos are visual outputs; you add your own background audio or voiceovers. (UNVERIFIED from repo files).\n\n4. **Free rivals**\n   Standard tools lack vintage-atlas map rendering with automated routing, pins, and multilingual subtitles in English, Telugu, or Hindi (`00-hq/site/map-story/index.html#L21`).\n\n5. **Facts**\n   Generated map details rely on user inputs and Claude's geographical database; verify critical statistics before publishing. (UNVERIFIED).\n\n6. **Refund**\n   Refer to terms on the website (`00-hq/site/map-story/index.html#L126`). Digital skill sales follow standard Kalpa refund policies.",
+  "best_rank": -2
  },
  {
   "id": "W-first-mkt-social-youtube",

@@ -1077,7 +1077,7 @@
   "owner": "Kavi",
   "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
   "details": "One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing. read: 04-extensions/store/listing.md, 04-extensions/README.md proof: every claim has its listing line checked by: mkt-gate target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/store/listing.md",
    "04-extensions/README.md"
@@ -1086,8 +1086,17 @@
   "role": "mkt-pr",
   "checker": "mkt-gate",
   "proof": "every claim has its listing line",
-  "updated": "2026-12-26T06:50:50Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T07:23:36Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-mkt-pr.md"
  },
  {
   "id": "R-b4-faq-20261226",
@@ -1112,7 +1121,9 @@
   "title": "SearchMyAIChats: five help answers for new users",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
-  "created": "2026-12-26T02:47:34+00:00"
+  "created": "2026-12-26T02:47:34+00:00",
+  "updated": "2026-12-26T07:24:21Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-cs-success",

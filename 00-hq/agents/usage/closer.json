@@ -2,7 +2,7 @@
  "calls": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 1,
   "GROQ_API_KEY|openai/gpt-oss-120b": 5,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 14,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 15,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 2,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 5
  },
@@ -10,7 +10,8 @@
  "google_date": "2026-12-26",
  "spent": [],
  "spent_models": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": "2026-12-27T00:00:00Z"
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": "2026-12-27T00:00:00Z",
+  "GROQ_API_KEY|openai/gpt-oss-20b": "2026-12-26T09:57:26Z"
  },
  "tokens": {
   "GROQ_API_KEY|openai/gpt-oss-120b": [

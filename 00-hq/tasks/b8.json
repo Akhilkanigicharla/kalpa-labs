@@ -545,7 +545,7 @@
   "owner": "Kavi",
   "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
   "details": "Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each. read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md proof: old line and new line side by side checked by: qa-regression-gate target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/map-story/download/index.html",
    "08-microapps/map-story/README.md"
@@ -554,21 +554,18 @@
   "role": "qa-usability",
   "checker": "qa-regression-gate",
   "proof": "old line and new line side by side",
-  "updated": "2026-12-26T03:21:54Z",
+  "updated": "2026-12-26T03:53:49Z",
   "kind": "review",
-  "model": "gemma-4-31b-it",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 4,
+   "accuracy": 5,
    "usefulness": 3,
-   "complete": 2,
-   "rules": 4
+   "complete": 5,
+   "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- No live user was tested; do not state the setup is straightforward as fact. Mark time (<10 min) and task success as UNVERIFIED until an observed test is done.\n- Top 3 confusions are blank/UNVERIFIED. Name likely confusions from the repo steps (e.g., “leave it zipped”, finding Claude settings, contact sheet vs MP4) or mark them as needs observed testing.\n- Missing COMPANY FACTS context: the two skills need a paid Claude plan with code execution on; a layman cannot finish setup without it.\n- The draft does not answer the task question (“under 10 minutes?”). Give a direct UNVERIFIED answer or state it cannot be determined from the repo alone.",
-  "draft_prev": "**Usability Test – Map Story Skill Setup**\n*Goal: Can a lay-person finish the three-step setup in < 10 min?*\n\nThis is a simulation analysis of the provided instructions, not an observed user test.\n\n| # | Old step (as shown on the download page) | Re-written beginner-friendly step | What the buyer should see after completing the action |\n|---|----------------------------------------------|----------------------------------------|-----------------------------------------------------------|\n| 1 | In Claude's settings, turn on code execution and file creation. | Open Claude.<br>Go to settings.<br>Turn on code execution and file creation. | The setting is turned on. |\n| 2 | Go to claude.ai/customize/skills, upload each zip you downloaded (leave it zipped), and turn the skill on. | Go to claude.ai/customize/skills.<br>Upload the zip file without unzipping it.<br>Turn the skill on. | The skill is uploaded and turned on. |\n| 3 | Ask Claude: \"Make a 30-second map video about the Salt March, as a reel.\" or \"Make a bar chart race of these sales numbers.\" | Open a Claude chat.<br>Type a prompt like \"Make a 30-second map video about the Salt March, as a reel.\"<br>Press enter. | A contact sheet of scenes, then an MP4 video or an animated GIF. |\n\n---\n\n### Test Outcome\n- Task success: Simulation suggests the steps are straightforward.\n- Time: UNVERIFIED.\n- Top 3 confusions: UNVERIFIED.\n\n**Checked by:** `qa-regression-gate`",
-  "best_rank": 13,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/W-first-qa-usability.md"
  },
  {
   "id": "W-first-design-ux-research",
@@ -586,7 +583,9 @@
   "created": "2026-12-25T12:31:28+00:00",
   "role": "design-ux-research",
   "checker": "design-critic",
-  "proof": "eight rows, each answered with a quote or marked missing"
+  "proof": "eight rows, each answered with a quote or marked missing",
+  "updated": "2026-12-26T03:56:34Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-sales-closer",

@@ -1,9 +1,9 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": 2,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 1,
+  "GEMINI_API_KEY|gemini-3.5-flash-lite": 4,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 2,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 2,
-  "ZAI_API_KEY|glm-4.7-flash": 2
+  "ZAI_API_KEY|glm-4.7-flash": 4
  },
  "date": "2026-12-26",
  "google_date": "2026-12-26",
@@ -11,13 +11,13 @@
  "spent_models": {},
  "tokens": {
   "GEMINI_API_KEY|gemini-3.5-flash-lite": [
-   5824,
-   4478,
+   11325,
+   8787,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-20b": [
-   2269,
-   354,
+   4189,
+   963,
    0
   ],
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [

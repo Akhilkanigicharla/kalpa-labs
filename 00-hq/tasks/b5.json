@@ -1021,17 +1021,17 @@
   "owner": "Kavi",
   "title": "Book 13 of 22: Lighter-meals recipe book. Publish 14 Feb 2027, only after Akhil's yes",
   "details": "Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It lists only 25 of the 60 required dishes and includes swaps for variety, protein, acidity, richness and sweetener instead of only vegetarian, vegan and common-allergy swaps.",
-  "status": "todo",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-26T08:20:59Z",
+  "updated": "2026-12-26T08:31:17Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "tries": 2,
+  "vmodel": "gate",
+  "tries": 3,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -1041,11 +1041,9 @@
   "output": "00-hq/knowledge/W-book-13-recipes.md",
   "editor_fix": 1,
   "lint_last": [
-   "certified: \"certified\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+   "needs at least 1 source link(s) (https://...), found 0"
   ],
-  "vigil_notes": "FIX:\n- certified: \"certified\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
-  "draft_prev": "**Title:** Book 13: Lighter-Meals Recipe Plan (Draft)\n\n**Editor Note:** Drafted 7 Feb 2027 by Kavi. Buyer check 10 Feb. Shown to Akhil 12 Feb. Publishing waits for Akhil's yes (Publish date: 14 Feb 2027). This document contains raw material only (names and one-line ideas) and adheres to the 60-dish structure across breakfast, lunch, dinner, and quick bites, with specific swaps for vegetarian, vegan, and common allergies. No calorie targets, weight promises, or health cures are made. Official nutritional guidance source to check: National Health Service (NHS) or equivalent public health bodies (UNVERIFIED general medical reference).\n\n---\n\n### Breakfast (Dishes 1–15)\n\n1. **Oat Porridge Bowl**\n   * *Idea:* Warm rolled oats simmered with water or plant milk.\n   * *Swaps:* Vegetarian (standard), Vegan (use plant milk), Allergy-Free (use certified gluten-free oats, soy-free milk).\n2. **Scrambled Tofu Toast**\n   * *Idea:* Crumbled firm tofu spiced with turmeric on toasted bread.\n   * *Swaps:* Vegetarian (use eggs instead of tofu), Vegan (as written), Allergy-Free (use nut-free, gluten-free bread).\n3. **Chia Seed Pudding**\n   * *Idea:* Chia seeds soaked overnight in coconut or almond milk.\n   * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (use oat milk for nut allergy).\n4. **Smashed Pea Galette**\n   * *Idea:* Crushed green peas with mint on a thin flatbread.\n   * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (use seed-based flatbread).\n5. **Millet Porridge**\n   * *Idea:* Boiled hulled millet with cinnamon.\n   * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (grain-free option: use cauliflower rice base - UNVERIFIED texture match).\n6. **Steamed Rice Cakes**\n   * *Idea:* Soft fermented rice and lentil cakes (idli style).\n   * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (nut-free, soy-free).\n7. **Spiced Quinoa Bowl**\n   * *Idea:* Leftover quinoa warmed with cumin and vegetable broth.\n   * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free base).\n8. **Buckwheat Crepes**\n   * *Idea:* Thin griddle cakes made from pure buckwheat flour and water.\n   * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (wheat-free, dairy-free).\n9. **Baked Apple Slices**\n   * *Idea:* Cored apple rings baked until tender with a dash of cloves.\n   * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (naturally free of major allergens).\n10. **Warm Lentil Broth**\n    * *Idea:* Thin red lentil soup flavored with garlic and cumin.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (legume allergy swap: use split yellow pea - UNVERIFIED).\n11. **Savory Rice Porridge**\n    * *Idea:* Rice simmered with extra water, ginger, and scallions.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n12. **Zucchini Ribbon Salad**\n    * *Idea:* Raw zucchini ribbons tossed with lemon juice and herbs.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (nut-free dressing).\n13. **Roasted Root Mash**\n    * *Idea:* Carrots and turnips baked and lightly mashed.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (nightshade-free).\n14. **Steamed Greens with Garlic**\n    * *Idea:* Spinach and kale steamed until soft, seasoned with garlic oil.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n15. **Herbed Polenta Blocks**\n    * *Idea:* Boiled cornmeal cooled, sliced, and lightly baked.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (corn allergy swap: use millet flour - UNVERIFIED).\n\n---\n\n### Lunch (Dishes 16–30)\n\n16. **Steamed Lentil and Rice Bowl**\n    * *Idea:* Equal parts cooked brown lentils and white rice with cumin.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (soy-free, gluten-free).\n17. **Cabbage and Carrot Slaw**\n    * *Idea:* Shredded raw cabbage and carrots with a lemon-herb dressing.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (seed-free).\n18. **Steamed White Fish with Dill**\n    * *Idea:* Mild white fish fillet gently steamed with fresh dill.\n    * *Swaps:* Vegetarian (substitute with steamed firm tofu), Vegan (substitute with tempeh), Allergy-Free (fish allergy swap: use chickpeas).\n19. **Clear Vegetable Broth**\n    * *Idea:* Simmered onion, celery, and carrot water with black pepper.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n20. **Mashed White Bean Dip**\n    * *Idea:* Cannellini beans blended with water, garlic, and lemon.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (bean allergy swap: use sunflower seed paste - UNVERIFIED).\n21. **Boiled Sweet Potato Wedges**\n    * *Idea:* Plain sweet potato wedges boiled until tender.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (nightshade-free).\n22. **Shredded Chicken Soup**\n    * *Idea:* Simmered chicken breast shred in a light broth.\n    * *Swaps:* Vegetarian (substitute with jackfruit), Vegan (substitute with king oyster mushrooms), Allergy-Free (soy-free).\n23. **Plain Quinoa and Cucumber Salad**\n    * *Idea:* Chilled cooked quinoa mixed with diced cucumber.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (gluten-free).\n24. **Steamed Broccoli Florets**\n    * *Idea:* Fresh broccoli florets cooked via steam until crisp-tender.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n25. **Mung Bean Soup**\n    * *Idea:* Whole green mung beans boiled with turmeric and ginger.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (legume allergy swap: use rice flakes - UNVERIFIED).\n26. **Baked Eggplant Slices**\n    * *Idea:* Round eggplant slices oven-roasted without oil.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (nightshade allergy swap: use zucchini).\n27. **Chilled Melon Cubes**\n    * *Idea:* Freshly cubed water melon or cantaloupe.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n28. **Steamed Asparagus Spears**\n    * *Idea:* Young asparagus spears cooked lightly in boiling water.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n29. **Boiled Yam Chunks**\n    * *Idea:* Plain white yam chunks boiled until soft.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n30. **Tomato and Basil Consommé**\n    * *Idea:* Clarified tomato juice simmered with fresh basil leaves.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (nightshade allergy swap: use carrot juice - UNVERIFIED).\n\n---\n\n### Dinner (Dishes 31–45)\n\n31. **Herbed Barley Soup**\n    * *Idea:* Pearled barley boiled in vegetable stock with parsley.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (gluten allergy swap: use wild rice).\n32. **Baked Cod with Lemon**\n    * *Idea:* Cod fillet baked with a squeeze of fresh lemon juice.\n    * *Swaps:* Vegetarian (substitute with cauliflower steak), Vegan (substitute with tofu steak), Allergy-Free (fish allergy swap: use tempeh).\n33. **Steamed Cauliflower Mash**\n    * *Idea:* Cauliflower heads boiled and blended smooth.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n34. **Lentil and Vegetable Stew**\n    * *Idea:* Red lentils, diced squash, and onions simmered together.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (legume-free swap: use millet and root veg - UNVERIFIED).\n35. **Poached Turkey Breast**\n    * *Idea:* Lean turkey breast poached gently in plain water with herbs.\n    * *Swaps:* Vegetarian (substitute with seitan), Vegan (substitute with jackfruit), Allergy-Free (soy-free).\n36. **Roasted Turnip Wedges**\n    * *Idea:* White turnips cut into wedges and oven-baked dry.\n    * *Swaps:* Vegetarian (standard), Vegan (standard), Allergy-Free (allergen-free).\n37. **Clear Mushroo",
-  "best_rank": -1
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0"
  },
  {
   "id": "W-book-17-study-habits",
@@ -1083,23 +1081,24 @@
   "owner": "Kavi",
   "title": "Book 19 of 22: Learn-to-draw icons book. Publish 7 Mar 2027, only after Akhil's yes",
   "details": "Learn-to-draw simple icons book, raw material: 300 everyday objects in 12 groups that can be drawn with 5 simple strokes or fewer, each with the first three shapes to draw. No logos, brands or characters. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "todo",
+  "status": "review",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-26T00:23:36Z",
+  "updated": "2026-12-26T08:32:38Z",
   "kind": "long",
-  "model": "nvidia/nemotron-3.5-super-vl:free",
-  "vmodel": "gate",
-  "lint_last": [
-   "needs at least 1 source link(s) (https://...), found 0"
-  ],
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
-  "draft_prev": "Book 19 draft — Learn-to-draw simple icons\n\nThis draft is a working outline only. The finished book is not written here. It is not for sale. Publishing waits for Akhil's yes.\n\nWhat the book is\n\nA learn-to-draw book of simple icons. The raw material named in the task is 300 everyday objects in 12 groups. Each object can be drawn with five simple strokes or fewer. Each object shows the first three shapes to draw. No logos, brands or characters.\n\nSource: task brief W-book-19-icons (b5).\n\nThe 12 group names, the 300 objects, the stroke count per object and the first three shapes per object are UNKNOWN because no repo file with that raw material was provided.\n\nBook parts\n\n- Cover: UNKNOWN\n- Introduction: how to use the five simple strokes\n- Group pages: one page per group, UNKNOWN how many objects per group\n- Object page: object name, first three shapes, stroke count UNKNOWN\n- Practice page: blank space at the back, UNKNOWN\n\nTimeline\n\n- Draft ready: 28 Feb\n- Buyer check: 3 Mar\n- Shown to Akhil: 5 Mar\n- Publish: 7 Mar 2027, only after Akhil's yes\n\nSource: task brief W-book-19-icons (b5).\n\nRules for the book\n\n- Plain English only.\n- No brand names.\n- No made-up reviews, people, credentials or figures.\n- Mark anything not sourced as UNKNOWN.\n- No price and no order link. Not on sale yet.\n\nSource: COMPANY FACTS and task brief W-book-19-icons (b5).\n\nWhat is UNKNOWN\n\n- The 12 group names.\n- The 300 everyday objects.\n- Which object goes in which group.\n- The stroke count for each object.\n- The first three shapes for each object.\n- Cover design.\n- Page count.\n- Print or digital format.\n\nNext steps\n\n1. Get the raw material file with the 300 objects and 12 groups.\n2. Check each object against the no-brands rule.\n3. Write the first three shapes for each object.\n4. Get Akhil's yes before publishing.\n\nSources\n\n- Task brief W-book-19-icons (b5): object count, group count, stroke limit, no-brands rule, dates, publish rule.\n- COMPANY FACTS: nothing else is on sale yet; publishing waits for Akhil's yes.\n\nNo repo files were provided to read. Any fact not in the task brief or COMPANY FACTS is marked UNKNOWN.",
-  "best_rank": -1
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-book-19-icons.md"
  },
  {
   "id": "W-book-20-layouts",

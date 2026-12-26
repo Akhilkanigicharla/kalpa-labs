@@ -330,8 +330,7 @@
    "tries": 2,
    "coder_model": "gemma-4-31b-it",
    "last_try": "2026-12-26T01:23:58Z",
-   "quota_day": "2026-12-25",
-   "parked": ""
+   "quota_day": "2026-12-25"
   },
   {
    "id": "T-tlb-line-length",
@@ -372,7 +371,7 @@
    "product": "b4",
    "priority": "P0",
    "status": "ready",
-   "why_status": "tests failed: $ python3 04-extensions/src/tests/test_loading_shapes.py\nexit 1\nTraceback (most recent call last):\n  File \"/tmp/kl-build-_qx7ge85/04-extensions/src/tests/test_loading_shapes.py\", line 7, in <module>\n    from popup import index_html\nModuleNotFoundError: No module named 'popup'\n",
+   "why_status": "04-extensions/src/entrypoints/popup/style.css: SEARCH text found 0 times, it must appear exactly once: '/* 155 rules (25 Dec 2026): grey rows while the list loads (motion kit), then a '; 04-extensions/src/entrypoints/options/index.html: SEARCH text found 0 times, it must appear exactly once: '<section id=\"sessions\" class=\"card\" aria-labelledby=\"h-list\" data-group=\"saved\">'",
    "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
    "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
    "evidence": "open work list",
@@ -393,8 +392,8 @@
    "created": "2026-12-25T03:14:23Z",
    "tries": 1,
    "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-25T14:12:23Z",
-   "quota_day": "2026-12-25"
+   "last_try": "2026-12-26T02:56:14Z",
+   "quota_day": "2026-12-26"
   },
   {
    "id": "T-tlb-tap-44",

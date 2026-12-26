@@ -7826,7 +7826,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "seo",
@@ -7845,13 +7845,17 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-26T15:23:09Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Target query: how to recover lost chrome tabs after crash\n\nTitle: How to Recover Lost Chrome Tabs After a Crash | Tab Lifeboat\nMeta description: Stop losing your work. Tab Lifeboat automatically saves your Chrome tabs and groups every 5 minutes so you can restore them in one click.\n\nH1: How to recover lost Chrome tabs after a crash or update\n\nThe fastest way to recover lost Chrome tabs after a crash or update is to use an automatic backup tool. While Chrome has a built-in history feature, it often fails to capture tab groups or specific window layouts during a sudden crash.\n\nTab Lifeboat is a free Chrome extension that prevents this by taking automatic snapshots of every window, pinned tab, and group every 5 minutes. If your browser closes unexpectedly, you can bring everything back in one click, including group names, colors, and collapsed states.\n\n**How it protects your work**\nThe extension keeps a copy of your tabs on your own computer. It saves a window the moment you close it and maintains the last three automatic snapshots. Because the data stays on your device, you do not need to create an account to use it.\n\n**Key features for tab management**\nBeyond crash recovery, the tool helps organize heavy browsing sessions:\n*   **Tab Sharing:** Send a group of tabs to others via WhatsApp, Telegram, or a QR code.\n*   **Auto-Group Rules:** Automatically send pages from specific sites into chosen groups.\n*   **Schedules:** Set groups to open at specific times, such as a Work group at 9:00 AM.\n*   **Focus Timer:** Set a timer for a group; when it ends, the tabs are saved and closed.\n*   **Easy Migration:** Import existing sessions from OneTab, Session Buddy, or Toby.\n\n**Privacy and storage**\nYour tabs and URLs are stored in your browser's IndexedDB. They never leave your computer unless you manually create a sharing link. To ensure you never lose data if your hardware fails, you can download a single backup file and save it to a cloud drive.\n\nThe basic version is free today. It includes saving, restoring, imports, the backup file, and one schedule.\n\nFAQ\n**Does it send my tabs to a server?**\nNo. Everything is stored locally in your browser on your computer.\n\n**Will saving my tabs close them?**\nNo. Saving only creates a copy of your open tabs without closing the pages.\n\n**Can I bring my tabs from OneTab or Session Buddy?**\nYes. Export your tabs from those tools and paste or open the file in the Options menu.\n\nInternal link: https://kalpalabs.dpdns.org/tab-lifeboat/",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-26T15:52:11Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-seo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-seo-r2.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-outreach-r2",
@@ -7878,7 +7882,7 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md"
   ],
-  "updated": "2026-12-26T15:24:06Z",
+  "updated": "2026-12-26T15:53:45Z",
   "last_error": "no model answered"
  },
  {

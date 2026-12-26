@@ -1,8 +1,8 @@
 {
  "calls": {
   "GEMINI_API_KEY|gemini-4-hydrogen": 9,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 43,
-  "GEMINI_API_KEY|gemma-4-31b-it": 41,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 44,
+  "GEMINI_API_KEY|gemma-4-31b-it": 42,
   "GROQ_API_KEY|openai/gpt-oss-20b": 3,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 4,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-lightning:free": 1,

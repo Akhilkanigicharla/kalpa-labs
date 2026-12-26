@@ -87,6 +87,8 @@ test('paste is read as they type and shows in the grid', async () => {
   type($('#paste'), 'Team,2021,2022,2023\nAsha,120,180,260\nRavi,200,,230\nMeera,90,160,250');
   await until(() => $('#grid-count').textContent === '3 names × 3 periods', 2000, 'paste parsed');
   assert.match($('#paste-note').textContent, /Read 3 names × 3 periods/);
+  assert.equal($('#source').value, '', "the example's World Bank credit does not stay under the customer's own numbers");
+  assert.deepEqual([$('#unit-prefix').value, $('#unit-suffix').value], ['', ''], 'nor its $ and bn');
   assert.match($('#issues').textContent, /1 empty cell \(1 between two numbers\)/);
 });
 

@@ -42,6 +42,9 @@ export function query(q) {
   return `${API}?${s.toString()}`;
 }
 
+// A credit line we wrote ourselves (the example's or a live source's), not one the customer typed.
+export const ourCredit = (s) => /^(World Bank|Our World in Data), .{1,140}, CC BY 4\.0$|^Google Sheet$/.test(String(s || ''));
+
 // -> { ok: true, csv, source, fetched } | { ok: false, message }
 export async function fetchLive(q, { fetchImpl = globalThis.fetch, signal } = {}) {
   let r;

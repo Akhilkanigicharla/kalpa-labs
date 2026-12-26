@@ -212,6 +212,10 @@ async function boot() {
   topH();
   window.addEventListener('resize', debounce(() => { topH(); preview.resize(); }, 120));
   window.addEventListener('offline', () => toast('You are offline. Editing and making videos still work; live data and Pro checks wait until you are back.', { kind: 'warn', ms: 8000 }));
+  // Closing the tab or switching apps right after typing: write the last words now, not a second later.
+  const saveNow = () => { pushLater.flush(); save.flush(JSON.stringify(P)); };
+  window.addEventListener('pagehide', saveNow);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
   window.addEventListener('online', () => toast('Back online.', { ms: 2500 }));
   $('#forget').addEventListener('click', async () => {
     if (!(await confirmBox('Delete your saved project?', 'This removes the project and the Google Sheet link saved in this browser. It cannot be undone.', 'Delete'))) return;
@@ -239,6 +243,8 @@ async function boot() {
   preview.start();
   document.documentElement.classList.add('ready');
   $('#app').setAttribute('aria-busy', 'false');
+  // The MP4 writer comes down now, so a first video can be made after the internet drops, as the offline note says.
+  (window.requestIdleCallback || setTimeout)(() => { import('../vendor/mp4-muxer.min.js').catch(() => { /* fetched again at the first video */ }); });
   if (restored) toast('Welcome back. Your last video is restored from this device.', { ms: 4000 });
   if (!reduced() && !restored) preview.toggle();
   refreshUnlock().then((r) => {
@@ -263,6 +269,6 @@ export async function exampleProject() {
 app.undo = undo; app.redo = redo; app.refreshUnlock = refreshUnlock;
 
 if (typeof document !== 'undefined') {
-  window.addEventListener('error', () => toast('Something went wrong on this page. Your work is saved; reload to carry on.', { kind: 'error' }));
+  window.addEventListener('error', () => toast(`Something went wrong on this page. ${(status() || { dataset: {} }).dataset.state === 'ok' ? 'Your work is saved; reload' : 'Reload'} to carry on.`, { kind: 'error' }));
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 }

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import * as fflate from '../web/vendor/fflate.min.js';
 import { defaultProject, sanitize, timeline, sceneAt, captionWords, exportSeconds, moveScene, FREE_SECONDS, MAX_TOTAL } from '../web/js/project.js';
 import { History, debounce } from '../web/js/store.js';
-import { readXlsx, unescapeXml, colIndex, blocks } from '../web/js/xlsx.js';
+import { readXlsx, unescapeXml, colIndex, blocks, dateStyles, excelDate, sheetRows } from '../web/js/xlsx.js';
 import { sheetFromUrl, query, fetchLive, PRESETS, RX } from '../web/js/live.js';
 import { frameSize, codecsFor, plan, fileName } from '../web/js/export.js';
 import { readStored, checkUnlock, restoreUnlock, ITEM } from '../web/js/unlock.js';
@@ -64,6 +64,16 @@ test('debounce waits for the pause and flush runs at once', async () => {
   await new Promise((r) => setTimeout(r, 40));
   assert.equal(n, 1);
   d(); d.flush(); assert.equal(n, 2);
+});
+
+test('xlsx: a date cell is read as its date, not as the number Excel keeps', () => {
+  const styles = dateStyles('<styleSheet><numFmts count="3"><numFmt numFmtId="164" formatCode="mmm\\-yy"/><numFmt numFmtId="165" formatCode="&quot;day &quot;0.0"/><numFmt numFmtId="166" formatCode="[Red]#,##0"/></numFmts>'
+    + '<cellStyleXfs><xf numFmtId="14"/></cellStyleXfs><cellXfs><xf numFmtId="0"/><xf numFmtId="14"><alignment/></xf><xf numFmtId="164"/><xf numFmtId="165"/><xf numFmtId="166"/></cellXfs></styleSheet>');
+  assert.deepEqual([...styles], ['1', '2'], 'only real date formats');
+  const xml = '<row r="1"><c r="A1" s="1"><v>45292</v></c><c r="B1" s="2"><v>45323</v></c><c r="C1" s="0"><v>45292</v></c><c r="D1" s="1" t="s"><v>0</v></c></row>';
+  assert.deepEqual(sheetRows(xml, ['Name'], { styles, from1904: false })[0], ['2024-01-01', '2024-02-01', '45292', 'Name']);
+  assert.equal(excelDate('43830', true), '2024-01-01', 'old Mac files count from 1904');
+  assert.deepEqual([...dateStyles('')], []);
 });
 
 test('xlsx: first sheet by its relationship, shared and rich strings, inline strings, entities, gaps', () => {

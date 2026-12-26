@@ -903,5 +903,15 @@
   "role": "eng-accessibility",
   "checker": "eng-code-reviewer",
   "proof": "each miss quotes the tag"
+ },
+ {
+  "id": "OW-first-cs-voc",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
+  "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-26T02:47:42+00:00"
  }
 ]

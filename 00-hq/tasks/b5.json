@@ -1050,8 +1050,17 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-25T23:53:43Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T00:21:56Z",
+  "kind": "long",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "gate",
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "draft_prev": "# Raw material: Study habits book (Book 17 of 22)\n\nThis is raw material only. It is not the finished book. It is not for sale. Publishing waits for Akhil's yes.\n\n## Timeline\n\n- Draft: 21 Feb 2027\n- Buyer check: 24 Feb 2027\n- Shown to Akhil: 26 Feb 2027\n- Publish: 28 Feb 2027, only after Akhil's yes\n\nNo repo files were provided with this task. Any study named below that cannot be pointed to is marked UNKNOWN.\n\n## Chapter 1: Pretesting and learning from mistakes\n\n### What does a pretest do before you start?\n\nQuestion answered: What is the point of testing yourself before you study the material?\n\nExercise: Take a short test on a topic you have not studied yet. Write down what you got wrong and what you guessed.\n\nKind of study that would prove it: UNKNOWN\n\n### Why does failing a pretest help you remember?\n\nQuestion answered: Does getting answers wrong before learning make the right answers stick better?\n\nExercise: After a pretest, look only at the questions you missed. Study those parts first.\n\nKind of study that would prove it: UNKNOWN\n\n### How should you read your mistakes?\n\nQuestion answered: What is the best way to review a wrong answer so you do not repeat it?\n\nExercise: For each wrong answer, write one sentence explaining why the wrong choice seemed right and one sentence explaining why the right choice is right.\n\nKind of study that would prove it: UNKNOWN\n\n### When do you turn a mistake into a new question?\n\nQuestion answered: How do you change a wrong answer into something you can test yourself on later?\n\nExercise: Rewrite each missed question as a new question in your own words. Add it to a weekly review list.\n\nKind of study that would prove it: UNKNOWN\n\n### How often should you pretest the same topic?\n\nQuestion answered: Should you test yourself on the same topic more than once before the exam?\n\nExercise: Pretest a topic, study it, then pretest it again after three days. Compare the two scores.\n\nKind of study that would prove it: UNKNOWN\n\n### What does a mistake log look like?\n\nQuestion answered: How do you keep track of errors across weeks so you see patterns?\n\nExercise: Keep a one-page log with date, topic, question, error type, and fix. Review it every Sunday.\n\nKind of study that would prove it: UNKNOWN\n\n## Chapter 2: The last month, mock tests and steady habits\n\n### What changes in the last month before the test?\n\nQuestion answered: How should your study time shift in the final four weeks?\n\nExercise: Cut new topics in week three. Use that time for review and timed practice only.\n\nKind of study that would prove it: UNKNOWN\n\n### How many mock tests should you take?\n\nQuestion answered: Is there a useful number of full-length practice tests in the last month?\n\nExercise: Take one timed mock test each weekend. Use weekdays to fix errors from the last mock.\n\nKind of study that would prove it: UNKNOWN\n\n### How do you build a steady daily habit?\n\nQuestion answered: What makes a study routine survive a busy week?\n\nExercise: Pick one 25-minute block at the same time every day. Mark a calendar cross for each day you finish it.\n\nKind of study that would prove it: UNKNOWN\n\n### What do you do the day after a bad mock test?\n\nQuestion answered: How do you recover from a low score without losing confidence?\n\nExercise: List the three question types that cost the most marks. Study only those before the next mock.\n\nKind of study that would prove it: UNKNOWN\n\n### How do you stop cramming the night before?\n\nQuestion answered: What replaces last-minute reading in the final week?\n\nExercise: Review your mistake log and formula sheet. Do not open a new chapter after day twenty-eight.\n\nKind of study that would prove it: UNKNOWN\n\n### What does steady look like on paper?\n\nQuestion answered: How do you know your habits are working before the exam day?\n\nExercise: Plot your mock test scores on a simple line. Look for the trend, not the single score.\n\nKind of study that would prove it: UNKNOWN",
+  "best_rank": -1
  },
  {
   "id": "W-book-19-icons",
@@ -1065,7 +1074,18 @@
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-26T00:23:36Z",
+  "kind": "long",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "gate",
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "draft_prev": "Book 19 draft — Learn-to-draw simple icons\n\nThis draft is a working outline only. The finished book is not written here. It is not for sale. Publishing waits for Akhil's yes.\n\nWhat the book is\n\nA learn-to-draw book of simple icons. The raw material named in the task is 300 everyday objects in 12 groups. Each object can be drawn with five simple strokes or fewer. Each object shows the first three shapes to draw. No logos, brands or characters.\n\nSource: task brief W-book-19-icons (b5).\n\nThe 12 group names, the 300 objects, the stroke count per object and the first three shapes per object are UNKNOWN because no repo file with that raw material was provided.\n\nBook parts\n\n- Cover: UNKNOWN\n- Introduction: how to use the five simple strokes\n- Group pages: one page per group, UNKNOWN how many objects per group\n- Object page: object name, first three shapes, stroke count UNKNOWN\n- Practice page: blank space at the back, UNKNOWN\n\nTimeline\n\n- Draft ready: 28 Feb\n- Buyer check: 3 Mar\n- Shown to Akhil: 5 Mar\n- Publish: 7 Mar 2027, only after Akhil's yes\n\nSource: task brief W-book-19-icons (b5).\n\nRules for the book\n\n- Plain English only.\n- No brand names.\n- No made-up reviews, people, credentials or figures.\n- Mark anything not sourced as UNKNOWN.\n- No price and no order link. Not on sale yet.\n\nSource: COMPANY FACTS and task brief W-book-19-icons (b5).\n\nWhat is UNKNOWN\n\n- The 12 group names.\n- The 300 everyday objects.\n- Which object goes in which group.\n- The stroke count for each object.\n- The first three shapes for each object.\n- Cover design.\n- Page count.\n- Print or digital format.\n\nNext steps\n\n1. Get the raw material file with the 300 objects and 12 groups.\n2. Check each object against the no-brands rule.\n3. Write the first three shapes for each object.\n4. Get Akhil's yes before publishing.\n\nSources\n\n- Task brief W-book-19-icons (b5): object count, group count, stroke limit, no-brands rule, dates, publish rule.\n- COMPANY FACTS: nothing else is on sale yet; publishing waits for Akhil's yes.\n\nNo repo files were provided to read. Any fact not in the task brief or COMPANY FACTS is marked UNKNOWN.",
+  "best_rank": -1
  },
  {
   "id": "W-book-20-layouts",

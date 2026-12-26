@@ -122,6 +122,8 @@ test('clean exports with hashed ids are never taken for phone numbers (1,000 ran
   assert.equal(scanExport('model,input_tokens,output_tokens,customer\n' + short), null, 'our own c_ + 16-hex ids');
   const uuids = Array.from({ length: 1000 }, () => `gpt-4o,1,2,${randomUUID()}`).join('\n');
   assert.equal(scanExport('model,input_tokens,output_tokens,user_id\n' + uuids), null, 'UUID ids');
+  // the random ids above hit this one only now and then, so it is also written out
+  assert.equal(scanExport('model,user_id\ngpt-4o,5817b4c3-c469-4283-b2ce-917285232677\n'), null, 'a UUID that ends like +91 and a number');
   // digit runs that look like a phone but sit inside a hash or a decimal stay allowed
   assert.equal(scanExport('model,cost,customer\ngpt-4o,0.9876543210,ab9876543210cd\n'), null);
 });

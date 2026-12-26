@@ -2369,7 +2369,7 @@
   {
    "id": "AR029",
    "agent": "Kalpa",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED."
@@ -2409,7 +2409,12 @@
      false
     ]
    },
-   "started": "2026-12-23T16:10:44Z"
+   "started": "2026-12-23T16:10:44Z",
+   "decided": "2026-12-26T03:24:14Z",
+   "result": {
+    "rate": 0.0,
+    "n": 5
+   }
   },
   {
    "id": "AR030",
@@ -4641,6 +4646,15 @@
    "rate": 0.0,
    "n": 5,
    "baseline": 0.1
+  },
+  {
+   "at": "2026-12-26T03:24:14Z",
+   "event": "reverted",
+   "id": "AR029",
+   "agent": "Kalpa",
+   "rate": 0.0,
+   "n": 5,
+   "baseline": 0.429
   }
  ],
  "floor_since": {}

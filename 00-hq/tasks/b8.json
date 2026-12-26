@@ -953,5 +953,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.; read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json; proof: file sizes measured, not guessed; checked by: eng-code-reviewer; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:48:02+00:00"
+ },
+ {
+  "id": "OW-first-eng-accessibility",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Accessibility engineer (Engineering): Can a blind user make a QR code with our page?",
+  "details": "From the open-work list (the brain handed it out). Steps: Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.; read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md; proof: each miss quotes the tag; checked by: eng-code-reviewer; target: quality; product: Kalpa QR; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-26T02:48:05+00:00"
  }
 ]

@@ -4456,7 +4456,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-26T14:22:05Z",
+  "updated": "2026-12-26T14:52:45Z",
   "kind": "long",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",

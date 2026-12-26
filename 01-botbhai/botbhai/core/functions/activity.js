@@ -137,7 +137,7 @@ exports.handler = async (event) => {
       return ag ? await forAgent(ag, input) : send(401, { error: "invalid agent key" });
     }
     const dash = (auth.match(/^Bearer\s+([a-f0-9-]{36})$/i) || [])[1];
-    if (dash && UUID.test(dash)) {
+    if (dash) { // the same key as the dashboard and inbox: 36 hex characters, with or without dashes
       const [c] = (await L.db(`clients?dashboard_key_hash=eq.${L.keyHash(dash.toLowerCase())}&active=eq.true&select=id&limit=1`)) || [];
       return c ? await forOwner(c.id, event, input) : send(401, { error: "invalid token" });
     }

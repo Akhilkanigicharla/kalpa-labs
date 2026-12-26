@@ -182,6 +182,8 @@ async def outbound_worker():
                     if not frm:
                         await sb(http, f"jobs?id=eq.{j['id']}", "PATCH", {"status": "skipped", "result": {"why": "no voice_number"}}, prefer="return=minimal")
                         continue
+                    # Mark it before dialling: if saving fails afterwards, the same person is not phoned again every 30 seconds.
+                    await sb(http, f"jobs?id=eq.{j['id']}", "PATCH", {"status": "calling"}, prefer="return=minimal")
                     auth = aiohttp.BasicAuth(os.getenv("PLIVO_AUTH_ID"), os.getenv("PLIVO_AUTH_TOKEN"))
                     async with http.post(f"https://api.plivo.com/v1/Account/{os.getenv('PLIVO_AUTH_ID')}/Call/", auth=auth, json={
                         "from": frm, "to": j["payload"]["to"],

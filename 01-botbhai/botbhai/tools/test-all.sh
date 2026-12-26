@@ -32,6 +32,7 @@ node core/humanize.test.js
 node core/fallback.test.js
 node core/billing.test.js
 NO_DELAY=1 node core/functions/webhook.test.js
+NO_DELAY=1 node core/functions/small-faults.test.js   # faults found by the 155 code checks: complaint alert, double invoice, paise, erase, swapped prices
 NO_DELAY=1 node core/functions/flow.test.js
 NO_DELAY=1 node core/functions/agents.test.js
 NO_DELAY=1 node core/functions/hardening.test.js

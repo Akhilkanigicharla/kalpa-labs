@@ -91,14 +91,16 @@ const KEEP = /₹\s?[\d,]+(?:\.\d+)?|\d{1,2}:\d{2}\s?(?:AM|PM)|https?:\/\/\S+|\d
 function protectedTokens(text) { return (String(text).match(KEEP) || []).map((x) => x.replace(/\s/g, "")).sort(); }
 function translationIsSafe(src, out) {
   const a = protectedTokens(src), b = protectedTokens(out);
-  return a.length === b.length && a.every((x, i) => x === b[i]);
+  // Same numbers, and prices in the same order: "Haircut ₹300, Spa ₹1,200" must not come back the other way round. Not empty, not a story.
+  const prices = (s) => (String(s).match(/₹\s?[\d,]+(?:\.\d+)?/g) || []).map((x) => x.replace(/\s/g, "")).join(" ");
+  return !!String(out).trim() && String(out).length <= String(src).length * 3 + 200 && a.length === b.length && a.every((x, i) => x === b[i]) && prices(src) === prices(out);
 }
 const LANG_NAME = { te: "Telugu (Telugu script)", hi: "Hindi (Devanagari)", "te-latn": "Telugu written in English letters (Tenglish), casual", "hi-latn": "Hinglish (Hindi in English letters), casual" };
 
 const MODELS = require("./models.json"); // A85: one place for model names; core/models.test.js fails on retired ones
 async function chat(fetchImpl, url, key, model, messages) {
-  const res = await fetchImpl(url, { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model, temperature: 0.3, ...(model.startsWith("auto") ? {} : { reasoning_effort: "low" }), messages }) });
+  const res = await fetchImpl(url, { method: "POST", signal: AbortSignal.timeout(6000), headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model, max_tokens: 1500, temperature: 0.3, ...(model.startsWith("auto") ? {} : { reasoning_effort: "low" }), messages }) });
   if (res.ok === false) throw new Error(`HTTP ${res.status}`);
   return (await res.json()).choices[0].message.content.trim();
 }

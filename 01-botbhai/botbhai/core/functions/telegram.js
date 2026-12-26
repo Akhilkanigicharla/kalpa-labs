@@ -100,13 +100,15 @@ async function handleUpdate(client, update, ctx = {}) { // ctx.sent: something a
   const lang = detected !== "en" ? detected : (state0.lang || "en");
   out.state.lang = lang;
   const h = humanize(out.replies, { setup: client.niche, business: cfg.business || client.name, persona: cfg.persona, firstContact: !sess, userText: input, contact, turn: out.state.turns, nowMs: Date.now() });
-  const replies = await mirrorLanguage(h.replies, lang, { apiKey: process.env.GROQ_API_KEY, router: { url: process.env.LLM_ROUTER_URL, key: process.env.LLM_ROUTER_KEY } });
+  // One person can't use up the free AI for every salon: after 60 messages in an hour the rules answer alone, in English.
+  const aiLeft = await L.rateHit(`ai:${client.id}:${contact}`, 3600, 60);
+  const replies = await mirrorLanguage(h.replies, aiLeft ? lang : "en", { apiKey: process.env.GROQ_API_KEY, router: { url: process.env.LLM_ROUTER_URL, key: process.env.LLM_ROUTER_KEY } });
   if (h.handoff && !out.state.minor) {
     out.state.humanUntil = new Date(Date.now() + ((cfg.handoff_hours || 2) * 3.6e6)).toISOString();
     out.events.push({ type: "handoff", text: `⚠️ Unhappy customer ${profileName || contact} on Telegram: "${input.slice(0, 160)}" — bot paused for this chat; please reply personally.` });
   }
   ctx.sent = true;
-  for (const r of replies) await sendReply(chatId, r).catch((e) => console.error("send", e.message));
+  for (const r of replies) await sendReply(chatId, r).catch(async (e) => { console.error("send", e.message); await L.logError(client.id, "telegram send", e); await L.opsAlert("telegram send", e); }); // the customer got nothing: we must hear of it
   for (const e of out.events) if (["notify_owner", "handoff", "forward_to_owner"].includes(e.type)) await alertOwner(client, e.text + " (Telegram)");
   for (const e of out.events) if (e.type === "handoff") await Push.handoff(client, contact, e.text); // A134 owner app push
   await Promise.all([

@@ -85,7 +85,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--muted)}
 .run.ok .dot{background:var(--accent)}.run.bad .dot{background:#b3261e}.run.live .dot{background:var(--gold);animation:pulse 1.1s ease-in-out infinite}
 .use{margin-bottom:8px}.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:4px}
-.bar span{display:block;height:100%;background:var(--accent);transition:width .4s var(--ease)}
+.bar span{display:block;height:100%;background:var(--accent);transform:translateX(-100%);transition:transform .4s var(--ease)}
 .notice{background:var(--soft);border-radius:12px 12px 12px 4px;padding:8px 10px;overflow-wrap:anywhere}
 .audit li{padding:4px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 .toasts{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:20;width:min(520px,calc(100% - 24px))}

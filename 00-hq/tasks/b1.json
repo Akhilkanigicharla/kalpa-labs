@@ -2489,5 +2489,23 @@
   },
   "tries": 3,
   "vigil_notes": "FIX:  \n- Reduce each language list to 5 doubts; remove the “Next 5 doubts” sections.  \n- Shorten the text to plain short English (or Telugu when asked).  \n- Keep “UNVERIFIED” tags for facts not in the repo files.  \n- Remove any repeated content."
+ },
+ {
+  "id": "R-b1-post-20261227",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-27T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-26T18:52:50Z",
+  "last_error": "no model answered"
  }
 ]

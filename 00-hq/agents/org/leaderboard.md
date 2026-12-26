@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-26T16:41:33Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-26T16:54:13Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -22,10 +22,10 @@ _Updated 2026-12-26T16:41:33Z. Stars from reviewer scores, real outcomes and Sir
 | 16 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 4 (3) | keep |
 | 17 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 25 (12) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 19 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
-| 20 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 34 (13) | keep |
-| 21 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 13 (6) | keep |
-| 22 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 provisional | 5 (3) | keep |
+| 19 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 provisional | 6 (4) | keep |
+| 20 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
+| 21 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 34 (13) | keep |
+| 22 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 13 (6) | keep |
 | 23 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
 | 24 | Statistician (`rnd-statistician`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
 | 25 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |

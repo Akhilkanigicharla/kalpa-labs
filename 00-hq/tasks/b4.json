@@ -999,18 +999,17 @@
   "role": "eng-integration",
   "checker": "eng-code-reviewer",
   "proof": "a checklist with who and which file",
-  "updated": "2026-12-26T01:26:56Z",
+  "updated": "2026-12-26T01:50:38Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "gate",
   "lint_last": [
    "no code: put the change in a fenced code block or a diff"
   ],
-  "tries": 1,
+  "tries": 2,
   "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
-  "draft_prev": "I need to read the files that were not shown in the context budget. Let me request them.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-key.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-webhook.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n04-extensions/BUSINESS.md\n</parameter>\n</function>\n</tool_call>",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "draft_prev": "I'll read the files I need to complete this task.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-key.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-webhook.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n04-extensions/BUSINESS.md\n</parameter>\n</function>\n</tool_call>",
+  "best_rank": -1
  },
  {
   "id": "W-first-sales-renewals",
@@ -1027,7 +1026,9 @@
   "created": "2026-12-25T12:51:28+00:00",
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
-  "proof": "three texts that match the price list"
+  "proof": "three texts that match the price list",
+  "updated": "2026-12-26T01:51:24Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-cs-success",

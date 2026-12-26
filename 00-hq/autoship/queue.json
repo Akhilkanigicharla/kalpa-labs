@@ -822,7 +822,7 @@
    "product": "b8",
    "priority": "P1",
    "status": "ready",
-   "why_status": "these checks failed: hygiene; gates: rules success, checks failure, review skipped, merge skipped (run 51954592661)",
+   "why_status": "08-microapps/pinveil/styles.css: SEARCH text found 0 times, it must appear exactly once: '.fine{font-size:var(--t-sm,14px);color:var(--muted);margin:16px 0 0;max-width:62'",
    "title": "PinVeil: small print in short, even lines",
    "why": "The small print under the start button runs to 87 characters a line; 45 to 75 is easy to read.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -840,9 +840,9 @@
    ],
    "created": "2026-12-25T09:33:17Z",
    "tries": 0,
-   "coder_model": "glm-4.7-flash",
-   "last_try": "2026-12-26T13:34:46Z",
-   "parked": ""
+   "coder_model": "local/gpt-oss-20b",
+   "last_try": "2026-12-26T18:55:04Z",
+   "quota_day": "2026-12-26"
   },
   {
    "id": "T-pinveil-corners",

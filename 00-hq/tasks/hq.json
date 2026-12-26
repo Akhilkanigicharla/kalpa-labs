@@ -2888,7 +2888,7 @@
   "role": "sales-deal-desk",
   "checker": "exec-gatekeeper",
   "proof": "each mismatch quotes both files",
-  "updated": "2026-12-26T01:53:42Z",
+  "updated": "2026-12-26T02:22:06Z",
   "kind": "review",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",

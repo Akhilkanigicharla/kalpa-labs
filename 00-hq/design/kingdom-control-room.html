@@ -457,7 +457,7 @@ const OUTLOOK={
 
 // ---------- State ----------
 const status={}; let reports=[]; let company=null; let builds=BUILDS_SEED.map(b=>({...b}));
-let db=null, canWrite=true, live=false, readiness=null;
+let db=null, canWrite=true, live=false, readiness=null, cmap=null;
 let tab="home", unitSel="hq", openTask=null;
 const STATES=new Set(["todo","doing","done"]);
 const stateOf=id=>STATES.has(status[id])?status[id]:"todo";
@@ -825,7 +825,28 @@ function viewAgents(){
     <p><b>You (CEO)</b> → <b style="color:var(${u.color})">${esc(u.name)} GM</b> (Claude) → 7 department agents. Budget: ${u.tokens}% of the daily Claude usage.</p>
     <div class="deptgrid">${DEPT_ORDER.map(d=>{const D=DEPTS[d],n=TASKS.filter(t=>t.u===unitSel&&t.d===d).length;return `<div class="card"><span class="eyebrow">${esc(D.name)}</span><h3>${esc(D.role)}</h3><p class="muted small">${esc(D.mandate)}</p><div class="chips"><span class="chip">${n} task${n===1?"":"s"}</span><span class="chip">${Math.round(u.tokens*D.share)/100}% budget</span></div></div>`;}).join("")}</div>
     <p class="note">Agents are roles Claude takes on when you chat or when a scheduled task runs. They never sign up, pay, sign or talk to customers as you, and never see your passwords.</p>
-  </section>${orgView()}`;
+  </section>${orgView()}${mapView()}`;
+}
+
+// ---------- Company map (25 Dec 2026): every role's job, checks, reviewer and last job, from the "map" collection's
+// "today" doc (00-hq/status/company-map.json, built daily by 00-hq/tools/company_map.py). Added below the Agent org;
+// nothing above is changed. Idle = no job in 14 days.
+const MAP_STATE={working:["open work","--ok"],active:["active","--accent"],idle:["idle 14+ days","--muted"]};
+function mapView(){
+  if(!cmap||!Array.isArray(cmap.roles))return "";
+  const n=k=>cmap.roles.filter(r=>r.state===k).length;
+  const tile=k=>`<div class="card" style="text-align:center"><b style="font-size:22px;color:var(${MAP_STATE[k][1]})">${n(k)}</b><p class="muted small">${MAP_STATE[k][0]}</p></div>`;
+  const role=r=>`<details class="orgagent"><summary><b>${esc(r.name)}</b> <span class="chip" style="color:var(${(MAP_STATE[r.state]||MAP_STATE.idle)[1]})">${esc((MAP_STATE[r.state]||MAP_STATE.idle)[0])}</span></summary>
+    <p class="small">${esc(r.responsible_for||"")}</p>
+    ${(r.must_check||[]).length?`<p class="muted small">Must check: ${esc(r.must_check.slice(0,3).join("; "))}</p>`:""}
+    <p class="muted small">Checked by ${esc(r.checked_by||"its department gate")} · ${r.jobs_14d||0} job${r.jobs_14d===1?"":"s"} in 14 days</p>
+    <p class="muted small">${r.last_job?`Last job, ${esc(r.last_job.date)}: ${esc(r.last_job.title)} (${esc(r.last_job.result)})`:"Last job: none on record"}</p></details>`;
+  const depts=(cmap.departments||[]).map(d=>{const rs=cmap.roles.filter(r=>r.dept===d.id);if(!rs.length)return "";
+    return `<details class="orggroup"><summary><b>${esc(d.name)}</b> <span class="muted small">${d.roles} roles · ${d.working} open work · ${d.active} active · ${d.idle} idle</span></summary><div class="stack" style="gap:6px;margin-top:8px">${rs.map(role).join("")}</div></details>`;}).join("");
+  return `<section class="panel stack"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>Company map</h2><span class="muted small">built ${esc(String(cmap.built||"").slice(0,10))} from repo files, no model</span></div>
+  <div class="deptgrid">${tile("working")}${tile("active")}${tile("idle")}</div>
+  <p class="muted small">Tap a department, then a role, to see what it is responsible for, what it must check, who checks it and its last job. Ask the brain on Telegram with /agent and a job name.</p>
+  <div class="stack" style="gap:8px">${depts}</div></section>`;
 }
 
 // ---------- Plan ----------
@@ -870,6 +891,7 @@ render();setLive();
     db.collection("builds").onSnapshot(snap=>{const m=new Map(builds.map(b=>[b.id,b]));snap.docs.filter(d=>d.exists).forEach(d=>{const v=d.data()||{};if(v.u&&v.t)m.set(d.id,{id:d.id,u:normUnit(v.u),t:String(v.t),done:!!v.done,at:v.at||null,proof:v.proof||null});});builds=[...m.values()];render();},()=>{});
     db.collection("reports").onSnapshot(snap=>{reports=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,data:d.data()||{}})).sort((a,b)=>a.id<b.id?1:-1).slice(0,14);render();},()=>{});
     db.collection("launch").onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==="readiness");readiness=d&&d.exists?d.data():null;if(tab==="home")render();},()=>{});
+    db.collection("map").onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==="today");cmap=d&&d.exists?d.data():null;if(tab==="agents")render();},()=>{});
     db.collection("company").onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==="profile");company=d?d.data():null;if(tab==="plan")render();},()=>{});
   }catch(e){setLive();}
 })();

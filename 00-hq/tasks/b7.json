@@ -1204,7 +1204,7 @@
   ],
   "created": "2026-12-27T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-26T21:55:41Z",
+  "updated": "2026-12-26T22:21:14Z",
   "kind": "review",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1218,7 +1218,8 @@
    "usefulness": 3,
    "complete": 2,
    "rules": 5
-  }
+  },
+  "last_error": "no model answered"
  },
  {
   "id": "R-b7-security-20261227",

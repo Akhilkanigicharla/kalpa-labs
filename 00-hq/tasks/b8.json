@@ -735,8 +735,18 @@
   "role": "sales-partnerships",
   "checker": "sales-deal-desk",
   "proof": "one page with no invented commission",
-  "updated": "2026-12-26T12:45:21Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T12:54:08Z",
+  "kind": "advice",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
+   "add 'Sources:' with the repo files (in `backticks`) your numbers came from"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from",
+  "draft_prev": "**Partner Note: Kalpa Labs Visual Tools**\n\n**The Partnership**\nHelp your audience study better or create faster. You earn a commission on every successful referral.\nCommission: [To be decided by Akhil]\n\n**For Exam Teachers (TGPSC, SSC, UPSC, etc.)**\n*Use Case: Visualising history, geography, and current affairs for students.*\n\n**What you may say:**\n- \"Visualise history and geography with animated maps.\"\n- \"Use Map Story to make your study notes more engaging.\"\n- \"Exam kits are coming soon to help with TGPSC and SSC prep.\"\n- \"Get animated maps in English, Telugu, or Hindi.\"\n\n**What you may NOT say:**\n- \"It is a free tool.\"\n- \"It guarantees exam success.\"\n- \"It turns your photos into maps.\"\n- \"It is a free Claude plan.\"\n\n**For Video Editors & Content Creators**\n*Use Case: Fast-tracking map animations for Reels and YouTube.*\n\n**What you may say:**\n- \"Use the Map Story skill for Claude to make map animations.\"\n- \"Get custom map videos made for you in under 24 hours.\"\n- \"Perfect for history or travel-themed Reels and YouTube videos.\"\n- \"Made-for-you videos need no Claude plan.\"\n\n**What you may NOT say:**\n- \"It is a free tool.\"\n- \"It traces your route from your photos.\"\n- \"It turns your photos into maps.\"\n- \"It is a free Claude plan.\"\n\n**The Rules**\n- **The Skill:** Every post about the Map Story skill must state it requires a paid Claude plan with code execution turned on.\n- **The Video:** Made-for-you videos do not need a Claude plan.\n- **Location:** For India, payments are live via UPI or card. For anyone outside India, say \"opens soon.\"\n- **Refunds:** Made-for-you videos get a full refund if not delivered within 24 hours.\n\nLet's build something visual.",
+  "best_rank": -2
  },
  {
   "id": "W-first-rnd-experiment",
@@ -753,7 +763,9 @@
   "created": "2026-12-25T12:37:28+00:00",
   "role": "rnd-experiment",
   "checker": "rnd-gate",
-  "proof": "a test card with the pass mark set first"
+  "proof": "a test card with the pass mark set first",
+  "updated": "2026-12-26T12:54:53Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-eng-performance",

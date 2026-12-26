@@ -586,8 +586,20 @@
   "role": "design-ux-research",
   "checker": "design-critic",
   "proof": "eight rows, each answered with a quote or marked missing",
-  "updated": "2026-12-26T05:26:16Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T05:53:23Z",
+  "kind": "mkt_research",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add line‑range citations for every quoted answer (e.g., “No. Your payment company sends the receipt.” – 00-hq/site/map-story/index.html#L120‑L122).\n- Include a design‑critique section that lists any rejected screens lacking states, contrast, or tap feedback, as required for the Design role.\n- Mark the “Have others used this?” entry as UNVERIFIED (no proof in repo) and note the need for future customer testimonials.\n- Ensure the top friction points are explicitly numbered/ranked (already done) and keep the list to ≤5 items.\n- Verify no “buy now” or sales language beyond the ₹299 price; keep wording neutral.",
+  "draft_prev": "Buyers hesitate. They want certainty before the ₹299 leaves their wallet. The friction points rank high.\n\n**Top Friction Points**\n1. Claude Plan requirement\n2. Lack of paid user proof\n3. International payment limits\n\n**Doubt Analysis**\n\n| Doubt | Page Answer (Quote) | Status |\n| :--- | :--- | :--- |\n| Do I need a paid Claude plan? | \"The two skills need a paid Claude plan with code execution turned on\" | Answered |\n| Will you collect my personal data? | \"No. Your payment company sends the receipt.\" | Answered |\n| Does it support my language? | \"...in English, Telugu or Hindi.\" | Answered |\n| Is this an official Anthropic tool? | \"Kalpa Labs is not linked to or endorsed by Anthropic.\" | Answered |\n| Can I get a refund? | \"full refund if asked within 7 days of paying and it doesn't work as described\" | Answered |\n| Can I pay from outside India? | \"opens soon\" | Answered |\n| How do I find my order link? | \"Your order page link is your way back\" | Answered |\n| Have others used this? | MISSING | MISSING |\n\n*Note: Paid customer proof remains UNVERIFIED.*\n\nSource: [00-hq/site/map-story/index.html](https://kalpalabs.dpdns.org/map-story/)\n\nThe gaps remain.",
+  "best_rank": 15
  },
  {
   "id": "W-first-sales-closer",
@@ -605,7 +617,9 @@
   "created": "2026-12-25T12:32:28+00:00",
   "role": "sales-closer",
   "checker": "sales-deal-desk",
-  "proof": "six answers, each with its file line"
+  "proof": "six answers, each with its file line",
+  "updated": "2026-12-26T05:54:08Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-mkt-social-youtube",

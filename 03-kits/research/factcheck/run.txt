@@ -1,2 +1,2 @@
-tsm1
-# 22 Dec rerun: fallbacks to OpenRouter/Groq after Gemini 429 and Groq 403
+tsm1b
+# 23 Dec: claims 120-130 of tsm1, which got no second-checker answer on 22 Dec

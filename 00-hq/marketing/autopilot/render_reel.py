@@ -8,27 +8,14 @@ Free tools only: Pillow (gradient studio cards + real product screenshots) + edg
 """
 from __future__ import annotations
 
-import argparse
-import asyncio
-import pathlib
-import re
-import shutil
-import subprocess
-import tempfile
-import textwrap
+import argparse, asyncio, pathlib, re, shutil, subprocess, tempfile, textwrap
 
-SCENE_RE = re.compile(
-    r"^SCENE\s+(\d+)\s*\((\d+)\s*-\s*(\d+)s\)\s*:\s*SAY:\s*(.*?)\s*\|\s*SHOW:\s*(.+)$",
-    re.I,
-)
+SCENE_RE = re.compile(r"^SCENE\s+(\d+)\s*\((\d+)\s*-\s*(\d+)s\)\s*:\s*SAY:\s*(.*?)\s*\|\s*SHOW:\s*(.+)$", re.I)
 CAPTION_RE = re.compile(r"^CAPTION:\s*(.+)$", re.I)
 ON_SCREEN_RE = re.compile(r'On-screen text:\s*"([^"]+)"|Text\s+"([^"]+)"', re.I)
 
 W, H = 1080, 1920
-ACCENT = (245, 158, 11)
-FG = (248, 250, 252)
-MUTED = (203, 213, 225)
-CARD_BG = (22, 30, 46)
+ACCENT, FG, MUTED, CARD_BG = (245, 158, 11), (248, 250, 252), (203, 213, 225), (22, 30, 46)
 
 PRODUCT_SHOTS = {
     "b4-tab-lifeboat": [

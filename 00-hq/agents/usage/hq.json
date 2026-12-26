@@ -2,8 +2,8 @@
  "calls": {
   "GEMINI_API_KEY|gemini-3.6-flash": 4,
   "GEMINI_API_KEY|gemini-3.8-flash": 6,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 32,
-  "GEMINI_API_KEY|gemma-4-31b-it": 36,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 33,
+  "GEMINI_API_KEY|gemma-4-31b-it": 38,
   "GROQ_API_KEY|openai/gpt-oss-120b": 8,
   "GROQ_API_KEY|openai/gpt-oss-20b": 2,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 3,

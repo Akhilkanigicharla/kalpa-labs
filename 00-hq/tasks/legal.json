@@ -2147,7 +2147,7 @@
   "owner": "Satya",
   "title": "Affiliate and deal-price check: Telugu Deals site (Sunday)",
   "details": "Follow your SOP. Check affiliate labels (L12, the Amazon Associates sentence), deal-price time stamps (L13) and disguised ads (L11).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "05-deals/site/src/pages/index.astro",
@@ -2158,8 +2158,16 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 16000,
-  "updated": "2026-12-26T19:25:51Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T19:54:10Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-claims-deals-20261227.md"
  },
  {
   "id": "L-R-b4-outreach-20261227",
@@ -2177,7 +2185,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-27T00:00:00Z",
-  "source_task": "R-b4-outreach-20261227"
+  "source_task": "R-b4-outreach-20261227",
+  "updated": "2026-12-26T19:56:55Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-W-first-rnd-experiment",

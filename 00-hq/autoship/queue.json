@@ -874,8 +874,8 @@
    "kind": "task",
    "product": "b3",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "tests failed: $ python3 03-kits/tracker-app/tests/test_corners.py\nexit 1\nF\n======================================================================\nFAIL: test_app_css_corners (__main__.TestCorners.test_app_css_corners)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/kl-build-dk43x3p8/03-kits/tracker-app/tests/test_corners.py\", line 18, in test_app_css_corners\n    self.assertNotIn('9px', val, f\"Found 9px in border-radius: {val}\")\nAssertionError: '9px' unexpectedly found in '999px' : Found 9px in border-radius: 999px\n\n---------",
    "title": "Study tracker: fewer corner styles",
    "why": "The page mixes many corner styles. One small set makes it look finished.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -892,7 +892,13 @@
     "python3 03-kits/tracker-app/tests/test_corners.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-26T20:33:00Z",
+   "pr": 393,
+   "merged_at": "2026-12-27 02:26 IST",
+   "merged_sha": "d0e98031d0042a956a1523a49e5b8f87fbf8ab39",
+   "tested_sha": "e3e5856f236d038fb86fdea071bc81b4a565c928"
   },
   {
    "id": "T-ledger-lp-type",

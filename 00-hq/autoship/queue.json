@@ -822,7 +822,7 @@
    "product": "b8",
    "priority": "P1",
    "status": "ready",
-   "why_status": "no model answered",
+   "why_status": "these checks failed: engineering, hygiene; gates: rules success, checks failure, review skipped, merge skipped (run 51921488397)",
    "title": "PinVeil: small print in short, even lines",
    "why": "The small print under the start button runs to 87 characters a line; 45 to 75 is easy to read.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -840,8 +840,9 @@
    ],
    "created": "2026-12-25T09:33:17Z",
    "tries": 0,
-   "coder_model": null,
-   "last_try": "2026-12-26T06:34:21Z"
+   "coder_model": "glm-4.7-flash",
+   "last_try": "2026-12-26T08:27:13Z",
+   "parked": ""
   },
   {
    "id": "T-pinveil-corners",

@@ -639,7 +639,7 @@
   "owner": "Kavi",
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
   "details": "For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only. read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md proof: three plans that use only existing demos checked by: mkt-gate target: marketing; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft marks two demos as UNVERIFIED, so it lacks concrete details for all three existing demos.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/map-story/index.html",
    "00-hq/marketing/launch/map-story-facts.md"
@@ -648,10 +648,10 @@
   "role": "mkt-social-youtube",
   "checker": "mkt-gate",
   "proof": "three plans that use only existing demos",
-  "updated": "2026-12-26T08:54:31Z",
+  "updated": "2026-12-26T09:23:49Z",
   "kind": "mkt_reel",
   "model": "gemini-4-hydrogen",
-  "vmodel": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -659,8 +659,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-mkt-social-youtube.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "W-first-mkt-social-reddit",
@@ -677,7 +676,9 @@
   "created": "2026-12-25T12:34:28+00:00",
   "role": "mkt-social-reddit",
   "checker": "mkt-gate",
-  "proof": "every place carries its rule from the file"
+  "proof": "every place carries its rule from the file",
+  "updated": "2026-12-26T09:25:57Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-sales-lead-research",

@@ -76,8 +76,11 @@ def parse_reel(text: str) -> tuple[list[dict], str]:
     return scenes, caption
 
 
-def pick_shot(script_path: pathlib.Path, idx: int, root: pathlib.Path) -> pathlib.Path | None:
-    """Pick a matching product screenshot for this script and scene index."""
+def pick_shot(script_path: pathlib.Path, idx: int, root: pathlib.Path, show: str = "") -> pathlib.Path | None:
+    """Pick an explicit screenshot path from SHOW if present, else match by product slug."""
+    m = re.search(r"((?:03-kits|04-extensions|00-hq|08-microapps)/[^\s\"']+\.(?:png|jpg|jpeg))", show, re.I)
+    if m and (root / m.group(1)).exists():
+        return root / m.group(1)
     name = script_path.name.lower()
     for key, rels in PRODUCT_SHOTS.items():
         if key in name:
@@ -210,7 +213,7 @@ def build_video(script_path: pathlib.Path, out_mp4: pathlib.Path, use_tts: bool 
             png = td / f"s{idx:02d}.png"
             mp3 = td / f"s{idx:02d}.mp3"
             clip = td / f"s{idx:02d}.mp4"
-            render_card(sc, idx, len(scenes), png, shot_path=pick_shot(script_path, idx, root))
+            render_card(sc, idx, len(scenes), png, shot_path=pick_shot(script_path, idx, root, sc["show"]))
             audio = synth_audio(sc["say"], mp3, voice, use_tts)
             dur = max(float(sc["dur"]), _probe_duration(audio) + 0.4) if audio else float(sc["dur"])
             frames = max(60, int(dur * 30))

@@ -959,7 +959,7 @@
   "owner": "Kavi",
   "title": "SearchMyAIChats: five help answers for new users",
   "details": "Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "status": "done",
   "read": [
    "04-extensions/chat-vault/PLAN.md",
    "04-extensions/chat-vault/HANDOVER.md"
@@ -978,7 +978,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-chats-help-pages.md"
+  "output": "00-hq/knowledge/W-chats-help-pages.md",
+  "reviewed": "2026-12-26T00:58:28Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): Draft follows all guidelines, uses only the referenced file, stays under 80 words, and contains no invented prices, customers, results, or dates.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-eng-integration",

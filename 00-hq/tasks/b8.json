@@ -479,7 +479,7 @@
   "owner": "Kavi",
   "title": "Kalpa QR: five help answers for a shop",
   "details": "Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft includes unverified claims not supported by the repository files.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "08-microapps/qr/README.md",
    "08-microapps/qr/llms.txt"
@@ -500,7 +500,10 @@
   },
   "output": "00-hq/knowledge/W-qr-help-pages.md",
   "editor_fix": 1,
-  "tries": 2
+  "tries": 2,
+  "reviewed": "2026-12-26T00:58:28Z",
+  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): It is useful but contains unverified claims and promises such as “opens soon,” “only login method,” and “7 days” that are not supported by the repository files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-qa-exploratory",

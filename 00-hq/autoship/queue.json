@@ -308,8 +308,8 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "these checks failed: hygiene, engineering; gates: rules success, checks failure, review skipped, merge skipped (run 51867468255)",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 51868881176)",
    "title": "Tab Lifeboat: the phone or a zoomed screen no longer jumps when you type",
    "why": "Search, save name and snooze use 13 to 14 px text. Under 16 px a phone zooms the whole page the moment you tap the field.",
    "evidence": "open work list",
@@ -327,9 +327,9 @@
     "python3 04-extensions/src/tests/test_field_size.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 1,
-   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
-   "last_try": "2026-12-26T00:46:15Z",
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-26T01:23:58Z",
    "quota_day": "2026-12-25",
    "parked": ""
   },

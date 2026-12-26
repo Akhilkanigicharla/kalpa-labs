@@ -554,7 +554,7 @@
   "role": "qa-usability",
   "checker": "qa-regression-gate",
   "proof": "old line and new line side by side",
-  "updated": "2026-12-26T04:23:01Z",
+  "updated": "2026-12-26T04:52:46Z",
   "kind": "review",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",

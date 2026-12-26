@@ -7683,7 +7683,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-26T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "reel",
@@ -7700,17 +7700,15 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md"
   ],
-  "updated": "2026-12-26T08:37:19Z",
-  "model": "gemini-4-hydrogen",
+  "updated": "2026-12-26T08:58:17Z",
+  "model": "gemini-3.6-flash",
   "vmodel": "gate",
   "role": "content-video",
   "lint_last": [
    "needs numbered steps (1. 2. 3.)"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)",
-  "draft_prev": "SCENE 1 (0-3s): SAY: Browser crashed and wiped your open tabs? Recover them instantly. | SHOW: On-screen text: \"Crash wiped your tabs?\" 04-extensions/store/screenshot-1-save-dark.png\nSCENE 2 (3-10s): SAY: 1. Tab Lifeboat auto-saves every tab and group every five minutes. | SHOW: On-screen text: \"1. Auto-saved every 5 mins\" 04-extensions/store/screenshot-2-proof-dark.png\nSCENE 3 (10-18s): SAY: 2. Restore your entire window in one click without touching your memory. | SHOW: On-screen text: \"2. One-click restore\" 04-extensions/store/screenshot-3-import-dark.png\nSCENE 4 (18-25s): SAY: 3. Keep your data on your computer with zero accounts needed. | SHOW: On-screen text: \"3. Zero accounts needed\" 04-extensions/store/screenshot-5-private-dark.png\nSCENE 5 (25-35s): SAY: Get Tab Lifeboat today at https://kalpalabs.dpdns.org/tab-lifeboat/ | SHOW: On-screen text: \"Get Tab Lifeboat free\" 04-extensions/store/promo-small-440x280.png\n\nCAPTION: Never lose your browser tabs again. Tab Lifeboat auto-saves every tab and tab group on your own computer so a crash or update cannot wipe them. Install the free extension today: https://kalpalabs.dpdns.org/tab-lifeboat/",
-  "best_rank": -1
+  "tries": 3,
+  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-image-r2",
@@ -7737,7 +7735,9 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-copy-r2.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/brands/b4.json"
-  ]
+  ],
+  "updated": "2026-12-26T08:59:02Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-telugu-r2",

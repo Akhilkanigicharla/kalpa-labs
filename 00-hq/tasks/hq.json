@@ -3147,5 +3147,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Three ready messages: we know, we are fixing it, it is fixed. Drafts only.; read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md; proof: three messages under 60 words each; checked by: cs-gate; target: quality; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:39+00:00"
+ },
+ {
+  "id": "OW-first-design-motion",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Motion and interaction designer (Design): Which taps still give no feedback",
+  "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-26T02:47:44+00:00"
  }
 ]

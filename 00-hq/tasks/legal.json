@@ -2186,8 +2186,16 @@
   "status": "todo",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "R-b4-outreach-20261227",
-  "updated": "2026-12-26T21:22:43Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T21:53:09Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
+  "draft_prev": "Scope: R-b4-outreach-20261227.md · Outreach drafts for Tab Lifeboat (first-10-customers plan)\nFindings:\nNone\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+  "best_rank": -1
  },
  {
   "id": "L-W-first-rnd-experiment",
@@ -2205,7 +2213,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-27T00:00:00Z",
-  "source_task": "W-first-rnd-experiment"
+  "source_task": "W-first-rnd-experiment",
+  "updated": "2026-12-26T21:55:55Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-R-b4-store-listing-20261226",

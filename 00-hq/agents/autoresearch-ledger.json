@@ -3951,7 +3951,7 @@
   {
    "id": "AR044",
    "agent": "Vani",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
@@ -4031,7 +4031,12 @@
      false
     ]
    },
-   "started": "2026-12-23T23:28:57Z"
+   "started": "2026-12-23T23:28:57Z",
+   "decided": "2026-12-26T14:55:34Z",
+   "result": {
+    "rate": 0.6,
+    "n": 5
+   }
   },
   {
    "id": "AR045",
@@ -4669,6 +4674,15 @@
    "rate": 0.4,
    "n": 5,
    "baseline": 0.7
+  },
+  {
+   "at": "2026-12-26T14:55:34Z",
+   "event": "reverted",
+   "id": "AR044",
+   "agent": "Vani",
+   "rate": 0.6,
+   "n": 5,
+   "baseline": 0.9
   }
  ],
  "floor_since": {}

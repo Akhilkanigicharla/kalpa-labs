@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T14:27:28Z",
+ "at": "2026-12-26T14:55:34Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -510,7 +510,7 @@
    "role": "content-voice",
    "dept": "content",
    "stars": 4.5,
-   "n": 18,
+   "n": 19,
    "rejected": 0
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T14:27:28Z",
+ "updated": "2026-12-26T14:55:34Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -891,7 +891,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.48,
+   "score": 3.49,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -1620,11 +1620,11 @@
   "content-voice": {
    "name": "Voice and narration",
    "dept": "content",
-   "tasks": 18,
-   "good": 18,
+   "tasks": 19,
+   "good": 19,
    "stars": 4.5,
-   "score": 4.37,
-   "rank_score": 0.8241,
+   "score": 4.4,
+   "rank_score": 0.8318,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2255,7 +2255,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.607,
+ "company_mean": 0.608,
  "dept_mean": {
   "exec": 0.511,
   "product": 0.408,
@@ -2264,7 +2264,7 @@
   "quality": 0.429,
   "security": 0.395,
   "design": 0.898,
-  "content": 0.661,
+  "content": 0.662,
   "marketing": 0.612,
   "sales": 0.612,
   "customer": 0.516,

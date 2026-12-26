@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-22T04:20 | marketing | handoff | M-tips-b8-2026w52-copy-r2 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-22T08:02 | marketing | request | M-tips-b8-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-22T14:07 | marketing | result | M-b8-map-story-launch | autopilot | legal clear; 3 posts sent to the approval queue |
 | 2026-12-22T14:07 | marketing | request | M-b8-pinveil-launch-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-25T14:53 | marketing | handoff | M-b4-tab-lifeboat-2026w52-outreach | Doot | Kavi -> Doot |
 | 2026-12-26T02:54 | marketing | handoff | M-b4-tab-lifeboat-2026w52-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-26T05:54 | marketing | handoff | M-b4-tab-lifeboat-2026w52-copy-r2 | Kavi | queue checks back to Kavi before legal |
+| 2026-12-26T19:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |

@@ -7065,9 +7065,20 @@
   "owner": "Kavi",
   "title": "Map Story FAQ draft: five questions a buyer asks, answered only from the Map Story page",
   "details": "draft five questions and answers using only 00-hq/site/map-story/index.html",
-  "status": "todo",
+  "status": "review",
   "read": [],
-  "created": "2026-12-24T22:37:57+00:00"
+  "created": "2026-12-24T22:37:57+00:00",
+  "updated": "2026-12-26T19:55:08Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-map-story-faq.md"
  },
  {
   "id": "M-b3-tracker-2026w52-backcheck",
@@ -7092,7 +7103,9 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-telugu.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-hindi.md"
-  ]
+  ],
+  "updated": "2026-12-26T19:56:11Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-mapstory-buyer-page",
@@ -7937,5 +7950,171 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-backcheck-r2.md"
+ },
+ {
+  "id": "M-tips-b8-2026w52-carousel-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Chitra",
+  "playbook": "mkt-carousel",
+  "kind": "mkt_script",
+  "title": "Carousel script: M-tips-b8-2026w52",
+  "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-27T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "carousel",
+  "round": 3,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
+  ]
+ },
+ {
+  "id": "M-tips-b8-2026w52-reel-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Natya",
+  "playbook": "mkt-reel",
+  "kind": "mkt_reel",
+  "title": "Reel script: M-tips-b8-2026w52",
+  "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-27T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "reel",
+  "round": 3,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
+  ]
+ },
+ {
+  "id": "M-tips-b8-2026w52-image-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Rekha",
+  "playbook": "mkt-image",
+  "kind": "mkt_image",
+  "title": "Image prompts: M-tips-b8-2026w52",
+  "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-27T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "image",
+  "round": 3,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
+  ]
+ },
+ {
+  "id": "M-tips-b8-2026w52-telugu-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Bhasha",
+  "playbook": "mkt-bhasha",
+  "kind": "telugu",
+  "title": "Telugu versions of the 3 posts: M-tips-b8-2026w52",
+  "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-27T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "telugu",
+  "round": 3,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-brief.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-tips-b8-2026w52-hindi-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Vani",
+  "playbook": "mkt-hindi",
+  "kind": "hindi",
+  "title": "Hindi versions of the 3 posts: M-tips-b8-2026w52",
+  "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-27T00:00:00Z",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "hindi",
+  "round": 3,
+  "product": null,
+  "camp_world": "b8",
+  "topics": [
+   "Static vs dynamic QR codes: which one never stops working",
+   "Why a printed QR code can stop working",
+   "What to check before you print a QR code for your shop"
+  ],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md",
+   "00-hq/knowledge/M-tips-b8-2026w52-brief.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-b4-tab-lifeboat-2026w52-pack-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-b4-tab-lifeboat-2026w52)",
+  "output": "00-hq/knowledge/marketing/packs/M-b4-tab-lifeboat-2026w52-r2.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-b4-tab-lifeboat-2026w52",
+  "stage": "pack",
+  "round": 2,
+  "product": "b4-tab-lifeboat",
+  "camp_world": "b4",
+  "created": "2026-12-27T00:00:00Z",
+  "updated": "2026-12-27T00:00:00Z"
  }
 ]

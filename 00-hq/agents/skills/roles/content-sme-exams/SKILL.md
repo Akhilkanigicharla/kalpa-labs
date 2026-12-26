@@ -27,3 +27,8 @@ Route `long` in `00-hq/agents/runner.py` (best free model for this kind first, t
 ## Standards and references
 - `00-hq/agents/company-facts.md`
 - Company structure source: D (see `00-hq/research/company-org-2026-12-22.md`)
+
+## Free stack & open-source toolkit
+- Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
+- Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
+- Domain tools: `blader/humanizer`, `ai4bharat/indic-parler-tts`, `00-hq/tools/ffmpeg_skill.sh`, `render_reel.py`, `NotebookLM`.

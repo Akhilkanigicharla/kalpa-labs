@@ -27,3 +27,8 @@ Route `mkt_research` in `00-hq/agents/runner.py` (best free model for this kind 
 - `00-hq/agents/legal/CHECKLIST.md`
 - `00-hq/research/legal-india-2026-12-13.md`
 - Company structure source: GL (see `00-hq/research/company-org-2026-12-22.md`)
+
+## Free stack & open-source toolkit
+- Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
+- Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
+- Domain tools: `00-hq/marketing/autopilot/autopilot.py` (lead cards), `PostHog/posthog` funnel patterns, `livekit/agents` / `pipecat` patterns.

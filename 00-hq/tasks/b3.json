@@ -4486,7 +4486,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-26T19:21:06Z",
+  "updated": "2026-12-26T19:51:20Z",
   "last_error": "no model answered"
  },
  {

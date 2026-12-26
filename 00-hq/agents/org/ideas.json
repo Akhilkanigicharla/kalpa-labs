@@ -3555,6 +3555,38 @@
    "rice": 0.0,
    "id": "IDEA0222",
    "at": "2026-12-26T04:23:50Z"
+  },
+  {
+   "title": "Exam‑Kit AI Question‑Generator API",
+   "kind": "api",
+   "why": "LLM/ML engineers have 66 tasks (33 good) indicating capacity to build a reliable generative‑AI service. Packaging the model as a paid API lets schools and ed‑tech platforms generate custom exam questions on‑demand, turning internal R&D into revenue and creating work for the otherwise idle engineering roles.",
+   "by": "eng-code-reviewer",
+   "reach": 800.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0223",
+   "at": "2026-12-26T04:55:47Z"
+  },
+  {
+   "title": "Kalpa Study Buddy Browser Extension",
+   "kind": "extension",
+   "why": "Only the browser‑extension engineer has 0 tasks, showing under‑utilisation. Leveraging the existing LLM model, a lightweight Chrome/Edge extension can surface AI‑generated hints, flashcards, and quick quizzes while users browse study material, increasing user stickiness and opening a subscription upsell.",
+   "by": "eng-code-reviewer",
+   "reach": 2500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 8.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0224",
+   "at": "2026-12-26T04:55:47Z"
   }
  ]
 }

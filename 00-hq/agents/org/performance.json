@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T04:23:49Z",
+ "at": "2026-12-26T04:53:46Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -455,7 +455,7 @@
    "dept": "content",
    "stars": 3.5,
    "n": 3,
-   "rejected": 2
+   "rejected": 3
   },
   {
    "agent": "Blog editor",
@@ -782,7 +782,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 59,
+   "n": 60,
    "rejected": 14
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T04:23:49Z",
+ "updated": "2026-12-26T04:53:46Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -879,7 +879,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.29,
+   "score": 3.3,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -915,7 +915,7 @@
    "tasks": 3,
    "good": 2,
    "stars": 3.5,
-   "score": 3.42,
+   "score": 3.43,
    "rank_score": 0.2077,
    "provisional": true,
    "action": "keep",
@@ -939,7 +939,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.38,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1239,7 +1239,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.38,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1489,10 +1489,10 @@
    "name": "Copywriter",
    "dept": "content",
    "tasks": 3,
-   "good": 1,
+   "good": 0,
    "stars": 3.5,
-   "score": 3.39,
-   "rank_score": 0.0615,
+   "score": 3.32,
+   "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1575,7 +1575,7 @@
    "tasks": 3,
    "good": 2,
    "stars": 3.5,
-   "score": 3.42,
+   "score": 3.43,
    "rank_score": 0.2077,
    "provisional": true,
    "action": "keep",
@@ -1827,7 +1827,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.12,
+   "score": 3.13,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.38,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1980,11 +1980,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 59,
-   "good": 41,
+   "tasks": 60,
+   "good": 42,
    "stars": 4.0,
-   "score": 3.78,
-   "rank_score": 0.5685,
+   "score": 3.8,
+   "rank_score": 0.5749,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2138,11 +2138,11 @@
   "quality": 0.433,
   "security": 0.395,
   "design": 0.899,
-  "content": 0.663,
+  "content": 0.662,
   "marketing": 0.603,
   "sales": 0.628,
   "customer": 0.456,
   "finance": 0.5,
-  "legal": 0.687
+  "legal": 0.692
  }
 }

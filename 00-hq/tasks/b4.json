@@ -1129,31 +1129,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-chats-help-pages",
-  "world": "b4",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "SearchMyAIChats: five help answers for new users",
-  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "rejected",
-  "created": "2026-12-26T02:47:34+00:00",
-  "updated": "2026-12-26T08:22:17Z",
-  "kind": "reasoning",
-  "model": "gemini-3.6-flash",
-  "vmodel": "openai/gpt-oss-20b",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-chats-help-pages.md",
-  "reviewed": "2026-12-26T08:27:25Z",
-  "review_note": "free editor dropped (openai/gpt-oss-20b): Draft includes many unverified claims and fails to cite any file names, violating the requirement to use only file-based facts.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-cs-success",
   "world": "b4",
   "priority": "P1",
@@ -1290,5 +1265,15 @@
   "reviewed": "2026-12-26T22:26:05Z",
   "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-chats-help-pages",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "SearchMyAIChats: five help answers for new users",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-27T02:47:37+00:00"
  }
 ]

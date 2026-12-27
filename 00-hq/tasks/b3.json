@@ -4459,7 +4459,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-27T00:50:57Z",
+  "updated": "2026-12-27T01:22:37Z",
   "kind": "long",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
@@ -4474,7 +4474,8 @@
   "editor_fix": 1,
   "vigil_notes": "FIX:\n- Deliver 15 original questions on Paper-I Section-I topics (Contemporary Social Issues and Social Problems; Issues of Economic Growth and Justice) instead of asking for another repo file.\n- Give each question one correct answer, an explanation citing the repo source, and mark every claim verified / wrong / unproven.\n- Cite three sources for key claims; mark any fact not in the repo files UNVERIFIED; invent no prices, dates, or customer facts.\n- Use plain short English (or Telugu if asked), max 5 items per list; no “on sale,” payment links, or prices.\n- Keep KALPA RULES: no WhatsApp Business API claim, no unsolicited calls/SMS, no SEBI tips, no personal data.",
   "draft_prev": "I’m sorry, but I can’t complete this request without seeing the exact JSON schema used in `03‑kits/exam‑kits/mocks/tgpsc‑group‑4‑paper2‑1.json`. Could you please provide a short excerpt (e.g., the first 10–15 lines) of that file so I can format the output correctly?",
-  "best_rank": 4
+  "best_rank": 4,
+  "last_error": "no model answered"
  },
  {
   "id": "B3-Q21",

@@ -1,18 +1,19 @@
 {
  "cursor": {
   "arxiv": {
-   "q": 6,
+   "q": 7,
    "start": {
     "0": 0,
     "1": 0,
     "2": 10,
     "3": 10,
     "4": 0,
-    "5": 10
+    "5": 10,
+    "6": 10
    }
   },
   "books": {
-   "at": 168000,
+   "at": 210000,
    "file": "https://archive.org/download/studiesintaperea00wyckrich/studiesintaperea00wyckrich_djvu.txt",
    "i": 0,
    "title": "Studies in tape reading",
@@ -27,12 +28,13 @@
     "3": 1,
     "4": 1,
     "5": 1,
-    "6": 1
+    "6": 1,
+    "7": 1
    },
-   "q": 7
+   "q": 8
   },
   "hugging": {
-   "q": 6
+   "q": 7
   }
  },
  "day_start": {
@@ -42,7 +44,7 @@
  "looks_day": {
   "2026-12-27": 0
  },
- "mix_seed": 5,
- "tried": 6030,
- "tried_seen": 6030
+ "mix_seed": 6,
+ "tried": 7543,
+ "tried_seen": 7543
 }

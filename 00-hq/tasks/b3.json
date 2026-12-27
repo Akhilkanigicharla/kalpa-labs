@@ -4650,5 +4650,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Sir said a kit goes on sale only when it is worth more than the free tracker. List what the tracker gives, what the GATE kit adds today, and the gaps, biggest first.; read: 03-kits/gate-2027/README.md, 03-kits/README.md, 03-kits/ACCEPTANCE.md; proof: a gap list with an accept or reject line for each; checked by: product-gate; target: money; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:22+00:00"
+ },
+ {
+  "id": "OW-tracker-parent-page",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Study tracker: one page that tells a student why to open it every day",
+  "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-27T02:48:51+00:00"
  }
 ]

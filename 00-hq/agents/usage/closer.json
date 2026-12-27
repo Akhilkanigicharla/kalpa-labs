@@ -1,5 +1,6 @@
 {
  "calls": {
+  "GEMINI_API_KEY|gemma-4-31b-it": 1,
   "GROQ_API_KEY|openai/gpt-oss-120b": 13,
   "GROQ_API_KEY|openai/gpt-oss-20b": 16,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 2,
@@ -10,6 +11,11 @@
  "spent": [],
  "spent_models": {},
  "tokens": {
+  "GEMINI_API_KEY|gemma-4-31b-it": [
+   1183,
+   36,
+   0
+  ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [
    16780,
    3683,

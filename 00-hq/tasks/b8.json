@@ -859,8 +859,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Billing and refunds (Finance): What must match when the first real sale arrives",
-  "details": "List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch. read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json proof: five rows, each naming its file checked by: fin-auditor target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch. read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json proof: five rows, each naming its file checked by: fin-auditor target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The agent invented the price (299) and the year (2026), violating the rule against inventing prices and dates.",
+  "status": "todo",
   "read": [
    "00-hq/tools/sales_ledger.mjs",
    "00-hq/revenue/README.md",
@@ -870,7 +870,7 @@
   "role": "fin-billing",
   "checker": "fin-auditor",
   "proof": "five rows, each naming its file",
-  "updated": "2026-12-27T12:21:23Z",
+  "updated": "2026-12-27T12:24:47Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
@@ -881,7 +881,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/W-first-fin-billing.md"
+  "output": "00-hq/knowledge/W-first-fin-billing.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-legal-compliance",

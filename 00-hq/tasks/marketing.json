@@ -8061,7 +8061,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-tips-b8-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "image",
@@ -8079,7 +8079,17 @@
    "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
    "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-27T08:57:45Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-image-r3.md"
  },
  {
   "id": "M-tips-b8-2026w52-telugu-r3",
@@ -8090,7 +8100,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-tips-b8-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "telugu",
@@ -8108,7 +8118,17 @@
    "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-27T09:03:22Z",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-telugu-r3.md"
  },
  {
   "id": "M-tips-b8-2026w52-hindi-r3",

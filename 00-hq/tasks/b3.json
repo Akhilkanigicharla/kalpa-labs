@@ -4449,7 +4449,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original tgpsc-group-1 Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for tgpsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Missing a 15th question, some entries lack verified sources and step-by-step explanations, violating the requirement for fully sourced, original content.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/exam-kits/exams/tgpsc-group-1.json",
    "03-kits/ACCEPTANCE.md",
@@ -4459,23 +4459,19 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-27T07:51:21Z",
+  "updated": "2026-12-27T08:25:47Z",
   "kind": "long",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 1,
-   "usefulness": 1,
-   "complete": 1,
-   "rules": 1
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 2,
   "output": "00-hq/knowledge/B3-Q20.md",
-  "editor_fix": 1,
-  "vigil_notes": "FIX:\n- Deliver 15 original questions on Paper-I Section-I topics (Contemporary Social Issues and Social Problems; Issues of Economic Growth and Justice) instead of asking for another repo file.\n- Give each question one correct answer, an explanation citing the repo source, and mark every claim verified / wrong / unproven.\n- Cite three sources for key claims; mark any fact not in the repo files UNVERIFIED; invent no prices, dates, or customer facts.\n- Use plain short English (or Telugu if asked), max 5 items per list; no “on sale,” payment links, or prices.\n- Keep KALPA RULES: no WhatsApp Business API claim, no unsolicited calls/SMS, no SEBI tips, no personal data.",
-  "draft_prev": "I’m sorry, but I can’t complete this request without seeing the exact JSON schema used in `03‑kits/exam‑kits/mocks/tgpsc‑group‑4‑paper2‑1.json`. Could you please provide a short excerpt (e.g., the first 10–15 lines) of that file so I can format the output correctly?",
-  "best_rank": 4,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "B3-Q21",
@@ -4484,7 +4480,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original tgpsc-group-2 Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for tgpsc-group-2 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/tgpsc-group-2.json",
    "03-kits/ACCEPTANCE.md",
@@ -4494,20 +4490,18 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-27T00:53:02Z",
+  "updated": "2026-12-27T08:29:10Z",
   "kind": "long",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "gemini-3.6-flash",
+  "vmodel": "@cf/openai/gpt-oss-20b",
   "scores": {
-   "accuracy": 2,
+   "accuracy": 1,
    "usefulness": 2,
-   "complete": 2,
-   "rules": 2
+   "complete": 1,
+   "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- JSON is truncated at Q15 (“proficient ___ multip…”); finish all 15 questions and close the file validly.\n- Mark every fact not in the repo files as UNVERIFIED using “verified / wrong / unproven” (not boolean); do not state invented dates (e.g., 9‑10 Sep 2023, 28 Jul 2014, 1193, 2006) as fact.\n- Each explanation must cite a source; key claims need three sources.\n- Keep exactly one correct answer per question and map each to the Paper I syllabus topic.",
-  "draft_prev": "```json\n{\n  \"exam\": \"TGPSC Group 2 – Paper I: General Studies & General Abilities\",\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"question\": \"Which of the following districts of Telangana was declared a ‘Heritage District’ by the State Government in 2022?\",\n      \"options\": [\n        \"A. Warangal\",\n        \"B. Nizamabad\",\n        \"C. Mahbubnagar\",\n        \"D. Karimnagar\"\n      ],\n      \"answer\": \"A\",\n      \"explanation\": \"Warangal district was officially declared a Heritage District in 2022 to promote its historic monuments and cultural sites.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 7. Society, Culture, Heritage, Arts and Literature of Telangana.\",\n      \"syllabus_line\": \"7. Society, Culture, Heritage, Arts and Literature of Telangana.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 2,\n      \"question\": \"The ‘Indus Waters Treaty’ signed in 1960 primarily concerns the sharing of water from which river?\",\n      \"options\": [\n        \"A. Ganga\",\n        \"B. Brahmaputra\",\n        \"C. Indus\",\n        \"D. Yamuna\"\n      ],\n      \"answer\": \"C\",\n      \"explanation\": \"The Indus Waters Treaty (1960) is a bilateral agreement between India and Pakistan for the allocation of the Indus River and its tributaries.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 2. International Relations and Events.\",\n      \"syllabus_line\": \"2. International Relations and Events.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 3,\n      \"question\": \"India’s first successful launch of a satellite using its own launch vehicle (SLV‑3) took place in which year?\",\n      \"options\": [\n        \"A. 1975\",\n        \"B. 1980\",\n        \"C. 1985\",\n        \"D. 1990\"\n      ],\n      \"answer\": \"B\",\n      \"explanation\": \"SLV‑3 successfully placed the Rohini satellite in orbit on 18 July 1980, marking India’s first indigenous launch capability.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 3. General Science; India’s Achievements in Science and Technology.\",\n      \"syllabus_line\": \"3. General Science; India’s Achievements in Science and Technology.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 4,\n      \"question\": \"Which of the following is a major cause of air pollution in the Deccan Plateau region?\",\n      \"options\": [\n        \"A. Coal‑based thermal power plants\",\n        \"B. Large‑scale rice paddy cultivation\",\n        \"C. Open‑burning of agricultural residue\",\n        \"D. Offshore oil drilling\"\n      ],\n      \"answer\": \"C\",\n      \"explanation\": \"Open‑burning of agricultural residue releases large amounts of particulate matter, a key contributor to air‑quality deterioration in the Deccan Plateau.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 4. Environmental Issues; Disaster Management – Prevention and Mitigation Strategies.\",\n      \"syllabus_line\": \"4. Environmental Issues; Disaster Management - Prevention and Mitigation Strategies.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 5,\n      \"question\": \"Which river is NOT a tributary of the Godavari in Telangana?\",\n      \"options\": [\n        \"A. Manjira\",\n        \"B. Krishna\",\n        \"C. Kinnerasani\",\n        \"D. Musi\"\n      ],\n      \"answer\": \"B\",\n      \"explanation\": \"The Krishna River flows west of Telangana and does not join the Godavari; the other three are tributaries of the Godavari within the state.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 5. World Geography, Indian Geography and Geography of Telangana State.\",\n      \"syllabus_line\": \"5. World Geography, Indian Geography and Geography of Telangana State.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 6,\n      \"question\": \"The Gupta period is renowned for advancements in which of the following fields?\",\n      \"options\": [\n        \"A. Maritime navigation\",\n        \"B. Metallurgy and iron‑working\",\n        \"C. Mathematics and astronomy\",\n        \"D. Gunpowder technology\"\n      ],\n      \"answer\": \"C\",\n      \"explanation\": \"Gupta era scholars made seminal contributions to mathematics (e.g., concept of zero) and astronomy (e.g., Aryabhata’s works).  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 6. History and Cultural Heritage of India.\",\n      \"syllabus_line\": \"6. History and Cultural Heritage of India.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 7,\n      \"question\": \"Which festival is celebrated as the ‘Bathukamma’ in Telangana?\",\n      \"options\": [\n        \"A. A harvest festival of flowers\",\n        \"B. A festival of lights\",\n        \"C. A kite‑flying festival\",\n        \"D. A water‑sacred festival\"\n      ],\n      \"answer\": \"A\",\n      \"explanation\": \"Bathukamma is a floral festival unique to Telangana, celebrated by women arranging flower stacks.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 7. Society, Culture, Heritage, Arts and Literature of Telangana.\",\n      \"syllabus_line\": \"7. Society, Culture, Heritage, Arts and Literature of Telangana.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 8,\n      \"question\": \"The ‘Mission Kakatiya’ launched by the Telangana Government primarily aims to:\",\n      \"options\": [\n        \"A. Promote tourism in historic sites\",\n        \"B. Renovate and restore minor irrigation tanks\",\n        \"C. Provide free education to tribal children\",\n        \"D. Set up IT parks in rural areas\"\n      ],\n      \"answer\": \"B\",\n      \"explanation\": \"Mission Kakatiya focuses on desilting, repairing and strengthening minor irrigation tanks to boost agriculture.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 8. Policies of Telangana State.\",\n      \"syllabus_line\": \"8. Policies of Telangana State.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 9,\n      \"question\": \"The Right to Education (RTE) Act, 2009, primarily addresses which social issue?\",\n      \"options\": [\n        \"A. Gender discrimination in workplaces\",\n        \"B. Access to free and compulsory education for children aged 6‑14\",\n        \"C. Land rights of tribal communities\",\n        \"D. Reservation in higher education\"\n      ],\n      \"answer\": \"B\",\n      \"explanation\": \"The RTE Act guarantees free and compulsory education for all children between 6 and 14 years, aiming to reduce educational exclusion.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 9. Social Exclusion, Rights Issues and Inclusive Policies.\",\n      \"syllabus_line\": \"9. Social Exclusion, Rights Issues and Inclusive Policies.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 10,\n      \"question\": \"If the average of five numbers is 48 and one of the numbers is 60, what is the sum of the remaining four numbers?\",\n      \"options\": [\n        \"A. 132\",\n        \"B. 144\",\n        \"C. 156\",\n        \"D. 168\"\n      ],\n      \"answer\": \"C\",\n      \"explanation\": \"Total sum = 5 × 48 = 240. Subtract the known number: 240 – 60 = 180. The sum of the remaining four numbers is 180.  \\nSource: 03‑kits/exam‑kits/exams/tgpsc-group-2.json – syllabus line 10. Logical Reasoning; Analytical Ability and Data Interpretation.\",\n      \"syllabus_line\": \"10. Logical Reasoning; Analytical Ability and Data Interpretation.\",\n      \"verified\": false,\n      \"sources\": [\"03-kits/exam-kits/exams/tgpsc-group-2.json\"]\n    },\n    {\n      \"id\": 11,\n      \"question\": \"Choose the correctly punctuated sentence:\",\n      \"options\": [\n        \"A. The committee, which was formed last year ",
-  "best_rank": 9
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Add 3 new original questions (IDs 13‑15) to reach the required 15 questions.  \n- Complete the unfinished question (ID 12) with a full question, options, correct answer, explanation, and sources.  \n- Change every `verification_status` from “verified” to “UNVERIFIED” (or remove it) because none of the factual claims are present in the repo file.  \n- Keep only the repo file as a source for syllabus topics; mark all other external URLs as UNVERIFIED.  \n- Ensure each question explicitly references a syllabus topic listed in `03-kits/exam-kits/exams/tgpsc-group-2.json`."
  },
  {
   "id": "B3-Q22",

@@ -4267,6 +4267,22 @@
    "rice": 0.0,
    "id": "IDEA0266",
    "at": "2026-12-27T06:58:23Z"
+  },
+  {
+   "title": "Automated Regression Test Kit for Small Apps",
+   "kind": "kit",
+   "why": "Leveraging the high task volume in regression testing to create a sellable, standardized 'Regression Test Kit' for small apps. This turns a high-effort internal process into a product, addressing the 'earn more money' goal by selling a reliable QA solution to other small app developers who lack dedicated test engineers.",
+   "by": "qa-regression-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0267",
+   "at": "2026-12-27T07:57:07Z"
   }
  ]
 }

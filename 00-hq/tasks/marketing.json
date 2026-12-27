@@ -8284,7 +8284,7 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md"
   ],
-  "updated": "2026-12-27T16:52:25Z",
+  "updated": "2026-12-27T17:25:20Z",
   "model": "gemma-4-31b-it",
   "vmodel": "@cf/openai/gpt-oss-20b",
   "scores": {

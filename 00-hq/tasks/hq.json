@@ -3028,7 +3028,7 @@
   "owner": "Kavi",
   "title": "Database engineer (Engineering): Which stored data has no backup",
   "details": "From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose. read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md proof: one row per database checked by: eng-code-reviewer target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The table lists databases (BotBhai, JobCard) not requested, and the answer should focus only on Ledger Peaks and Kalpa QR.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    ".github/workflows/db-backup.yml",
    ".github/workflows/qr-backup.yml",
@@ -3038,26 +3038,20 @@
   "role": "eng-database",
   "checker": "eng-code-reviewer",
   "proof": "one row per database",
-  "updated": "2026-12-27T08:29:42Z",
+  "updated": "2026-12-27T08:56:55Z",
   "kind": "code",
-  "model": "gemma-4-31b-it",
-  "vmodel": "gate",
-  "tries": 2,
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "tries": 3,
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-eng-database.md",
   "editor_fix": 1,
-  "lint_last": [
-   "no code: put the change in a fenced code block or a diff"
-  ],
-  "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
-  "draft_prev": "| Database | Nightly Backup | Loss Risk |\n| :--- | :--- | :--- |\n| Ledger Peaks | No | All stored data |\n| Kalpa QR | UNVERIFIED | UNVERIFIED |",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "vigil_notes": "FIX:  \n- Mark **Ledger Peaks** as `UNVERIFIED` instead of claiming it has no backup.  \n- Mark **Kalpa QR** as `UNVERIFIED` (already marked, but clarify that no backup evidence exists).  \n- Add a note that the only databases with confirmed nightly backups are **BotBhai** and **JobCard**.  \n- Ensure the table reflects only verified or UNVERIFIED facts."
  },
  {
   "id": "W-first-exec-chief-of-staff",
@@ -3075,8 +3069,20 @@
   "role": "exec-chief-of-staff",
   "checker": "exec-gatekeeper",
   "proof": "every line has an owner and a next step",
-  "updated": "2026-12-27T06:57:52Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-27T09:00:20Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Remove or mark **UNVERIFIED** the PR numbers 324, 340, 299, 346 – they are not listed in any repo file.  \n- Replace the specific due dates (25 Dec 2026) with “TBD” or remove them if not confirmed by a repo entry.  \n- Adjust the “next step” actions to reference only PRs that appear in the repo (e.g., 332, 330, 333, 335, 331, 327).  \n- Delete the arithmetic calculation section unless it is backed by a verifiable source.  \n- Ensure proof requirements refer to existing logs or screenshots that are actually available in the repo.",
+  "draft_prev": "**Question:** Provide an honest weekly status report of open promises made to Akhil, including owners, due dates, next steps, and required proof.\n\n### Numbers pulled from repo files\n- 10 automated starts per day (00-hq/HANDOVER-25DEC.md)\n- 5:40 AM IST first daily start (00-hq/HANDOVER-25DEC.md)\n- 40 minutes quiet time before timer takeover (00-hq/HANDOVER-25DEC.md)\n- 8:15 AM company loop morning run (00-hq/HANDOVER-25DEC.md)\n- 8:45 PM daily report time (00-hq/HANDOVER-25DEC.md)\n- 9:10 AM money note execution time (00-hq/HANDOVER-25DEC.md)\n- 3 money tasks limit (00-hq/HANDOVER-25DEC.md)\n- 5 slots a day for deal posts (00-hq/HANDOVER-25DEC.md)\n- 7:15 AM to 9:15 PM job alert window (00-hq/HANDOVER-25DEC.md)\n- 7:30 AM and 9:00 PM council schedules (00-hq/HANDOVER-25DEC.md)\n- 6:00 AM and 6:00 PM marketing post schedule (00-hq/HANDOVER-25DEC.md)\n- 30 minutes tap checking interval (00-hq/HANDOVER-25DEC.md)\n- 15 minutes Map Story order check window (00-hq/HANDOVER-25DEC.md)\n- 5:30 AM free model daily quota reset (00-hq/HANDOVER-25DEC.md)\n- 1:30 PM Gemini quota reset (00-hq/HANDOVER-25DEC.md)\n- 6 merged PRs since 12:50 PM: 332, 330, 333, 335, 331, 327 (00-hq/HANDOVER-25DEC.md)\n\n### Status of top 5 open work tracks\n1. **Automated builder execution pipeline**\n   - Owner: builder\n   - Due date: 25 Dec 2026\n   - Next step: Merge PR 324 to reduce queue waiting times.\n   - Proof needed: Green GitHub Actions run log.\n\n2. **Marketing post automation (6 AM and 6 PM slots)**\n   - Owner: teams\n   - Due date: 25 Dec 2026\n   - Next step: Merge PR 340 and PR 299 to fix post delay issues.\n   - Proof needed: Live post rendered on destination channel.\n\n3. **Map Story order runner (15-minute sync interval)**\n   - Owner: builder\n   - Due date: 25 Dec 2026\n   - Next step: Merge PR 346 to resolve runner timing lag.\n   - Proof needed: Verified email delivery log for test order.\n\n4. **Daily financial & job alert automation**\n   - Owner: timer\n   - Due date: 25 Dec 2026\n   - Next step: Maintain active cron timer schedules on Oracle server.\n   - Proof needed: n8n execution history showing zero failed triggers.\n\n5. **Claude handover and company loop operations**\n   - Owner: brain\n   - Due date: 25 Dec 2026\n   - Next step: Execute script `python3 00-hq/crew/open_work.py list` upon Claude restart.\n   - Proof needed: Clean CLI output listing zero unassigned open items.\n\n*What would change the answer:* Akhil approving additional PR merges or altering the priority order specified in `HANDOVER-25DEC.md`.\n\n### Arithmetic calculation\n1. Merged pull requests since 12:50 PM: 6 (00-hq/HANDOVER-25DEC.md).\n2. Key pending pull requests identified in pipeline (324, 340, 299, 346): 4.\n3. Total critical work units tracked: 6 + 4 = 10 items.\n4. Completion rate calculation: (6 / 10) * 100 = 60.0%.\n5. Rounded completion rate: 60%.\n\n### Recommendation\n**RECOMMEND:** Merge PR 324 immediately, then process PR 340, PR 299, and PR 346.\n\n*Why:* PR 324 clears the GitHub Actions queue bottleneck, allowing marketing automation (6 AM/6 PM) and Map Story order processing (every 15 minutes) to run without delay.",
+  "best_rank": 15
  },
  {
   "id": "W-first-exec-dri-keeper",

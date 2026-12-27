@@ -56,6 +56,8 @@ CREATE TABLE IF NOT EXISTS events (       -- every create, re-point and switch-o
   detail TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS events_code ON events(code_id, at);
+CREATE INDEX IF NOT EXISTS passes_account_exp ON passes(account_id, exp);
+CREATE INDEX IF NOT EXISTS reports_slug_created ON reports(slug, created_at);
 CREATE TABLE IF NOT EXISTS retired (      -- deleted short names are never handed out again, so a printed code can't be taken over
   slug TEXT PRIMARY KEY,
   at INTEGER NOT NULL

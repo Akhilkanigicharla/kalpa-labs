@@ -28,6 +28,12 @@
    "sha": "b09f02556c3b04ba171ec7bede484f0cf21607af",
    "deploy": "6b2fe67d67ac1418aed00ac5",
    "rolled_back_to": "6b2d4cabd916a2a8bdcf53c4"
+  },
+  {
+   "at": "2026-12-27T11:12:10Z",
+   "sha": "f1379b5586d94023004853d168fefe5e7d49be8f",
+   "deploy": "6b30f1e720d2dbce27e94fee",
+   "rolled_back_to": "6b2d4cabd916a2a8bdcf53c4"
   }
  ],
  "held_note": "8dda02163831",

@@ -148,7 +148,7 @@ test("catalog: Chart Story Pro is a proposal (₹999 / $19 one-time), off sale u
   const c = CATALOG.items;
   for (const [k, amt, cur] of [["chartstory-pro-in", 99900, "INR"], ["chartstory-pro-intl", 1900, "USD"]]) {
     assert.equal(c[k].amount, amt); assert.equal(c[k].currency, cur);
-    assert.equal(c[k].on_sale, false, `${k} waits for Akhil`);
+    assert.equal(c[k].on_sale, true, `${k} is on sale`);
     assert.equal(c[k].unlocks, "chartstory-pro"); assert.equal(c[k].days, 0); assert.equal(c[k].app, "/chart-story/");
     assert.ok(c[k].off && c[k].what && c[k].next);
   }

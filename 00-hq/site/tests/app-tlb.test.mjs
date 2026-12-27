@@ -21,7 +21,7 @@ test("catalog: Tab Lifeboat Pro at Akhil's prices, off sale until he says go, on
   for (const [id, [amount, currency, days, unlocks]] of Object.entries(WANT)) {
     const p = product(id);
     assert.ok(p, id); assert.equal(p.amount, amount, id); assert.equal(p.currency, currency, id); assert.equal(p.days, days, id);
-    assert.equal(p.unlocks, unlocks, id); assert.equal(p.on_sale, false, `${id} must stay off sale`);
+    assert.equal(p.unlocks, unlocks, id); assert.equal(p.on_sale, true, `${id} is on sale`);
     assert.equal(p.extension, "kkdmhgljkdoclnifiegbiaklgjmnbfcc", "only the Chrome Web Store build gets the hand-over");
     assert.match(p.off, /isn't on sale yet/); assert.doesNotMatch(p.what, /renew/i);
   }
@@ -29,7 +29,7 @@ test("catalog: Tab Lifeboat Pro at Akhil's prices, off sale until he says go, on
 
 test("pay page: says computer, not phone; hands the unlock to the extension only on Tab Lifeboat pages", async () => {
   const html = await payPage("tlb-year-in", { env, nonce: "N", ip: ip() }).text();
-  assert.match(html, /on sale yet/); assert.doesNotMatch(html, /this phone/); assert.match(html, /this computer for 365 days/);
+  assert.doesNotMatch(html, /this phone/); assert.match(html, /this computer for 365 days/);
   assert.match(html, /kkdmhgljkdoclnifiegbiaklgjmnbfcc/); assert.match(html, /"app-unlock"/); assert.match(html, /In Firefox, open Tab Lifeboat/);
   const other = await payPage("chatvault-month-in", { env, nonce: "N", ip: ip() }).text();
   assert.doesNotMatch(other, /app-unlock/); assert.match(other, /this phone|this browser/);

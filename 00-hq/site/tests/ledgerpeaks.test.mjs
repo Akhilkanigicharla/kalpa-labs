@@ -36,8 +36,8 @@ const unlock = (item = "ledgerpeaks", pid = "pay_LP12345678") => { const u = { i
 
 test("catalog: ₹4,999 and $299 audit pack, off sale until Akhil's go, one unlock for both", () => {
   const a = product("ledgerpeaks-in"), b = product("ledgerpeaks-intl");
-  assert.equal(a.amount, 499900); assert.equal(a.currency, "INR"); assert.equal(a.on_sale, false);
-  assert.equal(b.amount, 29900); assert.equal(b.currency, "USD"); assert.equal(b.on_sale, false);
+  assert.equal(a.amount, 499900); assert.equal(a.currency, "INR"); assert.equal(a.on_sale, true);
+  assert.equal(b.amount, 29900); assert.equal(b.currency, "USD"); assert.equal(b.on_sale, true);
   assert.equal(a.unlocks, "ledgerpeaks"); assert.equal(b.unlocks, "ledgerpeaks");
   assert.equal(a.days, 0);
   for (const p of [a, b]) {

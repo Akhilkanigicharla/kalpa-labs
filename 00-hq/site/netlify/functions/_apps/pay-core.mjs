@@ -535,8 +535,9 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title>${CHECKOUT_TOKENS}<style>${CHECKOUT_CSS}</style></head><body><main><h1>Not found</h1><p class="what">This checkout page does not exist.</p><a class="btn primary" href="/">Kalpa Labs home</a></main></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
-  // dd: an EU, EEA or UK buyer (Netlify geolocation) of a non-rupee offer pays through Dodo, never PayPal. gone: a paused offer (app not on the site yet): no restore box, links go home.
-  const dd = viaDodo(p, country), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
+  // dd: EU/EEA/UK buyers always use Dodo (VAT merchant of record); other international buyers also use Dodo when PayPal keys are not set.
+  const dd = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id));
+  const pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
   const gone = !p.on_sale && !!p.paused, anyLive = (ready(env) || paypalReady(env) || !!dodoKeys(env)) && !gone, back = gone ? "/" : p.app;
   const why = !p.on_sale ? `<p id="off"><b>${esc(offLine(p))}</b></p>`
     : dd ? `<p id="off"><b>Paying from the EU, EEA or UK opens soon.</b> Nothing is charged until then.</p>`

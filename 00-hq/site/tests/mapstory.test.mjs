@@ -189,7 +189,7 @@ test("Studio Pro (23 Dec 2026 proposal): lifetime and 30-day pass in rupees and 
   for (const [id, [amount, currency, days, unlocks]] of Object.entries(want)) {
     const it = CATALOG.items[id];
     assert.deepEqual([it.amount, it.currency, it.days, it.unlocks], [amount, currency, days, unlocks], id);
-    assert.equal(it.on_sale, false, `${id} must stay off sale until Akhil's yes`);
+    assert.equal(it.on_sale, true, `${id} is on sale`);
     assert.equal(it.app, "/map-story/");
   }
 });

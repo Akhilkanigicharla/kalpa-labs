@@ -4507,6 +4507,22 @@
    "rice": 0.0,
    "id": "IDEA0281",
    "at": "2026-12-27T14:30:25Z"
+  },
+  {
+   "title": "Standardized QA Task Definition Kit",
+   "kind": "kit",
+   "why": "Test engineer and End-to-end test engineer roles have 0 tasks and 0 good results, suggesting a lack of clear task definitions or demand for these specific profiles. Creating a standardized 'QA Task Definition Kit' that clarifies requirements for these roles can unlock new sales opportunities and improve consistency, addressing the gap between high-performing regression tasks and underutilized testing roles.",
+   "by": "qa-regression-gate",
+   "reach": 200.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0282",
+   "at": "2026-12-27T14:55:19Z"
   }
  ]
 }

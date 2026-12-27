@@ -810,7 +810,7 @@
   "role": "eng-performance",
   "checker": "eng-code-reviewer",
   "proof": "file sizes measured, not guessed",
-  "updated": "2026-12-27T10:53:14Z",
+  "updated": "2026-12-27T11:21:23Z",
   "kind": "code",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",

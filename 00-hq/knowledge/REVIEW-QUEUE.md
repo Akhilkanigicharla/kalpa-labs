@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-293 drafts wait for review: advisory 24, b1 10, b2 3, b3 2, b4 10, b5 2, b6 2, b8 3, hq 4, legal 19, marketing 214.
+295 drafts wait for review: advisory 24, b1 10, b2 3, b3 2, b4 12, b5 2, b6 2, b8 3, hq 4, legal 19, marketing 214.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -17,6 +17,6 @@
 | 10 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 22 d |
 | 11 | [R-b5-seo-20261225](R-b5-seo-20261225.md) SEO page draft for Telugu Deals: next 'todo' row in the content plan | b5 | Sutra | 5/5/5/5 |  | 2 d |
 | 12 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 53 d |
-| 13 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 30 d |
+| 13 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 31 d |
 | 14 | [OW-first-mkt-pr](OW-first-mkt-pr.md) PR and communications (Marketing): A launch note for the next Tab Life | b4 | Kalpa | 5/5/5/5 |  | 0 d |
-| 15 | [W-first-mkt-email](W-first-mkt-email.md) Email and lifecycle marketer (Marketing): The three emails a buyer sho | b8 | Kavi | 5/5/5/5 |  | 0 d |
+| 15 | [OW-first-sales-renewals](OW-first-sales-renewals.md) Renewals manager (Sales): Renewal and cancel words that a buyer will t | b4 | Kalpa | 5/5/5/5 |  | 0 d |

@@ -44,8 +44,7 @@ test("catalog: skill ₹299 / $9 and video ₹499 / $20 abroad (22 Dec 2026 pric
   assert.deepEqual([c["mapstory-video-in"].amount, c["mapstory-video-in"].currency], [49900, "INR"]);
   assert.deepEqual([c["mapstory-video-intl"].amount, c["mapstory-video-intl"].currency], [2000, "USD"]);
   // 19 Dec 2026, Akhil: "Go ahead" then "Merge all 5": Razorpay (INR) on; PayPal (USD) off until his PayPal Business keys are set.
-  for (const k of ["mapstory-in", "mapstory-video-in"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
-  for (const k of ["mapstory-intl", "mapstory-video-intl"]) assert.equal(c[k].on_sale, false, `${k} waits for PayPal keys`);
+  for (const k of ["mapstory-in", "mapstory-video-in", "mapstory-intl", "mapstory-video-intl"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
   for (const k of ["mapstory-in", "mapstory-intl", "mapstory-video-in", "mapstory-video-intl"]) assert.equal(c[k].days, 0);
 });
 
@@ -55,8 +54,7 @@ test("catalog: Chart Story ₹299 / $9 and both skills ₹499 / $15 (22 Dec 2026
   assert.deepEqual([c["chartstory-intl"].amount, c["chartstory-intl"].currency], [900, "USD"]);
   assert.deepEqual([c["storypack-in"].amount, c["storypack-in"].currency, c["storypack-in"].unlocks], [49900, "INR", "storypack"]);
   assert.deepEqual([c["storypack-intl"].amount, c["storypack-intl"].currency], [1500, "USD"]);
-  for (const k of ["chartstory-in", "storypack-in"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
-  for (const k of ["chartstory-intl", "storypack-intl"]) assert.equal(c[k].on_sale, false, `${k} waits for PayPal keys`);
+  for (const k of ["chartstory-in", "storypack-in", "chartstory-intl", "storypack-intl"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
   for (const k of ["chartstory-in", "chartstory-intl", "storypack-in", "storypack-intl"]) {
     assert.equal(c[k].days, 0); assert.equal(c[k].app, "/map-story/download/");
   }

@@ -4539,6 +4539,22 @@
    "rice": 0.0,
    "id": "IDEA0283",
    "at": "2026-12-27T15:24:44Z"
+  },
+  {
+   "title": "Usability Testing Service Launch",
+   "kind": "service",
+   "why": "Usability testing currently has very low volume (1 task) and 0 good results, indicating a gap in service offering or capability. Launching a structured usability testing service for Kalpa's app and extension clients can diversify revenue and improve product quality, aligning with the 'earn more money' goal.",
+   "by": "qa-regression-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0284",
+   "at": "2026-12-27T16:23:45Z"
   }
  ]
 }

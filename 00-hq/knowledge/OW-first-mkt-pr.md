@@ -1,25 +1,21 @@
 # OW-first-mkt-pr · PR and communications (Marketing): A launch note for the next Tab Lifeboat version
 
-_Agent: Kalpa · model gemini-3.5-flash-lite · Vigil: PASS (openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-27T08:23:15Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemini-3.5-flash-lite · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-27T08:53:44Z · status: waits for the free editor (closer.py)_
 
-# Tab Lifeboat: Launch Note
+# Tab Lifeboat Launch Note
 
-## What it does
-Tab Lifeboat saves open browser tabs into named spaces. It keeps your memory free and your browser fast. 
+Tab Lifeboat keeps your open browser tabs organized locally on your machine. 
 
-## What is free
-- The free plan gives you 3 spaces.
-- Your tabs stay on your computer.
+## What It Does
+- Saves current tab sessions.
+- Runs entirely in your browser.
+- Keeps your data on your computer.
 
-## Privacy and Data
-- **Purpose:** Local tab management to save device memory.
-- **Retention:** Stored locally on your device until you delete them.
-- **Deletion route:** Delete your spaces directly inside the extension menu.
-- **Contact point:** Kalpa Labs, Hyderabad (Founder: Akhil).
+## Pricing and Availability
+- Core version: Free.
+- Pro version: Opens soon.
+- Legal Name: Kalpa Labs
+- Address: Hyderabad, India
+- Contact: Website chat or Telegram (WhatsApp number parked).
 
-## Who made it
-Kalpa Labs, an independent lab in Hyderabad founded by Akhil. 
-
-## Status
-- Core features are active.
-- Pro version and paid tiers are not on sale yet.
+Privacy Notice: Your tabs stay on your computer. Data retention and deletion are handled locally by your browser storage. Contact Kalpa Labs via website chat for questions.

@@ -1298,12 +1298,12 @@
   "owner": "Kalpa",
   "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
   "details": "From the open-work list (the brain handed it out). Steps: One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing.; read: 04-extensions/store/listing.md, 04-extensions/README.md; proof: every claim has its listing line; checked by: mkt-gate; target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: number \"3 spaces\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:47:58+00:00",
-  "updated": "2026-12-27T08:36:15Z",
+  "updated": "2026-12-27T08:53:44Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -1321,7 +1321,9 @@
   "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
   "details": "From the open-work list (the brain handed it out). Steps: Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short.; read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md; proof: three texts that match the price list; checked by: sales-deal-desk; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:32+00:00"
+  "created": "2026-12-27T02:48:32+00:00",
+  "updated": "2026-12-27T08:55:36Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-tab-manager-complaints",

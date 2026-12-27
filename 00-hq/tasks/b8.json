@@ -712,7 +712,7 @@
   "role": "sales-lead-research",
   "checker": "sales-deal-desk",
   "proof": "ten ranked rows, each reason from a file",
-  "updated": "2026-12-27T02:21:07Z",
+  "updated": "2026-12-27T02:53:33Z",
   "kind": "mkt_research",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
@@ -727,7 +727,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Replace the placeholder note with an actual list of ten buyer personas for the ₹499 made‑for‑you map video.\n- Split the ten personas into two bullet lists of five each (lists longer than five are not allowed).\n- Base each persona on verified facts from the repo (e.g., paid Claude users, exam kit creators) or clearly label any speculation as **UNVERIFIED**.\n- Remove the tool‑call snippets; the answer should be plain text, short English (or Telugu if asked).\n- Ensure no invented prices, dates, or personal data appear.",
   "draft_prev": "I need to read the full map-story-facts.md and the research file to ground every claim.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/marketing/launch/map-story-facts.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n08-microapps/map-story/research/research-2026-12-19.md\n</parameter>\n</function>\n</tool_call>",
-  "best_rank": 8
+  "best_rank": 8,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-sales-partnerships",

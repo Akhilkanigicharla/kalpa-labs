@@ -793,7 +793,7 @@
    "kind": "task",
    "product": "b8",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "08-microapps/pinveil/styles.css: SEARCH text found 0 times, it must appear exactly once: '.view-head h2{font-size:clamp(30px,4vw,40px)}'",
    "title": "PinVeil: no text under 12 px and one set of sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
@@ -811,10 +811,14 @@
     "python3 08-microapps/pinveil/test/test_type.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-26T04:57:01Z",
-   "quota_day": "2026-12-26"
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-27T00:17:30Z",
+   "quota_day": "2026-12-26",
+   "pr": 395,
+   "merged_at": "2026-12-27 06:09 IST",
+   "merged_sha": "9c28e42eddc2cdc88135da8c3ddafad8e71a41d2",
+   "tested_sha": "10279fb34eb178a82ec5b324a4afb05b65f769eb"
   },
   {
    "id": "T-pinveil-lines",

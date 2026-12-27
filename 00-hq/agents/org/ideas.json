@@ -4363,6 +4363,22 @@
    "rice": 0.0,
    "id": "IDEA0272",
    "at": "2026-12-27T09:30:04Z"
+  },
+  {
+   "title": "Standardised Testing Process Kit",
+   "kind": "process",
+   "why": "Across roles (test engineer, phone tester, end‑to‑end, usability) there are almost no completed tasks, suggesting a lack of clear testing workflow. A packaged process kit (templates, checklists, onboarding guide) would professionalise the testing effort and reduce lost sales due to quality issues.",
+   "by": "qa-regression-gate",
+   "reach": 200.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0273",
+   "at": "2026-12-27T10:26:19Z"
   }
  ]
 }

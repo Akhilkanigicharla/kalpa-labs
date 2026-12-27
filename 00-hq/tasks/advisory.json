@@ -819,5 +819,26 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-advisory-promotion-20261226.md"
+ },
+ {
+  "id": "R-advisory-pricing-20261228",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mudra",
+  "title": "Weekly pricing review against recorded rival prices (Monday)",
+  "details": "Follow your SOP. Prices are in COMPANY FACTS; rival prices only from the research files given.",
+  "status": "todo",
+  "read": [
+   "04-extensions/research/v2-pricing-2026-12-12.md",
+   "00-hq/research/competitors-2026-11-11.md",
+   "01-botbhai/docs/sales/prices.json"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "pricing",
+  "playbook": "pricing-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-27T18:55:02Z",
+  "last_error": "no model answered"
  }
 ]

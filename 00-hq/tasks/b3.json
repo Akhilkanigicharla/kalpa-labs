@@ -4611,7 +4611,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-27T13:52:31Z",
+  "updated": "2026-12-27T14:20:37Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-20b",

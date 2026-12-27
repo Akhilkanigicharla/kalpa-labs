@@ -17,6 +17,6 @@
 | 10 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 22 d |
 | 11 | [R-b5-seo-20261225](R-b5-seo-20261225.md) SEO page draft for Telugu Deals: next 'todo' row in the content plan | b5 | Sutra | 5/5/5/5 |  | 2 d |
 | 12 | [R-b6-insight-20261225](R-b6-insight-20261225.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 2 d |
-| 13 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 52 d |
+| 13 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 53 d |
 | 14 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 30 d |
 | 15 | [OW-first-mkt-pr](OW-first-mkt-pr.md) PR and communications (Marketing): A launch note for the next Tab Life | b4 | Kalpa | 5/5/5/5 |  | 0 d |

@@ -1,4 +1,4 @@
-# Marketing ML report (27 Dec 2026 18:27 IST)
+# Marketing ML report (27 Dec 2026 18:34 IST)
 
 ## Tula (scorer)
 - Hook model in use: hook_model (Upworthy Research Archive (Matias et al. 2021, CC BY 4.0)).

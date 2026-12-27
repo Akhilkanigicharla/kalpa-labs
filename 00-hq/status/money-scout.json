@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T13:15:31.668066+00:00",
+ "at": "2026-12-27T13:45:48.099354+00:00",
  "funnel": {
   "found": 79,
   "ideas": 60,
@@ -257,7 +257,7 @@
   {
    "id": "MS0021",
    "concept": "Portable Markdown",
-   "world": "b4",
+   "world": "b3",
    "score": 66.7,
    "features": {
     "demand": 1,
@@ -292,6 +292,12 @@
      "source": "github",
      "url": "https://github.com/oipoistar/tinta",
      "title": "tinta",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/SethiRachel/obsidian-onyx",
+     "title": "obsidian-onyx",
      "ok": true
     }
    ]

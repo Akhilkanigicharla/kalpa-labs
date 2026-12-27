@@ -3038,11 +3038,11 @@
   "role": "eng-database",
   "checker": "eng-code-reviewer",
   "proof": "one row per database",
-  "updated": "2026-12-27T06:23:18Z",
+  "updated": "2026-12-27T06:55:06Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
-  "tries": 1,
+  "vmodel": "gate",
+  "tries": 2,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -3051,7 +3051,12 @@
   },
   "output": "00-hq/knowledge/W-first-eng-database.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "lint_last": [
+   "no code: put the change in a fenced code block or a diff"
+  ],
+  "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
+  "draft_prev": "| Database | Nightly Backup | Loss Risk |\n| :--- | :--- | :--- |\n| Ledger Peaks | No | All stored data |\n| Kalpa QR | UNVERIFIED | UNVERIFIED |",
+  "best_rank": -1
  },
  {
   "id": "W-first-exec-chief-of-staff",
@@ -3069,7 +3074,7 @@
   "role": "exec-chief-of-staff",
   "checker": "exec-gatekeeper",
   "proof": "every line has an owner and a next step",
-  "updated": "2026-12-27T05:55:50Z",
+  "updated": "2026-12-27T06:57:52Z",
   "last_error": "no model answered"
  },
  {

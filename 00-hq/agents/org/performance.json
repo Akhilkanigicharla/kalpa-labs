@@ -1,12 +1,12 @@
 {
- "at": "2026-12-27T12:54:07Z",
+ "at": "2026-12-27T13:24:08Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 19,
+   "n": 18,
    "rejected": 10
   },
   {
@@ -173,7 +173,7 @@
    "agent": "R&D reviewer",
    "role": "rnd-gate",
    "dept": "rnd",
-   "stars": 3.5,
+   "stars": 3.0,
    "n": 16,
    "rejected": 13
   },
@@ -373,7 +373,7 @@
    "agent": "Security compliance",
    "role": "sec-compliance",
    "dept": "security",
-   "stars": 3.5,
+   "stars": 3.0,
    "n": 3,
    "rejected": 2
   },
@@ -805,8 +805,8 @@
    "agent": "Billing and refunds",
    "role": "fin-billing",
    "dept": "finance",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-27T12:54:07Z",
+ "updated": "2026-12-27T13:24:08Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 19,
-   "good": 9,
+   "tasks": 18,
+   "good": 8,
    "stars": 3.5,
-   "score": 3.45,
-   "rank_score": 0.2733,
+   "score": 3.4,
+   "rank_score": 0.2456,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1118,7 +1118,7 @@
    "dept": "rnd",
    "tasks": 16,
    "good": 3,
-   "stars": 3.5,
+   "stars": 3.0,
    "score": 3.25,
    "rank_score": 0.0659,
    "provisional": false,
@@ -1418,7 +1418,7 @@
    "dept": "security",
    "tasks": 3,
    "good": 1,
-   "stars": 3.5,
+   "stars": 3.0,
    "score": 3.25,
    "rank_score": 0.0615,
    "provisional": true,
@@ -1695,7 +1695,7 @@
    "tasks": 34,
    "good": 13,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.34,
    "rank_score": 0.239,
    "provisional": false,
    "action": "keep",
@@ -1923,7 +1923,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.53,
+   "score": 3.52,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -2064,11 +2064,11 @@
   "fin-billing": {
    "name": "Billing and refunds",
    "dept": "finance",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.44,
-   "rank_score": 0.0,
+   "score": 3.52,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2255,9 +2255,9 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.61,
+ "company_mean": 0.609,
  "dept_mean": {
-  "exec": 0.55,
+  "exec": 0.535,
   "product": 0.408,
   "rnd": 0.515,
   "eng": 0.425,
@@ -2268,7 +2268,7 @@
   "marketing": 0.617,
   "sales": 0.617,
   "customer": 0.48,
-  "finance": 0.481,
+  "finance": 0.515,
   "legal": 0.711
  }
 }

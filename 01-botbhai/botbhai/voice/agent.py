@@ -18,7 +18,7 @@ from datetime import datetime
 
 import aiohttp
 from fastapi import FastAPI, Request, WebSocket
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 
 from pipecat.adapters.schemas.function_schema import FunctionSchema
 from pipecat.adapters.schemas.tools_schema import ToolsSchema
@@ -237,6 +237,34 @@ async def to_ogg_opus(wav: bytes) -> bytes:
     return out
 
 
+async def db_ping():
+    """Cheap read-only probe of the database (Supabase)."""
+    async with aiohttp.ClientSession() as session:
+        await sb(session, "clients?select=*&limit=1")
+
+
+async def check_health(db_ping_fn=None, timeout_sec=3.0):
+    """Run a database ping with a hard timeout.
+
+    Returns (http_status, body): 200 / {'status': 'ok'} when the probe
+    succeeds within timeout_sec, otherwise 503 /
+    {'status': 'unhealthy', 'error': ...} on any exception, failure, or
+    timeout.
+    """
+    if timeout_sec is None or timeout_sec <= 0:
+        raise ValueError("timeout_sec must be greater than 0")
+    if db_ping_fn is not None and not callable(db_ping_fn):
+        raise ValueError("db_ping_fn must be callable")
+    if db_ping_fn is None:
+        db_ping_fn = db_ping
+    try:
+        await asyncio.wait_for(db_ping_fn(), timeout=timeout_sec)
+    except Exception as exc:  # probe raised, failed, or timed out
+        return 503, {"status": "unhealthy", "error": f"{type(exc).__name__}: {exc}"}
+    return 200, {"status": "ok"}
+
+
 @app.get("/health")
 async def health():
-    return {"ok": True}
+    status, body = await check_health()
+    return JSONResponse(content=body, status_code=status)

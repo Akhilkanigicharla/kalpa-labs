@@ -1101,5 +1101,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.; read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md; proof: each miss quotes the tag; checked by: eng-code-reviewer; target: quality; product: Kalpa QR; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:48:05+00:00"
+ },
+ {
+  "id": "OW-first-fin-billing",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Billing and refunds (Finance): What must match when the first real sale arrives",
+  "details": "From the open-work list (the brain handed it out). Steps: List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch.; read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json; proof: five rows, each naming its file; checked by: fin-auditor; target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:47:46+00:00"
  }
 ]

@@ -810,7 +810,7 @@
   "role": "eng-performance",
   "checker": "eng-code-reviewer",
   "proof": "file sizes measured, not guessed",
-  "updated": "2026-12-27T09:22:42Z",
+  "updated": "2026-12-27T09:25:00Z",
   "kind": "code",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -822,7 +822,8 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/W-first-eng-performance.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-mkt-email",

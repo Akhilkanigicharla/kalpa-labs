@@ -102,6 +102,60 @@ async function callFreeLlm(messages) {
   return "";
 }
 
+export function pcm16ToWavBase64(pcmBase64, sampleRate = 24000) {
+  const pcm = Buffer.from(pcmBase64, "base64");
+  const hdr = Buffer.alloc(44);
+  hdr.write("RIFF", 0);
+  hdr.writeUInt32LE(36 + pcm.length, 4);
+  hdr.write("WAVE", 8);
+  hdr.write("fmt ", 12);
+  hdr.writeUInt32LE(16, 16);
+  hdr.writeUInt16LE(1, 20);
+  hdr.writeUInt16LE(1, 22);
+  hdr.writeUInt32LE(sampleRate, 24);
+  hdr.writeUInt32LE(sampleRate * 2, 28);
+  hdr.writeUInt16LE(2, 32);
+  hdr.writeUInt16LE(16, 34);
+  hdr.write("data", 36);
+  hdr.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([hdr, pcm]).toString("base64");
+}
+
+async function synthesizeNeuralVoice(text, lang) {
+  const key = process.env.GEMINI_API_KEY || "";
+  if (!key || !text) return "";
+  const style = lang === "te" || lang === "te-latn"
+    ? "Speak warmly and naturally in an Indian Telugu/Hyderabad voice:"
+    : lang === "hi" || lang === "hi-latn"
+      ? "Speak warmly and naturally in an Indian Hindi voice:"
+      : "Speak warmly and naturally in an Indian English voice:";
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(key)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${style} ${text.slice(0, 320)}` }] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
+          },
+        }),
+        signal: AbortSignal.timeout(12000),
+      },
+    );
+    if (!res.ok) return "";
+    const data = await res.json();
+    const inline = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+    if (!inline?.data) return "";
+    if (String(inline.mimeType || "").includes("wav")) return inline.data;
+    return pcm16ToWavBase64(inline.data, 24000);
+  } catch {
+    return "";
+  }
+}
+
 async function notifyTelegramLead(lead) {
   const tok = process.env.TELEGRAM_BOT_TOKEN || "";
   const chat = process.env.CEO_CHAT_ID || "1905524851";
@@ -179,8 +233,9 @@ export async function handleVoiceCall(body, ip = "anon") {
   const voiceSys = `${SYSTEM}\n\nVOICE CALL MODE (${BIZ_PROFILES[bizKey]}): You are on a LIVE audio phone call. ${LANG_HINT[lang]} Keep replies under 35 words so they sound natural when spoken aloud. Qualify the caller's need, then politely ask for their name and phone/WhatsApp number so Akhil can follow up.`;
   const reply = (await callFreeLlm([{ role: "system", content: voiceSys }, ...history, { role: "user", content: transcript }]))
     || "Thanks for calling Kalpa Labs. Please share your name and WhatsApp number in the form below and Akhil will call you back today.";
+  const audioWavBase64 = await synthesizeNeuralVoice(reply, lang);
 
-  return json(200, { ok: true, transcript, lang, reply, hints: extractLeadHints(transcript) });
+  return json(200, { ok: true, transcript, lang, reply, audioWavBase64, hints: extractLeadHints(transcript) });
 }
 
 export async function handler(event) {

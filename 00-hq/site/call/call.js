@@ -23,7 +23,28 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  function speak(text, lang) {
+  let currentAudio = null;
+
+  function speak(text, lang, audioWavBase64) {
+    if (currentAudio) { try { currentAudio.pause(); } catch {} currentAudio = null; }
+    if (audioWavBase64) {
+      try {
+        const audio = new Audio("data:audio/wav;base64," + audioWavBase64);
+        currentAudio = audio;
+        audio.onplay = () => setStatus("AI speaking (Neural)…");
+        audio.onended = () => { if (active) setStatus("Listening ready"); };
+        audio.onerror = () => speakBrowser(text, lang);
+        const p = audio.play();
+        if (p && typeof p.catch === "function") p.catch(() => speakBrowser(text, lang));
+        return;
+      } catch {
+        // fall through to device speechSynthesis
+      }
+    }
+    speakBrowser(text, lang);
+  }
+
+  function speakBrowser(text, lang) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -58,7 +79,7 @@
       addBubble("ai", data.reply);
       history.push({ role: "user", content: data.transcript }, { role: "assistant", content: data.reply });
       if (data.hints && data.hints.phone && !$("lPhone").value) $("lPhone").value = data.hints.phone;
-      speak(data.reply, data.lang);
+      speak(data.reply, data.lang, data.audioWavBase64 || "");
     } catch {
       setStatus("Network busy — try again");
     }

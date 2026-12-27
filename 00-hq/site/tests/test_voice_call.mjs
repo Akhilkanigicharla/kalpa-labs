@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { handleVoiceCall, extractLeadHints, handler } from "../netlify/functions/voice-call.mjs";
+import { handleVoiceCall, extractLeadHints, pcm16ToWavBase64, handler } from "../netlify/functions/voice-call.mjs";
+
+test("pcm16ToWavBase64 wraps PCM16 bytes in a valid RIFF WAVE header", () => {
+  const wavB64 = pcm16ToWavBase64(Buffer.alloc(32).toString("base64"), 24000);
+  const buf = Buffer.from(wavB64, "base64");
+  assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF");
+  assert.equal(buf.subarray(8, 12).toString("ascii"), "WAVE");
+  assert.equal(buf.length, 44 + 32);
+});
 
 test("extractLeadHints finds Indian mobile numbers and emails", () => {
   const h = extractLeadHints("My number is +91 9876543210 and mail ravi@example.com");

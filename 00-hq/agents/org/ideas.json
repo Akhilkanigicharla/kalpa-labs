@@ -4779,6 +4779,22 @@
    "rice": 0.0,
    "id": "IDEA0298",
    "at": "2026-12-27T23:25:31Z"
+  },
+  {
+   "title": "Kalpa Regression Testing API",
+   "kind": "api",
+   "why": "Regression gatekeeper shows only 28.6% good outcomes (4/14) with a 3.0‑star rating, indicating inconsistent test quality. An API that runs automated regression suites on every code push would standardise testing, raise pass rates, and let external developers embed Kalpa quality checks in their CI pipelines, making the brand more professional and opening a sellable service.",
+   "by": "qa-regression-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0299",
+   "at": "2026-12-27T23:58:27Z"
   }
  ]
 }

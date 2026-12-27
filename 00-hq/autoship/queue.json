@@ -950,7 +950,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P2",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Voice agent health check endpoint with database probe",
    "why": "Ensures uptime monitors and telephony gateways do not route callers to an agent instance with an unreachable or slow database, avoiding broken customer voice interactions.",
@@ -971,7 +971,12 @@
     "python3 01-botbhai/botbhai/voice/test_agent.py"
    ],
    "created": "2026-12-25T10:26:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-27T06:31:13Z",
+   "merged_at": "2026-12-27 12:24 IST",
+   "merged_sha": "badcb96d64deb572b5781416f88d12aae6592a7f",
+   "tested_sha": "9505b747e7d784f0993e060b7763bb5088ee1bd9"
   },
   {
    "id": "Se6a094b3",

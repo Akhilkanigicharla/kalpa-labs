@@ -4087,6 +4087,22 @@
    "rice": 0.0,
    "id": "IDEA0255",
    "at": "2026-12-27T03:31:37Z"
+  },
+  {
+   "title": "Implement Automated Regression Gatekeeper for Exam Kits",
+   "kind": "reliability",
+   "why": "The Regression gatekeeper role has the highest task volume (14) but a low rating (3.0 stars) and only 4 good outcomes, indicating a bottleneck in quality assurance. Automating this gatekeeping process with a reliable API or script will reduce manual errors, improve the 'good' task ratio, and ensure exam kits are released with higher professional standards.",
+   "by": "qa-regression-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0256",
+   "at": "2026-12-27T03:56:33Z"
   }
  ]
 }

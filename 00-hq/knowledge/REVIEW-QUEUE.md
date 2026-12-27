@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | 1 | [R-b1-post-20261227](R-b1-post-20261227.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 0 d |
 | 2 | [R-b3-tip-20261225](R-b3-tip-20261225.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 2 d |
-| 3 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 5 d |
+| 3 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 6 d |
 | 4 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 50 d |
 | 5 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 50 d |
 | 6 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 50 d |
@@ -19,4 +19,4 @@
 | 12 | [R-b6-insight-20261225](R-b6-insight-20261225.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 2 d |
 | 13 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 52 d |
 | 14 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 30 d |
-| 15 | [W-first-sales-renewals](W-first-sales-renewals.md) Renewals manager (Sales): Renewal and cancel words that a buyer will t | b4 | Kavi | 5/5/5/5 |  | 0 d |
+| 15 | [W-first-mkt-pr](W-first-mkt-pr.md) PR and communications (Marketing): A launch note for the next Tab Life | b4 | Kavi | 5/5/5/5 |  | 0 d |

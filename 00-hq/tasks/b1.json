@@ -2504,8 +2504,20 @@
   "owner": "Kalpa",
   "title": "BotBhai: the ten doubts a shop owner has before saying yes",
   "details": "From the open-work list (the brain handed it out). Steps: List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
-  "created": "2026-12-27T02:47:25+00:00"
+  "status": "review",
+  "created": "2026-12-27T02:47:25+00:00",
+  "updated": "2026-12-27T02:51:49Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-bb-owner-doubts.md"
  },
  {
   "id": "OW-first-product-pm-botbhai",
@@ -2515,6 +2527,8 @@
   "title": "Product manager, BotBhai chatbots (Product): The smallest BotBhai a salon would keep after 14 days",
   "details": "From the open-work list (the brain handed it out). Steps: Which five features matter in the pilot, which can wait, and the one number that says the salon should pay.; read: 01-botbhai/docs/OFFER.md, 01-botbhai/README.md; proof: five features, each one already built; checked by: product-gate; target: money; product: BotBhai; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:05+00:00"
+  "created": "2026-12-27T02:48:05+00:00",
+  "updated": "2026-12-27T02:52:34Z",
+  "last_error": "no model answered"
  }
 ]

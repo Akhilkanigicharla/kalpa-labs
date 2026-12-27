@@ -3258,5 +3258,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our own tax note only: India, EU, UK and US, one line each, and what Sir must decide. AI review, not a tax adviser's opinion.; read: 00-hq/worldwide-readiness.md, 00-hq/research/worldwide-2026-12-22/legal-tax.md; proof: each line cites the note; checked by: fin-auditor; target: money; product: Sales abroad; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:47:49+00:00"
+ },
+ {
+  "id": "OW-first-mkt-ads",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
+  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:47:54+00:00"
  }
 ]

@@ -774,5 +774,24 @@
   "reviewed": "2026-12-27T09:22:42Z",
   "review_note": "free editor (openai/gpt-oss-20b): The draft fails to cite any source file names for facts, violating the requirement to reference files.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b2-goldfish-20261228",
+  "world": "b2",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of the b2 apps (Photo Studio, Jyotish, Bhasha Kids)",
+  "details": "Read each app README cold. List up to 7 gaps, contradictions or unclear steps across the three apps, each with the file and line it refers to and a one-line fix. JobCard is parked: skip it.",
+  "status": "todo",
+  "read": [
+   "02-jobcard/apps/photo-studio/README.md",
+   "02-jobcard/apps/jyotish/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md",
+   "02-jobcard/research/b2-b8-rank-2026-12-11.md"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-27T18:50:39Z",
+  "last_error": "no model answered"
  }
 ]

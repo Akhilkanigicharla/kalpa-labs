@@ -3228,5 +3228,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the health checks with the job list and name each unwatched one.; read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md; proof: a list of unwatched jobs by name; checked by: eng-code-reviewer; target: tech; product: Company; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:57+00:00"
+ },
+ {
+  "id": "OW-first-exec-chief-of-staff",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Chief of staff (Executive and PMO): One honest page: what we promised Sir and where it stands",
+  "details": "From the open-work list (the brain handed it out). Steps: From the open work list and handover: every open promise with owner, next step and proof needed. Oldest first.; read: 00-hq/HANDOVER-25DEC.md, 00-hq/READINESS.md; proof: every line has an owner and a next step; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:47:41+00:00"
  }
 ]

@@ -1,15 +1,15 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-27T07:57:06Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-27T08:36:18Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 20 (20) | keep |
-| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
-| 3 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
+| 1 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 20 (20) | keep |
+| 2 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 20 (20) | keep |
+| 3 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
 | 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 19 (19) | keep |
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 19 (19) | keep |
-| 6 | Video producer and editor (`content-video`) | Content | ★★★★ 4.0 | 19 (18) | keep |
+| 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 20 (19) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 24 (22) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 24 (21) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
@@ -23,26 +23,26 @@ _Updated 2026-12-27T07:57:06Z. Stars from reviewer scores, real outcomes and Sir
 | 17 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 18 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
 | 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 34 (13) | keep |
-| 20 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 13 (6) | keep |
-| 21 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 5 (3) | keep |
-| 22 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
-| 23 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 24 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 25 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 26 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 27 | Email and lifecycle marketer (`mkt-email`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 28 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 29 | Renewals manager (`sales-renewals`) | Sales | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 30 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 31 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
+| 20 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 16 (7) | keep |
+| 21 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
+| 22 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
+| 23 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 24 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 25 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 26 | Email and lifecycle marketer (`mkt-email`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 27 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 28 | Renewals manager (`sales-renewals`) | Sales | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 29 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 30 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
+| 31 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
 | 32 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 16 (6) | keep |
 | 33 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 8 (3) | keep |
-| 34 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 provisional | 5 (2) | keep |
-| 35 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 14 (4) | keep |
-| 36 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
-| 37 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 38 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 39 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
+| 34 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 14 (4) | keep |
+| 35 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
+| 36 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 37 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 38 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
+| 39 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 provisional | 7 (2) | keep |
 | 40 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 22 (4) | keep |
 | 41 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 16 (3) | keep |
 | 42 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |

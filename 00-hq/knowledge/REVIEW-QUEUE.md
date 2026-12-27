@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-287 drafts wait for review: advisory 24, b1 10, b2 3, b3 2, b4 9, b5 2, b6 3, b8 3, hq 4, legal 18, marketing 209.
+289 drafts wait for review: advisory 24, b1 10, b2 3, b3 2, b4 9, b5 2, b6 3, b8 3, hq 4, legal 18, marketing 211.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -19,4 +19,4 @@
 | 12 | [R-b6-insight-20261225](R-b6-insight-20261225.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 2 d |
 | 13 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 52 d |
 | 14 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 30 d |
-| 15 | [OW-first-cs-success](OW-first-cs-success.md) Customer success manager (Customer): What the first 10 minutes of a ne | b4 | Kalpa | 5/5/5/5 |  | 0 d |
+| 15 | [W-first-mkt-email](W-first-mkt-email.md) Email and lifecycle marketer (Marketing): The three emails a buyer sho | b8 | Kavi | 5/5/5/5 |  | 0 d |

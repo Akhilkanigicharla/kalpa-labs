@@ -2530,7 +2530,7 @@
   "owner": "Kalpa",
   "title": "Product manager, BotBhai chatbots (Product): The smallest BotBhai a salon would keep after 14 days",
   "details": "From the open-work list (the brain handed it out). Steps: Which five features matter in the pilot, which can wait, and the one number that says the salon should pay.; read: 01-botbhai/docs/OFFER.md, 01-botbhai/README.md; proof: five features, each one already built; checked by: product-gate; target: money; product: BotBhai; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-27T02:48:05+00:00",
   "updated": "2026-12-27T08:22:18Z",
   "kind": "reasoning",
@@ -2544,6 +2544,9 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-first-product-pm-botbhai.md"
+  "output": "00-hq/knowledge/OW-first-product-pm-botbhai.md",
+  "reviewed": "2026-12-27T08:36:15Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft lists five pilot features, five deferred features, and a clear metric, all grounded in the provided docs without inventing prices or dates.",
+  "closed_by": "closer (free models)"
  }
 ]

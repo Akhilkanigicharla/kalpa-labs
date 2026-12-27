@@ -1,0 +1,59 @@
+name: kaggle-tpu
+# Kalpa Brain -> Free Kaggle TPU/GPU Compute Runner (27 Dec 2026).
+# Uses Kaggle's free 20 hr/wk TPU VM / 30 hr/wk GPU tier on private kernels only.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Compute task to run"
+        required: true
+        default: "healthcheck"
+        type: choice
+        options:
+          - healthcheck
+          - gold-ml-train
+      accelerator:
+        description: "Free Kaggle accelerator"
+        required: true
+        default: "tpu"
+        type: choice
+        options:
+          - tpu
+          - gpu
+          - cpu
+      push_kernel:
+        description: "Actually push & execute private Kaggle kernel (false = auth check only)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  kaggle-compute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      TASK_NAME: ${{ inputs.task }}
+      ACCEL: ${{ inputs.accelerator }}
+      DO_PUSH: ${{ inputs.push_kernel }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Kaggle CLI
+        run: pip install -q kaggle==1.7.4.5
+      - name: Verify Kaggle credentials and prepare private kernel
+        run: |
+          python3 00-hq/tools/kaggle_tpu.py check
+          python3 00-hq/tools/kaggle_tpu.py prepare --task "$TASK_NAME" --accelerator "$ACCEL" --out "$RUNNER_TEMP/kjob"
+          if [ "$DO_PUSH" = "true" ]; then
+            if [ "${KAGGLE_KEY#KGAT_}" != "$KAGGLE_KEY" ]; then
+              export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+            fi
+            kaggle kernels push -p "$RUNNER_TEMP/kjob"
+          fi

@@ -844,7 +844,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Explain one sample AI bill to a founder in 200 words: what the biggest line is, why it grew, the first cut to try, and what the tool cannot see. Say clearly that the numbers are an example. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft lacks file citations for each fact and contains many UNVERIFIED statements, violating the requirement to use only documented facts.",
   "status": "todo",
   "created": "2026-12-27T02:48:37+00:00",
-  "updated": "2026-12-27T05:51:52Z",
+  "updated": "2026-12-27T06:24:26Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",

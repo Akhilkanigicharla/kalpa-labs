@@ -1247,10 +1247,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "SearchMyAIChats: five help answers for new users",
-  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft does not cite file names for each fact and includes unverified statements, violating the requirement to reference only the provided files.",
+  "status": "todo",
   "created": "2026-12-27T02:47:37+00:00",
-  "updated": "2026-12-27T04:50:37Z",
+  "updated": "2026-12-27T04:54:31Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",
@@ -1262,7 +1262,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-chats-help-pages.md"
+  "output": "00-hq/knowledge/OW-chats-help-pages.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-eng-integration",

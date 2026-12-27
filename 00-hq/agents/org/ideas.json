@@ -4135,6 +4135,22 @@
    "rice": 0.0,
    "id": "IDEA0258",
    "at": "2026-12-27T04:29:34Z"
+  },
+  {
+   "title": "Quality Metrics Dashboard Chrome Extension",
+   "kind": "extension",
+   "why": "Across tester roles (phone, usability, end‑to‑end) the good‑task ratio is low (1 good out of 6 phone tests, 0 good out of 1 usability test). A browser extension that surfaces real‑time quality metrics can help teams monitor and improve test outcomes, boosting professionalism.",
+   "by": "qa-regression-gate",
+   "reach": 1500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0259",
+   "at": "2026-12-27T04:55:19Z"
   }
  ]
 }

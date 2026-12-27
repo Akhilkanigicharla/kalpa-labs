@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2026-12-27
 
-Read 15 papers, 9 books, 9 GitHub projects, 6 Hugging Face pages; 33 new rules from them, 4531 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 20 papers, 12 books, 9 GitHub projects, 8 Hugging Face pages; 40 new rules from them, 6038 rules tested in all, 0 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 9053 rules, 0 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 10560 rules, 0 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -47,6 +47,16 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [Oakshen/crypto-trading-bot  52 stars](https://github.com/Oakshen/crypto-trading-bot) (GitHub project, apache-2.0, readme and 0 strategy files): 3 rules, 3 new
 - [menes000/chronos-2-xauusd-3m-lora](https://huggingface.co/menes000/chronos-2-xauusd-3m-lora) (Hugging Face page, apache-2.0, its page): 0 rules, 0 new
 - [Abdulxodiy/xauusd-deepseek-razgon-v3-pro-lora](https://huggingface.co/Abdulxodiy/xauusd-deepseek-razgon-v3-pro-lora) (Hugging Face page, apache-2.0, its page): 2 rules, 2 new
+- [Idiosyncratic Market Effects in Global Time Series Momentum](https://arxiv.org/abs/2611.15646) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [The Science and Practice of Trend-Following Systems](https://arxiv.org/abs/2607.19497) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [End-to-End Parametric Portfolio Policies for Cross-Asset Futures Timing: When Do AI Models Beat Simple Rules?](https://arxiv.org/abs/2607.00475) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Systematic Trend-Following with Adaptive Portfolio Construction: Enhancing Risk-Adjusted Alpha in Cryptocurrency Markets](https://arxiv.org/abs/2602.11708) (paper, arXiv, read only, full text): 2 rules, 2 new
+- [Non-Parametric  Bootstrap Robust Optimization for Portfolios and Trading Strategies](https://arxiv.org/abs/2510.12725) (paper, arXiv, read only, full text): 1 rules, 1 new
+- [reminiscences of a stock operator (1923), 5% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 1 rules, 1 new
+- [reminiscences of a stock operator (1923), 7% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 3 rules, 3 new
+- [reminiscences of a stock operator (1923), 9% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [JonusNattapong/Reinforcement-Learning-for-Gold-Trading-Model](https://huggingface.co/JonusNattapong/Reinforcement-Learning-for-Gold-Trading-Model) (Hugging Face page, mit, its page): 0 rules, 0 new
+- [Adilbai/stock-trading-rl-agent](https://huggingface.co/Adilbai/stock-trading-rl-agent) (Hugging Face page, mit, its page): 0 rules, 0 new
 
 ## Tested from what was read
 
@@ -85,6 +95,13 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 | D1 both: big bar k 2.0 mode follow; only if momentum n 20 tf D1; stop 2.5x ATR; lock D; exit channel n 10 | Oakshen/crypto-trading-bot  52 stars | -1.0R in 17 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
 | H1 both: band k 2.0 mode fade n 20; stop 1.5x ATR; lock A; exit none | Abdulxodiy/xauusd-deepseek-razgon-v3-pro-lora | -283.1R in 2351 trades | dropped: loses after costs; too many losing years; could be luck |
 | M15 buy: rsi level 30 n 7; stop 1.0x ATR; lock C; exit time bars 12 | Abdulxodiy/xauusd-deepseek-razgon-v3-pro-lora | -1919.6R in 7103 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 both: momentum n 20; stop 2.0x ATR; lock D; exit none | Systematic Trend-Following with Adaptive Portfolio Construct | +4.0R in 428 trades | dropped: wins too small for its losses; too many losing years; could be luck |
+| H4 buy: momentum n 20; only if trend n 50 tf D1; stop 2.0x ATR; lock C; exit none | Systematic Trend-Following with Adaptive Portfolio Construct | +4.0R in 146 trades | dropped: too few trades; wins too small for its losses; too many losing years; could be luck |
+| D1 both: momentum n 120; stop 2.0x ATR; lock A; exit none | Non-Parametric  Bootstrap Robust Optimization for Portfolios | -5.1R in 23 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| H1 both: prior level mode follow period day; stop 1.5x ATR; lock C; exit none | reminiscences of a stock operator (1923), 5% read | -96.7R in 1199 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 both: breakout n 55; only if trend n 50 tf D1; stop 2.0x ATR; lock D; exit time bars 24 | reminiscences of a stock operator (1923), 7% read | +17.1R in 278 trades | dropped: too many losing years; could be luck |
+| M15 both: big bar k 2.0 mode fade; only if against trend n 50 tf H4; stop 1.5x ATR; lock C; exit channel n 10 | reminiscences of a stock operator (1923), 7% read | -376.5R in 2044 trades | dropped: loses after costs; too many losing years; could be luck |
+| H1 both: momentum n 20; only if hours length 2 start 10; stop 1.0x ATR; lock A; exit none | reminiscences of a stock operator (1923), 7% read | -85.1R in 590 trades | dropped: loses after costs; too many losing years; could be luck |
 
 ## Rules being followed
 
@@ -96,11 +113,11 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Why rules fail most
 
-- could be luck: 57
-- too many losing years: 54
-- loses after costs: 46
-- too few trades: 10
-- wins too small for its losses: 2
+- could be luck: 64
+- too many losing years: 61
+- loses after costs: 50
+- too few trades: 12
+- wins too small for its losses: 4
 
 ## Demo trades (real demo record)
 

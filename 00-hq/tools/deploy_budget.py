@@ -43,19 +43,20 @@ def read_rows(path):
     return rows
 
 
-def check(rows, site, today, cycle_day=1):
+def check(rows, site, today, cycle_day=1, cap=CAP):
+    cap = max(CAP, min(285, int(cap or CAP)))
     start = cycle_start(today, cycle_day)
     used = sum(r["credits"] for r in rows if start <= r["date"] <= today)
     today_site = sum(1 for r in rows if r["date"] == today and r["site"] == site)
-    if used + DEPLOY_COST > CAP:
+    if used + DEPLOY_COST > cap:
         verdict, code = "STOP", 3
     elif today_site:
         verdict, code = "WAIT", 2
     else:
         verdict, code = "OK", 0
     return {"verdict": verdict, "code": code, "cycle_start": start.isoformat(), "used": used,
-            "cap": CAP, "limit": LIMIT, "left_before_cap": max(0, CAP - used),
-            "deploys_left": max(0, (CAP - used) // DEPLOY_COST), "site": site,
+            "cap": cap, "limit": LIMIT, "left_before_cap": max(0, cap - used),
+            "deploys_left": max(0, (cap - used) // DEPLOY_COST), "site": site,
             "site_deploys_today": today_site}
 
 

@@ -4379,6 +4379,22 @@
    "rice": 0.0,
    "id": "IDEA0273",
    "at": "2026-12-27T10:26:19Z"
+  },
+  {
+   "title": "Launch 'Kalpa Quality Audit' Service for Small Apps",
+   "kind": "service",
+   "why": "Kalpa sells small apps and extensions. The current test results show inconsistent quality (0-1 good tasks for most roles). Offering a paid, standardized quality audit service leverages existing expertise to monetize reliability improvements for external clients or internal product launches.",
+   "by": "qa-regression-gate",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0274",
+   "at": "2026-12-27T11:24:16Z"
   }
  ]
 }

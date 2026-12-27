@@ -2332,5 +2332,98 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r2.md"
+ },
+ {
+  "id": "R-legal-pages-privacy-20261228",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Niti",
+  "title": "Privacy notice and site footer vs company facts (Monday)",
+  "details": "Follow your SOP. Check the privacy notice and the home-page footer (seller identity, grievance contact) against COMPANY FACTS and L1-L30, above all L1, L2, L26, L27.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "00-hq/site/privacy.html",
+   "00-hq/site/index.html#L521-L533"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "pages-privacy",
+  "playbook": "legal-pages-keeper",
+  "kind": "legal",
+  "context_chars": 36000,
+  "updated": "2026-12-27T18:55:06Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "L-OW-first-mkt-pr",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of OW-first-mkt-pr (b4): PR and communications (Marketing): A launch note for the next Tab Life",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kalpa); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/OW-first-mkt-pr.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-28T00:00:00Z",
+  "source_task": "OW-first-mkt-pr"
+ },
+ {
+  "id": "L-W-first-design-motion",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-first-design-motion (hq): Motion and interaction designer (Design): Which taps still give no fee",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-first-design-motion.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-28T00:00:00Z",
+  "source_task": "W-first-design-motion"
+ },
+ {
+  "id": "L-W-mapstory-buyer-page",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-mapstory-buyer-page (marketing): Map Story: the words a buyer needs before paying ₹299, from our own pa",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-mapstory-buyer-page.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-28T00:00:00Z",
+  "source_task": "W-mapstory-buyer-page"
+ },
+ {
+  "id": "L-W-first-mkt-email",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-first-mkt-email (b8): Email and lifecycle marketer (Marketing): The three emails a buyer sho",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-first-mkt-email.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-28T00:00:00Z",
+  "source_task": "W-first-mkt-email"
  }
 ]

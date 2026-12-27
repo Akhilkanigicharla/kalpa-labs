@@ -4071,6 +4071,22 @@
    "rice": 0.0,
    "id": "IDEA0254",
    "at": "2026-12-27T02:59:06Z"
+  },
+  {
+   "title": "Regression Testing Automation API",
+   "kind": "api",
+   "why": "The Regression gatekeeper handled 14 tasks but only 4 were marked good (28% success) with a modest 3.0‑star rating, indicating a reliability gap that can be closed with automated regression checks.",
+   "by": "qa-regression-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0255",
+   "at": "2026-12-27T03:31:37Z"
   }
  ]
 }

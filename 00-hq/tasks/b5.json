@@ -1184,11 +1184,11 @@
   "owner": "Kalpa",
   "title": "Book 8 of 22: Colouring book. Publish 24 Jan 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Adult colouring book, raw material: 5 themes that are original and not a known character or place, 40 page ideas for the strongest one, each in one line (main shape, what fills the space, how busy from 1 to 5), so that no two pages feel alike.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 17 Jan, buyer check 20 Jan, shown to Akhil 22 Jan.\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-20b): The draft incorrectly uses UNVERIFIED instead of UNKNOWN for all unverified items and includes unverified dates and figures.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:19+00:00",
-  "updated": "2026-12-27T23:21:36Z",
+  "updated": "2026-12-27T23:52:53Z",
   "kind": "reasoning",
-  "model": "gemma-4-26b-a4b-it",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
@@ -1199,8 +1199,7 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/OW-book-08-colouring.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "OW-book-20-layouts",
@@ -1209,24 +1208,21 @@
   "owner": "Kalpa",
   "title": "Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:24+00:00",
-  "updated": "2026-12-27T13:55:01Z",
+  "updated": "2026-12-27T23:56:05Z",
   "kind": "reasoning",
-  "model": "gemini-3.6-flash",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
-   "rules": 3
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:  \n- Add a verdict line after the OKRs (e.g., “Verdict: go – all OKRs have dates, owners, and no conflicting evidence.”)  \n- Attach the owner role (“Lead Layout Architect (Kalpa Orchestrator)”) to each OKR to satisfy the “no goal without an owner role” rule.  \n- Provide a brief reason citing gate evidence (e.g., “All OKRs are defined with dates and owners; no conflicting data; project ready for Akhil’s review.”)",
-  "draft_prev": "### 1. One-line Summary\nThis document outlines the internal framework and 60 layout recipes for Book 20 of 22 (Design Layout Recipe Book), targeted for publication on 7 March 2027 strictly upon founder approval.\n\n### 2. Source Verification & Status\n- **Book 20 of 22 (Design layout recipe book)**: UNVERIFIED (Source: UNVERIFIED – not found in repo files).\n- **Target Publication Date (7 March 2027)**: UNVERIFIED (Source: UNVERIFIED – not found in repo files). Requires explicit approval from Akhil before any public launch.\n- **Timeline Dates (Draft: 28 Feb 2027, Buyer Check: 3 Mar 2027, Akhil Review: 5 Mar 2027)**: UNVERIFIED (Source: UNVERIFIED – not found in repo files).\n- **Target Recipe Count (60 Layouts)**: UNVERIFIED (Source: UNVERIFIED – not found in repo files).\n\n---\n\n### 3. Execution Strategy & Diagnosis\n- **Bottleneck**: Public availability of the repository prevents drafting full proprietary book content directly in this file.\n- **Guiding Policy**: Define an abstract taxonomy of 60 standard printable/digital composition grids using generic geometric ratios and simple structural rules. No proprietary names, brand names, or specific tools are mentioned.\n- **Coherent Action Plan**:\n  1. Internal structural draft complete: 28 Feb 2027 [UNVERIFIED].\n  2. Structure and clarity check: 3 Mar 2027 [UNVERIFIED].\n  3. Presentation to Akhil for review: 5 Mar 2027 [UNVERIFIED].\n  4. Commercial release: 7 Mar 2027 [UNVERIFIED] (only after Akhil's explicit approval).\n\n---\n\n### 4. Layout Recipe Framework Matrix (60 Layouts)\n\nThe following taxonomy outlines the exact grid structure, typography proportions, padding ratios, and anti-patterns for 60 standard layout formats across 6 core categories.\n\n#### Category A: Posters (Layouts 1–10)\n- **Grid Structure**: 3×3 module grid with 1/12 margin edges.\n- **Base Dimensions**: 4:5 vertical proportion or 1:1.414 standard vertical ratio.\n- **Typography Scale**: Display title (1/10 canvas height), Secondary header (1/25 canvas height), Body text (1/50 canvas height).\n- **Spacing**: Minimum internal element gap = 1/24 canvas width.\n- **Anti-Pattern (When NOT to use)**: Text-heavy technical manuals or dense tables.\n\n#### Category B: Menus (Layouts 11–20)\n- **Grid Structure**: 2-column or 3-column vertical split with 1/8 top and bottom margins.\n- **Base Dimensions**: 1:2 tall vertical ratio or 1:1.414 standard fold.\n- **Typography Scale**: Category header (1/30 item height), Item name (1/45 item height), Price/Description (1/60 item height).\n- **Spacing**: Item vertical separation = 1.5× body font size; column gap = 1/16 canvas width.\n- **Anti-Pattern (When NOT to use)**: Single-image focal promotions or artistic portfolio displays.\n\n#### Category C: Social Posts (Layouts 21–30)\n- **Grid Structure**: Single central focal block or 2×2 split grid.\n- **Base Dimensions**: 1:1 square or 4:5 vertical canvas.\n- **Typography Scale**: Headline (1/8 canvas width), Callout (1/16 canvas width), Subtext (1/24 canvas width).\n- **Spacing**: Edge padding = 1/10 canvas width.\n- **Anti-Pattern (When NOT to use)**: Long-form narrative text exceeding 30 words.\n\n#### Category D: Flyers (Layouts 31–40)\n- **Grid Structure**: Headline banner (top 1/4), 2-column body split (middle 2/4), Footer strip (bottom 1/4).\n- **Base Dimensions**: 1:1.414 standard vertical format.\n- **Typography Scale**: Main title (1/12 canvas height), Subhead (1/28 canvas height), Body (1/48 canvas height).\n- **Spacing**: Section dividers = 1/36 canvas height; margin padding = 1/16 canvas width.\n- **Anti-Pattern (When NOT to use)**: Minimalist luxury branding with high negative-space requirements.\n\n#### Category E: Cards (Layouts 41–50)\n- **Grid Structure**: Horizontal half-split or 1/3 accent block with 2/3 text block.\n- **Base Dimensions**: 7:4 horizontal ratio.\n- **Typography Scale**: Primary name/title (1/14 canvas width), Secondary details (1/24 canvas width).\n- **Spacing**: Inner margin boundary = 1/12 canvas width.\n- **Anti-Pattern (When NOT to use)**: Multi-paragraph descriptions or complex data tables.\n\n#### Category F: One-Page Documents (Layouts 51–60)\n- **Grid Structure**: Single-column narrative block with top 1/6 header zone and 1/12 margin boundary.\n- **Base Dimensions**: 1:1.414 standard vertical sheet.\n- **Typography Scale**: Title (1/20 page height), Section Heading (1/35 page height), Body (1/65 page height).\n- **Spacing**: Line height = 1.4× text size; paragraph spacing = 1.0× text size.\n- **Anti-Pattern (When NOT to use)**: Image-dominant promotional displays without structured text.\n\n---\n\n### 5. OKRs & Ownership\n\n- **Objective**: Finalize and prepare Book 20 structural blueprint for founder review without publishing core text in the public repo.\n- **Key Result 1**: Complete internal verification of all 60 modular layout specifications by 28 Feb 2027 [UNVERIFIED].\n- **Key Result 2**: Conduct buyer-clarity review on recipe structures by 3 Mar 2027 [UNVERIFIED].\n- **Key Result 3**: Obtain founder sign-off from Akhil on 5 Mar 2027 [UNVERIFIED] prior to any release on 7 Mar 2027 [UNVERIFIED].\n- **Role Owner**: Lead Layout Architect (Kalpa Orchestrator).",
-  "best_rank": 18,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/OW-book-20-layouts.md"
  },
  {
   "id": "OW-book-17-study-habits",

@@ -1,8 +1,8 @@
 {
  "_note": "Written by autoship jobs. last_deployed_commit = the main commit live on kalpalabs.dpdns.org (from 00-hq/log/deploys.csv, 17 Dec 2026 row 6b246b67).",
- "last_deployed_commit": "40bebb4a0dbc2a4ea25d04efb5a72d1b7628e0c2",
- "last_deploy_id": "6b2d4cabd916a2a8bdcf53c4",
- "last_deploy_at": "2026-12-24T16:49:15Z",
+ "last_deployed_commit": "f1379b5586d94023004853d168fefe5e7d49be8f",
+ "last_deploy_id": "6b30f1e720d2dbce27e94fee",
+ "last_deploy_at": "2026-12-27T11:56:10Z",
  "history": [
   {
    "at": "2026-12-23T00:49:17Z",
@@ -34,6 +34,13 @@
    "sha": "f1379b5586d94023004853d168fefe5e7d49be8f",
    "deploy": "6b30f1e720d2dbce27e94fee",
    "rolled_back_to": "6b2d4cabd916a2a8bdcf53c4"
+  },
+  {
+   "at": "2026-12-27T11:56:10Z",
+   "sha": "f1379b5586d94023004853d168fefe5e7d49be8f",
+   "deploy": "6b30f1e720d2dbce27e94fee",
+   "restored": true,
+   "why": "Akhil go 27 Dec: restore built Dodo + updated pages deploy after smooth-scroll tap fix (0 credits)"
   }
  ],
  "held_note": "8dda02163831",

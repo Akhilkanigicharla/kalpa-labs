@@ -2,6 +2,14 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b4-tab-lifeboat-2026w52-pack-r2 · Legal check of M-b4-tab-lifeboat-2026w52-pack-r2 (marketing): Marketing pack for legal rev
+_2026-12-27T09:00:59Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r2.md`_
+- 1. P0 · L1 · "Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy (policy pages 1.0, merged 19 Dec 2026). No street address (owner's rule) and no phone." · Rule: 
+- 2. P0 · L2 · "Subject: Never lose your browser tabs again" · Rule: All outward-facing communications must contain seller identity and contact (CHECK L2). · Fix: Add seller name and contact email to the outreach message body.
+- 3. P1 · L4 · "The basic version is free today. It includes saving, restoring, imports, the backup file, and one schedule." · Rule: Refund eligibility and terms must be clearly stated (CHECK L4). · Fix: Add a refund policy statement for the extension.
+- 4. P1 · L5 · "1. Install Tab Lifeboat, a free Chrome extension, from https://kalpalabs.dpdns.org/tab-lifeboat/." · Rule: Delivery method for digital goods must be clearly described (CHECK L5). · Fix: Clarify that the extension is installed instantly via the Chrome Web Store link.
+- Lawyer read: NEEDS LAWYER - Identity and grievance contact details (L1/L2) require final verification; refund wording (L4) also needs legal sign-off.
+
 ### L-R-b4-faq-20261226 · Legal check of R-b4-faq-20261226 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
 _2026-12-27T01:24:54Z · `00-hq/knowledge/L-R-b4-faq-20261226.md`_
 - 1. P0 · L1 · MISSING: legal name, city and email · Rule: Identity details must appear on the platform · Fix: Add “Kalpa Labs, Hyderabad, contact@kalpalabs.com” in the footer of the FAQ page.
@@ -154,9 +162,3 @@ _2026-12-21T22:20:31Z · `00-hq/knowledge/L-M-b8-map-story-launch-pack-r3.md`_
 - 1. P0 · L1 · "We write" · Rule: Seller identity (name, location) missing from the body text or footer of marketing drafts · Fix: Add seller identity in the footer: Kalpa Labs, Hyderabad.
 - 2. P1 · L2 · "We write" · Rule: Grievance officer details (name, designation, email, 48h response) missing from marketing pack footer · Fix: Add grievance officer contact details in the footer.
 - Lawyer read: NEEDS LAWYER - marketing copy touches third-party trademarks (Anthropic/Claude) and unreleased product terms | none needed for these findings
-
-### L-M-b3-tracker-2026w51-pack-r4 · Legal check of M-b3-tracker-2026w51-pack-r4 (marketing): Marketing pack for legal review: 
-_2026-12-21T21:51:23Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r4.md`_
-- 1. P0 · L13 · "Try the free exam study tracker today: https://kalpalabs.dpdns.org/kits/app/" · Rule: Free claims must match COMPANY FACTS · Fix: Ensure link leads directly to the verified free exam study tracker without implying any purchase.
-- 2. P1 · L12 · "SLIDE 4: Free, no sign-up needed, and works completely offline." · Rule: Marketing claims must avoid unverified guarantees · Fix: Clarify that offline capability is as built in the web app.
-- Lawyer read: NEEDS LAWYER - consumer-facing marketing claims in multi-language pack | none needed for these findings

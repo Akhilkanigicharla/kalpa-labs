@@ -2982,16 +2982,16 @@
   "role": "rnd-idea-generator",
   "checker": "rnd-gate",
   "proof": "three ideas, each reusing a named part",
-  "updated": "2026-12-27T01:23:02Z",
+  "updated": "2026-12-27T01:51:37Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "gate",
   "lint_last": [
    "needs at least 1 source link(s) (https://...), found 0"
   ],
-  "tries": 1,
+  "tries": 2,
   "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
-  "draft_prev": "I need to read the files that were not shown in full. Let me pull the missing content.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n08-microapps/README.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/status/money-loop.json\n</parameter>\n</function>\n</tool_call>",
+  "draft_prev": "I need to read the files that were not shown in full.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n08-microapps/README.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/status/money-loop.json\n</parameter>\n</function>\n</tool_call>",
   "best_rank": -1
  },
  {
@@ -3010,7 +3010,9 @@
   "created": "2026-12-25T13:01:28+00:00",
   "role": "design-motion",
   "checker": "design-critic",
-  "proof": "a list of controls by page"
+  "proof": "a list of controls by page",
+  "updated": "2026-12-27T01:52:23Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-eng-database",

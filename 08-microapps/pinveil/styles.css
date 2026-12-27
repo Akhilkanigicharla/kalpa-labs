@@ -67,8 +67,8 @@ strong{font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
 code,kbd,pre,samp{font-family:var(--f-mono);font-variant-numeric:slashed-zero}
-code{font-size:.88em;background:var(--tint);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
-kbd{font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--panel)}
+code{font-size:.88em;background:var(--tint);border:1px solid var(--line);padding:1px 6px;border-radius:var(--r-s);overflow-wrap:anywhere}
+kbd{font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--r-s);padding:1px 6px;background:var(--panel)}
 
 /* ---------- top bar ---------- */
 .bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -131,7 +131,7 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
   background-image:radial-gradient(circle at 1px 1px,color-mix(in oklab,var(--l7) 50%,transparent) 1px,transparent 1.4px);background-size:18px 18px;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 900px,#000 1300px,#000 calc(100% - 200px),transparent);mask-image:linear-gradient(to bottom,transparent 0,transparent 900px,#000 1300px,#000 calc(100% - 200px),transparent)}
 @media (min-width:980px){.stage::before{-webkit-mask-image:radial-gradient(70% 90% at 100% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 90% at 100% 50%,#000 30%,transparent 80%)}}
-@media (max-width:979px){.stage{border-radius:0 0 28px 28px}}
+@media (max-width:979px){.stage{border-radius:0 0 var(--r-l) var(--r-l)}}
 /* 23 Dec 2026, Akhil: no black bands ("other than this black theme do that for all"). The top band is light like every
    Kalpa page; only the keypad itself keeps its dark body, as the drawing of a real kiosk. */
 .stage{--night:var(--tint);--night-2:var(--panel);--night-3:var(--tint-2);--night-line:var(--line);--night-fg:var(--fg);
@@ -177,7 +177,7 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
 .answer pre{margin:8px 0 0;padding:12px;border-radius:var(--r-s);background:var(--night);border:1px solid var(--night-line);font-size:13px;overflow-x:auto;color:var(--night-fg)}
 
 /* ---------- the keypad: a machined object ---------- */
-.device{position:relative;max-width:360px;margin:0 auto;padding:24px 20px 28px;border-radius:32px;
+.device{position:relative;max-width:360px;margin:0 auto;padding:24px 20px 28px;border-radius:var(--r-l);
   background:linear-gradient(180deg,var(--night-3) 0%,color-mix(in oklab,var(--night-3) 60%,var(--night-2)) 18%,var(--night-2) 46%,color-mix(in oklab,var(--night-2) 50%,var(--night)) 80%,var(--night) 100%);
   box-shadow:inset 0 1px 0 color-mix(in oklab,var(--hero-fg) 22%,transparent),inset 0 -2px 0 color-mix(in oklab,black 45%,transparent),
     0 2px 0 var(--night-line),0 32px 56px -28px var(--night-shadow),0 12px 20px -12px var(--night-shadow);
@@ -199,7 +199,7 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
 .face{position:relative;aspect-ratio:3/4;width:100%}
 .keys{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr 1fr}
 .cell{padding:6px;display:flex}
-.key{flex:1;min-height:56px;border:0;border-radius:16px;cursor:pointer;color:var(--night);font:600 var(--t-sm,14px)/1.1 var(--f-body);padding:4px;
+.key{flex:1;min-height:56px;border:0;border-radius:var(--r-m);cursor:pointer;color:var(--night);font:600 var(--t-sm,14px)/1.1 var(--f-body);padding:4px;
   background:linear-gradient(180deg,var(--cap) 0%,var(--cap) 55%,var(--cap-low) 100%);
   box-shadow:inset 0 -3px 0 var(--cap-edge),inset 0 1px 0 color-mix(in oklab,white 70%,transparent),0 3px 0 color-mix(in oklab,var(--night) 70%,black),0 10px 14px -10px black;
   transition:transform 90ms var(--ease),box-shadow 90ms var(--ease);-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -231,7 +231,7 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
 .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bad)}
 .monitor-body{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:start}
 .camgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
-.camcell{display:grid;place-items:center;aspect-ratio:1;border-radius:6px;border:1px solid var(--night-line);font:600 12px/1 var(--f-mono);color:var(--night-fg)}
+.camcell{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-s);border:1px solid var(--night-line);font:600 12px/1 var(--f-mono);color:var(--night-fg)}
 .camcell.hit{background:color-mix(in oklab,var(--l7) 45%,var(--night-2));border-color:var(--night-mute)}
 .camcell.blank{border-style:dashed;opacity:.5}
 .readout{display:grid;gap:8px;margin:0;font-size:var(--t-sm,14px)}
@@ -386,7 +386,7 @@ th[scope=row]{font-weight:600}
 .doc .scroll{margin:16px 0}
 .endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 8px}
 .endpoint h3{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--t-base,16px);font-variant-numeric:slashed-zero}
-.verb{font:600 var(--t-xs,13px)/1.8 var(--f-mono);padding:0 8px;border-radius:6px;background:var(--tint-2);color:var(--fg);letter-spacing:0}
+.verb{font:600 var(--t-xs,13px)/1.8 var(--f-mono);padding:0 8px;border-radius:var(--r-s);background:var(--tint-2);color:var(--fg);letter-spacing:0}
 .pager{display:flex;justify-content:space-between;gap:16px;margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
 .pager a{display:grid;gap:2px;min-height:44px;text-decoration:none;font-weight:600}
 .pager a span{font:600 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -449,7 +449,7 @@ dialog .row{justify-content:flex-end;margin:24px 0 0}
 .match p{margin:0;color:var(--night-mute)}
 .match .sas{font-size:var(--t-4xl,36px);margin:12px 0}
 .biggrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.bigcell{display:grid;place-items:center;aspect-ratio:1.2;border-radius:16px;background:var(--cap);color:var(--night);font:600 var(--t-3xl,30px)/1 var(--f-mono);font-variant-numeric:slashed-zero;
+.bigcell{display:grid;place-items:center;aspect-ratio:1.2;border-radius:var(--r-m);background:var(--cap);color:var(--night);font:600 var(--t-3xl,30px)/1 var(--f-mono);font-variant-numeric:slashed-zero;
   box-shadow:inset 0 -3px 0 var(--cap-edge)}
 .bigcell.fn{background:transparent;box-shadow:inset 0 0 0 1px var(--night-line);color:var(--night-mute);font:600 var(--t-sm,14px)/1.2 var(--f-body)}
 .progress{display:flex;justify-content:center;gap:12px}

@@ -1,0 +1,108 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --fg: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #166534;
+  --accent-fg: #ffffff;
+  --danger: #b91c1c;
+  --talk: #1d4ed8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --fg: #f8fafc;
+    --muted: #cbd5e1;
+    --border: #273244;
+    --accent: #22c55e;
+    --accent-fg: #052e16;
+    --danger: #ef4444;
+    --talk: #3b82f6;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+.top {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { font-weight: 800; color: var(--fg); text-decoration: none; font-size: 1.1rem; min-height: 44px; display: inline-flex; align-items: center; }
+.back { color: var(--accent); text-decoration: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 40px; display: grid; gap: 20px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+}
+.eyebrow { margin: 0 0 6px; font-size: 0.85rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+h1 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.2; }
+h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.sub { margin: 0 0 16px; color: var(--muted); font-size: 0.96rem; }
+.row { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+@media (min-width: 560px) { .row { grid-template-columns: 1fr 1fr; } }
+.field { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
+.field input, .field select, .typebar input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 1rem;
+}
+.dialer { display: grid; justify-items: center; gap: 16px; padding: 18px 0; }
+.orb {
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--bg);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 4px;
+  padding: 12px;
+}
+.orb.live { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.16); }
+.orb span { font-size: 0.85rem; color: var(--muted); }
+.orb strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
+.btn {
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-call { background: var(--accent); color: var(--accent-fg); }
+.btn-talk { background: var(--talk); color: #ffffff; }
+.btn-end { background: var(--danger); color: #ffffff; }
+.btn-send { background: var(--fg); color: var(--bg); min-width: 84px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.log { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; margin: 8px 0 14px; }
+.bubble { padding: 10px 14px; border-radius: 12px; font-size: 0.95rem; max-width: 92%; }
+.bubble.user { justify-self: end; background: var(--talk); color: #ffffff; }
+.bubble.ai { justify-self: start; background: var(--bg); border: 1px solid var(--border); color: var(--fg); }
+.typebar { display: flex; gap: 8px; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 16px; font-size: 0.92rem; min-height: 44px; }
+.check input { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; }
+.msg { min-height: 24px; margin: 10px 0 0; font-weight: 600; font-size: 0.95rem; }
+.foot { max-width: 720px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 0.85rem; }
+.foot a { color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }

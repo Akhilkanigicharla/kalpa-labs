@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call Kalpa AI — Live Inbound Audio Agent | Kalpa Labs</title>
+  <meta name="description" content="Tap once to talk live with Kalpa Labs' inbound AI audio calling agent in English, Telugu, Hindi, Tenglish, or Hinglish. Free web call, instant callback booking." />
+  <link rel="canonical" href="https://kalpalabs.dpdns.org/call/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:site_name" content="Kalpa Labs" />
+  <meta property="og:title" content="Call Kalpa AI — Live Inbound Audio Agent" />
+  <meta property="og:description" content="Live two-way AI voice call for Kalpa Labs &amp; BotBhai demos in 5 Indian languages." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kalpalabs.dpdns.org/call/" />
+  <meta property="og:image" content="https://kalpalabs.dpdns.org/og.png" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Call Kalpa AI","url":"https://kalpalabs.dpdns.org/call/","description":"Inbound AI audio calling and lead conversion assistant for Kalpa Labs and BotBhai demos."}</script>
+  <link rel="stylesheet" href="/call/call.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Kalpa Labs</a>
+    <a class="back" href="/">All products</a>
+  </header>
+  <main class="wrap">
+    <section class="card hero" aria-labelledby="h-call">
+      <p class="eyebrow">Inbound AI Audio Agent · Free Web Call</p>
+      <h1 id="h-call">Call Kalpa AI live</h1>
+      <p class="sub">Speak in English, తెలుగు, हिन्दी, Tenglish, or Hinglish. Ask about BotBhai, Map Story, Exam Kits, or book a callback with Akhil.</p>
+
+      <div class="row">
+        <label class="field">
+          <span>Language</span>
+          <select id="lang">
+            <option value="">Auto-detect (5 languages)</option>
+            <option value="en">English</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te-latn">Tenglish</option>
+            <option value="hi-latn">Hinglish</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Demo mode</span>
+          <select id="biz">
+            <option value="kalpa">Kalpa Labs (Company Sales)</option>
+            <option value="salon">BotBhai Demo — Salon</option>
+            <option value="gym">BotBhai Demo — Gym</option>
+            <option value="realestate">BotBhai Demo — Real Estate</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="dialer">
+        <div class="orb" id="orb" aria-live="polite">
+          <span id="status">Ready to call</span>
+          <strong id="timer">00:00</strong>
+        </div>
+        <div class="controls">
+          <button type="button" class="btn btn-call" id="btnCall">Start Audio Call</button>
+          <button type="button" class="btn btn-talk" id="btnTalk" hidden>Tap to Speak</button>
+          <button type="button" class="btn btn-end" id="btnEnd" hidden>End Call</button>
+        </div>
+      </div>
+
+      <div class="log" id="log" aria-label="Call transcript"></div>
+
+      <form class="typebar" id="typeForm">
+        <label class="sr-only" for="typeIn">Type instead of speaking</label>
+        <input id="typeIn" type="text" maxlength="500" placeholder="Or type a message during the call..." />
+        <button type="submit" class="btn btn-send">Send</button>
+      </form>
+    </section>
+
+    <section class="card lead-card" aria-labelledby="h-lead">
+      <h2 id="h-lead">Confirm callback / lead details</h2>
+      <p class="sub">Share your details once and Akhil will call or WhatsApp you within 1 working day (IST).</p>
+      <form id="leadForm" novalidate>
+        <div class="row">
+          <label class="field">
+            <span>Your name</span>
+            <input id="lName" type="text" required maxlength="80" autocomplete="name" placeholder="e.g. Ravi Kumar" />
+          </label>
+          <label class="field">
+            <span>Phone / WhatsApp</span>
+            <input id="lPhone" type="tel" required maxlength="16" autocomplete="tel" placeholder="+91 98765 43210" />
+          </label>
+        </div>
+        <label class="field">
+          <span>What do you need?</span>
+          <input id="lNeed" type="text" required maxlength="240" placeholder="e.g. BotBhai voice agent for my salon" />
+        </label>
+        <label class="field">
+          <span>Best time to call (IST)</span>
+          <input id="lTime" type="text" maxlength="60" placeholder="e.g. Today 6 PM IST" />
+        </label>
+        <label class="check">
+          <input id="lConsent" type="checkbox" required />
+          <span>Yes, it is OK for Kalpa Labs to call or WhatsApp me about this request.</span>
+        </label>
+        <button type="submit" class="btn btn-call" id="btnLead">Save Callback Request</button>
+        <p class="msg" id="leadMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>Kalpa Labs · Hyderabad, India · AI audio assistant (you are speaking with an AI). <a href="/privacy.html">Privacy</a></p>
+  </footer>
+  <script src="/call/call.js" defer></script>
+</body>
+</html>

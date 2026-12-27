@@ -1,8 +1,8 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 2,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 1,
-  "GEMINI_API_KEY|gemma-4-31b-it": 2,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 3,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 2,
+  "GEMINI_API_KEY|gemma-4-31b-it": 3,
   "GROQ_API_KEY|openai/gpt-oss-120b": 13,
   "GROQ_API_KEY|openai/gpt-oss-20b": 16,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 2,
@@ -14,8 +14,13 @@
  "spent_models": {},
  "tokens": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": [
-   1236,
-   1263,
+   3233,
+   1821,
+   0
+  ],
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
+   1517,
+   27,
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [

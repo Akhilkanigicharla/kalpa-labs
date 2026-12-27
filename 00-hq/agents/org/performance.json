@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T13:24:08Z",
+ "at": "2026-12-27T13:55:46Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -807,7 +807,7 @@
    "dept": "finance",
    "stars": 3.5,
    "n": 1,
-   "rejected": 0
+   "rejected": 1
   },
   {
    "agent": "Tax (GST and VAT)",
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-27T13:24:08Z",
+ "updated": "2026-12-27T13:55:46Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -999,7 +999,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1035,7 +1035,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1059,7 +1059,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1299,7 +1299,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1587,7 +1587,7 @@
    "tasks": 4,
    "good": 1,
    "stars": 3.5,
-   "score": 3.46,
+   "score": 3.45,
    "rank_score": 0.0456,
    "provisional": true,
    "action": "keep",
@@ -1899,7 +1899,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.15,
+   "score": 3.14,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2065,10 +2065,10 @@
    "name": "Billing and refunds",
    "dept": "finance",
    "tasks": 1,
-   "good": 1,
+   "good": 0,
    "stars": 3.5,
-   "score": 3.52,
-   "rank_score": 0.2065,
+   "score": 3.4,
+   "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2268,7 +2268,7 @@
   "marketing": 0.617,
   "sales": 0.617,
   "customer": 0.48,
-  "finance": 0.515,
+  "finance": 0.483,
   "legal": 0.711
  }
 }

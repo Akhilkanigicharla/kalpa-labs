@@ -901,7 +901,7 @@
   "role": "legal-compliance",
   "checker": "exec-gatekeeper",
   "proof": "each finding quotes the page and the rule",
-  "updated": "2026-12-27T13:23:32Z",
+  "updated": "2026-12-27T13:51:12Z",
   "kind": "legal",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
@@ -913,7 +913,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
   "draft_prev": "Kavi here. 25 Dec.\n\n### Compliance Review: Map Story Sales Page\n\n| Quote | Check | Finding | Fix |\n| :--- | :--- | :--- | :--- |\n| `\"price\":\"299\",\"priceCurrency\":\"INR\"` (`index.html#L48`) | L1 | Matches `COMPANY FACTS`. | None. |\n| [No mention of Claude requirement in snippet] | L2 | Missing mandatory disclosure. | Add \"Requires paid Claude plan\" text. |\n| [No 18+ line found] | L14 | Missing age restriction. | Add \"18+\" to footer. |\n| [No refund policy for Map Story in `COMPANY FACTS`] | L5 | Refund terms for this product are UNVERIFIED. | Update `COMPANY FACTS` to include Map Story. |\n| [No \"demo\" label found] | L22 | Demo status is UNVERIFIED. | Add \"Demo\" label if applicable. |\n\n**NEEDS LAWYER:** The refund policy for Map Story is not defined in `COMPANY FACTS` — needs CEO/legal decision.\n\n### Top Friction Points\n1️⃣ Missing Claude plan requirement disclosure.\n2️⃣ Missing 18+ age restriction.\n3️⃣ Unverified refund terms for this specific product.\n\n### Design Critique\n- Footer links (`index.html#L60`) lack sufficient tap padding for mobile users — needs better touch targets.\n\n### Ideas\n- Add a \"Refunds\" summary snippet to the main sales page to build trust.\n- Source: `00-hq/site/map-story/index.html`\n\nEnglish | తెలుగు | हिन्दी | Tenglish | Hinglish\nDone.",
-  "best_rank": -3
+  "best_rank": -3,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-legal-ip",

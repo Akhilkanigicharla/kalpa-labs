@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b4-store-listing-20261226 · Legal check of R-b4-store-listing-20261226 (b4): Store listing check: Tab Lifeboat on the 
+_2026-12-27T00:26:08Z · `00-hq/knowledge/L-R-b4-store-listing-20261226.md`_
+- 1. P0 · L26 · **"Your tabs stay on your computer."** · Rule: Every page that makes a data‑handling claim must disclose purpose, retention period, deletion route and a contact point (Checklist L26). · Fix: Add a concise privacy notice or link, e.g.: *“We do not collect or store your browsing data; ta
+
 ### R-legal-claims-deals-20261227 · Affiliate and deal-price check: Telugu Deals site (Sunday)
 _2026-12-26T19:54:10Z · `00-hq/knowledge/R-legal-claims-deals-20261227.md`_
 - 1. P0 · L1 · MISSING: legal name, city, email · Rule: Website footer must show identity · Fix: Add footer with Kalpa Labs, Hyderabad, and email.

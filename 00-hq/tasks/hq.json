@@ -3069,7 +3069,7 @@
   "role": "exec-chief-of-staff",
   "checker": "exec-gatekeeper",
   "proof": "every line has an owner and a next step",
-  "updated": "2026-12-27T13:21:23Z",
+  "updated": "2026-12-27T13:52:10Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "openai/gpt-oss-20b",

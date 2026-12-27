@@ -2943,7 +2943,7 @@
   "owner": "Kavi",
   "title": "Tax (GST and VAT) (Finance): What changes in tax the day PayPal opens",
   "details": "From our own tax note only: India, EU, UK and US, one line each, and what Sir must decide. AI review, not a tax adviser's opinion. read: 00-hq/worldwide-readiness.md, 00-hq/research/worldwide-2026-12-22/legal-tax.md proof: each line cites the note checked by: fin-auditor target: money; product: Sales abroad; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/worldwide-readiness.md",
    "00-hq/research/worldwide-2026-12-22/legal-tax.md"
@@ -2952,17 +2952,18 @@
   "role": "fin-tax",
   "checker": "fin-auditor",
   "proof": "each line cites the note",
-  "updated": "2026-12-27T00:51:56Z",
+  "updated": "2026-12-27T01:22:16Z",
   "kind": "legal",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "gate",
-  "lint_last": [
-   "needs at least 1 source link(s) (https://...), found 0"
-  ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
-  "draft_prev": "**Tax the day PayPal opens**\n\nSource: 00-hq/research/worldwide-2026-12-22/legal-tax.md (tax note, 22 Dec 2026), summarized in 00-hq/worldwide-readiness.md. Checked by fin‑auditor. AI review, not a tax adviser’s opinion.  \n**Not legal advice: checked against Kalpa checks L1‑L30 only.**\n\nPayPal for buyers outside India is not live yet. COMPANY FACTS says “Paying from outside India opens soon”.\n\n**India** — Kalpa Labs is not registered under GST, so an invoice has no GSTIN field and no tax line; what a PayPal receipt means for Indian tax is **UNVERIFIED** (not in the files I can read).\n\n**EU** — VAT is due on digital sales to EU consumers from the first euro; the €10,000 threshold applies only to EU‑based sellers (non‑Union OSS). Plain PayPal does not charge or pay this VAT; Dodo Payments is the seller of record for EU, EEA and UK buyers. Sources: skat.dk (“About the non‑Union scheme”), revenue.ie (“Non‑Union scheme”) (both 22 Dec 2026).\n\n**UK** — No threshold for overseas sellers of digital services; VAT is due from the first UK sale, charged and paid by Dodo as seller of record. Source: gov.uk (“VAT rules for supplies of digital services to consumers”) (22 Dec 2026).\n\n**US** — **UNVERIFIED** (US sales‑tax lines are not in the files I can read).\n\n### What Sir (Akhil) must decide\n1. Open PayPal for the rest of the world only after Dodo approves him and the keys are set; until then EU, EEA and UK visitors see “Paying from the EU, EEA or UK opens soon” and nothing is charged.  \n2. Decide whether steady EU sales need an EU representative under GDPR Article 27 (the occasional‑processing exemption may not cover steady sales; a representative service costs money).  \n3. Confirm whether the made‑for‑you video counts as an electronically supplied service for EU VAT (not checked yet).  \n4. Confirm B2B VAT treatment for BotBhai and Ledger Peaks abroad (not checked yet).\n\n**Findings**  \nNo issues found against checks L1‑L30.\n\n**Lawyer read:** NEEDS LAWYER ‑ cross‑border VAT/GST compliance, the need for an EU GDPR representative, and B2B VAT treatment all require formal legal review.",
-  "best_rank": -1
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "council: openai/gpt-oss-120b, qwen/qwen3.8-27b (1 of 2 PASS)",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove the statement “Kalpa Labs is not registered under GST” or mark it **UNVERIFIED** since no repo file confirms GST registration status.\n- Add a brief note that GST implications for India when PayPal opens are **UNVERIFIED** and will need verification (e.g., possible registration and GST collection).\n- Clarify that PayPal itself does not handle VAT/GST; Dodo Payments remains the seller of record for EU/UK VAT, and any GST collection for Indian buyers must be handled separately.\n- Mention that US sales‑tax treatment is currently **UNVERIFIED** and should be checked before PayPal goes live.\n- Keep the “Lawyer read: NEEDS LAWYER” disclaimer for cross‑border VAT/GST compliance.",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
+  }
  },
  {
   "id": "W-first-rnd-idea-generator",
@@ -2980,7 +2981,18 @@
   "created": "2026-12-25T13:00:28+00:00",
   "role": "rnd-idea-generator",
   "checker": "rnd-gate",
-  "proof": "three ideas, each reusing a named part"
+  "proof": "three ideas, each reusing a named part",
+  "updated": "2026-12-27T01:23:02Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gate",
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "draft_prev": "I need to read the files that were not shown in full. Let me pull the missing content.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n08-microapps/README.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/status/money-loop.json\n</parameter>\n</function>\n</tool_call>",
+  "best_rank": -1
  },
  {
   "id": "W-first-design-motion",

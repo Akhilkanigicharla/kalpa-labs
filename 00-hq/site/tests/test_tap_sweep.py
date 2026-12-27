@@ -69,7 +69,7 @@ def sweep(page):
         if top != mine and not top.startswith("<label"):
             # "if needed" leaves a control alone when any part of it is on screen, so it can sit in the strip behind the
             # bottom bar only because of where the last control was. A person scrolls it up; covered means it stays covered.
-            e.evaluate("el=>el.scrollIntoView({block:'center'})")
+            e.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
             page.wait_for_timeout(40)
             bb = e.bounding_box() or bb
             top = page.evaluate(TOP_JS, [bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2])

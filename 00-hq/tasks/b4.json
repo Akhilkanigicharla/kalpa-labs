@@ -1364,7 +1364,7 @@
   "owner": "Lifeboat",
   "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
   "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/BUSINESS.md",
    "04-extensions/README.md"
@@ -1372,12 +1372,16 @@
   "created": "2026-12-28T00:00:00Z",
   "recurring": "listing",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-27T22:52:29Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "1. Listing text: Update the description to explicitly state that saving and restoring tabs has no daily limit on the free plan. This aligns with the \"honest selling\" rule in BUSINESS.md.\n\n2. Screenshot order: Arrange images to follow a problem-solution flow. Start with a visual of tab overload (the pain), followed by the one-click save action (the solution), the restored session list (the benefit), and a slide highlighting that data stays on the device (the privacy promise).\n\n3. Feedback form: Add a question asking, \"What specific event or habit usually causes you to lose your tabs?\" This provides evidence of the \"solved problem\" required by BUSINESS.md to guide future updates.\n\nNote: A Romanian-language line is not provided as it is not one of the five supported languages (English, Telugu, Hindi, Tenglish, Hinglish) and the install data is UNVERIFIED.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-27T23:20:42Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b4-listing-20261228.md"
  }
 ]

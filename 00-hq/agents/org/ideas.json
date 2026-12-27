@@ -4007,6 +4007,38 @@
    "rice": 0.0,
    "id": "IDEA0250",
    "at": "2026-12-27T00:31:21Z"
+  },
+  {
+   "title": "Establish explicit regression test suites for Kalpa apps and extensions",
+   "kind": "process",
+   "why": "Regression gatekeeper and phone tester show low quality scores (3.0 stars) and low task success rates. Standardizing testing checklists stops broken builds and lost sales.",
+   "by": "qa-regression-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0251",
+   "at": "2026-12-27T02:26:01Z"
+  },
+  {
+   "title": "Automate cross-device and usability test validation",
+   "kind": "reliability",
+   "why": "Phone tester and usability tester currently yield very low good task output (1 good out of 7 combined), leading to reduced overall product reliability.",
+   "by": "qa-regression-gate",
+   "reach": 1000.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0252",
+   "at": "2026-12-27T02:26:01Z"
   }
  ]
 }

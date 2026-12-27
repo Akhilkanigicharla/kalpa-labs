@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T01:58:46Z",
+ "at": "2026-12-27T02:25:12Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -117,9 +117,9 @@
    "agent": "Idea generator",
    "role": "rnd-idea-generator",
    "dept": "rnd",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.0,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Market validation analyst",
@@ -421,8 +421,8 @@
    "agent": "Motion and interaction designer",
    "role": "design-motion",
    "dept": "design",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-27T01:58:46Z",
+ "updated": "2026-12-27T02:25:12Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -927,7 +927,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.32,
+   "score": 3.31,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1032,10 +1032,10 @@
   "rnd-idea-generator": {
    "name": "Idea generator",
    "dept": "rnd",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
-   "stars": 3.5,
-   "score": 3.43,
+   "stars": 3.0,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1479,7 +1479,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.49,
+   "score": 3.48,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1488,11 +1488,11 @@
   "design-motion": {
    "name": "Motion and interaction designer",
    "dept": "design",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.43,
-   "rank_score": 0.0,
+   "score": 3.58,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1659,7 +1659,7 @@
    "tasks": 8,
    "good": 4,
    "stars": 3.5,
-   "score": 3.31,
+   "score": 3.3,
    "rank_score": 0.2152,
    "provisional": true,
    "action": "keep",
@@ -1983,7 +1983,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.49,
+   "score": 3.48,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -2255,15 +2255,15 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.609,
+ "company_mean": 0.608,
  "dept_mean": {
   "exec": 0.491,
   "product": 0.408,
-  "rnd": 0.519,
+  "rnd": 0.515,
   "eng": 0.431,
   "quality": 0.432,
   "security": 0.419,
-  "design": 0.893,
+  "design": 0.895,
   "content": 0.661,
   "marketing": 0.616,
   "sales": 0.624,

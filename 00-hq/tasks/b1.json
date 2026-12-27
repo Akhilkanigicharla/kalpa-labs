@@ -2532,7 +2532,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Which five features matter in the pilot, which can wait, and the one number that says the salon should pay.; read: 01-botbhai/docs/OFFER.md, 01-botbhai/README.md; proof: five features, each one already built; checked by: product-gate; target: money; product: BotBhai; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:05+00:00",
-  "updated": "2026-12-27T06:52:34Z",
+  "updated": "2026-12-27T07:23:11Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-20b",

@@ -1260,5 +1260,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes.; read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md; proof: a checklist with who and which file; checked by: eng-code-reviewer; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:47:40+00:00"
+ },
+ {
+  "id": "OW-first-mkt-pr",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
+  "details": "From the open-work list (the brain handed it out). Steps: One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing.; read: 04-extensions/store/listing.md, 04-extensions/README.md; proof: every claim has its listing line; checked by: mkt-gate; target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:47:58+00:00"
  }
 ]

@@ -1,27 +1,17 @@
 # W-first-sales-lead-research · Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video
 
-_Agent: Kavi · model @cf/google/gemma-4-26b-a4b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-26T11:22:34Z · status: waits for the free editor (closer.py)_
+_Agent: Kavi · model gemma-4-31b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-27T03:27:11Z · status: waits for the free editor (closer.py)_
 
-Research done. Money follows the pain. Here is who needs a ₹499 map video right now.
+Buyer personas for the ₹499 made-for-you map video:
 
-### High Urgency: Fast Payers
-| Rank | Buyer Type | The Job (Video Purpose) | Search Terms | Fit Reason |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | **Travel Creators** | Tracing routes from trip photos for Reels/Shorts | "travel reel map animation", "route animation" | `map-story-facts.md`: traces route from photos |
-| 2 | **Exam Teachers** | Visualizing geography/history for exam prep | "geography map for UPSC", "exam map revision" | `SELLING-PLAN.md`: exam map-revision reels |
-| 3 | **News Pages** | Explaining geopolitical shifts or border changes | "geopolitical map animation", "news map video" | `SELLING-PLAN.md`: YouTube explainers |
-| 4 | **History Channels** | Visualizing historical movements or empire borders | "historical map animation", "empire map video" | `SELLING-PLAN.md`: YouTube explainers |
-| 5 | **Real Estate Agents** | Showing property location and connectivity | "property location map video", "area map animation" | `map-story-facts.md`: turns photos into a map |
+* 1. Exam Teachers (TGPSC/UPSC/APPSC): Visualizes geography and history for students. Search: "TGPSC geography map animation", "UPSC map reels". Checked by: sales-deal-desk. Source: 08-microapps/map-story/SELLING-PLAN.md.
+* 2. Travel Content Creators: Turns trip photos and routes into reels. Search: "photos into animated map", "trip route animation". Checked by: sales-deal-desk. Source: 08-microapps/map-story/research/research-2026-12-19.md.
+* 3. History/Educational YouTubers: Explains territorial changes or movements. Search: "history map animation", "animated map for YouTube". Checked by: sales-deal-desk. Source: 08-microapps/map-story/SELLING-PLAN.md.
+* 4. Local News Pages: Shows incident locations or route maps. Search: "map animation for news", "route map video". Checked by: sales-deal-desk. Source: **UNVERIFIED**.
+* 5. Paid Claude Power Users: Gets high-quality visuals for personal projects. Search: "Claude map skill", "AI map video". Checked by: sales-deal-desk. Source: 08-microapps/map-story/SELLING-PLAN.md.
 
-### Low Urgency: Slower Payers
-| Rank | Buyer Type | The Job (Video Purpose) | Search Terms | Fit Reason |
-| :--- | :--- | :--- | :--- | :--- |
-| 6 | **Wedding Videographers** | Showing the journey to a destination wedding | "destination wedding map", "wedding route video" | UNVERIFIED |
-| 7 | **Local Business Owners** | Showing how to reach a shop or office | "how to reach my shop video", "business map" | `map-story-facts.md`: turns photos into a map |
-| 8 | **Documentary Makers** | Adding professional map overlays to stories | "documentary map animation", "map overlay" | `SELLING-PLAN.md`: YouTube explainers |
-| 9 | **NGO Communicators** | Visualizing areas of impact or aid distribution | "aid distribution map", "impact area animation" | UNVERIFIED |
-| 10 | **Educational App Devs** | Creating assets for geography modules | "educational map assets", "geography video" | UNVERIFIED |
-
-The fast payers—travelers and teachers—need this today. The rest can wait.
-
-English | తెలుగు | हिन्दी | Tenglish | Hinglish
+* 6. Tour Operators: Promotes specific travel itineraries. Search: "itinerary map animation", "tour route video". Checked by: sales-deal-desk. Source: **UNVERIFIED**.
+* 7. Real Estate Marketers: Shows proximity to landmarks. Search: "location map animation", "property route video". Checked by: sales-deal-desk. Source: **UNVERIFIED**.
+* 8. Event Organizers: Visualizes marathon or rally routes. Search: "marathon route animation", "event map video". Checked by: sales-deal-desk. Source: **UNVERIFIED**.
+* 9. Podcast Visualizers: Adds visuals to audio stories about places. Search: "story map animation", "place-based visuals". Checked by: sales-deal-desk. Source: **UNVERIFIED**.
+* 10. Corporate Designers: Shows company expansion or logistics. Search: "business map animation", "logistics route video". Checked by: sales-deal-desk. Source: **UNVERIFIED**.

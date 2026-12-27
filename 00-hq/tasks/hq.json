@@ -3027,8 +3027,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Database engineer (Engineering): Which stored data has no backup",
-  "details": "From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose. read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md proof: one row per database checked by: eng-code-reviewer target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose. read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md proof: one row per database checked by: eng-code-reviewer target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The table lists databases (BotBhai, JobCard) not requested, and the answer should focus only on Ledger Peaks and Kalpa QR.",
+  "status": "todo",
   "read": [
    ".github/workflows/db-backup.yml",
    ".github/workflows/qr-backup.yml",
@@ -3038,7 +3038,7 @@
   "role": "eng-database",
   "checker": "eng-code-reviewer",
   "proof": "one row per database",
-  "updated": "2026-12-27T05:54:43Z",
+  "updated": "2026-12-27T05:57:19Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3049,7 +3049,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-eng-database.md"
+  "output": "00-hq/knowledge/W-first-eng-database.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-exec-chief-of-staff",

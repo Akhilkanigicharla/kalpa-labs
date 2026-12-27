@@ -4183,6 +4183,42 @@
    "rice": 0.0,
    "id": "IDEA0261",
    "at": "2026-12-27T05:25:36Z"
+  },
+  {
+   "title": "Automated Web and Mobile Regression Smoke Gate via GitHub Actions and Playwright",
+   "kind": "reliability",
+   "why": "Regression gatekeeper and phone testing have low pass rates (Regression gatekeeper: 4 good out of 14 tasks; Phone tester: 1 good out of 6 tasks; 3.0 stars average). Implementing a zero-cost automated PR smoke test suite using Playwright mobile emulation in GitHub Actions will catch breaking regressions before manual reviews.",
+   "by": "qa-regression-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [
+    "https://playwright.dev/docs/emulation"
+   ],
+   "revenue_month_inr": null,
+   "status": "in pipeline",
+   "rice": 500.0,
+   "id": "IDEA0262",
+   "at": "2026-12-27T05:57:28Z"
+  },
+  {
+   "title": "Free Automated Web Vitals and Mobile Usability Audit Check via Lighthouse CI",
+   "kind": "process",
+   "why": "Usability testing achieved 0 good out of 1 task, and phone testing sits at 1 good out of 6 tasks. Integrating Lighthouse CI in the deployment pipeline enforces baseline mobile responsiveness, layout shifts, and touch target standards automatically across exam kits and web tools.",
+   "by": "qa-regression-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 0.5,
+   "sources": [
+    "https://github.com/GoogleChrome/lighthouse-ci"
+   ],
+   "revenue_month_inr": null,
+   "status": "scored",
+   "rice": 500.0,
+   "id": "IDEA0263",
+   "at": "2026-12-27T05:57:28Z"
   }
  ]
 }

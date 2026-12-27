@@ -131,6 +131,19 @@
     "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python"
    ],
    "history": []
+  },
+  "IDEA0262": {
+   "title": "Automated Web and Mobile Regression Smoke Gate via GitHub Actions and Playwright",
+   "owner": "qa-regression-gate",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-27T05:57:28Z",
+   "rice": 500.0,
+   "sources": [
+    "https://playwright.dev/docs/emulation"
+   ],
+   "history": []
   }
  },
  "incidents": [],

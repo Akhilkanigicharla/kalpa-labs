@@ -2317,7 +2317,7 @@
   "created": "2026-12-27T00:00:00Z",
   "source_task": "M-b4-tab-lifeboat-2026w52-pack-r2",
   "pack": true,
-  "updated": "2026-12-27T04:16:49Z",
+  "updated": "2026-12-27T04:29:03Z",
   "model": "openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [

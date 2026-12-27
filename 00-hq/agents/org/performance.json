@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T21:28:19Z",
+ "at": "2026-12-27T22:01:10Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -173,7 +173,7 @@
    "agent": "R&D reviewer",
    "role": "rnd-gate",
    "dept": "rnd",
-   "stars": 3.0,
+   "stars": 3.5,
    "n": 16,
    "rejected": 13
   },
@@ -373,7 +373,7 @@
    "agent": "Security compliance",
    "role": "sec-compliance",
    "dept": "security",
-   "stars": 3.0,
+   "stars": 3.5,
    "n": 3,
    "rejected": 2
   },
@@ -430,7 +430,7 @@
    "role": "design-brand",
    "dept": "design",
    "stars": 4.5,
-   "n": 20,
+   "n": 21,
    "rejected": 0
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-27T21:28:19Z",
+ "updated": "2026-12-27T22:01:10Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1118,7 +1118,7 @@
    "dept": "rnd",
    "tasks": 16,
    "good": 3,
-   "stars": 3.0,
+   "stars": 3.5,
    "score": 3.25,
    "rank_score": 0.0659,
    "provisional": false,
@@ -1418,7 +1418,7 @@
    "dept": "security",
    "tasks": 3,
    "good": 1,
-   "stars": 3.0,
+   "stars": 3.5,
    "score": 3.25,
    "rank_score": 0.0615,
    "provisional": true,
@@ -1500,11 +1500,11 @@
   "design-brand": {
    "name": "Brand designer",
    "dept": "design",
-   "tasks": 20,
-   "good": 20,
+   "tasks": 21,
+   "good": 21,
    "stars": 4.5,
    "score": 4.33,
-   "rank_score": 0.8389,
+   "rank_score": 0.8454,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1695,7 +1695,7 @@
    "tasks": 34,
    "good": 13,
    "stars": 3.5,
-   "score": 3.34,
+   "score": 3.35,
    "rank_score": 0.239,
    "provisional": false,
    "action": "keep",
@@ -1923,7 +1923,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.52,
+   "score": 3.53,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -2255,7 +2255,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.609,
+ "company_mean": 0.61,
  "dept_mean": {
   "exec": 0.564,
   "product": 0.408,
@@ -2263,7 +2263,7 @@
   "eng": 0.425,
   "quality": 0.432,
   "security": 0.419,
-  "design": 0.898,
+  "design": 0.897,
   "content": 0.659,
   "marketing": 0.615,
   "sales": 0.617,

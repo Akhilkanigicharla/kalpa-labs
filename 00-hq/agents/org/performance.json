@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T00:57:01Z",
+ "at": "2026-12-27T01:27:43Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -173,7 +173,7 @@
    "agent": "R&D reviewer",
    "role": "rnd-gate",
    "dept": "rnd",
-   "stars": 3.5,
+   "stars": 3.0,
    "n": 16,
    "rejected": 13
   },
@@ -373,7 +373,7 @@
    "agent": "Security compliance",
    "role": "sec-compliance",
    "dept": "security",
-   "stars": 3.5,
+   "stars": 3.0,
    "n": 3,
    "rejected": 2
   },
@@ -735,7 +735,7 @@
    "dept": "customer",
    "stars": 3.0,
    "n": 7,
-   "rejected": 6
+   "rejected": 7
   },
   {
    "agent": "Help docs writer",
@@ -813,9 +813,9 @@
    "agent": "Tax (GST and VAT)",
    "role": "fin-tax",
    "dept": "finance",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.5,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Internal auditor",
@@ -830,7 +830,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 65,
+   "n": 66,
    "rejected": 14
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-27T00:57:01Z",
+ "updated": "2026-12-27T01:27:43Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -879,7 +879,7 @@
    "tasks": 7,
    "good": 2,
    "stars": 3.0,
-   "score": 2.91,
+   "score": 2.9,
    "rank_score": 0.0822,
    "provisional": true,
    "action": "keep",
@@ -963,7 +963,7 @@
    "tasks": 3,
    "good": 2,
    "stars": 3.5,
-   "score": 3.45,
+   "score": 3.44,
    "rank_score": 0.2077,
    "provisional": true,
    "action": "keep",
@@ -999,7 +999,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1059,7 +1059,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1118,7 +1118,7 @@
    "dept": "rnd",
    "tasks": 16,
    "good": 3,
-   "stars": 3.5,
+   "stars": 3.0,
    "score": 3.25,
    "rank_score": 0.0659,
    "provisional": false,
@@ -1299,7 +1299,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1418,7 +1418,7 @@
    "dept": "security",
    "tasks": 3,
    "good": 1,
-   "stars": 3.5,
+   "stars": 3.0,
    "score": 3.25,
    "rank_score": 0.0615,
    "provisional": true,
@@ -1587,7 +1587,7 @@
    "tasks": 4,
    "good": 1,
    "stars": 3.5,
-   "score": 3.46,
+   "score": 3.45,
    "rank_score": 0.0456,
    "provisional": true,
    "action": "keep",
@@ -1671,7 +1671,7 @@
    "tasks": 5,
    "good": 2,
    "stars": 3.5,
-   "score": 3.34,
+   "score": 3.33,
    "rank_score": 0.1176,
    "provisional": true,
    "action": "keep",
@@ -1695,7 +1695,7 @@
    "tasks": 34,
    "good": 13,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.34,
    "rank_score": 0.239,
    "provisional": false,
    "action": "keep",
@@ -1899,7 +1899,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1923,7 +1923,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.53,
+   "score": 3.52,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.15,
+   "score": 3.14,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1957,10 +1957,10 @@
    "name": "Support agent",
    "dept": "customer",
    "tasks": 7,
-   "good": 1,
+   "good": 0,
    "stars": 3.0,
-   "score": 3.18,
-   "rank_score": 0.0257,
+   "score": 3.07,
+   "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2076,10 +2076,10 @@
   "fin-tax": {
    "name": "Tax (GST and VAT)",
    "dept": "finance",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.44,
+   "score": 3.33,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 65,
-   "good": 47,
+   "tasks": 66,
+   "good": 48,
    "stars": 4.0,
    "score": 3.86,
-   "rank_score": 0.6042,
+   "rank_score": 0.6096,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2255,7 +2255,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.61,
+ "company_mean": 0.609,
  "dept_mean": {
   "exec": 0.491,
   "product": 0.408,
@@ -2267,8 +2267,8 @@
   "content": 0.661,
   "marketing": 0.618,
   "sales": 0.624,
-  "customer": 0.516,
-  "finance": 0.5,
+  "customer": 0.48,
+  "finance": 0.481,
   "legal": 0.71
  }
 }

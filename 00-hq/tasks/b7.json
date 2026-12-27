@@ -1197,29 +1197,26 @@
   "owner": "Goldfish",
   "title": "Weekly goldfish review of the trading PLAN.md (risk rules first)",
   "details": "Read PLAN.md cold. Check stop-loss, daily loss cap and demo-before-real rules are clear. List up to 7 gaps with line refs and one-line fixes. Never suggest trades.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/PLAN.md",
    "07-trading/README.md"
   ],
   "created": "2026-12-27T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-26T23:51:07Z",
+  "updated": "2026-12-27T00:21:09Z",
   "kind": "review",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "role": "content-syllabus-verifier",
   "tries": 2,
-  "vigil_notes": "FIX:\n- raise complete (scored 2 of 5)",
-  "draft_prev": "Risk rules in the provided text are incomplete.\n\n1. Stop-loss: UNVERIFIED. Fix: Add explicit stop-loss limits.\n2. Daily loss cap: UNVERIFIED. Fix: Define a maximum daily loss.\n3. Strict gate (L16): The text does not define the criteria. Fix: List the gate requirements.\n4. Small live capital (L16): The text does not quantify the amount. Fix: Set a hard limit for live capital.\n5. Paper trading (L16): The text does not list a success metric for the 90-day run. Fix: Define the target result.\n\nSources:\n- https://algotest.in/blog/algo-trading-software-price-in-india.md\n- https://www.nseindia.com/static/market-data/nse-data-policy",
-  "best_rank": 15,
   "scores": {
-   "accuracy": 5,
-   "usefulness": 3,
-   "complete": 2,
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/R-b7-goldfish-20261227.md"
  },
  {
   "id": "R-b7-security-20261227",

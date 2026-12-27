@@ -1251,5 +1251,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:30+00:00"
+ },
+ {
+  "id": "OW-qr-help-pages",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Kalpa QR: five help answers for a shop",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-27T02:48:42+00:00"
  }
 ]

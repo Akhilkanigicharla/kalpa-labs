@@ -19,4 +19,4 @@
 | 12 | [R-b6-insight-20261225](R-b6-insight-20261225.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 2 d |
 | 13 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 52 d |
 | 14 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 30 d |
-| 15 | [W-first-mkt-pr](W-first-mkt-pr.md) PR and communications (Marketing): A launch note for the next Tab Life | b4 | Kavi | 5/5/5/5 |  | 0 d |
+| 15 | [OW-first-cs-success](OW-first-cs-success.md) Customer success manager (Customer): What the first 10 minutes of a ne | b4 | Kalpa | 5/5/5/5 |  | 0 d |

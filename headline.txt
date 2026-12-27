@@ -1,1 +1,1 @@
-Read 10 papers, 6 books, 6 GitHub projects, 4 Hugging Face pages; 23 new rules from them, 3021 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 15 papers, 9 books, 9 GitHub projects, 6 Hugging Face pages; 33 new rules from them, 4531 rules tested in all, 0 reached the unseen years, 0 passed.

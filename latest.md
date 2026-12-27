@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2026-12-27
 
-Read 10 papers, 6 books, 6 GitHub projects, 4 Hugging Face pages; 23 new rules from them, 3021 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 15 papers, 9 books, 9 GitHub projects, 6 Hugging Face pages; 33 new rules from them, 4531 rules tested in all, 0 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 7543 rules, 0 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 9053 rules, 0 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -34,6 +34,19 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [jasgin/backtrader-backtests  31 stars](https://github.com/jasgin/backtrader-backtests) (GitHub project, mit, readme and 0 strategy files): 2 rules, 2 new
 - [Pcitycrypto/xauusd](https://huggingface.co/datasets/Pcitycrypto/xauusd) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
 - [Arpanbh/xauusd-ticks](https://huggingface.co/datasets/Arpanbh/xauusd-ticks) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
+- [Evaluating the Predictive Validity of ICT's Accumulation-Manipulation-Distribution  AMD  Model on CME E-Mini NASDAQ-100 Futures](https://arxiv.org/abs/2610.35887) (paper, arXiv, read only, summary only): 0 rules, 0 new
+- [MM-ARC: Multimodal Adaptive Routing of Capital with Robustness-Audited Strategy Pools](https://arxiv.org/abs/2509.05080) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Re-evaluating Short- and Long-Term Trend Factors in CTA Replication: A Bayesian Graphical Approach](https://arxiv.org/abs/2507.15876) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Field theory and intrinsic metric of the implied volatility surface](https://arxiv.org/abs/2612.25552) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Global Seasonality Factor Investing](https://arxiv.org/abs/2611.15657) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Studies in tape reading (1910), 99% read](https://archive.org/details/studiesintaperea00wyckrich) (book, public domain, full text, in parts): 2 rules, 1 new
+- [Studies in tape reading (1910), 100% read](https://archive.org/details/studiesintaperea00wyckrich) (book, public domain, full text, in parts): 1 rules, 1 new
+- [reminiscences of a stock operator (1923), 2% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 3 rules, 3 new
+- [ml4t/backtest  60 stars](https://github.com/ml4t/backtest) (GitHub project, mit, readme and 3 strategy files): 0 rules, 0 new
+- [tarsyang/quantevolve  58 stars](https://github.com/tarsyang/quantevolve) (GitHub project, apache-2.0, readme and 2 strategy files): 0 rules, 0 new
+- [Oakshen/crypto-trading-bot  52 stars](https://github.com/Oakshen/crypto-trading-bot) (GitHub project, apache-2.0, readme and 0 strategy files): 3 rules, 3 new
+- [menes000/chronos-2-xauusd-3m-lora](https://huggingface.co/menes000/chronos-2-xauusd-3m-lora) (Hugging Face page, apache-2.0, its page): 0 rules, 0 new
+- [Abdulxodiy/xauusd-deepseek-razgon-v3-pro-lora](https://huggingface.co/Abdulxodiy/xauusd-deepseek-razgon-v3-pro-lora) (Hugging Face page, apache-2.0, its page): 2 rules, 2 new
 
 ## Tested from what was read
 
@@ -62,6 +75,16 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 | M15 both: rsi level 30 n 14; stop 2.0x ATR; lock A; exit time bars 12 | Kernel-Hunter/kandle  86 stars | -692.5R in 4527 trades | dropped: loses after costs; too many losing years; could be luck |
 | H1 both: band k 2.0 mode fade n 20; only if adx level 25 side below tf H1; stop 1.5x ATR; lock C; exit none | jasgin/backtrader-backtests  31 stars | -127.7R in 953 trades | dropped: loses after costs; too many losing years; could be luck |
 | M30 both: breakout n 20; stop 2.0x ATR; lock A; exit time bars 12 | jasgin/backtrader-backtests  31 stars | -536.8R in 4761 trades | dropped: loses after costs; too many losing years; could be luck |
+| M30 both: prior level mode follow period day; only if against trend n 100 tf H4; stop 1.5x ATR; lock C; exit channel n 10 | Studies in tape reading (1910), 99% read | -246.1R in 1134 trades | dropped: loses after costs; too many losing years; could be luck |
+| M15 both: breakout n 10; stop 0.75x ATR; lock A; exit none | Studies in tape reading (1910), 100% read | -8014.9R in 17998 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 buy: breakout n 20; only if trend n 50 tf D1; stop 1.5x ATR; lock D; exit time bars 24 | reminiscences of a stock operator (1923), 2% read | +11.3R in 216 trades | dropped: too many losing years; could be luck |
+| H4 sell: breakout n 20; only if against trend n 50 tf D1; stop 1.0x ATR; lock D; exit time bars 24 | reminiscences of a stock operator (1923), 2% read | -1.1R in 125 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| M15 both: big bar k 2.0 mode fade; only if momentum n 20 tf H1; stop 1.0x ATR; lock C; exit none | reminiscences of a stock operator (1923), 2% read | -341.9R in 1226 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 both: ma cross fast 20 slow 50; only if trend n 50 tf D1; stop 2.0x ATR; lock A; exit none | Oakshen/crypto-trading-bot  52 stars | -2.2R in 95 trades | dropped: too few trades; loses after costs; could be luck |
+| M15 both: breakout n 20; only if trend n 20 tf H1; stop 1.5x ATR; lock C; exit time bars 48 | Oakshen/crypto-trading-bot  52 stars | -1539.5R in 7020 trades | dropped: loses after costs; too many losing years; could be luck |
+| D1 both: big bar k 2.0 mode follow; only if momentum n 20 tf D1; stop 2.5x ATR; lock D; exit channel n 10 | Oakshen/crypto-trading-bot  52 stars | -1.0R in 17 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| H1 both: band k 2.0 mode fade n 20; stop 1.5x ATR; lock A; exit none | Abdulxodiy/xauusd-deepseek-razgon-v3-pro-lora | -283.1R in 2351 trades | dropped: loses after costs; too many losing years; could be luck |
+| M15 buy: rsi level 30 n 7; stop 1.0x ATR; lock C; exit time bars 12 | Abdulxodiy/xauusd-deepseek-razgon-v3-pro-lora | -1919.6R in 7103 trades | dropped: loses after costs; too many losing years; could be luck |
 
 ## Rules being followed
 
@@ -73,10 +96,10 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Why rules fail most
 
-- could be luck: 47
-- too many losing years: 45
-- loses after costs: 37
-- too few trades: 7
+- could be luck: 57
+- too many losing years: 54
+- loses after costs: 46
+- too few trades: 10
 - wins too small for its losses: 2
 
 ## Demo trades (real demo record)

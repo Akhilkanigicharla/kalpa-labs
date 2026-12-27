@@ -4251,6 +4251,22 @@
    "rice": 0.0,
    "id": "IDEA0265",
    "at": "2026-12-27T06:26:06Z"
+  },
+  {
+   "title": "Regression Gatekeeper Quality Improvement Sprint",
+   "kind": "process",
+   "why": "The Regression gatekeeper role has the highest task volume (14) but a low success rate (4/14 good) and average rating (3.0 stars). Improving the reliability of this core QA function directly addresses the 'reliability' goal and prevents lost sales due to undetected bugs.",
+   "by": "qa-regression-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0266",
+   "at": "2026-12-27T06:58:23Z"
   }
  ]
 }

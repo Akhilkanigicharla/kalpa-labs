@@ -3298,5 +3298,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:19+00:00"
+ },
+ {
+  "id": "OW-first-sale-gaps",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "What stops a stranger paying today, product by product",
+  "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
+  "status": "todo",
+  "created": "2026-12-27T02:48:21+00:00"
  }
 ]

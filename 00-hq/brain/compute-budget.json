@@ -16,10 +16,10 @@
     },
     {
       "priority": "P3",
-      "goal": "Customer acquisition, leads & marketing videos",
-      "resources": ["Kaggle Free GPU (30 hr/wk)", "GitHub Actions", "Free LLM pool (Groq, Gemini, Cloudflare, Z.ai, OpenRouter)"],
+      "goal": "24x6 revenue-first marketing across ALL 7 live products + Book 1 prelaunch (Map Story, Chart Story, Tab Lifeboat Pro, Agent Team, Ledger Peaks, Exam Tracker, Kalpa Labs HQ)",
+      "resources": ["Oracle 30-min timer (promo-autopilot.yml)", "Kaggle Free GPU (30 hr/wk)", "GitHub Actions", "Free LLM pool (Groq, Gemini, Cloudflare, Z.ai, OpenRouter)"],
       "weekly_budget_hours": {"kaggle_gpu": 18, "kaggle_tpu": 2},
-      "workflows": ["marketing-ml.yml", "kalpa-leads.yml", "ceo-autopilot.yml"]
+      "workflows": ["promo-autopilot.yml", "marketing-ml.yml", "kalpa-leads.yml", "ceo-autopilot.yml"]
     },
     {
       "priority": "P4",

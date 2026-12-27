@@ -639,7 +639,7 @@
   "owner": "Kavi",
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
   "details": "For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only. read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md proof: three plans that use only existing demos checked by: mkt-gate target: marketing; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft marks two demos as UNVERIFIED, so it lacks concrete details for all three existing demos.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/site/map-story/index.html",
    "00-hq/marketing/launch/map-story-facts.md"
@@ -659,7 +659,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-mkt-social-youtube.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-27T00:29:21Z",
+  "review_note": "free editor (openai/gpt-oss-120b): Two of the three Shorts lack concrete, verified demo details, violating the requirement for fully grounded information.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-mkt-social-reddit",
@@ -667,8 +670,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
-  "details": "From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN. read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md proof: every place carries its rule from the file checked by: mkt-gate target: reach; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN. read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md proof: every place carries its rule from the file checked by: mkt-gate target: reach; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft fails to list the actual rule wording from the file for each subreddit, marking everything UNKNOWN instead of providing the required rule details.",
+  "status": "todo",
   "read": [
    "00-hq/marketing/launch/places-to-post.md",
    "00-hq/marketing/launch/map-story-facts.md"
@@ -677,7 +680,7 @@
   "role": "mkt-social-reddit",
   "checker": "mkt-gate",
   "proof": "every place carries its rule from the file",
-  "updated": "2026-12-26T11:21:48Z",
+  "updated": "2026-12-27T00:29:21Z",
   "kind": "mkt_copy",
   "model": "gemini-4-hydrogen",
   "vmodel": "glm-4.7-flash",
@@ -687,7 +690,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-mkt-social-reddit.md"
+  "output": "00-hq/knowledge/W-first-mkt-social-reddit.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-sales-lead-research",
@@ -695,8 +699,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
-  "details": "Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay. read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md proof: ten ranked rows, each reason from a file checked by: sales-deal-desk target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay. read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md proof: ten ranked rows, each reason from a file checked by: sales-deal-desk target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Several buyer types and fit reasons are not clearly sourced from the cited files and lack the required “checked by: sales-deal-desk” attribution.",
+  "status": "todo",
   "read": [
    "08-microapps/map-story/SELLING-PLAN.md",
    "00-hq/marketing/launch/map-story-facts.md",
@@ -706,7 +710,7 @@
   "role": "sales-lead-research",
   "checker": "sales-deal-desk",
   "proof": "ten ranked rows, each reason from a file",
-  "updated": "2026-12-26T11:22:34Z",
+  "updated": "2026-12-27T00:29:21Z",
   "kind": "mkt_research",
   "model": "@cf/google/gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -716,7 +720,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-sales-lead-research.md"
+  "output": "00-hq/knowledge/W-first-sales-lead-research.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-sales-partnerships",
@@ -724,8 +729,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
-  "details": "One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide. read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md proof: one page with no invented commission checked by: sales-deal-desk target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide. read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md proof: one page with no invented commission checked by: sales-deal-desk target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft includes several unverified claims (e.g., Claude plan requirements, refund policy, upcoming exam kits) that are not grounded in the provided source files.",
+  "status": "todo",
   "read": [
    "00-hq/marketing/launch/map-story-facts.md",
    "03-kits/institute/README.md",
@@ -735,7 +740,7 @@
   "role": "sales-partnerships",
   "checker": "sales-deal-desk",
   "proof": "one page with no invented commission",
-  "updated": "2026-12-26T17:52:29Z",
+  "updated": "2026-12-27T00:29:21Z",
   "kind": "advice",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -746,7 +751,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-sales-partnerships.md"
+  "output": "00-hq/knowledge/W-first-sales-partnerships.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-rnd-experiment",

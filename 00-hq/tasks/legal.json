@@ -2248,7 +2248,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "R-b4-store-listing-20261226",
   "updated": "2026-12-27T00:26:08Z",
@@ -2261,7 +2261,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b4-store-listing-20261226.md"
+  "output": "00-hq/knowledge/L-R-b4-store-listing-20261226.md",
+  "reviewed": "2026-12-27T00:29:21Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b4-faq-20261226",

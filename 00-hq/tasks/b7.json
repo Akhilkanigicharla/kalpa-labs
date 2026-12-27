@@ -1169,7 +1169,7 @@
   "owner": "Pramana",
   "title": "Statistics check: the main number in the final gold bot report",
   "details": "Follow your SOP for the headline profit figure in the report. Count every version tried before this one was picked. Research only: no trading advice, and nothing is changed in the bot.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/final-gold-bot-2026-12-23.md"
   ],
@@ -1188,7 +1188,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-stat-check-20261226.md"
+  "output": "00-hq/knowledge/R-b7-stat-check-20261226.md",
+  "reviewed": "2026-12-27T00:29:21Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft presents specific profit figures and version counts that cannot be verified from the provided repository files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-goldfish-20261227",
@@ -1197,7 +1200,7 @@
   "owner": "Goldfish",
   "title": "Weekly goldfish review of the trading PLAN.md (risk rules first)",
   "details": "Read PLAN.md cold. Check stop-loss, daily loss cap and demo-before-real rules are clear. List up to 7 gaps with line refs and one-line fixes. Never suggest trades.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/PLAN.md",
    "07-trading/README.md"
@@ -1216,7 +1219,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-goldfish-20261227.md"
+  "output": "00-hq/knowledge/R-b7-goldfish-20261227.md",
+  "reviewed": "2026-12-27T00:29:21Z",
+  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): It invents dates and example figures (₹25,000, 55% win-rate, 1 Apr 2026) not present in the provided files and cites external sources without marking them UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-security-20261227",
@@ -1225,7 +1231,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 07-trading (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "done",
   "read": [
    "07-trading/design/eng-check.md",
    "07-trading/README.md"
@@ -1244,6 +1250,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-security-20261227.md"
+  "output": "00-hq/knowledge/R-b7-security-20261227.md",
+  "reviewed": "2026-12-27T00:29:21Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft meets the task, lists missing items with clear risks, fixes, and tests without claiming completed work.",
+  "closed_by": "closer (free models)"
  }
 ]

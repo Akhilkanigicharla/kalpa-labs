@@ -4415,7 +4415,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original tg-tet Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for tg-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft contains only 13 questions, lacks step‑by‑step explanations, and does not provide the exact syllabus lines for each question.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/tg-tet.json",
    "03-kits/ACCEPTANCE.md",
@@ -4437,7 +4437,10 @@
   },
   "output": "00-hq/knowledge/B3-Q19.md",
   "editor_fix": 1,
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-27T00:29:21Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft provides only 13 questions and the explanations/syllabus references are incomplete, so it does not meet the requirement for 15 fully‑specified items.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "B3-Q20",
@@ -4445,8 +4448,8 @@
   "priority": "P0",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original tgpsc-group-1 Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for tgpsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for tgpsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Missing a 15th question, some entries lack verified sources and step-by-step explanations, violating the requirement for fully sourced, original content.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/tgpsc-group-1.json",
    "03-kits/ACCEPTANCE.md",
@@ -4456,7 +4459,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-26T16:51:06Z",
+  "updated": "2026-12-27T00:29:21Z",
   "kind": "long",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -4467,7 +4470,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/B3-Q20.md"
+  "output": "00-hq/knowledge/B3-Q20.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q21",

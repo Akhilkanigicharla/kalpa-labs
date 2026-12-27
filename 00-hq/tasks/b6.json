@@ -811,7 +811,7 @@
   "owner": "Chitragupta",
   "title": "Chart check: Ledger Peaks dashboard",
   "details": "Follow your SOP for every chart and number card on the dashboard.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/design/dashboard.html"
   ],
@@ -830,6 +830,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b6-chart-check-20261227.md"
+  "output": "00-hq/knowledge/R-b6-chart-check-20261227.md",
+  "reviewed": "2026-12-27T00:29:21Z",
+  "review_note": "free editor (openai/gpt-oss-120b): Draft includes an unnecessary internal verdict line, which should be removed for proper chart check documentation.",
+  "closed_by": "closer (free models)"
  }
 ]

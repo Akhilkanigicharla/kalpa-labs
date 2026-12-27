@@ -761,7 +761,7 @@ def budget_ok(pol, rows=None, today=None, release=None):
     import deploy_budget as B
     today = today or now().astimezone(IST).date()
     rows = B.read_rows(DEPLOYS) if rows is None else rows
-    r = B.check(rows, pol["deploy"]["site_name"], today, int(os.environ.get("KL_NETLIFY_CYCLE_DAY", "1") or 1), cap=(release or {}).get("cap") or B.CAP)
+    r = B.check(rows, pol["deploy"]["site_name"], today, int(os.environ.get("KL_NETLIFY_CYCLE_DAY", "1") or 1), cap=(release or {}).get("cap") or B.CAP, allow_same_day=bool((release or {}).get("allow_same_day")))
     left_after = r["deploys_left"] - 1
     if r["code"] != 0:
         return False, f"Netlify budget says {r['verdict']} ({r['used']}/{r['cap']} credits)", r

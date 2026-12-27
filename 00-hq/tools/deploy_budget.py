@@ -43,14 +43,14 @@ def read_rows(path):
     return rows
 
 
-def check(rows, site, today, cycle_day=1, cap=CAP):
+def check(rows, site, today, cycle_day=1, cap=CAP, allow_same_day=False):
     cap = max(CAP, min(285, int(cap or CAP)))
     start = cycle_start(today, cycle_day)
     used = sum(r["credits"] for r in rows if start <= r["date"] <= today)
     today_site = sum(1 for r in rows if r["date"] == today and r["site"] == site)
     if used + DEPLOY_COST > cap:
         verdict, code = "STOP", 3
-    elif today_site:
+    elif today_site and not allow_same_day:
         verdict, code = "WAIT", 2
     else:
         verdict, code = "OK", 0

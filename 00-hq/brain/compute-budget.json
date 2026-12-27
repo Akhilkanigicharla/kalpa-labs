@@ -1,0 +1,37 @@
+{
+  "_about": "Money-making priority free-compute allocation for Company Brain + Gold Quantitative ML Brain (27 Dec 2026). All tiers are Rs 0 / no-card.",
+  "priority_order": [
+    {
+      "priority": "P1",
+      "goal": "Direct revenue & live checkout (Dodo global + Razorpay India + Amazon KDP + BotBhai)",
+      "resources": ["Netlify CDN + Functions (300 credits/mo)", "GitHub Actions (amazon-books.yml, smoke.yml)"],
+      "workflows": ["smoke.yml", "amazon-books.yml", "kit-links.yml"]
+    },
+    {
+      "priority": "P2",
+      "goal": "Gold & Nifty Quantitative ML Brain profit optimization (b7)",
+      "resources": ["Kaggle Free TPU VM (20 hr/wk)", "GitHub Actions", "Oracle Gold Bot Server (24x7)"],
+      "weekly_budget_hours": {"kaggle_tpu": 14, "kaggle_gpu": 6},
+      "workflows": ["kaggle-tpu.yml", "gold-quant-daily.yml", "gold-ml-feed.yml", "gold-learn.yml"]
+    },
+    {
+      "priority": "P3",
+      "goal": "Customer acquisition, leads & marketing videos",
+      "resources": ["Kaggle Free GPU (30 hr/wk)", "GitHub Actions", "Free LLM pool (Groq, Gemini, Cloudflare, Z.ai, OpenRouter)"],
+      "weekly_budget_hours": {"kaggle_gpu": 18, "kaggle_tpu": 2},
+      "workflows": ["marketing-ml.yml", "kalpa-leads.yml", "ceo-autopilot.yml"]
+    },
+    {
+      "priority": "P4",
+      "goal": "Autonomous building, 337-agent queues & UI/scale verification",
+      "resources": ["Oracle 98%-idle ARM server (24x7 local Qwen3-4B + systemd daemon)", "GitHub Actions"],
+      "weekly_budget_hours": {"oracle_arm_24x7": 168, "kaggle_gpu": 6, "kaggle_tpu": 4},
+      "workflows": ["agents.yml", "autoship.yml", "brain-eyes-hands.yml", "worlds-health.yml"]
+    }
+  ],
+  "oracle_24x7": {
+    "service": "kalpa-brain.service",
+    "local_llm": "Qwen3-4B via llama.cpp (Ampere A1 ARM CPU, zero external quota burn when hosted free models hit 429)",
+    "watchdog": "oracle-backup.yml every 15 min + brain-watch.yml"
+  }
+}

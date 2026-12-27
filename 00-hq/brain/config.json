@@ -53,7 +53,10 @@
     "marketing-ml.yml": "marketing team's small ML agents (drafts only; posts still wait for Akhil's tap)",
     "kalpa-leads.yml": "lead finder for all worlds (public business data only, no messages sent)",
     "brain-eyes-hands.yml": "A627: open our public product pages at phone width once a day and report any UI or broken-page faults",
-    "oracle-backup.yml": "catch up any missed Oracle timer slots safely"
+    "oracle-backup.yml": "catch up any missed Oracle timer slots safely",
+    "kaggle-tpu.yml": "dispatch free Kaggle TPU/GPU compute (20 hr/wk TPU, 30 hr/wk GPU) for Gold ML brain training and heavy media workloads",
+    "gold-quant-daily.yml": "refresh the b7 Gold/Nifty quantitative ML brain signals and walk-forward metrics",
+    "gold-ml-feed.yml": "refresh the b7 Gold ML probability feed for trading decisions"
   },
   "gated_dispatch": {
     "autoship-deploy.yml": "deploy the checked site changes to the live website",

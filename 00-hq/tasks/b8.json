@@ -712,19 +712,22 @@
   "role": "sales-lead-research",
   "checker": "sales-deal-desk",
   "proof": "ten ranked rows, each reason from a file",
-  "updated": "2026-12-27T01:58:18Z",
+  "updated": "2026-12-27T02:21:07Z",
   "kind": "mkt_research",
-  "model": "@cf/google/gemma-4-26b-a4b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-sales-lead-research.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Replace the placeholder note with an actual list of ten buyer personas for the ₹499 made‑for‑you map video.\n- Split the ten personas into two bullet lists of five each (lists longer than five are not allowed).\n- Base each persona on verified facts from the repo (e.g., paid Claude users, exam kit creators) or clearly label any speculation as **UNVERIFIED**.\n- Remove the tool‑call snippets; the answer should be plain text, short English (or Telugu if asked).\n- Ensure no invented prices, dates, or personal data appear.",
+  "draft_prev": "I need to read the full map-story-facts.md and the research file to ground every claim.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/marketing/launch/map-story-facts.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n08-microapps/map-story/research/research-2026-12-19.md\n</parameter>\n</function>\n</tool_call>",
+  "best_rank": 8
  },
  {
   "id": "W-first-sales-partnerships",
@@ -743,7 +746,7 @@
   "role": "sales-partnerships",
   "checker": "sales-deal-desk",
   "proof": "one page with no invented commission",
-  "updated": "2026-12-27T00:29:21Z",
+  "updated": "2026-12-27T02:21:53Z",
   "kind": "advice",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -755,7 +758,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-sales-partnerships.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-rnd-experiment",

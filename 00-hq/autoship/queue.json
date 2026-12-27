@@ -857,7 +857,7 @@
    "kind": "task",
    "product": "b8",
    "priority": "P2",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "PinVeil: fewer corner styles",
    "why": "The page mixes many corner styles. One small set makes it look finished.",
@@ -875,7 +875,13 @@
     "python3 08-microapps/pinveil/test/test_corners.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-27T04:31:51Z",
+   "pr": 397,
+   "merged_at": "2026-12-27 10:25 IST",
+   "merged_sha": "335896c6ff9fb1fa244c74164b271600da262b81",
+   "tested_sha": "9d440c05bcada8a900074ffd707839a1e12587cb"
   },
   {
    "id": "T-tracker-corners",
@@ -965,6 +971,57 @@
     "python3 01-botbhai/botbhai/voice/test_agent.py"
    ],
    "created": "2026-12-25T10:26:17Z",
+   "tries": 0
+  },
+  {
+   "id": "Se6a094b3",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Remove massive SVG that inflates DOM size",
+   "why": "The page contains an SVG with thousands of <rect> elements, causing an excessive DOM size (4,406 elements) and hurting performance.",
+   "evidence": "lighthouse: Avoid an excessive DOM size (score 0.00) 4,406 elements at <rect x=\"-6.1\" y=\"-48.5\" width=\"3.8\" height=\"5\" rx=\"1.9\" fill=\"#9FE3C2\">",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "Delete the entire inline <svg> block that contains the thousands of <rect> elements and replace it with a short comment placeholder, e.g. <!-- decorative SVG removed to reduce DOM size -->. This removes the heavy markup while keeping visual design intent unchanged for users.",
+   "check": "Re‑run Lighthouse – the ‘Avoid an excessive DOM size’ audit should now report a healthy score (DOM elements well below 1 000).",
+   "model": "openai/gpt-oss-120b",
+   "created": "2026-12-27T04:26:55Z",
+   "tries": 0
+  },
+  {
+   "id": "S344a7083",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Fix malformed SVG path in 404 page to stop console errors",
+   "why": "The 404.html file contains an incomplete <path> tag (missing closing quote and tag), which triggers JavaScript/HTML parsing errors logged to the console.",
+   "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "00-hq/site/404.html"
+   ],
+   "change": "Locate the line `<path d=\"M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5\" fill=\"none` and complete it by adding the missing closing quote and self‑closing slash, e.g.: `<path d=\"M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5\" fill=\"none\"/>`.",
+   "check": "Open the 404 page in Chrome DevTools – the console should be clean of parsing errors.",
+   "model": "openai/gpt-oss-120b",
+   "created": "2026-12-27T04:26:55Z",
+   "tries": 0
+  },
+  {
+   "id": "Se3742620",
+   "product": "kits-tracker",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Reduce render-blocking CSS",
+   "why": "Moving non-critical CSS to a preload pattern or ensuring it doesn't block the initial paint can improve Lighthouse scores. Since tokens.css and tap.css are likely foundational, we can preload them to hint the browser earlier.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
+   "files": [
+    "03-kits/tracker-app/web/index.html"
+   ],
+   "change": "Add <link rel=\"preload\" href=\"tokens.css\" as=\"style\"> and <link rel=\"preload\" href=\"tap.css\" as=\"style\"> before the existing stylesheet links.",
+   "check": "Lighthouse render-blocking requests audit",
+   "model": "gemma-4-26b-a4b-it",
+   "created": "2026-12-27T04:27:57Z",
    "tries": 0
   }
  ]

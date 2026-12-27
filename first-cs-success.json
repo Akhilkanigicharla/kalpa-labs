@@ -3,7 +3,7 @@
  "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
  "waits": "team",
  "world": "b4",
- "status": "open",
+ "status": "done",
  "next": [
   "From the readme and listing: the three moments that make a user stay and what the extension shows at each.",
   "read: 04-extensions/README.md, 04-extensions/store/listing.md",
@@ -11,13 +11,13 @@
   "checked by: cs-gate",
   "target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:28+00:00",
+ "touched": "2026-12-27T02:47:35+00:00",
  "role": "cs-success",
  "read": [
   "04-extensions/README.md",
   "04-extensions/store/listing.md"
  ],
- "proof": "three moments, each tied to a screen we have",
+ "proof": "file 00-hq/knowledge/OW-first-cs-success.md (judges passed it)",
  "checker": "cs-gate",
  "rank": 26,
  "product": "Tab Lifeboat",

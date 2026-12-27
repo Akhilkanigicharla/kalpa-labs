@@ -1151,5 +1151,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:00+00:00"
+ },
+ {
+  "id": "OW-first-legal-compliance",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Compliance officer (Legal and compliance): Compliance read of the one page that takes money",
+  "details": "From the open-work list (the brain handed it out). Steps: Check price shown in full, refund words, 18+ line, claims and the demo label against our legal notes. AI review, not an advocate's opinion.; read: 00-hq/site/map-story/index.html, 00-hq/site/refunds.html, 00-hq/research/legal-india-2026-12-13.md; proof: each finding quotes the page and the rule; checked by: exec-gatekeeper; target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:48:02+00:00"
  }
 ]

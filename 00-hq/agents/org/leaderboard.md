@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-27T00:31:20Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-27T00:57:01Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -20,10 +20,10 @@ _Updated 2026-12-27T00:31:20Z. Stars from reviewer scores, real outcomes and Sir
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 81 (39) | keep |
 | 15 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 27 (14) | keep |
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 57 (26) | keep |
-| 17 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 4 (3) | keep |
-| 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 19 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
-| 20 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 34 (13) | keep |
+| 17 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
+| 18 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
+| 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 34 (13) | keep |
+| 20 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 5 (3) | keep |
 | 21 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
 | 22 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
 | 23 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
@@ -62,10 +62,11 @@ _Updated 2026-12-27T00:31:20Z. Stars from reviewer scores, real outcomes and Sir
 | 56 | Paid ads manager (`mkt-ads`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 57 | Deal desk (`sales-deal-desk`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 58 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 103 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 3 (0) | keep |
-| 104 | Solutions architect (`sales-solutions`) | Sales | ★★★ 3.0 provisional | 2 (0) | keep |
-| 105 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |
+| 102 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 3 (0) | keep |
+| 103 | Solutions architect (`sales-solutions`) | Sales | ★★★ 3.0 provisional | 2 (0) | keep |
+| 104 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |
+| 105 | Revenue modeller (`rnd-revenue-modeller`) | R&D (money research) | ★★★ 3.0 provisional | 1 (0) | keep |
 | 106 | Integration engineer (`eng-integration`) | Engineering | ★★★ 3.0 provisional | 1 (0) | keep |
 | 107 | Account executive (`sales-closer`) | Sales | ★★★ 3.0 provisional | 1 (0) | keep |
 
-44 roles have no finished tasks yet (they start at the company average).
+43 roles have no finished tasks yet (they start at the company average).

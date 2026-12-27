@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T00:31:20Z",
+ "at": "2026-12-27T00:57:01Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -133,9 +133,9 @@
    "agent": "Revenue modeller",
    "role": "rnd-revenue-modeller",
    "dept": "rnd",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.0,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Prototype engineer",
@@ -494,8 +494,8 @@
    "role": "content-editor",
    "dept": "content",
    "stars": 3.5,
-   "n": 4,
-   "rejected": 1
+   "n": 5,
+   "rejected": 2
   },
   {
    "agent": "Video producer and editor",
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-27T00:31:20Z",
+ "updated": "2026-12-27T00:57:01Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1047,7 +1047,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1056,10 +1056,10 @@
   "rnd-revenue-modeller": {
    "name": "Revenue modeller",
    "dept": "rnd",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
-   "stars": 3.5,
-   "score": 3.44,
+   "stars": 3.0,
+   "score": 3.22,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1071,7 +1071,7 @@
    "tasks": 49,
    "good": 21,
    "stars": 3.0,
-   "score": 2.91,
+   "score": 2.9,
    "rank_score": 0.3002,
    "provisional": false,
    "action": "keep",
@@ -1335,7 +1335,7 @@
    "tasks": 6,
    "good": 1,
    "stars": 3.0,
-   "score": 3.0,
+   "score": 2.99,
    "rank_score": 0.0301,
    "provisional": true,
    "action": "keep",
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1467,7 +1467,7 @@
    "tasks": 19,
    "good": 19,
    "stars": 4.5,
-   "score": 4.42,
+   "score": 4.41,
    "rank_score": 0.8318,
    "provisional": false,
    "action": "keep",
@@ -1596,11 +1596,11 @@
   "content-editor": {
    "name": "Blog editor",
    "dept": "content",
-   "tasks": 4,
+   "tasks": 5,
    "good": 3,
    "stars": 3.5,
-   "score": 3.62,
-   "rank_score": 0.3006,
+   "score": 3.52,
+   "rank_score": 0.2307,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1947,7 +1947,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1959,7 +1959,7 @@
    "tasks": 7,
    "good": 1,
    "stars": 3.0,
-   "score": 3.19,
+   "score": 3.18,
    "rank_score": 0.0257,
    "provisional": true,
    "action": "keep",
@@ -1971,7 +1971,7 @@
    "tasks": 6,
    "good": 2,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.34,
    "rank_score": 0.0968,
    "provisional": true,
    "action": "keep",
@@ -2031,7 +2031,7 @@
    "tasks": 8,
    "good": 3,
    "stars": 3.0,
-   "score": 3.25,
+   "score": 3.24,
    "rank_score": 0.1368,
    "provisional": true,
    "action": "keep",
@@ -2255,16 +2255,16 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.611,
+ "company_mean": 0.61,
  "dept_mean": {
   "exec": 0.491,
   "product": 0.408,
-  "rnd": 0.524,
+  "rnd": 0.519,
   "eng": 0.431,
   "quality": 0.432,
   "security": 0.419,
   "design": 0.893,
-  "content": 0.663,
+  "content": 0.661,
   "marketing": 0.618,
   "sales": 0.624,
   "customer": 0.516,

@@ -1,25 +1,16 @@
 # OW-first-eng-integration · Integration engineer (Engineering): What is left before Tab Lifeboat Pro can take a payment
 
-_Agent: Kalpa · model gemma-4-31b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-27T03:25:07Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemma-4-31b-it · Vigil: PASS (openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-27T08:22:23Z · status: waits for the free editor (closer.py)_
 
 Assumptions:
-- The "five payment functions" refers to the logic spread across the three provided .mjs files and the business rules in BUSINESS.md.
-- Netlify is the hosting environment for these functions.
+- The `.mjs` files follow standard Netlify function patterns for payment integration.
+- `BUSINESS.md` contains the logic but not the technical secrets.
+- Akhil manages financial accounts and API keys.
 
-Built
-- tlb-buy.mjs: Handles payment session creation.
-- tlb-webhook.mjs: Processes payment confirmation from the provider.
-- tlb-key.mjs: Manages Pro license key issuance and verification.
-- BUSINESS.md: Defines the payment flow and tier logic.
+Checklist for Tab Lifeboat Pro payment readiness:
 
-Test Proofs
-- UNVERIFIED: No test files or test results were provided in the source files.
-
-Missing Settings
-- Payment gateway API keys in Netlify environment variables.
-- Webhook signing secret in Netlify environment variables.
-- Specific Plan IDs from the payment provider.
-- Production endpoint URL for the webhook.
-
-Responsible
-- Akhil: Must provide API keys and configure Netlify environment variables.
+1. API Keys (UNVERIFIED) — `tlb-buy.mjs` — Akhil
+2. Webhook Secret (UNVERIFIED) — `tlb-webhook.mjs` — Akhil
+3. Key Storage Config (UNVERIFIED) — `tlb-key.mjs` — Engineering
+4. Gateway Account Activation (UNVERIFIED) — `BUSINESS.md` — Akhil
+5. Netlify Env Variables (UNVERIFIED) — All functions — Engineering

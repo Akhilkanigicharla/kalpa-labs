@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T09:30:03Z",
+ "at": "2026-12-27T09:55:12Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -542,8 +542,8 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.0,
-   "n": 7,
-   "rejected": 5
+   "n": 8,
+   "rejected": 6
   },
   {
    "agent": "Translator (Telugu and Hindi)",
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-27T09:30:03Z",
+ "updated": "2026-12-27T09:55:12Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -879,7 +879,7 @@
    "tasks": 7,
    "good": 2,
    "stars": 3.0,
-   "score": 2.91,
+   "score": 2.9,
    "rank_score": 0.0822,
    "provisional": true,
    "action": "keep",
@@ -963,7 +963,7 @@
    "tasks": 3,
    "good": 2,
    "stars": 3.5,
-   "score": 3.45,
+   "score": 3.44,
    "rank_score": 0.2077,
    "provisional": true,
    "action": "keep",
@@ -1668,11 +1668,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 7,
+   "tasks": 8,
    "good": 2,
    "stars": 3.0,
-   "score": 3.22,
-   "rank_score": 0.0822,
+   "score": 3.2,
+   "rank_score": 0.0715,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1779,7 +1779,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.29,
+   "score": 3.28,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",

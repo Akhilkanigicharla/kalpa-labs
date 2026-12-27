@@ -13,8 +13,8 @@
  ],
  "role": "cs-kb-writer",
  "checker": "content-fact-checker",
- "proof": "five answers, each naming its file",
- "status": "open",
- "touched": "2026-12-25T07:12:07+00:00",
+ "proof": "file 00-hq/knowledge/OW-bb-first-day-help.md (judges passed it)",
+ "status": "done",
+ "touched": "2026-12-27T02:47:24+00:00",
  "at": "2026-12-25T07:12:07+00:00"
 }

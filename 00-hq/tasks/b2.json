@@ -757,7 +757,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft does not reference any file names for facts, violating the requirement to cite source files.",
   "status": "todo",
   "created": "2026-12-27T02:48:41+00:00",
-  "updated": "2026-12-27T05:53:06Z",
+  "updated": "2026-12-27T06:20:35Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",

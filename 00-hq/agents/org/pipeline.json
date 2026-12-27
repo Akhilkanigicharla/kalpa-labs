@@ -144,6 +144,19 @@
     "https://playwright.dev/docs/emulation"
    ],
    "history": []
+  },
+  "IDEA0263": {
+   "title": "Free Automated Web Vitals and Mobile Usability Audit Check via Lighthouse CI",
+   "owner": "qa-regression-gate",
+   "component": "process",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-27T06:26:06Z",
+   "rice": 500.0,
+   "sources": [
+    "https://github.com/GoogleChrome/lighthouse-ci"
+   ],
+   "history": []
   }
  },
  "incidents": [],

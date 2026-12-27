@@ -4215,10 +4215,42 @@
     "https://github.com/GoogleChrome/lighthouse-ci"
    ],
    "revenue_month_inr": null,
-   "status": "scored",
+   "status": "in pipeline",
    "rice": 500.0,
    "id": "IDEA0263",
    "at": "2026-12-27T05:57:28Z"
+  },
+  {
+   "title": "Regression Gatekeeper Automation Suite",
+   "kind": "app",
+   "why": "The Regression gatekeeper role has the highest volume (14 tasks) and highest success count (4 good) among all roles, indicating a core strength. Packaging this into a sellable app or service for other teams to automate their regression checks leverages the most proven capability.",
+   "by": "qa-regression-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0264",
+   "at": "2026-12-27T06:26:06Z"
+  },
+  {
+   "title": "Test Quality Dashboard & Reporting API",
+   "kind": "api",
+   "why": "Current results show low 'good' task ratios across most roles (e.g., Phone tester 1/6, Usability 0/1). A standardized API for ingesting and analyzing test results can help clients identify quality gaps, turning internal metrics into a sellable reliability product.",
+   "by": "qa-regression-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0265",
+   "at": "2026-12-27T06:26:06Z"
   }
  ]
 }

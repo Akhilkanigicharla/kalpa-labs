@@ -79,6 +79,7 @@
       addBubble("ai", data.reply);
       history.push({ role: "user", content: data.transcript }, { role: "assistant", content: data.reply });
       if (data.hints && data.hints.phone && !$("lPhone").value) $("lPhone").value = data.hints.phone;
+      if (data.hints && data.hints.email && !$("lEmail").value) $("lEmail").value = data.hints.email;
       speak(data.reply, data.lang, data.audioWavBase64 || "");
     } catch {
       setStatus("Network busy — try again");
@@ -193,6 +194,7 @@
         body: JSON.stringify({
           action: "lead",
           name: $("lName").value,
+          email: $("lEmail").value,
           phone: $("lPhone").value,
           need: $("lNeed").value,
           bestTime: $("lTime").value,

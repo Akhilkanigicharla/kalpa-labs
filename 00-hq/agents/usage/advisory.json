@@ -1,7 +1,7 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 14,
-  "GEMINI_API_KEY|gemma-4-31b-it": 16
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 15,
+  "GEMINI_API_KEY|gemma-4-31b-it": 17
  },
  "date": "2026-12-27",
  "google_date": "2026-12-27",

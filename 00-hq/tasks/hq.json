@@ -3308,5 +3308,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
   "status": "todo",
   "created": "2026-12-27T02:48:21+00:00"
+ },
+ {
+  "id": "OW-first-rnd-revenue-modeller",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
+  "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:48:25+00:00"
  }
 ]

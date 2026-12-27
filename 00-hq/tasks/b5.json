@@ -1145,7 +1145,7 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-27T03:23:06Z",
+  "updated": "2026-12-27T03:52:52Z",
   "kind": "long",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",

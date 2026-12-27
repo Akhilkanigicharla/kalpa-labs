@@ -1201,5 +1201,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:20+00:00"
+ },
+ {
+  "id": "OW-first-qa-exploratory",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
+  "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:48:23+00:00"
  }
 ]

@@ -57,6 +57,35 @@
    },
    "variants": {},
    "asked_at": "2026-12-25T23:24:02.265839+00:00"
+  },
+  {
+   "id": "20261228-campaign",
+   "slot": "campaign",
+   "world": "b8",
+   "kind": "product",
+   "product": "b8-map-story",
+   "gate": "legal-cleared swarm post",
+   "topic": "M-b8-map-story-launch",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-28T14:00:00+00:00",
+   "text": "Your map video stays silent; add your own voice.\n1. Meet Map Story for animated map videos on reels and YouTube.\n2. Add the skill to Claude to make as many as you like.\n3. Or let us make your video from a short brief.\nClaude is a trademark of Anthropic.\nhttps://kalpalabs.dpdns.org/map-story/?utm_source=telegram&utm_campaign=m-b8-map-story-launch\n#MapStory #KalpaLabs #Reels",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 471,
+   "made_at": "2026-12-27T12:18:12.253554+00:00",
+   "source": "M-b8-map-story-launch-en1",
+   "legal": {
+    "by": "legal team",
+    "ref": "L-M-b8-map-story-launch-pack-r3",
+    "state": "clear"
+   },
+   "variants": {},
+   "asked_at": "2026-12-27T12:18:14.371472+00:00"
   }
  ]
 }

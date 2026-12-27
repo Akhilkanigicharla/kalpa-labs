@@ -33,5 +33,9 @@
  },
  "live_channels": [
   "telegram"
+ ],
+ "imported": [
+  "M-b8-map-story-launch-en1",
+  "M-b8-map-story-launch-en2"
  ]
 }

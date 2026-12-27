@@ -57,6 +57,35 @@
    },
    "variants": {},
    "asked_at": "2026-12-27T00:32:18.180822+00:00"
+  },
+  {
+   "id": "20261229-campaign",
+   "slot": "campaign",
+   "world": "b8",
+   "kind": "product",
+   "product": "b8-map-story",
+   "gate": "legal-cleared swarm post",
+   "topic": "M-b8-map-story-launch",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-29T14:00:00+00:00",
+   "text": "Most map tools need a computer install first.\n1. Map Story runs directly inside the Claude app with no install.\n2. Choose English, Telugu, or Hindi subtitles for your map.\n3. Get your video ready in a few hours, at most 24 hours.\nClaude is a trademark of Anthropic.\nhttps://kalpalabs.dpdns.org/map-story/?utm_source=telegram&utm_campaign=m-b8-map-story-launch\n#MapStory #YouTube #Explainer",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 472,
+   "made_at": "2026-12-27T12:18:12.257163+00:00",
+   "source": "M-b8-map-story-launch-en2",
+   "legal": {
+    "by": "legal team",
+    "ref": "L-M-b8-map-story-launch-pack-r3",
+    "state": "clear"
+   },
+   "variants": {},
+   "asked_at": "2026-12-27T12:18:14.995496+00:00"
   }
  ]
 }

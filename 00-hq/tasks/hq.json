@@ -3288,5 +3288,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-27T02:48:15+00:00"
+ },
+ {
+  "id": "OW-first-rnd-idea-generator",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Idea generator (R&D (money research)): Three products we could sell worldwide from parts we already have",
+  "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:48:19+00:00"
  }
 ]

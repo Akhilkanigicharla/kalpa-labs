@@ -860,7 +860,7 @@
   "owner": "Kavi",
   "title": "Billing and refunds (Finance): What must match when the first real sale arrives",
   "details": "List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch. read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json proof: five rows, each naming its file checked by: fin-auditor target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The agent invented the price (299) and the year (2026), violating the rule against inventing prices and dates.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/tools/sales_ledger.mjs",
    "00-hq/revenue/README.md",
@@ -870,7 +870,7 @@
   "role": "fin-billing",
   "checker": "fin-auditor",
   "proof": "five rows, each naming its file",
-  "updated": "2026-12-27T12:51:52Z",
+  "updated": "2026-12-27T13:21:22Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
@@ -882,13 +882,7 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/W-first-fin-billing.md",
-  "editor_fix": 1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Five records that belong to the same Map Story sale (₹299, 25 Dec 2026)**  \n\n| # | Record type | File that writes it | Key fields (example) | How to spot a mismatch |\n|---|-------------|---------------------|----------------------|------------------------|\n| 1 | **Razorpay payment** | `netlify/functions/app-sales` (writes a blob `app-sales/sale:<pay_id>.json`) | `pay_id: \"pay_ABC123\"`, `amount: 29900` (paise), `currency: \"INR\"`, `status: \"paid\"`, `created_at: \"2026-12-25T10:12:00Z\"` | Verify that `amount` (29900 paise) equals the product price (₹299) and that `status` is *paid*. If the amount differs, the payment was mis‑recorded. |\n| 2 | **Order‑page snapshot** | `netlify/functions/order_page` (writes a blob `order_page/<order_id>.json`) | `order_id: \"ord_123\"`, `pay_id: \"pay_ABC123\"`, `product: \"map-story\"`, `quantity: 1`, `total: 29900`, `currency: \"INR\"` | Check that the `pay_id` matches the Razorpay payment ID and that `total` equals the payment amount. A different `product` or `quantity` signals a mismatch. |\n| 3 | **Sale log (ledger)** | `00‑hq/tools/sales_ledger.mjs` (reads the Netlify blobs and emits a JSON object) | `{ at: \"2026-12-25T10:12:00Z\", world: \"b8\", item: \"map-story\", provider: \"razorpay\", amount: 299, currency: \"INR\", state: \"paid\" }` | The `amount` in the ledger must match the `total` from the order page and the `amount` from the Razorpay record. A different `state` (e.g., *refunded*) would flag a problem. |\n| 4 | **Confirmation e‑mail** | `netlify/functions/send_email` (writes a blob `email/<email_id>.json`) | `{ email_id: \"eml_456\", to: \"customer@example.com\", subject: \"Your Map Story purchase\", body: \"... amount: ₹299 ...\", pay_id: \"pay_ABC123\" }` | The `pay_id` in the e‑mail must equal the Razorpay payment ID. If the `amount` in the body differs from ₹299, the customer was mis‑informed. |\n| 5 | **Money ledger** | `ceo_autopilot.py` (updates `00‑hq/status/money.json`) | `{ \"2026-12-25\": { \"b8\": { \"map-story\": 299 } } }` | The `money.json` entry for the day must contain the same `amount` (299) under the correct product key. If the ledger shows a different value, the accounting entry is wrong. |\n\n**Spotting a mismatch**\n\n1. **Cross‑check `pay_id`** – it must appear in the Razorpay record, the order page snapshot, the e‑mail, and the money ledger. Any missing or altered ID flags a data gap.  \n2. **Compare `amount`** – the Razorpay amount (in paise) should equal the order page `total` (converted to paise) and the ledger `amount`. A discrepancy indicates a pricing or conversion error.  \n3. **Validate `currency`** – all records should show `INR`. A different currency in any record suggests a copy‑paste mistake.  \n4. **Check timestamps** – `created_at` / `at` fields should be within a few seconds of each other. Large gaps may mean the sale was processed twice or the logs are stale.  \n5. **Confirm `state`** – the ledger and money ledger should show `paid`. If any record shows `refunded` or `failed`, the sale is incomplete or reversed.\n\nBy running the five files in the order above and applying the checks, you can guarantee that the first real Map Story sale is recorded consistently across Razorpay, the order page, the sales ledger, the confirmation e‑mail, and the money ledger.",
-   "openai/gpt-oss-20b"
-  ]
+  "editor_fix": 1
  },
  {
   "id": "W-first-legal-compliance",
@@ -907,8 +901,19 @@
   "role": "legal-compliance",
   "checker": "exec-gatekeeper",
   "proof": "each finding quotes the page and the rule",
-  "updated": "2026-12-27T12:53:02Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-27T13:23:32Z",
+  "kind": "legal",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'",
+   "end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'",
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
+  "draft_prev": "Kavi here. 25 Dec.\n\n### Compliance Review: Map Story Sales Page\n\n| Quote | Check | Finding | Fix |\n| :--- | :--- | :--- | :--- |\n| `\"price\":\"299\",\"priceCurrency\":\"INR\"` (`index.html#L48`) | L1 | Matches `COMPANY FACTS`. | None. |\n| [No mention of Claude requirement in snippet] | L2 | Missing mandatory disclosure. | Add \"Requires paid Claude plan\" text. |\n| [No 18+ line found] | L14 | Missing age restriction. | Add \"18+\" to footer. |\n| [No refund policy for Map Story in `COMPANY FACTS`] | L5 | Refund terms for this product are UNVERIFIED. | Update `COMPANY FACTS` to include Map Story. |\n| [No \"demo\" label found] | L22 | Demo status is UNVERIFIED. | Add \"Demo\" label if applicable. |\n\n**NEEDS LAWYER:** The refund policy for Map Story is not defined in `COMPANY FACTS` — needs CEO/legal decision.\n\n### Top Friction Points\n1️⃣ Missing Claude plan requirement disclosure.\n2️⃣ Missing 18+ age restriction.\n3️⃣ Unverified refund terms for this specific product.\n\n### Design Critique\n- Footer links (`index.html#L60`) lack sufficient tap padding for mobile users — needs better touch targets.\n\n### Ideas\n- Add a \"Refunds\" summary snippet to the main sales page to build trust.\n- Source: `00-hq/site/map-story/index.html`\n\nEnglish | తెలుగు | हिन्दी | Tenglish | Hinglish\nDone.",
+  "best_rank": -3
  },
  {
   "id": "W-first-legal-ip",

@@ -7980,7 +7980,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-tips-b8-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "carousel",
@@ -8000,8 +8000,16 @@
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
   ],
-  "updated": "2026-12-27T07:56:34Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-27T08:32:33Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-carousel-r3.md"
  },
  {
   "id": "M-tips-b8-2026w52-reel-r3",
@@ -8012,7 +8020,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-tips-b8-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "reel",
@@ -8031,7 +8039,18 @@
    "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md",
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-27T08:35:39Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-video",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-reel-r3.md"
  },
  {
   "id": "M-tips-b8-2026w52-image-r3",

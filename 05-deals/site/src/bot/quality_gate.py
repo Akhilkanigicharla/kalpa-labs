@@ -71,8 +71,23 @@ def _good_price(d: dict, price: int, now: datetime) -> str:
 def problems(d: dict, now: datetime) -> list[str]:
     """Every reason this deal may not go out. Empty list = it passes the rule."""
     out = []
-    if d.get("kind") != "product":
-        return ["not one product: store-wide offers, coupons, deal pages and card offers are held"]
+    kind = d.get("kind")
+    if kind == "offer":
+        name = " ".join(str(d.get(k, "")) for k in ("title_te", "title_en")).strip()
+        page = str(d.get("product_page") or d.get("link") or "")
+        if not name:
+            out.append("offer missing title")
+        if not page.startswith("https://"):
+            out.append("offer missing https link")
+        if d.get("valid_until"):
+            try:
+                if date.fromisoformat(str(d.get("valid_until"))) < now.date():
+                    out.append("the deal has ended")
+            except ValueError:
+                out.append("bad end date (valid_until)")
+        return out
+    if kind != "product":
+        return ["not one product: credit cards and unknown deal kinds are held"]
     name = " ".join(str(d.get(k, "")) for k in ("title_te", "title_en")).strip()
     if not name or VAGUE.search(name):
         out.append("the title must name one product, not a sale or a discount")

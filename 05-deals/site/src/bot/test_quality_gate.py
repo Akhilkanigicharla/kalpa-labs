@@ -53,10 +53,9 @@ class RuleOn(unittest.TestCase):
         self.assertEqual(self.held(d), [])
 
     def test_store_offers_deal_pages_and_cards_are_held(self):
-        for d in ({"id": "o", "kind": "offer", "store": "Tata CLiQ", "title_en": "Up to 75% off on Adidas"},
-                  {"id": "a", "kind": "offer", "store": "Amazon", "link": "https://www.amazon.in/deals"},
-                  {"id": "c", "kind": "credit_card", "title_te": "కార్డ్"}):
-            self.assertIn("not one product", " ".join(self.held(d)))
+        self.assertIn("not one product", " ".join(self.held({"id": "c", "kind": "credit_card", "title_te": "కార్డ్"})))
+        self.assertIn("missing https link", " ".join(self.held({"id": "o", "kind": "offer", "store": "Tata CLiQ", "title_en": "Adidas sale"})))
+        self.assertEqual(self.held({"id": "ok", "kind": "offer", "store": "boAt", "title_en": "boAt headphones", "link": "https://www.boat-lifestyle.com/collections/big100"}), [])
 
     def test_a_sale_title_or_a_list_page_is_held(self):
         self.assertIn("name one product", " ".join(self.held(good(title_en="Up to 75% off on shoes"))))

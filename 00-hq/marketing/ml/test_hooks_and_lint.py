@@ -43,6 +43,12 @@ class TestHooksAndLint(unittest.TestCase):
     def test_30d_queries_cover_all_7_products(self):
         self.assertGreaterEqual(len(H.NICHE_30D_QUERIES), 7)
 
+    def test_scorer_demotes_ai_slop_captions(self):
+        import scorer as S
+        clean = "Map Story turns any history brief into a clean reel in 60 seconds."
+        slop = "In today's fast-paced world, let's delve into this game-changer to unleash seamless experience!"
+        self.assertGreater(S.score_post(clean), S.score_post(slop))
+
 
 if __name__ == "__main__":
     unittest.main()

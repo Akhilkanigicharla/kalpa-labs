@@ -2972,7 +2972,7 @@
   "owner": "Kavi",
   "title": "Idea generator (R&D (money research)): Three products we could sell worldwide from parts we already have",
   "details": "Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test. read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json proof: three ideas, each reusing a named part checked by: rnd-gate target: money; product: New products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/research/money-ways-2026-11-11.md",
    "08-microapps/README.md",
@@ -2982,17 +2982,15 @@
   "role": "rnd-idea-generator",
   "checker": "rnd-gate",
   "proof": "three ideas, each reusing a named part",
-  "updated": "2026-12-27T01:51:37Z",
+  "updated": "2026-12-27T02:21:22Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "gate",
   "lint_last": [
    "needs at least 1 source link(s) (https://...), found 0"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
-  "draft_prev": "I need to read the files that were not shown in full.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n08-microapps/README.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/status/money-loop.json\n</parameter>\n</function>\n</tool_call>",
-  "best_rank": -1
+  "tries": 3,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0"
  },
  {
   "id": "W-first-design-motion",
@@ -3001,7 +2999,7 @@
   "owner": "Kavi",
   "title": "Motion and interaction designer (Design): Which taps still give no feedback",
   "details": "From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state. read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css proof: a list of controls by page checked by: design-critic target: quality; product: Every product page; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/design/tap.css",
    "00-hq/design/MOTION-20.md",
@@ -3011,8 +3009,17 @@
   "role": "design-motion",
   "checker": "design-critic",
   "proof": "a list of controls by page",
-  "updated": "2026-12-27T01:52:23Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-27T02:23:37Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-design-motion.md"
  },
  {
   "id": "W-first-eng-database",

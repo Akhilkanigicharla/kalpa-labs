@@ -904,7 +904,7 @@
   "role": "legal-compliance",
   "checker": "exec-gatekeeper",
   "proof": "each finding quotes the page and the rule",
-  "updated": "2026-12-27T18:53:08Z",
+  "updated": "2026-12-27T19:24:53Z",
   "kind": "legal",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",

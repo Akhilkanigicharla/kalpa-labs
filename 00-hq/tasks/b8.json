@@ -1131,5 +1131,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Receipt help, setup help on day 1, and \"how did it go\" on day 6 before the 7-day refund window ends. Drafts only; nothing is sent.; read: 00-hq/site/map-story/download/index.html, 00-hq/agents/company-facts.md; proof: three drafts that match the refund rule; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:47:55+00:00"
+ },
+ {
+  "id": "OW-first-mkt-social-reddit",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
+  "details": "From the open-work list (the brain handed it out). Steps: From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN.; read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md; proof: every place carries its rule from the file; checked by: mkt-gate; target: reach; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:47:56+00:00"
  }
 ]

@@ -746,11 +746,11 @@
   "role": "sales-partnerships",
   "checker": "sales-deal-desk",
   "proof": "one page with no invented commission",
-  "updated": "2026-12-27T07:52:16Z",
+  "updated": "2026-12-27T08:25:26Z",
   "kind": "advice",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "glm-4.7-flash",
-  "tries": 1,
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "tries": 2,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -759,7 +759,13 @@
   },
   "output": "00-hq/knowledge/W-first-sales-partnerships.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "lint_last": [
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
+   "add 'Sources:' with the repo files (in `backticks`) your numbers came from"
+  ],
+  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from",
+  "draft_prev": "# Partner Note: Map Story for Exam Teachers and Video Editors\n\n**Status:** Draft for Sir's approval  \n**Product:** Map Story (Skill for Claude: ₹299; Made-for-you video: ₹499) [src: `00-hq/marketing/launch/map-story-facts.md`]  \n**Target Audience:** Exam teachers (history, geography, civics) and freelance video editors.\n\n---\n\n## What a Partner Gets\n- Access to official promotional assets and demo examples (such as the Salt March 1930 reel or Telangana's formation reel) [src: `00-hq/marketing/launch/map-story-facts.md`].\n- A unique referral link or tracking mechanism to attribute sales.\n- Commission rate: **[BLANK — TO BE DECIDED BY SIR]**.\n- Timely payouts processed via Indian banking / UPI upon verified sales confirmation.\n\n---\n\n## What Partners May Say\n- Map Story creates animated map videos for reels and YouTube where the camera glides over an old-style atlas, routes draw themselves, numbers roll into place, and subtitles appear word by word in English, Telugu, or Hindi [src: `00-hq/marketing/launch/map-story-facts.md`].\n- **For the Skill:** Available for ₹299 (one payment). It runs inside Claude with nothing to install. *Note: Every mention of the skill must state that it requires a paid Claude plan with code execution turned on (custom skills are not on the free plan)* [src: `00-hq/marketing/launch/map-story-facts.md`].\n- **For the Made-for-You Video:** Available for ₹499 per video (one payment). No Claude plan is needed; we make a 20–45 second video based on a short brief, usually ready within 24 hours with one free change included [src: `00-hq/marketing/launch/map-story-facts.md`].\n- Payments in India are made via UPI or card through Razorpay. Purchases from outside India \"opens soon\" [src: `00-hq/marketing/launch/map-story-facts.md`].\n- Mention that Claude is a trademark of Anthropic, and that Anthropic does not make, endorse, or partner with Kalpa Labs [src: `00-hq/marketing/launch/map-story-facts.md`].\n\n---\n\n## What Partners May NOT Say\n- **Never** claim that the tool turns personal trip photos into a map [src: `00-hq/marketing/launch/map-story-facts.md`].\n- **Never** call the product free, a \"free tool\", or claim that no Claude plan is needed for the skill [src: `00-hq/marketing/launch/map-story-facts.md`].\n- **Never** promise or guarantee that a video will go viral, get a specific number of views, or drive guaranteed revenue [src: `00-hq/marketing/launch/map-story-facts.md`].\n- **Never** state unverified pricing, discounts, or bundle offers other than the official ₹299 skill, ₹499 both-skills bundle, or ₹499 made-for-you video prices listed in the launch facts [src: `00-hq/marketing/launch/map-story-facts.md`].",
+  "best_rank": -2
  },
  {
   "id": "W-first-rnd-experiment",
@@ -808,7 +814,7 @@
   "role": "eng-performance",
   "checker": "eng-code-reviewer",
   "proof": "file sizes measured, not guessed",
-  "updated": "2026-12-27T00:21:19Z",
+  "updated": "2026-12-27T08:28:12Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
@@ -821,7 +827,8 @@
   "tries": 2,
   "vigil_notes": "FIX:\n- Add the actual performance results (e.g., Lighthouse scores, load time, CPU usage) for the Map Story page on a low‑end device.\n- Explain the methodology used (e.g., Lighthouse with `lighthouserc.json`, emulated 4‑core ARM CPU, 1 GB RAM, network throttling 3G).\n- Summarize whether the page meets “fast” criteria (e.g., Performance ≥ 90, First Contentful Paint < 2 s) and note any bottlenecks.\n- Provide concise recommendations to improve speed on cheap phones (e.g., reduce JS bundle size, lazy‑load images, enable HTTP/2, use code splitting).\n- Keep the response short (≤ 5 bullet points) and avoid adding any unverified pricing or sales information.",
   "draft_prev": "No. The page preloads a world map JSON file, which will likely lag or crash a cheap phone.\n\nTotal weight: UNVERIFIED\nBudget: UNVERIFIED\n\nHeaviest files (predicted by type):\n1. /map-story/data/world-v1.json (UNVERIFIED)\n2. /map-story/studio.js (UNVERIFIED)\n3. /map-story/ms.css (UNVERIFIED)\n4. /region.js (UNVERIFIED)\n5. /tap.js (UNVERIFIED)\n\nChanges to save most:\n1. Simplify coordinates in world-v1.json to reduce file size.\n2. Combine tokens.css, ms.css, and tap.css into one file.\n3. Remove the preload link for world-v1.json and fetch it only when the studio starts.",
-  "best_rank": 15
+  "best_rank": 15,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-mkt-email",

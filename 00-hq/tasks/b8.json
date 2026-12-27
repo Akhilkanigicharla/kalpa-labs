@@ -1161,5 +1161,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Check price shown in full, refund words, 18+ line, claims and the demo label against our legal notes. AI review, not an advocate's opinion.; read: 00-hq/site/map-story/index.html, 00-hq/site/refunds.html, 00-hq/research/legal-india-2026-12-13.md; proof: each finding quotes the page and the rule; checked by: exec-gatekeeper; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:02+00:00"
+ },
+ {
+  "id": "OW-first-product-pm-api",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
+  "details": "From the open-work list (the brain handed it out). Steps: One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.; read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md; proof: a build or drop line with its reason; checked by: product-gate; target: money; product: Chart Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:48:06+00:00"
  }
 ]

@@ -1275,7 +1275,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes.; read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md; proof: a checklist with who and which file; checked by: eng-code-reviewer; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks a detailed checklist of test proofs and specific file responsibilities, so it needs corrections.",
   "status": "todo",
   "created": "2026-12-27T02:47:40+00:00",
-  "updated": "2026-12-27T06:22:32Z",
+  "updated": "2026-12-27T06:52:35Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",

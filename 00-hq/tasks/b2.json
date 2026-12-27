@@ -747,5 +747,15 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b2-store-copy-20261226.md"
+ },
+ {
+  "id": "OW-photo-help-pages",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Photo Studio: five help answers for ID photos",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-27T02:48:41+00:00"
  }
 ]

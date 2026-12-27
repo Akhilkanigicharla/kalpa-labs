@@ -46,8 +46,8 @@ html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-padding-top:80px}
 body{margin:0;font:400 var(--t-base,16px)/1.6 var(--f-body);color:var(--fg);background:var(--bg);overflow-wrap:break-word}
 h1,h2,h3,h4{margin:0 0 12px;line-height:1.15;text-wrap:balance}
 h1,h2{font-family:var(--f-display);font-weight:400}
-h1{font-size:clamp(36px,7vw,60px);letter-spacing:-.01em}
-h2{font-size:clamp(28px,4.4vw,40px)}
+h1{font-size:clamp(36px,7vw,48px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,4.4vw,36px)}
 h3{font:600 var(--t-lg,18px)/1.3 var(--f-body)}
 h4{font:600 var(--t-base,16px)/1.3 var(--f-body)}
 p{margin:0 0 12px}
@@ -121,7 +121,7 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
 .sec-head p:not(.label){font-size:var(--t-lg,18px);color:var(--muted)}
 .rule-top{border-top:1px solid var(--line)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;box-shadow:var(--shadow)}
-.lead{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:56ch}
+.lead{font-size:clamp(18px,2.4vw,20px);color:var(--muted);max-width:56ch}
 
 /* ---------- hero: the night stage ---------- */
 .stage{background:var(--night);color:var(--night-fg);position:relative;overflow:hidden;isolation:isolate}
@@ -381,7 +381,7 @@ th[scope=row]{font-weight:600}
   .docnav details[open] summary::after{transform:translateY(2px) rotate(-135deg)}}
 .doc{min-width:0}
 .doc h1{font-size:var(--t-3xl,30px)} /* on the shared scale: 30 px on phones, 44 px wide */
-.doc h2{margin:48px 0 12px;font-size:clamp(24px,3.4vw,32px);scroll-margin-top:80px}
+.doc h2{margin:48px 0 12px;font-size:clamp(24px,3.4vw,30px);scroll-margin-top:80px}
 .doc h3{margin:28px 0 8px;scroll-margin-top:80px}
 .doc .scroll{margin:16px 0}
 .endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 8px}
@@ -481,7 +481,7 @@ body.dash:has(#app.hidden) .app-foot{padding-bottom:32px}
 @media (min-width:880px){.grid2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 .stack{display:grid;gap:16px}
 .card h2,.card h3{font:600 var(--t-lg,18px)/1.3 var(--f-body);margin:0 0 8px}
-.view-head h2{font:400 clamp(30px,4vw,40px)/1.15 var(--f-display);margin:0}
+.view-head h2{font:400 clamp(30px,4vw,36px)/1.15 var(--f-display);margin:0}
 .auth-title{font:400 var(--t-3xl,30px)/1.15 var(--f-display)}
 .hook h4{display:flex;align-items:center;gap:8px}
 .projsel{display:flex;align-items:center;gap:8px}
@@ -489,7 +489,7 @@ body.dash:has(#app.hidden) .app-foot{padding-bottom:32px}
 .meter{height:10px;border-radius:999px;background:var(--tint-2);overflow:hidden;margin:8px 0}
 .meter span{display:block;height:100%;background:var(--world);border-radius:999px}
 .chart svg{display:block;width:100%;height:auto}
-.chart .bar-live{fill:var(--world)} .chart .bar-test{fill:var(--tint-2);stroke:var(--world);stroke-width:1} .chart .axis{stroke:var(--line)} .chart text{fill:var(--muted);font:400 11px var(--f-mono)}
+.chart .bar-live{fill:var(--world)} .chart .bar-test{fill:var(--tint-2);stroke:var(--world);stroke-width:1} .chart .axis{stroke:var(--line)} .chart text{fill:var(--muted);font:400 12px var(--f-mono)}
 .legend{display:flex;gap:16px;font-size:var(--t-sm,14px);color:var(--muted);margin:8px 0 0}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--world)}
 .legend span.test::before{background:var(--tint-2);box-shadow:inset 0 0 0 1px var(--world)}
@@ -562,8 +562,8 @@ body.dash:has(#app.hidden) .app-foot{padding-bottom:32px}
 .fig .fk{fill:var(--panel);stroke:var(--line)} .fig .fk.hit{fill:var(--tint-2);stroke:var(--world);stroke-width:2}
 .fig .fk.blank{fill:var(--tint)}
 .fig text{font:600 13px var(--f-mono);fill:var(--fg)}
-.fig .cap{font:600 9px var(--f-mono);letter-spacing:.06em;fill:var(--muted)}
-.fig .big{font:600 40px var(--f-display);fill:var(--world)} .fig .big2{font:600 20px var(--f-mono);fill:var(--fg)} .fig .eq{font:600 18px var(--f-mono);fill:var(--fg)} /* SVG text sizes are drawing units, not the page scale */
+.fig .cap{font:600 12px var(--f-mono);letter-spacing:.06em;fill:var(--muted)}
+.fig .big{font:600 36px var(--f-display);fill:var(--world)} .fig .big2{font:600 20px var(--f-mono);fill:var(--fg)} .fig .eq{font:600 18px var(--f-mono);fill:var(--fg)} /* SVG text sizes are drawing units, not the page scale */
 .fig .arr,.fig .ln{fill:none;stroke:var(--world);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .stops h4{font:600 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .uses .fit{margin:8px 0 0;font-size:var(--t-sm,14px);color:var(--fg)}

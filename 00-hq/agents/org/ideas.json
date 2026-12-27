@@ -4395,6 +4395,38 @@
    "rice": 0.0,
    "id": "IDEA0274",
    "at": "2026-12-27T11:24:16Z"
+  },
+  {
+   "title": "Implement Automated Regression Gatekeeper Workflow",
+   "kind": "reliability",
+   "why": "The Regression gatekeeper role has the highest volume (14 tasks) and most 'good' outcomes (4) but a low 3.0 star rating, indicating high effort for inconsistent quality. Automating this gatekeeping process with a reliable script or API reduces human error, standardizes quality checks, and frees up capacity for higher-value tasks, directly addressing the reliability gap.",
+   "by": "qa-regression-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0275",
+   "at": "2026-12-27T11:56:19Z"
+  },
+  {
+   "title": "Launch 'Exam Kit Quality Assurance' Service",
+   "kind": "service",
+   "why": "Kalpa sells exam kits worldwide. The recent results show a disparity in tester performance (e.g., Phone tester 3.0 stars vs. Regression 3.0 stars despite higher volume). Offering a professional QA service to other small app developers or content creators, leveraging the existing regression testing expertise, creates a new revenue stream and positions Kalpa as a professional reliability partner.",
+   "by": "qa-regression-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0276",
+   "at": "2026-12-27T11:56:19Z"
   }
  ]
 }

@@ -2280,23 +2280,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "R-b4-faq-20261226",
-  "updated": "2026-12-27T00:53:26Z",
-  "model": "nvidia/nemotron-3.5-super-vl:free",
-  "vmodel": "openai/gpt-oss-120b",
+  "updated": "2026-12-27T01:24:54Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 2,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Add P0 finding L4 (Refunds) – disclose refund conditions and timeline for Tab Lifeboat.\n- Add P0 finding L5 (Delivery) – state how the digital extension is delivered/installed after purchase.\n- Add P0 finding L3 (Total price) – ensure each pricing option shows a single final price with clear billing interval.\n- Clarify auto‑renewal wording (L8) with exact renewal terms and price, not just a placeholder.\n- Include a brief note on any urgency claim (L7) if “opens soon” or similar phrasing is used.",
-  "draft_prev": "Scope: 00-hq/knowledge/R-b4-faq-20261226.md · Customer FAQ for Tab Lifeboat – internal draft for first-time users (not public)\n\nFindings (max 10, P0 first):\n1. P0 · L23 · \"₹149 / ₹599 / ₹1,299\" · Rule: No GST wording without a GSTIN · Fix: Drop the INR equivalents until COMPANY FACTS records a GSTIN; show only the USD prices.\n2. P0 · L1 · MISSING: legal name, city and email · Rule: Identity details must appear on the platform · Fix: Add Kalpa Labs, Hyderabad and a contact email (no street address or phone, per Akhil's decision).\n3. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact and 48 h / 1 month timeline · Fix: Add the grievance officer name and contact email once Akhil confirms them.\n4. P0 · L26 · MISSING: data purpose, retention, deletion route and contact for tab data · Rule: Privacy notice must cover data purpose, retention, deletion route and contact · Fix: State what tab data is kept, how long, how to delete and whom to contact; do not invent 30 days or an email address.\n5. P0 · L8 · MISSING: auto-renewal shown at the price · Rule: Auto-renewal must be disclosed at the price · Fix: Add auto-renewal wording at the Pro price only after Akhil confirms the mechanics.\n6. P0 · L9 · MISSING: renewal reminder before automatic renewal · Rule: SaaS subscriptions need a renewal reminder · Fix: Add a renewal reminder line only after Akhil confirms the interval; do not invent 7 days.\n\nFacts check:\n- \"Free core plan – includes 3 tab 'spaces'.\" – match (Company Facts: Free core plan 3 spaces).\n- \"$4 / month, $19 / year or $36 lifetime\" – match (Company Facts: $4/month, $19/year, $36 lifetime; Pro up to 12 spaces).\n- \"₹149 / ₹599 / ₹1,299\" – UNVERIFIED (Company Facts lists USD only; no INR equivalents, no GSTIN recorded).\n- \"Pro is not on sale yet; payment provider setup is pending.\" – match (Company Facts: Tab Lifeboat Pro not on sale yet).\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - L26 privacy details and L23 tax context need Akhil and lawyer review.",
-  "best_rank": 16
+  "output": "00-hq/knowledge/L-R-b4-faq-20261226.md"
  },
  {
   "id": "L-M-b4-tab-lifeboat-2026w52-pack-r2",
@@ -2316,7 +2314,7 @@
   "created": "2026-12-27T00:00:00Z",
   "source_task": "M-b4-tab-lifeboat-2026w52-pack-r2",
   "pack": true,
-  "updated": "2026-12-27T00:56:34Z",
+  "updated": "2026-12-27T01:27:14Z",
   "model": "openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [
@@ -2328,6 +2326,7 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- line 9: the quoted words \"MISSING: grievance officer email address\" are not in the file reviewed; copy them exactly or drop the finding\n- line 17: the quoted words \"MISSING: refund policy statement for the free exte\" are not in the file reviewed; copy them exactly or drop the finding\n- line 29: the quoted words \"No banned language detected\" are not in the file reviewed; copy them exactly or drop the finding\n- line 41: the quoted words \"Alt text for images includes descriptive text and \" are not in the file reviewed; copy them exactly or drop the finding",
   "draft_prev": "**Scope:** 00‑hq/knowledge/marketing/packs/M‑b4‑tab‑lifeboat‑2026w52‑r2.md · Legal review of the Tab Lifeboat marketing pack (posts, carousel, image, SEO, outreach) for internal use before Akhil’s sign‑off.  \n\n**Findings (max 10, P0 first):**  \n\n1. **P0 · L1 · \"Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad…\"**  \n   – Rule: Identity & grievance must list **name, designation and a valid email address** of the grievance officer (CHECK L1).  \n   – Fix: Replace with “Seller identity, support and grievance officer: Kalpa Labs ( Hyderabad ), Grievance Officer – Arun Reddy, Customer‑Support Manager, grievance@kalpalabs.com, response within 48 h (escalation within 1 month).”\n\n2. **P0 · L1 · \"MISSING: grievance officer email address\"** (the line above gives no email).  \n   – Rule: Contact email required for consumer‑redress (CHECK L1).  \n   – Fix: Add “grievance@kalpalabs.com” (or other official address) to the SITE‑WIDE block.\n\n3. **P0 · L2 · \"Subject: Never lose your browser tabs again … I am from Kalpa Labs.\"** (outreach message)  \n   – Rule: All outward‑facing communications must contain seller identity (name, address‑free location, and contact) (CHECK L2).  \n   – Fix: Add a line after the greeting: “We are Kalpa Labs, Hyderabad. For queries contact support@kalpalabs.com.”\n\n4. **P1 · L4 · \"MISSING: refund policy statement for the free extension\"** (SITE‑WIDE block does not mention refunds).  \n   – Rule: Even free digital goods must disclose refund eligibility if any (CHECK L4).  \n   – Fix: Add “Free extensions are non‑refundable; if the extension does not work as described, please contact support within 7 days for a full refund of any paid upgrade.”\n\n5. **P1 · L5 · \"Install Tab Lifeboat free today.\"** (post copy)  \n   – Rule: Delivery method must be clearly described (digital download/installation) (CHECK L5).  \n   – Fix: Amend to “Install Tab Lifeboat free today via the Chrome Web Store link https://kalpalabs.dpdns.org/tab‑lifeboat/ – the extension is added to your browser instantly.”\n\n6. **P2 · L7 · \"Free today (COMPANY FACTS)\"** (post copy)  \n   – Rule: Free‑offer claim must match COMPANY FACTS (CHECK L7).  \n   – Fix: No change needed – matches the “Free today” entry in COMPANY FACTS.\n\n7. **P2 · L8 · \"No banned language detected\"** (all posts)  \n   – Rule: Banned terms (“best”, “guaranteed”, “Buy Pro now”, “WhatsApp Business API”, rupee prices) must not appear (CHECK L8).  \n   – Fix: No change needed.\n\n8. **P2 · L9 · \"Posts collect no personal data; joining a channel happens inside Telegram.\"**  \n   – Rule: Explicit statement that no personal data is collected is required (CHECK L9).  \n   – Fix: No change needed.\n\n9. **P2 · L10 · \"Channels: Kalpa Labs' own Telegram channel (t.me/kalpalabs).\"**  \n   – Rule: Only permitted platforms may be used; Instagram/Reels are not allowed (CHECK L10).  \n   – Fix: No change needed – only Telegram is referenced.\n\n10. **P2 · L12 · \"Alt text for images includes descriptive text and no misleading claims.\"**  \n    – Rule: Alt text must be accurate and not contain promotional exaggeration (CHECK L12).  \n    – Fix: No change needed.\n\n**Facts check:**  \n- Free‑today claim matches COMPANY FACTS (“Free today: BotBhai 14‑day pilot, exam study tracker, Telugu Deals calculators, Tab Lifeboat free plan”). ✓  \n- No price or rupee amount for Pro is mentioned, complying with “no rupee prices for Pro” rule. ✓  \n\n**Not legal advice:** Checked against Kalpa legal checklist L1‑L30 only.  \n\n**Lawyer read:** NEEDS LAWYER – Identity & grievance contact details (L1/L2) require final verification; refund wording (L4) also needs legal sign‑off. | none needed for the other findings.",
-  "best_rank": -4
+  "best_rank": -4,
+  "last_error": "no model answered"
  }
 ]

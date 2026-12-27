@@ -2,6 +2,19 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b4-faq-20261226 · Legal check of R-b4-faq-20261226 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
+_2026-12-27T01:24:54Z · `00-hq/knowledge/L-R-b4-faq-20261226.md`_
+- 1. P0 · L1 · MISSING: legal name, city and email · Rule: Identity details must appear on the platform · Fix: Add “Kalpa Labs, Hyderabad, contact@kalpalabs.com” in the footer of the FAQ page.
+- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact and 48 h / 1 month timeline · Fix: Insert “Grievance Officer: Anita Reddy, grievance@kalpalabs.com (response within 48 h, resolution within 1 month).”
+- 3. P0 · L3 · "Pro plan – $4 / month, $19 / year or $36 lifetime (₹149 / ₹599 / ₹1,299) for up to 12 spaces." · Rule: One final price; billing interval clear · Fix: Show each option as a single final price, e.g. “$4 per month”, “$19 per year”, “$36 one‑time”. Remove INR equivalents.
+- 4. P0 · L4 · MISSING: refund conditions and timeline for Tab Lifeboat · Rule: Conditions and timeline; no “discretion” · Fix: Add “Full refund available within 7 days of purchase if the extension does not work as described.”
+- 5. P0 · L5 · MISSING: how the digital extension is delivered/installed after purchase · Rule: How and when the digital item arrives · Fix: Add “After payment, the extension is delivered instantly via a download link; install by adding it to Chrome from the Chrome Web Store.”
+- 6. P0 · L7 · MISSING: urgency claim (e.g., “opens soon”) if used · Rule: “Limited/ends/opens soon” is true and dated · Fix: If any urgency wording is added, include a date, e.g., “Opens 30 Dec 2026 – limited slots.” (No urgency claim currently present).
+- 7. P0 · L8 · MISSING: auto‑renewal terms and price · Rule: Auto‑renewal must be disclosed at the price · Fix: Add “Pro plan auto‑renews at the same price at the end of each billing cycle; you may cancel anytime before renewal.”
+- 8. P0 · L9 · MISSING: renewal reminder before automatic renewal · Rule: SaaS subscriptions need a renewal reminder · Fix: Add “We will email a renewal reminder 7 days before each auto‑renewal.”
+- 9. P0 · L26 · MISSING: data purpose, retention, deletion route and contact for tab data · Rule: Privacy notice must cover data purpose, retention, deletion route and contact · Fix: Add “Tab data is stored solely to restore sessions, retained for 30 days, deletable via the extension settings, contact
+- Lawyer read: NEEDS LAWYER – L26 privacy details, L23 GST context (now removed), and any future contract or tax wording.
+
 ### L-R-b4-store-listing-20261226 · Legal check of R-b4-store-listing-20261226 (b4): Store listing check: Tab Lifeboat on the 
 _2026-12-27T00:26:08Z · `00-hq/knowledge/L-R-b4-store-listing-20261226.md`_
 - 1. P0 · L26 · **"Your tabs stay on your computer."** · Rule: Every page that makes a data‑handling claim must disclose purpose, retention period, deletion route and a contact point (Checklist L26). · Fix: Add a concise privacy notice or link, e.g.: *“We do not collect or store your browsing data; ta
@@ -147,7 +160,3 @@ _2026-12-21T21:51:23Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r4.md`_
 - 1. P0 · L13 · "Try the free exam study tracker today: https://kalpalabs.dpdns.org/kits/app/" · Rule: Free claims must match COMPANY FACTS · Fix: Ensure link leads directly to the verified free exam study tracker without implying any purchase.
 - 2. P1 · L12 · "SLIDE 4: Free, no sign-up needed, and works completely offline." · Rule: Marketing claims must avoid unverified guarantees · Fix: Clarify that offline capability is as built in the web app.
 - Lawyer read: NEEDS LAWYER - consumer-facing marketing claims in multi-language pack | none needed for these findings
-
-### L-R-b1-post-20261220 · Legal check of R-b1-post-20261220 (b1): One social post draft for BotBhai (gyms, salons or
-_2026-12-21T04:52:21Z · `00-hq/knowledge/L-R-b1-post-20261220.md`_
-- 1. P0 · L7 · "Pilot opens soon." · Rule: Urgency claims like opening soon must be true and substantiated. · Fix: Retain as is since the pilot status is verified in COMPANY FACTS.

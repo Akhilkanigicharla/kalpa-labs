@@ -4523,6 +4523,22 @@
    "rice": 0.0,
    "id": "IDEA0282",
    "at": "2026-12-27T14:55:19Z"
+  },
+  {
+   "title": "Test Quality Improvement Protocol",
+   "kind": "process",
+   "why": "The Phone tester role has a low success rate (1 good out of 6 tasks) and the lowest star rating (3.0). Implementing a standardized testing protocol or training module specifically for phone-based testing addresses the weakest link in the current quality results, improving overall reliability.",
+   "by": "qa-regression-gate",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0283",
+   "at": "2026-12-27T15:24:44Z"
   }
  ]
 }

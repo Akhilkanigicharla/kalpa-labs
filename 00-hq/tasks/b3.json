@@ -4512,8 +4512,8 @@
   "priority": "P0",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original tgpsc-group-3 Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for tgpsc-group-3 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for tgpsc-group-3 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks step‑by‑step explanations, uses incorrect schema fields, and the last question is incomplete.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/tgpsc-group-3.json",
    "03-kits/ACCEPTANCE.md",
@@ -4523,7 +4523,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-27T08:51:46Z",
+  "updated": "2026-12-27T09:22:42Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -4534,7 +4534,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/B3-Q22.md"
+  "output": "00-hq/knowledge/B3-Q22.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q23",

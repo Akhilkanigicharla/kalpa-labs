@@ -4331,6 +4331,22 @@
    "rice": 0.0,
    "id": "IDEA0270",
    "at": "2026-12-27T08:41:45Z"
+  },
+  {
+   "title": "Standardized Testing Checklist for Phone & Usability Roles",
+   "kind": "process",
+   "why": "Phone testers (1/6 good, 3.0 stars) and Usability testers (0/1 good, 3.5 stars) show inconsistent quality. Implementing a standardized checklist based on the 'good' examples from the Regression role (which has the most data points) can raise the quality score for these roles, making the overall service more professional and reliable for clients.",
+   "by": "qa-regression-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0271",
+   "at": "2026-12-27T09:22:48Z"
   }
  ]
 }

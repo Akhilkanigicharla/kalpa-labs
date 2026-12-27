@@ -1254,5 +1254,15 @@
   "reviewed": "2026-12-27T00:29:21Z",
   "review_note": "free editor accepted (openai/gpt-oss-120b): The draft meets the task, lists missing items with clear risks, fixes, and tests without claiming completed work.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-gold-reel-setup-rules",
+  "world": "b7",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Write down exact rules for the gold reel setups",
+  "details": "From the open-work list (the brain handed it out). Steps: for harmonic patterns, chart patterns, Fibonacci pullback, CRT (candle range theory) and sniper entries on gold: write each as plain steps a program can follow, using closed candles only: time frame, exact entry, stop, target, and when there is no trade; give at least two public sources for each and mark where the sources disagree; no profit claims, no bot code",
+  "status": "todo",
+  "created": "2026-12-27T02:48:33+00:00"
  }
 ]

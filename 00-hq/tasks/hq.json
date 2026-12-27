@@ -3038,7 +3038,7 @@
   "role": "eng-database",
   "checker": "eng-code-reviewer",
   "proof": "one row per database",
-  "updated": "2026-12-27T07:54:46Z",
+  "updated": "2026-12-27T08:29:42Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",

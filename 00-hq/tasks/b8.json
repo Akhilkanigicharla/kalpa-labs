@@ -1221,5 +1221,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:25+00:00"
+ },
+ {
+  "id": "OW-first-sales-lead-research",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
+  "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-27T02:48:27+00:00"
  }
 ]

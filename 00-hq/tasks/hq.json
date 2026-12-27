@@ -2911,7 +2911,7 @@
   "owner": "Kavi",
   "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
   "details": "Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy. read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json proof: every sum shown so it can be checked checked by: rnd-gate target: money; product: All products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/company-facts.md",
    "00-hq/worldwide-readiness.md",
@@ -2921,17 +2921,20 @@
   "role": "rnd-revenue-modeller",
   "checker": "rnd-gate",
   "proof": "every sum shown so it can be checked",
-  "updated": "2026-12-27T00:23:46Z",
+  "updated": "2026-12-27T00:51:09Z",
   "kind": "advice",
   "model": "openai/gpt-oss-120b",
-  "vmodel": "gate",
+  "vmodel": "facts_check",
   "lint_last": [
-   "needs at least 1 source link(s) (https://...), found 0"
+   "price ₹291 is not in the price files or the repo files given",
+   "price ₹487 is not in the price files or the repo files given",
+   "price ₹500 is not in the price files or the repo files given",
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
+   "source https://github.com/kalpa-labs/kalpa-repo/blob/main/00-hq/age is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://github.com/kalpa-labs/kalpa-repo/blob/main/00-hq/wor is not in the files given; cite only links that appear there (no invented URLs)"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
-  "draft_prev": "**Decision:** Prioritise selling the ₹499 Map Story + Chart Story combo (21 sales) to recover one hour of work ₹10 000 net, while keeping the other catalog‑priced items ready for later pushes.  \n\n---\n\n### Data status  \n**Available**  \n- All product prices and “on‑sale” status from `00-hq/agents/company-facts.md`.  \n- Payment‑gateway fee rate (2 % + 18 % GST on the fee) is **UNVERIFIED** (not in any repo file).  \n\n**Missing**  \n- Verified domestic‑gateway fee breakdown.  \n- International‑gateway fee & currency‑conversion cost (marked UNVERIFIED).  \n\n---\n\n### Unit‑economics – buyers needed for ₹10 000 net revenue  \n\nFor every product:  \n\n`Net = Price – (Price × Fee Rate)`  `Buyers = ceil(10 000 / Net)`  \n\n| Product (price) | Net per unit (₹) | Buyers for ₹10 000 |\n|-----------------|------------------|--------------------|\n| Map Story skill ₹299 | 299 – (299 × 0.0236)= 291.94 | 35 |\n| Chart Story skill ₹299 | 291.94 | 35 |\n| Combo (Map + Chart) ₹499 | 499 – (499 × 0.0236)= 487.22 | 21 |\n| Made‑for‑you video ₹499 | 487.22 | 21 |\n| BotBhai Starter ₹999 | 999 – (999 × 0.0236)= 975.42 | 11 |\n| BotBhai Lite setup ₹1 999 | 1 999 – (1 999 × 0.0236)= 1 951.82 | 6 |\n| BotBhai Standard setup ₹2 999 | 2 999 – (2 999 × 0.0236)= 2 928.22 | 4 |\n| BotBhai Pro setup ₹9 999 | 9 999 – (9 999 × 0.0236)= 9 763.02 | 2 |\n| BotBhai win‑back add‑on ₹999 | 975.42 | 11 |\n| BotBhai website glow‑up ₹4 999 | 4 999 – (4 999 × 0.0236)= 4 881.02 | 3 |\n| Agent template ₹299 | 291.94 | 35 |\n| Agent setup‑call ₹499 | 487.22 | 21 |\n| Exam‑kit bundle ₹499 | 487.22 | 21 |\n| Telugu naming kit ₹199 | 199 – (199 × 0.0236)= 194.30 | 52 |\n| Kalpa Photo Studio ₹99 | 99 – (99 × 0.0236)= 96.66 | 104 |\n| Kalpa QR shop stand ₹399 | 399 – (399 × 0.0236)= 389.58 | 26 |\n| Kalpa QR Pro annual ₹1 499 | 1 499 – (1 499 × 0.0236)= 1 463.62 | 7 |\n| SearchMyAIChats Pro annual ₹1 499 | 1 463.62 | 7 |\n\n*All calculations use the same fee‑rate 0.0236 (2 % + 18 % GST).*\n\n---\n\n### Cases  \n\n| Scenario | Assumption | Buyers needed (total) |\n|----------|------------|-----------------------|\n| **Bull** | All sales are the ₹499 combo (video or skill bundle). | 21 |\n| **Base** | Mix of single‑skill ₹299 and combo ₹499 sales (≈ 60 % ₹299, 40 % ₹499). | 28 |\n| **Bear** | All sales are the lowest‑ticket ₹99 Photo Studio. | 104 |\n\n---\n\n### Pre‑mortem – 5 reasons the target could miss  \n\n1. **Prerequisite gap:** Buyers lack a paid Claude plan, request refunds, and the net drops.  \n2. **Gateway friction:** Razorpay drop‑offs for users without Indian cards or UPI.  \n3. **Acquisition cost > margin:** Paid ads cost more than the ₹291‑₹487 net per low‑ticket sale.  \n4. **Labor overload:** Setup‑call (₹499) consumes > 1 hour each, eroding the hour‑recovery goal.  \n5. **Dispute fees:** Charge‑backs on sub‑₹500 items wipe out the small net margin.  \n\n---\n\n### Verdict  \n**RECOMMEND** focus on the ₹499 Map Story + Chart Story combo (21 sales ≈ ₹10 000 net) as the quickest way to “pay back” one hour of work, while keeping the rest of the catalog ready for staged roll‑outs.\n\n---\n\n### Sources  \n- Prices & “on‑sale” status: `00-hq/agents/company-facts.md`  \n- Payment‑gateway fee assumption (2 % + 18 % GST): **UNVERIFIED** (no repo file provides this rate)  \n- Product‑level pricing for all non‑sale items: `00-hq/agents/company-facts.md`  \n- No additional external URLs used.",
-  "best_rank": -1
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹291 is not in the price files or the repo files given\n- price ₹487 is not in the price files or the repo files given\n- price ₹500 is not in the price files or the repo files given\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- source https://github.com/kalpa-labs/kalpa-repo/blob/main/00-hq/age is not in the files given; cite only links that appear there (no invented URLs)"
  },
  {
   "id": "W-first-fin-tax",
@@ -2949,19 +2952,17 @@
   "role": "fin-tax",
   "checker": "fin-auditor",
   "proof": "each line cites the note",
-  "updated": "2026-12-27T00:25:37Z",
+  "updated": "2026-12-27T00:51:56Z",
   "kind": "legal",
-  "model": "nvidia/nemotron-3.5-super-vl:free",
-  "vmodel": "facts_check",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gate",
   "lint_last": [
-   "add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'",
-   "end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'",
-   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+   "needs at least 1 source link(s) (https://...), found 0"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
-  "draft_prev": "Tax the day PayPal opens\n\nSource: 00-hq/research/worldwide-2026-12-22/legal-tax.md (tax note, 22 Dec 2026), summarized in 00-hq/worldwide-readiness.md. Checked by fin-auditor. AI review, not a tax adviser's opinion. NEEDS LAWYER.\n\nPayPal for buyers outside India is not live yet. COMPANY FACTS says \"Paying from outside India opens soon\".\n\nIndia — Kalpa Labs is not registered under GST, so an invoice has no GSTIN field and no tax line; what a PayPal receipt means for Indian tax is UNVERIFIED (not in the files I can read).\n\nEU — VAT is due on digital sales to EU consumers from the first euro; the €10,000 threshold applies only to EU-based sellers (non-Union OSS). Plain PayPal does not charge or pay this VAT; Dodo Payments is the seller of record for EU, EEA and UK buyers. Sources: skat.dk, \"About the non-Union scheme\" (https://skat.dk/); revenue.ie, \"Non-Union scheme\" (https://www.revenue.ie/) (22 Dec 2026).\n\nUK — No threshold for overseas sellers of digital services; VAT is due from the first UK sale, charged and paid by Dodo as seller of record. Source: gov.uk, \"VAT rules for supplies of digital services to consumers\" (https://www.gov.uk/) (22 Dec 2026).\n\nUS — UNVERIFIED (US sales-tax lines are not in the files I can read).\n\nWhat Sir (Akhil) must decide\n\n1. Open PayPal for the rest of the world only after Dodo approves him and the keys are set; until then EU, EEA and UK visitors see \"Paying from the EU, EEA or UK opens soon\" and nothing is charged.\n2. Decide whether steady EU sales need an EU representative under GDPR Article 27 (the occasional-processing exemption may not cover steady sales; a representative service costs money).\n3. Confirm whether the made-for-you video counts as an electronically supplied service for EU VAT (not checked yet).\n4. Confirm B2B VAT treatment for BotBhai and Ledger Peaks abroad (not checked yet).\n\nProof: each country line cites the tax note via worldwide-readiness.md (22 Dec 2026); official sources are linked above. Items marked UNVERIFIED are not visible in the provided repo files. Nothing here certifies compliance.",
-  "best_rank": -3
+  "tries": 2,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "draft_prev": "**Tax the day PayPal opens**\n\nSource: 00-hq/research/worldwide-2026-12-22/legal-tax.md (tax note, 22 Dec 2026), summarized in 00-hq/worldwide-readiness.md. Checked by fin‑auditor. AI review, not a tax adviser’s opinion.  \n**Not legal advice: checked against Kalpa checks L1‑L30 only.**\n\nPayPal for buyers outside India is not live yet. COMPANY FACTS says “Paying from outside India opens soon”.\n\n**India** — Kalpa Labs is not registered under GST, so an invoice has no GSTIN field and no tax line; what a PayPal receipt means for Indian tax is **UNVERIFIED** (not in the files I can read).\n\n**EU** — VAT is due on digital sales to EU consumers from the first euro; the €10,000 threshold applies only to EU‑based sellers (non‑Union OSS). Plain PayPal does not charge or pay this VAT; Dodo Payments is the seller of record for EU, EEA and UK buyers. Sources: skat.dk (“About the non‑Union scheme”), revenue.ie (“Non‑Union scheme”) (both 22 Dec 2026).\n\n**UK** — No threshold for overseas sellers of digital services; VAT is due from the first UK sale, charged and paid by Dodo as seller of record. Source: gov.uk (“VAT rules for supplies of digital services to consumers”) (22 Dec 2026).\n\n**US** — **UNVERIFIED** (US sales‑tax lines are not in the files I can read).\n\n### What Sir (Akhil) must decide\n1. Open PayPal for the rest of the world only after Dodo approves him and the keys are set; until then EU, EEA and UK visitors see “Paying from the EU, EEA or UK opens soon” and nothing is charged.  \n2. Decide whether steady EU sales need an EU representative under GDPR Article 27 (the occasional‑processing exemption may not cover steady sales; a representative service costs money).  \n3. Confirm whether the made‑for‑you video counts as an electronically supplied service for EU VAT (not checked yet).  \n4. Confirm B2B VAT treatment for BotBhai and Ledger Peaks abroad (not checked yet).\n\n**Findings**  \nNo issues found against checks L1‑L30.\n\n**Lawyer read:** NEEDS LAWYER ‑ cross‑border VAT/GST compliance, the need for an EU GDPR representative, and B2B VAT treatment all require formal legal review.",
+  "best_rank": -1
  },
  {
   "id": "W-first-rnd-idea-generator",

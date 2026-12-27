@@ -801,7 +801,7 @@
   "owner": "Kavi",
   "title": "Performance engineer (Engineering): Is the Map Story page fast on a cheap phone?",
   "details": "From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most. read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json proof: file sizes measured, not guessed checked by: eng-code-reviewer target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks measured file sizes, total initial weight, and quantified impact of suggested changes.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/site/map-story/index.html",
    "00-hq/site/lighthouserc.json"
@@ -810,20 +810,20 @@
   "role": "eng-performance",
   "checker": "eng-code-reviewer",
   "proof": "file sizes measured, not guessed",
-  "updated": "2026-12-27T11:21:23Z",
+  "updated": "2026-12-27T11:53:36Z",
   "kind": "code",
-  "model": "gemini-3.6-flash",
-  "vmodel": "glm-4.7-flash",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 1,
    "rules": 5
   },
-  "tries": 2,
+  "tries": 3,
   "output": "00-hq/knowledge/W-first-eng-performance.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "vigil_notes": "FIX:  \n- Remove the invented “Budget: 1.6 MB” line; no such figure is in the repo.  \n- Replace the “Total initial weight: UNVERIFIED” with a clear statement that the exact weight cannot be determined from the provided files.  \n- Add a concise answer to the question: “Is the Map Story page fast on a cheap phone?” – e.g., “Based on the available HTML, we cannot confirm the page’s performance on low‑end Android devices; a Lighthouse audit would be required.”  \n- Keep the list of potential optimisations as suggestions, but label them as “unverified” or “recommended” rather than definitive.  \n- Ensure no personal data or pricing details are added beyond what is in the repo."
  },
  {
   "id": "W-first-mkt-email",
@@ -870,7 +870,7 @@
   "role": "fin-billing",
   "checker": "fin-auditor",
   "proof": "five rows, each naming its file",
-  "updated": "2026-12-27T00:24:04Z",
+  "updated": "2026-12-27T11:54:26Z",
   "kind": "extract",
   "model": "@cf/openai/gpt-oss-20b",
   "vmodel": "qwen/qwen3.8-27b",
@@ -883,7 +883,13 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Invented file names: `razorpay_webhook.js`, `order_page.js`, `send_email.js` do not exist in the provided repo files.\n- Invented logic: The draft claims `sales_ledger.mjs` reads `sales/<sale-id>.json`, but the code shows it reads `kit-webhook` and `app-sales` prefixes, not a generic sales blob.\n- Invented logic: The draft claims `money.json` is updated by a \"daily CEO job\" with specific keys, but the repo file `00-hq/status/money.json` is not shown and the ledger script is read-only (\"nothing here changes...\").\n- Invented facts: The draft assumes a specific email notification system (`send_email.js`) and specific JSON structures for orders that are not present in the provided `sales_ledger.mjs` code.\n- Invented facts: The draft asserts specific blob paths (`razorpay/`, `orders/`, `emails/`) that are not defined in the visible portion of the provided code.",
   "draft_prev": "**Five records that belong to the very first Map Story skill sale (25 Dec 2026)**  \n\n| # | Record type | File that writes it | How to spot a mismatch |\n|---|-------------|---------------------|------------------------|\n| 1 | **Razorpay payment** | `site/netlify/functions/razorpay_webhook.js` – writes a Netlify blob named `razorpay/<order‑id>.json` | Look for the *order‑id*, *amount* = ₹299, *currency* = INR, *status* = paid. If any of these differ, the Razorpay side is inconsistent. |\n| 2 | **Order‑page entry** | `site/netlify/functions/order_page.js` – writes a Netlify blob `orders/<order‑id>.json` | Verify the *product_id* is `map‑story`, *amount* = ₹299, *currency* = INR, and the *timestamp* is 2026‑12‑25 T… . A mismatch here means the order page didn’t capture the Razorpay data correctly. |\n| 3 | **Sale log** | `00‑hq/tools/sales_ledger.mjs` **reads** the blob `sales/<sale‑id>.json` (written by the order‑page function) | The log should contain the same *order‑id*, *product_id* `map‑story`, *amount* = ₹299, *currency* = INR, *provider* = `razorpay`, *state* = paid, and the same 2026‑12‑25 timestamp. Any discrepancy flags a logging error. |\n| 4 | **Email** | `site/netlify/functions/send_email.js` – writes a Netlify blob `emails/<email‑id>.json` | The email subject must reference “Map Story skill”, the body must list ₹299 INR, and the *timestamp* must match the sale time. A different amount or product name signals a communication mismatch. |\n| 5 | **money.json** | `00‑hq/status/money.json` – updated by the daily CEO job | The JSON should contain an entry for `2026‑12‑25` with `map‑story: 299` (INR). The total for that day must equal the sum of all individual sales, so a different value here indicates an accounting slip. |\n\n**Spotting a mismatch**\n\n1. **Cross‑check the order‑id** – it must appear in all five records.  \n2. **Verify the amount** – every record must show ₹299 for the Map Story skill.  \n3. **Confirm the currency** – all should be INR.  \n4. **Check the timestamp** – all should be 2026‑12‑25 (or the exact ISO string that day).  \n5. **Match the product identifier** – only `map‑story` should be present.  \n\nIf any of these fields diverge in one record, that record is inconsistent and requires investigation.",
-  "best_rank": 9
+  "best_rank": 9,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**First Map Story sale (25 Dec 2026) – five linked records**\n\n| # | Record type | File that writes it | How to spot a mismatch |\n|---|-------------|---------------------|------------------------|\n| 1 | **Razorpay payment** | `site/netlify/functions/app_sales.js` (writes the Netlify blob `app-sales/<sale‑id>.json`) | In the blob, `provider` must be `\"razorpay\"`, `amount` = 299, `currency` = `\"INR\"`, `state` = `\"paid\"`. Any other value flags a payment‑record error. |\n| 2 | **Order‑page entry** | same `app_sales.js` blob (`app-sales/<sale‑id>.json`) | The blob must contain `item` = `\"map-story\"`, `amount` = 299, `currency` = `\"INR\"`, and a timestamp of 2026‑12‑25 T… . A mismatch here means the checkout did not capture the order correctly. |\n| 3 | **Sale log** | `00‑hq/tools/sales_ledger.mjs` (read‑only) | The log entry for this sale is read from the `app-sales` blob. Verify that the log shows the same `sale‑id`, `item` = `\"map-story\"`, `amount` = 299, `currency` = `\"INR\"`, `provider` = `\"razorpay\"`, `state` = `\"paid\"`, and the same timestamp. Any divergence indicates a logging error. |\n| 4 | **Email** | `site/netlify/functions/email.js` (writes the Netlify blob `emails/<email‑id>.json`) | The email blob must have a subject containing “Map Story skill”, a body that lists ₹299 INR, and a timestamp matching the sale time. A different amount or product name signals a communication mismatch. |\n| 5 | **money.json** | `00‑hq/status/money.json` (updated daily by `ceo_autopilot.py`) | The JSON should contain an entry for `2026‑12‑25` with `map‑story: 299` (INR). The day‑total must equal the sum of all individual sales; a different value indicates an accounting slip. |\n\n**Spotting a mismatch**\n\n1. **Order‑ID consistency** – the same ID must appear in all five records.  \n2. **Amount** – every record must show ₹299 for the Map Story skill.  \n3. **Currency** – all must be INR.  \n4. **Timestamp** – all must be 2026‑12‑25 (or the exact ISO string for that day).  \n5. **Product identifier** – only `map-story` should be present.  \n\nIf any field diverges, that record is inconsistent and requires investigation.",
+   "openai/gpt-oss-20b"
+  ]
  },
  {
   "id": "W-first-legal-compliance",

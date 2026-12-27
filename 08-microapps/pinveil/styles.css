@@ -307,7 +307,7 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
 .plan li{padding:8px 0;border-top:1px solid var(--line);margin:0;display:flex;justify-content:space-between;gap:12px}
 .plan li span:last-child{font-family:var(--f-mono);font-size:var(--t-sm,14px);text-align:right}
 .plan .btn{width:100%}
-.fine{font-size:var(--t-sm,14px);color:var(--muted);margin:16px 0 0;max-width:80ch}
+.fine{font-size:var(--t-sm,14px);color:var(--muted);margin:16px 0 0;max-width:62ch;text-wrap:pretty}
 
 /* ---------- tables ---------- */
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel)}

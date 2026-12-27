@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-27T12:25:35Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-27T12:54:07Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ _Updated 2026-12-27T12:25:35Z. Stars from reviewer scores, real outcomes and Sir
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 57 (26) | keep |
 | 17 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 18 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
-| 19 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 18 (8) | keep |
+| 19 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 19 (9) | keep |
 | 20 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 34 (13) | keep |
 | 21 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
 | 22 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
@@ -44,9 +44,9 @@ _Updated 2026-12-27T12:25:35Z. Stars from reviewer scores, real outcomes and Sir
 | 38 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
 | 39 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 22 (4) | keep |
 | 40 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 provisional | 8 (2) | keep |
-| 41 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 16 (3) | keep |
+| 41 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★½ 3.5 | 16 (3) | keep |
 | 42 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 43 | Security compliance (`sec-compliance`) | Security | ★★★ 3.0 provisional | 3 (1) | keep |
+| 43 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 3 (1) | keep |
 | 44 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 45 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 46 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 22 (2) | keep |

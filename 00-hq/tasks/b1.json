@@ -2471,29 +2471,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-bb-owner-doubts",
-  "world": "b1",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "BotBhai: the ten doubts a shop owner has before saying yes",
-  "details": "From the open-work list (the brain handed it out). Steps: List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "rejected",
-  "created": "2026-12-26T02:47:20+00:00",
-  "updated": "2026-12-26T05:21:15Z",
-  "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-20b",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 2,
-   "complete": 5,
-   "rules": 2
-  },
-  "tries": 3,
-  "vigil_notes": "FIX:  \n- Reduce each language list to 5 doubts; remove the “Next 5 doubts” sections.  \n- Shorten the text to plain short English (or Telugu when asked).  \n- Keep “UNVERIFIED” tags for facts not in the repo files.  \n- Remove any repeated content."
- },
- {
   "id": "R-b1-post-20261227",
   "world": "b1",
   "priority": "P2",
@@ -2519,5 +2496,15 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b1-post-20261227.md"
+ },
+ {
+  "id": "OW-bb-owner-doubts",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "BotBhai: the ten doubts a shop owner has before saying yes",
+  "details": "From the open-work list (the brain handed it out). Steps: List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-27T02:47:25+00:00"
  }
 ]

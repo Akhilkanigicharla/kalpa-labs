@@ -1021,7 +1021,7 @@
   "role": "eng-backend",
   "checker": "eng-code-reviewer",
   "proof": "every case names the function and line",
-  "updated": "2026-12-28T02:22:17Z",
+  "updated": "2026-12-28T02:51:40Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -1031,7 +1031,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
   "draft_prev": "### Order Trace: Map Story Video Jobs\n\n**Order Flow**\n1. **Claim**: The buyer binds a paid unlock to a brief via `ms-claim.mjs` (L7).\n2. **Queue**: The order enters a \"queued\" or \"revise\" state.\n3. **Processing**: `worker.py` picks up the order and runs story writing, normalization, fact-checking, and rendering (L15-L25).\n4. **Completion**: The MP4 is uploaded to Blobs and the state turns \"ready\" (`worker.py` L25).\n5. **Delivery**: The buyer checks the status via `ms-status.mjs` (L7) to retrieve the video.\n\n**Failure Points**\n- **Claim Failure**: If the unlock is invalid or the brief exceeds 4000 characters, `ms-claim.mjs` stops the process immediately.\n- **Transient Failure**: If a model or render fails, the worker retries the job.\n- **Terminal Failure**: If the job fails after `MAX_ATTEMPTS`, the state changes to `needs_help` (`worker.py` L26).\n\n**Notification Logic**\n- **CEO**: Receives a Telegram message with the order number when a job hits the `needs_help` state (`worker.py` L26-L27).\n- **Buyer**: Receives no automated notification. They must manually poll `ms-status.mjs` to see the current state.\n\n**The Silent Gap**\nThe buyer is left waiting without a message when an order enters the `needs_help` state. While the CEO is alerted via Telegram, there is no function in the provided files that emails or messages the buyer to explain the delay or the failure.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-qa-e2e",

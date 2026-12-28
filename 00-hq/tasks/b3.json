@@ -4023,7 +4023,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps",
-  "updated": "2026-12-28T04:52:37Z",
+  "updated": "2026-12-28T05:20:48Z",
   "kind": "long",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",

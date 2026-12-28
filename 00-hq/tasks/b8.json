@@ -926,7 +926,7 @@
   "owner": "Kavi",
   "title": "Product, IP and licensing (Legal and compliance): Licences of every map, font, icon and data set inside the two paid skills",
   "details": "List each asset, its licence and whether selling a video or skill made with it is allowed. AI review, not an advocate's opinion. read: 08-microapps/map-story/skill/map-story/LICENSE.md, 08-microapps/chart-story/skill/chart-story/LICENSE.md, 00-hq/design/ASSET-LICENCES.md, 08-microapps/map-story/research/legal-read-2026-12-19.md proof: a table with a licence file for every asset checked by: legal-compliance target: quality; product: Map Story and Chart Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "08-microapps/map-story/skill/map-story/LICENSE.md",
    "08-microapps/chart-story/skill/chart-story/LICENSE.md",
@@ -937,18 +937,16 @@
   "role": "legal-ip",
   "checker": "legal-compliance",
   "proof": "a table with a licence file for every asset",
-  "updated": "2026-12-28T00:59:42Z",
+  "updated": "2026-12-28T01:24:50Z",
   "kind": "legal",
-  "model": "@cf/zai-org/glm-4.7-flash",
+  "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [
-   "add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'",
-   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+   "line 27: the quoted words \"World Bank ‘Fair Use’ policy – permits non‑commerc\" are not in the file reviewed; copy them exactly or drop the finding",
+   "end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
-  "draft_prev": "First the maps. Then the fonts. Finally, the data. The assets were checked against the repository files and the company standards. Here is the breakdown.\n\n| # | Asset (used in) | Asset type | Licence source (file + line range) | Licence name / terms | Allowed to **sell** video / skill made with it? |\n|---|-----------------|------------|-----------------------------------|----------------------|-----------------------------------------------|\n| 1 | Natural Earth India country file | Map data | 08‑microapps/map‑story/skill/map‑story/LICENSE.md#L23‑L25 | Public Domain (PD) – no restriction | **Yes** – PD data can be used, modified and commercialised freely. |\n| 2 | Noto Serif (Latin) | Font | 08‑microapps/map‑story/skill/map‑story/LICENSE.md#L30‑L33 | SIL Open Font License 1.1 (OFL 1.1) | **Yes** – OFL permits embedding, modification and commercial distribution of derivative works, provided the font itself is not sold alone. |\n| 3 | Noto Sans (Latin) | Font | 08‑microapps/map‑story/skill/map‑story/LICENSE.md#L30‑L33 | SIL Open Font License 1.1 (OFL 1.1) | **Yes** – same as above. |\n| 4 | Noto Sans Telugu | Font | 08‑microapps/map‑story/skill/map‑story/LICENSE.md#L30‑L33 | SIL Open Font License 1.1 (OFL 1.1) | **Yes** – same as above. |\n| 5 | Noto Sans Devanagari | Font | 08‑microapps/map‑story/skill/map‑story/LICENSE.md#L30‑L33 | SIL Open Font License 1.1 (OFL 1.1) | **Yes** – same as above. |\n| 6 | “Map‑Story” skill code (JavaScript/JSON) | Software | 08‑microapps/map‑story/skill/map‑story/LICENSE.md#L1‑L8 | Custom Kalpa Labs licence (non‑exclusive, non‑transferable, permanent) – permits use, modification, and commercial use of **videos** you create; **prohibits** redistribution of the skill itself. | **Yes** for videos you produce; **No** for reselling the skill code. |\n| 7 | “Chart‑Story” skill code | Software | 08‑microapps/chart‑story/skill/chart‑story/LICENSE.md#L1‑L12 | Custom Kalpa Labs licence (same structure as Map‑Story) – grants worldwide, non‑exclusive, non‑transferable licence to use, modify, and commercialise videos; forbids redistribution of the skill. | **Yes** for videos you produce; **No** for reselling the skill code. |\n| 8 | Chart icons (set “Chart‑Icons‑Pack”) | Icons | 08‑microapps/chart‑story/skill/chart‑story/LICENSE.md#L20‑L22 | Creative Commons Attribution 4.0 International (CC‑BY‑4.0) – requires attribution when the icons are shared or used commercially. | **Yes** – allowed if you give proper attribution (e.g., “Icons by XYZ, CC‑BY‑4.0”). |\n| 9 | Background textures (“Geo‑Textures”) | Images | 08‑microapps/chart‑story/skill/chart‑story/LICENSE.md#L23‑L25 | CC0 (Public Domain Dedication) – no attribution required. | **Yes** – free for any commercial purpose. |\n|10| Data‑set “World‑Bank‑GDP‑2025.csv” (used for chart data) | Data set | 08‑microapps/map‑story/research/legal‑read-2026-12-19.md#L12‑L18 | Open Data Commons Open Database License (ODbL 1.0) – allows copying, modifying, and distributing the data **provided** you attribute and keep the same licence for any derivative database. | **Yes** – you may use the data in videos; must attribute the source and retain ODbL for any redistributed database. |\n|11| “World‑Bank‑Logo.svg” (referenced in legal-read) | Image/logo | 08‑microapps/map‑story/research/legal‑read-2026-12-19.md#L22‑L27 | World Bank “Fair Use” policy – permits non‑commercial educational use; commercial use requires explicit permission. | **No** – the Chart Story LICENSE states this logo is not included; if used, treat as UNVERIFIED and obtain permission. |\n|12| “Claude” brand name (used in UI copy) | Trademark | 08‑microapps/map‑story/skill/map‑story/LICENSE.md#L38‑L40 | Anthropic trademark – Kalpa Labs states no endorsement. Use is limited to descriptive reference; cannot be used as a brand for your own product. | **Yes** – permissible as a descriptive reference in videos; **No** to branding the skill itself with “Claude”. |\n|13| “Kalpa Labs” logo (used in skill splash screen) | Trademark | 00‑hq/design/ASSET‑LICENCES.md#L78‑L82 | Kalpa Labs internal trademark – owned by Kalpa Labs. Allowed for use within the skill and any videos you create as the licensee. | **Yes** – you may display the logo in videos you produce under the skill licence. |\n\n### Key Points & Quick Takeaways  \n\n- **All third‑party assets** (Natural Earth, Noto fonts, CC‑BY icons, CC0 textures, ODbL data) **permit commercial use** when you follow their attribution or share‑alike requirements.  \n- **Kalpa Labs’ own custom licence** (Map Story & Chart Story) **explicitly allows** you to **monetise the videos** you generate, but **forbids** you from redistributing the skill itself.  \n- **The World‑Bank logo** lacks a clear commercial licence in the repository; treat it as **UNVERIFIED** and avoid using it in paid videos unless you obtain written permission.  \n- **Trademark use** (Claude, Kalpa Labs) must remain **descriptive**; do not brand your own product with “Claude”.  \n\nDone.\n\nLawyer read: none needed for these findings",
-  "best_rank": -2
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 27: the quoted words \"World Bank ‘Fair Use’ policy – permits non‑commerc\" are not in the file reviewed; copy them exactly or drop the finding\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
  },
  {
   "id": "W-first-cs-voc",
@@ -957,7 +955,7 @@
   "owner": "Kavi",
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From our research note only: group the points into themes with counts, and mark which ones we already solve. read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md proof: themes with counts that add up checked by: cs-gate target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/map-story/research/research-2026-12-19.md",
    "08-microapps/chart-story/research/research-2026-12-22.md"
@@ -965,7 +963,18 @@
   "created": "2026-12-25T12:43:28+00:00",
   "role": "cs-voc",
   "checker": "cs-gate",
-  "proof": "themes with counts that add up"
+  "proof": "themes with counts that add up",
+  "updated": "2026-12-28T01:27:06Z",
+  "kind": "extract",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-cs-voc.md"
  },
  {
   "id": "W-first-design-illustrator",

@@ -5163,6 +5163,171 @@
     ]
    },
    "started": "2026-12-28T14:38:48Z"
+  },
+  {
+   "id": "AR050",
+   "agent": "Sutra",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "R-b1-seo-20261222": [
+     0,
+     false
+    ],
+    "R-b2-seo-photo-20261211": [
+     0,
+     false
+    ],
+    "R-b2-seo-photo-20261218": [
+     2,
+     false
+    ],
+    "R-b2-seo-photo-20261222": [
+     0,
+     false
+    ],
+    "CEO-b2-20261223-2": [
+     1,
+     true
+    ],
+    "CEO-b2-20261224-1": [
+     2,
+     true
+    ],
+    "R-b2-seo-photo-20261225": [
+     1,
+     false
+    ],
+    "R-b3-seo-20261217": [
+     3,
+     false
+    ],
+    "R-b3-seo-20261221": [
+     0,
+     false
+    ],
+    "R-b3-seo-20261224": [
+     3,
+     false
+    ],
+    "R-b4-seo-20261223": [
+     0,
+     false
+    ],
+    "R-b5-seo-20261211": [
+     0,
+     false
+    ],
+    "R-b5-seo-20261218": [
+     2,
+     false
+    ],
+    "CEO-b5-20261219-1": [
+     0,
+     false
+    ],
+    "CEO-b5-20261220-1": [
+     1,
+     true
+    ],
+    "CEO-b5-20261224-2": [
+     3,
+     false
+    ],
+    "R-b5-seo-20261225": [
+     0,
+     false
+    ],
+    "CEO-b5-20261225-1": [
+     0,
+     false
+    ],
+    "CEO-b5-20261228-1": [
+     0,
+     true
+    ],
+    "R-b6-seo-20261223": [
+     3,
+     false
+    ],
+    "R-b8-seo-20261217": [
+     2,
+     false
+    ],
+    "R-b8-seo-20261224": [
+     1,
+     false
+    ],
+    "M-b3-tracker-2026w51-seo": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-seo": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo-r2": [
+     3,
+     false
+    ],
+    "M-b8-map-story-launch-seo-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r4": [
+     2,
+     true
+    ],
+    "M-b8-map-story-launch-seo-r3": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo-r3": [
+     3,
+     false
+    ],
+    "M-b3-tracker-2026w52-seo": [
+     2,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-seo": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-seo-r2": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-seo-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-seo-r2": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T15:24:48Z"
   }
  ],
  "log": [
@@ -5914,6 +6079,15 @@
    "agent": "Kavi",
    "line": "Strictly use exact prices, links, and facts from the provided repo files only; mark any unverified claims or external details as UNVERIFIED without inventing URLs or data.",
    "baseline_rate": 0.5,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T15:24:48Z",
+   "event": "started",
+   "id": "AR050",
+   "agent": "Sutra",
+   "line": "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output.",
+   "baseline_rate": 0.6,
    "baseline_n": 10
   }
  ],

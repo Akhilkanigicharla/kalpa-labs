@@ -2972,7 +2972,8 @@
   "https://dev.to/thethirdcup/nobody-talks-about-how-lonely-it-feels-to-build-something-from-nothing-3kp5",
   "https://dev.to/startupcafe/the-startup-cafe-weekly-edition-3-the-holiday-table-31gp",
   "https://github.com/HeyPuter/everything",
-  "https://news.ycombinator.com/item?id=51083217"
+  "https://news.ycombinator.com/item?id=51083217",
+  "https://dev.to/adioof/everyone-is-shipping-apps-and-nobody-is-using-them-12mj"
  ],
  "stats": {
   "github": {
@@ -2986,7 +2987,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 18,
+   "finds": 19,
    "planned": 0,
    "wins": 0
   },

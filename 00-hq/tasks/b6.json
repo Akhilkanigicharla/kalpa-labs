@@ -924,14 +924,23 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 06-finops",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "06-finops/design/ux-check.md",
    "06-finops/README.md"
   ],
   "created": "2026-12-29T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-28T23:20:52Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T23:52:24Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-enhance-20261229.md"
  }
 ]

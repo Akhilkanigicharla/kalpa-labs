@@ -2472,23 +2472,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T00:00:00Z",
   "source_task": "W-first-mkt-email",
-  "updated": "2026-12-28T07:53:56Z",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-20b",
+  "updated": "2026-12-28T08:23:23Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 2,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:  \n- Add a finding for L4 (Refunds) confirming the 7‑day refund window and that no discretion is allowed.  \n- Add a finding for L5 (Delivery) describing that the digital item is delivered via a download link and the receipt is sent by Razorpay.  \n- Add a finding for L24 (Razorpay pages) confirming that the Razorpay checkout page is live and consistent with the company’s Razorpay account.  \n- Ensure the email includes a clear statement that the refund is only for non‑performance of the product as described, not for other reasons.  \n- Verify that the unsubscribe link is functional and that the email is classified as a transactional email, not marketing, to satisfy L27.",
-  "draft_prev": "Scope: 00-hq/knowledge/W-first-mkt-email.md · Three post-purchase lifecycle emails for Map Story buyers.\n\nFindings (max 10, P0 first):\n1. P0 · L26 · \"Please never send card numbers or passwords.\" · Rule: Privacy notice must state data purpose, retention, and deletion route. · Fix: Add a one-line privacy note: \"We store your email to send this download. Reply to delete your data.\"\n2. P1 · L27 · \"Don't want these emails? Unsubscribe here: [UNSUBSCRIBE_LINK]\" · Rule: Marketing consent must be separate from transactional consent. · Fix: Clarify that these are transactional emails; if marketing is added later, it needs a separate opt-in.\n3. P2 · L1 · \"Kalpa Labs, Hyderabad\" · Rule: Identity check is site-wide for the platform, not required in every email footer. · Fix: No change needed for the email; ensure website footer has full legal identity.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - Consumer-facing lifecycle emails with refund and privacy implications require legal review before sending.",
-  "best_rank": 16,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/L-W-first-mkt-email.md"
  }
 ]

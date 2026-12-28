@@ -2,6 +2,15 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-W-first-mkt-email · Legal check of W-first-mkt-email (b8): Email and lifecycle marketer (Marketing): The three
+_2026-12-28T08:23:23Z · `00-hq/knowledge/L-W-first-mkt-email.md`_
+- 1. P0 · L4 · "You have a 7-day window from the day you paid for a full refund if it doesn't work as described." · Rule: Conditions and timeline for refunds must be clear; no discretion allowed. · Fix: State clearly that the 7-day refund is strictly for non-performance as described and no other reaso
+- 2. P0 · L5 · "Your payment receipt is sent by Razorpay." · Rule: Must state how and when the digital item is delivered and receipt is provided. · Fix: Describe explicitly that the digital zip file is delivered via a download link and the payment receipt is sent directly by Razorpay.
+- 3. P0 · L24 · "Your payment receipt is sent by Razorpay." · Rule: Razorpay pages must be live and consistent with the company's account. · Fix: Confirm that the Razorpay checkout page is live and fully aligned with the company's Razorpay merchant account.
+- 4. P1 · L27 · "Don't want these emails? Unsubscribe here: [UNSUBSCRIBE_LINK]" · Rule: Marketing consent must be separate from transactional consent, and unsubscribe links must work. · Fix: Verify the unsubscribe link is fully functional and ensure this email remains strictly transactional rather tha
+- 5. P0 · L26 · "Please never send card numbers or passwords." · Rule: Privacy notice must state data purpose, retention, and deletion route. · Fix: Add a complete data privacy notice covering why the email is stored, how long it is kept, and the deletion route.
+- Lawyer read: NEEDS LAWYER - Consumer lifecycle emails involving refunds and data handling require legal review before sending.
+
 ### L-W-mapstory-buyer-page · Legal check of W-mapstory-buyer-page (marketing): Map Story: the words a buyer needs befor
 _2026-12-28T01:27:17Z · `00-hq/knowledge/L-W-mapstory-buyer-page.md`_
 - 1. P0 · L1 · MISSING: Footer with legal name, city, email · Rule: Website footer only (never posts): legal name, city, email · Fix: Add footer with "Kalpa Labs, Hyderabad, contact@kalpalabs.dpdns.org" (no street address)
@@ -156,13 +165,3 @@ _2026-12-23T00:52:44Z · `00-hq/knowledge/L-R-b1-post-20261222.md`_
 - 2. P0 · L17 · "No-shows reduced" · Rule: Comparative claims need a dated source · Fix: Add dated pilot data source or remove the claim
 - 3. P0 · L18 · "No-shows reduced" · Rule: Outcome claims need substantiation or disclaimer · Fix: Add disclaimer "Based on pilot data; results may vary" or remove claim
 - 4. P0 · L18 · "BotBhai handles bookings on WhatsApp" · Rule: Claims must not be misleading (ASCI/CCPA §4) · Fix: Remove WhatsApp or clarify "WhatsApp coming soon; website and Telegram today"
-
-### L-M-b8-pinveil-launch-pack-r2 · Legal check of M-b8-pinveil-launch-pack-r2 (marketing): Marketing pack for legal review: p
-_2026-12-23T00:15:55Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r2.md`_
-- 1. P0 · L1 · "No street address (owner's rule) and no phone." · Rule: Seller identity must include physical address and contact details · Fix: Add registered office address and phone/email to site-wide block and outreach footer
-- 2. P0 · L2 · "seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms" · Rule: Grievance officer name and contact must be disclosed in marketing materials · Fix: Include grievance officer name, designation
-- 3. P0 · L7 · "Try PinVeil for your shared screens today." · Rule: Urgency claims require specific launch date or removal when product not on sale · Fix: Replace with "Try PinVeil for your shared screens when it opens" or add launch date
-- 4. P0 · L27 · "Reply STOP to opt out." · Rule: Marketing outreach requires explicit prior consent (opt-in), not opt-out · Fix: Change to opt-in mechanism or ensure recipients have consented
-- 5. P1 · L1 · MISSING: full legal identity (address, phone) in outreach message · Rule: Outreach must include seller's physical address and contact · Fix: Add registered address and phone in outreach footer
-- 6. P1 · L2 · MISSING: grievance officer name and contact in outreach message · Rule: Outreach must include grievance officer details · Fix: Add grievance officer name, designation, email in outreach footer
-- Lawyer read: NEEDS LAWYER - outreach message compliance with TRAI (unsolicited commercial communications) and IT Act (grievance officer); site-wide identity and grievance officer disclosure requirements.

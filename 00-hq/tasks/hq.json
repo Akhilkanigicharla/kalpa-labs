@@ -3285,15 +3285,20 @@
   "owner": "Kalpa",
   "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
   "details": "From the open-work list (the brain handed it out). Steps: Written from our refund page and facts, with one good and one bad example each.; read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html; proof: five rules, ten examples; checked by: exec-gatekeeper; target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:35+00:00",
-  "updated": "2026-12-28T09:53:00Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "**Question**: What are the five customer service rules every customer reply must pass, based on Kalpa Labs refund terms and company facts, illustrated with good and bad examples?\n\n---\n\n### Five Customer Service Rules for Customer Replies\n\n1. **Rule 1: State verified prices and availability accurately (No false \"Buy Now\" claims).**\n   * *Policy basis*: `COMPANY FACTS` strictly states only Map Story, Chart Story (₹299 each, ₹499 both), Made-for-you video (₹499), and free tools/pilots are on sale today in India. Everything else is \"opens soon\".\n   * *Good example*: \"Map Story is available today in India for ₹299 (requires a paid Claude plan with code execution). For buyers outside India, payments open soon!\"\n   * *Bad example*: \"Buy the Exam Kit bundle right now for ₹499 by clicking this link!\" *(Violates availability rules; Exam Kits are not live for sale yet).*\n\n2. **Rule 2: Reflect refund eligibility correctly without inventing blanket 'any reason' policies.**\n   * *Policy basis*: `00-hq/site/refunds.html` & `COMPANY FACTS`. Photo Studio, Telugu naming kit, Bhasha Kids pack, and agent template qualify for a full refund within 7 days if they do not work as described. No unverified 48-hour or \"any reason\" promises allowed.\n   * *Good example*: \"If the Agent Template doesn't work as described, let us know within 7 days of payment for a full refund.\"\n   * *Bad example*: \"You can get a full refund for any product within 48 hours for any reason, no questions asked.\" *(Invented timeframe and criteria).*\n\n3. **Rule 3: Disclose mandatory prerequisites for products clearly.**\n   * *Policy basis*: `COMPANY FACTS` mandates every post or reply about Map Story or Chart Story skills must state the paid Claude plan requirement.\n   * *Good example*: \"You can buy the Map Story skill for ₹299 today. Please note: using this skill requires a paid Claude plan with code execution enabled.\"\n   * *Bad example*: \"Get the Map Story skill for ₹299 and run it on any free ChatGPT or Claude account immediately.\" *(Omits the required paid Claude plan).*\n\n4. **Rule 4: Maintain compliance with regulatory guardrails (No SEBI stock tips or unsolicited spam).**\n   * *Policy basis*: `KALPA RULES` state Trading Lab never gives stock tips (SEBI compliance), and communication requires prior consent/opt-in (TRAI/DPDP).\n   * *Good example*: \"BotBhai can help automate your customer service chat. Would you like to start a free 14-day pilot on your website?\"\n   * *Bad example*: \"Join our WhatsApp group here to get daily stock trading tips from Trading Lab!\" *(Violates SEBI and TRAI guidelines).*\n\n5. **Rule 5: Keep language simple, clear, and free of AI fluff or sales hyperbole.**\n   * *Policy basis*: `WRITE LIKE A PERSON` guidelines require simple, direct English (or Telugu when asked), short lists (max 5), avoiding inflated claims, forced triads, or dramatic sales language.\n   * *Good example*: \"BotBhai offers a free 14-day pilot for your website chat. Setup takes just a few minutes.\"\n   * *Bad example*: \"BotBhai is a revolutionary, game-changing AI powerhouse designed to magically skyrocket your business ROI exponentially—not just tomorrow, but today!\" *(Uses excessive AI hyperbole and sales buzzwords).*\n\n---\n\n### Ownership & Gatekeeper Verdict\n\n* **Single Named Owner**: Akhil (Founder & sole gatekeeper per `COMPANY FACTS`).\n* **Status**: Live items (Map Story, Chart Story, Made-for-you video) are open for payment in India via Razorpay. All other products show \"opens soon\".\n* **Gatekeeper Verdict**: **GO** — Complies with all facts in `00-hq/agents/company-facts.md` and standard customer refund terms. No invented prices, no fake dates, and no prohibited stock tips included.",
-   "gemini-3.6-flash"
-  ]
+  "updated": "2026-12-28T10:21:37Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-cs-gate.md"
  },
  {
   "id": "OW-first-cs-incident-comms",
@@ -3304,7 +3309,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Three ready messages: we know, we are fixing it, it is fixed. Drafts only.; read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md; proof: three messages under 60 words each; checked by: cs-gate; target: quality; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:39+00:00",
-  "updated": "2026-12-28T09:53:45Z",
+  "updated": "2026-12-28T10:26:22Z",
   "last_error": "no model answered"
  },
  {

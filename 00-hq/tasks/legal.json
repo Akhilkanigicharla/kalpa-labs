@@ -2490,5 +2490,97 @@
   "reviewed": "2026-12-28T08:28:02Z",
   "review_note": "its draft was closed (rejected)",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-legal-claims-kits-20261229",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and dark-patterns check: exam kits page (Tuesday)",
+  "details": "Follow your SOP. Edtech pages were fined in 2025-26 for fake urgency and outcome claims: check every claim, discount and 'free' line on the kits page.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "00-hq/site/kits/index.html"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "claims-kits",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2026-12-28T18:55:09Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "L-R-b5-post-20261229",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261229 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261229.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "source_task": "R-b5-post-20261229"
+ },
+ {
+  "id": "L-R-b5-post-20261228",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261228 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261228.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "source_task": "R-b5-post-20261228"
+ },
+ {
+  "id": "L-W-first-cs-incident-comms",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-first-cs-incident-comms (hq): Incident communications (Customer): What we tell buyers when payments ",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-first-cs-incident-comms.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "source_task": "W-first-cs-incident-comms"
+ },
+ {
+  "id": "L-R-b1-post-20261228",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261228 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261228.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "source_task": "R-b1-post-20261228"
  }
 ]

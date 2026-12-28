@@ -4462,6 +4462,707 @@
     ]
    },
    "started": "2026-12-28T10:53:47Z"
+  },
+  {
+   "id": "AR049",
+   "agent": "Kavi",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly use exact prices, links, and facts from the provided repo files only; mark any unverified claims or external details as UNVERIFIED without inventing URLs or data."
+   },
+   "baseline": {
+    "rate": 0.5,
+    "n": 10,
+    "passes": 5
+   },
+   "snapshot": {
+    "K001": [
+     2,
+     true
+    ],
+    "K004": [
+     1,
+     true
+    ],
+    "K032": [
+     0,
+     true
+    ],
+    "K033": [
+     0,
+     true
+    ],
+    "K058": [
+     1,
+     true
+    ],
+    "K062": [
+     0,
+     false
+    ],
+    "K226": [
+     0,
+     false
+    ],
+    "K231": [
+     1,
+     true
+    ],
+    "R-b1-post-20261208": [
+     1,
+     false
+    ],
+    "R-b1-objections-20261208": [
+     0,
+     false
+    ],
+    "R-b1-post-20261209": [
+     0,
+     false
+    ],
+    "K307": [
+     1,
+     true
+    ],
+    "K308": [
+     2,
+     true
+    ],
+    "K310": [
+     3,
+     true
+    ],
+    "K312": [
+     0,
+     false
+    ],
+    "K313": [
+     3,
+     false
+    ],
+    "K315": [
+     0,
+     true
+    ],
+    "K316": [
+     1,
+     false
+    ],
+    "K319": [
+     0,
+     true
+    ],
+    "R-b1-post-20261210": [
+     0,
+     false
+    ],
+    "R-b1-post-20261211": [
+     0,
+     false
+    ],
+    "R-b1-post-20261212": [
+     0,
+     false
+    ],
+    "R-b1-post-20261213": [
+     0,
+     false
+    ],
+    "R-b1-post-20261217": [
+     2,
+     false
+    ],
+    "R-b1-post-20261218": [
+     0,
+     false
+    ],
+    "R-b1-post-20261219": [
+     0,
+     false
+    ],
+    "R-b1-post-20261220": [
+     0,
+     false
+    ],
+    "R-b1-post-20261221": [
+     0,
+     false
+    ],
+    "R-b1-post-20261222": [
+     1,
+     false
+    ],
+    "R-b1-objections-20261222": [
+     0,
+     false
+    ],
+    "CEO-b1-20261222-2": [
+     0,
+     false
+    ],
+    "R-b1-post-20261223": [
+     0,
+     false
+    ],
+    "CEO-b1-20261223-3": [
+     3,
+     false
+    ],
+    "R-b1-post-20261224": [
+     3,
+     false
+    ],
+    "R-b1-post-20261225": [
+     1,
+     false
+    ],
+    "W-bb-first-day-help": [
+     3,
+     false
+    ],
+    "W-bb-owner-doubts": [
+     3,
+     false
+    ],
+    "W-first-product-pm-botbhai": [
+     1,
+     true
+    ],
+    "R-b1-post-20261226": [
+     0,
+     false
+    ],
+    "R-b1-post-20261227": [
+     0,
+     false
+    ],
+    "R-b1-post-20261228": [
+     0,
+     true
+    ],
+    "R-b2-store-copy-20261212": [
+     0,
+     false
+    ],
+    "R-b2-store-copy-20261219": [
+     0,
+     false
+    ],
+    "W-photo-help-pages": [
+     0,
+     true
+    ],
+    "R-b2-store-copy-20261226": [
+     0,
+     true
+    ],
+    "K045": [
+     0,
+     false
+    ],
+    "K078": [
+     1,
+     false
+    ],
+    "K082": [
+     0,
+     false
+    ],
+    "K087": [
+     4,
+     false
+    ],
+    "K099": [
+     3,
+     false
+    ],
+    "K211": [
+     0,
+     false
+    ],
+    "K248": [
+     1,
+     false
+    ],
+    "K263": [
+     1,
+     false
+    ],
+    "R-b3-faq-20261209": [
+     0,
+     false
+    ],
+    "R-b3-faq-20261223": [
+     0,
+     false
+    ],
+    "W-tracker-parent-page": [
+     2,
+     false
+    ],
+    "W-first-product-pm-kits": [
+     3,
+     false
+    ],
+    "W-first-content-qbank": [
+     1,
+     false
+    ],
+    "B3-Q01": [
+     1,
+     true
+    ],
+    "B3-Q02": [
+     1,
+     true
+    ],
+    "B3-Q03": [
+     0,
+     true
+    ],
+    "B3-Q04": [
+     0,
+     true
+    ],
+    "B3-Q05": [
+     0,
+     true
+    ],
+    "B3-Q06": [
+     0,
+     true
+    ],
+    "B3-Q07": [
+     0,
+     true
+    ],
+    "B3-Q08": [
+     1,
+     true
+    ],
+    "B3-Q09": [
+     1,
+     true
+    ],
+    "B3-Q10": [
+     0,
+     false
+    ],
+    "B3-Q11": [
+     0,
+     false
+    ],
+    "B3-Q12": [
+     0,
+     false
+    ],
+    "B3-Q13": [
+     3,
+     false
+    ],
+    "B3-Q14": [
+     0,
+     true
+    ],
+    "B3-Q15": [
+     3,
+     false
+    ],
+    "B3-Q16": [
+     0,
+     false
+    ],
+    "B3-Q17": [
+     0,
+     false
+    ],
+    "B3-Q18": [
+     0,
+     false
+    ],
+    "B3-Q19": [
+     1,
+     false
+    ],
+    "B3-Q20": [
+     2,
+     false
+    ],
+    "B3-Q21": [
+     3,
+     false
+    ],
+    "B3-Q22": [
+     1,
+     false
+    ],
+    "B3-Q23": [
+     0,
+     false
+    ],
+    "B3-Q24": [
+     0,
+     false
+    ],
+    "B3-Q25": [
+     0,
+     false
+    ],
+    "B3-Q26": [
+     3,
+     false
+    ],
+    "B3-Q27": [
+     3,
+     false
+    ],
+    "W-tab-manager-complaints": [
+     3,
+     false
+    ],
+    "W-tlb-help-pages": [
+     2,
+     false
+    ],
+    "W-chats-help-pages": [
+     0,
+     true
+    ],
+    "W-first-eng-integration": [
+     3,
+     false
+    ],
+    "W-first-sales-renewals": [
+     1,
+     true
+    ],
+    "W-first-cs-success": [
+     2,
+     true
+    ],
+    "W-first-mkt-pr": [
+     0,
+     true
+    ],
+    "K249": [
+     0,
+     false
+    ],
+    "W-book-08-colouring": [
+     1,
+     true
+    ],
+    "W-book-13-recipes": [
+     3,
+     false
+    ],
+    "W-book-17-study-habits": [
+     1,
+     true
+    ],
+    "W-book-19-icons": [
+     1,
+     true
+    ],
+    "W-book-20-layouts": [
+     3,
+     false
+    ],
+    "W-book-21-prompts": [
+     3,
+     false
+    ],
+    "W-ledger-sample-story": [
+     3,
+     false
+    ],
+    "W-gold-reel-setup-rules": [
+     0,
+     true
+    ],
+    "W-qr-help-pages": [
+     2,
+     false
+    ],
+    "W-first-qa-exploratory": [
+     3,
+     false
+    ],
+    "W-first-qa-usability": [
+     3,
+     false
+    ],
+    "W-first-design-ux-research": [
+     2,
+     true
+    ],
+    "W-first-sales-closer": [
+     3,
+     false
+    ],
+    "W-first-mkt-social-youtube": [
+     0,
+     false
+    ],
+    "W-first-mkt-social-reddit": [
+     3,
+     false
+    ],
+    "W-first-sales-lead-research": [
+     1,
+     false
+    ],
+    "W-first-sales-partnerships": [
+     2,
+     false
+    ],
+    "W-first-rnd-experiment": [
+     0,
+     true
+    ],
+    "W-first-eng-performance": [
+     3,
+     false
+    ],
+    "W-first-mkt-email": [
+     0,
+     false
+    ],
+    "W-first-fin-billing": [
+     1,
+     false
+    ],
+    "W-first-legal-compliance": [
+     3,
+     false
+    ],
+    "W-first-legal-ip": [
+     3,
+     false
+    ],
+    "W-first-cs-voc": [
+     0,
+     true
+    ],
+    "W-first-design-illustrator": [
+     0,
+     true
+    ],
+    "W-first-eng-backend": [
+     1,
+     true
+    ],
+    "W-first-qa-e2e": [
+     1,
+     true
+    ],
+    "W-first-product-pm-api": [
+     3,
+     false
+    ],
+    "W-first-product-pm-apps": [
+     0,
+     false
+    ],
+    "W-first-eng-accessibility": [
+     0,
+     false
+    ],
+    "K056": [
+     3,
+     false
+    ],
+    "K068": [
+     0,
+     true
+    ],
+    "K070": [
+     1,
+     true
+    ],
+    "K188": [
+     1,
+     true
+    ],
+    "K305": [
+     0,
+     true
+    ],
+    "K318": [
+     1,
+     true
+    ],
+    "W-first-reply-set": [
+     2,
+     false
+    ],
+    "W-first-mkt-ads": [
+     3,
+     false
+    ],
+    "W-first-sales-deal-desk": [
+     3,
+     false
+    ],
+    "W-first-rnd-revenue-modeller": [
+     3,
+     false
+    ],
+    "W-first-fin-tax": [
+     3,
+     false
+    ],
+    "W-first-rnd-idea-generator": [
+     3,
+     false
+    ],
+    "W-first-design-motion": [
+     0,
+     true
+    ],
+    "W-first-eng-database": [
+     3,
+     false
+    ],
+    "W-first-exec-chief-of-staff": [
+     3,
+     false
+    ],
+    "W-first-exec-dri-keeper": [
+     2,
+     true
+    ],
+    "W-first-product-gate": [
+     0,
+     true
+    ],
+    "W-first-cs-gate": [
+     1,
+     true
+    ],
+    "W-first-cs-incident-comms": [
+     0,
+     true
+    ],
+    "W-first-eng-ml": [
+     0,
+     true
+    ],
+    "W-first-eng-sre": [
+     1,
+     true
+    ],
+    "W-HYGIENE-TMP-TRIP-MEDIA": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-copy": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy-r2": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-copy-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-copy": [
+     2,
+     true
+    ],
+    "M-tips-b8-2026w52-copy-r2": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-copy": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-copy-r3": [
+     0,
+     true
+    ],
+    "W-map-story-faq": [
+     0,
+     true
+    ],
+    "W-mapstory-buyer-page": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-copy-r2": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy-r3": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-28T14:38:48Z"
   }
  ],
  "log": [
@@ -5204,6 +5905,15 @@
    "agent": "Niti",
    "line": "Never invent quotes or text; every single quoted snippet must be copied verbatim from the actual file reviewed, or the finding must be dropped entirely.",
    "baseline_rate": 0.2,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T14:38:48Z",
+   "event": "started",
+   "id": "AR049",
+   "agent": "Kavi",
+   "line": "Strictly use exact prices, links, and facts from the provided repo files only; mark any unverified claims or external details as UNVERIFIED without inventing URLs or data.",
+   "baseline_rate": 0.5,
    "baseline_n": 10
   }
  ],

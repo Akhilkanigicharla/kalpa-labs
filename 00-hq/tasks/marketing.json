@@ -8139,7 +8139,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-tips-b8-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "hindi",
@@ -8158,13 +8158,16 @@
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-28T09:23:05Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "POST 1 HI | channels: telegram\nQR code प्रिंट करने से पहले यह ज़रूर देख लें।\n\n1. हैदराबाद में अपनी दुकान के लिए QR code प्रिंट करने से पहले उसे फोन की स्क्रीन पर टेस्ट करें।\n2. देखें कि वह static code है या नहीं, क्योंकि dynamic codes ट्रायल खत्म होने पर काम करना बंद कर देते हैं।\n3. एक साफ़ कॉपी प्रिंट करें और काउंटर पर लगाने से पहले सामान्य दूरी से उसे स्कैन करके देखें।\n\nKalpa Labs Telegram चैनल से जुड़ें: https://t.me/kalpalabs\n#Hyderabad #SmallBusiness\n\nPOST 2 HI | channels: telegram\nकम कंट्रास्ट वाली प्रिंटिंग से QR code काम करना बंद कर सकते हैं।\n\n1. चेक करें कि प्रिंट किया हुआ कोड कम कंट्रास्ट या खराब तो नहीं है, जिससे वह काम न करे (UNVERIFIED)।\n2. देखें कि कहीं आपने dynamic code तो इस्तेमाल नहीं किया, क्योंकि ट्रायल खत्म होते ही वह बंद हो जाता है।\n3. हैदराबाद में अपनी दुकान के पुराने या धुंधले प्रिंट्स को बदलें और फोन से टेस्ट करें।\n\nKalpa Labs Telegram चैनल से जुड़ें: https://t.me/kalpalabs\n#Hyderabad #ShopTips\n\nPOST 3 HI | channels: telegram\nकौन सा QR code कभी काम करना बंद नहीं करता?\n\n1. हैदराबाद में अपनी दुकान के लिए static QR code चुनें, क्योंकि static codes कभी एक्सपायर नहीं होते (UNVERIFIED)।\n2. फ्री ट्रायल वाले dynamic QR codes से बचें, क्योंकि ट्रायल खत्म होते ही वे काम करना बंद कर देते हैं।\n3. अपने प्रिंट किए हुए कोड को साफ़ और सुरक्षित रखें ताकि ग्राहक उसे कभी भी स्कैन कर सकें।\n\nKalpa Labs Telegram चैनल से जुड़ें: https://t.me/kalpalabs\n#Hyderabad #QRCodes",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2026-12-28T09:53:08Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-hindi-r3.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-pack-r2",
@@ -8495,7 +8498,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "outreach",
@@ -8511,13 +8514,17 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md"
   ],
-  "updated": "2026-12-28T09:22:20Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Subject: Never lose your tabs again\n\nMessage:\nLost your browser tabs after a crash? Tab Lifeboat saves every window and group automatically. \n\n1. Install the free extension from the Chrome Web Store.\n2. Let it take automatic snapshots every 5 minutes.\n3. Restore any session in a single click.\n\nhttps://kalpalabs.dpdns.org/tab-lifeboat/\n\nReply STOP and we won't write again.\n\nWho it suits: Developers, researchers, and heavy tab users worldwide.",
-   "gemini-3.5-flash-lite"
-  ]
+  "updated": "2026-12-28T09:52:20Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "sales-sdr",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-outreach-r3.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-backcheck-r3",

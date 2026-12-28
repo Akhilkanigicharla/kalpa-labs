@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-28T08:56:05Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-28T09:25:44Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -42,12 +42,12 @@ _Updated 2026-12-28T08:56:05Z. Stars from reviewer scores, real outcomes and Sir
 | 36 | Customer reviewer (`cs-gate`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
 | 37 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 38 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
-| 39 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 8 (3) | keep |
-| 40 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 14 (4) | keep |
-| 41 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
-| 42 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 43 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 44 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 12 (3) | keep |
+| 39 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 14 (5) | keep |
+| 40 | FP&A analyst (`fin-fpa`) | Finance | ★★★½ 3.5 provisional | 8 (3) | keep |
+| 41 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 14 (4) | keep |
+| 42 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
+| 43 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 44 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 45 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
 | 46 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 23 (4) | keep |
 | 47 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T08:56:05Z",
+ "at": "2026-12-28T09:25:44Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -542,7 +542,7 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.0,
-   "n": 12,
+   "n": 14,
    "rejected": 9
   },
   {
@@ -781,7 +781,7 @@
    "agent": "FP&A analyst",
    "role": "fin-fpa",
    "dept": "finance",
-   "stars": 3.0,
+   "stars": 3.5,
    "n": 8,
    "rejected": 3
   },
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-28T08:56:05Z",
+ "updated": "2026-12-28T09:25:44Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -939,7 +939,7 @@
    "tasks": 17,
    "good": 7,
    "stars": 3.0,
-   "score": 2.99,
+   "score": 3.0,
    "rank_score": 0.2161,
    "provisional": false,
    "action": "keep",
@@ -963,7 +963,7 @@
    "tasks": 3,
    "good": 2,
    "stars": 3.5,
-   "score": 3.45,
+   "score": 3.46,
    "rank_score": 0.2077,
    "provisional": true,
    "action": "keep",
@@ -1047,7 +1047,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.38,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1587,7 +1587,7 @@
    "tasks": 4,
    "good": 1,
    "stars": 3.5,
-   "score": 3.46,
+   "score": 3.47,
    "rank_score": 0.0456,
    "provisional": true,
    "action": "keep",
@@ -1659,7 +1659,7 @@
    "tasks": 8,
    "good": 4,
    "stars": 3.5,
-   "score": 3.31,
+   "score": 3.32,
    "rank_score": 0.2152,
    "provisional": true,
    "action": "keep",
@@ -1668,11 +1668,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 12,
-   "good": 3,
+   "tasks": 14,
+   "good": 5,
    "stars": 3.0,
-   "score": 3.05,
-   "rank_score": 0.0889,
+   "score": 3.19,
+   "rank_score": 0.1634,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1947,7 +1947,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.38,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2030,7 +2030,7 @@
    "dept": "finance",
    "tasks": 8,
    "good": 3,
-   "stars": 3.0,
+   "stars": 3.5,
    "score": 3.25,
    "rank_score": 0.1368,
    "provisional": true,
@@ -2255,7 +2255,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.612,
+ "company_mean": 0.613,
  "dept_mean": {
   "exec": 0.578,
   "product": 0.439,
@@ -2264,7 +2264,7 @@
   "quality": 0.432,
   "security": 0.427,
   "design": 0.9,
-  "content": 0.654,
+  "content": 0.656,
   "marketing": 0.616,
   "sales": 0.626,
   "customer": 0.582,

@@ -1021,7 +1021,7 @@
   "role": "eng-backend",
   "checker": "eng-code-reviewer",
   "proof": "every case names the function and line",
-  "updated": "2026-12-28T03:51:21Z",
+  "updated": "2026-12-28T04:17:01Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",

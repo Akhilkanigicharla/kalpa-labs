@@ -6213,6 +6213,111 @@
     ]
    },
    "started": "2026-12-28T19:57:54Z"
+  },
+  {
+   "id": "AR056",
+   "agent": "Natya",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always format your output using explicit numbered steps (1., 2., 3.) for every task execution."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-reel": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-reel": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-reel-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-reel-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-reel-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-reel-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-reel": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-reel": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-reel-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-reel-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-reel-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-reel-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-reel-r3": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-reel": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-reel-r2": [
+     2,
+     true
+    ],
+    "M-b8-pinveil-launch-reel-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-reel": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-reel": [
+     1,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-reel-r2": [
+     3,
+     false
+    ],
+    "M-tips-b8-2026w52-reel-r3": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-reel-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-reel-r2": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T20:02:31Z"
   }
  ],
  "log": [
@@ -7027,6 +7132,15 @@
    "agent": "Satya",
    "line": "Always verify every quoted phrase by reading the source file and copying the exact text character-for-character before writing it down; never paraphrase or guess quotes.",
    "baseline_rate": 0.5,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T20:02:31Z",
+   "event": "started",
+   "id": "AR056",
+   "agent": "Natya",
+   "line": "Always format your output using explicit numbered steps (1., 2., 3.) for every task execution.",
+   "baseline_rate": 0.6,
    "baseline_n": 10
   }
  ],

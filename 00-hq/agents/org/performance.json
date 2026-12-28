@@ -1,12 +1,12 @@
 {
- "at": "2026-12-28T01:00:09Z",
+ "at": "2026-12-28T01:31:51Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 21,
+   "n": 23,
    "rejected": 13
   },
   {
@@ -29,8 +29,8 @@
    "agent": "Owner registry keeper",
    "role": "exec-dri-keeper",
    "dept": "exec",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -94,15 +94,15 @@
    "role": "product-pricing",
    "dept": "product",
    "stars": 3.0,
-   "n": 1,
-   "rejected": 1
+   "n": 2,
+   "rejected": 2
   },
   {
    "agent": "Product reviewer",
    "role": "product-gate",
    "dept": "product",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -350,7 +350,7 @@
    "role": "sec-appsec",
    "dept": "security",
    "stars": 3.0,
-   "n": 22,
+   "n": 23,
    "rejected": 17
   },
   {
@@ -406,7 +406,7 @@
    "role": "design-ui",
    "dept": "design",
    "stars": 4.5,
-   "n": 20,
+   "n": 21,
    "rejected": 0
   },
   {
@@ -526,8 +526,8 @@
    "role": "content-syllabus-verifier",
    "dept": "content",
    "stars": 3.0,
-   "n": 57,
-   "rejected": 29
+   "n": 58,
+   "rejected": 30
   },
   {
    "agent": "Fact checker",
@@ -542,8 +542,8 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.0,
-   "n": 9,
-   "rejected": 7
+   "n": 10,
+   "rejected": 8
   },
   {
    "agent": "Translator (Telugu and Hindi)",
@@ -757,8 +757,8 @@
    "agent": "Voice of customer analyst",
    "role": "cs-voc",
    "dept": "customer",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -830,7 +830,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 68,
+   "n": 70,
    "rejected": 14
   },
   {
@@ -845,9 +845,9 @@
    "agent": "Product, IP and licensing",
    "role": "legal-ip",
    "dept": "legal",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.0,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Compliance officer",
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-28T01:00:09Z",
+ "updated": "2026-12-28T01:31:51Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 21,
-   "good": 8,
+   "tasks": 23,
+   "good": 9,
    "stars": 3.5,
-   "score": 3.32,
-   "rank_score": 0.2075,
+   "score": 3.35,
+   "rank_score": 0.2216,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -900,10 +900,10 @@
   "exec-dri-keeper": {
    "name": "Owner registry keeper",
    "dept": "exec",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.43,
+   "score": 3.46,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -996,10 +996,10 @@
   "product-pricing": {
    "name": "Pricing analyst",
    "dept": "product",
-   "tasks": 1,
+   "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.21,
+   "score": 3.02,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1008,11 +1008,11 @@
   "product-gate": {
    "name": "Product reviewer",
    "dept": "product",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.43,
-   "rank_score": 0.0,
+   "score": 3.57,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1047,7 +1047,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.35,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1380,11 +1380,11 @@
   "sec-appsec": {
    "name": "Application security reviewer",
    "dept": "security",
-   "tasks": 22,
+   "tasks": 23,
    "good": 4,
    "stars": 3.0,
-   "score": 2.92,
-   "rank_score": 0.0731,
+   "score": 2.93,
+   "rank_score": 0.0698,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1464,11 +1464,11 @@
   "design-ui": {
    "name": "Product and UI designer",
    "dept": "design",
-   "tasks": 20,
-   "good": 20,
+   "tasks": 21,
+   "good": 21,
    "stars": 4.5,
-   "score": 4.43,
-   "rank_score": 0.8389,
+   "score": 4.45,
+   "rank_score": 0.8454,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1599,7 +1599,7 @@
    "tasks": 6,
    "good": 3,
    "stars": 3.5,
-   "score": 3.41,
+   "score": 3.4,
    "rank_score": 0.1876,
    "provisional": true,
    "action": "keep",
@@ -1644,11 +1644,11 @@
   "content-syllabus-verifier": {
    "name": "Syllabus verifier",
    "dept": "content",
-   "tasks": 57,
+   "tasks": 58,
    "good": 26,
    "stars": 3.0,
-   "score": 3.24,
-   "rank_score": 0.3337,
+   "score": 3.22,
+   "rank_score": 0.3275,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1668,12 +1668,12 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 9,
+   "tasks": 10,
    "good": 2,
    "stars": 3.0,
-   "score": 3.08,
-   "rank_score": 0.0632,
-   "provisional": true,
+   "score": 3.0,
+   "rank_score": 0.0567,
+   "provisional": false,
    "action": "keep",
    "retrains": 0
   },
@@ -1947,7 +1947,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.35,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1992,11 +1992,11 @@
   "cs-voc": {
    "name": "Voice of customer analyst",
    "dept": "customer",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.43,
-   "rank_score": 0.0,
+   "score": 3.55,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 68,
-   "good": 50,
+   "tasks": 70,
+   "good": 52,
    "stars": 4.0,
-   "score": 3.87,
-   "rank_score": 0.6199,
+   "score": 3.89,
+   "rank_score": 0.6297,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2124,10 +2124,10 @@
   "legal-ip": {
    "name": "Product, IP and licensing",
    "dept": "legal",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
-   "stars": 3.5,
-   "score": 3.43,
+   "stars": 3.0,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2257,18 +2257,18 @@
  },
  "company_mean": 0.607,
  "dept_mean": {
-  "exec": 0.514,
-  "product": 0.433,
+  "exec": 0.528,
+  "product": 0.439,
   "rnd": 0.515,
   "eng": 0.425,
   "quality": 0.432,
-  "security": 0.419,
-  "design": 0.897,
-  "content": 0.656,
+  "security": 0.427,
+  "design": 0.898,
+  "content": 0.652,
   "marketing": 0.613,
   "sales": 0.626,
-  "customer": 0.508,
+  "customer": 0.535,
   "finance": 0.483,
-  "legal": 0.705
+  "legal": 0.702
  }
 }

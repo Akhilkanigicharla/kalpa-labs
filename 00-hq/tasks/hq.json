@@ -2999,7 +2999,7 @@
   "owner": "Kavi",
   "title": "Motion and interaction designer (Design): Which taps still give no feedback",
   "details": "From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state. read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css proof: a list of controls by page checked by: design-critic target: quality; product: Every product page; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "read": [
    "00-hq/design/tap.css",
    "00-hq/design/MOTION-20.md",
@@ -3019,7 +3019,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-design-motion.md"
+  "output": "00-hq/knowledge/W-first-design-motion.md",
+  "reviewed": "2026-12-28T01:31:48Z",
+  "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-eng-database",

@@ -3332,7 +3332,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2026-12-28T18:21:13Z",
+  "updated": "2026-12-28T18:55:13Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",

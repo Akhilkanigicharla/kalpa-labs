@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-28T05:25:38Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-28T05:55:47Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -20,8 +20,8 @@ _Updated 2026-12-28T05:25:38Z. Stars from reviewer scores, real outcomes and Sir
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 83 (40) | keep |
 | 15 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 28 (15) | keep |
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
-| 17 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 18 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 21 (9) | keep |
+| 17 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 24 (12) | keep |
+| 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 17 (7) | keep |
 | 20 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
 | 21 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 34 (12) | keep |

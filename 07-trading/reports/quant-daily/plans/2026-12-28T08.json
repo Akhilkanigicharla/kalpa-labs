@@ -1,0 +1,126 @@
+{
+ "made_at_utc": "2026-12-28 08:00:00",
+ "setups": [
+  {
+   "setup": "Pullback M15",
+   "side": -1,
+   "trigger": 3615.15,
+   "cancel": 3633.69,
+   "kind": "pull-back to the H1 EMA20 in a down-trend",
+   "distance_atr": 0.53,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.876,
+   "p_side_24h": 0.6,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "dollar and real yields agree"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.7886,
+   "rank": 1
+  },
+  {
+   "setup": "Donchian H1 + Donchian M30 + H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3586.05,
+   "cancel": 3651.95,
+   "kind": "breakout below the channel",
+   "distance_atr": 1.18,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.68,
+   "p_side_24h": 0.6,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "dollar and real yields agree"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.6118,
+   "rank": 2
+  },
+  {
+   "setup": "Donchian H4 + Prior-week high/low + H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3570.16,
+   "cancel": 3651.95,
+   "kind": "breakout below the channel",
+   "distance_atr": 2.11,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.497,
+   "p_side_24h": 0.6,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "dollar and real yields agree"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.4475,
+   "rank": 3
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3619.86,
+   "cancel": 3572.03,
+   "kind": "run through resting buy stops",
+   "distance_atr": 0.8,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.816,
+   "p_side_24h": 0.4,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.3263,
+   "rank": 4
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3648.45,
+   "cancel": 3572.03,
+   "kind": "run through resting buy stops",
+   "distance_atr": 2.48,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.485,
+   "p_side_24h": 0.4,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.194,
+   "rank": 5
+  },
+  {
+   "setup": "Donchian H4 + Donchian H1 + Donchian M30",
+   "side": 1,
+   "trigger": 3651.95,
+   "cancel": 3570.16,
+   "kind": "breakout above the channel",
+   "distance_atr": 2.68,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.451,
+   "p_side_24h": 0.4,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1803,
+   "rank": 6
+  },
+  {
+   "setup": "Prior-week high/low",
+   "side": 1,
+   "trigger": 3720.36,
+   "cancel": 3570.16,
+   "kind": "break of last week's high",
+   "distance_atr": 6.69,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.0,
+   "p_side_24h": 0.4,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.0,
+   "rank": 7
+  }
+ ]
+}

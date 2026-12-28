@@ -8415,7 +8415,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "hindi",
@@ -8430,8 +8430,16 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-28T05:53:36Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T06:26:52Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-hindi-r3.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-seo-r3",
@@ -8460,7 +8468,9 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-28T06:27:39Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-outreach-r3",

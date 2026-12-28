@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-305 drafts wait for review: advisory 24, b1 12, b2 3, b3 1, b4 10, b5 3, b6 3, b7 1, b8 5, hq 5, legal 21, marketing 217.
+308 drafts wait for review: advisory 24, b1 12, b2 3, b3 1, b4 10, b5 4, b6 3, b7 1, b8 5, hq 6, legal 21, marketing 218.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -14,9 +14,9 @@
 | 7 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 19 d |
 | 8 | [R-b1-security-20261228](R-b1-security-20261228.md) Weekly security + engineering review of 01-botbhai (from its eng-check | b1 | Guard | 4/4/4/4 |  | 0 d |
 | 9 | [OW-book-20-layouts](OW-book-20-layouts.md) Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only aft | b5 | Kalpa | 5/5/5/5 |  | 0 d |
-| 10 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 22 d |
-| 11 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 22 d |
-| 12 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 22 d |
-| 13 | [R-b6-faq-20261228](R-b6-faq-20261228.md) Customer FAQ for AI FinOps + guardrails: 5 questions a first-time user | b6 | Sahaya | 5/4/4/4 |  | 0 d |
-| 14 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 53 d |
-| 15 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 31 d |
+| 10 | [OW-book-13-recipes](OW-book-13-recipes.md) Book 13 of 22: Lighter-meals recipe book. Publish 14 Feb 2027, only af | b5 | Kalpa | 5/5/5/5 |  | 0 d |
+| 11 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 22 d |
+| 12 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 22 d |
+| 13 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 22 d |
+| 14 | [R-b6-faq-20261228](R-b6-faq-20261228.md) Customer FAQ for AI FinOps + guardrails: 5 questions a first-time user | b6 | Sahaya | 5/4/4/4 |  | 0 d |
+| 15 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 53 d |

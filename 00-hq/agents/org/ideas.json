@@ -4923,6 +4923,38 @@
    "rice": 0.0,
    "id": "IDEA0307",
    "at": "2026-12-28T01:56:53Z"
+  },
+  {
+   "title": "Security Review as a Service API",
+   "kind": "api",
+   "why": "The recent security review metrics show only 4 out of 23 tasks marked good (3.0 ★). Packaging the internal review workflow into a paid API lets external developers obtain fast, consistent security assessments, monetises existing expertise and raises Kalpa’s professional image.",
+   "by": "sec-appsec",
+   "reach": 8000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0308",
+   "at": "2026-12-28T02:28:47Z"
+  },
+  {
+   "title": "Standardised Security Compliance Process Kit",
+   "kind": "process",
+   "why": "Security compliance tasks are low (3 tasks, 1 good) and many other security roles have zero activity. Introducing a documented, repeatable compliance kit (checklists, automated scans, reporting templates) will stop lost sales caused by ad‑hoc security gaps and improve reliability.",
+   "by": "sec-appsec",
+   "reach": 8000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0309",
+   "at": "2026-12-28T02:28:47Z"
   }
  ]
 }

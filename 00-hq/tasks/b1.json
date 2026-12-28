@@ -2681,7 +2681,9 @@
   ],
   "created": "2026-12-29T00:00:00Z",
   "recurring": "objections",
-  "playbook": "sales-offer-lead-gen-strategist"
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-28T19:52:39Z",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b1-seo-20261229",

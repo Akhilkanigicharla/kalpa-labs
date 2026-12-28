@@ -1292,30 +1292,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-tab-manager-complaints",
-  "world": "b4",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "What people complain about in other tab savers, and which of it we already solve",
-  "details": "From the open-work list (the brain handed it out). Steps: From the research file only: a table of the 8 most repeated complaints, the source line for each, whether Tab Lifeboat solves it today (yes, partly, no) with the README line that proves it. No guesses.",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:47+00:00",
-  "updated": "2026-12-27T19:52:43Z",
-  "kind": "extract",
-  "model": "openai/gpt-oss-20b",
-  "vmodel": "glm-4.7-flash",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-tab-manager-complaints.md",
-  "reviewed": "2026-12-28T00:33:43Z",
-  "review_note": "free editor dropped (qwen/qwen3.8-27b): The draft contains no actual content, only \"UNVERIFIED\" placeholders, making it useless for the task.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "R-b4-listing-20261228",
   "world": "b4",
   "priority": "P2",
@@ -1361,5 +1337,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short.; read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md; proof: three texts that match the price list; checked by: sales-deal-desk; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-28T02:47:24+00:00"
+ },
+ {
+  "id": "OW-tab-manager-complaints",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "What people complain about in other tab savers, and which of it we already solve",
+  "details": "From the open-work list (the brain handed it out). Steps: From the research file only: a table of the 8 most repeated complaints, the source line for each, whether Tab Lifeboat solves it today (yes, partly, no) with the README line that proves it. No guesses.",
+  "status": "todo",
+  "created": "2026-12-28T02:47:36+00:00"
  }
 ]

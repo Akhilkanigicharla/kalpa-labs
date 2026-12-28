@@ -5099,6 +5099,38 @@
    "rice": 0.0,
    "id": "IDEA0318",
    "at": "2026-12-28T05:25:39Z"
+  },
+  {
+   "title": "Automated Compliance Audit Service for Exam Kits",
+   "kind": "service",
+   "why": "The 'Security compliance' role has the highest activity (3 tasks) and a 3.5-star rating, indicating a recurring need. Productizing this as a paid audit service for other small app developers or internal exam kit releases leverages existing expertise to generate revenue and improve reliability.",
+   "by": "sec-appsec",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0319",
+   "at": "2026-12-28T06:28:11Z"
+  },
+  {
+   "title": "Secrets Scanning API for Small Apps",
+   "kind": "api",
+   "why": "The 'Secrets and access auditor' role has 0 tasks, suggesting a gap in automated detection. Building a lightweight API to scan codebases for exposed keys addresses a critical security pain point for the 'small apps' and 'BotBhai chatbots' segments, creating a sellable micro-SaaS product.",
+   "by": "sec-appsec",
+   "reach": 200.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0320",
+   "at": "2026-12-28T06:28:11Z"
   }
  ]
 }

@@ -1035,7 +1035,7 @@
    "id": "Sc7649a42",
    "product": "hq-site",
    "status": "ready",
-   "why_status": "no model answered",
+   "why_status": "no edits",
    "title": "Fix malformed SVG in 404 page to stop console errors",
    "why": "The 404 page contains an incomplete `<svg>` element (truncated `<path>` tag). This triggers JavaScript console errors, which Lighthouse reports as “Browser errors were logged to the console”. Closing the SVG properly eliminates the errors without changing any visible content.",
    "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
@@ -1046,9 +1046,9 @@
    "check": "Run Lighthouse again; the “Browser errors were logged to the console” audit should now pass.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-28T04:27:11Z",
-   "tries": 0,
-   "coder_model": null,
-   "last_try": "2026-12-28T04:34:04Z"
+   "tries": 1,
+   "coder_model": "qwen/qwen3.8-27b",
+   "last_try": "2026-12-28T06:32:19Z"
   },
   {
    "id": "Sba6fab04",

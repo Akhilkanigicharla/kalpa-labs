@@ -4023,7 +4023,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps",
-  "updated": "2026-12-28T01:54:52Z",
+  "updated": "2026-12-28T02:20:59Z",
   "kind": "long",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",

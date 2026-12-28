@@ -981,8 +981,8 @@
   {
    "id": "Se6a094b3",
    "product": "hq-site",
-   "status": "ready",
-   "why_status": "no model answered",
+   "status": "expired",
+   "why_status": "queue full",
    "title": "Remove massive SVG that inflates DOM size",
    "why": "The page contains an SVG with thousands of <rect> elements, causing an excessive DOM size (4,406 elements) and hurting performance.",
    "evidence": "lighthouse: Avoid an excessive DOM size (score 0.00) 4,406 elements at <rect x=\"-6.1\" y=\"-48.5\" width=\"3.8\" height=\"5\" rx=\"1.9\" fill=\"#9FE3C2\">",
@@ -1000,8 +1000,8 @@
   {
    "id": "S344a7083",
    "product": "hq-site",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "expired",
+   "why_status": "queue full",
    "title": "Fix malformed SVG path in 404 page to stop console errors",
    "why": "The 404.html file contains an incomplete <path> tag (missing closing quote and tag), which triggers JavaScript/HTML parsing errors logged to the console.",
    "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
@@ -1017,8 +1017,8 @@
   {
    "id": "Se3742620",
    "product": "kits-tracker",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "expired",
+   "why_status": "queue full",
    "title": "Reduce render-blocking CSS",
    "why": "Moving non-critical CSS to a preload pattern or ensuring it doesn't block the initial paint can improve Lighthouse scores. Since tokens.css and tap.css are likely foundational, we can preload them to hint the browser earlier.",
    "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
@@ -1029,6 +1029,112 @@
    "check": "Lighthouse render-blocking requests audit",
    "model": "gemma-4-26b-a4b-it",
    "created": "2026-12-27T04:27:57Z",
+   "tries": 0
+  },
+  {
+   "id": "Sc7649a42",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "no model answered",
+   "title": "Fix malformed SVG in 404 page to stop console errors",
+   "why": "The 404 page contains an incomplete `<svg>` element (truncated `<path>` tag). This triggers JavaScript console errors, which Lighthouse reports as “Browser errors were logged to the console”. Closing the SVG properly eliminates the errors without changing any visible content.",
+   "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "00-hq/site/404.html"
+   ],
+   "change": "Locate the `<svg>` block inside the header and replace the broken markup with a complete SVG. For example:\n```html\n<header class=\"bar\">\n  <a href=\"/\" aria-label=\"Kalpa Labs home\">\n    <svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"32\" height=\"32\" rx=\"9\" fill=\"currentColor\"/>\n      <path d=\"M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5\" fill=\"none\" stroke=\"currentColor\"/>\n    </svg>\n  </a>\n</header>\n```\nThe `<path>` tag is now closed and the `<svg>` element is properly terminated.",
+   "check": "Run Lighthouse again; the “Browser errors were logged to the console” audit should now pass.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:27:11Z",
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2026-12-28T04:34:04Z"
+  },
+  {
+   "id": "Sba6fab04",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Remove massive decorative SVG from home page to reduce DOM size",
+   "why": "The home page includes a huge inline SVG that generates thousands of `<rect>` elements, inflating the DOM to 5,466 nodes. This causes the “Avoid an excessive DOM size” Lighthouse warning and adds unnecessary parsing work. Replacing the SVG with a lightweight styled `<div>` keeps the visual design while dramatically shrinking the DOM.",
+   "evidence": "lighthouse: Avoid an excessive DOM size (score 0.00) 5,466 elements at <rect x=\"-6.1\" y=\"-48.5\" width=\"3.8\" height=\"5\" rx=\"1.9\" fill=\"#9FE3C2\">",
+   "files": [
+    "00-hq/site/index.html",
+    "00-hq/site/tap.css"
+   ],
+   "change": "In `index.html` locate the large `<svg>` block (the one containing thousands of `<rect>` elements) and replace it with a simple placeholder element, e.g.:\n```html\n<div class=\"hero-bg\"></div>\n```\nThen, in `tap.css` add a rule to give the placeholder a similar visual effect:\n```css\n.hero-bg {\n  width: 100%;\n  height: 300px; /* adjust to match original SVG height */\n  background: linear-gradient(135deg, #9FE3C2 25%, transparent 25%)\n              repeat;\n  background-size: 40px 40px;\n}\n```\nThis removes thousands of DOM nodes while preserving a decorative background.",
+   "check": "Run Lighthouse again; the “Avoid an excessive DOM size” audit should show a dramatically lower element count and receive a good score.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:27:11Z",
+   "tries": 0
+  },
+  {
+   "id": "Sed46fcc0",
+   "product": "kits-shop",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Add missing tap.js script to stop console errors",
+   "why": "Lighthouse reports browser errors in the console, likely because the tap.js script that adds the required .kl‑tap‑on class is never loaded. Loading the script with `defer` avoids blocking rendering and fixes the errors.",
+   "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "00-hq/site/kits/index.html"
+   ],
+   "change": "Insert a `<script src=\"/kui/tap.js\" defer></script>` tag just before the closing `</body>` (or inside `<head>`). This loads the tap.js file without inline code, satisfying the CSP and removing the console errors.",
+   "check": "Run Lighthouse again – the \"Browser errors\" metric should drop to 0 and the console should be clean.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:27:53Z",
+   "tries": 0
+  },
+  {
+   "id": "S46b8f108",
+   "product": "kits-shop",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Inline tap.css to eliminate a render‑blocking stylesheet request",
+   "why": "Lighthouse flags `tap.css` as a render‑blocking request. The file is tiny (only a few rules) so inlining it removes the extra network round‑trip and improves First Contentful Paint.",
+   "evidence": "lighthouse: Render blocking requests (score 0.00) at https://kalpalabs.dpdns.org/kits/tap.css",
+   "files": [
+    "00-hq/site/kits/index.html",
+    "00-hq/site/kits/tap.css"
+   ],
+   "change": "Copy the entire contents of `tap.css` into a `<style>` element placed inside `<head>` of `index.html` and delete (or comment out) the `<link rel=\"stylesheet\" href=\"tap.css\">` line if it exists. The style block should contain exactly the CSS currently in `tap.css`.\nExample:\n```html\n<head>\n  ...\n  <style>\n    /* contents of tap.css */\n    html.kl-tap-on{-webkit-tap-highlight-color:transparent}\n    :where(a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=reset],input[type=checkbox],input[type=radio],[data-tap]){touch-action:manipulation}\n    .kl-tap{position:fixed;overflow:hidden;pointer-events:none;z-index:2147483646;contain:strict;margin:0;padding:0;border:0}\n    .kl-tap>i{position:absolute;display:block;border-radius:50%;background:currentColor;pointer-events:none}\n    @media (forced-colors:active){.kl-tap{display:none}}\n    footer a{min-width:44px;justify-content:center;text-align:center}\n  </style>\n  ...\n</head>\n```\nThis keeps the same styling while removing the external CSS request.",
+   "check": "Run Lighthouse again – the \"Render‑blocking resources\" metric should no longer list `tap.css` and the estimated 430 ms saving will be reflected.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:27:53Z",
+   "tries": 0
+  },
+  {
+   "id": "Sb02a83b7",
+   "product": "kits-tracker",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Preload CSS to eliminate render‑blocking requests",
+   "why": "Lighthouse reports render‑blocking CSS for app.css and tokens.css, hurting first‑paint performance. Preloading the stylesheets lets the browser fetch them earlier without blocking rendering.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
+   "files": [
+    "03-kits/tracker-app/web/index.html"
+   ],
+   "change": "Add two <link rel=\"preload\" href=\"app.css\" as=\"style\"> and <link rel=\"preload\" href=\"tokens.css\" as=\"style\"> tags just before the existing stylesheet links. Example:\n```html\n<link rel=\"preload\" href=\"tokens.css\" as=\"style\">\n<link rel=\"preload\" href=\"app.css\" as=\"style\">\n<link rel=\"stylesheet\" href=\"tokens.css\">\n<link rel=\"stylesheet\" href=\"tap.css\">\n<link rel=\"stylesheet\" href=\"app.css\">\n```",
+   "check": "Run Lighthouse again – the ‘Render‑blocking resources’ score should improve and the two CSS files should no longer appear as render‑blocking.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:28:39Z",
+   "tries": 0
+  },
+  {
+   "id": "Scc0fd82c",
+   "product": "kits-tracker",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Guard against missing DOM elements to stop console errors",
+   "why": "Lighthouse shows “Browser errors were logged to the console”. The script assumes #app, #tabs and #dlg exist; if they are absent the code throws a TypeError, polluting the console. Providing safe fallbacks prevents those errors.",
+   "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "03-kits/tracker-app/web/app.js"
+   ],
+   "change": "Replace the element look‑ups with safe defaults:\n```js\nvar app  = document.getElementById('app')  || document.createElement('div');\nvar tabs = document.getElementById('tabs') || document.createElement('div');\nvar dlg  = document.getElementById('dlg')  || document.createElement('div');\n```\nThis change is limited to the three lines at the top of the IIFE and adds no new functionality.",
+   "check": "Open the app in Chrome DevTools and verify that no errors appear in the console; Lighthouse’s ‘Browser errors’ audit should now score 100.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:28:39Z",
    "tries": 0
   }
  ]

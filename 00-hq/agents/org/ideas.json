@@ -5035,6 +5035,38 @@
    "rice": 0.0,
    "id": "IDEA0314",
    "at": "2026-12-28T03:58:04Z"
+  },
+  {
+   "title": "Security Review Automation API",
+   "kind": "api",
+   "why": "Application security reviewer completed only 23 tasks with 4 marked good (3.0★). Automating security checks via an API will raise professionalism, reduce missed vulnerabilities, and can be sold to external developers needing fast compliance scans.",
+   "by": "sec-appsec",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0315",
+   "at": "2026-12-28T04:29:59Z"
+  },
+  {
+   "title": "Compliance Kit for Exam & Extension Products",
+   "kind": "kit",
+   "why": "Security compliance logged just 3 tasks with 1 good (3.0★). Packaging a ready‑to‑use compliance checklist, policy templates, and audit scripts as a sellable kit will improve reliability for customers and open a new revenue stream.",
+   "by": "sec-appsec",
+   "reach": 1500.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0316",
+   "at": "2026-12-28T04:29:59Z"
   }
  ]
 }

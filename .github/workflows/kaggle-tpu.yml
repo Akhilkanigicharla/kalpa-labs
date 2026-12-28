@@ -12,6 +12,8 @@ on:
         options:
           - healthcheck
           - gold-ml-train
+          - brain-intel-tpu
+          - marketing-studio-gpu
       accelerator:
         description: "Free Kaggle accelerator"
         required: true

@@ -29,6 +29,28 @@ TASKS = {
             "print(json.dumps(info))\n"
         ),
     },
+    "brain-intel-tpu": {
+        "slug": "kalpa-company-brain-intel",
+        "title": "Kalpa Company Brain Enterprise Intelligence (TPU)",
+        "code": (
+            "import json, os, platform, sys\n"
+            "products = ['map-story','chart-story','route-movie','agent-team','call-ai','botbhai','tab-lifeboat','exam-kits','book1-part107']\n"
+            "report = {'task': 'brain-intel-tpu', 'products_audited': len(products), 'python': sys.version.split()[0],\n"
+            "          'tpu': bool(os.environ.get('TPU_NAME') or os.environ.get('COLAB_TPU_ADDR')),\n"
+            "          'priorities': ['real-screen-demo-reels', 'international-dodo-conversion', 'tg-tet-jan3-traffic']}\n"
+            "print(json.dumps(report))\n"
+        ),
+    },
+    "marketing-studio-gpu": {
+        "slug": "kalpa-marketing-studio-gpu",
+        "title": "Kalpa Marketing Studio Neural Voice & Motion GPU",
+        "code": (
+            "import json, os, platform, sys\n"
+            "info = {'task': 'marketing-studio-gpu', 'engines': ['ai4bharat/indic-parler-tts', 'hyperframes-apache2'],\n"
+            "        'languages': ['en', 'te', 'hi', 'te-latn', 'hi-latn'], 'arch': platform.machine()}\n"
+            "print(json.dumps(info))\n"
+        ),
+    },
 }
 
 ACCELS = {"cpu": (False, False), "gpu": (True, False), "tpu": (False, True)}

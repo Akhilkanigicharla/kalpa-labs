@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-22T14:07 | marketing | request | M-b8-pinveil-launch-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-22T14:07 | marketing | handoff | M-b3-tracker-2026w52-brief | Sutradhar | Janata -> Sutradhar |
 | 2026-12-22T19:38 | autopilot | blocked | 20261224-tg-study | marketing | legal review blocked: 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer · Rule: E-Commerce rules require platform identity on the website/app · Fix: Ensure the website linked has full identity disclosures.  |
 | 2026-12-22T19:40 | autopilot | blocked | 20261225-tg-study | marketing | legal review blocked: 1. P0 · L1 · MISSING: Website footer with identity details (site-wide check) · Rule: E-commerce rules require identity, address, email, and phone on platform footer · Fix: Ensure the website/platform  |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-26T19:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-26T21:53 | marketing | handoff | M-b3-tracker-2026w52-copy-r2 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-27T09:26 | marketing | handoff | M-b4-tab-lifeboat-2026w52-copy-r3 | Kavi | legal findings back to Kavi |
+| 2026-12-28T21:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |

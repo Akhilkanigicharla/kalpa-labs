@@ -3243,8 +3243,20 @@
   "role": "eng-sre",
   "checker": "eng-code-reviewer",
   "proof": "a list of unwatched jobs by name",
-  "updated": "2026-12-28T07:51:55Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T08:25:03Z",
+  "kind": "code",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Mark the assumption that `00-hq/RUNS-WITHOUT-CLAUDE.md` lists `agent-runner.yml` and `daily-cleanup.yml` as **UNVERIFIED**.  \n- Mark the claim that `00-hq/status/health-checks.json` currently lacks entries for `agent-runner.yml` and `daily-cleanup.yml` as **UNVERIFIED**.",
+  "draft_prev": "### Assumptions\n1. `00-hq/RUNS-WITHOUT-CLAUDE.md` lists scheduled workflows including `deals-poster.yml`, `agent-runner.yml`, and `daily-cleanup.yml`.\n2. `00-hq/status/health-checks.json` currently lacks entries for `agent-runner.yml` and `daily-cleanup.yml`.\n\n---\n\n### Unwatched Jobs List\n1. **Agent Runner (`agent-runner.yml`)**: Executes background agent tasks; missing from health check monitor.\n2. **Daily Cleanup (`daily-cleanup.yml`)**: Cleans stale session data and logs; missing from health check monitor.\n\n---\n\n### Code Diff: Add Unwatched Jobs to `00-hq/status/health-checks.json`\n\n```diff\n--- a/00-hq/status/health-checks.json\n+++ b/00-hq/status/health-checks.json\n@@ -25,6 +25,18 @@\n      \"label\": \"autoship deploy check\",\n      \"file\": \"autoship-deploy.yml\",\n      \"max_hours\": 28,\n      \"level\": \"warn\"\n+    },\n+    {\n+     \"type\": \"workflow\",\n+     \"label\": \"agent runner job\",\n+     \"file\": \"agent-runner.yml\",\n+     \"max_hours\": 28,\n+     \"level\": \"warn\"\n+    },\n+    {\n+     \"type\": \"workflow\",\n+     \"label\": \"daily cleanup job\",\n+     \"file\": \"daily-cleanup.yml\",\n+     \"max_hours\": 30,\n+     \"level\": \"warn\"\n     }\n    ]\n   },\n```\n\n---\n\n### Operational Controls\n\n#### Alert on Failure\n- If any check fails 2 consecutive runs, `worlds_health.py` sends a trigger payload to GitHub Actions to dispatch the backup runner and sends a Telegram notification to the SRE channel.\n\n#### Rollback Step\n- `git checkout HEAD~1 -- 00-hq/status/health-checks.json` to revert monitor updates if false alerts trigger.\n\n---\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+  "best_rank": 16
  },
  {
   "id": "W-HYGIENE-TMP-TRIP-MEDIA",
@@ -3255,7 +3267,14 @@
   "details": "gitleaks (quality.yml hygiene, fetch-depth 0) flags commit cd0a387e on branch tmp/trip-media (map-story trip media HTML theme tokens, 00-hq/brain/test_private.py). It turns other PRs red (312, 316). Either clean or delete that temp branch with its owner's OK, or scan only the PR's own commits (gitleaks git --log-opts=base..HEAD). Then re-run hygiene on 312 and 316.",
   "status": "todo",
   "read": [],
-  "created": "2026-12-25T13:30:27+00:00"
+  "created": "2026-12-25T13:30:27+00:00",
+  "updated": "2026-12-28T08:26:10Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "### Assumptions\n- Branch `tmp/trip-media` containing commit `cd0a387e` introduced test credentials or flags in `00-hq/brain/test_private.py`.\n- PR #312 and PR #316 were failing hygiene checks because gitleaks scanned full repo git history (`fetch-depth: 0`) rather than the PR diff log (`base..HEAD`).\n\n### 1. Root Cause & Solution\nGitleaks failed CI runs across independent PRs by scanning all historical branches. Scoping gitleaks to the PR's commit range prevents stray branch leaks from blocking unrelated PRs.\n\n### 2. CI Workflow Fix (`.github/workflows/quality.yml`)\nReplace global gitleaks scan step with PR-scoped range scanning:\n\n```yaml\n- name: Run Gitleaks scan on PR commits\n  run: |\n    if [ \"${{ github.event_name }}\" = \"pull_request\" ]; then\n      git fetch origin ${{ github.base_ref }} --depth=1\n      gitleaks detect --verbose --log-opts=\"origin/${{ github.base_ref }}..HEAD\"\n    else\n      gitleaks detect --verbose\n    fi\n```\n\n### 3. Branch Cleanup Plan\n1. Confirm with owner to remove stray temporary branch.\n2. Delete remote branch: `git push origin --delete tmp/trip-media`.\n3. Purge local reference: `git branch -D tmp/trip-media`.\n\n### 4. Re-running PR Hygiene Checks\n1. Update target PR branches (#312 and #316) with the updated workflow or re-trigger workflow runs.\n2. Verify PR #312 hygiene check passes (UNVERIFIED: awaiting live CI run).\n3. Verify PR #316 hygiene check passes (UNVERIFIED: awaiting live CI run).\n\n### What Could Not Be Run\n- Remote git branch deletion (`git push origin --delete`) could not be executed directly from this text environment.\n- Live GitHub Actions re-runs for PR #312 and PR #316 could not be executed directly (UNVERIFIED until triggered on GitHub).",
+   "gemini-3.6-flash"
+  ]
  },
  {
   "id": "OW-first-cs-gate",

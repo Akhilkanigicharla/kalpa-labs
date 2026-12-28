@@ -5131,6 +5131,22 @@
    "rice": 0.0,
    "id": "IDEA0320",
    "at": "2026-12-28T06:28:11Z"
+  },
+  {
+   "title": "Security Compliance Report Generator for API Clients",
+   "kind": "api",
+   "why": "With 'Security compliance' showing only 1 good result out of 3 tasks, there is an opportunity to productize compliance checks. An API that generates standardized security compliance reports for clients using Kalpa's exam kits or chatbots can be sold as a value-add service, enhancing professionalism for enterprise buyers.",
+   "by": "sec-appsec",
+   "reach": 200.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0321",
+   "at": "2026-12-28T06:56:08Z"
   }
  ]
 }

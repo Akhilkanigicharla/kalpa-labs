@@ -2498,7 +2498,7 @@
   "owner": "Satya",
   "title": "Claims and dark-patterns check: exam kits page (Tuesday)",
   "details": "Follow your SOP. Edtech pages were fined in 2025-26 for fake urgency and outcome claims: check every claim, discount and 'free' line on the kits page.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "00-hq/site/kits/index.html"
@@ -2508,8 +2508,16 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-28T19:24:59Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T19:55:59Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-claims-kits-20261229.md"
  },
  {
   "id": "L-R-b5-post-20261229",
@@ -2527,7 +2535,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-29T00:00:00Z",
-  "source_task": "R-b5-post-20261229"
+  "source_task": "R-b5-post-20261229",
+  "updated": "2026-12-28T19:57:06Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-R-b5-post-20261228",

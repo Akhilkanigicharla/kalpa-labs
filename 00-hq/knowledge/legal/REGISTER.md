@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### R-legal-claims-kits-20261229 · Claims and dark-patterns check: exam kits page (Tuesday)
+_2026-12-28T19:55:59Z · `00-hq/knowledge/R-legal-claims-kits-20261229.md`_
+- 1. P0 · L2 · MISSING: Grievance officer name and contact · Rule: Grievance Officer name and contact; 48 h / 1 month · Fix: Add grievance officer name and email to the footer.
+- 2. P0 · L7 · "Payment page opens soon." · Rule: "Limited/ends/opens soon" is true and dated · Fix: Add a specific date or remove "soon".
+- 3. P1 · L5 · MISSING: Delivery method · Rule: How and when the digital item arrives · Fix: Add a line explaining how the kits are delivered (e.g., via email).
+- Lawyer read: NEEDS LAWYER - Missing grievance officer and identity details are regulatory requirements under E-Commerce Rules.
+
 ### L-W-first-mkt-email · Legal check of W-first-mkt-email (b8): Email and lifecycle marketer (Marketing): The three
 _2026-12-28T08:23:23Z · `00-hq/knowledge/L-W-first-mkt-email.md`_
 - 1. P0 · L4 · "You have a 7-day window from the day you paid for a full refund if it doesn't work as described." · Rule: Conditions and timeline for refunds must be clear; no discretion allowed. · Fix: State clearly that the 7-day refund is strictly for non-performance as described and no other reaso
@@ -158,10 +165,3 @@ _2026-12-23T22:26:03Z · `00-hq/knowledge/R-legal-claims-botbhai-20261224.md`_
 ### L-R-b5-post-20261222 · Legal check of R-b5-post-20261222 (b5): Telugu Deals: one channel post template for today'
 _2026-12-23T02:21:09Z · `00-hq/knowledge/L-R-b5-post-20261222.md`_
 - 1. P0 · L7 · "🔗 **లింక్:** {calc_link} ( *opens soon* — **early‑access list** కి చేరండి 👉 {early_access_link} )" · Rule: Urgency claim must be true and include a specific date or timeframe · Fix: Replace with “🔗 **లింక్:** {calc_link} (*opens on 30 Dec 2026* — **early‑access list** కి చేరండి 👉 {earl
-
-### L-R-b1-post-20261222 · Legal check of R-b1-post-20261222 (b1): One social post draft for BotBhai (gyms, salons or
-_2026-12-23T00:52:44Z · `00-hq/knowledge/L-R-b1-post-20261222.md`_
-- 1. P0 · L7 · "Pilot opens soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Pilot opens [add verified date]" or mark UNVERIFIED
-- 2. P0 · L17 · "No-shows reduced" · Rule: Comparative claims need a dated source · Fix: Add dated pilot data source or remove the claim
-- 3. P0 · L18 · "No-shows reduced" · Rule: Outcome claims need substantiation or disclaimer · Fix: Add disclaimer "Based on pilot data; results may vary" or remove claim
-- 4. P0 · L18 · "BotBhai handles bookings on WhatsApp" · Rule: Claims must not be misleading (ASCI/CCPA §4) · Fix: Remove WhatsApp or clarify "WhatsApp coming soon; website and Telegram today"

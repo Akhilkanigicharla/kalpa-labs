@@ -135,3 +135,4 @@
 {"at": "2026-12-26T21:53:05+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
 {"at": "2026-12-27T09:26:37+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-copy-r3", "to": "Kavi", "note": "legal findings back to Kavi"}
 {"at": "2026-12-28T21:54:17+00:00", "team": "marketing", "kind": "request", "ref": "M-b4-tab-lifeboat-2026w52-pack-r3", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-28T22:21:46+00:00", "team": "marketing", "kind": "start", "ref": "M-hq-book1-part107-launch", "to": "advisory", "note": "campaign started for hq-book1-part107"}

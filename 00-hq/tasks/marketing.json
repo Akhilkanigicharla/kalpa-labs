@@ -8237,7 +8237,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
   "status": "todo",
   "created": "2026-12-27T02:48:38+00:00",
-  "updated": "2026-12-28T21:54:18Z",
+  "updated": "2026-12-28T22:21:48Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -8818,5 +8818,32 @@
   "camp_world": "b4",
   "created": "2026-12-29T00:00:00Z",
   "updated": "2026-12-29T00:00:00Z"
+ },
+ {
+  "id": "M-hq-book1-part107-launch-audience",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-hq-book1-part107-launch",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Mughal Empire; विधान परिषद; National Payments Corporation of India; కె. ఎస్. చిత్ర; తెలంగాణ.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "campaign": "M-hq-book1-part107-launch",
+  "stage": "audience",
+  "round": 1,
+  "product": "hq-book1-part107",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md",
+   "00-hq/marketing/brands/hq.json",
+   "00-hq/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ]
  }
 ]

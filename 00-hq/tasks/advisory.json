@@ -838,15 +838,21 @@
   "playbook": "pricing-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-28T00:28:12Z",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "gate",
+  "updated": "2026-12-28T00:57:30Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "facts_check",
   "role": "product-pricing",
   "lint_last": [
-   "needs at least 1 source link(s) (https://...), found 0"
+   "price ₹250 is not in the price files or the repo files given",
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
+   "source https://aisensy.com/pricing is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://testbook.com/pass is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://partizion.io/pricing is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://supasidebar.com/blog/best-tab-manager-extension-chro is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://workona.com/pricing is not in the files given; cite only links that appear there (no invented URLs)"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- price ₹250 is not in the price files or the repo files given\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- source https://aisensy.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://testbook.com/pass is not in the files given; cite only links that appear there (no invented URLs)\n- source https://partizion.io/pricing is not in the files given; cite only links that appear there (no invented URLs)",
   "draft_prev": "**Table**\n\n| Product (price shown) | Our price | Rival prices (source) | Median rival price | Our price ÷ median |\n|---|---|---|---|---|\n| BotBhai Pro monthly | ₹4,999 / month | AiSensy ₹1,500 / month – `00-hq/research/competitors-2026-11-11.md`  ; MioSalon ₹2,500 / month – same file | ₹2,000 | 2.5 |\n| BotBhai Starter (one‑time) | ₹999 (one‑time) | AiSensy ₹1,500 / month – `00-hq/research/competitors-2026-11-11.md`  ; MioSalon ₹2,500 / month – same file | ₹2,000 | 0.5 |\n| Exam‑kit (single) | ₹199 (one‑time) | Testbook Pass ₹749 / year – `00-hq/research/competitors-2026-11-11.md` | ₹749 | 0.27 |\n| Tab Lifeboat Pro monthly | $4 / month | Partizion $10 / mo – `04-extensions/research/v2-pricing-2026-12-12.md` ; Workona $9 / mo – same file ; Toby $6 / mo – same file | $9 | 0.44 |\n| Tab Lifeboat Pro lifetime | $36 (one‑time) | Tabs Outliner $15 – `04-extensions/research/v2-pricing-2026-12-12.md` ; TabGroup Vault $39 – same file ; One Tab Group $49.90 – same file | $39 | 0.92 |\n\n**Flags (max 5)**  \n- **BotBhai Pro monthly** – price 2.5 × median (far above 1.5×).  \n- **Exam‑kit (single)** – price 0.27 × median (far below 0.3×).\n\n**Maths**  \n- 4,999 / 2,000 = 2.5  \n- 199 / 749 = 0.27  \n- 4 / 9 = 0.44  \n- 36 / 39 = 0.92  \n\n**Verdict**  \nRECOMMEND **reduce BotBhai Pro monthly price** to ≤ ₹3,000 (≈1.5 × median) or bundle extra services; **increase Exam‑kit single price** to ≥ ₹250 (≈0.33 × median) or push the bundle‑only model. No change needed for other listed items.\n\n**Missing data**  \nAgent template, Kalpa Photo Studio, Telugu naming kit, Bhasha Kids family pack, Kalpa QR shop stand, Kalpa QR Pro, SearchMyAIChats Pro, Map Story, Chart Story, Made‑for‑you video – no rival pricing found in the supplied repo files.\n\n**Sources**  \n- `00-hq/research/competitors-2026-11-11.md`  \n- `04-extensions/research/v2-pricing-2026-12-12.md`",
   "best_rank": -1
  }

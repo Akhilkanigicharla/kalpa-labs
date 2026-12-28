@@ -832,7 +832,7 @@
   "owner": "Kavi",
   "title": "Email and lifecycle marketer (Marketing): The three emails a buyer should get after paying",
   "details": "Receipt help, setup help on day 1, and \"how did it go\" on day 6 before the 7-day refund window ends. Drafts only; nothing is sent. read: 00-hq/site/map-story/download/index.html, 00-hq/agents/company-facts.md proof: three drafts that match the refund rule checked by: mkt-gate target: marketing; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/site/map-story/download/index.html",
    "00-hq/agents/company-facts.md"
@@ -851,7 +851,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-mkt-email.md"
+  "output": "00-hq/knowledge/W-first-mkt-email.md",
+  "reviewed": "2026-12-28T08:28:02Z",
+  "review_note": "legal: 1. P0 · L4 · \"You have a 7-day window from the day you paid for a full refund if it doesn't work as described.\" · Rule: Conditions and timeline for refunds must be clear; no discretion allowed. · Fix: State clearly that the 7-day refund is",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-fin-billing",

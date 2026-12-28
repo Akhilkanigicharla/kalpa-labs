@@ -2472,7 +2472,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-28T00:00:00Z",
   "source_task": "W-first-mkt-email",
   "updated": "2026-12-28T08:23:23Z",
@@ -2486,6 +2486,9 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-W-first-mkt-email.md"
+  "output": "00-hq/knowledge/L-W-first-mkt-email.md",
+  "reviewed": "2026-12-28T08:28:02Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  }
 ]

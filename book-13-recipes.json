@@ -1,8 +1,8 @@
 {
  "id": "book-13-recipes",
  "title": "Book 13 of 22: Lighter-meals recipe book. Publish 14 Feb 2027, only after Akhil's yes",
- "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
+ "status": "done",
+ "touched": "2026-12-28T02:46:54+00:00",
  "due": "2027-02-07",
  "next": [
   "Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.",
@@ -13,7 +13,7 @@
  "world": "b5",
  "role": "content-editor",
  "checker": "content-fact-checker",
- "proof": "every numbered part is there, no invented fact",
+ "proof": "file 00-hq/knowledge/OW-book-13-recipes.md (judges passed it)",
  "start": "2026-12-27",
  "at": "2026-12-25T06:47:17+00:00"
 }

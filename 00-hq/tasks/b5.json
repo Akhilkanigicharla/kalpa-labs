@@ -1192,7 +1192,9 @@
   ],
   "created": "2026-12-26T00:00:00Z",
   "recurring": "post",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T06:54:44Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-book-08-colouring",

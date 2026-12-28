@@ -1292,31 +1292,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-mkt-pr",
-  "world": "b4",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
-  "details": "From the open-work list (the brain handed it out). Steps: One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing.; read: 04-extensions/store/listing.md, 04-extensions/README.md; proof: every claim has its listing line; checked by: mkt-gate; target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: number \"3 spaces\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-  "status": "rejected",
-  "created": "2026-12-27T02:47:58+00:00",
-  "updated": "2026-12-27T08:53:44Z",
-  "kind": "copy",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "glm-4.7-flash",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-first-mkt-pr.md",
-  "editor_fix": 1,
-  "reviewed": "2026-12-28T00:33:43Z",
-  "review_note": "legal: 1. P0 · L1 · MISSING: email contact · Rule: Identity block needs legal name, city and email. · Fix: Add an email contact line under Address.; 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact a",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-sales-renewals",
   "world": "b4",
   "priority": "P1",
@@ -1392,5 +1367,15 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b4-listing-20261228.md"
+ },
+ {
+  "id": "OW-first-mkt-pr",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
+  "details": "From the open-work list (the brain handed it out). Steps: One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing.; read: 04-extensions/store/listing.md, 04-extensions/README.md; proof: every claim has its listing line; checked by: mkt-gate; target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-28T02:47:13+00:00"
  }
 ]

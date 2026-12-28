@@ -5211,6 +5211,22 @@
    "rice": 0.0,
    "id": "IDEA0325",
    "at": "2026-12-28T09:55:04Z"
+  },
+  {
+   "title": "Security Compliance Checklist Kit for Browser Extensions",
+   "kind": "kit",
+   "why": "With 'Security compliance' showing only 1 good out of 3 tasks and 'Application security reviewer' having a 3.0 star rating, there is a clear need for standardized, low-effort compliance tools. A pre-built checklist kit for browser extensions (a core Kalpa product) helps developers pass store reviews faster, reducing lost sales due to security rejections.",
+   "by": "sec-appsec",
+   "reach": 1000.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0326",
+   "at": "2026-12-28T11:23:48Z"
   }
  ]
 }

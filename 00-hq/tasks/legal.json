@@ -2410,19 +2410,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T00:00:00Z",
   "source_task": "W-first-design-motion",
-  "updated": "2026-12-28T00:58:07Z",
-  "model": "nvidia/nemotron-3.5-super-vl:free",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
-  ],
+  "updated": "2026-12-28T01:25:35Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
-  "draft_prev": "Scope: 00-hq/knowledge/W-first-design-motion.md · Internal design note listing Map-Story and QR controls that lack press-state tap feedback; read by the design/engineering team (internal), not customers.\n\nFindings (max 10, P0 first):\nNo findings — the file is an internal design note and triggers no L1-L30 check.\n\nFacts check: match (no price, plan, refund or free claim in the file)\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\n\nLawyer read: none needed for these findings",
-  "best_rank": -1
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-first-design-motion.md"
  },
  {
   "id": "L-W-mapstory-buyer-page",
@@ -2438,9 +2440,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T00:00:00Z",
-  "source_task": "W-mapstory-buyer-page"
+  "source_task": "W-mapstory-buyer-page",
+  "updated": "2026-12-28T01:27:17Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-mapstory-buyer-page.md"
  },
  {
   "id": "L-W-first-mkt-email",

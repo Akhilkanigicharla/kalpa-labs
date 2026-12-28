@@ -2,6 +2,15 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-W-mapstory-buyer-page · Legal check of W-mapstory-buyer-page (marketing): Map Story: the words a buyer needs befor
+_2026-12-28T01:27:17Z · `00-hq/knowledge/L-W-mapstory-buyer-page.md`_
+- 1. P0 · L1 · MISSING: Footer with legal name, city, email · Rule: Website footer only (never posts): legal name, city, email · Fix: Add footer with "Kalpa Labs, Hyderabad, contact@kalpalabs.dpdns.org" (no street address)
+- 2. P0 · L2 · MISSING: Grievance officer name and contact (48 h / 1 month) · Rule: Officer name and contact; 48 h / 1 month · Fix: Add grievance officer details (name, designation, email, 48h response time)
+- 3. P0 · L4 · MISSING: Refund conditions and timeline (no "discretion") · Rule: Conditions and timeline; no "discretion" · Fix: Add refund policy (e.g., "Full refund within 7 days if the skill does not work as described")
+- 4. P0 · L5 · MISSING: How and when the digital item arrives · Rule: How and when the digital item arrives · Fix: Add delivery details (e.g., "Access is granted immediately after payment via email")
+- 5. P0 · L26 · MISSING: Data, purpose, retention, delete route, contact · Rule: Data, purpose, retention, delete route, contact · Fix: Add privacy section explaining data collection, usage, retention, and deletion process
+- Lawyer read: NEEDS LAWYER - Missing mandatory consumer protection elements (Identity, Grievance, Refunds, Privacy) required for a buyer-facing page.
+
 ### R-legal-pages-privacy-20261228 · Privacy notice and site footer vs company facts (Monday)
 _2026-12-28T00:56:17Z · `00-hq/knowledge/R-legal-pages-privacy-20261228.md`_
 - 1. **P0 · L1** · “© 2026 Kalpa Labs · Hyderabad ·” · Rule: footer must display **legal name, city, email** (§1) · Fix: replace footer text with
@@ -157,11 +166,3 @@ _2026-12-23T00:15:55Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r2.md`_
 - 5. P1 · L1 · MISSING: full legal identity (address, phone) in outreach message · Rule: Outreach must include seller's physical address and contact · Fix: Add registered address and phone in outreach footer
 - 6. P1 · L2 · MISSING: grievance officer name and contact in outreach message · Rule: Outreach must include grievance officer details · Fix: Add grievance officer name, designation, email in outreach footer
 - Lawyer read: NEEDS LAWYER - outreach message compliance with TRAI (unsolicited commercial communications) and IT Act (grievance officer); site-wide identity and grievance officer disclosure requirements.
-
-### L-CEO-b5-20261222-3 · Legal check of CEO-b5-20261222-3 (b5): Telugu Deals channel post for today's calculator
-_2026-12-22T21:59:51Z · `00-hq/knowledge/L-CEO-b5-20261222-3.md`_
-- 1. P0 · L12 · "[CUELINKS_SHORT_URL] #ad" · Rule: Affiliate link must be disclosed upfront with the #ad tag · Fix: match = "match"
-
-### L-R-b1-outreach-20261221 · Legal check of R-b1-outreach-20261221 (b1): Outreach drafts for BotBhai (first-10-customer
-_2026-12-22T01:51:13Z · `00-hq/knowledge/L-R-b1-outreach-20261221.md`_
-- 1. P0 · L7 · "Pilot ends soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Your 14-day pilot ends on [specific date]"

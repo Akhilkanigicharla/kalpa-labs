@@ -4328,6 +4328,107 @@
     ]
    },
    "started": "2026-12-28T07:58:14Z"
+  },
+  {
+   "id": "AR047",
+   "agent": "Guard",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly verify every claim against the provided source files before writing; never invent missing items, headers, or tests, and accurately handle truncated source text without hallucinating."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "R-b1-security-20261221": [
+     1,
+     false
+    ],
+    "R-b1-security-20261228": [
+     2,
+     true
+    ],
+    "R-b2-security-20261208": [
+     0,
+     false
+    ],
+    "R-b2-security-20261222": [
+     0,
+     false
+    ],
+    "R-b2-rules-watch-20261223": [
+     2,
+     true
+    ],
+    "R-b3-security-20261209": [
+     2,
+     false
+    ],
+    "R-b3-security-20261223": [
+     1,
+     false
+    ],
+    "R-b4-security-20261210": [
+     2,
+     true
+    ],
+    "R-b4-security-20261217": [
+     3,
+     false
+    ],
+    "R-b4-security-20261224": [
+     1,
+     false
+    ],
+    "R-b5-security-20261211": [
+     1,
+     false
+    ],
+    "R-b5-security-20261218": [
+     0,
+     false
+    ],
+    "R-b5-security-20261225": [
+     3,
+     false
+    ],
+    "R-b6-security-20261212": [
+     0,
+     false
+    ],
+    "R-b6-security-20261219": [
+     0,
+     false
+    ],
+    "R-b6-security-20261226": [
+     1,
+     true
+    ],
+    "R-b7-security-20261213": [
+     2,
+     false
+    ],
+    "R-b7-security-20261220": [
+     1,
+     false
+    ],
+    "R-b7-security-20261227": [
+     0,
+     true
+    ],
+    "R-b8-security-20261221": [
+     0,
+     false
+    ],
+    "K402": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-28T09:55:02Z"
   }
  ],
  "log": [
@@ -5052,6 +5153,15 @@
    "agent": "Goldfish",
    "line": "Strictly base all content on provided repo files without inventing facts, keep lists to a maximum of 5 items, and fully write all required numbered items.",
    "baseline_rate": 0.0,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T09:55:02Z",
+   "event": "started",
+   "id": "AR047",
+   "agent": "Guard",
+   "line": "Strictly verify every claim against the provided source files before writing; never invent missing items, headers, or tests, and accurately handle truncated source text without hallucinating.",
+   "baseline_rate": 0.3,
    "baseline_n": 10
   }
  ],

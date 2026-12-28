@@ -1,13 +1,13 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-28T09:25:44Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-28T09:55:02Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
 | 1 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 21 (21) | keep |
 | 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 21 (21) | keep |
-| 3 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 20 (20) | keep |
-| 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 20 (20) | keep |
+| 3 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 21 (21) | keep |
+| 4 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 20 (20) | keep |
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 19 (19) | keep |
 | 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 21 (20) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 26 (24) | keep |
@@ -18,31 +18,31 @@ _Updated 2026-12-28T09:25:44Z. Stars from reviewer scores, real outcomes and Sir
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 56 (32) | keep |
 | 13 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (34) | keep |
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 84 (41) | keep |
-| 15 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 28 (15) | keep |
+| 15 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 29 (16) | keep |
 | 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 26 (14) | keep |
 | 17 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 36 (14) | keep |
-| 20 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 17 (7) | keep |
-| 21 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
-| 22 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (5) | keep |
-| 23 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 24 | Product reviewer (`product-gate`) | Product | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 25 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 26 | Backend engineer (`eng-backend`) | Engineering | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 27 | SRE and DevOps (`eng-sre`) | Engineering | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 28 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 29 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 30 | Illustrator (`design-illustrator`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 31 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 32 | Renewals manager (`sales-renewals`) | Sales | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 33 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 34 | Voice of customer analyst (`cs-voc`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 35 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 36 | Customer reviewer (`cs-gate`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 37 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
-| 38 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
-| 39 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 14 (5) | keep |
+| 20 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 | 16 (7) | keep |
+| 21 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 17 (7) | keep |
+| 22 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
+| 23 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (5) | keep |
+| 24 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
+| 25 | Product reviewer (`product-gate`) | Product | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 26 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 27 | Backend engineer (`eng-backend`) | Engineering | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 28 | SRE and DevOps (`eng-sre`) | Engineering | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 29 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 30 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 31 | Illustrator (`design-illustrator`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 32 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 33 | Renewals manager (`sales-renewals`) | Sales | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 34 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 35 | Voice of customer analyst (`cs-voc`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 36 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 37 | Customer reviewer (`cs-gate`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 38 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
+| 39 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
 | 40 | FP&A analyst (`fin-fpa`) | Finance | ★★★½ 3.5 provisional | 8 (3) | keep |
 | 41 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 14 (4) | keep |
 | 42 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |

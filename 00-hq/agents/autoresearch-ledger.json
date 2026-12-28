@@ -6423,6 +6423,111 @@
     ]
    },
    "started": "2026-12-28T21:57:50Z"
+  },
+  {
+   "id": "AR058",
+   "agent": "Vani",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.8,
+    "n": 10,
+    "passes": 8
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-hindi": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hindi": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-hindi": [
+     2,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-hindi": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-hindi-r2": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-hindi-r2": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T23:55:55Z"
   }
  ],
  "log": [
@@ -7253,6 +7358,15 @@
    "event": "started",
    "id": "AR057",
    "agent": "Chitra",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.8,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T23:55:55Z",
+   "event": "started",
+   "id": "AR058",
+   "agent": "Vani",
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.8,
    "baseline_n": 10

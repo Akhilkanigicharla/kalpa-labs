@@ -2376,7 +2376,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-28T00:00:00Z",
   "source_task": "OW-first-mkt-pr",
   "updated": "2026-12-28T00:33:13Z",
@@ -2389,7 +2389,10 @@
    "complete": 4,
    "rules": 4
   },
-  "output": "00-hq/knowledge/L-OW-first-mkt-pr.md"
+  "output": "00-hq/knowledge/L-OW-first-mkt-pr.md",
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-W-first-design-motion",

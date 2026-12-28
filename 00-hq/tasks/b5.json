@@ -933,7 +933,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Telugu Deals: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b5. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -952,7 +952,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-seo-20261225.md"
+  "output": "00-hq/knowledge/R-b5-seo-20261225.md",
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "CEO-b5-20261225-1",
@@ -1184,7 +1187,7 @@
   "owner": "Kalpa",
   "title": "Book 8 of 22: Colouring book. Publish 24 Jan 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Adult colouring book, raw material: 5 themes that are original and not a known character or place, 40 page ideas for the strongest one, each in one line (main shape, what fills the space, how busy from 1 to 5), so that no two pages feel alike.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 17 Jan, buyer check 20 Jan, shown to Akhil 22 Jan.\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-20b): The draft incorrectly uses UNVERIFIED instead of UNKNOWN for all unverified items and includes unverified dates and figures.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-26T02:47:19+00:00",
   "updated": "2026-12-27T23:52:53Z",
   "kind": "reasoning",
@@ -1199,7 +1202,10 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/OW-book-08-colouring.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft follows the task, uses UNKNOWN for unverified items, and contains no invented prices, customers, results, or external dates.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-book-20-layouts",
@@ -1207,10 +1213,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only after Akhil's yes",
-  "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Uses UNVERIFIED instead of UNKNOWN for unsourced items, violating the required marking convention.",
+  "status": "todo",
   "created": "2026-12-26T02:47:24+00:00",
-  "updated": "2026-12-27T23:56:05Z",
+  "updated": "2026-12-28T00:33:43Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1222,7 +1228,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-book-20-layouts.md"
+  "output": "00-hq/knowledge/OW-book-20-layouts.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-book-17-study-habits",
@@ -1255,10 +1262,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Book 13 of 22: Lighter-meals recipe book. Publish 14 Feb 2027, only after Akhil's yes",
-  "details": "From the open-work list (the brain handed it out). Steps: Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Health statements lack required official source citations, violating the task’s source‑naming rule.",
+  "status": "todo",
   "created": "2026-12-26T02:47:29+00:00",
-  "updated": "2026-12-28T00:22:23Z",
+  "updated": "2026-12-28T00:33:43Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
@@ -1269,7 +1276,8 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-book-13-recipes.md"
+  "output": "00-hq/knowledge/OW-book-13-recipes.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-book-21-prompts",

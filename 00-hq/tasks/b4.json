@@ -1298,7 +1298,7 @@
   "owner": "Kalpa",
   "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
   "details": "From the open-work list (the brain handed it out). Steps: One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing.; read: 04-extensions/store/listing.md, 04-extensions/README.md; proof: every claim has its listing line; checked by: mkt-gate; target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: number \"3 spaces\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:47:58+00:00",
   "updated": "2026-12-27T08:53:44Z",
   "kind": "copy",
@@ -1311,7 +1311,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-mkt-pr.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "legal: 1. P0 · L1 · MISSING: email contact · Rule: Identity block needs legal name, city and email. · Fix: Add an email contact line under Address.; 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact a",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-sales-renewals",
@@ -1320,7 +1323,7 @@
   "owner": "Kalpa",
   "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
   "details": "From the open-work list (the brain handed it out). Steps: Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short.; read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md; proof: three texts that match the price list; checked by: sales-deal-desk; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-20b): Draft includes an unverified cancel step and lacks the required three price‑list matching texts.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:32+00:00",
   "updated": "2026-12-27T19:51:55Z",
   "kind": "reasoning",
@@ -1334,7 +1337,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-sales-renewals.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft contains unverified cancel steps and does not fully provide three price‑list‑matching texts as required.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-tab-manager-complaints",
@@ -1343,7 +1349,7 @@
   "owner": "Kalpa",
   "title": "What people complain about in other tab savers, and which of it we already solve",
   "details": "From the open-work list (the brain handed it out). Steps: From the research file only: a table of the 8 most repeated complaints, the source line for each, whether Tab Lifeboat solves it today (yes, partly, no) with the README line that proves it. No guesses.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:47+00:00",
   "updated": "2026-12-27T19:52:43Z",
   "kind": "extract",
@@ -1355,7 +1361,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-tab-manager-complaints.md"
+  "output": "00-hq/knowledge/OW-tab-manager-complaints.md",
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "free editor dropped (qwen/qwen3.8-27b): The draft contains no actual content, only \"UNVERIFIED\" placeholders, making it useless for the task.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-listing-20261228",

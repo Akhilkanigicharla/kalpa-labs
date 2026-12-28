@@ -5425,6 +5425,295 @@
     ]
    },
    "started": "2026-12-28T16:21:21Z"
+  },
+  {
+   "id": "AR052",
+   "agent": "Kalpa",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark any unverified repo claim as UNVERIFIED, ensure responses meet length minimums, rely only on provided files, and strictly follow build-mode constraints."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "K005": [
+     1,
+     false
+    ],
+    "OW-bb-first-day-help": [
+     1,
+     true
+    ],
+    "OW-bb-owner-doubts": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-botbhai": [
+     1,
+     true
+    ],
+    "OW-photo-help-pages": [
+     1,
+     true
+    ],
+    "OW-first-content-qbank": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-kits": [
+     0,
+     false
+    ],
+    "OW-tracker-parent-page": [
+     0,
+     false
+    ],
+    "OW-tlb-help-pages": [
+     3,
+     false
+    ],
+    "OW-first-cs-success": [
+     1,
+     true
+    ],
+    "OW-chats-help-pages": [
+     3,
+     false
+    ],
+    "OW-first-eng-integration": [
+     0,
+     false
+    ],
+    "OW-first-mkt-pr": [
+     0,
+     false
+    ],
+    "OW-first-sales-renewals": [
+     0,
+     true
+    ],
+    "OW-tab-manager-complaints": [
+     0,
+     true
+    ],
+    "OW-book-08-colouring": [
+     2,
+     true
+    ],
+    "OW-book-20-layouts": [
+     2,
+     false
+    ],
+    "OW-book-17-study-habits": [
+     2,
+     true
+    ],
+    "OW-book-13-recipes": [
+     1,
+     false
+    ],
+    "OW-book-21-prompts": [
+     1,
+     true
+    ],
+    "OW-book-19-icons": [
+     0,
+     true
+    ],
+    "OW-ledger-sample-story": [
+     0,
+     false
+    ],
+    "OW-gold-reel-setup-rules": [
+     0,
+     true
+    ],
+    "OW-first-cs-voc": [
+     0,
+     false
+    ],
+    "OW-first-design-ux-research": [
+     0,
+     false
+    ],
+    "OW-first-eng-backend": [
+     0,
+     false
+    ],
+    "OW-first-design-illustrator": [
+     0,
+     false
+    ],
+    "OW-first-eng-performance": [
+     0,
+     false
+    ],
+    "OW-first-eng-accessibility": [
+     0,
+     false
+    ],
+    "OW-first-fin-billing": [
+     0,
+     false
+    ],
+    "OW-first-legal-ip": [
+     0,
+     false
+    ],
+    "OW-first-mkt-email": [
+     0,
+     false
+    ],
+    "OW-first-mkt-social-reddit": [
+     0,
+     false
+    ],
+    "OW-first-mkt-social-youtube": [
+     0,
+     false
+    ],
+    "OW-first-legal-compliance": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-api": [
+     0,
+     false
+    ],
+    "OW-first-qa-e2e": [
+     0,
+     false
+    ],
+    "OW-first-rnd-experiment": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-apps": [
+     0,
+     false
+    ],
+    "OW-first-qa-exploratory": [
+     0,
+     false
+    ],
+    "OW-first-sales-closer": [
+     0,
+     false
+    ],
+    "OW-first-sales-lead-research": [
+     0,
+     false
+    ],
+    "OW-first-sales-partnerships": [
+     0,
+     false
+    ],
+    "OW-first-qa-usability": [
+     0,
+     false
+    ],
+    "OW-qr-help-pages": [
+     0,
+     false
+    ],
+    "K016": [
+     1,
+     false
+    ],
+    "K017": [
+     1,
+     false
+    ],
+    "K018": [
+     0,
+     true
+    ],
+    "K024": [
+     0,
+     true
+    ],
+    "K047": [
+     1,
+     true
+    ],
+    "R-hq-chief-20261208": [
+     0,
+     false
+    ],
+    "OW-first-cs-gate": [
+     0,
+     true
+    ],
+    "OW-first-cs-incident-comms": [
+     1,
+     true
+    ],
+    "OW-first-design-motion": [
+     1,
+     false
+    ],
+    "OW-first-eng-database": [
+     0,
+     false
+    ],
+    "OW-first-eng-ml": [
+     0,
+     false
+    ],
+    "OW-first-eng-sre": [
+     0,
+     false
+    ],
+    "OW-first-exec-chief-of-staff": [
+     0,
+     false
+    ],
+    "OW-first-exec-dri-keeper": [
+     0,
+     false
+    ],
+    "OW-first-fin-tax": [
+     0,
+     false
+    ],
+    "OW-first-mkt-ads": [
+     0,
+     false
+    ],
+    "OW-first-product-gate": [
+     0,
+     false
+    ],
+    "OW-first-reply-set": [
+     0,
+     false
+    ],
+    "OW-first-rnd-idea-generator": [
+     0,
+     false
+    ],
+    "OW-first-sale-gaps": [
+     0,
+     false
+    ],
+    "OW-first-rnd-revenue-modeller": [
+     0,
+     false
+    ],
+    "OW-first-sales-deal-desk": [
+     0,
+     false
+    ],
+    "OW-mapstory-buyer-page": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T16:26:21Z"
   }
  ],
  "log": [
@@ -6194,6 +6483,15 @@
    "agent": "Mantri",
    "line": "Never perform or output a division operation where the denominator is zero; instead, explicitly state \"undefined\" or handle it as an error case.",
    "baseline_rate": 0.5,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T16:26:21Z",
+   "event": "started",
+   "id": "AR052",
+   "agent": "Kalpa",
+   "line": "Mark any unverified repo claim as UNVERIFIED, ensure responses meet length minimums, rely only on provided files, and strictly follow build-mode constraints.",
+   "baseline_rate": 0.6,
    "baseline_n": 10
   }
  ],

@@ -1,5 +1,6 @@
 {
  "calls": {
+  "CLOUDFLARE_API_TOKEN|@cf/zai-org/glm-4.7-flash": 1,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 15,
   "GEMINI_API_KEY|gemma-4-31b-it": 17,
   "GROQ_API_KEY|openai/gpt-oss-120b": 1,
@@ -10,6 +11,11 @@
  "spent": [],
  "spent_models": {},
  "tokens": {
+  "CLOUDFLARE_API_TOKEN|@cf/zai-org/glm-4.7-flash": [
+   8558,
+   4278,
+   0
+  ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [
    7506,
    2914,

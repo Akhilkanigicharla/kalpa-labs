@@ -1111,7 +1111,7 @@
   "role": "product-pm-apps",
   "checker": "product-gate",
   "proof": "one table with an owner on each row",
-  "updated": "2026-12-28T12:53:42Z",
+  "updated": "2026-12-28T13:21:22Z",
   "last_error": "no model answered"
  },
  {

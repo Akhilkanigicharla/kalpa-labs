@@ -1084,7 +1084,7 @@
   "role": "product-pm-api",
   "checker": "product-gate",
   "proof": "a build or drop line with its reason",
-  "updated": "2026-12-28T10:52:22Z",
+  "updated": "2026-12-28T11:21:31Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -1094,7 +1094,8 @@
   "tries": 2,
   "vigil_notes": "FIX:\n- missing the 'Acceptance' section",
   "draft_prev": "**Restate the question:**  \nWould anyone pay for charts as an API, and what is the feasibility, endpoint design, limit, and free tier cost?\n\n---\n\n### 1. Who Would Pay\n- **SaaS platform developers:** Builders of dashboard tools or automated reports who need server-side chart/video generation without managing headless Chrome clusters.\n- **Data journalists & automation bots:** Bots pushing animated bar chart races or charts to social media (Telegram/X).\n\n---\n\n### 2. Standardized Endpoint Design\n- **Endpoint:** `POST https://api.kalpalabs.com/v1/charts/render`\n- **Headers:** `Authorization: Bearer <API_KEY>`, `Content-Type: application/json`\n- **Request Body Example:**\n  ```json\n  {\n    \"chart_type\": \"bar_race\",\n    \"data\": [\n      {\"year\": 2020, \"label\": \"India\", \"value\": 100},\n      {\"year\": 2021, \"label\": \"India\", \"value\": 150}\n    ],\n    \"format\": \"webm\",\n    \"theme\": \"light\"\n  }\n  ```\n- **Error Codes:**\n  - `400 Bad Request` – Invalid payload schema or unsupported format.\n  - `401 Unauthorized` – Missing or invalid API key.\n  - `429 Too Many Requests` – Rate limit exceeded.\n  - `500 Internal Server Error` – Rendering engine execution error.\n\n---\n\n### 3. Rate Limits & Free Tier Cost Analysis\n\n#### Data from Repository Files:\n- **`00-hq/CLOUDFLARE.md`:** Cloudflare Workers AI free tier provides **10,000 neurons per day**.\n- **`08-microapps/chart-story/README.md`:** Chart Story web app uses client-side browser logic (`WebCodecs`/`MediaRecorder`). The Claude skill uses Python + Pillow.\n\n#### Arithmetic & Cost Breakdown:\n- **Cloudflare Workers Execution (Free Tier):** 100,000 CPU requests/day free.\n- **Compute cost per render:** Zero direct AI token cost if using JS canvas workers or Python scripts. Cost per call on free tier = **₹0.00** up to 100,000 calls/day.\n- **Storage Cost (R2):** R2 is not enabled (`00-hq/CLOUDFLARE.md`), so output is returned as Base64 or via KV (1,000 free writes/day).\n- **Proposed Pricing:** API subscriptions are not live; status is **opens soon** per `COMPANY FACTS`.\n\n---\n\n### 4. Acceptance\n- [ ] Endpoint `POST /v1/charts/render` validates request schema and returns a valid image/video stream or Base64 buffer.\n- [ ] Rate-limiter restricts free tier to 100 calls/day per IP using Workers KV.\n- [ ] Error responses return structured JSON: `{ \"error\": { \"code\": 429, \"message\": \"Rate limit exceeded\" } }`.\n- [ ] No repository secrets, private tokens, or founder addresses are exposed in response headers.\n\n---\n\n### 5. Recommendation\n\n**DROP**\n\n**Reason:**  \n1. **Infrastructure Gap:** Rendering dynamic chart videos server-side requires dedicated compute (Puppeteer/FFmpeg), which exceeds lightweight Cloudflare Workers capabilities.\n2. **Product Focus:** Per `COMPANY FACTS`, Chart Story skills are already on sale (₹299 individually / ₹499 bundle) for users with a paid Claude plan. These are high-margin, low-maintenance products.\n3. **Demand:** There is no proven paid developer demand for a standalone API compared to the existing consumer skill market.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-product-pm-apps",

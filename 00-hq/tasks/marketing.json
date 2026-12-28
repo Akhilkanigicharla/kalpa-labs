@@ -8450,7 +8450,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "seo",
@@ -8469,8 +8469,17 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-28T06:55:12Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T07:24:45Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-seo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-seo-r3.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-outreach-r3",
@@ -8496,7 +8505,9 @@
    "04-extensions/store/listing.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md"
-  ]
+  ],
+  "updated": "2026-12-28T07:27:30Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-backcheck-r3",

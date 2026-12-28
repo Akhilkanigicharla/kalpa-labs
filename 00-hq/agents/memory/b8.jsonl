@@ -62,3 +62,5 @@
 {"at": "2026-12-28T01:24Z", "task": "W-first-legal-ip", "lesson": "Vigil asked: line 27: the quoted words \"World Bank ‘Fair Use’ policy – permits non‑commerc\" are not in the file reviewed; copy them exactly or drop the finding; end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"}
 {"at": "2026-12-28T02:22Z", "task": "W-first-eng-backend", "lesson": "Vigil asked: no code: put the change in a fenced code block or a diff"}
 {"at": "2026-12-28T08:28Z", "task": "W-first-mkt-email", "lesson": "Editor rejected 'Email and lifecycle marketer (Marketing): The three emails a buyer should get after paying': legal: 1. P0 · L4 · \"You have a 7-day window from the day you paid for a full refund if it doesn't work as described.\" · Rule: Conditions and timeline for refunds must be clear; no discretion allowed. · Fix: State clearly that the 7-day refund is"}
+{"at": "2026-12-28T09:51Z", "task": "W-first-qa-e2e", "lesson": "Vigil asked: no code: put the change in a fenced code block or a diff"}
+{"at": "2026-12-28T09:52Z", "task": "W-first-product-pm-api", "lesson": "Vigil asked: missing the 'Acceptance' section"}

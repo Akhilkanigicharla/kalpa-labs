@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-28T10:27:06Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-28T10:53:49Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -22,8 +22,8 @@ _Updated 2026-12-28T10:27:06Z. Stars from reviewer scores, real outcomes and Sir
 | 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 27 (15) | keep |
 | 17 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 36 (14) | keep |
-| 20 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 | 16 (7) | keep |
+| 19 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 | 18 (9) | keep |
+| 20 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 36 (14) | keep |
 | 21 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 17 (7) | keep |
 | 22 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
 | 23 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (5) | keep |

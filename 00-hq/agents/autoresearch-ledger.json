@@ -4429,6 +4429,39 @@
     ]
    },
    "started": "2026-12-28T09:55:02Z"
+  },
+  {
+   "id": "AR048",
+   "agent": "Niti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never invent quotes or text; every single quoted snippet must be copied verbatim from the actual file reviewed, or the finding must be dropped entirely."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 10,
+    "passes": 2
+   },
+   "snapshot": {
+    "R-legal-pages-terms-20261217": [
+     2,
+     true
+    ],
+    "R-legal-pages-privacy-20261221": [
+     3,
+     false
+    ],
+    "R-legal-pages-terms-20261224": [
+     3,
+     false
+    ],
+    "R-legal-pages-privacy-20261228": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-28T10:53:47Z"
   }
  ],
  "log": [
@@ -5162,6 +5195,15 @@
    "agent": "Guard",
    "line": "Strictly verify every claim against the provided source files before writing; never invent missing items, headers, or tests, and accurately handle truncated source text without hallucinating.",
    "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T10:53:47Z",
+   "event": "started",
+   "id": "AR048",
+   "agent": "Niti",
+   "line": "Never invent quotes or text; every single quoted snippet must be copied verbatim from the actual file reviewed, or the finding must be dropped entirely.",
+   "baseline_rate": 0.2,
    "baseline_n": 10
   }
  ],

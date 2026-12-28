@@ -22,3 +22,4 @@ run_at_ist,asof,track,mode,strategy,symbol,side,qty,value_pct_capital,fee_inr,td
 2026-12-23T09:15:00+05:30,2026-12-22,A,paper,tsmom,NIFTYBEES,buy,1,5.81,0.35,0.0,filled,,1.0,4954.08,5017.28,-1.26
 2026-12-24T09:15:00+05:30,2026-12-23,A,paper,tsmom,NIFTYBEES,hold,0,0.0,0.0,0.0,no_change,,1.0,4953.14,5016.34,-1.26
 2026-12-25T09:15:00+05:30,2026-12-24,A,paper,tsmom,NIFTYBEES,hold,0,0.0,0.0,0.0,no_change,,1.0,4928.28,4991.49,-1.26
+2026-12-29T09:15:00+05:30,2026-12-28,A,paper,tsmom,NIFTYBEES,hold,0,0.0,0.0,0.0,no_change,,1.0,4933.81,4996.99,-1.26

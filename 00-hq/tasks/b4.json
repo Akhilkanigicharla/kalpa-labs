@@ -1325,12 +1325,12 @@
   "owner": "Kalpa",
   "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
   "details": "From the open-work list (the brain handed it out). Steps: One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing.; read: 04-extensions/store/listing.md, 04-extensions/README.md; proof: every claim has its listing line; checked by: mkt-gate; target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: number \"3 spaces\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet); number \"12 spaces\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T02:47:13+00:00",
-  "updated": "2026-12-28T04:51:30Z",
+  "updated": "2026-12-28T05:22:36Z",
   "kind": "copy",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -1338,8 +1338,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-mkt-pr.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "OW-first-sales-renewals",
@@ -1350,7 +1349,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short.; read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md; proof: three texts that match the price list; checked by: sales-deal-desk; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-28T02:47:24+00:00",
-  "updated": "2026-12-28T03:25:50Z",
+  "updated": "2026-12-28T05:24:58Z",
   "last_error": "no model answered"
  },
  {

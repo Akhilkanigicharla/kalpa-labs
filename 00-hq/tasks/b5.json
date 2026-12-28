@@ -1185,7 +1185,7 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
@@ -1193,8 +1193,17 @@
   "created": "2026-12-26T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-28T07:22:35Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T07:53:16Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261226.md"
  },
  {
   "id": "OW-book-08-colouring",
@@ -1369,7 +1378,9 @@
   ],
   "created": "2026-12-28T00:00:00Z",
   "recurring": "post",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T07:54:01Z",
+  "last_error": "no model answered"
  },
  {
   "id": "CEO-b5-20261228-1",

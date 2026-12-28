@@ -8237,8 +8237,18 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
   "status": "todo",
   "created": "2026-12-27T02:48:38+00:00",
-  "updated": "2026-12-28T20:56:06Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T21:24:41Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "role": "exec-ceo",
+  "lint_last": [
+   "too thin: 62 words, at least 80 needed"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- too thin: 62 words, at least 80 needed",
+  "draft_prev": "What you get\nThe Map Story skill. A paid Claude plan with code execution turned on is required.\n\nWho it is for\nUNKNOWN\n\nThree real uses\n1. UNKNOWN\n2. UNKNOWN\n3. UNKNOWN\n\nWhat it cannot do\nUNKNOWN\n\nWhat happens after paying\nUNKNOWN\n\nPayment\nThe price is ₹299 for India. Use Razorpay UPI or card.\nPay in India: kalpalabs.dpdns.org/map-story\nOutside India: opens soon",
+  "best_rank": -1
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-copy-r3",
@@ -8547,7 +8557,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): Tab Lifeboat & Pro - Chrome extension that saves every tab and tab group with automatic crash-proof snapshots. Free forever, with Pro ($4/mo, $19/yr, $36 lifetime) via Dodo Payments or Razorpay. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "backcheck",
@@ -8561,7 +8571,18 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-copy-r3.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-telugu-r3.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-hindi-r3.md"
-  ]
+  ],
+  "updated": "2026-12-28T21:28:32Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-backcheck-r3.md"
  },
  {
   "id": "M-tips-b8-2026w52-backcheck-r3",

@@ -5259,6 +5259,22 @@
    "rice": 0.0,
    "id": "IDEA0328",
    "at": "2026-12-28T11:58:31Z"
+  },
+  {
+   "title": "Compliance-Ready Exam Kit Security Badge",
+   "kind": "kit",
+   "why": "The 'Security compliance' role has 3 tasks with 1 good result (3.5 stars), suggesting some capability but inconsistent execution. Integrating a 'Security Verified' badge into exam kits, backed by automated compliance checks, differentiates Kalpa's products from competitors, increases trust for enterprise buyers, and justifies a premium price point, directly increasing revenue per kit sold.",
+   "by": "sec-appsec",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0329",
+   "at": "2026-12-28T14:25:08Z"
   }
  ]
 }

@@ -847,5 +847,25 @@
   ],
   "tries": 3,
   "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0"
+ },
+ {
+  "id": "R-advisory-rivals-lifeboat-20261229",
+  "world": "advisory",
+  "priority": "P2",
+  "owner": "Spardha",
+  "title": "Competitor read-out: Tab Lifeboat (Tuesday)",
+  "details": "Follow your SOP for Tab Lifeboat. Date every fact with its file's date; data older than 60 days is a gap.",
+  "status": "todo",
+  "read": [
+   "04-extensions/research/v2-competitors-2026-12-12.md",
+   "04-extensions/research/competitor-teardown-2026-12-04.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "rivals-lifeboat",
+  "playbook": "competitor-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-28T18:56:01Z",
+  "last_error": "no model answered"
  }
 ]

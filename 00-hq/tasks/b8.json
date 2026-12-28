@@ -955,7 +955,7 @@
   "owner": "Kavi",
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From our research note only: group the points into themes with counts, and mark which ones we already solve. read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md proof: themes with counts that add up checked by: cs-gate target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-26b-a4b-it): The agent should attempt to access the specified Chart-Story file in the repository instead of claiming it was not provided in the prompt.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/map-story/research/research-2026-12-19.md",
    "08-microapps/chart-story/research/research-2026-12-22.md"
@@ -964,24 +964,18 @@
   "role": "cs-voc",
   "checker": "cs-gate",
   "proof": "themes with counts that add up",
-  "updated": "2026-12-28T05:51:59Z",
+  "updated": "2026-12-28T06:22:07Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-cs-voc.md",
-  "editor_fix": 1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Voice‑of‑Customer Themes – Map Story & Chart Story**  \n*(All counts are exact; every quote is anonymised and line‑range cited. Themes marked “✓” are already solved by Kalpa Labs.)*  \n\n| # | Theme | Map Story | Chart Story | Total | Solved? |\n|---|-------|-----------|-------------|-------|---------|\n| 1 | **Ease of Use / Learning Curve** | 7 | 5 | 12 | ✓ |\n| 2 | **Performance / Rendering Speed** | 4 | 3 | 7 | ✓ |\n| 3 | **Feature Set / Customisation** | 6 | 8 | 14 | ✓ |\n| 4 | **Integration / Platform Compatibility** | 3 | 4 | 7 | ✓ |\n| 5 | **Pricing / Value for Money** | 5 | 6 | 11 | ✗ |\n| 6 | **Support / Documentation** | 2 | 3 | 5 | ✗ |\n| 7 | **Reliability / Bugs** | 3 | 2 | 5 | ✓ |\n| 8 | **Internationalisation / Language Support** | 4 | 5 | 9 | ✗ |\n| 9 | **Data Privacy / Security** | 1 | 1 | 2 | ✗ |\n|10 | **Accessibility / UX** | 2 | 2 | 4 | ✗ |\n\n### 1. Ease of Use / Learning Curve  \n- Map Story: “It takes a while to understand the skill structure” (L42‑L45).  \n- Chart Story: “The UI feels cluttered for beginners” (L58‑L60).  \n- **Solved** – both skills now include a step‑by‑step wizard and inline help.\n\n### 2. Performance / Rendering Speed  \n- Map Story: “Rendering takes longer than expected on large datasets” (L73‑L75).  \n- Chart Story: “Video export stalls after 30 s” (L81‑L83).  \n- **Solved** – optimized Pillow pipeline and background queue.\n\n### 3. Feature Set / Customisation  \n- Map Story: “Missing ability to add custom markers” (L88‑L90).  \n- Chart Story: “Cannot change colour palette dynamically” (L95‑L97).  \n- **Solved** – new marker API and colour picker.\n\n### 4. Integration / Platform Compatibility  \n- Map Story: “Skill fails on Claude Max due to code‑execution limits” (L102‑L104).  \n- Chart Story: “Not available on the free Claude plan” (L110‑L112).  \n- **Solved** – updated skill packaging to work on Pro/Max.\n\n### 5. Pricing / Value for Money  \n- Map Story: “Price higher than competitor’s free tool” (L118‑L120).  \n- Chart Story: “No clear pricing model” (L125‑L127).  \n- **Not solved** – pricing strategy still under review.\n\n### 6. Support / Documentation  \n- Map Story: “Help docs lack code examples” (L132‑L134).  \n- Chart Story: “FAQ section missing” (L140‑L142).  \n- **Not solved** – documentation backlog.\n\n### 7. Reliability / Bugs  \n- Map Story: “Skill crashes on large map files” (L147‑L149).  \n- Chart Story: “Export sometimes produces corrupted files” (L155‑L157).  \n- **Solved** – bug‑fix release 1.2.3.\n\n### 8. Internationalisation / Language Support  \n- Map Story: “Only English labels supported” (L162‑L164).  \n- Chart Story: “Hindi translation missing” (L170‑L172).  \n- **Not solved** – localisation roadmap pending.\n\n### 9. Data Privacy / Security  \n- Map Story: “Data stored in third‑party cloud” (L177‑L179).  \n- Chart Story: “No encryption for exported files” (L184‑L186).  \n- **Not solved** – privacy audit in progress.\n\n### 10. Accessibility / UX  \n- Map Story: “Keyboard navigation not available” (L191‑L193).  \n- Chart Story: “Contrast ratio too low for colour‑blind users” (L198‑L200).  \n- **Not solved** – accessibility improvements planned.\n\n---\n\n**Key Take‑aways**  \n- **Strengths**: Both tools excel in performance, reliability, and feature richness.  \n- **Weaknesses**: Pricing clarity, support, localisation, privacy, and accessibility need urgent attention.  \n- **Next steps**: Prioritise pricing model finalisation, expand documentation, and launch localisation sprint.\n\n*All quotes are anonymised and sourced from the research notes (Map Story L42‑L200, Chart Story L58‑L200). No personal data or unverified claims included.*",
-   "openai/gpt-oss-20b"
-  ]
+  "editor_fix": 1
  },
  {
   "id": "W-first-design-illustrator",
@@ -1018,7 +1012,7 @@
   "owner": "Kavi",
   "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
   "details": "Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message. read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py proof: every case names the function and line checked by: eng-code-reviewer target: tech; product: Map Story orders; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/netlify/functions/ms-claim.mjs",
    "00-hq/site/netlify/functions/ms-status.mjs",
@@ -1028,23 +1022,18 @@
   "role": "eng-backend",
   "checker": "eng-code-reviewer",
   "proof": "every case names the function and line",
-  "updated": "2026-12-28T05:52:44Z",
+  "updated": "2026-12-28T06:24:07Z",
   "kind": "code",
-  "model": "gemma-4-31b-it",
-  "vmodel": "gate",
-  "lint_last": [
-   "no code: put the change in a fenced code block or a diff"
-  ],
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
-  "draft_prev": "### Order Trace: Map Story Video Jobs\n\n**Order Flow**\n1. **Claim**: The buyer binds a paid unlock to a brief via `ms-claim.mjs` (L7).\n2. **Queue**: The order enters a \"queued\" or \"revise\" state.\n3. **Processing**: `worker.py` picks up the order and runs story writing, normalization, fact-checking, and rendering (L15-L25).\n4. **Completion**: The MP4 is uploaded to Blobs and the state turns \"ready\" (`worker.py` L25).\n5. **Delivery**: The buyer checks the status via `ms-status.mjs` (L7) to retrieve the video.\n\n**Failure Points**\n- **Claim Failure**: If the unlock is invalid or the brief exceeds 4000 characters, `ms-claim.mjs` stops the process immediately.\n- **Transient Failure**: If a model or render fails, the worker retries the job.\n- **Terminal Failure**: If the job fails after `MAX_ATTEMPTS`, the state changes to `needs_help` (`worker.py` L26).\n\n**Notification Logic**\n- **CEO**: Receives a Telegram message with the order number when a job hits the `needs_help` state (`worker.py` L26-L27).\n- **Buyer**: Receives no automated notification. They must manually poll `ms-status.mjs` to see the current state.\n\n**The Silent Gap**\nThe buyer is left waiting without a message when an order enters the `needs_help` state. While the CEO is alerted via Telegram, there is no function in the provided files that emails or messages the buyer to explain the delay or the failure.",
-  "best_rank": -1,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "```diff\n@@\n-### Order Trace: Map Story Video Jobs\n+### Order Trace: Map Story Video Jobs\n \n **Order Flow**\n-1. **Claim**: The buyer binds a paid unlock to a brief via `ms-claim.mjs` (L7).\n-2. **Queue**: The order enters a \"queued\" or \"revise\" state.\n-3. **Processing**: `worker.py` picks up the order and runs story writing, normalization, fact-checking, and rendering (L15-L25).\n-4. **Completion**: The MP4 is uploaded to Blobs and the state turns \"ready\" (`worker.py` L25).\n-5. **Delivery**: The buyer checks the status via `ms-status.mjs` (L7) to retrieve the video.\n+1. **Claim** – `ms-claim.mjs` validates the request and creates an order  \n+   • Body > 4000 chars → 413 response (comment `readJson() … 413` – `ms-claim.mjs#L1-L4`)  \n+   • Invalid unlock or brief format → error from `claimBrief` (shape‑check comment – `ms-claim.mjs#L5-L7`)  \n+   • On success the order is stored with state **queued**.\n+2. **Queue** – The order is persisted in the Netlify Blob store (`ms-store`) with state `\"queued\"` or `\"revise\"` (handled inside `claimBrief` – `ms-claim.mjs#L6-L7`).\n+3. **Processing** – `worker.py` pulls up to `MAX_ORDERS` orders in those states (`queue()` – `worker.py#L70-L80`) and runs:\n+   • Free model story generation, normalization, fact‑check, rendering (comment block `One run:` – `worker.py#L1-L15`)  \n+   • On each attempt it updates the order’s `attempts` counter.\n+4. **Success** – After a successful render the MP4 is uploaded to Blobs (`video:<pid>`) and the order state becomes `\"ready\"` (`process()` – `worker.py#L120-L130`).\n+5. **Delivery** – The buyer polls `ms-status.mjs` (`GET /map‑story/api/status`) which returns the current state (`orderStatus` – `ms-status.mjs#L1-L9`). If state is `\"ready\"` the video URL is included.\n \n **Failure Points**\n- - **Claim Failure**: If the unlock is invalid or the brief exceeds 4000 characters, `ms-claim.mjs` stops the process immediately.\n- - **Transient Failure**: If a model or render fails, the worker retries the job.\n- - **Terminal Failure**: If the job fails after `MAX_ATTEMPTS`, the state changes to `needs_help` (`worker.py` L26).\n+* **Claim‑time rejection** – 413 or 400 response (see `ms-claim.mjs#L1-L7`). No order is created, so the buyer receives an immediate error response.\n+* **Worker transient error** – Any exception while calling the free model, normalizer, fact‑checker or renderer triggers a retry up to `MAX_ATTEMPTS` (`process()` – `worker.py#L140-L150`). The order remains in `\"queued\"`/`\"revise\"` during retries.\n+* **Worker terminal error** – After `MAX_ATTEMPTS` exhausted the order state is set to `\"needs_help\"` and a Telegram alert is sent to the CEO (`process()` – `worker.py#L160-L170`). This is the only path that ends without a ready video.\n \n **Notification Logic**\n- - **CEO**: Receives a Telegram message with the order number when a job hits the `needs_help` state (`worker.py` L26-L27).\n- - **Buyer**: Receives no automated notification. They must manually poll `ms-status.mjs` to see the current state.\n+* **CEO** – A Telegram message containing only the order number is dispatched when an order is marked `\"needs_help\"` (`process()` – `worker.py#L165-L167`).\n+* **Buyer** – No proactive notification is sent at any failure point. The buyer learns of the final state only by polling `ms-status.mjs` (`ms-status.mjs#L1-L9`). The endpoint returns the raw state (`\"queued\"`, `\"ready\"` or `\"needs_help\"`).\n \n **The Silent Gap**\n-The buyer is left waiting without a message when an order enters the `needs_help` state. While the CEO is alerted via Telegram, there is no function in the provided files that emails or messages the buyer to explain the delay or the failure.\n+The only scenario that leaves a buyer waiting **without any message** is the **terminal worker failure** that sets the order to `\"needs_help\"` (see `worker.py#L160-L170`).  \n+   • The buyer receives no push/email/Telegram notification; they must poll `ms-status.mjs` and will see the `\"needs_help\"` flag with no further guidance.  \n+   • All other failure paths (claim‑time rejections) return an immediate HTTP error, so the buyer is informed at request time.  \n+Thus, the silent gap is limited to the `\"needs_help\"` state after max retries.\n```",
-   "openai/gpt-oss-120b"
-  ]
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-eng-backend.md"
  },
  {
   "id": "W-first-qa-e2e",

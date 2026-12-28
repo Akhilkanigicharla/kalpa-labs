@@ -1240,10 +1240,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Book 17 of 22: Study habits book. Publish 28 Feb 2027, only after Akhil's yes",
-  "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): Each chapter contains only 5 headings instead of the required 6.",
+  "status": "todo",
   "created": "2026-12-26T02:47:26+00:00",
-  "updated": "2026-12-28T01:24:31Z",
+  "updated": "2026-12-28T04:54:24Z",
   "kind": "reasoning",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
@@ -1255,7 +1255,8 @@
    "rules": 4
   },
   "tries": 2,
-  "output": "00-hq/knowledge/OW-book-17-study-habits.md"
+  "output": "00-hq/knowledge/OW-book-17-study-habits.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-book-13-recipes",
@@ -1264,7 +1265,7 @@
   "owner": "Kalpa",
   "title": "Book 13 of 22: Lighter-meals recipe book. Publish 14 Feb 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Health statements lack required official source citations, violating the task’s source‑naming rule.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-26T02:47:29+00:00",
   "updated": "2026-12-28T02:22:52Z",
   "kind": "reasoning",
@@ -1279,7 +1280,10 @@
   },
   "output": "00-hq/knowledge/OW-book-13-recipes.md",
   "editor_fix": 1,
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-28T04:54:24Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains unverified health statements and dates, violating the source‑naming rule.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-book-21-prompts",
@@ -1288,7 +1292,7 @@
   "owner": "Kalpa",
   "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-26T02:47:31+00:00",
   "updated": "2026-12-28T03:21:52Z",
   "kind": "reasoning",
@@ -1302,7 +1306,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-book-21-prompts.md"
+  "output": "00-hq/knowledge/OW-book-21-prompts.md",
+  "reviewed": "2026-12-28T04:54:24Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides a clear, internally focused plan with sample content and proper caveats, containing no invented data or unsafe information.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-book-19-icons",

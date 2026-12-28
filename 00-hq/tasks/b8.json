@@ -1111,7 +1111,7 @@
   "role": "product-pm-apps",
   "checker": "product-gate",
   "proof": "one table with an owner on each row",
-  "updated": "2026-12-28T15:22:51Z",
+  "updated": "2026-12-28T15:52:00Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -1121,7 +1121,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- missing the 'Acceptance' section",
   "draft_prev": "| Status | Requirement | Owner |\n| :--- | :--- | :--- |\n| Built | Worker, D1 redirects, Owner dashboard, Re-scan tool, Runbooks | Dev |\n| Tested | 58 D1 tests, 390px browser tests, CI pipeline | Dev |\n| Decided | Prices: ₹199/30 days, ₹1,499/year ($5/$39 abroad) | Akhil |\n| Sir's Action | Short domain, D1 database, Secrets, Deploy command | Akhil |\n| Sir's Action | Hosting `dynamic.html` at `/qr/`, Phishing.Database confirmation | Akhil |",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-eng-accessibility",

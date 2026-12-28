@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### R-legal-pages-privacy-20261228 · Privacy notice and site footer vs company facts (Monday)
+_2026-12-28T00:56:17Z · `00-hq/knowledge/R-legal-pages-privacy-20261228.md`_
+- 1. **P0 · L1** · “© 2026 Kalpa Labs · Hyderabad ·” · Rule: footer must display **legal name, city, email** (§1) · Fix: replace footer text with
+- 2. **P0 · L2** · *Missing grievance‑officer line in footer* · Rule: site‑wide grievance officer name + contact (email/phone) required (§1, 3) · Fix: add to footer
+- 3. **P1 · L27** · “your tick on the consent box” · Rule: marketing opt‑in and WhatsApp opt‑in must be **separate** and never pre‑ticked (§3, 8; also L6) · Fix: add two unchecked boxes after the contact‑form consent, e.g.
+
 ### L-OW-first-mkt-pr · Legal check of OW-first-mkt-pr (b4): PR and communications (Marketing): A launch note for 
 _2026-12-28T00:33:13Z · `00-hq/knowledge/L-OW-first-mkt-pr.md`_
 - 1. P0 · L1 · MISSING: email contact · Rule: Identity block needs legal name, city and email. · Fix: Add an email contact line under Address.
@@ -159,7 +165,3 @@ _2026-12-22T21:59:51Z · `00-hq/knowledge/L-CEO-b5-20261222-3.md`_
 ### L-R-b1-outreach-20261221 · Legal check of R-b1-outreach-20261221 (b1): Outreach drafts for BotBhai (first-10-customer
 _2026-12-22T01:51:13Z · `00-hq/knowledge/L-R-b1-outreach-20261221.md`_
 - 1. P0 · L7 · "Pilot ends soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Your 14-day pilot ends on [specific date]"
-
-### L-R-b1-post-20261221 · Legal check of R-b1-post-20261221 (b1): One social post draft for BotBhai (gyms, salons or
-_2026-12-22T01:23:03Z · `00-hq/knowledge/L-R-b1-post-20261221.md`_
-- 1. P0 · L7 · "14-day free pilot opens soon" · Rule: Urgency claims must be true and dated · Fix: Add a launch date or "from [date]" after "opens soon"

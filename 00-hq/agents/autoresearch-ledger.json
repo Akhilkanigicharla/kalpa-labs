@@ -5714,6 +5714,307 @@
     ]
    },
    "started": "2026-12-28T16:26:21Z"
+  },
+  {
+   "id": "AR053",
+   "agent": "Vidhi",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always include complete legal identity, grievance officer details, refund terms, dated launch claims, explicit separate consent mechanisms, and full privacy notice details whenever collecting data or making offers."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "L-R-b4-outreach-20261213": [
+     2,
+     true
+    ],
+    "L-R-b8-faq-20261213": [
+     3,
+     false
+    ],
+    "L-R-b5-post-20261213": [
+     1,
+     true
+    ],
+    "L-R-b1-post-20261213": [
+     1,
+     true
+    ],
+    "L-R-b2-store-copy-20261212": [
+     1,
+     true
+    ],
+    "L-R-b5-post-20261212": [
+     1,
+     true
+    ],
+    "L-R-b4-faq-20261212": [
+     2,
+     true
+    ],
+    "L-R-hq-youtube-20261217": [
+     0,
+     true
+    ],
+    "L-R-b8-seo-20261217": [
+     0,
+     true
+    ],
+    "L-R-b1-post-20261217": [
+     3,
+     false
+    ],
+    "L-R-b6-insight-20261218": [
+     0,
+     true
+    ],
+    "L-R-b5-seo-20261218": [
+     1,
+     true
+    ],
+    "L-M-tips-b3-2026w51-pack-r1": [
+     0,
+     true
+    ],
+    "L-M-tips-b3-2026w51b-pack-r1": [
+     3,
+     false
+    ],
+    "L-M-tips-b3-2026w51b-backcheck": [
+     1,
+     true
+    ],
+    "L-M-tips-b3-2026w51b-hindi": [
+     3,
+     false
+    ],
+    "L-M-tips-b3-2026w51-pack-r2": [
+     1,
+     true
+    ],
+    "L-M-b3-tracker-2026w51-pack-r1": [
+     1,
+     true
+    ],
+    "L-M-tips-b3-2026w51b-pack-r3": [
+     1,
+     true
+    ],
+    "L-M-b3-tracker-2026w51-pack-r3": [
+     3,
+     false
+    ],
+    "L-R-b2-store-copy-20261219": [
+     3,
+     false
+    ],
+    "L-R-b3-tip-20261219": [
+     3,
+     false
+    ],
+    "L-R-b4-faq-20261219": [
+     0,
+     true
+    ],
+    "L-R-b5-post-20261219": [
+     0,
+     true
+    ],
+    "L-M-b3-tracker-2026w51-pack-r3-retry": [
+     3,
+     false
+    ],
+    "L-M-b8-map-story-launch-pack-r2": [
+     1,
+     true
+    ],
+    "L-R-b4-outreach-20261220": [
+     3,
+     false
+    ],
+    "L-R-b8-faq-20261220": [
+     0,
+     true
+    ],
+    "L-R-b3-tip-20261220": [
+     1,
+     true
+    ],
+    "L-R-b1-post-20261220": [
+     0,
+     true
+    ],
+    "L-M-b3-tracker-2026w51-pack-r4": [
+     1,
+     true
+    ],
+    "L-M-b8-map-story-launch-pack-r3": [
+     1,
+     true
+    ],
+    "L-CEO-b1-20261221-1": [
+     3,
+     false
+    ],
+    "L-CEO-b3-20261221-2": [
+     3,
+     false
+    ],
+    "L-R-b1-post-20261221": [
+     0,
+     true
+    ],
+    "L-R-b1-outreach-20261221": [
+     0,
+     true
+    ],
+    "L-M-tips-b8-2026w52-pack-r2": [
+     3,
+     false
+    ],
+    "L-M-b8-pinveil-launch-pack-r2": [
+     0,
+     true
+    ],
+    "L-CEO-b5-20261222-3": [
+     0,
+     true
+    ],
+    "L-R-b1-objections-20261222": [
+     3,
+     false
+    ],
+    "L-R-b1-post-20261222": [
+     1,
+     true
+    ],
+    "L-R-b5-post-20261222": [
+     2,
+     true
+    ],
+    "L-M-tips-b8-2026w52-pack-r2-retry": [
+     1,
+     true
+    ],
+    "L-M-tips-b3-2026w51b-pack-r4": [
+     2,
+     true
+    ],
+    "L-CEO-b2-20261223-2": [
+     3,
+     false
+    ],
+    "L-R-b4-seo-20261223": [
+     1,
+     true
+    ],
+    "L-R-b5-post-20261223": [
+     0,
+     true
+    ],
+    "L-R-b3-tip-20261223": [
+     1,
+     true
+    ],
+    "L-M-b8-pinveil-launch-pack-r3": [
+     0,
+     true
+    ],
+    "L-R-b3-tip-20261224": [
+     2,
+     true
+    ],
+    "L-R-b5-post-20261224": [
+     1,
+     true
+    ],
+    "L-R-b3-faq-20261223": [
+     1,
+     true
+    ],
+    "L-R-hq-youtube-20261224": [
+     0,
+     true
+    ],
+    "L-W-first-reply-set": [
+     0,
+     true
+    ],
+    "L-W-tracker-parent-page": [
+     0,
+     true
+    ],
+    "L-R-b1-post-20261225": [
+     1,
+     true
+    ],
+    "L-R-b8-seo-20261224": [
+     0,
+     true
+    ],
+    "L-R-b4-outreach-20261227": [
+     1,
+     true
+    ],
+    "L-W-first-rnd-experiment": [
+     0,
+     true
+    ],
+    "L-R-b4-store-listing-20261226": [
+     0,
+     true
+    ],
+    "L-R-b4-faq-20261226": [
+     2,
+     true
+    ],
+    "L-M-b4-tab-lifeboat-2026w52-pack-r2": [
+     2,
+     true
+    ],
+    "L-OW-first-mkt-pr": [
+     0,
+     true
+    ],
+    "L-W-first-design-motion": [
+     1,
+     true
+    ],
+    "L-W-mapstory-buyer-page": [
+     0,
+     true
+    ],
+    "L-W-first-mkt-email": [
+     1,
+     true
+    ],
+    "M-tips-b3-2026w51-stopped": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-stopped": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-stopped": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-cleared": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-stopped": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-28T16:53:00Z"
   }
  ],
  "log": [
@@ -6491,6 +6792,15 @@
    "id": "AR052",
    "agent": "Kalpa",
    "line": "Mark any unverified repo claim as UNVERIFIED, ensure responses meet length minimums, rely only on provided files, and strictly follow build-mode constraints.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T16:53:00Z",
+   "event": "started",
+   "id": "AR053",
+   "agent": "Vidhi",
+   "line": "Always include complete legal identity, grievance officer details, refund terms, dated launch claims, explicit separate consent mechanisms, and full privacy notice details whenever collecting data or making offers.",
    "baseline_rate": 0.6,
    "baseline_n": 10
   }

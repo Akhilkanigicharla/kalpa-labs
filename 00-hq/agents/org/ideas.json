@@ -5291,6 +5291,22 @@
    "rice": 0.0,
    "id": "IDEA0330",
    "at": "2026-12-28T16:21:23Z"
+  },
+  {
+   "title": "Security Compliance Checklist Kit for Extensions",
+   "kind": "kit",
+   "why": "With 'Security compliance' showing only 1 good task out of 3, there is a demand for standardized compliance checks. A sellable 'Compliance Kit' (checklists + automated scripts) for browser extensions and small apps helps clients pass store reviews and enterprise security checks, directly supporting the 'more professional' goal.",
+   "by": "sec-appsec",
+   "reach": 200.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0331",
+   "at": "2026-12-28T16:53:02Z"
   }
  ]
 }

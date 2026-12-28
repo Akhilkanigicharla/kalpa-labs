@@ -3206,7 +3206,7 @@
   "owner": "Kavi",
   "title": "LLM and ML engineer (Engineering): Why so many agent drafts are sent back",
   "details": "Read this week's judge notes and count the reasons. Name the one change to instructions that would save most. read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200 proof: counts by reason that add up checked by: eng-code-reviewer target: tech; product: Agents; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/README.md#L1-L80",
    "00-hq/tasks/marketing.json#L1-L200"
@@ -3215,8 +3215,17 @@
   "role": "eng-ml",
   "checker": "eng-code-reviewer",
   "proof": "counts by reason that add up",
-  "updated": "2026-12-28T04:52:31Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T05:24:11Z",
+  "kind": "code",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-eng-ml.md"
  },
  {
   "id": "W-first-eng-sre",
@@ -3233,7 +3242,9 @@
   "created": "2026-12-25T13:10:28+00:00",
   "role": "eng-sre",
   "checker": "eng-code-reviewer",
-  "proof": "a list of unwatched jobs by name"
+  "proof": "a list of unwatched jobs by name",
+  "updated": "2026-12-28T05:24:57Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-HYGIENE-TMP-TRIP-MEDIA",

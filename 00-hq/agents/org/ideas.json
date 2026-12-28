@@ -4827,6 +4827,38 @@
    "rice": 0.0,
    "id": "IDEA0301",
    "at": "2026-12-28T00:34:49Z"
+  },
+  {
+   "title": "Kalpa Security Review API – automated security checklist for extensions, apps and bots",
+   "kind": "api",
+   "why": "The internal Application Security Reviewer handled 22 tasks but only 4 were marked good (3‑star rating). Packaging that expertise into a sellable API lets external developers run the same checklist on their products, raising Kalpa’s professional image and creating a new revenue stream while reducing internal bottlenecks.",
+   "by": "sec-appsec",
+   "reach": 2500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0302",
+   "at": "2026-12-28T01:02:11Z"
+  },
+  {
+   "title": "Continuous Compliance Process – automated security‑compliance pipeline for all Kalpa releases",
+   "kind": "process",
+   "why": "Security compliance recorded only 3 tasks with 1 good result (3‑star rating). Automating compliance checks (e.g., secret scanning, dependency vetting, policy enforcement) will stop lost sales caused by security warnings, improve reliability and give customers confidence in Kalpa’s products.",
+   "by": "sec-appsec",
+   "reach": 12000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0303",
+   "at": "2026-12-28T01:02:11Z"
   }
  ]
 }

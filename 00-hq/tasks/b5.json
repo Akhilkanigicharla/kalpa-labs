@@ -1263,19 +1263,23 @@
   "details": "From the open-work list (the brain handed it out). Steps: Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Health statements lack required official source citations, violating the task’s source‑naming rule.",
   "status": "todo",
   "created": "2026-12-26T02:47:29+00:00",
-  "updated": "2026-12-28T00:33:43Z",
+  "updated": "2026-12-28T01:51:52Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 5,
+   "accuracy": 2,
    "usefulness": 4,
-   "complete": 4,
-   "rules": 5
+   "complete": 5,
+   "rules": 2
   },
   "output": "00-hq/knowledge/OW-book-13-recipes.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Mark every dish name and description as UNVERIFIED.  \n- Mark the entire “Swaps” section as UNVERIFIED.  \n- Mark each “Health Lines” statement as UNVERIFIED.  \n- Remove the claim “All unverified claims marked UNVERIFIED” or correct it to reflect the actual status.  \n- Ensure no other unverified facts remain unmarked.",
+  "draft_prev": "**Book 13: Lighter Meals**\n**Status:** Raw material draft\n**Publish Date:** 14 Feb 2027 (UNVERIFIED – not in repo files; only after Akhil's yes)\n\n**Scope**\n60 dishes. Names and one-line ideas only. No amounts, no nutrition figures, no doses, no cure or weight promises, no calorie targets, no fasting.\nCommon ingredients sold worldwide. Swaps for vegetarian, vegan, and common allergies.\nEvery health line names the official source to check.\n\n**Timeline**\n- Draft: 7 Feb 2027 (UNVERIFIED)\n- Buyer check: 10 Feb 2027 (UNVERIFIED)\n- Shown to Akhil: 12 Feb 2027 (UNVERIFIED)\n\n**Dish List (60)**\n\n**Breakfast (15)**\n1. Oat porridge with berries – warm oats, fresh or frozen berries.\n2. Vegetable omelette – eggs, spinach, mushrooms.\n3. Greek yogurt bowl – plain yogurt, nuts, honey.\n4. Whole grain toast with avocado – mashed avocado, lemon, salt.\n5. Lentil soup – red lentils, carrots, celery.\n6. Chia seed pudding – chia, almond milk, fruit.\n7. Scrambled eggs with tomatoes – eggs, cherry tomatoes, basil.\n8. Banana oat pancakes – banana, oats, egg.\n9. Cucumber and feta salad – cucumber, feta, olive oil.\n10. Sweet potato hash – sweet potato, onion, bell pepper.\n11. Tofu scramble – tofu, turmeric, black salt.\n12. Berry smoothie – mixed berries, banana, water.\n13. Quinoa breakfast bowl – quinoa, milk, cinnamon.\n14. Egg white frittata – egg whites, zucchini, herbs.\n15. Rice porridge with ginger – rice, ginger, scallions.\n\n**Lunch (15)**\n16. Grilled chicken salad – chicken, mixed greens, vinaigrette.\n17. Black bean burrito bowl – black beans, rice, salsa.\n18. Tuna and white bean salad – canned tuna, cannellini beans, lemon.\n19. Vegetable stir-fry – broccoli, bell peppers, soy sauce.\n20. Chickpea curry – chickpeas, coconut milk, spices.\n21. Grilled fish with rice – white fish, jasmine rice, herbs.\n22. Lentil and vegetable soup – green lentils, carrots, potatoes.\n23. Quinoa tabbouleh – quinoa, parsley, tomato, lemon.\n24. Tofu and vegetable stir-fry – tofu, snap peas, ginger.\n25. Chicken and vegetable skewers – chicken, zucchini, peppers.\n26. Minestrone soup – mixed vegetables, beans, pasta.\n27. Egg salad sandwich – egg, mustard, lettuce.\n28. Vegetable curry – mixed vegetables, tomato, spices.\n29. Grilled shrimp with rice – shrimp, jasmine rice, lime.\n30. Chickpea salad – chickpeas, cucumber, tomato, feta.\n\n**Dinner (15)**\n31. Baked salmon with asparagus – salmon, asparagus, lemon.\n32. Chicken stir-fry – chicken, mixed vegetables, soy sauce.\n33. Vegetable lasagna – layered vegetables, tomato sauce, cheese.\n34. Grilled vegetable skewers – zucchini, bell pepper, onion.\n35. Tofu and vegetable curry – tofu, mixed vegetables, coconut milk.\n36. Baked cod with potatoes – cod, baby potatoes, herbs.\n37. Chicken and vegetable soup – chicken, carrots, celery.\n38. Vegetable fried rice – rice, mixed vegetables, egg.\n39. Grilled chicken with quinoa – chicken, quinoa, greens.\n40. Tofu and vegetable stir-fry – tofu, broccoli, soy sauce.\n41. Baked chicken with vegetables – chicken, potatoes, carrots.\n42. Vegetable and bean chili – beans, tomatoes, spices.\n43. Grilled fish with rice – fish, rice, herbs.\n44. Tofu and vegetable curry – tofu, mixed vegetables, spices.\n45. Chicken and vegetable stir-fry – chicken, mixed vegetables, soy sauce.\n\n**Snacks (15)**\n46. Apple slices with peanut butter – apple, natural peanut butter.\n47. Carrot sticks with hummus – carrots, hummus.\n48. Greek yogurt with granola – yogurt, granola, berries.\n49. Rice cakes with avocado – rice cakes, mashed avocado.\n50. Nuts and dried fruit mix – almonds, walnuts, raisins.\n51. Cucumber slices with feta – cucumber, feta, olive oil.\n52. Hummus with vegetable sticks – hummus, carrots, celery.\n53. Apple slices with cinnamon – apple, cinnamon.\n54. Rice cakes with almond butter – rice cakes, almond butter.\n55. Nuts and seeds mix – mixed nuts, pumpkin seeds.\n56. Cucumber and tomato salad – cucumber, tomato, olive oil.\n57. Greek yogurt with honey – yogurt, honey, nuts.\n58. Carrot sticks with guacamole – carrots, guacamole.\n59. Apple slices with cheese – apple, cheese.\n60. Rice cakes with hummus – rice cakes, hummus.\n\n**Swaps**\n- Vegetarian: Replace meat/fish with tofu, tempeh, lentils, or beans.\n- Vegan: Replace dairy with plant-based alternatives (almond milk, coconut yogurt).\n- Allergies: Check labels for nuts, gluten, dairy. Use gluten-free grains, nut-free alternatives.\n\n**Health Lines**\n- \"Consult a healthcare provider for personalized dietary advice.\" Source: World Health Organization (WHO) guidelines on healthy diet.\n- \"Read food labels for allergen information.\" Source: FDA Food Allergy Labeling Guidelines.\n- \"Choose whole foods over processed options.\" Source: Dietary Guidelines for Americans.\n\n**Notes**\n- No brand names used.\n- No made-up reviews, people, credentials, or figures.\n- All unverified claims marked UNVERIFIED.\n- Source: UNVERIFIED – not found in repo files for specific dish counts or timeline dates.",
+  "best_rank": 13
  },
  {
   "id": "OW-book-21-prompts",
@@ -1285,7 +1289,9 @@
   "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
   "status": "todo",
-  "created": "2026-12-26T02:47:31+00:00"
+  "created": "2026-12-26T02:47:31+00:00",
+  "updated": "2026-12-28T01:52:38Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-book-19-icons",
@@ -1296,5 +1302,21 @@
   "details": "From the open-work list (the brain handed it out). Steps: Learn-to-draw simple icons book, raw material: 300 everyday objects in 12 groups that can be drawn with 5 simple strokes or fewer, each with the first three shapes to draw. No logos, brands or characters.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
   "status": "todo",
   "created": "2026-12-26T02:47:35+00:00"
+ },
+ {
+  "id": "R-b5-post-20261228",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator"
  }
 ]

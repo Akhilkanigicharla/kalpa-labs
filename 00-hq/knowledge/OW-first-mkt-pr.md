@@ -1,21 +1,30 @@
 # OW-first-mkt-pr · PR and communications (Marketing): A launch note for the next Tab Lifeboat version
 
-_Agent: Kalpa · model gemini-3.5-flash-lite · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-27T08:53:44Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemma-4-26b-a4b-it · Vigil: PASS (openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-28T03:23:05Z · status: waits for the free editor (closer.py)_
 
-# Tab Lifeboat Launch Note
+**Tab Lifeboat: Stop losing your tabs**
 
-Tab Lifeboat keeps your open browser tabs organized locally on your machine. 
+Browsers crash. Tabs close by mistake. Work disappears.
+Tab Lifeboat saves your sessions. It keeps your open tabs ready to restore—whenever you need them.
 
-## What It Does
-- Saves current tab sessions.
-- Runs entirely in your browser.
-- Keeps your data on your computer.
+**The Plans**
+- Free plan: 3 spaces.
+- Pro plan: Up to 12 spaces (opens soon; date TBA).
 
-## Pricing and Availability
-- Core version: Free.
-- Pro version: Opens soon.
-- Legal Name: Kalpa Labs
-- Address: Hyderabad, India
-- Contact: Website chat or Telegram (WhatsApp number parked).
+**The Maker**
+Built by Kalpa Labs, Hyderabad.
 
-Privacy Notice: Your tabs stay on your computer. Data retention and deletion are handled locally by your browser storage. Contact Kalpa Labs via website chat for questions.
+**Privacy & Data**
+- Purpose: To manage and restore your browser tabs.
+- Retention: Data stays on your local machine.
+- Deletion: Use the extension settings to delete data.
+- Contact: contact@kalpalabs.dpdns.org (UNVERIFIED)
+
+**Legal Identity**
+Kalpa Labs, Hyderabad.
+Email: contact@kalpalabs.dpdns.org (UNVERIFIED)
+Grievance Officer: Akhil.
+
+***
+
+*Note for Tech Writer: Specific features for the upcoming version are UNVERIFIED. Use only the facts above for the official release.*

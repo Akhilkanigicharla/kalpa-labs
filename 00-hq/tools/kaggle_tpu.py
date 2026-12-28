@@ -46,7 +46,7 @@ TASKS = {
         "title": "Kalpa Marketing Studio Neural Voice & Motion GPU",
         "code": (
             "import json, os, platform, sys\n"
-            "info = {'task': 'marketing-studio-gpu', 'engines': ['ai4bharat/indic-parler-tts', 'hyperframes-apache2'],\n"
+            "info = {'task': 'marketing-studio-gpu', 'engines': ['yt-dlp', 'clipsai-mit', 'ai4bharat/indic-parler-tts', 'hyperframes-apache2'],\n"
             "        'languages': ['en', 'te', 'hi', 'te-latn', 'hi-latn'], 'arch': platform.machine()}\n"
             "print(json.dumps(info))\n"
         ),

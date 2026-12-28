@@ -2637,5 +2637,67 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b1-outreach-20261228.md"
+ },
+ {
+  "id": "R-b1-post-20261229",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T18:55:28Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Instagram Caption**\n\n(English)\nBusy with a client? Missed a booking call. Again. 💇‍♀️\n\nStop the chaos. BotBhai manages your salon's WhatsApp, website, and Telegram chats. Customers book their service, day, and time in under a minute. You get reminders and a dashboard to track it all.\n\n14-day free pilot open.\n\n(Tenglish)\nClient busy unte, bookings miss avthunnaya? 💇‍♀️\n\nStop the tension. BotBhai tho WhatsApp, website, or Telegram lo bookings automatic ga aypothayi. Customers service, day, and time ni 1 minute lo book cheskovachu. Reminders and dashboard kuda untayi.\n\n14-day free pilot ippude join avvandi.\n\n**WhatsApp Status**\n\n(English)\nSalon bookings on autopilot with BotBhai! 💇‍♀️ 14-day free pilot live.\n\n(Tenglish)\nBotBhai tho salon bookings automatic! 💇‍♀️ 14-day free pilot ready.",
+   "gemma-4-26b-a4b-it"
+  ]
+ },
+ {
+  "id": "R-b1-objections-20261229",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "Weekly: 5 owner objections + short honest replies for BotBhai",
+  "details": "List 5 objections a gym/salon/real-estate owner in Hyderabad would raise and a 2-line reply each, grounded only in the offer doc.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "objections",
+  "playbook": "sales-offer-lead-gen-strategist"
+ },
+ {
+  "id": "R-b1-seo-20261229",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for BotBhai: next 'todo' row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section b1. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "seo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-28T18:53:08Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Meta Title:** Salon Booking App Hyderabad | BotBhai Appointment Chatbot\n**Meta Description:** Automate salon appointments in Hyderabad with BotBhai. A Telugu and English WhatsApp assistant that handles bookings 24x7. Start your 14-day free pilot.\n\n# Salon Booking Assistant that Replies in Telugu and English\n\n## Never miss a salon appointment again\nIn Hyderabad, a busy salon moves fast. A client messages about a hair spa at 10 PM. If you don't reply, they find another salon on Google Maps. A missed call is a lost customer. \n\nBotBhai changes that. It is a salon appointment chatbot that works while you sleep. It handles the chat. You handle the hair.\n\n## How BotBhai works for your salon\nBotBhai provides WhatsApp automation to manage your schedule. It replies 24x7 in Telugu, Hindi, or English. It can use your own number via Meta’s official tools (UNVERIFIED). It can even let you take over any chat instantly (UNVERIFIED).\n\nBotBhai is the automation platform. To run it, clients must cover:\n- Meta ad spend.\n- WhatsApp template fees.\n- Phone-call minutes.\n\n## The BotBhai Client Workflow\n1. Ads and Lead Forms.\n2. WhatsApp Automation.\n3. Automated Booking.\n4. Owner Dashboard.\n5. Excel Data Export.\n\n## Pricing and Pilot\nThe BotBhai 14-day pilot is free. \n\nNo price is quoted here. Any quote not on the official price list will be rejected.\n\n## Frequently Asked Questions\n\n**Can BotBhai handle bookings on WhatsApp?**\n- Telugu: BotBhai WhatsAppలో బుకింగ్స్ చేయగలదా?\n- Hindi: क्या BotBhai WhatsApp पर बुकिंग संभाल सकता है?\n- Tenglish: BotBhai WhatsApp lo bookings cheyagala?\n- Hinglish: Kya BotBhai WhatsApp pe bookings handle kar sakta hai?\n\n**Does it support Telugu?**\n- Telugu: ఇది తెలుగులో మాట్లాడుతుందా?\n- Hindi: क्या यह हिंदी में बात करता है?\n- Tenglish: Idi Telugu lo matladutunda?\n- Hinglish: Kya yeh Telugu mein baat karta hai?\n\n**How much does it cost?**\n- Telugu: దీని ధర ఎంత?\n- Hindi: इसकी कीमत क्या है?\n- Tenglish: Deeni price entha?\n- Hinglish: Iska price kya hai?\n\n**Target words used:** salon booking app Hyderabad, salon appointment chatbot.\n\n**Sources:**\n\n***\n\n# సలన్ బుకింగ్ అసిస్టెంట్ - తెలుగు మరియు ఇంగ్లీష్‌లో సమాధానం ఇస్తుంది\n\n## ఇకపై సలన్ అపాయింట్‌మెంట్లను మిస్ అవ్వకండి\nహైదరాబాద్‌లో, ఒక బిజీ సలన్ చాలా వేగంగా నడుస్తుంది. ఒక కస్టమర్ రాత్రి 10 గంటలకు హెయిర్ స్పా గురించి మెసేజ్ చేస్తే, మీరు వెంటనే రిప్లై ఇవ్వకపోతే, వారు గూగుల్ మ్యాప్స్‌లో వేరే సలన్‌ను వెతుక్కుంటారు. మిస్ అయిన కాల్ అంటే పోగొట్టుకున్న కస్టమర్.\n\nBotBhai దానిని మారుస్తుంది. మీరు నిద్రపోతున్నప్పుడు కూడా పనిచేసే సలన్ అపాయింట్‌మెంట్ చాట్‌బాట్ ఇది. అది చాట్ చూసుకుంటుంది. మీరు మీ కస్టమర్లను చూసుకోండి.\n\n## BotBhai మీ సలన్‌కు ఎలా ఉపయోగపడుతుంది\nమీ షెడ్యూల్‌ను నిర్వహించడానికి BotBhai WhatsApp ఆటోమేషన్‌ను అందిస్తుంది. ఇది తెలుగు, హిందీ లేదా ఇంగ్లీష్‌లో 24x7 సమాధానం ఇస్తుంది. ఇది మీ స్వంత నంబర్‌ను మెటా అధికారిక సాధనాల ద్వారా ఉపయోగించగలదు (UNVERIFIED). మీరు ఏ సమయంలోనైనా చాట్‌ను వెంటనే తీసుకోవచ్చు (UNVERIFIED).\n\nBotBhai అనేది కేవలం ఆటోమేషన్ ప్లాట్‌ఫారమ్ మాత్రమే. దీనిని ఉపయోగించడానికి, కస్టమర్లు ఈ క్రింది వాటిని భరించాలి:\n- Meta యాడ్ ఖర్చులు.\n- WhatsApp టెంప్లేట్ ఫీజులు.\n- ఫోన్ కాల్ నిమిషాలు.\n\n## BotBhai క్లయింట్ వర్క్‌ఫ్లో\n1. యాడ్స్ మరియు లీడ్ ఫారమ్‌లు.\n2. WhatsApp ఆటోమేషన్.\n3. ఆటోమేటెడ్ బుకింగ్.\n4. ఓనర్ డ్యాష్‌బోర్డ్.\n5. ఎక్సెల్ డేటా ఎక్స్‌పోర్ట్.\n\n## ధర మరియు పైలట్\nBotBhai 14-రోజుల పైలట్ ఉచితం.\n\nఇక్కడ ఎటువంటి ధర పేర్కొనబడలేదు. అధికారిక ధరల జాబితాలో లేని ఏ కొటేషన్ అయినా తిరస్కరించబడుతుంది.\n\n## తరచుగా అడిగే ప్రశ్నలు (FAQ)\n\n**BotBhai WhatsAppలో బుకింగ్స్ చేయగలదా?**\n- English: Can BotBhai handle bookings on WhatsApp?\n- Hindi: क्या BotBhai WhatsApp पर बुकिंग संभाल सकता है?\n- Tenglish: BotBhai WhatsApp lo bookings cheyagala?\n- Hinglish: Kya BotBhai WhatsApp pe bookings handle kar sakta hai?\n\n**ఇది తెలుగులో మాట్లాడుతుందా?**\n- English: Does it support Telugu?\n- Hindi: क्या यह हिंदी में बात करता है?\n- Tenglish: Idi Telugu lo matladutunda?\n- Hinglish: Kya yeh Telugu mein baat karta hai?\n\n**దీని ధర ఎంత?**\n- English: How much does it cost?\n- Hindi: इसकी कीमत क्या है?\n- Tenglish: Deeni price entha?\n- Hinglish: Iska price kya hai?\n\n**టార్గెట్ పదాలు:** salon booking app Hyderabad, salon appointment chatbot.\n\n**Sources:**",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

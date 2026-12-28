@@ -2475,7 +2475,7 @@
   "status": "todo",
   "created": "2026-12-28T00:00:00Z",
   "source_task": "W-first-mkt-email",
-  "updated": "2026-12-28T07:23:44Z",
+  "updated": "2026-12-28T07:53:56Z",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-20b",
   "role": "legal-contracts",

@@ -1390,7 +1390,7 @@
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "status": "done",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
@@ -1407,6 +1407,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b5-20261228-1.md"
+  "output": "00-hq/knowledge/CEO-b5-20261228-1.md",
+  "reviewed": "2026-12-28T07:56:31Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft is grounded in the cited files, correctly uses UNVERIFIED for additions, and follows all formatting and quantity constraints.",
+  "closed_by": "closer (free models)"
  }
 ]

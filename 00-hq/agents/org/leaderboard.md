@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-28T07:31:21Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-28T07:58:15Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -55,8 +55,8 @@ _Updated 2026-12-28T07:31:21Z. Stars from reviewer scores, real outcomes and Sir
 | 49 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 11 (2) | keep |
 | 50 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 51 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 4 (1) | keep |
-| 52 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
-| 53 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 23 (2) | keep |
+| 52 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 24 (3) | keep |
+| 53 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 54 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 8 (1) | keep |
 | 55 | Owner registry keeper (`exec-dri-keeper`) | Executive and PMO | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 56 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |

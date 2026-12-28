@@ -1,7 +1,7 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 19,
-  "GEMINI_API_KEY|gemma-4-31b-it": 20,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 20,
+  "GEMINI_API_KEY|gemma-4-31b-it": 22,
   "GROQ_API_KEY|openai/gpt-oss-120b": 5,
   "GROQ_API_KEY|openai/gpt-oss-20b": 5,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 4
@@ -17,8 +17,8 @@
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
-   7055,
-   108,
+   8203,
+   141,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [

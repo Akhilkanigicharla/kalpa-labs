@@ -4079,6 +4079,255 @@
     ]
    },
    "started": "2026-12-25T00:24:18Z"
+  },
+  {
+   "id": "AR046",
+   "agent": "Goldfish",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly base all content on provided repo files without inventing facts, keep lists to a maximum of 5 items, and fully write all required numbered items."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 10,
+    "passes": 0
+   },
+   "snapshot": {
+    "K037": [
+     1,
+     false
+    ],
+    "R-b1-goldfish-20261210": [
+     1,
+     false
+    ],
+    "R-b1-goldfish-20261217": [
+     0,
+     false
+    ],
+    "R-b1-goldfish-20261224": [
+     3,
+     false
+    ],
+    "K038": [
+     0,
+     true
+    ],
+    "R-b2-goldfish-20261221": [
+     2,
+     false
+    ],
+    "R-b2-goldfish-20261228": [
+     3,
+     false
+    ],
+    "K039": [
+     0,
+     true
+    ],
+    "K046": [
+     1,
+     true
+    ],
+    "K371": [
+     0,
+     false
+    ],
+    "K373": [
+     0,
+     true
+    ],
+    "R-b3-goldfish-20261212": [
+     0,
+     false
+    ],
+    "K375": [
+     0,
+     true
+    ],
+    "K378": [
+     0,
+     true
+    ],
+    "K381": [
+     0,
+     true
+    ],
+    "K384": [
+     0,
+     true
+    ],
+    "K386": [
+     0,
+     false
+    ],
+    "K389": [
+     0,
+     false
+    ],
+    "K392": [
+     0,
+     true
+    ],
+    "K395": [
+     0,
+     true
+    ],
+    "K398": [
+     1,
+     true
+    ],
+    "K400": [
+     0,
+     true
+    ],
+    "K404": [
+     0,
+     true
+    ],
+    "K405": [
+     1,
+     true
+    ],
+    "K407": [
+     0,
+     true
+    ],
+    "K410": [
+     3,
+     false
+    ],
+    "K412": [
+     1,
+     true
+    ],
+    "K414": [
+     2,
+     true
+    ],
+    "K416": [
+     0,
+     true
+    ],
+    "K421": [
+     0,
+     true
+    ],
+    "K423": [
+     3,
+     false
+    ],
+    "K425": [
+     1,
+     true
+    ],
+    "K428": [
+     2,
+     true
+    ],
+    "K430": [
+     3,
+     false
+    ],
+    "K431": [
+     2,
+     true
+    ],
+    "K433": [
+     3,
+     false
+    ],
+    "K435": [
+     1,
+     true
+    ],
+    "K437": [
+     1,
+     true
+    ],
+    "K439": [
+     0,
+     false
+    ],
+    "K441": [
+     1,
+     false
+    ],
+    "R-b3-goldfish-20261219": [
+     2,
+     false
+    ],
+    "K040": [
+     0,
+     false
+    ],
+    "K041": [
+     0,
+     false
+    ],
+    "K042": [
+     0,
+     false
+    ],
+    "K043": [
+     0,
+     false
+    ],
+    "K135": [
+     0,
+     true
+    ],
+    "K136": [
+     3,
+     false
+    ],
+    "K137": [
+     3,
+     false
+    ],
+    "K193": [
+     0,
+     true
+    ],
+    "K198": [
+     1,
+     true
+    ],
+    "R-b7-goldfish-20261213": [
+     0,
+     false
+    ],
+    "R-b7-goldfish-20261220": [
+     3,
+     false
+    ],
+    "R-b7-goldfish-20261227": [
+     2,
+     false
+    ],
+    "K036": [
+     2,
+     false
+    ],
+    "K044": [
+     0,
+     true
+    ],
+    "R-hq-goldfish-20261211": [
+     0,
+     false
+    ],
+    "R-hq-goldfish-20261218": [
+     0,
+     false
+    ],
+    "R-hq-goldfish-20261225": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-28T07:58:14Z"
   }
  ],
  "log": [
@@ -4795,6 +5044,15 @@
    "rate": 1.0,
    "n": 5,
    "baseline": 0.9
+  },
+  {
+   "at": "2026-12-28T07:58:14Z",
+   "event": "started",
+   "id": "AR046",
+   "agent": "Goldfish",
+   "line": "Strictly base all content on provided repo files without inventing facts, keep lists to a maximum of 5 items, and fully write all required numbered items.",
+   "baseline_rate": 0.0,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

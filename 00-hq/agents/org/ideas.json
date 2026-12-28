@@ -5393,6 +5393,38 @@
    "rice": 0.0,
    "id": "IDEA0336",
    "at": "2026-12-28T21:57:51Z"
+  },
+  {
+   "title": "Automated Secrets and Access Audit for Exam Kit APIs",
+   "kind": "api",
+   "why": "The 'Secrets and access auditor' has 0 tasks, indicating a gap in credential management for the APIs powering exam kits. A sellable API that scans for exposed secrets in CI/CD pipelines or code repositories addresses a critical security pain point for developers and small businesses, turning a missing internal process into a revenue-generating product.",
+   "by": "sec-appsec",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0337",
+   "at": "2026-12-28T22:23:44Z"
+  },
+  {
+   "title": "Compliance-Ready Security Report Generator for BotBhai",
+   "kind": "service",
+   "why": "Security compliance has only 1 good result out of 3 tasks, suggesting inconsistent or manual compliance checks. Offering a standardized, automated compliance report generation service for BotBhai chatbots helps enterprise clients meet regulatory requirements (like GDPR or local data laws), increasing trust and enabling higher-tier B2B sales.",
+   "by": "sec-appsec",
+   "reach": 200.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0338",
+   "at": "2026-12-28T22:23:44Z"
   }
  ]
 }

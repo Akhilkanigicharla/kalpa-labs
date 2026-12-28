@@ -5339,6 +5339,44 @@
    "rice": 0.0,
    "id": "IDEA0333",
    "at": "2026-12-28T19:26:03Z"
+  },
+  {
+   "title": "Automated SAST & Secret Scanning in CI/CD via Semgrep and TruffleHog",
+   "kind": "reliability",
+   "why": "Application security reviewer had only 5 good tasks out of 24 and an average rating of 3.0 stars. Introducing automated static analysis (SAST) and secret detection into GitHub Actions catches security oversights early, systematically boosting code review quality and app security reliability using free tooling.",
+   "by": "sec-appsec",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [
+    "https://github.com/semgrep/semgrep",
+    "https://github.com/trufflesecurity/trufflehog"
+   ],
+   "revenue_month_inr": null,
+   "status": "in pipeline",
+   "rice": 800.0,
+   "id": "IDEA0334",
+   "at": "2026-12-28T21:00:39Z"
+  },
+  {
+   "title": "OWASP ASVS & ZAP Automated Baseline Security Review Process",
+   "kind": "process",
+   "why": "The low success rate (5/24) in application security reviews points to lack of a standardized baseline. Implementing OWASP ASVS checklists and OWASP ZAP baseline scans for web apps/APIs provides an actionable standard to systematically pass reviews and prevent shipping vulnerabilities to users.",
+   "by": "sec-appsec",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.5,
+   "sources": [
+    "https://owasp.org/www-project-application-security-verification-standard/",
+    "https://www.zaproxy.org/docs/docker/baseline-scan/"
+   ],
+   "revenue_month_inr": null,
+   "status": "scored",
+   "rice": 533.33,
+   "id": "IDEA0335",
+   "at": "2026-12-28T21:00:39Z"
   }
  ]
 }

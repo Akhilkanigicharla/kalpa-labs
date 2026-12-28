@@ -157,6 +157,20 @@
     "https://github.com/GoogleChrome/lighthouse-ci"
    ],
    "history": []
+  },
+  "IDEA0334": {
+   "title": "Automated SAST & Secret Scanning in CI/CD via Semgrep and TruffleHog",
+   "owner": "sec-appsec",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-28T21:00:39Z",
+   "rice": 800.0,
+   "sources": [
+    "https://github.com/semgrep/semgrep",
+    "https://github.com/trufflesecurity/trufflehog"
+   ],
+   "history": []
   }
  },
  "incidents": [],

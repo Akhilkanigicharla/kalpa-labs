@@ -1111,7 +1111,7 @@
   "role": "product-pm-apps",
   "checker": "product-gate",
   "proof": "one table with an owner on each row",
-  "updated": "2026-12-28T19:22:15Z",
+  "updated": "2026-12-28T19:53:59Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",

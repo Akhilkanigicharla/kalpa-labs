@@ -1,0 +1,81 @@
+{
+ "items": [
+  {
+   "id": "20261230-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-30T03:00:00+00:00",
+   "text": "హైదరాబాద్‌లో పరీక్షల చదువు ప్రణాళికను ట్రాక్ చేయడం కష్టమా?  \nKalpa Kits ఉచిత ఆఫ్‌లైన్ ట్రాకర్ యాప్‌ను డౌన్‌లోడ్ చేయండి.  \nమీరు సిద్ధం కావాలనుకునే పరీక్షను ఎంచుకోండి – UPSC, SSC, GATE, బ్యాంకింగ్, RRB.  \nప్రతి రోజు చదువు లక్ష్యాన్ని పేపర్‌లో రాసి, యాప్‌లో పురోగతిని చూడండి.  \n\nFinding it hard to track your exam study plan in Hyderabad?  \nDownload the free offline tracker app from Kalpa Kits.  \nSelect the exam you’re preparing for – UPSC, SSC, GATE, Banking or RRB.  \nWrite your daily study goal on paper and check progress in the app.  \n\n#Hyderabad #ExamPrep #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-28T00:31:23.650897+00:00"
+  },
+  {
+   "id": "20261230-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-30T14:00:00+00:00",
+   "text": "హైదరాబాద్‌లోని పరీక్షా అభ్యర్థులు, మీ చదువు ప్రణాళిక గందరగోళంగా ఉందా?  \nట్రాకర్‌ను డౌన్‌లోడ్ చేయండి. రోజువారీ అంశాలు, లక్ష్యాలు నమోదు చేయండి. ప్రతి వారం మీ పురోగతిని సమీక్షించండి. ఇది ఆఫ్‌లైన్‌లో, తెలుగు, ఆంగ్లం, హిందీలో పనిచేస్తుంది.\n\nStudents in Hyderabad, is your study plan scattered?  \nDownload the free tracker. Log daily topics and goals. Review your progress each week. It works offline in Telugu, English and Hindi.\n\nhttps://kalpalabs.dpdns.org/kits/app/\n\n#Hyderabad #ExamPrep #KalpaKits",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-28T00:32:31.961062+00:00"
+  },
+  {
+   "id": "20261230-campaign",
+   "slot": "campaign",
+   "world": "b8",
+   "kind": "product",
+   "product": "b8-map-story",
+   "gate": "legal-cleared swarm post",
+   "topic": "M-b8-map-story-launch",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-30T14:00:00+00:00",
+   "text": "Start with English; add Telugu or Hindi.\n1. See the camera glide over an old-style atlas with custom routes.\n2. Use a paid Claude plan with code execution turned on.\n3. Share your finished MP4 on reels or YouTube without hassle.\nClaude is a trademark of Anthropic.\nhttps://kalpalabs.dpdns.org/map-story/?utm_source=telegram&utm_campaign=m-b8-map-story-launch\n#MapStory #VideoMaker #Telugu",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 489,
+   "made_at": "2026-12-28T00:32:31.962560+00:00",
+   "source": "M-b8-map-story-launch-en3",
+   "legal": {
+    "by": "legal team",
+    "ref": "L-M-b8-map-story-launch-pack-r3",
+    "state": "clear"
+   },
+   "variants": {},
+   "asked_at": "2026-12-28T00:32:34.136982+00:00"
+  }
+ ]
+}

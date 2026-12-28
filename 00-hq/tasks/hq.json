@@ -3307,20 +3307,21 @@
   "owner": "Kalpa",
   "title": "Incident communications (Customer): What we tell buyers when payments or downloads break",
   "details": "From the open-work list (the brain handed it out). Steps: Three ready messages: we know, we are fixing it, it is fixed. Drafts only.; read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md; proof: three messages under 60 words each; checked by: cs-gate; target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:39+00:00",
-  "updated": "2026-12-28T11:22:16Z",
+  "updated": "2026-12-28T11:52:50Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
-  "vmodel": "gate",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
-  "lint_last": [
-   "too thin: 54 words, at least 80 needed"
-  ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- too thin: 54 words, at least 80 needed",
-  "draft_prev": "**1. We know**\n[Product Name] [payments/downloads] acting up. We see the error. Investigating now. Sorry for the trouble.\n\n**2. We are fixing it**\nStill tackling the [Product Name] [payments/downloads] issue. Fixing the glitch now. Thanks for sticking with us.\n\n**3. It is fixed**\n[Product Name] [payments/downloads] back online. Running smooth again. Try again now.",
-  "best_rank": -1
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-cs-incident-comms.md"
  },
  {
   "id": "OW-first-design-motion",
@@ -3331,7 +3332,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2026-12-28T11:23:02Z",
+  "updated": "2026-12-28T11:53:36Z",
   "last_error": "no model answered"
  },
  {

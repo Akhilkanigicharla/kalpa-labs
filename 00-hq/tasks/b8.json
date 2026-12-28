@@ -1101,7 +1101,7 @@
   "owner": "Kavi",
   "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
   "details": "Built, tested, decided, and what only Sir can give, in one table. read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md proof: one table with an owner on each row checked by: product-gate target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/qr/README.md",
    "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md",
@@ -1111,18 +1111,18 @@
   "role": "product-pm-apps",
   "checker": "product-gate",
   "proof": "one table with an owner on each row",
-  "updated": "2026-12-28T21:21:54Z",
+  "updated": "2026-12-28T21:53:32Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
-  "vmodel": "gate",
-  "lint_last": [
-   "missing the 'Acceptance' section"
-  ],
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- missing the 'Acceptance' section",
-  "draft_prev": "| Status | Requirement | Owner |\n| :--- | :--- | :--- |\n| Built | Worker, D1 redirects, Owner dashboard, Re-scan tool, Runbooks | Dev |\n| Tested | 58 D1 tests, 390px browser tests, CI pipeline | Dev |\n| Decided | Prices: ₹199/30 days, ₹1,499/year ($5/$39 abroad) | Akhil |\n| Sir's Action | Short domain, D1 database, Secrets, Deploy command | Akhil |\n| Sir's Action | Hosting `dynamic.html` at `/qr/`, Phishing.Database confirmation | Akhil |",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-product-pm-apps.md"
  },
  {
   "id": "W-first-eng-accessibility",
@@ -1140,7 +1140,7 @@
   "role": "eng-accessibility",
   "checker": "eng-code-reviewer",
   "proof": "each miss quotes the tag",
-  "updated": "2026-12-28T15:24:22Z",
+  "updated": "2026-12-28T21:54:18Z",
   "last_error": "no model answered"
  },
  {

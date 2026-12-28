@@ -5275,6 +5275,22 @@
    "rice": 0.0,
    "id": "IDEA0329",
    "at": "2026-12-28T14:25:08Z"
+  },
+  {
+   "title": "Security Compliance Report Generator for B2B Clients",
+   "kind": "api",
+   "why": "The 'Security compliance' role has only 1 good task out of 3, suggesting low efficiency or lack of standardized output. Creating a sellable API that generates standardized compliance reports (e.g., SOC2, GDPR readiness) for Kalpa's enterprise clients leverages existing compliance knowledge, adds a high-value professional layer to the product suite, and creates a new revenue stream distinct from the core exam kits.",
+   "by": "sec-appsec",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0330",
+   "at": "2026-12-28T16:21:23Z"
   }
  ]
 }

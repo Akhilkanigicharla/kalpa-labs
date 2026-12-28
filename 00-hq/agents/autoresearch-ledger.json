@@ -5328,6 +5328,103 @@
     ]
    },
    "started": "2026-12-28T15:24:48Z"
+  },
+  {
+   "id": "AR051",
+   "agent": "Mantri",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never perform or output a division operation where the denominator is zero; instead, explicitly state \"undefined\" or handle it as an error case."
+   },
+   "baseline": {
+    "rate": 0.5,
+    "n": 10,
+    "passes": 5
+   },
+   "snapshot": {
+    "D-C132": [
+     1,
+     true
+    ],
+    "D-C128": [
+     1,
+     true
+    ],
+    "D-C126": [
+     2,
+     true
+    ],
+    "D-C125": [
+     1,
+     true
+    ],
+    "D-C123": [
+     1,
+     true
+    ],
+    "D-C122": [
+     2,
+     true
+    ],
+    "D-C121": [
+     0,
+     true
+    ],
+    "D-C120": [
+     0,
+     true
+    ],
+    "D-C116": [
+     0,
+     true
+    ],
+    "D-C114": [
+     0,
+     true
+    ],
+    "D-C105": [
+     2,
+     true
+    ],
+    "D-C104": [
+     0,
+     true
+    ],
+    "D-C98": [
+     0,
+     true
+    ],
+    "D-C96": [
+     2,
+     true
+    ],
+    "D-C90": [
+     0,
+     true
+    ],
+    "D-C89": [
+     3,
+     false
+    ],
+    "D-C87": [
+     0,
+     true
+    ],
+    "D-C85": [
+     2,
+     true
+    ],
+    "D-C66": [
+     0,
+     true
+    ],
+    "D-C05": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-28T16:21:21Z"
   }
  ],
  "log": [
@@ -6088,6 +6185,15 @@
    "agent": "Sutra",
    "line": "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output.",
    "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T16:21:21Z",
+   "event": "started",
+   "id": "AR051",
+   "agent": "Mantri",
+   "line": "Never perform or output a division operation where the denominator is zero; instead, explicitly state \"undefined\" or handle it as an error case.",
+   "baseline_rate": 0.5,
    "baseline_n": 10
   }
  ],

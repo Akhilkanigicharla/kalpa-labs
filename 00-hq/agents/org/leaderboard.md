@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-28T02:56:46Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-28T03:27:06Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -18,9 +18,9 @@ _Updated 2026-12-28T02:56:46Z. Stars from reviewer scores, real outcomes and Sir
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 56 (32) | keep |
 | 13 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 66 (33) | keep |
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 83 (40) | keep |
-| 15 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 28 (15) | keep |
-| 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
-| 17 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 19 (10) | keep |
+| 15 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 21 (12) | keep |
+| 16 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 28 (15) | keep |
+| 17 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 17 (7) | keep |
 | 20 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 8 (4) | keep |
@@ -50,7 +50,7 @@ _Updated 2026-12-28T02:56:46Z. Stars from reviewer scores, real outcomes and Sir
 | 44 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
 | 45 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 23 (4) | keep |
 | 46 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 47 | Security compliance (`sec-compliance`) | Security | ★★★ 3.0 provisional | 3 (1) | keep |
+| 47 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 3 (1) | keep |
 | 48 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 18 (3) | keep |
 | 49 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 50 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 4 (1) | keep |

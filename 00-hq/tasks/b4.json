@@ -1352,8 +1352,13 @@
   "details": "From the open-work list (the brain handed it out). Steps: Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short.; read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md; proof: three texts that match the price list; checked by: sales-deal-desk; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-28T02:47:24+00:00",
-  "updated": "2026-12-28T05:53:17Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T06:21:22Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "**Renewal reminder (short & kind)**  \nSubject: Your Tab Lifeboat Pro renewal is coming up 🌊  \n\nHi {{First Name}},  \n\nJust a friendly heads‑up that your Tab Lifeboat Pro subscription will renew on **{{Renewal Date}}**. Your current plan continues to give you up‑to‑12 spaces, automatic saves and restores, and priority support.  \n\nIf everything looks good, no action is needed. Want to pause or adjust anything? Just reply “PAUSE” or visit **Account → Subscription**.  \n\n*Pricing details are shown on our official pricing page (Company Facts).*  \n\n---  \n\n**Cancel‑step guide (short & kind)**  \n\nHi {{First Name}},  \n\nWe’re sorry to see you go. You can cancel anytime in three easy steps:  \n\n1. Log in to your Tab Lifeboat dashboard.  \n2. Open **Account → Subscription**.  \n3. Click **Cancel Plan** and confirm.  \n\n(UNVERIFIED – exact UI labels are based on our current design.)  \n\nAfter cancellation you’ll keep access until the end of the current billing cycle. If you change your mind, we’ll be happy to welcome you back.  \n\n---  \n\n**Good‑bye note (short & kind)**  \n\nHi {{First Name}},  \n\nYour Tab Lifeboat Pro subscription has been cancelled. Thank you for giving us a chance to help you stay afloat. Your data will remain safe and you can reactivate anytime from **Account → Subscription**.  \n\nWe’d love to hear why you left – a quick reply helps us improve.  \n\nWishing you smooth sailing,  \n\n*The Kalpa Labs Team*  \n\n---  \n\n*All references to pricing are drawn from the official Tab Lifeboat Pro price list in Company Facts (₹ – $ values omitted because the Pro plan is not yet on sale).*",
+   "openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "OW-tab-manager-complaints",
@@ -1363,6 +1368,13 @@
   "title": "What people complain about in other tab savers, and which of it we already solve",
   "details": "From the open-work list (the brain handed it out). Steps: From the research file only: a table of the 8 most repeated complaints, the source line for each, whether Tab Lifeboat solves it today (yes, partly, no) with the README line that proves it. No guesses.",
   "status": "todo",
-  "created": "2026-12-28T02:47:36+00:00"
+  "created": "2026-12-28T02:47:36+00:00",
+  "updated": "2026-12-28T06:22:09Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "I’m ready to pull the data straight from the research file, but I can’t find it in the repository snapshot you’ve provided. Could you point me to the exact file (or share its contents) that lists the complaints about other tab savers? Once I have that, I’ll extract the eight most repeated issues, cite the source lines, and match them against the Tab Lifeboat README to indicate whether each is solved today.",
+   "openai/gpt-oss-20b"
+  ]
  }
 ]

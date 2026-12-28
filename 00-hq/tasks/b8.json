@@ -983,7 +983,7 @@
   "owner": "Kavi",
   "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
   "details": "Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands. read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md proof: six ideas a designer can draw without asking checked by: design-critic target: marketing; product: Chart Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/launch/chart-story-facts.md",
    "00-hq/design/BRAND-WORDS.md"
@@ -991,7 +991,18 @@
   "created": "2026-12-25T12:44:28+00:00",
   "role": "design-illustrator",
   "checker": "design-critic",
-  "proof": "six ideas a designer can draw without asking"
+  "proof": "six ideas a designer can draw without asking",
+  "updated": "2026-12-28T01:52:08Z",
+  "kind": "mkt_image",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-design-illustrator.md"
  },
  {
   "id": "W-first-eng-backend",
@@ -1009,7 +1020,9 @@
   "created": "2026-12-25T12:45:28+00:00",
   "role": "eng-backend",
   "checker": "eng-code-reviewer",
-  "proof": "every case names the function and line"
+  "proof": "every case names the function and line",
+  "updated": "2026-12-28T01:52:54Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-qa-e2e",

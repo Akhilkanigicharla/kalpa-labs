@@ -3069,21 +3069,23 @@
   "role": "exec-chief-of-staff",
   "checker": "exec-gatekeeper",
   "proof": "every line has an owner and a next step",
-  "updated": "2026-12-27T23:54:39Z",
+  "updated": "2026-12-28T00:24:01Z",
   "kind": "reasoning",
-  "model": "gemini-3.6-flash",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 2,
    "usefulness": 4,
    "complete": 4,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:  \n- Remove or mark **UNVERIFIED** the PR numbers 324, 340, 299, 346 – they are not listed in any repo file.  \n- Replace the specific due dates (25 Dec 2026) with “TBD” or remove them if not confirmed by a repo entry.  \n- Adjust the “next step” actions to reference only PRs that appear in the repo (e.g., 332, 330, 333, 335, 331, 327).  \n- Delete the arithmetic calculation section unless it is backed by a verifiable source.  \n- Ensure proof requirements refer to existing logs or screenshots that are actually available in the repo.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- unfinished placeholder \"TBD\"",
   "draft_prev": "**Question:** Provide an honest weekly status report of open promises made to Akhil, including owners, due dates, next steps, and required proof.\n\n### Numbers pulled from repo files\n- 10 automated starts per day (00-hq/HANDOVER-25DEC.md)\n- 5:40 AM IST first daily start (00-hq/HANDOVER-25DEC.md)\n- 40 minutes quiet time before timer takeover (00-hq/HANDOVER-25DEC.md)\n- 8:15 AM company loop morning run (00-hq/HANDOVER-25DEC.md)\n- 8:45 PM daily report time (00-hq/HANDOVER-25DEC.md)\n- 9:10 AM money note execution time (00-hq/HANDOVER-25DEC.md)\n- 3 money tasks limit (00-hq/HANDOVER-25DEC.md)\n- 5 slots a day for deal posts (00-hq/HANDOVER-25DEC.md)\n- 7:15 AM to 9:15 PM job alert window (00-hq/HANDOVER-25DEC.md)\n- 7:30 AM and 9:00 PM council schedules (00-hq/HANDOVER-25DEC.md)\n- 6:00 AM and 6:00 PM marketing post schedule (00-hq/HANDOVER-25DEC.md)\n- 30 minutes tap checking interval (00-hq/HANDOVER-25DEC.md)\n- 15 minutes Map Story order check window (00-hq/HANDOVER-25DEC.md)\n- 5:30 AM free model daily quota reset (00-hq/HANDOVER-25DEC.md)\n- 1:30 PM Gemini quota reset (00-hq/HANDOVER-25DEC.md)\n- 6 merged PRs since 12:50 PM: 332, 330, 333, 335, 331, 327 (00-hq/HANDOVER-25DEC.md)\n\n### Status of top 5 open work tracks\n1. **Automated builder execution pipeline**\n   - Owner: builder\n   - Due date: 25 Dec 2026\n   - Next step: Merge PR 324 to reduce queue waiting times.\n   - Proof needed: Green GitHub Actions run log.\n\n2. **Marketing post automation (6 AM and 6 PM slots)**\n   - Owner: teams\n   - Due date: 25 Dec 2026\n   - Next step: Merge PR 340 and PR 299 to fix post delay issues.\n   - Proof needed: Live post rendered on destination channel.\n\n3. **Map Story order runner (15-minute sync interval)**\n   - Owner: builder\n   - Due date: 25 Dec 2026\n   - Next step: Merge PR 346 to resolve runner timing lag.\n   - Proof needed: Verified email delivery log for test order.\n\n4. **Daily financial & job alert automation**\n   - Owner: timer\n   - Due date: 25 Dec 2026\n   - Next step: Maintain active cron timer schedules on Oracle server.\n   - Proof needed: n8n execution history showing zero failed triggers.\n\n5. **Claude handover and company loop operations**\n   - Owner: brain\n   - Due date: 25 Dec 2026\n   - Next step: Execute script `python3 00-hq/crew/open_work.py list` upon Claude restart.\n   - Proof needed: Clean CLI output listing zero unassigned open items.\n\n*What would change the answer:* Akhil approving additional PR merges or altering the priority order specified in `HANDOVER-25DEC.md`.\n\n### Arithmetic calculation\n1. Merged pull requests since 12:50 PM: 6 (00-hq/HANDOVER-25DEC.md).\n2. Key pending pull requests identified in pipeline (324, 340, 299, 346): 4.\n3. Total critical work units tracked: 6 + 4 = 10 items.\n4. Completion rate calculation: (6 / 10) * 100 = 60.0%.\n5. Rounded completion rate: 60%.\n\n### Recommendation\n**RECOMMEND:** Merge PR 324 immediately, then process PR 340, PR 299, and PR 346.\n\n*Why:* PR 324 clears the GitHub Actions queue bottleneck, allowing marketing automation (6 AM/6 PM) and Map Story order processing (every 15 minutes) to run without delay.",
   "best_rank": 15,
-  "last_error": "no model answered"
+  "lint_last": [
+   "unfinished placeholder \"TBD\""
+  ]
  },
  {
   "id": "W-first-exec-dri-keeper",
@@ -3100,7 +3102,21 @@
   "created": "2026-12-25T13:05:28+00:00",
   "role": "exec-dri-keeper",
   "checker": "exec-gatekeeper",
-  "proof": "no product without an owner or a clear gap"
+  "proof": "no product without an owner or a clear gap",
+  "updated": "2026-12-28T00:26:14Z",
+  "kind": "extract",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Assign a single named owner (Akhil) to each listed product, citing the company fact that Akhil is the founder and the only person who can open the exec gates.\n- Remove “UNVERIFIED” tags for owners; the owner is now verified via company facts.\n- Keep the status notes (e.g., “Payments open soon”) but ensure each product entry includes the owner line.\n- Add a brief note that the exec‑gatekeeper role (held by Akhil) is the authoritative owner for all Executive and PMO‑tracked products.",
+  "draft_prev": "Owner registry — live products (Executive and PMO)\nKavi, Owner registry keeper, Kalpa Labs. 25 Dec 2026.\n\nSources read: 00-hq/agents/org/roles.json (L1-L60) and 00-hq/status/money-loop.json. The roles.json roles array and most of money-loop.json were cut off in what I received, so anything not shown below is UNVERIFIED.\n\n1. Exam kits (₹199) — stream id: kits. Owner: nobody named yet (gap). Checker: UNVERIFIED (no gate mapped to this stream in the excerpt). Status: buy page shows \"Payments open soon\", so it is not taking money today.\n2. Photo Studio app (₹99 / $4.99) — stream id: apps. Owner: nobody named yet (gap). Checker: UNVERIFIED. Status: buy page shows \"Payments open soon\", not taking money today.\n3. On sale today per COMPANY FACTS — Map Story skill, Chart Story skill, both skills pack, made-for-you video (India only). These do not appear in the money-loop excerpt I can see, so owner, checker and status are UNVERIFIED.\n4. Named role holders — roles.json L1-L60 lists departments and gates (exec → exec-gatekeeper, product → product-gate, … legal → legal-compliance) but the roles array stops at exec-ceo, so who holds each role is UNVERIFIED. COMPANY FACTS names Akhil as the one founder; roles.json does not confirm exec-ceo = Akhil.\n5. Gates only Akhil can open (money-loop): legal sign-off (terms, refunds, claims), merging code (no pull request goes live without his yes), and no real-money trading (gold bot stays on demo). These are checked by Akhil through the exec gate.\n\nBottom line: no visible money stream or on-sale product has a confirmed named owner yet. That is the registry gap for Akhil to fill. No product is on sale unless COMPANY FACTS says so; the two streams above show \"Payments open soon\".",
+  "best_rank": 13
  },
  {
   "id": "W-first-product-gate",

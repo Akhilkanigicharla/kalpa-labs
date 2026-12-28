@@ -1,10 +1,10 @@
 {
- "at": "2026-12-28T17:45:59.658691+00:00",
+ "at": "2026-12-28T18:15:33.561793+00:00",
  "funnel": {
-  "found": 85,
-  "ideas": 60,
+  "found": 86,
+  "ideas": 61,
   "new": 46,
-  "watch": 13,
+  "watch": 14,
   "planned": 0,
   "building": 0,
   "launched": 0,
@@ -418,6 +418,36 @@
      "source": "huggingface",
      "url": "https://huggingface.co/spaces/mteb/leaderboard",
      "title": "MTEB Leaderboard",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0061",
+   "concept": "Code-driven illustration tool",
+   "world": "b2",
+   "score": 58.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Designers, developers, marketers",
+   "how_earns": "Subscription, API usage fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50724017",
+     "title": "Code-driven AI illustrations are more useful than images from image models",
      "ok": true
     }
    ]
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0027",
-   "concept": "Heat Pump API Hub",
-   "world": "hq",
-   "score": 0.0,
-   "features": {
-    "demand": 1,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "blocked",
-   "money_quote": "",
-   "who_pays": "smart home integrators",
-   "how_earns": "API usage fees",
-   "blocked_why": "blocked by Kalpa rules: pump",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "hn",
-     "url": "https://news.ycombinator.com/item?id=51005157",
-     "title": "Bosch launches official heat pump APIs for local and remote access",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1928,7 +1928,7 @@
   {
    "name": "hn",
    "budget": 19,
-   "finds": 19,
+   "finds": 20,
    "planned": 0,
    "wins": 0
   },

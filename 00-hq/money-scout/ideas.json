@@ -2888,6 +2888,51 @@
    "world": "b3",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0061": {
+   "id": "MS0061",
+   "concept": "Code-driven illustration tool",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50724017",
+     "title": "Code-driven AI illustrations are more useful than images from image models",
+     "text": "Code-driven AI illustrations are more useful than images from image models https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+     "signals": {
+      "points": 477,
+      "comments": 201
+     },
+     "licence": "n/a",
+     "at": "2026-12-02T01:56:11Z",
+     "ok": true,
+     "concept": "Code-driven illustration tool",
+     "who_pays": "Designers, developers, marketers",
+     "how_earns": "Subscription, API usage fees",
+     "kalpa_angle": "Free basic generator with open‑source libs, premium templates and API integration",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Designers, developers, marketers",
+   "how_earns": "Subscription, API usage fees",
+   "kalpa_angle": "Free basic generator with open‑source libs, premium templates and API integration",
+   "stage": "watch",
+   "found": "2026-12-28T18:15:33.561793+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 58.3,
+   "world": "b2",
+   "blocked_why": "",
+   "licence_note": "",
+   "researched": "2026-12-28T18:15:33.561793+00:00"
   }
  },
  "seen": [
@@ -2975,7 +3020,8 @@
   "https://news.ycombinator.com/item?id=51083217",
   "https://dev.to/adioof/everyone-is-shipping-apps-and-nobody-is-using-them-12mj",
   "https://news.ycombinator.com/item?id=51084326",
-  "https://news.ycombinator.com/item?id=50680168"
+  "https://news.ycombinator.com/item?id=50680168",
+  "https://news.ycombinator.com/item?id=50724017"
  ],
  "stats": {
   "github": {
@@ -2984,7 +3030,7 @@
    "wins": 0
   },
   "hn": {
-   "finds": 19,
+   "finds": 20,
    "planned": 0,
    "wins": 0
   },
@@ -3010,5 +3056,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 60
+ "next_id": 61
 }

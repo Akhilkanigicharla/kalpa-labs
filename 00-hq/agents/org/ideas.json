@@ -5147,6 +5147,38 @@
    "rice": 0.0,
    "id": "IDEA0321",
    "at": "2026-12-28T06:56:08Z"
+  },
+  {
+   "title": "Automated Secrets & Access Audit Service",
+   "kind": "service",
+   "why": "The 'Secrets and access auditor' role has 0 tasks completed, indicating a gap in verifying credential hygiene for Kalpa's APIs and extensions. Offering a paid, automated audit service to check for exposed secrets in client codebases or Kalpa's own infrastructure would address a critical reliability and security concern, potentially preventing data breaches and building trust for enterprise sales.",
+   "by": "sec-appsec",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0322",
+   "at": "2026-12-28T07:31:23Z"
+  },
+  {
+   "title": "Security Compliance Certification for Exam Kits",
+   "kind": "kit",
+   "why": "With 'Security compliance' showing only 1 good task out of 3, there is a risk that exam kits may not meet basic data privacy standards (like GDPR or local education data laws). Creating a 'Security-Verified' badge or compliance report for exam kits could differentiate Kalpa's products in the B2B education market, justifying a premium price point and reducing liability.",
+   "by": "sec-appsec",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0323",
+   "at": "2026-12-28T07:31:23Z"
   }
  ]
 }

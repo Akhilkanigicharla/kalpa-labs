@@ -1257,7 +1257,7 @@
   "owner": "Kalpa",
   "title": "Book 17 of 22: Study habits book. Publish 28 Feb 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): Each chapter contains only 5 headings instead of the required 6.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-26T02:47:26+00:00",
   "updated": "2026-12-28T05:52:51Z",
   "kind": "reasoning",
@@ -1272,7 +1272,10 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/OW-book-17-study-habits.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-28T07:27:59Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft correctly provides six headings per chapter with all required components and adheres to all constraints.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-book-13-recipes",
@@ -1334,7 +1337,7 @@
   "owner": "Kalpa",
   "title": "Book 19 of 22: Learn-to-draw icons book. Publish 7 Mar 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Learn-to-draw simple icons book, raw material: 300 everyday objects in 12 groups that can be drawn with 5 simple strokes or fewer, each with the first three shapes to draw. No logos, brands or characters.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-26T02:47:35+00:00",
   "updated": "2026-12-28T05:54:18Z",
   "kind": "reasoning",
@@ -1347,7 +1350,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-book-19-icons.md"
+  "output": "00-hq/knowledge/OW-book-19-icons.md",
+  "reviewed": "2026-12-28T07:27:59Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft follows all instructions, including marking unsourced info as UNKNOWN and providing a plan instead of the finished book.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261228",

@@ -1,7 +1,7 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 17,
-  "GEMINI_API_KEY|gemma-4-31b-it": 18,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 19,
+  "GEMINI_API_KEY|gemma-4-31b-it": 20,
   "GROQ_API_KEY|openai/gpt-oss-120b": 5,
   "GROQ_API_KEY|openai/gpt-oss-20b": 5,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 4
@@ -12,13 +12,13 @@
  "spent_models": {},
  "tokens": {
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
-   3645,
-   94,
+   6039,
+   126,
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
-   4944,
-   82,
+   7055,
+   108,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [

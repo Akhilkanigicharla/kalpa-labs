@@ -8469,7 +8469,7 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-28T06:27:39Z",
+  "updated": "2026-12-28T06:55:12Z",
   "last_error": "no model answered"
  },
  {
@@ -8496,6 +8496,31 @@
    "04-extensions/store/listing.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md"
+  ]
+ },
+ {
+  "id": "M-b4-tab-lifeboat-2026w52-backcheck-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Setu",
+  "playbook": "mkt-backcheck",
+  "kind": "mkt_check",
+  "title": "Meaning check of the Telugu and Hindi posts: M-b4-tab-lifeboat-2026w52",
+  "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): Tab Lifeboat & Pro - Chrome extension that saves every tab and tab group with automatic crash-proof snapshots. Free forever, with Pro ($4/mo, $19/yr, $36 lifetime) via Dodo Payments or Razorpay. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-28T00:00:00Z",
+  "campaign": "M-b4-tab-lifeboat-2026w52",
+  "stage": "backcheck",
+  "round": 3,
+  "product": "b4-tab-lifeboat",
+  "camp_world": "b4",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-copy-r3.md",
+   "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-telugu-r3.md",
+   "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-hindi-r3.md"
   ]
  }
 ]

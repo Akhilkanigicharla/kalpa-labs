@@ -2474,6 +2474,8 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-28T00:00:00Z",
-  "source_task": "W-first-mkt-email"
+  "source_task": "W-first-mkt-email",
+  "updated": "2026-12-28T01:54:24Z",
+  "last_error": "no model answered"
  }
 ]

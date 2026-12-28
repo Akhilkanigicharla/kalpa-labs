@@ -1084,7 +1084,7 @@
   "role": "product-pm-api",
   "checker": "product-gate",
   "proof": "a build or drop line with its reason",
-  "updated": "2026-12-28T11:51:10Z",
+  "updated": "2026-12-28T12:21:08Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",

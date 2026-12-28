@@ -1372,14 +1372,18 @@
   "owner": "Kalpa",
   "title": "What people complain about in other tab savers, and which of it we already solve",
   "details": "From the open-work list (the brain handed it out). Steps: From the research file only: a table of the 8 most repeated complaints, the source line for each, whether Tab Lifeboat solves it today (yes, partly, no) with the README line that proves it. No guesses.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T02:47:36+00:00",
-  "updated": "2026-12-28T06:52:23Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "I’m ready to pull the data straight from the research file, but I can’t find it in the repository snapshot you’ve provided. Could you point me to the exact file (or share its contents) that lists the complaints about other tab savers? Once I have that, I’ll extract the eight most repeated issues, cite the source lines, and match them against the Tab Lifeboat README to indicate whether each is solved today.",
-   "openai/gpt-oss-20b"
-  ]
+  "updated": "2026-12-28T07:23:01Z",
+  "kind": "extract",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-tab-manager-complaints.md"
  }
 ]

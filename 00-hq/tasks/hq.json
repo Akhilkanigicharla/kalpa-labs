@@ -3158,8 +3158,20 @@
   "role": "cs-gate",
   "checker": "exec-gatekeeper",
   "proof": "five rules, ten examples",
-  "updated": "2026-12-28T01:51:53Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T02:23:00Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Update the BotBhai refund rule to “full refund within 7 days if it doesn’t work as described.”  \n- Remove the claim that exam kits have a 48‑hour refund; no refund policy is stated in the facts.  \n- Ensure no mention of “any reason” for refunds unless the facts allow it.  \n- Remove any reference to “fixed in 48 hours” for exam kits.  \n- Re‑phrase the refund examples to match the verified company facts.",
+  "draft_prev": "Five rules for customer replies\n\n1. Check availability and requirements\nOnly mention prices for items on sale in India. For everything else, write \"opens soon\". If mentioning Map Story or Chart Story skills, you must state that a paid Claude plan with code execution is required.\nGood: Map Story is ₹299 in India. You will need a paid Claude plan with code execution to use it.\nBad: Buy BotBhai now for ₹999.\n\n2. No fake claims or guarantees\nDo not use the word \"guaranteed\". Do not mention customer counts, savings percentages, or specific results unless a repo file proves it.\nGood: The exam study tracker is free to use today.\nBad: BotBhai is guaranteed to save you 20% on your monthly costs.\n\n3. Use product-specific refund rules\nNever use a blanket refund policy. BotBhai is a full refund within 7 days for any reason. Exam kits are fixed in 48 hours or refunded. Photo Studio and agent templates are refunded within 7 days only if they do not work as described.\nGood: For BotBhai, you can get a full refund within 7 days of paying, no reason needed.\nBad: All Kalpa Labs products come with a 7-day money-back guarantee.\n\n4. Be honest about contact channels\nDo not claim to have a WhatsApp Business API. Tell customers to use website chat or Telegram.\nGood: You can reach us via website chat or Telegram.\nBad: Please message us on our official WhatsApp Business API for support.\n\n5. Keep it human and short\nAvoid formal AI language, staged apologies, or sales talk. Use plain English.\nGood: Sorry about the glitch. I will fix it for you now.\nBad: We sincerely apologize for any inconvenience this may have caused. We are committed to providing excellence.",
+  "best_rank": 15
  },
  {
   "id": "W-first-cs-incident-comms",
@@ -3168,7 +3180,7 @@
   "owner": "Kavi",
   "title": "Incident communications (Customer): What we tell buyers when payments or downloads break",
   "details": "Three ready messages: we know, we are fixing it, it is fixed. Drafts only. read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md proof: three messages under 60 words each checked by: cs-gate target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/launch/ROLLBACK.md",
    "00-hq/agents/company-facts.md"
@@ -3176,7 +3188,18 @@
   "created": "2026-12-25T13:08:28+00:00",
   "role": "cs-incident-comms",
   "checker": "cs-gate",
-  "proof": "three messages under 60 words each"
+  "proof": "three messages under 60 words each",
+  "updated": "2026-12-28T02:25:22Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-cs-incident-comms.md"
  },
  {
   "id": "W-first-eng-ml",

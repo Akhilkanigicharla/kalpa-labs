@@ -1055,7 +1055,7 @@
   "role": "qa-e2e",
   "checker": "qa-regression-gate",
   "proof": "a list of missing cases, worst first",
-  "updated": "2026-12-28T08:53:51Z",
+  "updated": "2026-12-28T09:23:11Z",
   "last_error": "no model answered"
  },
  {

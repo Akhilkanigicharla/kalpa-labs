@@ -5373,7 +5373,7 @@
     "https://www.zaproxy.org/docs/docker/baseline-scan/"
    ],
    "revenue_month_inr": null,
-   "status": "scored",
+   "status": "in pipeline",
    "rice": 533.33,
    "id": "IDEA0335",
    "at": "2026-12-28T21:00:39Z"

@@ -171,6 +171,20 @@
     "https://github.com/trufflesecurity/trufflehog"
    ],
    "history": []
+  },
+  "IDEA0335": {
+   "title": "OWASP ASVS & ZAP Automated Baseline Security Review Process",
+   "owner": "sec-appsec",
+   "component": "process",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-28T21:29:25Z",
+   "rice": 533.33,
+   "sources": [
+    "https://owasp.org/www-project-application-security-verification-standard/",
+    "https://www.zaproxy.org/docs/docker/baseline-scan/"
+   ],
+   "history": []
   }
  },
  "incidents": [],

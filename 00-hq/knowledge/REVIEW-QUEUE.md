@@ -1,11 +1,11 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-304 drafts wait for review: advisory 24, b1 12, b2 3, b3 1, b4 10, b5 3, b6 3, b7 1, b8 4, hq 5, legal 21, marketing 217.
+305 drafts wait for review: advisory 24, b1 12, b2 3, b3 1, b4 10, b5 3, b6 3, b7 1, b8 5, hq 5, legal 21, marketing 217.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
 |---|---|---|---|---|---|---|
-| 1 | [R-b1-post-20261227](R-b1-post-20261227.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 1 d |
+| 1 | [R-b1-post-20261228](R-b1-post-20261228.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 0 d |
 | 2 | [R-b1-outreach-20261228](R-b1-outreach-20261228.md) Outreach drafts for BotBhai (first-10-customers plan) | b1 | Doot | 5/4/4/5 |  | 0 d |
 | 3 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 6 d |
 | 4 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 51 d |

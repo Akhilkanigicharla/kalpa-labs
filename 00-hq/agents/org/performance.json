@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T01:31:51Z",
+ "at": "2026-12-28T01:55:57Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -437,8 +437,8 @@
    "agent": "Illustrator",
    "role": "design-illustrator",
    "dept": "design",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -582,8 +582,8 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 82,
-   "rejected": 39
+   "n": 83,
+   "rejected": 40
   },
   {
    "agent": "YouTube manager",
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-28T01:31:51Z",
+ "updated": "2026-12-28T01:55:57Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1047,7 +1047,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1512,11 +1512,11 @@
   "design-illustrator": {
    "name": "Illustrator",
    "dept": "design",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.43,
-   "rank_score": 0.0,
+   "score": 3.57,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1599,7 +1599,7 @@
    "tasks": 6,
    "good": 3,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.41,
    "rank_score": 0.1876,
    "provisional": true,
    "action": "keep",
@@ -1728,11 +1728,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 82,
+   "tasks": 83,
    "good": 40,
    "stars": 3.0,
-   "score": 3.24,
-   "rank_score": 0.3826,
+   "score": 3.23,
+   "rank_score": 0.3776,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1947,7 +1947,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2263,9 +2263,9 @@
   "eng": 0.425,
   "quality": 0.432,
   "security": 0.427,
-  "design": 0.898,
+  "design": 0.9,
   "content": 0.652,
-  "marketing": 0.613,
+  "marketing": 0.612,
   "sales": 0.626,
   "customer": 0.535,
   "finance": 0.483,

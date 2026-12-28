@@ -1140,7 +1140,7 @@
   "role": "eng-accessibility",
   "checker": "eng-code-reviewer",
   "proof": "each miss quotes the tag",
-  "updated": "2026-12-28T22:53:24Z",
+  "updated": "2026-12-28T23:23:16Z",
   "last_error": "no model answered"
  },
  {

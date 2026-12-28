@@ -2351,8 +2351,16 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 36000,
-  "updated": "2026-12-27T23:53:18Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-28T00:30:49Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 11: the quoted words \"Privacy notice has only one consent tick for conta\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 11: the quoted words \"Privacy notice has only one consent tick for conta\" are not in the file reviewed; copy them exactly or drop the finding",
+  "draft_prev": "**Scope:** 00-hq/site/privacy.html, 00-hq/site/index.html (footer) · Missing pages: none  \n\n**Findings (max 10, P0 first):**  \n\n1. **P0 · L1** · “© 2026 Kalpa Labs · Hyderabad · …​” · Rule: footer must display **legal name, city, email** (§1) · Fix: replace footer text with  \n   “© 2026 Kalpa Labs, a sole proprietorship of Akhil Kanigicharla – Hyderabad – Email: hustlerlobo29@gmail.com”.  \n\n2. **P0 · L2** · *Missing grievance‑officer line in footer* · Rule: site‑wide grievance officer name + contact (email/phone) required (§1, 3) · Fix: add to footer  \n   “Grievance Officer: Akhil Kanigicharla, Proprietor, Email: hustlerlobo29@gmail.com”.  \n\n3. **P1 · L27** · “Privacy notice has only one consent tick for contact; no separate marketing or WhatsApp opt‑in” · Rule: marketing‑opt‑in and WhatsApp‑opt‑in must be **separate** (§3, 8) · Fix: add two unchecked boxes, e.g.  \n   - “I agree to receive marketing communications (email/SMS/WhatsApp).”  \n   - “I agree to be contacted on WhatsApp for support.”  \n\n**Facts check:**  \n\n| Item | Page says | COMPANY FACTS says / match |\n|------|-----------|----------------------------|\n| Price | *none listed* | match (no price on privacy/footer) |\n| Plan | *none listed* | match |\n| Refund window | *none listed* | match (refund windows are on product pages per COMPANY FACTS) |\n| Delivery promise | *none listed* | match |\n| Contact detail | “hustlerlobo29@gmail.com” (privacy & footer); “aakhiil51458@gmail.com” (outside‑India data contact) | match (no conflict with COMPANY FACTS) |\n\n**Not legal advice:** checked against Kalpa checks L1‑L30 only.  \n\n**Lawyer read:** NEEDS LAWYER – L1 (identity wording); L2 (grievance‑officer wording) | none needed for other findings.",
+  "best_rank": -1
  },
  {
   "id": "L-OW-first-mkt-pr",
@@ -2368,9 +2376,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T00:00:00Z",
-  "source_task": "OW-first-mkt-pr"
+  "source_task": "OW-first-mkt-pr",
+  "updated": "2026-12-28T00:33:13Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "council: openai/gpt-oss-120b, qwen/qwen3.8-27b (2 of 2 PASS)",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/L-OW-first-mkt-pr.md"
  },
  {
   "id": "L-W-first-design-motion",

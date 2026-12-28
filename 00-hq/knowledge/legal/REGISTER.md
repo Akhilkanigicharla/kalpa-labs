@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-OW-first-mkt-pr · Legal check of OW-first-mkt-pr (b4): PR and communications (Marketing): A launch note for 
+_2026-12-28T00:33:13Z · `00-hq/knowledge/L-OW-first-mkt-pr.md`_
+- 1. P0 · L1 · MISSING: email contact · Rule: Identity block needs legal name, city and email. · Fix: Add an email contact line under Address.
+- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact and 48 h / 1 month timeline must be shown. · Fix: Add grievance officer details.
+- 3. P0 · L7 · "Pro version: Opens soon." · Rule: Urgency or "opens soon" claim must be true and dated. · Fix: Replace with a dated launch line set by Akhil, or remove "Opens soon".
+- 4. P0 · L26 · "Data retention and deletion are handled locally by your browser storage." · Rule: Privacy notice must state retention and a user delete route. · Fix: Add how long tabs are kept and how a user deletes them.
+
 ### L-M-b4-tab-lifeboat-2026w52-pack-r2 · Legal check of M-b4-tab-lifeboat-2026w52-pack-r2 (marketing): Marketing pack for legal rev
 _2026-12-27T09:00:59Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r2.md`_
 - 1. P0 · L1 · "Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy (policy pages 1.0, merged 19 Dec 2026). No street address (owner's rule) and no phone." · Rule: 
@@ -156,9 +163,3 @@ _2026-12-22T01:51:13Z · `00-hq/knowledge/L-R-b1-outreach-20261221.md`_
 ### L-R-b1-post-20261221 · Legal check of R-b1-post-20261221 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-22T01:23:03Z · `00-hq/knowledge/L-R-b1-post-20261221.md`_
 - 1. P0 · L7 · "14-day free pilot opens soon" · Rule: Urgency claims must be true and dated · Fix: Add a launch date or "from [date]" after "opens soon"
-
-### L-M-b8-map-story-launch-pack-r3 · Legal check of M-b8-map-story-launch-pack-r3 (marketing): Marketing pack for legal review:
-_2026-12-21T22:20:31Z · `00-hq/knowledge/L-M-b8-map-story-launch-pack-r3.md`_
-- 1. P0 · L1 · "We write" · Rule: Seller identity (name, location) missing from the body text or footer of marketing drafts · Fix: Add seller identity in the footer: Kalpa Labs, Hyderabad.
-- 2. P1 · L2 · "We write" · Rule: Grievance officer details (name, designation, email, 48h response) missing from marketing pack footer · Fix: Add grievance officer contact details in the footer.
-- Lawyer read: NEEDS LAWYER - marketing copy touches third-party trademarks (Anthropic/Claude) and unreleased product terms | none needed for these findings

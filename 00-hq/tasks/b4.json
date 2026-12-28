@@ -1327,7 +1327,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing.; read: 04-extensions/store/listing.md, 04-extensions/README.md; proof: every claim has its listing line; checked by: mkt-gate; target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: number \"3 spaces\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet); number \"12 spaces\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
   "status": "todo",
   "created": "2026-12-28T02:47:13+00:00",
-  "updated": "2026-12-28T04:24:05Z",
+  "updated": "2026-12-28T04:51:30Z",
   "kind": "copy",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",

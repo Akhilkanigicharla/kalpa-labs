@@ -5019,6 +5019,22 @@
    "rice": 0.0,
    "id": "IDEA0313",
    "at": "2026-12-28T03:29:02Z"
+  },
+  {
+   "title": "Security Compliance Report Generator for Exam Kits",
+   "kind": "kit",
+   "why": "The 'Security compliance' role has low performance (1 good out of 3 tasks). Automating the generation of compliance reports (e.g., GDPR, data privacy) for exam kit customers adds a professional layer to the product, making it more sellable to institutional buyers who require proof of data security.",
+   "by": "sec-appsec",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0314",
+   "at": "2026-12-28T03:58:04Z"
   }
  ]
 }

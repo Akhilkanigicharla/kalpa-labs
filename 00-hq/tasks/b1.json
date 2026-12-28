@@ -2586,7 +2586,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 01-botbhai (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "done",
   "read": [
    "01-botbhai/design/eng-check.md",
    "01-botbhai/README.md"
@@ -2606,7 +2606,10 @@
    "rules": 4
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b1-security-20261228.md"
+  "output": "00-hq/knowledge/R-b1-security-20261228.md",
+  "reviewed": "2026-12-28T03:56:18Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft identifies the required gaps and provides the requested details, fixes, and tests without inventing existing results or violating any rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-outreach-20261228",

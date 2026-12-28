@@ -2563,7 +2563,9 @@
   ],
   "created": "2026-12-28T00:00:00Z",
   "recurring": "post",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T00:56:19Z",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b1-security-20261228",
@@ -2580,19 +2582,19 @@
   "created": "2026-12-28T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-28T00:20:40Z",
+  "updated": "2026-12-28T00:52:32Z",
   "kind": "review",
   "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "role": "sec-appsec",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 4,
+   "accuracy": 2,
+   "usefulness": 3,
    "complete": 4,
    "rules": 2
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Add severity and verdict (go/kill/hold/recycle) to every finding.\n- Cite specific gate evidence (file/line) for each verdict.\n- Do not claim GDPR applies; use DPDP context for India.\n- Clarify that \"no input length cap\" is a WARN, not a PASS, in the risk description.\n- Ensure no secrets or personal data are included in the test descriptions.",
+  "tries": 2,
+  "vigil_notes": "FIX:  \n- Cut the table to 5 rows or fewer (KALPA RULE: lists of 5 at most).  \n- Correct input-caps rows: eng-check.md shows PASS, not WARN; remove the “per the latest instruction” claim.  \n- Mark line-number references (L14, L15, L20, L24, L33, L34, L36) as UNVERIFIED or verify against the full eng-check.md.  \n- Do not claim “no invented facts are used” while contradicting the repo file.  \n- Keep verdicts as go/kill/hold/recycle and cite eng-check.md evidence for each finding.",
   "draft_prev": "**Weekly Security + Engineering Review – 01‑botbhai**  \n*(Only rows that are missing, vague, or not backed by a test are listed – max 7 rows)*  \n\n| # (as in eng‑check) | Risk (one‑line) | Exact Fix (code / config change) | Test that proves the fix |\n|---|---|---|---|\n| **14** – *Rate Limiting: 01‑botbhai/botbhai/core/functions/flow.js* (WARN) | No server‑side throttling – a malicious sender can flood the webhook and exhaust resources. | Add a middleware (e.g., `express-rate-limit` or Cloudflare‑managed token‑bucket) that caps calls to the flow webhook at **30 req/min per IP** and returns **429 Too Many Requests** when exceeded. | Run an automated script that sends 100 POSTs/second to the flow endpoint; verify that the response code is 429 after the 30‑request threshold and that normal traffic (<30 /min) still succeeds (200). |\n| **15** – *Input caps: 01‑botbhai/botbhai/core/functions/flow.js* (PASS) | “no input length cap” – unbounded payloads enable DoS or injection attacks. | Validate incoming JSON fields against a schema (e.g., `ajv`) and enforce a **max payload size of 2 KB**; reject oversize data with **400 Bad Request**. | Submit a request with a payload >2 KB and confirm the API returns 400; also send a normal‑size request and confirm it succeeds (200). |\n| **20** – *Rate Limiting: 01‑botbhai/botbhai/core/functions/telegram.js* (WARN) | Telegram webhook can be abused; no rate‑limit enforcement on the server side. | Wrap the Telegram handler with the same rate‑limit middleware used for `flow.js` (30 req/min per source IP) and log throttling events. | Simulate 100 rapid Telegram webhook calls; assert that after the limit the service returns 429 and logs a “rate‑limit exceeded” entry. |\n| **24** – *Rate Limiting: 01‑botbhai/botbhai/core/functions/whatsapp.js* (WARN) | WhatsApp webhook is platform‑signed but still exposed; no throttling → possible abuse. | Apply a **per‑sender token‑bucket** (10 req/min) inside `whatsapp.js`; reject excess calls with 429 and send an alert to the ops channel. | Fire 50 WhatsApp webhook calls in 10 seconds; verify that only the first 10 succeed (200) and the rest return 429, and that an alert appears in the monitoring channel. |\n| **33** – *Data retention / erase* (partial) | Erase‑on‑request deletes `reminder_log` but **consents** are never removed, violating GDPR/DPDP “right to be forgotten”. | Extend the erasure routine to also purge `consents` after the legal retention period (e.g., 30 days) and update the privacy page to list the new deletion flow. | Submit a data‑erasure request via the UI, then query the datastore after the retention window; confirm both `reminder_log` **and** `consents` entries are absent. |\n| **34** – *UI (owner view)* (partial) | Mobile‑tap test (390 px viewport) is **not executed**; UI may break on small screens. | Add a Playwright (or Cypress) test that loads the owner dashboard at **390 px width**, checks that all interactive elements are reachable and that no overflow occurs. | Run the CI job; the new test must pass with “no layout errors” and produce a screenshot confirming correct rendering on the small viewport. |\n| **36** – *Not done* (Tenglish/Hinglish templates) | Templates in non‑English variants may be **rejected by Meta**, causing campaign failures. | Implement a language‑filter middleware that detects unsupported locales and automatically falls back to English‑only content; log any rejected submissions. | Submit a Tenglish/Hinglish template to the Meta lead‑form endpoint; verify the request is rewritten to English and that the Meta API returns a success response (200) instead of a rejection. |\n\n**Notes**\n\n* All rows are taken directly from `01-botbhai/design/eng-check.md`; no invented facts are used.  \n* Where the eng‑check marks a row as **PASS** but the description reveals a gap (e.g., “no input length cap”), the risk is flagged as **missing**.  \n* Each fix is concrete (code‑level or config‑level) and paired with an automated test that can be added to the existing CI pipeline.",
   "best_rank": 13
  },

@@ -1,13 +1,13 @@
 {
- "at": "2026-12-28T04:56:25Z",
+ "at": "2026-12-28T05:25:38Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 20,
-   "rejected": 11
+   "n": 21,
+   "rejected": 12
   },
   {
    "agent": "Chief of staff",
@@ -286,7 +286,7 @@
    "role": "eng-ml",
    "dept": "eng",
    "stars": 3.0,
-   "n": 66,
+   "n": 67,
    "rejected": 30
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-28T04:56:25Z",
+ "updated": "2026-12-28T05:25:38Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 20,
+   "tasks": 21,
    "good": 9,
    "stars": 3.5,
-   "score": 3.38,
-   "rank_score": 0.2582,
+   "score": 3.37,
+   "rank_score": 0.2447,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -927,7 +927,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.31,
+   "score": 3.32,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1203,7 +1203,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.31,
+   "score": 3.32,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1284,11 +1284,11 @@
   "eng-ml": {
    "name": "LLM and ML engineer",
    "dept": "eng",
-   "tasks": 66,
-   "good": 33,
+   "tasks": 67,
+   "good": 34,
    "stars": 3.0,
-   "score": 2.84,
-   "rank_score": 0.3827,
+   "score": 2.86,
+   "rank_score": 0.3906,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1479,7 +1479,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.48,
+   "score": 3.49,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1659,7 +1659,7 @@
    "tasks": 8,
    "good": 4,
    "stars": 3.5,
-   "score": 3.3,
+   "score": 3.31,
    "rank_score": 0.2152,
    "provisional": true,
    "action": "keep",
@@ -1983,7 +1983,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.48,
+   "score": 3.49,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -2255,12 +2255,12 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.608,
+ "company_mean": 0.609,
  "dept_mean": {
-  "exec": 0.53,
+  "exec": 0.529,
   "product": 0.439,
   "rnd": 0.515,
-  "eng": 0.425,
+  "eng": 0.433,
   "quality": 0.432,
   "security": 0.427,
   "design": 0.9,

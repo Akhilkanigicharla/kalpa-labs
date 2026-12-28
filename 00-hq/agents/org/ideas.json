@@ -5083,6 +5083,22 @@
    "rice": 0.0,
    "id": "IDEA0317",
    "at": "2026-12-28T04:56:26Z"
+  },
+  {
+   "title": "Compliance-Ready Exam Kit Certification",
+   "kind": "kit",
+   "why": "Security compliance has only 1 good result out of 3 tasks. By creating a 'Certified Secure' badge for exam kits that pass automated compliance checks, Kalpa can differentiate its products in a crowded market, appealing to institutions that require verified security standards, thus increasing sales reliability.",
+   "by": "sec-appsec",
+   "reach": 1000.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0318",
+   "at": "2026-12-28T05:25:39Z"
   }
  ]
 }

@@ -3332,7 +3332,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2026-12-28T16:24:47Z",
+  "updated": "2026-12-28T16:51:25Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -3343,7 +3343,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- too thin: 55 words, at least 80 needed",
   "draft_prev": "Verdict: HOLD\nReason: The CSS files are missing from the context.\n\nMap Story page\n1. Pay in India button: UNVERIFIED\n2. Skill bundle selector: UNVERIFIED\n3. Claude plan link: UNVERIFIED\n\nQR page\n1. Generate button: UNVERIFIED\n2. Pro upgrade button: UNVERIFIED\n3. Style selector: UNVERIFIED\n\nDate: 25 Dec 2026 (UNVERIFIED)\nChecked by: design-critic\nTarget: quality",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-eng-database",

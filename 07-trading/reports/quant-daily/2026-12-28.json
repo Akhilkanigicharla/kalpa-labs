@@ -1,0 +1,238 @@
+{
+ "made_at_utc": "2026-12-28 03:00:00",
+ "data": {
+  "history_to": "2026-12-11 18:00:00",
+  "futures_spot_gap_usd": 11.8,
+  "recent_to": "2026-12-28 02:00:00",
+  "hours": 47206,
+  "last_hour": "2026-12-28 02:00:00"
+ },
+ "price": 3614.1,
+ "regime": {
+  "kind": "range",
+  "d1_volatility_vs_100d": 0.76,
+  "h4_trend_strength": -0.97,
+  "h4_ema50_side": -1,
+  "wild_gold_skip_on": false
+ },
+ "macro": {
+  "available": true,
+  "as_of": "2026-12-22",
+  "dollar_index": 125.88,
+  "dollar_5d_pct": 0.24,
+  "real_yield_10y": 2.86,
+  "real_yield_5d_change": 0.09,
+  "gold_reading": "headwind"
+ },
+ "big_players": {
+  "available": true,
+  "usable_from_utc": "2026-12-25 23:00:00",
+  "funds_net_long_share": 0.285,
+  "rank_3y": 0.45,
+  "change_13w": -0.011,
+  "reading": "not crowded",
+  "rules": [
+   "T0097 skip buys when crowded long, sells when crowded short",
+   "T0098 skip trades against a strong 13-week change"
+  ]
+ },
+ "papers": [
+  {
+   "title": "Markovian Shock-Source Tracing and Multidimensional Asset Roles in Exchange Rates, Gold Futures, and Bitcoin",
+   "published": "2026-09-03",
+   "link": "http://arxiv.org/abs/2609.03437v1",
+   "rule_to_test": "dollar index as an input"
+  },
+  {
+   "title": "Distribution-Free test for Changepoint Detection in Angular Mean Direction: Application in Finance",
+   "published": "2026-08-08",
+   "link": "http://arxiv.org/abs/2608.08112v1",
+   "rule_to_test": ""
+  },
+  {
+   "title": "Testing for Smooth Structural Change in Cointegrated Systems",
+   "published": "2026-08-04",
+   "link": "http://arxiv.org/abs/2608.03773v1",
+   "rule_to_test": ""
+  },
+  {
+   "title": "Trend-Adjusted Time Series Models with an Application to Gold Price Forecasting",
+   "published": "2026-01-19",
+   "link": "http://arxiv.org/abs/2601.12706v2",
+   "rule_to_test": "deep sequence model in the forecast benchmark"
+  },
+  {
+   "title": "Gold Price Prediction Using Long Short-Term Memory and Multi-Layer Perceptron with Gray Wolf Optimizer",
+   "published": "2025-12-27",
+   "link": "http://arxiv.org/abs/2512.22606v1",
+   "rule_to_test": "deep sequence model in the forecast benchmark"
+  }
+ ],
+ "events_next_48h": [],
+ "forecast": {
+  "p_up": 0.395,
+  "model": "LightGBM (walk-forward refit today)",
+  "proven_edge": false,
+  "passed_as_trade_filter": true,
+  "note": "on its own it does not call gold's direction better than a coin flip after costs, but as a filter on v1.9's trades (skip a trade it gives under 40%) it passed the walk-forward test"
+ },
+ "setups": [
+  {
+   "setup": "Donchian H1 + Donchian M30",
+   "side": -1,
+   "trigger": 3577.4,
+   "cancel": 3651.6,
+   "kind": "breakout below the channel",
+   "distance_atr": 2.32,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.465,
+   "p_side_24h": 0.605,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "dollar and real yields agree"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.422,
+   "rank": 1
+  },
+  {
+   "setup": "Donchian H4 + Prior-week high/low + H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3569.8,
+   "cancel": 3651.6,
+   "kind": "breakout below the channel",
+   "distance_atr": 2.8,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.391,
+   "p_side_24h": 0.605,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "dollar and real yields agree"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.355,
+   "rank": 2
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3648.1,
+   "cancel": 3582.45,
+   "kind": "run through resting buy stops",
+   "distance_atr": 2.15,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.541,
+   "p_side_24h": 0.395,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.2137,
+   "rank": 3
+  },
+  {
+   "setup": "Donchian H4 + Donchian H1 + Donchian M30 + H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3651.6,
+   "cancel": 3569.8,
+   "kind": "breakout above the channel",
+   "distance_atr": 2.37,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.503,
+   "p_side_24h": 0.395,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1989,
+   "rank": 4
+  },
+  {
+   "setup": "Prior-week high/low",
+   "side": 1,
+   "trigger": 3720.0,
+   "cancel": 3569.8,
+   "kind": "break of last week's high",
+   "distance_atr": 6.69,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.0,
+   "p_side_24h": 0.395,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.0,
+   "rank": 5
+  }
+ ],
+ "yesterday": {
+  "plan_made": "2026-12-24 18:30:00",
+  "setups": [
+   {
+    "rank": 1,
+    "setup": "Prior-week high/low",
+    "side": -1,
+    "predicted": 0.719,
+    "status": "not reached"
+   },
+   {
+    "rank": 2,
+    "setup": "H1 liquidity (untaken swing low)",
+    "side": -1,
+    "predicted": 0.526,
+    "status": "not reached"
+   },
+   {
+    "rank": 3,
+    "setup": "Pullback M15",
+    "side": 1,
+    "predicted": 0.792,
+    "status": "not reached"
+   },
+   {
+    "rank": 4,
+    "setup": "Donchian H1 + Donchian M30 + H1 liquidity (untaken swing high)",
+    "side": 1,
+    "predicted": 0.658,
+    "status": "not reached"
+   },
+   {
+    "rank": 5,
+    "setup": "Donchian H4",
+    "side": 1,
+    "predicted": 0.56,
+    "status": "not reached"
+   },
+   {
+    "rank": 6,
+    "setup": "Donchian H4 + Donchian H1 + Donchian M30 + H1 liquidity (untaken swing low)",
+    "side": -1,
+    "predicted": 0.156,
+    "status": "not reached"
+   },
+   {
+    "rank": 7,
+    "setup": "H1 liquidity (untaken swing high)",
+    "side": 1,
+    "predicted": 0.178,
+    "status": "not reached"
+   }
+  ],
+  "reached": 0,
+  "predicted_reached": 3.59,
+  "n": 7
+ },
+ "judge": {
+  "rule": "a change reaches the demo only if it beats v1.9 out of sample at double costs, with no bigger worst drop, better in 2 of 3 blocks and the luck test passed",
+  "brain_winners": [
+   "g  forecast gate"
+  ],
+  "proposal": "switch the demo to g  forecast gate",
+  "forecast_model_passes": false
+ },
+ "scorecard": {
+  "plans_scored": 6,
+  "setups_scored": 41,
+  "reached": 12,
+  "predicted_reached": 21.16
+ }
+}

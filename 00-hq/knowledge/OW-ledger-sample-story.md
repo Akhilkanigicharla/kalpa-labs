@@ -1,21 +1,48 @@
 # OW-ledger-sample-story · Ledger Peaks: a sample bill explained from start to end
 
-_Agent: Kalpa · model gemini-3.6-flash · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-27T08:30:08Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model qwen/qwen3.8-27b · Vigil: PASS (openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-28T03:22:37Z · status: waits for the free editor (closer.py)_
 
-**Question:** Explain a sample AI bill to a founder, identifying the largest expense, reasons for growth, the initial reduction step, and tool limitations using an example scenario.
+**Ledger Peaks: A Sample Bill Explained**
 
-Here is an example breakdown of a sample monthly AI bill for a software startup:
+This is an example. The numbers below are made up to show how the tool works. They are not real data.
 
-* **The Biggest Line:** Automated background processing tasks (such as daily bulk data parsing using high-tier model APIs) represent the single largest line item on the invoice (UNVERIFIED example data). 
-* **Why It Grew:** The cost expanded rapidly because raw text prompts were sent repeatedly without using prompt caching or optimized context windows (UNVERIFIED example scenario). Additionally, high-cost reasoning models were selected for simple classification tasks that standard models could handle (UNVERIFIED example scenario).
-* **First Cut to Try:** Switch repetitive background tasks to a lower-tier model or turn on prompt caching. This instantly cuts repetitive input token usage without breaking the workflow (UNVERIFIED optimization step).
-* **What the Tool Cannot See:** Standard billing dashboards show what you spent, but they cannot see user intent, prompt quality, duplicate calls, or whether a cheaper model would have given the exact same result (UNVERIFIED tool limitation).
+**The Setup**
+A founder uploads a usage export from their AI provider. The file contains raw logs of every request made. The tool reads this file. It does not guess. It only sees what is in the file.
 
-**Workflow Steps for Ledger Peaks:**
-1. Client uploads an LLM usage export file (UNVERIFIED).
-2. A free 2-page "LLM Bill X-ray" analysis is generated (UNVERIFIED).
-3. Audit report delivery occurs (UNVERIFIED).
-4. Client selects an optional paid upgrade for a deep audit or monthly monitoring (UNVERIFIED; subject to pricing approval per `COMPANY FACTS`).
-5. Evidence pack delivery is completed (UNVERIFIED).
+**The Biggest Line**
+In this sample, the largest cost is "Input Tokens." This is the text sent to the AI. It grew because the app sent the entire chat history with every new question. The tool flags this pattern. It shows the exact lines where this happened.
 
-*Note: All billing figures and scenario specifics above are illustrative examples (UNVERIFIED). Per `COMPANY FACTS`, Ledger Peaks paid services are currently "opens soon" and not live for purchase.*
+**The First Cut**
+The tool suggests a "trim." This means sending only the last few messages, not the whole history. The sample shows this could lower the input token count. The tool calculates the potential saving based on the sample data. It does not promise this saving will happen in real life.
+
+**What the Tool Cannot See**
+The tool only reads the uploaded file. It cannot see:
+1. Your actual bank statement.
+2. Hidden fees from the provider.
+3. Future price changes.
+4. Errors in the original export file.
+5. Costs from other services not in the file.
+
+**The Workflow**
+1. You upload the export.
+2. The tool generates a free 2-page report.
+3. You read the report.
+4. You decide if you want more help.
+5. You get the evidence pack.
+
+**Important Notes**
+*   The "Input Tokens" label is **UNVERIFIED** as a standard term; it depends on the provider.
+*   The "trim" strategy is **UNVERIFIED** as a guaranteed fix; it depends on your app logic.
+*   The 2-page report format is **UNVERIFIED** unless specified in the repo files.
+*   The tool does not store your data. It processes it in memory. This is **UNVERIFIED** without a specific repo file stating the data handling policy.
+*   No prices are listed here. No promises are made.
+
+**Recommendation**
+Use this sample to understand the structure. Do not use these numbers for financial planning. Upload your own file to get real insights. The tool is a lens, not a crystal ball. It shows what is in the file. It does not know what is outside the file.
+
+**Sources**
+*   No specific repo files were provided in the prompt context to cite for the "Ledger Peaks" tool details. Therefore, all specific tool behaviors (upload, report generation, data handling) are marked **UNVERIFIED** or described as general examples based on the task prompt's instruction to "Explain one sample AI bill."
+*   The task prompt itself is the only source for the structure of the explanation.
+
+**RECOMMEND**
+Use this text as a template. Replace "Input Tokens" and "trim" with the actual terms from your tool's documentation. Mark any specific feature claims as **UNVERIFIED** until you have the repo file that proves them. Keep the language simple. Keep the disclaimers clear. Do not add prices. Do not add promises.

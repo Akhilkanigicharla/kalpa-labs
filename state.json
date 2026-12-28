@@ -1,12 +1,13 @@
 {
  "cursor": {
   "arxiv": {
-   "q": 11,
+   "q": 15,
    "start": {
     "0": 0,
     "1": 0,
     "10": 10,
-    "2": 10,
+    "11": 0,
+    "2": 20,
     "3": 10,
     "4": 0,
     "5": 10,
@@ -17,7 +18,7 @@
    }
   },
   "books": {
-   "at": 98000,
+   "at": 140000,
    "file": "https://archive.org/download/reminiscencesofs0000edwi/reminiscencesofs0000edwi_djvu.txt",
    "i": 2,
    "title": "reminiscences of a stock operator",
@@ -28,17 +29,17 @@
    "page": {
     "0": 1,
     "1": 1,
-    "2": 3,
+    "2": 1,
     "3": 1,
     "4": 1,
     "5": 1,
     "6": 1,
     "7": 1
    },
-   "q": 16
+   "q": 19
   },
   "hugging": {
-   "q": 13
+   "q": 16
   }
  },
  "day_start": {
@@ -48,7 +49,7 @@
  "looks_day": {
   "2026-12-28": 0
  },
- "mix_seed": 9,
- "tried": 12066,
- "tried_seen": 12066
+ "mix_seed": 10,
+ "tried": 13576,
+ "tried_seen": 13576
 }

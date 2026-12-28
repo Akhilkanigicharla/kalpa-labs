@@ -67,6 +67,9 @@
   ],
   "Bhasha": [
    "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+  ],
+  "Satya": [
+   "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING."
   ]
  },
  "experiments": [
@@ -620,7 +623,7 @@
   {
    "id": "AR010",
    "agent": "Satya",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING."
@@ -652,7 +655,12 @@
      false
     ]
    },
-   "started": "2026-12-23T09:56:34Z"
+   "started": "2026-12-23T09:56:34Z",
+   "decided": "2026-12-28T19:57:54Z",
+   "result": {
+    "rate": 0.8,
+    "n": 5
+   }
   },
   {
    "id": "AR011",
@@ -6152,6 +6160,59 @@
     ]
    },
    "started": "2026-12-28T17:52:52Z"
+  },
+  {
+   "id": "AR055",
+   "agent": "Satya",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always verify every quoted phrase by reading the source file and copying the exact text character-for-character before writing it down; never paraphrase or guess quotes."
+   },
+   "baseline": {
+    "rate": 0.5,
+    "n": 10,
+    "passes": 5
+   },
+   "snapshot": {
+    "R-legal-claims-deals-20261213": [
+     3,
+     false
+    ],
+    "R-legal-claims-botbhai-20261217": [
+     3,
+     false
+    ],
+    "R-legal-claims-lifeboat-20261218": [
+     3,
+     false
+    ],
+    "R-legal-claims-deals-20261220": [
+     0,
+     true
+    ],
+    "R-legal-claims-kits-20261222": [
+     3,
+     false
+    ],
+    "R-legal-claims-botbhai-20261224": [
+     1,
+     true
+    ],
+    "R-legal-claims-lifeboat-20261225": [
+     0,
+     true
+    ],
+    "R-legal-claims-deals-20261227": [
+     0,
+     true
+    ],
+    "R-legal-claims-kits-20261229": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-28T19:57:54Z"
   }
  ],
  "log": [
@@ -6948,6 +7009,24 @@
    "agent": "Doot",
    "line": "Write the exact requested number of distinct pieces, strictly verifying every channel, language, price, and claim against COMPANY FACTS without inventing any unsupported data.",
    "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T19:57:54Z",
+   "event": "kept",
+   "id": "AR010",
+   "agent": "Satya",
+   "rate": 0.8,
+   "n": 5,
+   "baseline": 0.1
+  },
+  {
+   "at": "2026-12-28T19:57:54Z",
+   "event": "started",
+   "id": "AR055",
+   "agent": "Satya",
+   "line": "Always verify every quoted phrase by reading the source file and copying the exact text character-for-character before writing it down; never paraphrase or guess quotes.",
+   "baseline_rate": 0.5,
    "baseline_n": 10
   }
  ],

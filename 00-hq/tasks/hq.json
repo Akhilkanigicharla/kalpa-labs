@@ -3123,7 +3123,7 @@
   "owner": "Kavi",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
   "details": "Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons. read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md proof: pass or send back, with the missing line named checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It cites specific line numbers and file absences as fact without marking them UNVERIFIED and invents example dates.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/gate-2027/README.md",
    "03-kits/ACCEPTANCE.md"
@@ -3143,7 +3143,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-product-gate.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-29T03:56:39Z",
+  "review_note": "free editor (gemma-4-26b-a4b-it): The draft cites unverified line numbers and invents metrics and file names.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-cs-gate",
@@ -3152,7 +3155,7 @@
   "owner": "Kavi",
   "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
   "details": "Written from our refund page and facts, with one good and one bad example each. read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html proof: five rules, ten examples checked by: exec-gatekeeper target: quality; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft cites specific prices (₹299, ₹999) and refund terms (7-day refunds for BotBhai, Photo Studio, agent templates) that cannot be verified from the provided repo files, risking invented facts.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/agents/company-facts.md",
    "00-hq/site/refunds.html"
@@ -3173,7 +3176,10 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/W-first-cs-gate.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-29T03:56:39Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft cites specific prices and refund terms that are not verified in the provided repo files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-cs-incident-comms",

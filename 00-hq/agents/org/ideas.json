@@ -5569,6 +5569,38 @@
    "rice": 0.0,
    "id": "IDEA0347",
    "at": "2026-12-29T02:27:35Z"
+  },
+  {
+   "title": "UX Writing & Microcopy Optimization Kit",
+   "kind": "kit",
+   "why": "UX writer performance is the weakest among active roles (3.0 stars, only 4/9 good) compared to Product/Brand/Design Critic (4.5 stars). A standardized kit with templates for error states, onboarding, and CTA copy would fix the quality gap and stop lost sales due to poor interface language.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0348",
+   "at": "2026-12-29T03:57:14Z"
+  },
+  {
+   "title": "Design QA & Reliability Audit Service",
+   "kind": "service",
+   "why": "Design critic and Product/Brand designers have perfect 22/22 good task records with 4.5 stars, indicating high reliability. Packaging this into a paid 'Pre-Launch Design QA' service leverages this proven strength to earn revenue from clients needing reliable, professional-grade design validation.",
+   "by": "design-critic",
+   "reach": 200.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0349",
+   "at": "2026-12-29T03:57:14Z"
   }
  ]
 }

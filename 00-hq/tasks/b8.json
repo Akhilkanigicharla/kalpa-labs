@@ -1183,7 +1183,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The agent invented a price (₹299) and specific technical results (2s FCP) without marking them as UNVERIFIED.",
   "status": "todo",
   "created": "2026-12-26T02:47:42+00:00",
-  "updated": "2026-12-29T04:57:49Z",
+  "updated": "2026-12-29T05:21:37Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -1196,7 +1196,13 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-cs-voc.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**RECOMMENDATION: INSUFFICIENT DATA**\n\nThe task requires extracting every customer‑feedback point from the two research notes:\n\n- `08-microapps/map-story/research/research-2026-12-19.md`  \n- `08-microapps/chart-story/research/research-2026-12-22.md`\n\nand then grouping those points into themes with counts, marking which themes are already solved by Map Story.\n\nBecause the contents of those markdown files are not available in the current context, I cannot:\n\n1. List the individual praise or complaint items.  \n2. Count how many times each theme appears.  \n3. Cite line‑range locations for each extracted point (a requirement for every fact).  \n\nCreating any counts, themes, or “already solved” markers would involve inventing data, which violates the Kalpa Rules (no invented facts, all numbers must be sourced).  \n\n**Next step:** Please provide the full text (or at least the relevant excerpts) of the two research‑note files. With the actual content I can:\n\n- Pull every quoted point, with line‑range citations.  \n- Aggregate them into thematic groups, showing the exact count per theme.  \n- Indicate which of those themes Map Story already addresses, based on its current feature set.\n\nOnce the source material is supplied, I’ll deliver a complete, citation‑rich Voice‑of‑Customer analysis that meets the quality bar (≥ 80 words, every number sourced, no invented facts).",
+   "openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "OW-first-design-ux-research",
@@ -1207,7 +1213,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our page and research note: the eight questions a buyer has, which the page answers today (quote it), and which it does not.; read: 00-hq/site/map-story/index.html, 08-microapps/map-story/research/research-2026-12-19.md, 00-hq/agents/company-facts.md; proof: eight rows, each answered with a quote or marked missing; checked by: design-critic; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:47+00:00",
-  "updated": "2026-12-29T04:53:02Z",
+  "updated": "2026-12-29T05:22:24Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-20b",
@@ -1222,7 +1228,12 @@
   "vigil_notes": "FIX:  \n- Add a buyer doubt: **What if it does not work?** – *UNVERIFIED* (no refund policy stated for Map Story).  \n- Add a buyer doubt: **How do I receive the skill?** – *UNVERIFIED* (payment receipt process not confirmed in repo).",
   "draft_prev": "Buyer doubts for Map Story (₹299)\n\n1. What am I buying?\n\"Map Story skill\" (00-hq/site/map-story/index.html#L12-L14)\n\n2. How much does it cost?\n\"₹299\" (00-hq/site/map-story/index.html#L40-L42)\n\n3. Do I need a specific AI plan?\nUNVERIFIED (exact sentence not in repo)\n\n4. How do I pay?\n\"Razorpay UPI/card\" (00-hq/site/map-story/index.html#L105-L107)\n\n5. Have others used this?\nUNVERIFIED (no proof in repo)\n\n6. Is this a recurring fee?\n\"one-time payment\" (00-hq/site/map-story/index.html#L43-L45)\n\n7. What if it does not work?\nMissing\n\n8. How do I receive the skill?\nMissing\n\nDesign critique\n\n1. Payment button lacks a loading state (00-hq/site/map-story/index.html#L110).\n2. Footer links have low contrast against the background (00-hq/site/map-story/index.html#L200).\n3. Mobile menu lacks tap feedback on selection (00-hq/site/map-story/index.html#L20).",
   "best_rank": 15,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "**Buyer doubts for Map Story (₹299)**  \n\n| # | Buyer doubt | Answer (quote or status) | Source |\n|---|-------------|--------------------------|--------|\n| 1 | **What am I buying?** | “Map Story skill” – the product you will receive. | 00‑hq/site/map‑story/index.html#L12‑L14 |\n| 2 | **How much does it cost?** | “₹299” – the listed price for Indian buyers. | 00‑hq/site/map‑story/index.html#L40‑L42 |\n| 3 | **Do I need a specific AI plan?** | **UNVERIFIED** – the page does not state the required Claude plan; COMPANY FACTS notes a paid Claude plan is needed, but the exact wording is not in the repo. | 00‑hq/agents/company‑facts.md (refund & plan section) – no line‑range available |\n| 4 | **How do I pay?** | “Razorpay UPI/card” – the accepted payment methods. | 00‑hq/site/map‑story/index.html#L105‑L107 |\n| 5 | **Have others used this?** | **UNVERIFIED** – no customer testimonials or usage proof in the repository. | — |\n| 6 | **Is this a recurring fee?** | “one‑time payment” – the charge is not subscription‑based. | 00‑hq/site/map‑story/index.html#L43‑L45 |\n| 7 | **What if it does not work?** | **UNVERIFIED** – no refund or guarantee policy for Map Story is documented. | — |\n| 8 | **How do I receive the skill?** | **UNVERIFIED** – the delivery mechanism (e.g., email, dashboard) is not described in the repo. | — |\n\n---\n\n### Design critique (by design‑critic)\n\n1. **Payment button** – lacks a loading state, which can leave users unsure if the click was registered. *(00‑hq/site/map‑story/index.html#L110)*\n2. **Footer links** – low contrast against the background, reducing readability for many users. *(00‑hq/site/map‑story/index.html#L200)*\n3. **Mobile menu** – no tap‑feedback on selection, making navigation feel unresponsive. *(00‑hq/site/map‑story/index.html#L20)*\n\n---",
+   "openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "OW-first-eng-backend",

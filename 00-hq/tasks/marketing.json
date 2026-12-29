@@ -9100,7 +9100,7 @@
   "kind": "mkt_research",
   "title": "Competitor notes: M-hq-site-2026w53",
   "details": "Follow your SOP. Compare only what our own research files say about other options; no web search.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-29T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "competitor",
@@ -9118,8 +9118,16 @@
    "00-hq/research/competitors-2026-11-11.md",
    "00-hq/research/marketing-sales-tools-2026-12-22.md"
   ],
-  "updated": "2026-12-29T15:51:28Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T16:23:35Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-competitor.md"
  },
  {
   "id": "M-b3-tracker-2026w52-pack-r2",
@@ -9168,6 +9176,8 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
-  ]
+  ],
+  "updated": "2026-12-29T16:25:01Z",
+  "last_error": "no model answered"
  }
 ]

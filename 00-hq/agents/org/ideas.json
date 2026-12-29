@@ -5617,6 +5617,38 @@
    "rice": 0.0,
    "id": "IDEA0350",
    "at": "2026-12-29T04:26:44Z"
+  },
+  {
+   "title": "UX Writing Quality Control & Rewrite Service",
+   "kind": "service",
+   "why": "UX writer performance is the weakest link with only 4 out of 9 tasks rated good (3.0 stars), indicating a high failure rate in copy quality that likely impacts user retention and conversion for clients. A dedicated service to audit and rewrite existing UI copy addresses this specific reliability gap.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0351",
+   "at": "2026-12-29T04:59:45Z"
+  },
+  {
+   "title": "Typography & Chart Design Add-on Kit",
+   "kind": "kit",
+   "why": "Typography specialist has 0 tasks and Chart specialist has 0 good tasks, indicating a gap in specialized design assets. Packaging these into a premium 'Data & Type' add-on kit leverages the strong 4.5-star performance of the core Product/Brand designers to upsell specialized assets that are currently underutilized or failing.",
+   "by": "design-critic",
+   "reach": 300.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0352",
+   "at": "2026-12-29T04:59:45Z"
   }
  ]
 }

@@ -3,7 +3,7 @@
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 1,
   "CLOUDFLARE_API_TOKEN|@cf/zai-org/glm-4.7-flash": 1,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 6,
-  "GEMINI_API_KEY|gemma-4-31b-it": 7,
+  "GEMINI_API_KEY|gemma-4-31b-it": 8,
   "GROQ_API_KEY|openai/gpt-oss-120b": 14,
   "GROQ_API_KEY|openai/gpt-oss-20b": 16,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 9,
@@ -30,8 +30,8 @@
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
-   1783,
-   51,
+   3454,
+   88,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [

@@ -1,12 +1,12 @@
 {
- "at": "2026-12-29T04:25:14Z",
+ "at": "2026-12-29T04:59:44Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 28,
+   "n": 27,
    "rejected": 13
   },
   {
@@ -510,7 +510,7 @@
    "role": "content-voice",
    "dept": "content",
    "stars": 4.5,
-   "n": 21,
+   "n": 22,
    "rejected": 0
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-29T04:25:14Z",
+ "updated": "2026-12-29T04:59:44Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 28,
-   "good": 15,
+   "tasks": 27,
+   "good": 14,
    "stars": 3.5,
-   "score": 3.57,
-   "rank_score": 0.3581,
+   "score": 3.54,
+   "rank_score": 0.3399,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1335,7 +1335,7 @@
    "tasks": 6,
    "good": 1,
    "stars": 3.0,
-   "score": 3.0,
+   "score": 3.01,
    "rank_score": 0.0301,
    "provisional": true,
    "action": "keep",
@@ -1620,11 +1620,11 @@
   "content-voice": {
    "name": "Voice and narration",
    "dept": "content",
-   "tasks": 21,
-   "good": 21,
+   "tasks": 22,
+   "good": 22,
    "stars": 4.5,
-   "score": 4.44,
-   "rank_score": 0.8454,
+   "score": 4.46,
+   "rank_score": 0.8513,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2115,7 +2115,7 @@
    "tasks": 4,
    "good": 1,
    "stars": 3.0,
-   "score": 3.19,
+   "score": 3.2,
    "rank_score": 0.0456,
    "provisional": true,
    "action": "keep",
@@ -2255,16 +2255,16 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.614,
+ "company_mean": 0.615,
  "dept_mean": {
-  "exec": 0.573,
+  "exec": 0.567,
   "product": 0.413,
   "rnd": 0.513,
   "eng": 0.425,
   "quality": 0.438,
   "security": 0.428,
   "design": 0.903,
-  "content": 0.656,
+  "content": 0.658,
   "marketing": 0.624,
   "sales": 0.646,
   "customer": 0.535,

@@ -1181,26 +1181,23 @@
   "owner": "Kalpa",
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The agent invented a price (₹299) and specific technical results (2s FCP) without marking them as UNVERIFIED.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-26T02:47:42+00:00",
-  "updated": "2026-12-29T08:24:14Z",
+  "updated": "2026-12-29T08:53:41Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "glm-4.7-flash",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "exec-ceo",
-  "tries": 2,
+  "tries": 3,
   "scores": {
-   "accuracy": 5,
+   "accuracy": 2,
    "usefulness": 3,
-   "complete": 1,
+   "complete": 2,
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-cs-voc.md",
   "editor_fix": 1,
-  "vigil_notes": "FIX:\n- complete: Task asks for praise/complaints from research notes; draft says \"insufficient data\" and asks for files instead of doing the work.\n- usefulness: Draft refuses to analyze the repo files provided in the task context.\n- rules: Draft invents a \"quality bar (≥ 80 words)\" and \"line‑range citations\" requirement not in the task.",
-  "draft_prev": "**RECOMMENDATION: INSUFFICIENT DATA**\n\nThe task requires extracting every customer‑feedback point from the two research notes:\n\n- `08-microapps/map-story/research/research-2026-12-19.md`  \n- `08-microapps/chart-story/research/research-2026-12-22.md`\n\nand then grouping those points into themes with counts, marking which themes are already solved by Map Story.\n\nBecause the contents of those markdown files are not available in the current context, I cannot:\n\n1. List the individual praise or complaint items.  \n2. Count how many times each theme appears.  \n3. Cite line‑range locations for each extracted point (a requirement for every fact).  \n\nCreating any counts, themes, or “already solved” markers would involve inventing data, which violates the Kalpa Rules (no invented facts, all numbers must be sourced).  \n\n**Next step:** Please provide the full text (or at least the relevant excerpts) of the two research‑note files. With the actual content I can:\n\n- Pull every quoted point, with line‑range citations.  \n- Aggregate them into thematic groups, showing the exact count per theme.  \n- Indicate which of those themes Map Story already addresses, based on its current feature set.\n\nOnce the source material is supplied, I’ll deliver a complete, citation‑rich Voice‑of‑Customer analysis that meets the quality bar (≥ 80 words, every number sourced, no invented facts).",
-  "best_rank": 14,
-  "last_error": "no model answered"
+  "vigil_notes": "FIX:  \n- Correct the Claude‑plan statement: Map Story skills require a paid Claude plan with code execution turned on; the made‑for‑you video option requires no Claude plan."
  },
  {
   "id": "OW-first-design-ux-research",
@@ -1236,7 +1233,9 @@
   "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
   "details": "From the open-work list (the brain handed it out). Steps: Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.; read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py; proof: every case names the function and line; checked by: eng-code-reviewer; target: tech; product: Map Story orders; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-26T02:47:51+00:00"
+  "created": "2026-12-26T02:47:51+00:00",
+  "updated": "2026-12-29T08:54:28Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-design-illustrator",

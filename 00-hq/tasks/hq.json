@@ -3092,7 +3092,7 @@
   "owner": "Kavi",
   "title": "Owner registry keeper (Executive and PMO): One named owner for each product",
   "details": "From the role list: who owns each live product, who checks it, and which has nobody. read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json proof: no product without an owner or a clear gap checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It invents product prices and a 2026 date not shown in the provided repo files.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/org/roles.json#L1-L60",
    "00-hq/status/money-loop.json"
@@ -3101,25 +3101,20 @@
   "role": "exec-dri-keeper",
   "checker": "exec-gatekeeper",
   "proof": "no product without an owner or a clear gap",
-  "updated": "2026-12-29T01:53:02Z",
+  "updated": "2026-12-29T02:21:21Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 2,
    "rules": 5
   },
-  "tries": 2,
+  "tries": 3,
   "output": "00-hq/knowledge/W-first-exec-dri-keeper.md",
   "editor_fix": 1,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "```json\n{\n  \"first_half\": [\n    {\n      \"product\": \"Exam kits\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Payments open soon\",\n      \"sources\": [\n        \"00-hq/status/money-loop.json#L1-L20\",\n        \"00-hq/agents/org/roles.json#L1-L20\",\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Photo Studio app\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Payments open soon\",\n      \"sources\": [\n        \"00-hq/status/money-loop.json#L21-L40\",\n        \"00-hq/agents/org/roles.json#L1-L20\",\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Map Story skill\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Pay in India\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Pay in India\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    }\n  ],\n  \"second_half\": [\n    {\n      \"product\": \"Both‑skills bundle\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Pay in India\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Made‑for‑you video\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Pay in India\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"BotBhai Starter pack\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Free pilot\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Exam kits bundle\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Not on sale yet\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    }\n  ]\n}\n```\n\n*Every product has a single named owner (Akhil), the gate that checks it (exec‑gatekeeper), and a status that reflects its current live state. No product is left without an owner or a checker, and the list is split into two halves of four items each, respecting the five‑item limit.*",
-   "openai/gpt-oss-20b"
-  ]
+  "vigil_notes": "FIX:\n- Split the list into 5 items or fewer (currently 8).\n- Add the missing products: Tab Lifeboat, Telugu Deals, SearchMyAIChats, Kalpa QR, Bhasha Kids, Agent template.\n- Mark \"BotBhai\" status as \"Not on sale yet\" (only the 14-day pilot is free).\n- Mark \"Exam kits\" status as \"Not on sale yet\" (payments are closed per repo).\n- Remove \"Both-skills bundle\" and \"Made-for-you video\" as separate products; they are part of the Map/Chart Story offer."
  },
  {
   "id": "W-first-product-gate",
@@ -3137,7 +3132,7 @@
   "role": "product-gate",
   "checker": "exec-gatekeeper",
   "proof": "pass or send back, with the missing line named",
-  "updated": "2026-12-29T01:54:00Z",
+  "updated": "2026-12-29T02:22:37Z",
   "kind": "review",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",

@@ -6113,6 +6113,22 @@
    "rice": 0.0,
    "id": "IDEA0381",
    "at": "2026-12-29T17:54:23Z"
+  },
+  {
+   "title": "UX Copywriting Reliability Kit",
+   "kind": "kit",
+   "why": "UX writer performance is the weakest link in the design stack (3.0 stars, only 4/9 tasks good), creating a risk of unprofessional or confusing interfaces that undermine the high-quality visual design (4.5 stars). A standardized kit with tested micro-copy templates and tone-of-voice guidelines will stabilize output quality and reduce rework.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0382",
+   "at": "2026-12-29T18:55:47Z"
   }
  ]
 }

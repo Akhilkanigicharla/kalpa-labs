@@ -3260,7 +3260,7 @@
   "role": "eng-sre",
   "checker": "eng-code-reviewer",
   "proof": "a list of unwatched jobs by name",
-  "updated": "2026-12-29T07:21:09Z",
+  "updated": "2026-12-29T07:51:10Z",
   "kind": "code",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",

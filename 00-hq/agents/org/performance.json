@@ -1,12 +1,12 @@
 {
- "at": "2026-12-29T05:56:11Z",
+ "at": "2026-12-29T06:27:13Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 27,
+   "n": 28,
    "rejected": 13
   },
   {
@@ -286,8 +286,8 @@
    "role": "eng-ml",
    "dept": "eng",
    "stars": 3.0,
-   "n": 66,
-   "rejected": 30
+   "n": 67,
+   "rejected": 31
   },
   {
    "agent": "Integration engineer",
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-29T05:56:11Z",
+ "updated": "2026-12-29T06:27:13Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 27,
-   "good": 14,
+   "tasks": 28,
+   "good": 15,
    "stars": 3.5,
-   "score": 3.54,
-   "rank_score": 0.3399,
+   "score": 3.57,
+   "rank_score": 0.3581,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -879,7 +879,7 @@
    "tasks": 8,
    "good": 2,
    "stars": 3.0,
-   "score": 2.84,
+   "score": 2.85,
    "rank_score": 0.0715,
    "provisional": true,
    "action": "keep",
@@ -975,7 +975,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1035,7 +1035,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1059,7 +1059,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1284,11 +1284,11 @@
   "eng-ml": {
    "name": "LLM and ML engineer",
    "dept": "eng",
-   "tasks": 66,
+   "tasks": 67,
    "good": 33,
    "stars": 3.0,
    "score": 2.84,
-   "rank_score": 0.3827,
+   "rank_score": 0.3765,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1299,7 +1299,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1899,7 +1899,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2127,7 +2127,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2139,7 +2139,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2257,10 +2257,10 @@
  },
  "company_mean": 0.615,
  "dept_mean": {
-  "exec": 0.567,
+  "exec": 0.573,
   "product": 0.413,
   "rnd": 0.513,
-  "eng": 0.425,
+  "eng": 0.426,
   "quality": 0.438,
   "security": 0.428,
   "design": 0.903,

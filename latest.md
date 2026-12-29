@@ -1,61 +1,39 @@
-# Gold brain, what it learned on 2026-12-28
+# Gold brain, what it learned on 2026-12-29
 
-Read 10 papers, 6 books, 6 GitHub projects, 4 Hugging Face pages; 17 new rules from them, 3016 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 5 papers, 3 books, 2 Hugging Face pages; 11 new rules from them, 1511 rules tested in all, 0 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 13576 rules, 0 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 15087 rules, 0 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
 ## Read
 
-- [Can AI Reduce Risk in Anticipatory Medium-Term Quantitative Trading?](https://arxiv.org/abs/2612.08107) (paper, arXiv, read only, full text): 0 rules, 0 new
-- [A Push Down the Mountain: Framing Effects and Internal State Interventions on Collusive Behavior in a Long-Horizon LLM Agent](https://arxiv.org/abs/2611.17515) (paper, arXiv, read only, full text): 0 rules, 0 new
-- [Statistical arbitrage in multi-pair trading strategy based on graph clustering algorithms in US equities market](https://arxiv.org/abs/2406.10695) (paper, arXiv, read only, full text): 0 rules, 0 new
-- [Profit and loss manipulations by online trading brokers](https://arxiv.org/abs/2107.14055) (paper, arXiv, read only, summary only): 0 rules, 0 new
-- [Pyramid scheme in stock market: a kind of financial market simulation](https://arxiv.org/abs/2102.02179) (paper, arXiv, read only, full text): 3 rules, 3 new
-- [reminiscences of a stock operator (1923), 12% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
-- [reminiscences of a stock operator (1923), 14% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 2 rules, 2 new
-- [reminiscences of a stock operator (1923), 16% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 1 rules, 1 new
-- [EarnForex/Spike-Trader  29 stars](https://github.com/EarnForex/Spike-Trader) (GitHub project, apache-2.0, readme and 0 strategy files): 0 rules, 0 new
-- [chrisnov-it/quantumbotx  28 stars](https://github.com/chrisnov-it/quantumbotx) (GitHub project, mit, readme and 3 strategy files): 1 rules, 1 new
-- [ezozu/NeuralEdge  26 stars](https://github.com/ezozu/NeuralEdge) (GitHub project, mit, readme and 0 strategy files): 0 rules, 0 new
-- [renkotrading26/xauusd-ticks](https://huggingface.co/datasets/renkotrading26/xauusd-ticks) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
-- [addyAIMLprojects/xauusd-ticks](https://huggingface.co/datasets/addyAIMLprojects/xauusd-ticks) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
-- [Synchronization Reveals Market Structure That Classical Randomness Tests Cannot Detect](https://arxiv.org/abs/2610.11028) (paper, arXiv, read only, full text): 0 rules, 0 new
-- [GA-MSSR: Genetic Algorithm Maximizing Sharpe and Sterling Ratio Method for RoboTrading](https://arxiv.org/abs/2008.09471) (paper, arXiv, read only, summary only): 0 rules, 0 new
-- [A note on the theory of fast money flow dynamics](https://arxiv.org/abs/1006.2862) (paper, arXiv, read only, full text): 0 rules, 0 new
-- [Finding informed traders in futures and their inderlying assets in intraday trading](https://arxiv.org/abs/1402.6583) (paper, arXiv, read only, summary only): 0 rules, 0 new
-- [Limit Order Book and its modelling in terms of Gibbs Grand-Canonical Ensemble](https://arxiv.org/abs/1602.06968) (paper, arXiv, read only, summary only): 0 rules, 0 new
-- [reminiscences of a stock operator (1923), 19% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 3 rules, 3 new
-- [reminiscences of a stock operator (1923), 21% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 3 rules, 3 new
-- [reminiscences of a stock operator (1923), 23% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 2 rules, 2 new
-- [Don-Gio/QuantumTius  21 stars](https://github.com/Don-Gio/QuantumTius) (GitHub project, mit, readme and 0 strategy files): 0 rules, 0 new
-- [jefrnc/start-your-quant  24 stars](https://github.com/jefrnc/start-your-quant) (GitHub project, mit, readme and 3 strategy files): 0 rules, 0 new
-- [FranklineMisango/Algorithmic Trading and HFT Research  23 stars](https://github.com/FranklineMisango/Algorithmic_Trading_and_HFT_Research) (GitHub project, mit, readme and 3 strategy files): 2 rules, 2 new
-- [farsadf/xauusd-risk-explainer-qwen3-4b-lora](https://huggingface.co/farsadf/xauusd-risk-explainer-qwen3-4b-lora) (Hugging Face page, mit, its page): 0 rules, 0 new
-- [JonusNattapong/xauusd-trading-v4-quantum-daily](https://huggingface.co/JonusNattapong/xauusd-trading-v4-quantum-daily) (Hugging Face page, mit, its page): 0 rules, 0 new
+- [Performance analysis of the optimal strategy under partial information](https://arxiv.org/abs/1510.03596) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Financial Applications of Gaussian Processes and Bayesian Optimization](https://arxiv.org/abs/1903.04841) (paper, arXiv, read only, full text): 2 rules, 2 new
+- [Market behavior and performance of different strategy evaluation schemes](https://arxiv.org/abs/1002.4744) (paper, arXiv, read only, full text): 2 rules, 2 new
+- [Optimal Dynamic Strategies on Gaussian Returns](https://arxiv.org/abs/1906.01427) (paper, arXiv, read only, full text): 2 rules, 2 new
+- [Few-Shot Learning Patterns in Financial Time-Series for Trend-Following Strategies](https://arxiv.org/abs/2310.10500) (paper, arXiv, read only, full text): 2 rules, 2 new
+- [reminiscences of a stock operator (1923), 26% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 28% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 2 rules, 2 new
+- [reminiscences of a stock operator (1923), 30% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 1 rules, 1 new
+- [adhistya/Qwen2.5-Trading-Architect-Merged-Q4 K M-GGUF](https://huggingface.co/adhistya/Qwen2.5-Trading-Architect-Merged-Q4_K_M-GGUF) (Hugging Face page, apache-2.0, its page): 0 rules, 0 new
+- [fuchenru/Trading-Hero-LLM](https://huggingface.co/fuchenru/Trading-Hero-LLM) (Hugging Face page, mit, its page): 0 rules, 0 new
 
 ## Tested from what was read
 
 | Rule | From | 2010-2017, after double costs | Result |
 |---|---|---|---|
-| H4 both: breakout n 55; only if trend n 100 tf D1; stop 2.0x ATR; lock D; exit time bars 24 | Pyramid scheme in stock market: a kind of financial market s | +16.0R in 241 trades | dropped: too many losing years; could be luck |
-| H1 both: breakout n 20; only if against trend n 50 tf H1; stop 1.5x ATR; lock C; exit none | Pyramid scheme in stock market: a kind of financial market s | +104.6R in 135 trades | dropped: too few trades; too many losing years; could be luck |
-| D1 both: momentum n 20; only if momentum n 20 tf D1; stop 2.5x ATR; lock A; exit channel n 10 | Pyramid scheme in stock market: a kind of financial market s | +0.9R in 49 trades | dropped: too few trades; wins too small for its losses; too many losing years; could be luck |
-| H4 buy: big bar k 2.0 mode fade; only if against trend n 50 tf D1; stop 1.5x ATR; lock C; exit time bars 24 | reminiscences of a stock operator (1923), 14% read | -16.6R in 78 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
-| H1 buy: prior level mode follow period day; only if trend n 20 tf H4; stop 2.0x ATR; lock A; exit channel n 10 | reminiscences of a stock operator (1923), 14% read | -34.7R in 742 trades | dropped: loses after costs; too many losing years; could be luck |
-| H4 both: breakout n 55; only if against trend n 20 tf H4; stop 1.5x ATR; lock A; exit none | reminiscences of a stock operator (1923), 16% read | +0.0R in 0 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
-| H1 both: band k 2.0 mode follow n 20; only if trend n 200 tf H1; stop 2.0x ATR; lock A; exit none | chrisnov-it/quantumbotx  28 stars | +42.5R in 1410 trades | dropped: wins too small for its losses; could be luck |
-| M15 buy: breakout n 20; only if trend n 50 tf D1; stop 1.5x ATR; lock C; exit time bars 12 | reminiscences of a stock operator (1923), 19% read | -629.9R in 2650 trades | dropped: loses after costs; too many losing years; could be luck |
-| H4 both: breakout n 55; only if hours length 8 start 9, trend n 100 tf D1; stop 2.0x ATR; lock A; exit channel n 10 | reminiscences of a stock operator (1923), 19% read | +7.4R in 162 trades | dropped: too many losing years; could be luck |
-| H1 both: ma cross fast 10 slow 30; only if momentum n 20 tf H1; stop 1.0x ATR; lock D; exit none | reminiscences of a stock operator (1923), 19% read | -44.1R in 1059 trades | dropped: loses after costs; too many losing years; could be luck |
-| D1 both: breakout n 55; only if trend n 50 tf D1; stop 2.0x ATR; lock A; exit none | reminiscences of a stock operator (1923), 21% read | +4.0R in 35 trades | dropped: too few trades; too many losing years; could be luck |
-| H4 both: ma cross fast 20 slow 50; only if trend n 20 tf H4; stop 1.5x ATR; lock C; exit time bars 24 | reminiscences of a stock operator (1923), 21% read | -16.0R in 188 trades | dropped: loses after costs; too many losing years; could be luck |
-| M30 both: breakout n 20; only if hours length 4 start 10; stop 1.0x ATR; lock D; exit channel n 10 | reminiscences of a stock operator (1923), 21% read | -220.4R in 1232 trades | dropped: loses after costs; too many losing years; could be luck |
-| D1 both: breakout n 55; only if trend n 200 tf D1; stop 2.0x ATR; lock D; exit none | reminiscences of a stock operator (1923), 23% read | +7.1R in 31 trades | dropped: too few trades; too many losing years; could be luck |
-| H4 both: breakout n 100; only if trend n 50 tf H4; stop 1.5x ATR; lock C; exit time bars 48 | reminiscences of a stock operator (1923), 23% read | +19.3R in 257 trades | dropped: too many losing years; could be luck |
-| H4 both: band k 2.0 mode follow n 20; only if trend n 50 tf H1; stop 2.0x ATR; lock D; exit time bars 24 | FranklineMisango/Algorithmic Trading and HFT Research  23 st | +52.2R in 516 trades | dropped: could be luck |
-| D1 both: momentum n 20; only if trend n 100 tf H4; stop 1.5x ATR; lock A; exit none | FranklineMisango/Algorithmic Trading and HFT Research  23 st | -2.1R in 73 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| H4 both: ma cross fast 10 slow 50; stop 2.0x ATR; lock C; exit none | Financial Applications of Gaussian Processes and Bayesian Op | +36.0R in 227 trades | dropped: could be luck |
+| M15 both: momentum n 10; only if adx level 20 side above tf H1; stop 1.5x ATR; lock A; exit time bars 24 | Financial Applications of Gaussian Processes and Bayesian Op | -2356.0R in 10701 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 buy: breakout n 55; only if trend n 100 tf D1; stop 2.0x ATR; lock D; exit time bars 24 | Market behavior and performance of different strategy evalua | -0.6R in 142 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| H1 both: momentum n 20; only if adx level 25 side above tf H1, momentum n 20 tf H1; stop 1.5x ATR; lock C; exit channel n 10 | Market behavior and performance of different strategy evalua | -49.0R in 1031 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 both: ma cross fast 10 slow 30; only if trend n 50 tf D1; stop 2.0x ATR; lock D; exit none | Optimal Dynamic Strategies on Gaussian Returns | +21.3R in 149 trades | dropped: too few trades; could be luck |
+| M30 both: band k 2.0 mode fade n 20; only if momentum n 20 tf H1; stop 1.5x ATR; lock C; exit time bars 12 | Optimal Dynamic Strategies on Gaussian Returns | -197.6R in 1488 trades | dropped: loses after costs; too many losing years; could be luck |
+| D1 both: momentum n 250; stop 1.5x ATR; lock C; exit none | Few-Shot Learning Patterns in Financial Time-Series for Tren | -1.9R in 19 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| H4 both: ma cross fast 10 slow 50; only if trend n 50 tf D1; stop 2.0x ATR; lock A; exit time bars 24 | Few-Shot Learning Patterns in Financial Time-Series for Tren | +10.2R in 126 trades | dropped: too few trades; could be luck |
+| H1 buy: breakout n 20; only if trend n 50 tf D1; stop 2.0x ATR; lock D; exit time bars 24 | reminiscences of a stock operator (1923), 28% read | -38.4R in 608 trades | dropped: loses after costs; too many losing years; could be luck |
+| H1 sell: breakout n 20; only if against trend n 50 tf D1; stop 2.0x ATR; lock D; exit time bars 24 | reminiscences of a stock operator (1923), 28% read | -53.8R in 526 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 both: breakout n 55; only if trend n 50 tf H4; stop 2.0x ATR; lock C; exit time bars 24 | reminiscences of a stock operator (1923), 30% read | +19.3R in 338 trades | dropped: too many losing years; could be luck |
 
 ## Rules being followed
 
@@ -67,10 +45,10 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Why rules fail most
 
-- could be luck: 81
-- too many losing years: 76
-- loses after costs: 58
-- too few trades: 19
+- could be luck: 92
+- too many losing years: 84
+- loses after costs: 65
+- too few trades: 23
 - wins too small for its losses: 6
 
 ## Demo trades (real demo record)

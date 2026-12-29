@@ -4057,19 +4057,22 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-29T00:29:09Z",
+  "updated": "2026-12-29T00:50:52Z",
   "kind": "long",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 3,
-   "complete": 3,
+   "usefulness": 2,
+   "complete": 1,
    "rules": 5
   },
-  "tries": 1,
+  "tries": 2,
   "output": "00-hq/knowledge/B3-Q01.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Add 15 original, varied questions covering all five sections of AP DSC SA Section 1 / Paper I.\n- Include a clear answer key and brief explanation for each question.\n- Cite the syllabus JSON sources (the three URLs listed) for each question and mark facts as VERIFIED.\n- Ensure each question aligns with the marks distribution (10 GK, 5 Perspectives, 5 Psychology, 40 Content, 20 Methodology) and note the allocated marks.\n- Remove placeholder text about reading files; deliver the final question bank ready for use.",
+  "draft_prev": "I'll start by reading the schema file, acceptance criteria, and the full AP DSC SA syllabus file so the output matches exactly.\n<tool_code>\n<|close|>argument<|sep|><|open|>argument key=\"path\" type=\"string\"<|sep|>03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json<|close|>argument<|sep|><|open|>argument key=\"path\" type=\"string\"<|sep|>03-kits/ACCEPTANCE.md<|close|>argument<|sep|><|open|>argument key=\"path\" type=\"string\"<|sep|>03-kits/exam-kits/exams/ap-dsc-sa.json<|close|>argument<|sep|><|close|>call<|sep|><|close|>tools<|sep|><|close|>message<|sep|>",
+  "best_rank": 13
  },
  {
   "id": "B3-Q02",
@@ -4078,7 +4081,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ap-dsc-sgt Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ap-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The RTE Act teacher‑student ratio given (1:40) is inaccurate; the correct ratio is 1:30 for primary schools, so the explanation must be corrected.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/exam-kits/exams/ap-dsc-sgt.json",
    "03-kits/ACCEPTANCE.md",
@@ -4088,10 +4091,10 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-29T00:29:09Z",
+  "updated": "2026-12-29T00:51:57Z",
   "kind": "long",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "glm-4.7-flash",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
   "tries": 1,
   "scores": {
    "accuracy": 5,

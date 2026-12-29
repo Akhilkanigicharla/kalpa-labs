@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T12:24:08Z",
+ "at": "2026-12-29T12:55:10Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -542,7 +542,7 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.0,
-   "n": 15,
+   "n": 16,
    "rejected": 12
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-29T12:24:08Z",
+ "updated": "2026-12-29T12:55:10Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1047,7 +1047,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.39,
+   "score": 3.4,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1623,7 +1623,7 @@
    "tasks": 22,
    "good": 22,
    "stars": 4.5,
-   "score": 4.46,
+   "score": 4.47,
    "rank_score": 0.8513,
    "provisional": false,
    "action": "keep",
@@ -1668,11 +1668,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 15,
-   "good": 3,
+   "tasks": 16,
+   "good": 4,
    "stars": 3.0,
-   "score": 3.0,
-   "rank_score": 0.0705,
+   "score": 3.08,
+   "rank_score": 0.1018,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1767,7 +1767,7 @@
    "tasks": 12,
    "good": 6,
    "stars": 3.5,
-   "score": 3.43,
+   "score": 3.44,
    "rank_score": 0.2538,
    "provisional": false,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.17,
+   "score": 3.18,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1947,7 +1947,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.39,
+   "score": 3.4,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2115,7 +2115,7 @@
    "tasks": 4,
    "good": 1,
    "stars": 3.0,
-   "score": 3.2,
+   "score": 3.21,
    "rank_score": 0.0456,
    "provisional": true,
    "action": "keep",
@@ -2264,7 +2264,7 @@
   "quality": 0.438,
   "security": 0.428,
   "design": 0.905,
-  "content": 0.657,
+  "content": 0.659,
   "marketing": 0.631,
   "sales": 0.656,
   "customer": 0.535,

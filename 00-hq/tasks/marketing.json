@@ -8635,7 +8635,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-b3-tracker-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): Free exam study tracker - A free offline study tracker for 28 Indian state and central exams (UPSC, SSC, TGPSC, GATE, Banking, RRB) in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "carousel",
@@ -8651,7 +8651,17 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy-r2.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-29T01:28:41Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-carousel-r2.md"
  },
  {
   "id": "M-b3-tracker-2026w52-reel-r2",
@@ -8662,7 +8672,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-b3-tracker-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Free exam study tracker - A free offline study tracker for 28 Indian state and central exams (UPSC, SSC, TGPSC, GATE, Banking, RRB) in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "reel",
@@ -8678,7 +8688,18 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy-r2.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-29T01:31:15Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-video",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-reel-r2.md"
  },
  {
   "id": "M-b3-tracker-2026w52-image-r2",
@@ -8857,5 +8878,24 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ]
+ },
+ {
+  "id": "M-tips-b8-2026w52-pack-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-tips-b8-2026w52)",
+  "output": "00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r3.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "pack",
+  "round": 3,
+  "product": null,
+  "camp_world": "b8",
+  "created": "2026-12-29T00:00:00Z",
+  "updated": "2026-12-29T00:00:00Z"
  }
 ]

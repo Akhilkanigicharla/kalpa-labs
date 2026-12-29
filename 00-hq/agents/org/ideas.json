@@ -5553,6 +5553,22 @@
    "rice": 0.0,
    "id": "IDEA0346",
    "at": "2026-12-29T02:00:29Z"
+  },
+  {
+   "title": "UX Writing Enhancement Service",
+   "kind": "content",
+   "why": "UX writers delivered only 4 good results out of 9 tasks (44% success) with a 3.0‑star rating, indicating a quality gap that, if fixed, can improve product copy, reduce churn and command higher pricing for premium content bundles.",
+   "by": "design-critic",
+   "reach": 1800.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0347",
+   "at": "2026-12-29T02:27:35Z"
   }
  ]
 }

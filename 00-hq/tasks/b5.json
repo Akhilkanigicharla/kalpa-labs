@@ -1470,7 +1470,12 @@
   "created": "2026-12-30T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-29T20:50:48Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T21:23:13Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "#ad [CUELINKS_SHORT_URL]\n\nమీ [Calculator Name] తో [Purpose] సులభంగా లెక్కించుకోండి—లాగిన్ అవసరం లేదు. పూర్తిగా ఉచితం.\n\nMee [Calculator Name] tho [Purpose] easy ga calculate cheskondi—no login needed. Free tool.\n\nSimple math. No hassle.\n\nCheck it here: [Link]",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

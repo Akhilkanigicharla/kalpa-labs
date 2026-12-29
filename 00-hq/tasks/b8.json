@@ -1128,11 +1128,11 @@
   "role": "product-pm-apps",
   "checker": "product-gate",
   "proof": "one table with an owner on each row",
-  "updated": "2026-12-29T02:23:02Z",
+  "updated": "2026-12-29T02:51:07Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
-  "tries": 1,
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gate",
+  "tries": 2,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -1141,7 +1141,12 @@
   },
   "output": "00-hq/knowledge/W-first-product-pm-apps.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "lint_last": [
+   "missing the 'Acceptance' section"
+  ],
+  "vigil_notes": "FIX:\n- missing the 'Acceptance' section",
+  "draft_prev": "**Question:** What must be true before Kalpa QR Pro goes on sale?\n\n**Source:** `08-microapps/qr/README.md`\n\n| Item | Status | Owner |\n| :--- | :--- | :--- |\n| Pro prices approved and catalog updated (`on_sale: true`) | Not done | Akhil |\n| Short domain selected and configured | Not done | Akhil |\n| D1 database created | Not done | Akhil |\n| `CLOUDFLARE_*` and `QR_ADMIN_TOKEN` secrets created | Not done | Akhil |\n| Phishing.Database maintainers confirm list use in paid product | Not done | Akhil |\n| `dynamic.html` served from `kalpalabs.dpdns.org/qr/` | Not done | Akhil |\n| Deploy command (\"go\") given | Not done | Akhil |\n| Tests passing (`npm test`, browser tests) | Built | Akhil |\n| Worker and dashboard code complete | Built | Akhil |\n| Runbook (`kalpa-qr.md`) written | Built | Akhil |\n\n**RECOMMEND:** Wait for Akhil to complete the 7 items in the \"Not done\" column. The code is built and tested, but deployment and sale are blocked by Akhil's decisions and infrastructure setup.",
+  "best_rank": -1
  },
  {
   "id": "W-first-eng-accessibility",
@@ -1181,7 +1186,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:42+00:00",
-  "updated": "2026-12-29T00:22:27Z",
+  "updated": "2026-12-29T02:53:19Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "gate",
@@ -1192,7 +1197,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- too thin: 16 words, at least 80 needed",
   "draft_prev": "I will read the two research files specified in the task to extract the relevant data.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-design-ux-research",

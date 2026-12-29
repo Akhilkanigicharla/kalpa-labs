@@ -3,7 +3,7 @@
  "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
  "waits": "team",
  "world": "b4",
- "status": "open",
+ "status": "done",
  "next": [
   "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short.",
   "read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md",
@@ -11,13 +11,13 @@
   "checked by: sales-deal-desk",
   "target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:28+00:00",
+ "touched": "2026-12-29T02:47:37+00:00",
  "role": "sales-renewals",
  "read": [
   "04-extensions/BUSINESS.md",
   "00-hq/worldwide-readiness.md"
  ],
- "proof": "three texts that match the price list",
+ "proof": "file 00-hq/knowledge/OW-first-sales-renewals.md (judges passed it)",
  "checker": "sales-deal-desk",
  "rank": 25,
  "product": "Tab Lifeboat Pro",

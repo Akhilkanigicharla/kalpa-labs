@@ -9255,8 +9255,17 @@
    "00-hq/README.md",
    "00-hq/PLAN.md"
   ],
-  "updated": "2026-12-29T19:55:56Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T20:27:37Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "gate",
+  "role": "rnd-trend-scout",
+  "lint_last": [
+   "needs at least 2 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
+  "draft_prev": "Proof points:\n1. \"Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n2. \"Includes Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam\" · `00-hq/knowledge/M-hq-book1-part107-launch-brief.md`\n\nDoubts and honest answers:\n- Is it available to buy now? → \"waiting 24-72h KDP review for live Amazon URL\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n- What is the price? → \"$6.99 eBook, $16.99 paperback\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n\nRivals (from files): No specific rivals named in provided files.\n\nUnverified: Detailed competitor comparisons from `M-hq-book1-part107-launch-competitor.md`.",
+  "best_rank": -1
  },
  {
   "id": "M-hq-site-2026w53-proof",
@@ -9282,7 +9291,9 @@
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/README.md",
    "00-hq/PLAN.md"
-  ]
+  ],
+  "updated": "2026-12-29T20:28:22Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-2026w53-audience",

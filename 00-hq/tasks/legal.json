@@ -2693,22 +2693,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-29T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r3",
   "pack": true,
-  "updated": "2026-12-29T08:21:51Z",
+  "updated": "2026-12-29T08:52:00Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-20b",
+  "vmodel": "facts_check",
   "lint_last": [
    "line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
-   "line 7: the quoted words \"Grievance officer contact details (email, response\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 21: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+   "line 7: the quoted words \"Grievance officer contact email and response time \" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:  \n- Remove findings 3‑5 that incorrectly flag verified claims as unverified.  \n- Delete the “Rule: All factual claims must be verifiable” line (it is a rule, not a fact).  \n- Ensure all “(UNVERIFIED)” tags are removed from the final public copy.",
-  "draft_prev": "**Scope:** 00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r3.md · Legal review of the Telegram-only marketing pack (English, Telugu, Hindi posts, carousel, brief) intended for internal use before Akhil's final sign-off.\n\n**Findings (max 10, P0 first):**\n\n1. P0 · L1 · **\"Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy (policy pages 1.0, merged 19 Dec 2026). No street address (owner's rule) and no phone.\"** · Rule: Every channel must display seller identity + grievance officer details in its public description. · Fix: Add to the Telegram channel description the required identity and grievance officer name, designation, email and response-time.\n\n2. P0 · L2 · **MISSING: \"Grievance officer contact details (email, response time) in the channel description.\"** · Rule: Grievance information must be visible to consumers. · Fix: Insert the grievance officer email and 48-hour response promise in the channel info.\n\n3. P1 · L9 · **\"Check if it is a static code, because dynamic codes stop working when a trial ends.\"** · Rule: All factual claims must be verifiable; unverified statements must be removed or substantiated. · Fix: Rephrase to clarify that trial-based dynamic codes depend on active subscriptions.\n\n4. P1 · L9 · **\"Low contrast prints make QR codes fail.\"** · Rule: Unverified technical claim requires verification. · Fix: Change to \"Low-contrast prints can reduce scan reliability.\"\n\n5. P1 · L9 · **\"Which QR code never stops working?\"** · Rule: Unverified absolute claim prohibited. · Fix: Replace with \"Static QR codes do not have an expiry date, unlike many trial-based dynamic codes.\"\n\n6. P1 · L9 · **\"(UNVERIFIED)\"** · Rule: Unverified tags must not remain in final public copy. · Fix: Remove the \"(UNVERIFIED)\" label after the claim is verified or re-write the claim.\n\n7. P2 · L5 · **\"Posts collect no personal data; joining a channel happens inside Telegram.\"** · Rule: If no personal data is collected, a privacy notice is still required for the channel. · Fix: Ensure the privacy policy link is active in the channel description.\n\n8. P2 · L12 · **\"Join the Kalpa Labs Telegram channel: https://t.me/kalpalabs\"** · Rule: CTA is acceptable, but must not be presented as a sales offer. · Fix: No change needed; confirm that no pricing or purchase language is added.\n\n9. P2 · L3 · **Facts check – price claims:** The pack contains no price or payment-link statements. · Match: All price-related claims align with COMPANY FACTS (none present).\n\n10. P2 · L4 · **Facts check – guarantee claims:** No \"guaranteed results\" language appears. · Match: Compliant with COMPANY FACTS.\n\n**Facts check:**\n- No price, discount, or payment-link statements – match COMPANY FACTS (none on sale).\n- No guarantee or result-promise language – match.\n\n**Not legal advice:** Findings are based solely on Kalpa legal checklist L1-L30.\n\n**Lawyer read:** NEEDS LAWYER – Seller identity & grievance officer details (L1/L2) must be added to the public channel description before publication.",
-  "best_rank": 17,
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 7: the quoted words \"Grievance officer contact email and response time \" are not in the file reviewed; copy them exactly or drop the finding\n- line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
   "role": "legal-contracts",
   "scores": {
    "accuracy": 3,

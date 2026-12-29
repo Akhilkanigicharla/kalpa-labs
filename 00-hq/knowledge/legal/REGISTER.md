@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### R-legal-sebi-data-20261230 · SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)
+_2026-12-29T20:56:21Z · `00-hq/knowledge/R-legal-sebi-data-20261230.md`_
+- 1. P0 · L26 · MISSING: data retention period and deletion route · Rule: Data, purpose, retention, delete route, contact · Fix: Add retention limits and a deletion request method to the privacy settings.
+- 2. P0 · L26 · MISSING: contact or grievance officer details · Rule: Data, purpose, retention, delete route, contact · Fix: Add a contact/grievance officer to the privacy settings.
+- 3. P1 · L28 · "parent gate (two-digit × one-digit sum)" · Rule: Parental consent; no tracking or ads · Fix: Ensure the "parental consent" for server-side tools meets verifiable standards.
+- Lawyer read: NEEDS LAWYER - Bhasha Kids data retention, deletion, and verifiable parental consent methods.
+
 ### L-M-b4-tab-lifeboat-2026w52-pack-r3 · Legal check of M-b4-tab-lifeboat-2026w52-pack-r3 (marketing): Marketing pack for legal rev
 _2026-12-29T06:52:53Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r3.md`_
 - 1. P0 · L1-L30 · "Everything below is a DRAFT for review." · Rule: Include a clear lawyer-review status marker. · Fix: Add "NEEDS LAWYER" to the top of the pack.
@@ -139,8 +146,3 @@ _2026-12-25T00:20:59Z · `00-hq/knowledge/R-legal-claims-lifeboat-20261225.md`_
 ### L-R-b3-tip-20261223 · Legal check of R-b3-tip-20261223 (b3): Daily study tip post for exam-kit students (English
 _2026-12-24T22:43:54Z · `00-hq/knowledge/L-R-b3-tip-20261223.md`_
 - Lawyer read: NEEDS LAWYER - marketing material review
-
-### L-R-b5-post-20261223 · Legal check of R-b5-post-20261223 (b5): Telugu Deals: one channel post template for today'
-_2026-12-24T21:34:37Z · `00-hq/knowledge/L-R-b5-post-20261223.md`_
-- 1. P0 · L11 · "Aaj ka calculator: Salary Tax + SIP Planner." · Rule: Disguised ads or reviews must be clearly labelled. · Fix: Add an upfront sponsorship or channel promotion label.
-- 2. P1 · L13 · "Free Salary Tax + SIP Planner use karein." · Rule: Deal prices and free offers must include timestamps and validity notes. · Fix: Add a validity note for the free tool.

@@ -2722,7 +2722,7 @@
   "owner": "Raksha",
   "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
   "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "07-trading/README.md",
@@ -2733,8 +2733,17 @@
   "playbook": "sebi-data-guard",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-29T20:25:37Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T20:56:21Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sec-compliance",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-sebi-data-20261230.md"
  },
  {
   "id": "L-M-tips-b8-2026w52-pack-r3-retry",
@@ -2753,7 +2762,9 @@
   "status": "todo",
   "created": "2026-12-30T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r3-retry",
-  "pack": true
+  "pack": true,
+  "updated": "2026-12-29T20:59:06Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-M-b3-tracker-2026w52-pack-r2",

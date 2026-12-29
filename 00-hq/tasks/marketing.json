@@ -9255,7 +9255,33 @@
    "00-hq/README.md",
    "00-hq/PLAN.md"
   ],
-  "updated": "2026-12-29T17:24:21Z",
+  "updated": "2026-12-29T17:51:37Z",
   "last_error": "no model answered"
+ },
+ {
+  "id": "M-hq-site-2026w53-proof",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Scout",
+  "playbook": "mkt-researcher",
+  "kind": "mkt_research",
+  "title": "Proof points from the files: M-hq-site-2026w53",
+  "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "proof",
+  "round": 1,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md",
+   "00-hq/README.md",
+   "00-hq/PLAN.md"
+  ]
  }
 ]

@@ -1,28 +1,28 @@
 WORLD CHECK · 2026-12-29 · alerts only (the bot trades the tested trend rule)
-Risk flags on: 0/4 (calm)
-  [ ] Global trend: S&P 500 7,419 vs 200-day avg 7,395
-  [ ] Fear: India VIX 12.7 vs 1-year top-20% line 17.5
-  [ ] Dollar squeeze: US 10Y -0.20 pts and USD/INR -2.6% in 3 months (alert at +0.50 and +2%)
-  [ ] Oil shock: Brent -16.2% in 3 months (alert at +30%)
+Risk flags on: 1/4 (Global trend)
+  [!] Global trend: S&P 500 7,388 vs 200-day avg 7,399
+  [ ] Fear: India VIX 13.1 vs 1-year top-20% line 17.5
+  [ ] Dollar squeeze: US 10Y -0.19 pts and USD/INR -2.6% in 3 months (alert at +0.50 and +2%)
+  [ ] Oil shock: Brent -14.7% in 3 months (alert at +30%)
 Markets (last, 1 day, 3 months):
-  Nifty 50       25,280.40   -0.96%    +8.36%
-  India VIX          12.66   -3.14%   +15.09%
-  S&P 500         7,418.97   -0.16%    -3.45%
-  Nasdaq-100     27,924.63   -0.28%    -7.77%
-  Nikkei 225     60,245.04   -0.61%    -8.04%
-  Hang Seng      22,697.41   +0.46%    -8.33%
-  US 10Y yield        5.04%   +0.16%    -3.89%
-  Dollar index      106.44   +0.36%    +5.18%
-  USD/INR            93.48   +0.68%    -2.61%
-  Brent oil          88.20   -2.86%   -16.22%
-  US VIX             15.53   +4.79%    -3.18%
+  Nifty 50       25,274.85   -0.46%    +9.59%
+  India VIX          13.10   +1.14%    +3.21%
+  S&P 500         7,387.99   -0.42%    -3.69%
+  Nasdaq-100     27,783.14   -0.51%    -8.43%
+  Nikkei 225     59,947.27   -0.49%    -9.67%
+  Hang Seng      22,383.55   -1.38%    -8.68%
+  US 10Y yield        5.07%   +0.64%    -3.56%
+  Dollar index      106.77   +0.35%    +5.33%
+  USD/INR            93.57   +0.78%    -2.59%
+  Brent oil          87.46   -2.98%   -14.75%
+  US VIX             15.80   +2.40%    -3.30%
 Coming up (14 days): nothing on the calendar
 Latest Fed news:
   - Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect
   - Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy
   - Federal Reserve Board issues enforcement action with former employee of Heritage State Bank
 Latest RBI news:
-  - Auction of Government of India Dated Securities
-  - Conversion/Switch of State Government Securities
-  - Reserve Bank of India imposes monetary penalty on Allahabad District Co-operative Bank Ltd., Uttar Pradesh
+  - RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 30, 2026
+  - RBI imposes monetary penalty on Shri Chatrapati Shivaji Maharaj Sahakari Bank Niyamith, Gulbarga, Karnataka
+  - RBI imposes monetary penalty on Sree Harihareshwara Urban Co-operative Bank Limited, Harihar, Karnataka
 Not investment advice.

@@ -1,1 +1,1 @@
-Gold 9EMA+MSNR paper vs Topstep 50K: pass, 65 trades, 7.93R, balance $54,012
+Gold 9EMA+MSNR paper vs Topstep 50K: pass, 65 trades, 9.28R, balance $54,443

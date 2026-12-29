@@ -1,5 +1,5 @@
-Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-28 · Rs 5,000
-Busiest sectors by opening volume (x normal): Pharma 1.9x, Financials 1.16x
-  no breakout today
-Running: 23 trades over 26 sessions, win 13%, net -0.69% of capital
+Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-29 · Rs 5,000
+Busiest sectors by opening volume (x normal): FMCG 9.66x, Energy 2.02x, Auto 1.41x
+  NTPC       Energy     short vol 3.84x in 09:25 @ 315.69 out 09:25 @ 316.34 (stop) -0.31%
+Running: 24 trades over 27 sessions, win 12%, net -0.79% of capital
 REJECTED on Aug-Nov 2026 data (-3.7% after costs). Paper only. Not advice.

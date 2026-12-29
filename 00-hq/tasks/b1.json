@@ -2796,7 +2796,12 @@
   "created": "2026-12-30T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-29T20:50:38Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T21:24:04Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "**Instagram Caption (English)**\nReal estate agents spend too much time coordinating site visits. BotBhai handles your bookings and chats on WhatsApp, Telegram, and your website. It speaks English, Telugu, and Hindi so you don't miss a lead.\n\nJoin our 14-day free pilot. DM for the early list.\n\n**Instagram Caption (Tenglish)**\nReal estate agents ki site visits coordinate cheyadam chala time waste. BotBhai vachindi. WhatsApp, Telegram, and website lo bookings and chats handle chestundi. English, Telugu, and Hindi lo available, so no lead miss avvadu.\n\n14-day free pilot join avvandi. Early list kosam DM cheyandi.\n\n**WhatsApp Status (English)**\nLet BotBhai handle your real estate bookings on WhatsApp. 14-day free pilot open.\n\n**WhatsApp Status (Tenglish)**\nReal estate bookings ni BotBhai tho easy ga manage cheyandi. 14-day free pilot available.",
+   "gemma-4-31b-it"
+  ]
  }
 ]

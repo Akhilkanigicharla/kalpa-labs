@@ -3123,7 +3123,7 @@
   "owner": "Kavi",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
   "details": "Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons. read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md proof: pass or send back, with the missing line named checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It cites specific line numbers and file absences as fact without marking them UNVERIFIED and invents example dates.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/gate-2027/README.md",
    "03-kits/ACCEPTANCE.md"
@@ -3132,24 +3132,18 @@
   "role": "product-gate",
   "checker": "exec-gatekeeper",
   "proof": "pass or send back, with the missing line named",
-  "updated": "2026-12-29T02:22:37Z",
+  "updated": "2026-12-29T02:51:09Z",
   "kind": "review",
   "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-product-gate.md",
-  "editor_fix": 1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Gatekeeper verdict: hold**  \n**Reason:** The GATE‑2027 kit plan does **not contain** the three required elements – *Goal*, *Test* and *Stop rule* – that a product change must specify before any build work begins.\n\n| File | Evidence of missing elements |\n|------|------------------------------|\n| **03‑kits/gate-2027/README.md** | The file lists the product files, a proof command, a brief “v1 covers the CS paper” note and a three‑step “make it sellable” checklist (lines 1‑15). No section defines a **Goal**, a **Test** to validate that goal, or a **Stop rule** that tells the team when to halt work. |\n| **03‑kits/ACCEPTANCE.md** | This checklist (lines 1‑30 shown) records QA items, syllabus tracing, study‑material coverage, and sign‑off status. It also does **not** provide a high‑level product **Goal**, a concrete **Test** metric, or a **Stop rule** for the GATE kit. |\n\nBecause the plan lacks these core specifications, it cannot be approved for execution.  \n\n**Next steps**  \n1. Add a **Goal** statement (e.g., “Deliver a paid GATE‑2027 CS kit that meets the 25‑item QA checklist and achieves ≥ 90 % pass‑rate on internal validation”).  \n2. Define a **Test** (e.g., “Run `python3 03‑kits/gate‑2027/test_kit.py` and verify all 25 QA items pass”).  \n3. Set a **Stop rule** (e.g., “If any QA item remains FAIL after two remediation cycles, halt further rollout”).  \n\nOnce these items are documented in the plan (with line numbers) and the corresponding proof artifacts are attached, the gate can be re‑evaluated.",
-   "@cf/openai/gpt-oss-120b"
-  ]
+  "editor_fix": 1
  },
  {
   "id": "W-first-cs-gate",
@@ -3158,7 +3152,7 @@
   "owner": "Kavi",
   "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
   "details": "Written from our refund page and facts, with one good and one bad example each. read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html proof: five rules, ten examples checked by: exec-gatekeeper target: quality; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft cites specific prices (₹299, ₹999) and refund terms (7-day refunds for BotBhai, Photo Studio, agent templates) that cannot be verified from the provided repo files, risking invented facts.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/company-facts.md",
    "00-hq/site/refunds.html"
@@ -3167,9 +3161,9 @@
   "role": "cs-gate",
   "checker": "exec-gatekeeper",
   "proof": "five rules, ten examples",
-  "updated": "2026-12-29T00:56:51Z",
+  "updated": "2026-12-29T02:53:47Z",
   "kind": "review",
-  "model": "gemma-4-31b-it",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,

@@ -2697,7 +2697,7 @@
   "created": "2026-12-29T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r3",
   "pack": true,
-  "updated": "2026-12-29T06:53:39Z",
+  "updated": "2026-12-29T07:21:53Z",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [

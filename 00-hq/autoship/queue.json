@@ -1053,8 +1053,8 @@
   {
    "id": "Sba6fab04",
    "product": "hq-site",
-   "status": "ready",
-   "why_status": "no model answered",
+   "status": "expired",
+   "why_status": "queue full",
    "title": "Remove massive decorative SVG from home page to reduce DOM size",
    "why": "The home page includes a huge inline SVG that generates thousands of `<rect>` elements, inflating the DOM to 5,466 nodes. This causes the “Avoid an excessive DOM size” Lighthouse warning and adds unnecessary parsing work. Replacing the SVG with a lightweight styled `<div>` keeps the visual design while dramatically shrinking the DOM.",
    "evidence": "lighthouse: Avoid an excessive DOM size (score 0.00) 5,466 elements at <rect x=\"-6.1\" y=\"-48.5\" width=\"3.8\" height=\"5\" rx=\"1.9\" fill=\"#9FE3C2\">",
@@ -1073,8 +1073,8 @@
   {
    "id": "Sed46fcc0",
    "product": "kits-shop",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "expired",
+   "why_status": "queue full",
    "title": "Add missing tap.js script to stop console errors",
    "why": "Lighthouse reports browser errors in the console, likely because the tap.js script that adds the required .kl‑tap‑on class is never loaded. Loading the script with `defer` avoids blocking rendering and fixes the errors.",
    "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
@@ -1091,7 +1091,7 @@
    "id": "S46b8f108",
    "product": "kits-shop",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "Inline tap.css to eliminate a render‑blocking stylesheet request",
    "why": "Lighthouse flags `tap.css` as a render‑blocking request. The file is tiny (only a few rules) so inlining it removes the extra network round‑trip and improves First Contentful Paint.",
    "evidence": "lighthouse: Render blocking requests (score 0.00) at https://kalpalabs.dpdns.org/kits/tap.css",
@@ -1103,7 +1103,9 @@
    "check": "Run Lighthouse again – the \"Render‑blocking resources\" metric should no longer list `tap.css` and the estimated 430 ms saving will be reflected.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-28T04:27:53Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2026-12-29T04:31:22Z"
   },
   {
    "id": "Sb02a83b7",
@@ -1137,6 +1139,58 @@
    "check": "Open the app in Chrome DevTools and verify that no errors appear in the console; Lighthouse’s ‘Browser errors’ audit should now score 100.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-28T04:28:39Z",
+   "tries": 0
+  },
+  {
+   "id": "S9cfd5cc5",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Preload fonts on the home page to reduce CLS",
+   "why": "The 404 page preloads fonts with a comment explaining it fixes CLS (0.10-0.12), but the home page does not. Preloading the same fonts on the home page will prevent layout shift when the web fonts arrive, improving the Lighthouse performance score.",
+   "evidence": "lighthouse: Minimize main-thread work (score 0.00) 6.9 s",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "Add three <link rel=\"preload\"> tags for the fonts (rozha-one-latin-400-normal.woff, anek-latin-latin-400-normal.woff2, anek-latin-latin-600-normal.woff) in the <head> of index.html, matching the pattern used in 404.html.",
+   "check": "Lighthouse performance audit for Cumulative Layout Shift (CLS) should show 0 or near-0, and the font files should appear as preloaded in the Network tab.",
+   "model": "qwen/qwen3.8-27b",
+   "created": "2026-12-29T04:26:45Z",
+   "tries": 0
+  },
+  {
+   "id": "Sd4497a23",
+   "product": "kits-shop",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Preload tap.css to reduce render‑blocking impact",
+   "why": "Lighthouse flags “Render blocking requests” for tap.css. Preloading the stylesheet lets the browser fetch it earlier, decreasing the time the main thread waits for CSS before painting, improving the render‑blocking score.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/tap.css",
+   "files": [
+    "00-hq/site/kits/index.html"
+   ],
+   "change": "Add a preload link just before the existing stylesheet link for tap.css:\n```html\n  <link rel=\"preload\" href=\"tap.css\" as=\"style\" crossorigin>\n  <link rel=\"stylesheet\" href=\"tap.css\">\n```\nThe preload element is allowed by the current CSP (style‑src 'self') and does not use inline attributes.",
+   "check": "Run Lighthouse again – the “Render blocking requests” audit should show an improved score.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-29T04:27:33Z",
+   "tries": 0
+  },
+  {
+   "id": "S5954c74b",
+   "product": "kits-tracker",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Eliminate render‑blocking CSS and fix missing stylesheet",
+   "why": "Lighthouse reports render‑blocking requests for app.css and tokens.css and logs browser errors (likely 404 for tap.css). Preloading the CSS and applying it via JavaScript removes the blocking load, and dropping the non‑existent tap.css eliminates the console errors.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
+   "files": [
+    "03-kits/tracker-app/web/index.html",
+    "03-kits/tracker-app/web/app.js"
+   ],
+   "change": "In index.html replace the three `<link rel=\"stylesheet\" …>` tags with `<link rel=\"preload\" href=\"tokens.css\" as=\"style\" crossorigin>` and `<link rel=\"preload\" href=\"app.css\" as=\"style\" crossorigin>`. Remove the `<link rel=\"stylesheet\" href=\"tap.css\">` line entirely. In app.js add a small block (e.g., after the opening IIFE) that creates `<link rel=\"stylesheet\" href=\"tokens.css\">` and `<link rel=\"stylesheet\" href=\"app.css\">` elements and appends them to document.head once the DOM is ready, ensuring the preloaded files become active stylesheets.\n\n```js\n// after the IIFE start\nconst cssFiles = [\"tokens.css\", \"app.css\"];\nwindow.addEventListener('DOMContentLoaded', () => {\n  cssFiles.forEach(href => {\n    const link = document.createElement('link');\n    link.rel = 'stylesheet';\n    link.href = href;\n    document.head.appendChild(link);\n  });\n});\n```",
+   "check": "Run Lighthouse again – the “Render‑blocking resources” score should improve and the console should no longer show 404 errors for tap.css.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-29T04:27:54Z",
    "tries": 0
   }
  ]

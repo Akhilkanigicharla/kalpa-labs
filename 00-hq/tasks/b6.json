@@ -953,7 +953,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for AI FinOps + guardrails: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b6. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -962,20 +962,18 @@
   "created": "2026-12-30T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-29T19:22:47Z",
+  "updated": "2026-12-29T19:53:30Z",
   "kind": "indic",
   "model": "gemma-4-26b-a4b-it",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "price ₹500 is not in the price files or the repo files given",
-   "number \"$0.01\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-   "number \"₹500\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)"
-  ],
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- price ₹500 is not in the price files or the repo files given\n- number \"$0.01\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)\n- number \"₹500\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-  "draft_prev": "**Meta Title:** LLM Costs in Rupees: AI FinOps & Per-Customer Math\n**Meta Description:** Learn how to calculate LLM API costs in INR. Understand AI FinOps and how to manage per-customer token spending to protect your margins.\n\n# What an LLM bill looks like in rupees, per customer\n\nRunning an AI agent feels like magic. Then the bill arrives. \n\nMost providers charge in USD. That is the first hurdle for any Indian business. You see a price like $0.01 per 1,000 tokens. To understand your actual margins, you need to translate that into a predictable monthly budget in Rupees. \n\n## The USD-to-Rupee headache\n\nAPI providers—OpenAI, Anthropic, Google—mostly stick to Dollars. This adds a layer of complexity. You aren't just managing token usage; you are managing exchange rate volatility. \n\nA sudden shift in the Rupee can turn a profitable AI feature into a loss-making one overnight. When calculating your LLM API pricing, you cannot just use today's rate. You need a buffer. Effective AI FinOps requires accounting for these fluctuations so your unit economics don't break.\n\n## Breaking down the cost per user\n\nA single user might ask one simple question. Another might trigger a complex, multi-step reasoning loop. If you do not know your AI cost per customer, you are flying blind.\n\nThe math looks like this:\n1. Track tokens used per session.\n2. Apply the provider's USD rate.\n3. Convert to INR using current market rates.\n4. Add a buffer for exchange rate shifts.\n\nIf your subscription costs ₹500 per month, but your average user consumes ₹600 in tokens, your business model is broken. You must know the cost of every interaction.\n\n## Why \"average cost\" is a trap\n\nMany teams look at the monthly total and divide by the number of users. This is dangerous. \n\nOutliers—the \"power users\" or the \"broken bots\"—can skew your data. One user running an automated script might consume more tokens than 100 regular customers combined. Without granular tracking, these outliers hide in your averages, quietly eating your profits.\n\n## Guardrails: Stopping the budget leak\n\nWhat happens when a bot goes rogue? A single infinite loop or a recursive prompt can burn through hundreds of dollars in minutes. \n\nThis is where AI FinOps guardrails become essential. You need technical limits in place:\n- Token caps per user per day.\n- Hard spending limits on your API keys.\n- Real-time alerts for unusual spikes in usage.\n- Rate limiting to prevent bot-driven exhaustion.\n\nProtecting your margins means controlling the chaos.\n\n***\n\n### FAQ\n\n**How do I calculate LLM costs in India?**\nMultiply the number of tokens used by the provider's USD rate, then convert the total to INR using the current exchange rate. Always include a small buffer for currency fluctuations.\n\n**What is AI FinOps?**\nIt is the practice of managing the financial impact of AI. It involves tracking token usage, monitoring costs per customer, and setting guardrails to prevent unexpected spending.\n\n**Can I control my AI spending?**\nYes. Use API rate limits, set daily token caps per user, and implement monitoring tools to catch spikes in usage before they become expensive.\n\n***\n\n**Target words:** LLM cost in rupees, AI FinOps, LLM API pricing, AI cost per customer.\n\n**Sources:**\n- 00-hq/marketing/CONTENT-PLAN.md\n- UNVERIFIED: Specific real-time LLM provider pricing and current USD/INR exchange rates.\n\n*Draft only: it waits for Akhil's OK and is never posted or sent by an agent.*",
-  "best_rank": -3,
-  "last_error": "no model answered"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-seo-20261230.md"
  },
  {
   "id": "R-b6-ai-cost-20261230",
@@ -994,7 +992,7 @@
   "playbook": "ai-cost-advisor",
   "kind": "reasoning",
   "context_chars": 30000,
-  "updated": "2026-12-29T18:54:23Z",
+  "updated": "2026-12-29T19:54:15Z",
   "last_error": "no model answered"
  }
 ]

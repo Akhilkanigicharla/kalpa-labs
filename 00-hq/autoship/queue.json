@@ -1110,8 +1110,8 @@
   {
    "id": "Sb02a83b7",
    "product": "kits-tracker",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 52481310557)",
    "title": "Preload CSS to eliminate render‑blocking requests",
    "why": "Lighthouse reports render‑blocking CSS for app.css and tokens.css, hurting first‑paint performance. Preloading the stylesheets lets the browser fetch them earlier without blocking rendering.",
    "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
@@ -1122,7 +1122,9 @@
    "check": "Run Lighthouse again – the ‘Render‑blocking resources’ score should improve and the two CSS files should no longer appear as render‑blocking.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-28T04:28:39Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-29T08:49:31Z"
   },
   {
    "id": "Scc0fd82c",

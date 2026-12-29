@@ -3374,22 +3374,20 @@
   "owner": "Kalpa",
   "title": "LLM and ML engineer (Engineering): Why so many agent drafts are sent back",
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:56+00:00",
-  "updated": "2026-12-29T00:23:18Z",
+  "updated": "2026-12-29T00:51:20Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 1,
-   "complete": 1,
+   "usefulness": 4,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add an introductory sentence answering the question: explain why many agent drafts are being sent back.\n- List up to five common reasons (e.g., unclear requirements, missing required fields, template mismatches, insufficient testing, lack of required approvals).\n- Provide brief guidance on how to avoid each issue (e.g., follow the agent template, include all mandatory sections, run validation checks, get stakeholder sign‑off early).\n- Keep the response in plain short English, no more than five bullet points.\n- Remove the placeholder tool‑call text and replace it with the actual answer.",
-  "draft_prev": "I'll start by reading the required files to understand the context.\n\n<tool_call>\n<function=Read>\n<parameter=file_path>\n00-hq/agents/README.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=Read>\n<parameter=file_path>\n00-hq/tasks/marketing.json\n</parameter>\n</function>\n</tool_call>",
-  "best_rank": 12
+  "output": "00-hq/knowledge/OW-first-eng-ml.md"
  },
  {
   "id": "OW-first-eng-sre",
@@ -3398,22 +3396,20 @@
   "owner": "Kalpa",
   "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the health checks with the job list and name each unwatched one.; read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md; proof: a list of unwatched jobs by name; checked by: eng-code-reviewer; target: tech; product: Company; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:57+00:00",
-  "updated": "2026-12-29T00:24:35Z",
+  "updated": "2026-12-29T00:52:37Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 1,
-   "complete": 1,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- The draft is unfinished: it only issues two read tool calls and never answers which SRE/DevOps jobs have nobody watching them\n- No REPO FILE contents were provided, so there are no verified facts to build the answer from\n- Any job, schedule, or status claimed must come from the repo files or be marked UNVERIFIED\n- The draft must name the unwatched jobs (or state the files are missing/empty) before it can be used",
-  "draft_prev": "I'll start by reading the two files the task points to.\n\n<tool_call>\n<function=Read>\n<parameter=file_path>\n00-hq/status/health-checks.json\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=Read>\n<parameter=file_path>\n00-hq/RUNS-WITHOUT-CLAUDE.md\n</parameter>\n</function>\n</tool_call>",
-  "best_rank": 9
+  "output": "00-hq/knowledge/OW-first-eng-sre.md"
  },
  {
   "id": "OW-first-exec-chief-of-staff",

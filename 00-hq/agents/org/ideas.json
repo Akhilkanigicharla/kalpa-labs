@@ -5777,6 +5777,22 @@
    "rice": 0.0,
    "id": "IDEA0360",
    "at": "2026-12-29T07:55:01Z"
+  },
+  {
+   "title": "Typography & Chart Design Add-on for Exam Kits",
+   "kind": "kit",
+   "why": "Typography Specialist has 0 tasks and Chart Specialist has 0/1 good tasks, showing these critical visual elements are currently neglected or failing. Bundling professional typography and data visualization into exam kits differentiates Kalpa from generic competitors and justifies higher pricing.",
+   "by": "design-critic",
+   "reach": 1000.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0361",
+   "at": "2026-12-29T08:25:35Z"
   }
  ]
 }

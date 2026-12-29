@@ -5889,6 +5889,22 @@
    "rice": 0.0,
    "id": "IDEA0367",
    "at": "2026-12-29T11:23:08Z"
+  },
+  {
+   "title": "Typography & Charting Add-on Module",
+   "kind": "kit",
+   "why": "Typography specialist has 0 tasks and Chart specialist has 0 good tasks, suggesting these are either missing from the core offering or failing silently. Bundling a 'Pro Visuals' kit (typography + charts) into the existing high-performing Product/Brand design kits (4.5 stars) leverages proven demand to fill a gap.",
+   "by": "design-critic",
+   "reach": 44.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0368",
+   "at": "2026-12-29T11:55:11Z"
   }
  ]
 }

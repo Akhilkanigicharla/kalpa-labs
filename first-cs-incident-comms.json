@@ -3,7 +3,7 @@
  "title": "Incident communications (Customer): What we tell buyers when payments or downloads break",
  "waits": "team",
  "world": "hq",
- "status": "open",
+ "status": "done",
  "next": [
   "Three ready messages: we know, we are fixing it, it is fixed. Drafts only.",
   "read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md",
@@ -11,13 +11,13 @@
   "checked by: cs-gate",
   "target: quality; product: All products; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:28+00:00",
+ "touched": "2026-12-29T02:47:15+00:00",
  "role": "cs-incident-comms",
  "read": [
   "00-hq/launch/ROLLBACK.md",
   "00-hq/agents/company-facts.md"
  ],
- "proof": "three messages under 60 words each",
+ "proof": "file 00-hq/knowledge/OW-first-cs-incident-comms.md (judges passed it)",
  "checker": "cs-gate",
  "rank": 51,
  "product": "All products",

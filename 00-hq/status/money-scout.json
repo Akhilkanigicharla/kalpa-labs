@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T07:45:38.458698+00:00",
+ "at": "2026-12-29T08:40:11.618865+00:00",
  "funnel": {
-  "found": 94,
-  "ideas": 68,
-  "new": 53,
+  "found": 95,
+  "ideas": 69,
+  "new": 54,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1827,6 +1827,36 @@
    ]
   },
   {
+   "id": "MS0069",
+   "concept": "Grammar checker SaaS",
+   "world": "hq",
+   "score": 28.9,
+   "features": {
+    "demand": 0.024,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Non‑native English writers, students, professionals",
+   "how_earns": "Subscription tiers, premium features, API usage fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1",
+     "title": "My site has been live for 5 months. Zero registered users.",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0034",
    "concept": "Zero‑Dependency Offline Tools",
    "world": "hq",
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0031",
-   "concept": "Analytics Service Comparison",
-   "world": "hq",
-   "score": 28.4,
-   "features": {
-    "demand": 0.004,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "SaaS founders and marketers",
-   "how_earns": "Affiliate links or sponsorship",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "devto",
-     "url": "https://dev.to/cassidoo/comparing-analytics-services-fathom-vs-neatstats-3mj6",
-     "title": "Comparing analytics services: Fathom vs. NeatStats",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1939,7 +1939,7 @@
   {
    "name": "devto",
    "budget": 11,
-   "finds": 19,
+   "finds": 20,
    "planned": 0,
    "wins": 0
   },

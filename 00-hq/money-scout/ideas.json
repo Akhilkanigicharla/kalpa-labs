@@ -3220,6 +3220,50 @@
    "world": "b3",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0069": {
+   "id": "MS0069",
+   "concept": "Grammar checker SaaS",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1",
+     "title": "My site has been live for 5 months. Zero registered users.",
+     "text": "My site has been live for 5 months. Zero registered users. Five months ago I launched Lint, a grammar checker for non-native English speakers who write...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 6
+     },
+     "licence": "n/a",
+     "at": "2026-12-28T14:38:04Z",
+     "ok": true,
+     "concept": "Grammar checker SaaS",
+     "who_pays": "Non‑native English writers, students, professionals",
+     "how_earns": "Subscription tiers, premium features, API usage fees",
+     "kalpa_angle": "Offer a free browser extension and embed a lightweight version in free tools, upsell to a paid API for advanced checks",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Non‑native English writers, students, professionals",
+   "how_earns": "Subscription tiers, premium features, API usage fees",
+   "kalpa_angle": "Offer a free browser extension and embed a lightweight version in free tools, upsell to a paid API for advanced checks",
+   "stage": "new",
+   "found": "2026-12-29T08:40:11.618865+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.024,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.9,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3316,7 +3360,8 @@
   "http://arxiv.org/abs/2612.43895v1",
   "http://arxiv.org/abs/2612.43714v1",
   "http://arxiv.org/abs/2612.43893v1",
-  "http://arxiv.org/abs/2612.40937v2"
+  "http://arxiv.org/abs/2612.40937v2",
+  "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1"
  ],
  "stats": {
   "github": {
@@ -3330,7 +3375,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 19,
+   "finds": 20,
    "planned": 0,
    "wins": 0
   },
@@ -3351,5 +3396,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 68
+ "next_id": 69
 }

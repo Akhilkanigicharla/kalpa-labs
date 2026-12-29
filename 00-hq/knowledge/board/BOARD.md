@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-22T19:40 | autopilot | blocked | 20261225-tg-study | marketing | legal review blocked: 1. P0 · L1 · MISSING: Website footer with identity details (site-wide check) · Rule: E-commerce rules require identity, address, email, and phone on platform footer · Fix: Ensure the website/platform  |
 | 2026-12-22T19:41 | autopilot | waiting | 20261225-tg-evening | marketing | legal review unavailable: no free model answered |
 | 2026-12-22T21:40 | marketing | handoff | M-b3-tracker-2026w52-proof | Scout | Sutradhar -> Scout |
 | 2026-12-22T21:54 | marketing | handoff | M-b3-tracker-2026w52-hooks | Ankush | Scout -> Ankush |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-28T21:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-28T22:21 | marketing | start | M-hq-book1-part107-launch | advisory | campaign started for hq-book1-part107 |
 | 2026-12-29T01:25 | marketing | request | M-tips-b8-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-29T01:53 | marketing | start | M-hq-site-2026w53 | advisory | campaign started for hq-site |

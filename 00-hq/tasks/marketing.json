@@ -8726,6 +8726,13 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy-r2.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/marketing/brands/b3.json"
+  ],
+  "updated": "2026-12-29T01:54:28Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "IMAGE 1: A sleek smartphone silhouette in slate background, light mode UI with calendar, topic list, checkboxes, streak counter in amber, minimal text “Daily Topics”, brand palette #0B0F19 and #F59E0B | ALT: Phone screen showing a study‑tracker interface with a calendar view, a list of daily topics, checkboxes, a streak counter, all styled in slate and amber.\n\nIMAGE 2: Dark mode phone screen, brand slate background, study‑tracker UI with topic list, tick marks, undo button, streak counter in amber, minimal text “Streak”, brand palette #0B0F19 and #F59E0B | ALT: Phone screen in dark theme displaying the study‑tracker app: a list of topics, tick marks, an undo icon, and a streak counter, highlighted in amber on a slate backdrop.\n\nIMAGE 3: Phone screen in slate background, study‑tracker offline mode UI, backup file icon, offline symbol, minimal text “Offline”, brand palette #0B0F19 and #F59E0B | ALT: Phone screen illustrating the offline study‑tracker mode with a backup file icon, an offline symbol, and the word “Offline” in amber on a slate‑colored background.",
+   "openai/gpt-oss-20b"
   ]
  },
  {
@@ -8751,7 +8758,9 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy-r2.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-29T01:57:15Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b3-tracker-2026w52-hindi-r2",
@@ -8897,5 +8906,32 @@
   "camp_world": "b8",
   "created": "2026-12-29T00:00:00Z",
   "updated": "2026-12-29T00:00:00Z"
+ },
+ {
+  "id": "M-hq-site-2026w53-audience",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-hq-site-2026w53",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Mughal Empire; विधान परिषद; National Payments Corporation of India; కె. ఎస్. చిత్ర; తెలంగాణ.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "audience",
+  "round": 1,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/marketing/brands/hq.json",
+   "00-hq/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ]
  }
 ]

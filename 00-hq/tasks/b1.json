@@ -2721,5 +2721,39 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b1-seo-20261229.md"
+ },
+ {
+  "id": "CEO-b1-20261229-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "BotBhai local shop outreach message drafts",
+  "details": "Draft personalized direct outreach templates targeting local salon and gym owners for BotBhai. Focus on clear value propositions, local pricing (₹999), and a immediate call-to-action for a demo. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/PLAN.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "from": "ceo-autopilot"
+ },
+ {
+  "id": "CEO-b1-20261229-2",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "BotBhai owner objections and honest replies",
+  "details": "Detail 5 critical objections from local shop owners (e.g. cost, technical setup, ROI) along with short, direct, persuasive responses that outreach agents can use during closing conversations. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/BLUEPRINT.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "from": "ceo-autopilot"
  }
 ]

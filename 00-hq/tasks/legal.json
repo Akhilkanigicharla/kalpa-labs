@@ -2763,7 +2763,7 @@
   "created": "2026-12-30T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r3-retry",
   "pack": true,
-  "updated": "2026-12-29T23:24:41Z",
+  "updated": "2026-12-29T23:54:40Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -2772,7 +2772,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- line 6: name the checklist rule it breaks (L1-L30)",
   "draft_prev": "Scope: 00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r3.md · Marketing pack for Telegram posts and carousel.\n\nFindings (max 10, P0 first):\n1. P1 · L18 · \"(UNVERIFIED)\" · Rule: Internal verification markers must not appear in consumer-facing copy. · Fix: Remove \"(UNVERIFIED)\" from all posts and ensure technical claims are verified.\n2. P1 · L18 · MISSING: Exam result disclaimer. · Rule: Content regarding exam preparation must include a disclaimer that results are not guaranteed. · Fix: Add \"Study tips are for guidance only; results are not guaranteed\" if exam content is added.\n3. P2 · (Mismatch) · \"tracking competitive exams\" (Brief) vs No exam content (Copy). · Rule: Marketing content must align with the campaign brief. · Fix: Either include exam-related posts or remove the exam angle from the brief.\n\nFacts check: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - The campaign brief includes an angle for \"exam preparation and revision schedules\"; if this content is added to the copy, a lawyer must review the disclaimer and the nature of the claims to avoid issues regarding educational/career promises.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "L-M-b3-tracker-2026w52-pack-r2",

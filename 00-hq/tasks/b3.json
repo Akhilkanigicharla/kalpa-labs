@@ -4178,7 +4178,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original appsc-group-1 Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for appsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (only 10 questions and JSON is cut off) and thus does not meet the requirement of 15 fully formed questions in the specified schema.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/exam-kits/exams/appsc-group-1.json",
    "03-kits/ACCEPTANCE.md",
@@ -4188,9 +4188,9 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-29T12:20:51Z",
+  "updated": "2026-12-29T12:53:07Z",
   "kind": "long",
-  "model": "gemini-3.6-flash",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -4199,8 +4199,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/B3-Q05.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "B3-Q06",
@@ -4219,7 +4218,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-29T00:29:09Z",
+  "updated": "2026-12-29T12:53:52Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -4230,7 +4229,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/B3-Q06.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "B3-Q07",

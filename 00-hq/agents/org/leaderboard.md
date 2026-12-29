@@ -1,25 +1,25 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-29T08:25:34Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-29T08:55:16Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
-| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
-| 3 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
+| 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 23 (23) | keep |
+| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
+| 3 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
 | 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 22 (22) | keep |
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 21 (21) | keep |
 | 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 22 (21) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 27 (25) | keep |
-| 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 26 (23) | keep |
-| 9 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 77 (59) | keep |
+| 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 27 (24) | keep |
+| 9 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 78 (59) | keep |
 | 10 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
 | 11 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 56 (32) | keep |
 | 13 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 31 (18) | keep |
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 88 (43) | keep |
 | 15 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
-| 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 28 (15) | keep |
+| 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 29 (15) | keep |
 | 17 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 39 (16) | keep |
@@ -50,7 +50,7 @@ _Updated 2026-12-29T08:25:34Z. Stars from reviewer scores, real outcomes and Sir
 | 44 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 20 (3) | keep |
 | 45 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 46 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 4 (1) | keep |
-| 47 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 13 (2) | keep |
+| 47 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 14 (2) | keep |
 | 48 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 26 (3) | keep |
 | 49 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 50 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 8 (1) | keep |

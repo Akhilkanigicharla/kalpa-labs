@@ -1,13 +1,13 @@
 {
- "at": "2026-12-29T08:25:34Z",
+ "at": "2026-12-29T08:55:16Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 28,
-   "rejected": 13
+   "n": 29,
+   "rejected": 14
   },
   {
    "agent": "Chief of staff",
@@ -462,7 +462,7 @@
    "role": "design-critic",
    "dept": "design",
    "stars": 4.5,
-   "n": 22,
+   "n": 23,
    "rejected": 0
   },
   {
@@ -542,8 +542,8 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.0,
-   "n": 13,
-   "rejected": 11
+   "n": 14,
+   "rejected": 12
   },
   {
    "agent": "Translator (Telugu and Hindi)",
@@ -662,7 +662,7 @@
    "role": "mkt-strategist",
    "dept": "marketing",
    "stars": 4.0,
-   "n": 26,
+   "n": 27,
    "rejected": 2
   },
   {
@@ -830,8 +830,8 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 77,
-   "rejected": 14
+   "n": 78,
+   "rejected": 15
   },
   {
    "agent": "Privacy and data protection",
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-29T08:25:34Z",
+ "updated": "2026-12-29T08:55:16Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 28,
+   "tasks": 29,
    "good": 15,
    "stars": 3.5,
-   "score": 3.57,
-   "rank_score": 0.3581,
+   "score": 3.53,
+   "rank_score": 0.3443,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -903,7 +903,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1083,7 +1083,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.6,
+   "score": 3.61,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1491,7 +1491,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.6,
+   "score": 3.61,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1548,11 +1548,11 @@
   "design-critic": {
    "name": "Design critic",
    "dept": "design",
-   "tasks": 22,
-   "good": 22,
+   "tasks": 23,
+   "good": 23,
    "stars": 4.5,
-   "score": 4.52,
-   "rank_score": 0.8513,
+   "score": 4.54,
+   "rank_score": 0.8569,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1668,11 +1668,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 13,
+   "tasks": 14,
    "good": 2,
    "stars": 3.0,
-   "score": 2.95,
-   "rank_score": 0.0433,
+   "score": 2.96,
+   "rank_score": 0.0401,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1791,7 +1791,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1827,7 +1827,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.6,
+   "score": 3.61,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1848,11 +1848,11 @@
   "mkt-strategist": {
    "name": "Campaign strategist",
    "dept": "marketing",
-   "tasks": 26,
-   "good": 23,
+   "tasks": 27,
+   "good": 24,
    "stars": 4.0,
-   "score": 4.05,
-   "rank_score": 0.7102,
+   "score": 4.08,
+   "rank_score": 0.7194,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2007,7 +2007,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.6,
+   "score": 3.61,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -2079,7 +2079,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 77,
+   "tasks": 78,
    "good": 59,
    "stars": 4.0,
-   "score": 3.96,
-   "rank_score": 0.6605,
+   "score": 3.95,
+   "rank_score": 0.6506,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2257,18 +2257,18 @@
  },
  "company_mean": 0.616,
  "dept_mean": {
-  "exec": 0.573,
+  "exec": 0.566,
   "product": 0.413,
   "rnd": 0.513,
   "eng": 0.426,
   "quality": 0.438,
   "security": 0.428,
-  "design": 0.903,
-  "content": 0.658,
-  "marketing": 0.628,
+  "design": 0.904,
+  "content": 0.657,
+  "marketing": 0.629,
   "sales": 0.656,
   "customer": 0.535,
   "finance": 0.483,
-  "legal": 0.72
+  "legal": 0.717
  }
 }

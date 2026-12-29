@@ -5521,6 +5521,38 @@
    "rice": 0.0,
    "id": "IDEA0344",
    "at": "2026-12-29T01:36:22Z"
+  },
+  {
+   "title": "Design Critique API",
+   "kind": "api",
+   "why": "Kalpa’s Design Critic role completed 22 tasks with a 4.5‑star rating, showing strong expertise that can be packaged as an automated design‑review service for external developers and agencies, turning a high‑quality internal skill into a sellable, professional product.",
+   "by": "design-critic",
+   "reach": 2000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0345",
+   "at": "2026-12-29T02:00:29Z"
+  },
+  {
+   "title": "Brand Kit Generator App",
+   "kind": "app",
+   "why": "The Brand Designer role delivered 22 tasks at 4.5 stars, indicating a reliable pipeline for creating brand assets. An app that auto‑generates logo, color palette, typography, and style guides can monetize this strength and provide startups with a fast, professional branding solution.",
+   "by": "design-critic",
+   "reach": 1500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 8.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0346",
+   "at": "2026-12-29T02:00:29Z"
   }
  ]
 }

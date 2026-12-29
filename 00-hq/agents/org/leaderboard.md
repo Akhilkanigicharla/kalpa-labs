@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-29T01:36:21Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-29T01:58:27Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@ _Updated 2026-12-29T01:36:21Z. Stars from reviewer scores, real outcomes and Sir
 | 15 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 29 (16) | keep |
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
 | 17 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 18 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 28 (13) | keep |
+| 18 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 29 (13) | keep |
 | 19 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 provisional | 9 (5) | keep |
 | 20 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 38 (15) | keep |
 | 21 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 12 (6) | keep |
@@ -37,16 +37,16 @@ _Updated 2026-12-29T01:36:21Z. Stars from reviewer scores, real outcomes and Sir
 | 31 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
 | 32 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 33 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
-| 34 | FP&A analyst (`fin-fpa`) | Finance | ★★★½ 3.5 provisional | 8 (3) | keep |
+| 34 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 8 (3) | keep |
 | 35 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 15 (4) | keep |
 | 36 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
 | 37 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 38 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 39 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★½ 3.5 | 20 (4) | keep |
-| 40 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
-| 41 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 24 (4) | keep |
-| 42 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 43 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 39 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
+| 40 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 24 (4) | keep |
+| 41 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 42 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 43 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 20 (3) | keep |
 | 44 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 45 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 4 (1) | keep |
 | 46 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 13 (2) | keep |
@@ -57,24 +57,25 @@ _Updated 2026-12-29T01:36:21Z. Stars from reviewer scores, real outcomes and Sir
 | 51 | Product analyst (`product-analyst`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 52 | Market validation analyst (`rnd-market-validator`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 53 | Statistician (`rnd-statistician`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 54 | Database engineer (`eng-database`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 55 | Performance engineer (`eng-performance`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 56 | Accessibility engineer (`eng-accessibility`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 57 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 58 | Usability tester (`qa-usability`) | Quality assurance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 59 | Chart specialist (`design-charts`) | Design | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 60 | Store listing specialist (`mkt-store-listing`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 61 | YouTube manager (`mkt-social-youtube`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 62 | Reddit manager (`mkt-social-reddit`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 63 | Paid ads manager (`mkt-ads`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 64 | Email and lifecycle marketer (`mkt-email`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 65 | Lead researcher (`sales-lead-research`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 66 | Partnerships manager (`sales-partnerships`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 67 | Deal desk (`sales-deal-desk`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 68 | Voice of customer analyst (`cs-voc`) | Customer | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 69 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 70 | Billing and refunds (`fin-billing`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 71 | Tax (GST and VAT) (`fin-tax`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 54 | Backend engineer (`eng-backend`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 55 | Database engineer (`eng-database`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 56 | Performance engineer (`eng-performance`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 57 | Accessibility engineer (`eng-accessibility`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 58 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 59 | Usability tester (`qa-usability`) | Quality assurance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 60 | Chart specialist (`design-charts`) | Design | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 61 | Store listing specialist (`mkt-store-listing`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 62 | YouTube manager (`mkt-social-youtube`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 63 | Reddit manager (`mkt-social-reddit`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 64 | Paid ads manager (`mkt-ads`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 65 | Email and lifecycle marketer (`mkt-email`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 66 | Lead researcher (`sales-lead-research`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 67 | Partnerships manager (`sales-partnerships`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 68 | Deal desk (`sales-deal-desk`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 69 | Voice of customer analyst (`cs-voc`) | Customer | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 70 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 71 | Billing and refunds (`fin-billing`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 72 | Tax (GST and VAT) (`fin-tax`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 99 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 2 (0) | keep |
 | 100 | Solutions architect (`sales-solutions`) | Sales | ★★★ 3.0 provisional | 2 (0) | keep |
 | 101 | Product manager, APIs (`product-pm-api`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |
@@ -85,4 +86,4 @@ _Updated 2026-12-29T01:36:21Z. Stars from reviewer scores, real outcomes and Sir
 | 106 | Product, IP and licensing (`legal-ip`) | Legal and compliance | ★★★ 3.0 provisional | 1 (0) | keep |
 | 107 | Compliance officer (`legal-compliance`) | Legal and compliance | ★★★ 3.0 provisional | 1 (0) | keep |
 
-27 roles have no finished tasks yet (they start at the company average).
+26 roles have no finished tasks yet (they start at the company average).

@@ -788,7 +788,7 @@
   "owner": "Kalpa",
   "title": "Photo Studio: five help answers for ID photos",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It presents file-sourced specs (2×2 inches, 300 dpi, background rules) as facts, but no repo files are provided to verify them, so those claims must be marked UNVERIFIED.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-28T02:47:33+00:00",
   "updated": "2026-12-29T01:52:22Z",
   "kind": "reasoning",
@@ -803,7 +803,10 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/OW-photo-help-pages.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-29T01:57:58Z",
+  "review_note": "free editor (gemma-4-31b-it): Facts are attributed to COMPANY FACTS but must be marked UNVERIFIED since no repo files were provided.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-security-20261229",

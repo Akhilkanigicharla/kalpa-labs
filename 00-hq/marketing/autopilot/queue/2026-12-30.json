@@ -12,17 +12,22 @@
     "telegram"
    ],
    "due": "2026-12-30T03:00:00+00:00",
-   "text": "హైదరాబాద్‌లో పరీక్షల చదువు ప్రణాళికను ట్రాక్ చేయడం కష్టమా?  \nKalpa Kits ఉచిత ఆఫ్‌లైన్ ట్రాకర్ యాప్‌ను డౌన్‌లోడ్ చేయండి.  \nమీరు సిద్ధం కావాలనుకునే పరీక్షను ఎంచుకోండి – UPSC, SSC, GATE, బ్యాంకింగ్, RRB.  \nప్రతి రోజు చదువు లక్ష్యాన్ని పేపర్‌లో రాసి, యాప్‌లో పురోగతిని చూడండి.  \n\nFinding it hard to track your exam study plan in Hyderabad?  \nDownload the free offline tracker app from Kalpa Kits.  \nSelect the exam you’re preparing for – UPSC, SSC, GATE, Banking or RRB.  \nWrite your daily study goal on paper and check progress in the app.  \n\n#Hyderabad #ExamPrep #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "నమస్కారం. కల్ప ల్యాబ్స్ నుండి ఉచిత అఫ్లైన్ అధ్యయన ట్రాకర్ ఇక్కడ ఉంది. ఇది రాష్ట్ర మరియు కేంద్ర పరీక్షల కోసం ఉపయోగించవచ్చు. ఇది తెలుగు, ఇంగ్లీష్, హిందీలో అందుబాటులో ఉంది. హైదరాబాదులో ఉన్నవారు ప్రయత్నించవచ్చు. మీ అధ్యయన ప్రణాళికను స్వయంగా ట్రాక్ చేసుకోవచ్చు.  \n1. ట్రాకర్ తెరవండి.  \n2. పరీక్ష పేరు చేర్చండి.  \n3. అధ్యయన గంటలను నమోదు చేయండి.  \n\nHello. Kalpa Labs has a free offline study tracker. It can be used for state and central exams. It is available in Telugu, English, and Hindi. Those in Hyderabad can try it. You can track your study plan yourself.  \n1. Open the tracker.  \n2. Add your exam name.  \n3. Log your study hours.  \n\n#Hyderabad #StudyTracker #Exams  \n\nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
-   "problems": [
-    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
-    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
-   ],
-   "status": "rejected_by_lint",
-   "tries": 1,
+   "problems": [],
+   "status": "waiting",
+   "tries": 2,
    "results": {},
-   "card": null,
-   "made_at": "2026-12-28T00:31:23.650897+00:00"
+   "card": 523,
+   "made_at": "2026-12-29T00:32:46.913015+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-29T00:37:12.566759+00:00"
   },
   {
    "id": "20261230-tg-evening",
@@ -36,17 +41,22 @@
     "telegram"
    ],
    "due": "2026-12-30T14:00:00+00:00",
-   "text": "హైదరాబాద్‌లోని పరీక్షా అభ్యర్థులు, మీ చదువు ప్రణాళిక గందరగోళంగా ఉందా?  \nట్రాకర్‌ను డౌన్‌లోడ్ చేయండి. రోజువారీ అంశాలు, లక్ష్యాలు నమోదు చేయండి. ప్రతి వారం మీ పురోగతిని సమీక్షించండి. ఇది ఆఫ్‌లైన్‌లో, తెలుగు, ఆంగ్లం, హిందీలో పనిచేస్తుంది.\n\nStudents in Hyderabad, is your study plan scattered?  \nDownload the free tracker. Log daily topics and goals. Review your progress each week. It works offline in Telugu, English and Hindi.\n\nhttps://kalpalabs.dpdns.org/kits/app/\n\n#Hyderabad #ExamPrep #KalpaKits",
+   "text": "UPSC, SSC, GATE పరీక్షలకు సిద్ధమవుతున్నారా?  \n1. మీ రోజువారీ అధ్యయన సమయాన్ని లిఖించండి.  \n2. ప్రతి పరీక్షకు ప్రత్యేక ప్లానర్ తెరవండి.  \n3. ప్రతి రోజూ పురోగతిని గుర్తించండి.  \n\nPreparing for UPSC, SSC, GATE exams?  \n1. Write down your daily study time.  \n2. Open a dedicated planner for each exam.  \n3. Mark your progress each day.  \n\n#Hyderabad #ExamPreparation #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
-   "problems": [
-    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
-    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
-   ],
-   "status": "rejected_by_lint",
-   "tries": 1,
+   "problems": [],
+   "status": "waiting",
+   "tries": 2,
    "results": {},
-   "card": null,
-   "made_at": "2026-12-28T00:32:31.961062+00:00"
+   "card": 524,
+   "made_at": "2026-12-29T00:34:47.778652+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-29T00:37:13.231513+00:00"
   },
   {
    "id": "20261230-campaign",

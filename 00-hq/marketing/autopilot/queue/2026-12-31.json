@@ -1,0 +1,62 @@
+{
+ "items": [
+  {
+   "id": "20261231-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Literature of Telangana",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-31T03:00:00+00:00",
+   "text": "TGPSC Group 3 · Literature of Telangana: 3 memory tricks from the syllabus\n\n1. Literature of Telangana\n   కవులను కాలరేఖపై పెట్టండి: వేములవాడ చాళుక్యుల ఆస్థానంలో పంపకవి, పాల్కురికి సోమనాథుడు, భాగవతం రాసిన బమ్మెర పోతన, ఆధునిక కాలంలో దాశరథి, కాళోజీ, జ్ఞానపీఠ పురస్కారం పొందిన సి. నారాయణరెడ్డి.\n   Poets on a time line: Pampa at the Vemulawada Chalukya court, Palkuriki Somanatha, Bammera Pothana who wrote the Bhagavatam, and in modern times Dasarathi, Kaloji, and C. Narayana Reddy (Jnanpith winner).\n\n2. Policies of Telangana State\n   ప్రభుత్వాలు మారితే పథకాలు మారతాయి. 4 నిలువు వరుసల పట్టిక పెట్టుకోండి: పథకం, సంవత్సరం, ఎవరికి, ఎంత. దాన్ని సామాజిక ఆర్థిక ముఖచిత్రం లేదా శాఖ సొంత వెబ్‌సైట్ నుంచే నింపండి, పాత పుస్తకం గుర్తుతో కాదు.\n   Schemes change when governments change. Keep a 4-column table: scheme, year, who gets it, how much. Fill it only from the Socio-Economic Outlook or the department's own website, never from memory of an old book.\n\n3. Social exclusion, rights issues\n   మూడు మాటలు వరుసగా: వెలి (ఎవరు బయట మిగిలిపోయారు), హక్కులు (చట్టం ఏమిస్తుంది), సమ్మిళితం (విధానం ఏం చేస్తుంది). జత చేయాల్సిన చట్టాలు: ఎస్సీ/ఎస్టీ అత్యాచారాల నిరోధక చట్టం 1989, దివ్యాంగుల హక్కుల చట్టం 2016, ట్రాన్స్‌జెండర్ వ్యక్తుల చట్టం 2019.\n   Three words in order: exclusion (who is left out), rights (what the law gives), inclusion (what the policy does). Laws to pair: SC/ST Atrocities Act 1989, Disabilities Act 2016, Transgender Persons Act 2019.\n\nSave this post for revision. #TGPSC #Group3",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 525,
+   "made_at": "2026-12-29T00:35:45.943837+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-29T00:37:13.867700+00:00"
+  },
+  {
+   "id": "20261231-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Regular expressions and finite automata",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-31T14:00:00+00:00",
+   "text": "GATE CS · Regular expressions and finite automata: 3 memory tricks from the syllabus\n\n1. Regular expressions and finite automata\n   DFAs, NFAs and regular expressions describe exactly the same languages. An NFA with n states becomes a DFA with at most 2^n states. Every regular language has one minimal DFA, apart from the names of the states. Regular languages are closed under union, intersection, complement, concatenation, star and reversal. A finite automaton cannot count without limit, so {aⁿbⁿ} is not regular.\n\n2. Context-free grammars and push-down automata\n   Context-free grammars and push-down automata describe the same languages. A PDA is a finite automaton with one stack. Deterministic PDAs accept fewer languages than non-deterministic ones: {wwᴿ} needs non-determinism. Chomsky normal form (A → BC or A → a): a string of length n ≥ 1 is derived in exactly 2n − 1 steps. A grammar is ambiguous if some string has two parse trees. CYK parsing is O(n³).\n\n3. Regular and context-free languages, pumping\n   The pumping lemma can only show that a language is NOT regular (or not context-free); never that it is. Context-free languages are closed under union, concatenation and star, but not under intersection or complement; the intersection with a regular language is context-free. {aⁿbⁿ} is context-free and not regular; {aⁿbⁿcⁿ} is not context-free. Regular ⊂ deterministic context-free ⊂ context-free.\n\nSave this post for revision. #GATE #GATECSE",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 526,
+   "made_at": "2026-12-29T00:36:29.103917+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-29T00:37:14.522702+00:00"
+  }
+ ]
+}

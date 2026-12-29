@@ -2666,9 +2666,9 @@
   "created": "2026-12-29T00:00:00Z",
   "source_task": "M-b4-tab-lifeboat-2026w52-pack-r3",
   "pack": true,
-  "updated": "2026-12-29T01:30:51Z",
-  "model": "@cf/zai-org/glm-4.7-flash",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "updated": "2026-12-29T01:54:05Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
   "role": "legal-contracts",
   "scores": {
    "accuracy": 2,
@@ -2676,9 +2676,43 @@
    "complete": 3,
    "rules": 2
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- P2 is wrong: Tab Lifeboat is free today and Pro is not on sale; COMPANY FACTS refunds cover only named paid products, so no refund disclosure is required here.\n- P1 is wrong: the draft already ends with a lawyer-read/NEEDS LAWYER line; do not claim the marker is missing.\n- Do not cite L1-L30, L28 or \"Past Lesson\" because 00-hq/agents/legal/CHECKLIST.md was not provided; mark any checklist reference UNVERIFIED or quote the exact clause.\n- The Carousel section is truncated in the provided repo files; flag it UNVERIFIED/not shown instead of a P1 finding against the pack.\n- Make the closing lawyer line consistent: it says NEEDS LAWYER twice and then \"none needed\"; use one clear status.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
   "draft_prev": "Scope: M-b4-tab-lifeboat-2026w52-pack-r3 · Marketing pack for Tab Lifeboat Chrome extension (free today, Pro not on sale)\n\nFindings (max 10, P0 first):\n1. P0 · L1-L30 (Past Lesson) · \"Everything below is a DRAFT for review.\" · Rule: Include a clear lawyer‑review status marker (e.g., “NEEDS LAWYER”). · Fix: Add “NEEDS LAWYER” marker at the top or bottom of the pack.\n2. P1 · L1-L30 · MISSING: Carousel slide content · Rule: Verify all marketing pack sections against the checklist. · Fix: Provide the full Carousel content for review.\n3. P2 · L28 · \"Support email is listed on the page.\" · Rule: Disclose refund conditions and timeline. · Fix: Add explicit refund terms (e.g., “Refund policy is listed on the page”) or link text.\n\nFacts check: Free today (Match); Pro not on sale (Match); No refunds applicable for free product (Match).\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - Missing explicit status marker | NEEDS LAWYER - Missing content | none needed for these findings",
-  "best_rank": 9
+  "best_rank": 9,
+  "lint_last": [
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ]
+ },
+ {
+  "id": "L-M-tips-b8-2026w52-pack-r3",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b8-2026w52-pack-r3 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b8-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r3.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "source_task": "M-tips-b8-2026w52-pack-r3",
+  "pack": true,
+  "updated": "2026-12-29T01:56:36Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 7: the quoted words \"Grievance officer contact details (email, response\" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 21: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 7: the quoted words \"Grievance officer contact details (email, response\" are not in the file reviewed; copy them exactly or drop the finding\n- line 21: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "draft_prev": "**Scope:** 00-hq/knowledge/marketing/packs/M‑tips‑b8‑2026w52‑r3.md · Legal review of the Telegram‑only marketing pack (English, Telugu, Hindi posts, carousel, brief) intended for internal use before Akhil’s final sign‑off.  \n\n**Findings (max 10, P0 first):**  \n\n1. P0 · L1 · **\"Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy (policy pages 1.0, merged 19 Dec 2026). No street address (owner's rule) and no phone.\"** · Rule: Every channel must display seller identity + grievance officer details in its public description. · Fix: Add to the Telegram channel description the required identity and grievance officer name, designation, email and response‑time (e.g., “Grievance Officer – Akhil Kumar, ak@kalpalabs.dpdns.org, response within 48 h”).  \n\n2. P0 · L2 · **MISSING: “Grievance officer contact details (email, response time) in the channel description.”** · Rule: Grievance information must be visible to consumers. · Fix: Insert the grievance officer email and 48‑hour response promise as above.  \n\n3. P1 · L9 · **\"Check if it is a static code, because dynamic codes stop working when a trial ends.\"** (appears in EN POST 1, EN POST 2, EN POST 3, TE POST 1‑3, HI POST 1‑3) · Rule: All factual claims must be verifiable; unverified statements must be removed or substantiated. · Fix: Either provide a citation to a reliable source confirming the claim or re‑phrase to “Static codes do not expire, while many dynamic codes are limited by trial periods (see our product docs).”  \n\n4. P1 · L9 · **\"Low contrast prints make QR codes fail.\"** (EN POST 2, TE POST 2, HI POST 2) · Rule: Unverified technical claim requires verification. · Fix: Add a source (e.g., link to a QR‑code design guide) or change to “Low‑contrast prints can reduce scan reliability.”  \n\n5. P1 · L9 · **\"Which QR code never stops working?\"** (EN POST 3, TE POST 3, HI POST 3) · Rule: Unverified absolute claim prohibited. · Fix: Replace with “Static QR codes do not have an expiry date, unlike many trial‑based dynamic codes.”  \n\n6. P1 · L9 · **\"(UNVERIFIED)\"** tags appearing after several bullet points (e.g., “Check if it is a static code … (UNVERIFIED)”). · Rule: The tag itself signals a pending verification; the final copy must not contain it. · Fix: Remove the “(UNVERIFIED)” label after the claim is verified or re‑write the claim as per #3‑#5.  \n\n7. P2 · L5 · **\"Posts collect no personal data; joining a channel happens inside Telegram.\"** · Rule: If no personal data is collected, a privacy notice is still required for the channel. · Fix: Add a brief line in the channel description linking to the privacy policy (already referenced in SITE‑WIDE, but ensure the link is live).  \n\n8. P2 · L12 · **\"Join the Kalpa Labs Telegram channel: https://t.me/kalpalabs\"** repeated in every post. · Rule: CTA is acceptable, but must not be presented as a sales offer. · Fix: No change needed; confirm that no pricing or purchase language is added.  \n\n9. P2 · L3 · **Facts check – price claims:** The pack contains no price or payment‑link statements. · Match: All price‑related claims align with COMPANY FACTS (none present).  \n\n10. P2 · L4 · **Facts check – guarantee claims:** No “guaranteed results” language appears. · Match: Compliant with COMPANY FACTS.  \n\n**Facts check:**  \n- No price, discount, or payment‑link statements – match COMPANY FACTS (none on sale).  \n- No guarantee or result‑promise language – match.  \n\n**Not legal advice:** Findings are based solely on Kalpa legal checklist L1‑L30.  \n\n**Lawyer read:** NEEDS LAWYER – Seller identity & grievance officer details (L1/L2) must be added to the public channel description before publication.  \n\n---",
+  "best_rank": -3
  }
 ]

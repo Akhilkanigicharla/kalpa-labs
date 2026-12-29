@@ -6097,6 +6097,22 @@
    "rice": 0.0,
    "id": "IDEA0380",
    "at": "2026-12-29T17:24:48Z"
+  },
+  {
+   "title": "Design QA & Consistency Audit Service",
+   "kind": "service",
+   "why": "Design critic has a perfect 24/24 success rate (4.5 stars), showing high demand and reliability in evaluating design quality. Packaging this as a paid 'Pre-Launch Design Audit' service leverages the strongest performing role to generate direct revenue and ensure other products meet the high standard.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0381",
+   "at": "2026-12-29T17:54:23Z"
   }
  ]
 }

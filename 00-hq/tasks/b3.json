@@ -4325,8 +4325,20 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T23:52:20Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T00:20:49Z",
+  "kind": "long",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add the exact syllabus topic lines (with line numbers) for Reasoning and Numerical Ability from `03-kits/exam-kits/exams/ibps-rrb-clerk.json`.\n- Include the full JSON schema/content of `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json`.\n- Provide the complete acceptance criteria from `03-kits/ACCEPTANCE.md`.\n- After adding the above, write the 15 original IBPS‑RRB‑Clerk Section 1 / Paper I questions, each citing the syllabus lines.\n- Mark any information not found in the repo as **UNVERIFIED** and avoid inventing prices, dates, or results.",
+  "draft_prev": "I can't match a schema I haven't seen, and the editor has rejected prior drafts for schema mismatches and incomplete syllabus citations. I need three things before I write the 15 questions:\n\n1. Full content of `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` (the exact JSON schema to match)\n2. Full content of `03-kits/ACCEPTANCE.md` (acceptance criteria)\n3. The truncated portion of `03-kits/exam-kits/exams/ibps-rrb-clerk.json` — specifically the exact syllabus topic lines (Reasoning and Numerical Ability) with line numbers, since the file was cut off mid-syllabus\n\nI have the exam structure (Preliminary: Reasoning 40/40/25 min, Numerical Ability 40/40/20 min; Main sections) but not the full topic-wise syllabus lines, which I must cite exactly per question. I won't invent URLs, prices, or syllabus text; anything I can't see will be marked UNVERIFIED.\n\nSend those files and I'll write the finished JSON deliverable.",
+  "best_rank": 13
  },
  {
   "id": "B3-Q11",
@@ -4344,7 +4356,9 @@
   "created": "2026-12-25T17:00:00+00:00",
   "role": "content-qbank",
   "checker": "content-fact-checker",
-  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-29T00:27:23Z",
+  "last_error": "no model answered"
  },
  {
   "id": "B3-Q12",

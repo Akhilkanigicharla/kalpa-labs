@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-29T06:55:56Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-29T07:23:00Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@ _Updated 2026-12-29T06:55:56Z. Stars from reviewer scores, real outcomes and Sir
 | 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 22 (21) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 27 (25) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 25 (22) | keep |
-| 9 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 76 (58) | keep |
+| 9 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 77 (59) | keep |
 | 10 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
 | 11 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 56 (32) | keep |

@@ -1118,7 +1118,7 @@
   "owner": "Kavi",
   "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
   "details": "Built, tested, decided, and what only Sir can give, in one table. read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md proof: one table with an owner on each row checked by: product-gate target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft lists specific prices and test counts that cannot be verified from the shared files and may be invented, breaking the no-invented-prices rule.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/qr/README.md",
    "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md",
@@ -1128,10 +1128,10 @@
   "role": "product-pm-apps",
   "checker": "product-gate",
   "proof": "one table with an owner on each row",
-  "updated": "2026-12-29T02:51:07Z",
+  "updated": "2026-12-29T03:21:44Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "gate",
+  "vmodel": "openai/gpt-oss-20b",
   "tries": 2,
   "scores": {
    "accuracy": 5,
@@ -1140,13 +1140,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-product-pm-apps.md",
-  "editor_fix": 1,
-  "lint_last": [
-   "missing the 'Acceptance' section"
-  ],
-  "vigil_notes": "FIX:\n- missing the 'Acceptance' section",
-  "draft_prev": "**Question:** What must be true before Kalpa QR Pro goes on sale?\n\n**Source:** `08-microapps/qr/README.md`\n\n| Item | Status | Owner |\n| :--- | :--- | :--- |\n| Pro prices approved and catalog updated (`on_sale: true`) | Not done | Akhil |\n| Short domain selected and configured | Not done | Akhil |\n| D1 database created | Not done | Akhil |\n| `CLOUDFLARE_*` and `QR_ADMIN_TOKEN` secrets created | Not done | Akhil |\n| Phishing.Database maintainers confirm list use in paid product | Not done | Akhil |\n| `dynamic.html` served from `kalpalabs.dpdns.org/qr/` | Not done | Akhil |\n| Deploy command (\"go\") given | Not done | Akhil |\n| Tests passing (`npm test`, browser tests) | Built | Akhil |\n| Worker and dashboard code complete | Built | Akhil |\n| Runbook (`kalpa-qr.md`) written | Built | Akhil |\n\n**RECOMMEND:** Wait for Akhil to complete the 7 items in the \"Not done\" column. The code is built and tested, but deployment and sale are blocked by Akhil's decisions and infrastructure setup.",
-  "best_rank": -1
+  "editor_fix": 1
  },
  {
   "id": "W-first-eng-accessibility",
@@ -1186,7 +1180,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:42+00:00",
-  "updated": "2026-12-29T02:53:19Z",
+  "updated": "2026-12-29T03:24:29Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "gate",

@@ -1,0 +1,259 @@
+{
+ "made_at_utc": "2026-12-29 03:00:00",
+ "data": {
+  "history_to": "2026-12-11 18:00:00",
+  "futures_spot_gap_usd": 11.45,
+  "recent_to": "2026-12-29 02:00:00",
+  "hours": 47229,
+  "last_hour": "2026-12-29 02:00:00"
+ },
+ "price": 3612.86,
+ "regime": {
+  "kind": "trend down",
+  "d1_volatility_vs_100d": 0.71,
+  "h4_trend_strength": -1.02,
+  "h4_ema50_side": -1,
+  "wild_gold_skip_on": false
+ },
+ "macro": {
+  "available": true,
+  "as_of": "2026-12-24",
+  "dollar_index": 125.37,
+  "dollar_5d_pct": -0.32,
+  "real_yield_10y": 2.87,
+  "real_yield_5d_change": 0.01,
+  "gold_reading": "mixed"
+ },
+ "big_players": {
+  "available": true,
+  "usable_from_utc": "2026-12-25 23:00:00",
+  "funds_net_long_share": 0.285,
+  "rank_3y": 0.45,
+  "change_13w": -0.011,
+  "reading": "not crowded",
+  "rules": [
+   "T0097 skip buys when crowded long, sells when crowded short",
+   "T0098 skip trades against a strong 13-week change"
+  ]
+ },
+ "papers": [
+  {
+   "title": "Markovian Shock-Source Tracing and Multidimensional Asset Roles in Exchange Rates, Gold Futures, and Bitcoin",
+   "published": "2026-09-03",
+   "link": "http://arxiv.org/abs/2609.03437v1",
+   "rule_to_test": "dollar index as an input"
+  },
+  {
+   "title": "Distribution-Free test for Changepoint Detection in Angular Mean Direction: Application in Finance",
+   "published": "2026-08-08",
+   "link": "http://arxiv.org/abs/2608.08112v1",
+   "rule_to_test": ""
+  },
+  {
+   "title": "Testing for Smooth Structural Change in Cointegrated Systems",
+   "published": "2026-08-04",
+   "link": "http://arxiv.org/abs/2608.03773v1",
+   "rule_to_test": ""
+  },
+  {
+   "title": "Trend-Adjusted Time Series Models with an Application to Gold Price Forecasting",
+   "published": "2026-01-19",
+   "link": "http://arxiv.org/abs/2601.12706v2",
+   "rule_to_test": "deep sequence model in the forecast benchmark"
+  },
+  {
+   "title": "Gold Price Prediction Using Long Short-Term Memory and Multi-Layer Perceptron with Gray Wolf Optimizer",
+   "published": "2025-12-27",
+   "link": "http://arxiv.org/abs/2512.22606v1",
+   "rule_to_test": "deep sequence model in the forecast benchmark"
+  }
+ ],
+ "events_next_48h": [],
+ "forecast": {
+  "p_up": 0.407,
+  "model": "LightGBM (walk-forward refit today)",
+  "proven_edge": false,
+  "passed_as_trade_filter": true,
+  "note": "on its own it does not call gold's direction better than a coin flip after costs, but as a filter on v1.9's trades (skip a trade it gives under 40%) it passed the walk-forward test"
+ },
+ "setups": [
+  {
+   "setup": "H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3584.55,
+   "cancel": 3635.94,
+   "kind": "run through resting sell stops",
+   "distance_atr": 2.45,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.445,
+   "p_side_24h": 0.593,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.3959,
+   "rank": 1
+  },
+  {
+   "setup": "Donchian H1 + Donchian M30",
+   "side": 1,
+   "trigger": 3616.55,
+   "cancel": 3582.66,
+   "kind": "breakout above the channel",
+   "distance_atr": 0.32,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.925,
+   "p_side_24h": 0.407,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.3763,
+   "rank": 2
+  },
+  {
+   "setup": "Donchian H1 + Donchian M30 + Prior-day high/low + H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3582.66,
+   "cancel": 3616.55,
+   "kind": "breakout below the channel",
+   "distance_atr": 2.62,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.419,
+   "p_side_24h": 0.593,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.3727,
+   "rank": 3
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3619.86,
+   "cancel": 3589.77,
+   "kind": "run through resting buy stops",
+   "distance_atr": 0.61,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.858,
+   "p_side_24h": 0.407,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.3492,
+   "rank": 4
+  },
+  {
+   "setup": "Donchian H4 + Prior-week high/low",
+   "side": -1,
+   "trigger": 3570.16,
+   "cancel": 3651.95,
+   "kind": "breakout below the channel",
+   "distance_atr": 3.7,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.277,
+   "p_side_24h": 0.593,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.2467,
+   "rank": 5
+  },
+  {
+   "setup": "Prior-day high/low",
+   "side": 1,
+   "trigger": 3645.75,
+   "cancel": 3582.66,
+   "kind": "break of yesterday's high",
+   "distance_atr": 2.85,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.421,
+   "p_side_24h": 0.407,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1715,
+   "rank": 6
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3648.45,
+   "cancel": 3589.77,
+   "kind": "run through resting buy stops",
+   "distance_atr": 3.08,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.386,
+   "p_side_24h": 0.407,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1571,
+   "rank": 7
+  }
+ ],
+ "yesterday": {
+  "plan_made": "2026-12-28 03:00:00",
+  "setups": [
+   {
+    "rank": 1,
+    "setup": "Donchian H1 + Donchian M30",
+    "side": -1,
+    "predicted": 0.465,
+    "status": "not reached"
+   },
+   {
+    "rank": 2,
+    "setup": "Donchian H4 + Prior-week high/low + H1 liquidity (untaken swing low)",
+    "side": -1,
+    "predicted": 0.391,
+    "status": "not reached"
+   },
+   {
+    "rank": 3,
+    "setup": "H1 liquidity (untaken swing high)",
+    "side": 1,
+    "predicted": 0.541,
+    "status": "not reached"
+   },
+   {
+    "rank": 4,
+    "setup": "Donchian H4 + Donchian H1 + Donchian M30 + H1 liquidity (untaken swing high)",
+    "side": 1,
+    "predicted": 0.503,
+    "status": "not reached"
+   },
+   {
+    "rank": 5,
+    "setup": "Prior-week high/low",
+    "side": 1,
+    "predicted": 0.0,
+    "status": "not reached"
+   }
+  ],
+  "reached": 0,
+  "predicted_reached": 1.9,
+  "n": 5
+ },
+ "judge": {
+  "rule": "a change reaches the demo only if it beats v1.9 out of sample at double costs, with no bigger worst drop, better in 2 of 3 blocks and the luck test passed",
+  "brain_winners": [
+   "g  forecast gate"
+  ],
+  "proposal": "switch the demo to g  forecast gate",
+  "forecast_model_passes": false
+ },
+ "scorecard": {
+  "plans_scored": 7,
+  "setups_scored": 46,
+  "reached": 12,
+  "predicted_reached": 23.06
+ }
+}

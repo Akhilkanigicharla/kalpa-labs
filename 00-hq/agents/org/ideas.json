@@ -5649,6 +5649,22 @@
    "rice": 0.0,
    "id": "IDEA0352",
    "at": "2026-12-29T04:59:45Z"
+  },
+  {
+   "title": "Data Visualization & Charting API",
+   "kind": "api",
+   "why": "Chart specialist had 0 good tasks out of 1, indicating a complete failure in delivering reliable charting solutions. Packaging a reliable, pre-built charting API addresses this specific reliability gap and offers a sellable product for developers.",
+   "by": "design-critic",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0353",
+   "at": "2026-12-29T05:56:12Z"
   }
  ]
 }

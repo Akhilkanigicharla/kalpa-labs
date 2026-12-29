@@ -3542,7 +3542,7 @@
   {
    "id": "AR038",
    "agent": "Scout",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Always verify each listed item against the provided repo files; if not found, mark as UNVERIFIED or omit. Ensure all required items are numbered and listed, never exceeding the specified maximum."
@@ -3706,7 +3706,12 @@
      true
     ]
    },
-   "started": "2026-12-23T20:29:23Z"
+   "started": "2026-12-23T20:29:23Z",
+   "decided": "2026-12-29T23:28:31Z",
+   "result": {
+    "rate": 0.4,
+    "n": 5
+   }
   },
   {
    "id": "AR039",
@@ -6885,6 +6890,187 @@
     ]
    },
    "started": "2026-12-29T01:36:17Z"
+  },
+  {
+   "id": "AR062",
+   "agent": "Scout",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "K215": [
+     1,
+     true
+    ],
+    "K218": [
+     3,
+     false
+    ],
+    "K303": [
+     1,
+     true
+    ],
+    "K309": [
+     3,
+     false
+    ],
+    "K311": [
+     3,
+     false
+    ],
+    "K314": [
+     0,
+     true
+    ],
+    "K067": [
+     0,
+     true
+    ],
+    "K104": [
+     1,
+     true
+    ],
+    "K105": [
+     0,
+     true
+    ],
+    "K288": [
+     1,
+     true
+    ],
+    "K289": [
+     3,
+     false
+    ],
+    "R-b8-idea-20261209": [
+     1,
+     false
+    ],
+    "R-b8-idea-20261212": [
+     0,
+     false
+    ],
+    "R-b8-idea-20261219": [
+     0,
+     false
+    ],
+    "R-b8-idea-20261223": [
+     0,
+     false
+    ],
+    "K022": [
+     2,
+     false
+    ],
+    "K023": [
+     0,
+     true
+    ],
+    "K061": [
+     0,
+     true
+    ],
+    "K069": [
+     0,
+     true
+    ],
+    "K072": [
+     0,
+     false
+    ],
+    "K290": [
+     1,
+     true
+    ],
+    "K294": [
+     1,
+     true
+    ],
+    "K295": [
+     3,
+     true
+    ],
+    "K296": [
+     3,
+     true
+    ],
+    "K297": [
+     2,
+     true
+    ],
+    "K298": [
+     2,
+     true
+    ],
+    "K299": [
+     1,
+     true
+    ],
+    "K300": [
+     1,
+     true
+    ],
+    "K301": [
+     0,
+     true
+    ],
+    "K302": [
+     0,
+     true
+    ],
+    "K306": [
+     3,
+     false
+    ],
+    "M-tips-b3-2026w51-proof": [
+     1,
+     true
+    ],
+    "M-tips-b3-2026w51b-proof": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-proof": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-proof": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-proof": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-proof": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w52-proof": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-proof": [
+     1,
+     true
+    ],
+    "M-hq-book1-part107-launch-proof": [
+     1,
+     true
+    ],
+    "M-hq-site-2026w53-proof": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-29T23:28:31Z"
   }
  ],
  "log": [
@@ -7840,6 +8026,24 @@
    "rate": 0.8,
    "n": 5,
    "baseline": 0.6
+  },
+  {
+   "at": "2026-12-29T23:28:31Z",
+   "event": "reverted",
+   "id": "AR038",
+   "agent": "Scout",
+   "rate": 0.4,
+   "n": 5,
+   "baseline": 0.7
+  },
+  {
+   "at": "2026-12-29T23:28:31Z",
+   "event": "started",
+   "id": "AR062",
+   "agent": "Scout",
+   "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

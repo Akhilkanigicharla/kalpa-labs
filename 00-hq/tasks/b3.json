@@ -4147,7 +4147,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ap-tet Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ap-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 11 questions and total_questions is set to 15, so it’s incomplete and needs the remaining questions added.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/exam-kits/exams/ap-tet.json",
    "03-kits/ACCEPTANCE.md",
@@ -4157,22 +4157,19 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-29T08:52:53Z",
+  "updated": "2026-12-29T09:22:44Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 3,
-   "complete": 2,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "output": "00-hq/knowledge/B3-Q04.md",
   "editor_fix": 1,
-  "tries": 2,
-  "vigil_notes": "FIX:  \n- Add two more fully‑formed questions (IDs 14 and 15) to reach the required 15.  \n- Complete question 13: finish the question text, options, answer, and explanation.  \n- Close the JSON array and object properly (add missing `]` and `}`).  \n- In every explanation, cite the source (e.g., “Source: AP TET Paper 1A – Child development & pedagogy section”).  \n- Keep all facts marked **UNVERIFIED** or verified; do not add any new facts beyond the syllabus.  \n- Ensure no mention of prices, sales, or personal data.",
-  "draft_prev": "```json\n{\n  \"exam\": \"AP TET Paper 1A\",\n  \"total_questions\": 15,\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"syllabus_line\": \"Development of Child: growth, maturation, principles of development, Piaget, Kohlberg, Vygotsky, individual differences\",\n      \"question\": \"According to Jean Piaget's stages of cognitive development, during which stage does a child typically acquire object permanence and begin to understand that objects exist even when they cannot be seen?\",\n      \"options\": [\n        \"A) Preoperational stage\",\n        \"B) Sensorimotor stage\",\n        \"C) Concrete operational stage\",\n        \"D) Formal operational stage\"\n      ],\n      \"answer\": \"B) Sensorimotor stage\",\n      \"explanation\": \"Object permanence is a fundamental achievement of the sensorimotor stage (birth to about 2 years) as detailed in standard child development frameworks. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 2,\n      \"syllabus_line\": \"Development of Child: growth, maturation, principles of development, Piaget, Kohlberg, Vygotsky, individual differences\",\n      \"question\": \"Which of the following best describes Lev Vygotsky's concept of the 'Zone of Proximal Development' (ZPD)?\",\n      \"options\": [\n        \"A) The distance between what a child can do independently and what they can achieve with guidance\",\n        \"B) The fixed biological limit of a child's learning capacity at a specific age\",\n        \"C) The stage where a child learns exclusively through solitary physical exploration\",\n        \"D) The moral reasoning level determined by social contracts and laws\"\n      ],\n      \"answer\": \"A) The distance between what a child can do independently and what they can achieve with guidance\",\n      \"explanation\": \"Vygotsky defined ZPD as the difference between actual developmental level as determined by independent problem solving and the higher level of potential development under adult guidance or in collaboration with more capable peers. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 3,\n      \"syllabus_line\": \"Development of Child: growth, maturation, principles of development, Piaget, Kohlberg, Vygotsky, individual differences\",\n      \"question\": \"At which level of Lawrence Kohlberg's stages of moral development does an individual make moral decisions primarily based on avoiding punishment and obtaining rewards?\",\n      \"options\": [\n        \"A) Post-conventional morality\",\n        \"B) Conventional morality\",\n        \"C) Pre-conventional morality\",\n        \"D) Principal morality\"\n      ],\n      \"answer\": \"C) Pre-conventional morality\",\n      \"explanation\": \"In Kohlberg's pre-conventional level, obedience and punishment orientation as well as self-interest orientation dictate moral reasoning based on external consequences. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 4,\n      \"syllabus_line\": \"Understanding Learning: concept, factors, theories (Thorndike, Pavlov, Skinner, Bandura, Constructivism), motivation\",\n      \"question\": \"Edward Thorndike's 'Law of Effect' suggests that:\",\n      \"options\": [\n        \"A) Behaviors followed by favorable consequences are more likely to be repeated\",\n        \"B) Learning occurs strictly through involuntary reflexes paired with stimuli\",\n        \"C) Complex behaviors can be broken down through observation alone\",\n        \"D) Repetition of a task without reinforcement strengthens memory permanently\"\n      ],\n      \"answer\": \"A) Behaviors followed by favorable consequences are more likely to be repeated\",\n      \"explanation\": \"Thorndike's Law of Effect posits that responses producing a satisfying effect in a particular situation become more likely to occur again in that same situation. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 5,\n      \"syllabus_line\": \"Understanding Learning: concept, factors, theories (Thorndike, Pavlov, Skinner, Bandura, Constructivism), motivation\",\n      \"question\": \"Albert Bandura's Social Learning Theory emphasizes which of the following mechanisms in acquiring new behaviors?\",\n      \"options\": [\n        \"A) Operant conditioning through primary reinforcers\",\n        \"B) Observational learning and modeling\",\n        \"C) Unconditioned stimulus substitution\",\n        \"D) Purely biological maturation stages\"\n      ],\n      \"answer\": \"B) Observational learning and modeling\",\n      \"explanation\": \"Bandura demonstrated that people can learn new information and behaviors by watching other people, known as observational learning or modeling. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 6,\n      \"syllabus_line\": \"Pedagogical Concerns: Teaching-Learning Process, Inclusive Education (CWSN), RTE Act 2009, NCF 2005, NEP 2020, CCE\",\n      \"question\": \"The Right of Children to Free and Compulsory Education (RTE) Act, 2009 mandates free and compulsory education for all children in India aged:\",\n      \"options\": [\n        \"A) 3 to 14 years\",\n        \"B) 6 to 14 years\",\n        \"C) 5 to 15 years\",\n        \"D) 6 to 18 years\"\n      ],\n      \"answer\": \"B) 6 to 14 years\",\n      \"explanation\": \"Section 3(1) of the RTE Act 2009 states that every child of the age of 6 to 14 years shall have a right to free and compulsory education in a neighborhood school. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 7,\n      \"syllabus_line\": \"Pedagogical Concerns: Teaching-Learning Process, Inclusive Education (CWSN), RTE Act 2009, NCF 2005, NEP 2020, CCE\",\n      \"question\": \"Continuous and Comprehensive Evaluation (CCE) as recommended in school education aims primarily at:\",\n      \"options\": [\n        \"A) Ranking students based on final summative examination marks\",\n        \"B) Evaluating both scholastic and co-scholastic aspects of a child's growth\",\n        \"C) Reducing the total number of school working days\",\n        \"D) Eliminating all forms of homework and project work\"\n      ],\n      \"answer\": \"B) Evaluating both scholastic and co-scholastic aspects of a child's growth\",\n      \"explanation\": \"CCE is designed to evaluate all domains of student development—cognitive, affective, and psychomotor—continuously throughout the academic session. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 8,\n      \"syllabus_line\": \"Mathematics Content (Classes 1–5): Numbers, Four Fundamental Operations, Fractions, Decimals, Geometry, Measurements & Data Handling\",\n      \"question\": \"What is the HCF (Highest Common Factor) of 24 and 36?\",\n      \"options\": [\n        \"A) 6\",\n        \"B) 12\",\n        \"C) 18\",\n        \"D) 72\"\n      ],\n      \"answer\": \"B) 12\",\n      \"explanation\": \"Prime factorization of 24 is 2 × 2 × 2 × 3. Prime factorization of 36 is 2 × 2 × 3 × 3. The common prime factors are 2 × 2 × 3 = 12. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 9,\n      \"syllabus_line\": \"Mathematics Content (Classes 1–5): Numbers, Four Fundamental Operations, Fractions, Decimals, Geometry, Measurements & Data Handling\",\n      \"question\": \"Convert the fraction 3/4 into a percentage.\",\n      \"options\": [\n        \"A) 25%\",\n        \"B) 50%\",\n        \"C) 75%\",\n        \"D) 80%\"\n      ],\n      \"answer\": \"C) 75%\",\n      \"explanation\": \"To convert a fraction to a percentage, multiply by 100: (3 / 4) × 100 = 300 / 4 = 75%. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 10,\n      \"syllabus_line\": \"Environmental Studies Content (Classes 1–5): Family, Work & Play, Plants & Animals, Food, Shelter, Water, Travel & Our State\",\n      \"question\": \"Which of the following is an example of a non-biodegradable waste commonly found in domestic garbage?\",\n      \"options\": [\n        \"A) Vegetable peels\",\n        \"B) Dry leaves\",\n        \"C) Plastic carry bag\",\n        \"D) Paper napkin\"\n      ],\n      \"answer\": \"C) Plastic carry bag\",\n      \"explanation\": \"Plastic carry bags do not break down naturally through biological processes in the environment, unlike organic waste like peels, leaves, and paper. **UNVERIFIED**\"\n    },\n    {\n      \"id\": 11,\n      \"syllabus_line\": \"Language II (English) Content (Classes 1–5): Parts of Speech, Tenses, Articles, Prepositions, Vocabulary & Comprehension\",\n      \"question\": \"Identify the part of speech of the",
-  "best_rank": 13
+  "tries": 2
  },
  {
   "id": "B3-Q05",
@@ -4191,7 +4188,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-29T00:29:09Z",
+  "updated": "2026-12-29T09:23:51Z",
   "kind": "long",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -4202,7 +4199,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/B3-Q05.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "B3-Q06",

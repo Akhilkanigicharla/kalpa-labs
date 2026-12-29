@@ -47,9 +47,15 @@
    "reached": 3,
    "predicted": 3.81,
    "n": 7
+  },
+  {
+   "plan_made": "2026-12-28 20:00:00",
+   "reached": 4,
+   "predicted": 3.08,
+   "n": 7
   }
  ],
- "reached": 15,
- "predicted": 26.87,
- "n": 53
+ "reached": 19,
+ "predicted": 29.95,
+ "n": 60
 }

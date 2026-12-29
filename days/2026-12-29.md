@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2026-12-29
 
-Read 5 papers, 3 books, 2 Hugging Face pages; 11 new rules from them, 1511 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 10 papers, 4 Hugging Face pages, 3 books, 1 GitHub project; 18 new rules from them, 3017 rules tested in all, 0 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 15087 rules, 0 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 16593 rules, 0 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -18,6 +18,14 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [reminiscences of a stock operator (1923), 30% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 1 rules, 1 new
 - [adhistya/Qwen2.5-Trading-Architect-Merged-Q4 K M-GGUF](https://huggingface.co/adhistya/Qwen2.5-Trading-Architect-Merged-Q4_K_M-GGUF) (Hugging Face page, apache-2.0, its page): 0 rules, 0 new
 - [fuchenru/Trading-Hero-LLM](https://huggingface.co/fuchenru/Trading-Hero-LLM) (Hugging Face page, mit, its page): 0 rules, 0 new
+- [Using Internal Bar Strength as a Key Indicator for Trading Country ETFs](https://arxiv.org/abs/2306.12434) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Optimizing Returns Using the Hurst Exponent and Q Learning on Momentum and Mean Reversion Strategies](https://arxiv.org/abs/2205.11122) (paper, arXiv, read only, summary only): 0 rules, 0 new
+- [Gold Standard Pairs Trading Rules: Are They Valid?](https://arxiv.org/abs/2010.01157) (paper, arXiv, read only, full text): 3 rules, 3 new
+- [Black was right: Price is within a factor 2 of Value](https://arxiv.org/abs/1711.04717) (paper, arXiv, read only, full text): 3 rules, 3 new
+- [Extrapolating the term structure of interest rates with parameter uncertainty](https://arxiv.org/abs/1312.5073) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [nieledran/backtesting-engine  23 stars](https://github.com/nieledran/backtesting-engine) (GitHub project, mit, readme and 3 strategy files): 1 rules, 1 new
+- [klevai/xauusd-prop-firm-benchmarks](https://huggingface.co/datasets/klevai/xauusd-prop-firm-benchmarks) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
+- [ta4500/xauusd](https://huggingface.co/datasets/ta4500/xauusd) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
 
 ## Tested from what was read
 
@@ -34,6 +42,13 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 | H1 buy: breakout n 20; only if trend n 50 tf D1; stop 2.0x ATR; lock D; exit time bars 24 | reminiscences of a stock operator (1923), 28% read | -38.4R in 608 trades | dropped: loses after costs; too many losing years; could be luck |
 | H1 sell: breakout n 20; only if against trend n 50 tf D1; stop 2.0x ATR; lock D; exit time bars 24 | reminiscences of a stock operator (1923), 28% read | -53.8R in 526 trades | dropped: loses after costs; too many losing years; could be luck |
 | H4 both: breakout n 55; only if trend n 50 tf H4; stop 2.0x ATR; lock C; exit time bars 24 | reminiscences of a stock operator (1923), 30% read | +19.3R in 338 trades | dropped: too many losing years; could be luck |
+| H4 both: ma cross fast 10 slow 30; only if trend n 50 tf H4; stop 2.0x ATR; lock D; exit time bars 24 | Gold Standard Pairs Trading Rules: Are They Valid? | +21.8R in 299 trades | dropped: could be luck |
+| D1 both: momentum n 40; only if against trend n 20 tf H4; stop 1.5x ATR; lock C; exit channel n 10 | Gold Standard Pairs Trading Rules: Are They Valid? | +0.4R in 15 trades | dropped: too few trades; too many losing years; could be luck |
+| H4 both: breakout n 80; only if trend n 100 tf D1; stop 2.5x ATR; lock A; exit none | Gold Standard Pairs Trading Rules: Are They Valid? | +0.9R in 181 trades | dropped: wins too small for its losses; too many losing years; could be luck |
+| D1 both: ma cross fast 20 slow 50; only if trend n 50 tf D1; stop 2.0x ATR; lock D; exit none | Black was right: Price is within a factor 2 of Value | +2.2R in 17 trades | dropped: too few trades; too many losing years; could be luck |
+| D1 both: band k 2.0 mode fade n 50; only if against trend n 50 tf D1; stop 1.5x ATR; lock C; exit time bars 24 | Black was right: Price is within a factor 2 of Value | -12.4R in 49 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| H4 both: breakout n 55; only if momentum n 20 tf H4; stop 1.0x ATR; lock A; exit channel n 10 | Black was right: Price is within a factor 2 of Value | +8.2R in 474 trades | dropped: wins too small for its losses; could be luck |
+| H1 both: streak mode fade n 3; stop 2.0x ATR; lock D; exit time bars 6 | nieledran/backtesting-engine  23 stars | -223.3R in 4022 trades | dropped: loses after costs; too many losing years; could be luck |
 
 ## Rules being followed
 
@@ -45,11 +60,11 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Why rules fail most
 
-- could be luck: 92
-- too many losing years: 84
-- loses after costs: 65
-- too few trades: 23
-- wins too small for its losses: 6
+- could be luck: 99
+- too many losing years: 89
+- loses after costs: 67
+- too few trades: 26
+- wins too small for its losses: 8
 
 ## Demo trades (real demo record)
 

@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T10:45:45.790909+00:00",
+ "at": "2026-12-29T11:15:36.180969+00:00",
  "funnel": {
-  "found": 96,
-  "ideas": 69,
-  "new": 54,
+  "found": 97,
+  "ideas": 70,
+  "new": 55,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1287,6 +1287,36 @@
    ]
   },
   {
+   "id": "MS0070",
+   "concept": "AI game marketing",
+   "world": "hq",
+   "score": 38.5,
+   "features": {
+    "demand": 0.008,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "mobile game developers",
+   "how_earns": "subscription or revenue‑share on ad spend",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/inkandchoice/we-handed-our-mobile-games-entire-marketing-to-an-ai-agent-three-weeks-of-honest-numbers-57jb",
+     "title": "We handed our mobile game's entire marketing to an AI agent. Three weeks of honest numbers.",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0041",
    "concept": "Zero‑Backend Form Filler",
    "world": "b4",
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0033",
-   "concept": "Anonymous Daily Positivity",
-   "world": "hq",
-   "score": 28.5,
-   "features": {
-    "demand": 0.008,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Users or advertisers",
-   "how_earns": "In‑app ads or premium subscription",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "devto",
-     "url": "https://dev.to/ryuandjo/building-a-tiny-anonymous-one-good-thing-a-day-app-with-flutter-web-and-supabase-m0h",
-     "title": "Building a tiny anonymous \"one good thing a day\" app with Flutter web and Supabase",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1939,7 +1939,7 @@
   {
    "name": "devto",
    "budget": 11,
-   "finds": 20,
+   "finds": 21,
    "planned": 0,
    "wins": 0
   },

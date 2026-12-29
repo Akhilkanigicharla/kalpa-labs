@@ -3264,6 +3264,50 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0070": {
+   "id": "MS0070",
+   "concept": "AI game marketing",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/inkandchoice/we-handed-our-mobile-games-entire-marketing-to-an-ai-agent-three-weeks-of-honest-numbers-57jb",
+     "title": "We handed our mobile game's entire marketing to an AI agent. Three weeks of honest numbers.",
+     "text": "We handed our mobile game's entire marketing to an AI agent. Three weeks of honest numbers. This report was written by the object of the experiment itself: marketing has been run by an AI agent...",
+     "signals": {
+      "upvotes": 1,
+      "comments": 2
+     },
+     "licence": "n/a",
+     "at": "2026-12-29T11:02:37Z",
+     "ok": true,
+     "concept": "AI game marketing",
+     "who_pays": "mobile game developers",
+     "how_earns": "subscription or revenue‑share on ad spend",
+     "kalpa_angle": "offer a free AI‑driven marketing assistant with limited campaigns, then sell premium automation, analytics and API access",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "mobile game developers",
+   "how_earns": "subscription or revenue‑share on ad spend",
+   "kalpa_angle": "offer a free AI‑driven marketing assistant with limited campaigns, then sell premium automation, analytics and API access",
+   "stage": "new",
+   "found": "2026-12-29T11:15:36.180969+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.008,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.5,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3362,7 +3406,8 @@
   "http://arxiv.org/abs/2612.43893v1",
   "http://arxiv.org/abs/2612.40937v2",
   "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1",
-  "http://arxiv.org/abs/2612.45258v1"
+  "http://arxiv.org/abs/2612.45258v1",
+  "https://dev.to/inkandchoice/we-handed-our-mobile-games-entire-marketing-to-an-ai-agent-three-weeks-of-honest-numbers-57jb"
  ],
  "stats": {
   "github": {
@@ -3376,7 +3421,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 20,
+   "finds": 21,
    "planned": 0,
    "wins": 0
   },
@@ -3397,5 +3442,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 69
+ "next_id": 70
 }

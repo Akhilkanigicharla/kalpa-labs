@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b4-tab-lifeboat-2026w52-pack-r3 · Legal check of M-b4-tab-lifeboat-2026w52-pack-r3 (marketing): Marketing pack for legal rev
+_2026-12-29T06:52:53Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r3.md`_
+- 1. P0 · L1-L30 · "Everything below is a DRAFT for review." · Rule: Include a clear lawyer-review status marker. · Fix: Add "NEEDS LAWYER" to the top of the pack.
+- 2. P1 · L1-L30 · MISSING: Carousel slide content · Rule: Verify all marketing pack sections against the checklist. · Fix: Provide the full Carousel content for review.
+- Lawyer read: NEEDS LAWYER - Missing explicit status marker | NEEDS LAWYER - Missing content
+
 ### L-R-b1-post-20261228 · Legal check of R-b1-post-20261228 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-29T00:56:23Z · `00-hq/knowledge/L-R-b1-post-20261228.md`_
 - 1. P0 · L7 · "We are looking for our first few gym partners to test it out." · Rule: Urgency or scarcity claims must be true and dated. · Fix: Remove "first few" or add a specific date/count if verified; otherwise state "DM us to see a demo."
@@ -138,9 +144,3 @@ _2026-12-24T22:43:54Z · `00-hq/knowledge/L-R-b3-tip-20261223.md`_
 _2026-12-24T21:34:37Z · `00-hq/knowledge/L-R-b5-post-20261223.md`_
 - 1. P0 · L11 · "Aaj ka calculator: Salary Tax + SIP Planner." · Rule: Disguised ads or reviews must be clearly labelled. · Fix: Add an upfront sponsorship or channel promotion label.
 - 2. P1 · L13 · "Free Salary Tax + SIP Planner use karein." · Rule: Deal prices and free offers must include timestamps and validity notes. · Fix: Add a validity note for the free tool.
-
-### L-R-b4-seo-20261223 · Legal check of R-b4-seo-20261223 (b4): SEO page draft for Tab Lifeboat: next 'todo' row in
-_2026-12-24T21:16:18Z · `00-hq/knowledge/L-R-b4-seo-20261223.md`_
-- 1. P0 · L7 · "It will open soon." · Rule: Urgency or availability claims like "opens soon" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).
-- 2. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Display legal entity details site-wide · Fix: Add footer with Kalpa Labs legal name, address, email, and phone.
-- 3. P0 · L26 · MISSING: Specific data retention period and privacy contact details · Rule: Privacy policy must specify retention and query contact · Fix: Add retention period and privacy query contact email.

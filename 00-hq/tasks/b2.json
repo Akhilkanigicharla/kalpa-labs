@@ -787,10 +787,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Photo Studio: five help answers for ID photos",
-  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It presents file-sourced specs (2×2 inches, 300 dpi, background rules) as facts, but no repo files are provided to verify them, so those claims must be marked UNVERIFIED.",
+  "status": "todo",
   "created": "2026-12-28T02:47:33+00:00",
-  "updated": "2026-12-28T05:50:56Z",
+  "updated": "2026-12-29T00:56:51Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -802,7 +802,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-photo-help-pages.md"
+  "output": "00-hq/knowledge/OW-photo-help-pages.md",
+  "editor_fix": 1
  },
  {
   "id": "R-b2-security-20261229",
@@ -811,7 +812,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of the b2 apps (from their eng-checks)",
   "details": "Read the three app engineering checks. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/design/eng-check.md",
    "02-jobcard/apps/jyotish/design/eng-check.md",
@@ -831,7 +832,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b2-security-20261229.md"
+  "output": "00-hq/knowledge/R-b2-security-20261229.md",
+  "reviewed": "2026-12-29T00:56:51Z",
+  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): It invents a PASS status and specific code details without source files, omits required row numbers, and therefore violates the no-invention rule.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-seo-photo-20261229",
@@ -840,7 +844,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
   "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json",
    "02-jobcard/apps/photo-studio/README.md"
@@ -858,6 +862,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b2-seo-photo-20261229.md"
+  "output": "00-hq/knowledge/R-b2-seo-photo-20261229.md",
+  "reviewed": "2026-12-29T00:56:51Z",
+  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): The draft is below the required 400–700 word count, so it must be expanded before use.",
+  "closed_by": "closer (free models)"
  }
 ]

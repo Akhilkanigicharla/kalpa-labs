@@ -5457,6 +5457,38 @@
    "rice": 0.0,
    "id": "IDEA0340",
    "at": "2026-12-29T00:31:53Z"
+  },
+  {
+   "title": "Design Critique API – Instant feedback for UI/Brand assets",
+   "kind": "api",
+   "why": "The Design Critic role completed 21 tasks with a 4.5‑star rating, showing a proven ability to evaluate designs quickly and accurately. Packaging this expertise as an API lets external developers embed professional design reviews into their workflows, creating a sellable service.",
+   "by": "design-critic",
+   "reach": 4000.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 5.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0341",
+   "at": "2026-12-29T01:02:36Z"
+  },
+  {
+   "title": "First‑Visitor Capture & Conversion Process",
+   "kind": "process",
+   "why": "First‑time visitors logged 0 tasks, indicating missed engagement opportunities. Implementing a lightweight onboarding flow (welcome tour, quick design‑audit offer) can convert these visitors into paying customers and reduce lost sales.",
+   "by": "design-critic",
+   "reach": 2500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0342",
+   "at": "2026-12-29T01:02:36Z"
   }
  ]
 }

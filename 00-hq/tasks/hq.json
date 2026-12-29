@@ -3091,8 +3091,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Owner registry keeper (Executive and PMO): One named owner for each product",
-  "details": "From the role list: who owns each live product, who checks it, and which has nobody. read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json proof: no product without an owner or a clear gap checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the role list: who owns each live product, who checks it, and which has nobody. read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json proof: no product without an owner or a clear gap checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It invents product prices and a 2026 date not shown in the provided repo files.",
+  "status": "todo",
   "read": [
    "00-hq/agents/org/roles.json#L1-L60",
    "00-hq/status/money-loop.json"
@@ -3101,7 +3101,7 @@
   "role": "exec-dri-keeper",
   "checker": "exec-gatekeeper",
   "proof": "no product without an owner or a clear gap",
-  "updated": "2026-12-28T01:24:50Z",
+  "updated": "2026-12-29T00:56:51Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
@@ -3112,7 +3112,8 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/W-first-exec-dri-keeper.md"
+  "output": "00-hq/knowledge/W-first-exec-dri-keeper.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-product-gate",
@@ -3120,8 +3121,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
-  "details": "Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons. read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md proof: pass or send back, with the missing line named checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons. read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md proof: pass or send back, with the missing line named checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It cites specific line numbers and file absences as fact without marking them UNVERIFIED and invents example dates.",
+  "status": "todo",
   "read": [
    "03-kits/gate-2027/README.md",
    "03-kits/ACCEPTANCE.md"
@@ -3130,7 +3131,7 @@
   "role": "product-gate",
   "checker": "exec-gatekeeper",
   "proof": "pass or send back, with the missing line named",
-  "updated": "2026-12-28T01:26:14Z",
+  "updated": "2026-12-29T00:56:51Z",
   "kind": "review",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -3140,7 +3141,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-product-gate.md"
+  "output": "00-hq/knowledge/W-first-product-gate.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-cs-gate",
@@ -3148,8 +3150,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
-  "details": "Written from our refund page and facts, with one good and one bad example each. read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html proof: five rules, ten examples checked by: exec-gatekeeper target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "Written from our refund page and facts, with one good and one bad example each. read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html proof: five rules, ten examples checked by: exec-gatekeeper target: quality; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft cites specific prices (₹299, ₹999) and refund terms (7-day refunds for BotBhai, Photo Studio, agent templates) that cannot be verified from the provided repo files, risking invented facts.",
+  "status": "todo",
   "read": [
    "00-hq/agents/company-facts.md",
    "00-hq/site/refunds.html"
@@ -3158,7 +3160,7 @@
   "role": "cs-gate",
   "checker": "exec-gatekeeper",
   "proof": "five rules, ten examples",
-  "updated": "2026-12-28T02:53:44Z",
+  "updated": "2026-12-29T00:56:51Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3169,7 +3171,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/W-first-cs-gate.md"
+  "output": "00-hq/knowledge/W-first-cs-gate.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-cs-incident-comms",
@@ -3205,8 +3208,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "LLM and ML engineer (Engineering): Why so many agent drafts are sent back",
-  "details": "Read this week's judge notes and count the reasons. Name the one change to instructions that would save most. read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200 proof: counts by reason that add up checked by: eng-code-reviewer target: tech; product: Agents; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "Read this week's judge notes and count the reasons. Name the one change to instructions that would save most. read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200 proof: counts by reason that add up checked by: eng-code-reviewer target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It invents a specific outcome (“cut in half”) and declares Reason 1 the most frequent without verified counts from the repo files.",
+  "status": "todo",
   "read": [
    "00-hq/agents/README.md#L1-L80",
    "00-hq/tasks/marketing.json#L1-L200"
@@ -3215,7 +3218,7 @@
   "role": "eng-ml",
   "checker": "eng-code-reviewer",
   "proof": "counts by reason that add up",
-  "updated": "2026-12-28T05:24:11Z",
+  "updated": "2026-12-29T00:56:51Z",
   "kind": "code",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -3225,7 +3228,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-eng-ml.md"
+  "output": "00-hq/knowledge/W-first-eng-ml.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-eng-sre",

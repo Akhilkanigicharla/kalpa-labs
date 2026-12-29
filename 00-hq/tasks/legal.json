@@ -2625,7 +2625,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-29T00:00:00Z",
   "source_task": "R-b1-post-20261228",
   "updated": "2026-12-29T00:56:23Z",
@@ -2638,7 +2638,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b1-post-20261228.md"
+  "output": "00-hq/knowledge/L-R-b1-post-20261228.md",
+  "reviewed": "2026-12-29T00:56:51Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-M-b4-tab-lifeboat-2026w52-pack-r3",

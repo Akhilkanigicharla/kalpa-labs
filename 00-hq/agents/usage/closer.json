@@ -1,12 +1,15 @@
 {
  "calls": {
   "GROQ_API_KEY|openai/gpt-oss-120b": 14,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 3
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 9,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 8
  },
  "date": "2026-12-29",
  "google_date": "2026-12-28",
  "spent": [],
- "spent_models": {},
+ "spent_models": {
+  "GROQ_API_KEY|qwen/qwen3.8-27b": "2026-12-29T01:11:47Z"
+ },
  "tokens": {
   "GROQ_API_KEY|openai/gpt-oss-120b": [
    22040,
@@ -14,8 +17,13 @@
    256
   ],
   "GROQ_API_KEY|qwen/qwen3.8-27b": [
-   2414,
-   105,
+   8952,
+   294,
+   0
+  ],
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [
+   7322,
+   15057,
    0
   ]
  }

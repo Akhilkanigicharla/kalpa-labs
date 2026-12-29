@@ -3415,31 +3415,6 @@
   "editor_fix": 1
  },
  {
-  "id": "OW-first-eng-sre",
-  "world": "hq",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
-  "details": "From the open-work list (the brain handed it out). Steps: Compare the health checks with the job list and name each unwatched one.; read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md; proof: a list of unwatched jobs by name; checked by: eng-code-reviewer; target: tech; product: Company; first job from the company room, 25 Dec",
-  "status": "rejected",
-  "created": "2026-12-26T02:47:57+00:00",
-  "updated": "2026-12-29T00:52:37Z",
-  "kind": "code",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 3,
-   "complete": 4,
-   "rules": 5
-  },
-  "tries": 1,
-  "output": "00-hq/knowledge/OW-first-eng-sre.md",
-  "reviewed": "2026-12-29T01:31:44Z",
-  "review_note": "free editor dropped (openai/gpt-oss-20b): The draft admits missing files and does not provide a verified list of unwatched jobs.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-exec-chief-of-staff",
   "world": "hq",
   "priority": "P1",
@@ -3538,5 +3513,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the locked price list with the price in each product file and list every mismatch.; read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md; proof: each mismatch quotes both files; checked by: exec-gatekeeper; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:44+00:00"
+ },
+ {
+  "id": "OW-first-eng-sre",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
+  "details": "From the open-work list (the brain handed it out). Steps: Compare the health checks with the job list and name each unwatched one.; read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md; proof: a list of unwatched jobs by name; checked by: eng-code-reviewer; target: tech; product: Company; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-29T02:47:20+00:00"
  }
 ]

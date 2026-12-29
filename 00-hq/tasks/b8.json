@@ -1058,7 +1058,7 @@
   "owner": "Kavi",
   "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
   "details": "Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps. read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json proof: a list of missing cases, worst first checked by: qa-regression-gate target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific performance metrics (Score ≥ 90, FCP < 2.0s) and UI design details that are not present in the provided repository files.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/tests/mapstory.test.mjs",
    "08-microapps/map-story/tests/test_service.py",
@@ -1068,25 +1068,19 @@
   "role": "qa-e2e",
   "checker": "qa-regression-gate",
   "proof": "a list of missing cases, worst first",
-  "updated": "2026-12-29T01:53:13Z",
+  "updated": "2026-12-29T02:22:16Z",
   "kind": "code",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "gate",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
   "tries": 2,
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-qa-e2e.md",
-  "editor_fix": 1,
-  "lint_last": [
-   "no code: put the change in a fenced code block or a diff"
-  ],
-  "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
-  "draft_prev": "**Missing end‑to‑end test cases for the Map Story buying flow**  \n*(checked against the existing tests – `00‑hq/site/tests/mapstory.test.mjs`, `08‑microapps/map‑story/tests/test_service.py`, and the smoke‑target list `00‑hq/launch/smoke‑targets.json`)*  \n\n| # | Missing scenario (worst → least critical) | Why it’s missing (evidence) |\n|---|--------------------------------------------|------------------------------|\n| 1️⃣ | **Refund‑full‑capture‑workflow** – simulate a payment that is *captured* then later *refunded* (status = `refunded`) and verify that the user can still **download** the unlocked skill file, that the order status changes to “refunded”, and that a **refund receipt** is generated. | The JS test only checks a captured payment (`rzp()` returns `{status:\"captured\"}`) and a “refunded” amount is only hinted at in the mock (`amount_refunded` when status = `refunded`), but no assertions verify the post‑refund download or receipt generation. The Python service test does not cover the refund path. |\n| 2️⃣ | **Change‑request‑validation** – submit a change request (`askChange`) with an invalid/expired unlock token and confirm the API returns **402 Unauthorized** (or appropriate error) and that the original order remains unchanged. | `askChange` is called in the JS test, but only with a valid unlock token; there is no test for an expired/invalid token scenario. |\n| 3️⃣ | **Order‑status‑polling‑timeout** – after a successful payment, repeatedly call `orderStatus` until the status becomes “ready”. Verify that after a configurable timeout (e.g., 30 s) the API returns a **504 Gateway Timeout** and the UI shows a “Try again later” message. | The current tests call `orderStatus` once and expect a 200 response; they never simulate the asynchronous preparation period or a timeout condition. |\n| 4️⃣ | **Download‑link‑expiry** – request the skill file (`skillFile`) after the unlock expiry (`exp` field) and confirm the API returns **410 Gone** (or 402) and that the user is prompted to **re‑order**. | The JS test creates an unlock object with `exp: 0` (no expiry) and never checks the behaviour after the expiry timestamp passes. |\n| 5️⃣ | **Partial‑refund‑edge‑case** – process a payment where only part of the amount is refunded (e.g., user returns the video but keeps the skill). Verify that the skill file remains downloadable while the video file becomes inaccessible. | No test covers partial refunds; the mock only distinguishes `captured` vs `refunded` with full amount. |\n\n### How to add the tests (high‑level steps)\n\n1. **Refund‑full‑capture‑workflow**  \n   - Use the existing `rzp` mock, first returning `{status:\"captured\"}` to obtain an unlock token.  \n   - Call the same mock with `{status:\"refunded\"}` and `amount_refunded:49900`.  \n   - Assert:  \n     - `orderStatus` → `\"refunded\"`  \n     - `skillFile` → 200 (file still downloadable)  \n     - `refundReceipt` endpoint (if present) → 200 with receipt JSON.  \n\n2. **Change‑request‑validation**  \n   - Generate an unlock token with `exp` set to a past timestamp (`Date.now()/1000 - 100`).  \n   - Call `askChange` with this token.  \n   - Expect HTTP 402 (or 403) and a message indicating “token expired”.  \n\n3. **Order‑status‑polling‑timeout**  \n   - Mock the backend to delay the “ready” flag for > 30 s (e.g., store a `readyAt` timestamp).  \n   - Poll `orderStatus` in a loop with a short interval.  \n   - After timeout, assert HTTP 504 and appropriate error payload.  \n\n4. **Download‑link‑expiry**  \n   - Issue an unlock token with a short TTL (e.g., `exp = now + 5`).  \n   - Wait > 5 seconds, then request `skillFile`.  \n   - Expect HTTP 410/402 and a “link expired” error.  \n\n5. **Partial‑refund‑edge‑case**  \n   - Simulate a payment where `amount_refunded` is half of the original (e.g., `24950`).  \n   - Verify:  \n     - `skillFile` → 200 (still accessible)  \n     - `videoFile` → 402 (payment required).  \n\nThese five cases close the biggest gaps in the end‑to‑end buying path and will be caught by the **qa‑regression‑gate** target. Adding them ensures the full lifecycle—pay → order → download → change → refund—is exercised and validated.",
-  "best_rank": -1
+  "editor_fix": 1
  },
  {
   "id": "W-first-product-pm-api",
@@ -1131,7 +1125,7 @@
   "role": "product-pm-apps",
   "checker": "product-gate",
   "proof": "one table with an owner on each row",
-  "updated": "2026-12-29T00:56:51Z",
+  "updated": "2026-12-29T02:23:02Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1143,7 +1137,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-product-pm-apps.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-eng-accessibility",

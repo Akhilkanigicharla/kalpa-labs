@@ -9198,7 +9198,7 @@
   "kind": "mkt_plan",
   "title": "Campaign brief: M-hq-site-2026w53",
   "details": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post. Live channels (data, pick only from these): telegram.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Indian Space Research Organisation; Hyderabad State; Constitution of India; Directive Principles; Cuban Revolution.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-29T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "brief",
@@ -9218,7 +9218,44 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-29T16:54:33Z",
+  "updated": "2026-12-29T17:23:35Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-strategist",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-brief.md"
+ },
+ {
+  "id": "M-hq-book1-part107-launch-proof",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Scout",
+  "playbook": "mkt-researcher",
+  "kind": "mkt_research",
+  "title": "Proof points from the files: M-hq-book1-part107-launch",
+  "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-29T00:00:00Z",
+  "campaign": "M-hq-book1-part107-launch",
+  "stage": "proof",
+  "round": 1,
+  "product": "hq-book1-part107",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md",
+   "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
+   "00-hq/README.md",
+   "00-hq/PLAN.md"
+  ],
+  "updated": "2026-12-29T17:24:21Z",
   "last_error": "no model answered"
  }
 ]

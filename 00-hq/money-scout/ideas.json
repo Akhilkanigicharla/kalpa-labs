@@ -3361,7 +3361,8 @@
   "http://arxiv.org/abs/2612.43714v1",
   "http://arxiv.org/abs/2612.43893v1",
   "http://arxiv.org/abs/2612.40937v2",
-  "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1"
+  "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1",
+  "http://arxiv.org/abs/2612.45258v1"
  ],
  "stats": {
   "github": {
@@ -3385,7 +3386,7 @@
    "wins": 0
   },
   "arxiv": {
-   "finds": 17,
+   "finds": 18,
    "planned": 0,
    "wins": 0
   },

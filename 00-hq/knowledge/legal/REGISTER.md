@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b1-post-20261228 · Legal check of R-b1-post-20261228 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-29T00:56:23Z · `00-hq/knowledge/L-R-b1-post-20261228.md`_
+- 1. P0 · L7 · "We are looking for our first few gym partners to test it out." · Rule: Urgency or scarcity claims must be true and dated. · Fix: Remove "first few" or add a specific date/count if verified; otherwise state "DM us to see a demo."
+- 2. P1 · L27 · "DM us "GYM" to see how it works." · Rule: Marketing and WhatsApp opt-in must be separate; posts asking for personal data (like phone/WhatsApp) need explicit consent mechanism. · Fix: Add a link to a consent form or clarify that DMing "GYM" leads to a separate opt-in step before any Wh
+
 ### R-legal-claims-kits-20261229 · Claims and dark-patterns check: exam kits page (Tuesday)
 _2026-12-28T19:55:59Z · `00-hq/knowledge/R-legal-claims-kits-20261229.md`_
 - 1. P0 · L2 · MISSING: Grievance officer name and contact · Rule: Grievance Officer name and contact; 48 h / 1 month · Fix: Add grievance officer name and email to the footer.
@@ -145,9 +150,3 @@ _2026-12-24T17:57:07Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r4.md`_
 - 1. P0 · L1 · "Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy" · Rule: Seller identity and contact details must be clearly displayed on the platform · Fix: Ensure the Telegram channel description or pinned post explicitly lists the seller identity a
 - 2. P1 · L18 · "A free study tracker for Telugu state and central exams is available" · Rule: Claims about free items or educational materials must be accurate and non-misleading · Fix: Add a brief disclaimer that study tips do not guarantee exam results.
 - Lawyer read: NEEDS LAWYER - terms and grievance mechanisms require formal legal review before publishing | none needed for these findings
-
-### L-M-tips-b8-2026w52-pack-r2-retry · Legal check of M-tips-b8-2026w52-pack-r2-retry (marketing): Marketing pack for legal revie
-_2026-12-24T00:25:04Z · `00-hq/knowledge/L-M-tips-b8-2026w52-pack-r2-retry.md`_
-- 1. P0 · L1 · "No street address (owner's rule) and no phone." · Rule: Legal name, address, email, phone in footer · Fix: Include the full street address and phone number.
-- 2. P0 · L2 · "grievance officer (name, designation, email; 48 h / 1 month)" · Rule: Officer name and contact · Fix: Replace placeholders with the actual name and email of the grievance officer.
-- Lawyer read: NEEDS LAWYER - Missing identity and grievance officer details are statutory requirements.

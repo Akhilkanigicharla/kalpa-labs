@@ -10,7 +10,7 @@
   "GROQ_API_KEY|qwen/qwen3.8-27b": 11,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-lightning:free": 1,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 2,
-  "ZAI_API_KEY|glm-4.7-flash": 8
+  "ZAI_API_KEY|glm-4.7-flash": 10
  },
  "date": "2026-12-29",
  "google_date": "2026-12-28",

@@ -3310,11 +3310,11 @@
   "owner": "Kalpa",
   "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
   "details": "From the open-work list (the brain handed it out). Steps: Written from our refund page and facts, with one good and one bad example each.; read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html; proof: five rules, ten examples; checked by: exec-gatekeeper; target: quality; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft includes specific product names, prices, and refund conditions that cannot be verified from the provided files.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:35+00:00",
-  "updated": "2026-12-29T09:54:12Z",
+  "updated": "2026-12-29T10:23:26Z",
   "kind": "reasoning",
-  "model": "gemini-3.6-flash",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
@@ -3324,8 +3324,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-cs-gate.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "OW-first-cs-incident-comms",
@@ -3362,7 +3361,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
   "status": "todo",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2026-12-29T01:31:44Z",
+  "updated": "2026-12-29T10:24:11Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3375,7 +3374,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-design-motion.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-eng-database",

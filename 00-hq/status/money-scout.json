@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T06:45:32.243585+00:00",
+ "at": "2026-12-29T07:15:34.205972+00:00",
  "funnel": {
-  "found": 89,
-  "ideas": 63,
-  "new": 48,
+  "found": 94,
+  "ideas": 68,
+  "new": 53,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1647,6 +1647,126 @@
    ]
   },
   {
+   "id": "MS0064",
+   "concept": "World Model Auditing Tool",
+   "world": "b6",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "AI research labs and model developers",
+   "how_earns": "subscription or license for audit reports and dashboards",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.44547v1",
+     "title": "When Do World Models Get \"What If\" Right? Auditing Self-Imagined Interventions via Checkpoint-Forked Rung-2 CATE",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0065",
+   "concept": "Automated Proof Review Service",
+   "world": "b3",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "theorem‑proving platforms, academic publishers, legal/tech firms",
+   "how_earns": "SaaS subscription and per‑proof verification fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.43895v1",
+     "title": "Simon's Principle and the Sustainability of Automated Proof-Solving",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0067",
+   "concept": "Multimodal Agent Platform",
+   "world": "b2",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "developers, SMEs, service providers needing AI agents",
+   "how_earns": "usage‑based API fees and tiered plans",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.43893v1",
+     "title": "HyperCLOVA X Omni: Orchestrating Helpful and Reliable Agents for Real-World Services",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0068",
+   "concept": "Aerospace Design Chatbot",
+   "world": "b3",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "aircraft manufacturers, aerospace consultancies, engineering teams",
+   "how_earns": "licensing or subscription per project for the design‑assistant chatbot",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.40937v2",
+     "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0001",
    "concept": "SaaS Starter Kit",
    "world": "hq",
@@ -1795,126 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0036",
-   "concept": "Flow Markdown Editor",
-   "world": "hq",
-   "score": 28.4,
-   "features": {
-    "demand": 0.004,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "individual users",
-   "how_earns": "subscription or one‑time purchase",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "devto",
-     "url": "https://dev.to/jonathan1988/i-built-my-own-markdown-editor-because-switching-apps-kept-breaking-my-flow-10no",
-     "title": "I Built My Own Markdown Editor Because Switching Apps Kept Breaking My Flow",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0039",
-   "concept": "Real‑Time Voice Dubber",
-   "world": "hq",
-   "score": 28.4,
-   "features": {
-    "demand": 0.004,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "content creators",
-   "how_earns": "subscription or per‑use fee",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "devto",
-     "url": "https://dev.to/blackgirlbytes/voice-ai-beyond-conversations-building-a-real-time-dubber-2anf",
-     "title": "Voice AI Beyond Conversations: Building a Real-Time Dubber",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0035",
-   "concept": "Realtime Voice Echo Gate",
-   "world": "hq",
-   "score": 28.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Voice app developers",
-   "how_earns": "Subscription or usage fee",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "devto",
-     "url": "https://dev.to/ootssu/an-echo-gate-for-realtime-voice-apps-035s-008-peak-3-buffers-5dnc",
-     "title": "An Echo Gate for Realtime Voice Apps: 0.35s, 0.08 Peak, 3 Buffers",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0055",
-   "concept": "BayesAgent",
-   "world": "hq",
-   "score": 28.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "businesses needing decision support",
-   "how_earns": "subscription and API usage",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.38526v1",
-     "title": "BayesReAct: A Sequential Decision-Making Framework for LLM Agents",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1953,7 +1953,7 @@
   {
    "name": "arxiv",
    "budget": 8,
-   "finds": 12,
+   "finds": 17,
    "planned": 0,
    "wins": 0
   },
@@ -1979,7 +1979,6 @@
   "reddit r/microsaas: HTTP 403",
   "reddit r/EntrepreneurRideAlong: HTTP 403",
   "reddit r/indiehackers: HTTP 403",
-  "reddit r/chrome_extensions: HTTP 403",
-  "arxiv: HTTP 429"
+  "reddit r/chrome_extensions: HTTP 403"
  ]
 }

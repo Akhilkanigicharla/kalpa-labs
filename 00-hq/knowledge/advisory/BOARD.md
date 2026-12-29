@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **R-advisory-rivals-lifeboat-20261229** Competitor read-out: Tab Lifeboat (Tuesday) → INSUFFICIENT DATA - Tab Lifeboat’s own pricing, backup implementation, and performance are not in any supplied file, so no rival can be ranked against it and no move can be endorsed. (`00-hq/knowledge/R-advisory-rivals-lifeboat-20261229.md`)
+
 - **R-advisory-promotion-20261226** Promotion review: which free channel brings the first paying customers (Saturday) → RECOMMEND TGPSC Telegram channels - Highest verified audience (35,483 members) for a live free offer. (`00-hq/knowledge/R-advisory-promotion-20261226.md`)
 
 - **R-advisory-rivals-kits-20261225** Competitor read-out: exam kits (Friday) → RECOMMEND <move> | DON'T | INSUFFICIENT DATA - RECOMMEND launch via Telegram and Razorpay site checkout because demand for plan-based trackers is high and platform fees are minimized. (`00-hq/knowledge/R-advisory-rivals-kits-20261225.md`)

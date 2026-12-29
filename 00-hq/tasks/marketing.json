@@ -8235,22 +8235,20 @@
   "owner": "Kalpa",
   "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
   "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-27T02:48:38+00:00",
-  "updated": "2026-12-29T00:26:25Z",
+  "updated": "2026-12-29T00:53:38Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "role": "exec-ceo",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Mark \"creates a visual map from text prompts\" and \"output is a map image that can be saved\" as UNVERIFIED; not in repo files or COMPANY FACTS.\n- Replace UNKNOWN with verified page content or mark UNVERIFIED: who it is for, three real uses, what it cannot do, what happens after paying.\n- Keep the paid-Claude-plan requirement line; it is mandatory for this skill.\n- Keep ₹299, Razorpay UPI/card, kalpalabs.dpdns.org/map-story, and \"Outside India: opens soon\"; these match COMPANY FACTS.\n- Do not use \"buy now\", \"on sale\", or \"available now\" (draft already complies).",
-  "draft_prev": "**What you get**  \nThe Map Story skill for Claude. It creates a visual map from text prompts. A paid Claude plan with code execution turned on is required. It does not work on the free Claude plan. The output is a map image that can be saved. UNKNOWN  \n\n**Who it is for**  \nUNKNOWN  \n\n**Three real uses**  \n1. UNKNOWN  \n2. UNKNOWN  \n3. UNKNOWN  \n\n**What it cannot do**  \nUNKNOWN  \n\n**What happens after paying**  \nUNKNOWN  \n\n**Payment**  \nThe price is ₹299 for India. Use Razorpay UPI or card. Pay in India: kalpalabs.dpdns.org/map-story. Outside India: opens soon. Payment is processed through Razorpay and the transaction is confirmed instantly. UNVERIFIED",
-  "best_rank": 9,
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Replace all “UNVERIFIED” placeholder sections with the actual copy from the Map Story page (who it is for, real uses, limitations, post‑payment steps). If the exact wording isn’t in the repo, mark each new fact as UNVERIFIED.\n- Ensure the “What you get” description only contains verified facts or is marked UNVERIFIED; keep the paid‑Claude‑plan requirement unmarked (it’s verified).\n- Keep the payment paragraph exactly as in the COMPANY FACTS (₹299, Razorpay UPI/card, India link, “opens soon” for outside India) and do not add any extra sales language.\n- Verify that no personal data or prohibited claims (e.g., guarantees, results) are added.\n- Limit the final copy to plain English, under 5 bullet points per list if you use lists.",
   "scores": {
-   "accuracy": 2,
+   "accuracy": 5,
    "usefulness": 2,
    "complete": 2,
-   "rules": 3
+   "rules": 5
   }
  },
  {
@@ -8596,7 +8594,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-tips-b8-2026w52",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "backcheck",
@@ -8615,20 +8613,18 @@
    "00-hq/knowledge/M-tips-b8-2026w52-telugu-r3.md",
    "00-hq/knowledge/M-tips-b8-2026w52-hindi-r3.md"
   ],
-  "updated": "2026-12-29T00:28:15Z",
+  "updated": "2026-12-29T00:54:48Z",
   "model": "nvidia/nemotron-3.5-super-vl:free",
   "vmodel": "openai/gpt-oss-120b",
   "role": "mkt-gate",
   "scores": {
    "accuracy": 4,
-   "usefulness": 4,
+   "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Change POST 3 TE status from “DRIFT” to “OK”.\n- Remove the incorrect note about a Gujarati word “જેથી” in step 3 (no such error in the source).",
-  "draft_prev": "POST 1 TE: OK | back: Check this before printing a QR code for your shop; test it on your phone screen, confirm it is static because dynamic codes stop after a free trial, and scan a clear print from normal distance before putting it on your counter.\nPOST 1 HI: OK | back: Check this before printing a QR code; test it on your phone screen before printing for your shop in Hyderabad, confirm it is static because dynamic codes stop when a trial ends, and print a clear copy and scan it from normal distance before putting it on the counter.\nPOST 2 TE: OK | back: Low contrast prints make QR codes not work properly (UNVERIFIED); check if the printed code is faded or damaged, check if you used a dynamic code that stops after a trial, and replace old or damaged prints at your Hyderabad shop and test them with your phone.\nPOST 2 HI: OK | back: QR codes can stop working due to low contrast printing; check if the printed code is low contrast or damaged, check if you used a dynamic code that stops when a trial ends, and replace old or faded prints at your Hyderabad shop and test with your phone.\nPOST 3 TE: DRIFT | back: Which QR code works without ever stopping; pick a static QR code for your Hyderabad shop because static codes do not expire (UNVERIFIED), avoid dynamic QR codes from free trials, and keep your printed code clean and undamaged so customers can scan it anytime | change: Gujarati word “જેથી” inserted in step 3 (wrong script/language).\nPOST 3 HI: OK | back: Which QR code never stops working; pick a static QR code for your Hyderabad shop because static codes never expire (UNVERIFIED), avoid dynamic QR codes from free trials, and keep your printed code safe and clean so customers can scan it anytime.\n\nSource: campaign card (M-tips-b8-2026w52-copy-r3.md).",
-  "best_rank": 18
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-backcheck-r3.md"
  },
  {
   "id": "M-b3-tracker-2026w52-carousel-r2",

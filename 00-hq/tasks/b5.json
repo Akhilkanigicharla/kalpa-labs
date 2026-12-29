@@ -1454,5 +1454,23 @@
   "reviewed": "2026-12-29T03:29:18Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately reflects missing data, marks all unknowns, and follows all guidelines without inventing facts.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b5-post-20261230",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-30T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-29T18:51:36Z",
+  "last_error": "no model answered"
  }
 ]

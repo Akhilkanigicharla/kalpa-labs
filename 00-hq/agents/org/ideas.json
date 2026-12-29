@@ -6129,6 +6129,22 @@
    "rice": 0.0,
    "id": "IDEA0382",
    "at": "2026-12-29T18:55:47Z"
+  },
+  {
+   "title": "Premium Design Audit Kit",
+   "kind": "kit",
+   "why": "Leverage the high-performing Design critic (4.5 stars, 24/24 good) and Product/Brand designers (4.5 stars) to create a standardized, sellable 'Design Audit' product. This converts high-quality manual reviews into a scalable, high-margin offer that differentiates Kalpa from generic design services.",
+   "by": "design-critic",
+   "reach": 200.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0383",
+   "at": "2026-12-29T19:24:49Z"
   }
  ]
 }

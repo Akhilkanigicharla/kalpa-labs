@@ -5681,6 +5681,38 @@
    "rice": 0.0,
    "id": "IDEA0354",
    "at": "2026-12-29T06:27:14Z"
+  },
+  {
+   "title": "UX Copywriting & Microcopy Audit Service",
+   "kind": "service",
+   "why": "UX writer performance is the weakest link (3.0 stars, only 4/9 good tasks) compared to Design/Brand (4.5 stars). This inconsistency risks losing high-value clients who expect professional-grade copy alongside design. A specialized audit service fixes this gap, improves reliability, and monetizes the expertise gap.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0355",
+   "at": "2026-12-29T06:55:57Z"
+  },
+  {
+   "title": "Typography & Chart Integration Kit",
+   "kind": "kit",
+   "why": "Typography specialist has 0 tasks and Chart specialist has 0 good tasks (1 task). These are critical for professional exam kits and data-heavy apps. Creating a standardized 'Data & Type' kit ensures consistency, reduces reliance on underperforming or unused roles, and adds a premium, reliable component to existing products.",
+   "by": "design-critic",
+   "reach": 1000.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0356",
+   "at": "2026-12-29T06:55:57Z"
   }
  ]
 }

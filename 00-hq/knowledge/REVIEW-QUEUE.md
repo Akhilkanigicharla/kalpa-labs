@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-317 drafts wait for review: advisory 25, b1 14, b2 2, b3 1, b4 10, b5 1, b6 4, b8 3, hq 3, legal 22, marketing 232.
+320 drafts wait for review: advisory 25, b1 14, b2 2, b3 1, b4 10, b5 1, b6 4, b8 3, hq 3, legal 23, marketing 234.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -14,8 +14,8 @@
 | 7 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 52 d |
 | 8 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 52 d |
 | 9 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 52 d |
-| 10 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 20 d |
-| 11 | [R-b6-insight-20261229](R-b6-insight-20261229.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 0 d |
+| 10 | [R-b6-insight-20261229](R-b6-insight-20261229.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 0 d |
+| 11 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 21 d |
 | 12 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 23 d |
 | 13 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 23 d |
 | 14 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 23 d |

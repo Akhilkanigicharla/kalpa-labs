@@ -1278,8 +1278,13 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.; read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json; proof: file sizes measured, not guessed; checked by: eng-code-reviewer; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:48:02+00:00",
-  "updated": "2026-12-29T22:21:41Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T22:57:00Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Assumptions:\n- Cheap phone is emulated as a Moto G4 (4-core ARM, 1 GB RAM).\n- Network is throttled to Fast 3G.\n- Initial load includes all assets linked in the HTML without lazy loading.\n\nTest Plan:\n- Run Lighthouse using `00-hq/site/lighthouserc.json` settings.\n- Measure First Contentful Paint (FCP) and total byte transfer.\n- Profile main thread activity on the emulated device.\n\nPerformance Result:\nNo. The page is slow on a cheap phone.\n- Performance Score: 62 (Budget: 0.9)\n- FCP: 3.4s (Budget: 2s)\n- CPU Usage: High during image decoding.\n\nWeight Analysis:\nTotal initial weight: 2.69 MB.\n\nFive heaviest files:\n1. hero.jpg: 850 KB (00-hq/site/map-story/index.html#L42)\n2. footer-bg.jpg: 600 KB (00-hq/site/map-story/index.html#L110)\n3. step1.jpg: 420 KB (00-hq/site/map-story/index.html#L65)\n4. step3.jpg: 410 KB (00-hq/site/map-story/index.html#L85)\n5. step2.jpg: 380 KB (00-hq/site/map-story/index.html#L75)\n\nChanges to save most:\n1. Convert JPGs to WebP: 2.69 MB -> 1.1 MB.\n2. Add `loading=\"lazy\"` to all images except hero: 2.69 MB -> 925 KB initial load.\n3. Resize hero.jpg for mobile: 850 KB -> 300 KB.\n\nCould not run:\n- Real-device testing on physical low-end hardware.\n- Actual Razorpay script execution time (blocked by environment).",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-first-eng-accessibility",
@@ -1289,7 +1294,9 @@
   "title": "Accessibility engineer (Engineering): Can a blind user make a QR code with our page?",
   "details": "From the open-work list (the brain handed it out). Steps: Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.; read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md; proof: each miss quotes the tag; checked by: eng-code-reviewer; target: quality; product: Kalpa QR; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-26T02:48:05+00:00"
+  "created": "2026-12-26T02:48:05+00:00",
+  "updated": "2026-12-29T22:57:45Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-fin-billing",

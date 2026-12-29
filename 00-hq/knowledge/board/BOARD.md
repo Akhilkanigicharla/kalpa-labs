@@ -4,8 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-22T21:40 | marketing | handoff | M-b3-tracker-2026w52-proof | Scout | Sutradhar -> Scout |
-| 2026-12-22T21:54 | marketing | handoff | M-b3-tracker-2026w52-hooks | Ankush | Scout -> Ankush |
 | 2026-12-22T21:54 | marketing | request | M-tips-b8-2026w52-pack-r2-retry | legal | legal review again: the first review failed its own checks |
 | 2026-12-23T00:25 | marketing | handoff | M-b8-pinveil-launch-copy-r3 | Kavi | legal findings back to Kavi |
 | 2026-12-23T00:50 | marketing | handoff | M-b3-tracker-2026w52-copy | Kavi | Ankush -> Kavi |
@@ -44,3 +42,5 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-29T01:25 | marketing | request | M-tips-b8-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-29T01:53 | marketing | start | M-hq-site-2026w53 | advisory | campaign started for hq-site |
 | 2026-12-29T07:21 | marketing | blocked | M-b4-tab-lifeboat-2026w52 | hq | legal still found P0/P1 after a rewrite; needs a human |
+| 2026-12-29T08:52 | marketing | request | M-tips-b8-2026w52-pack-r3-retry | legal | legal review again: the first review failed its own checks |
+| 2026-12-29T08:52 | marketing | handoff | M-hq-book1-part107-launch-competitor | Pratidwandi | Janata -> Pratidwandi |

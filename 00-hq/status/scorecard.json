@@ -219,6 +219,39 @@
     "count": 0,
     "money": {}
    }
+  },
+  {
+   "day": "2026-12-29",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": true,
+    "users": 4
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 0,
+    "store": 0,
+    "sources": []
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
   }
  ]
 }

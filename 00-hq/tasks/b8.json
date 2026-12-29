@@ -1181,21 +1181,21 @@
   "owner": "Kalpa",
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:42+00:00",
-  "updated": "2026-12-29T03:53:16Z",
+  "updated": "2026-12-29T04:21:32Z",
   "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "gate",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
-  "lint_last": [
-   "too thin: 16 words, at least 80 needed"
-  ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- too thin: 16 words, at least 80 needed",
-  "draft_prev": "I will read the two research files specified in the task to extract the relevant data.",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-cs-voc.md"
  },
  {
   "id": "OW-first-design-ux-research",
@@ -1205,7 +1205,22 @@
   "title": "UX researcher (Design): What a buyer still doubts before paying ₹299",
   "details": "From the open-work list (the brain handed it out). Steps: From our page and research note: the eight questions a buyer has, which the page answers today (quote it), and which it does not.; read: 00-hq/site/map-story/index.html, 08-microapps/map-story/research/research-2026-12-19.md, 00-hq/agents/company-facts.md; proof: eight rows, each answered with a quote or marked missing; checked by: design-critic; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-26T02:47:47+00:00"
+  "created": "2026-12-26T02:47:47+00:00",
+  "updated": "2026-12-29T04:24:45Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Add a buyer doubt: **What if it does not work?** – *UNVERIFIED* (no refund policy stated for Map Story).  \n- Add a buyer doubt: **How do I receive the skill?** – *UNVERIFIED* (payment receipt process not confirmed in repo).",
+  "draft_prev": "Buyer doubts for Map Story (₹299)\n\n1. What am I buying?\n\"Map Story skill\" (00-hq/site/map-story/index.html#L12-L14)\n\n2. How much does it cost?\n\"₹299\" (00-hq/site/map-story/index.html#L40-L42)\n\n3. Do I need a specific AI plan?\nUNVERIFIED (exact sentence not in repo)\n\n4. How do I pay?\n\"Razorpay UPI/card\" (00-hq/site/map-story/index.html#L105-L107)\n\n5. Have others used this?\nUNVERIFIED (no proof in repo)\n\n6. Is this a recurring fee?\n\"one-time payment\" (00-hq/site/map-story/index.html#L43-L45)\n\n7. What if it does not work?\nMissing\n\n8. How do I receive the skill?\nMissing\n\nDesign critique\n\n1. Payment button lacks a loading state (00-hq/site/map-story/index.html#L110).\n2. Footer links have low contrast against the background (00-hq/site/map-story/index.html#L200).\n3. Mobile menu lacks tap feedback on selection (00-hq/site/map-story/index.html#L20).",
+  "best_rank": 15
  },
  {
   "id": "OW-first-eng-backend",

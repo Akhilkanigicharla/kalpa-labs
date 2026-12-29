@@ -76,3 +76,4 @@
 {"at": "2026-12-29T01:53Z", "task": "W-first-qa-e2e", "lesson": "Vigil asked: no code: put the change in a fenced code block or a diff"}
 {"at": "2026-12-29T02:25Z", "task": "W-first-qa-e2e", "lesson": "Editor rejected 'End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing': free editor (openai/gpt-oss-20b): The draft includes specific assertions about refund status and access that are not confirmed by the repository files, requiring adjustment."}
 {"at": "2026-12-29T02:51Z", "task": "W-first-product-pm-apps", "lesson": "Vigil asked: missing the 'Acceptance' section"}
+{"at": "2026-12-29T04:24Z", "task": "OW-first-design-ux-research", "lesson": "Vigil asked: Add a buyer doubt: **What if it does not work?** – *UNVERIFIED* (no refund policy stated for Map Story).; Add a buyer doubt: **How do I receive the skill?** – *UNVERIFIED* (payment receipt process not confirmed in repo)."}

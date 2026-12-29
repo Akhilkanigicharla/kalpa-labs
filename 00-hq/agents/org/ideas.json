@@ -6017,6 +6017,38 @@
    "rice": 0.0,
    "id": "IDEA0375",
    "at": "2026-12-29T15:52:13Z"
+  },
+  {
+   "title": "UX Writing Quality Control & Style Guide Kit",
+   "kind": "kit",
+   "why": "UX Writer performance is the weakest in the design team (3.0 stars, 4/9 good) compared to Product/Brand/Design Critic (4.5 stars). A standardized 'UX Writing Style Guide & QA Checklist' kit would fix the inconsistency, improve product reliability, and stop lost sales due to poor copy.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0376",
+   "at": "2026-12-29T16:25:34Z"
+  },
+  {
+   "title": "Design Critic API for Automated UI/UX Audits",
+   "kind": "api",
+   "why": "The Design Critic role has the highest volume (24 tasks) and perfect satisfaction (24 good, 4.5 stars). Packaging this proven, high-reliability capability as a sellable API allows external developers to integrate professional design feedback into their CI/CD pipelines, creating a new revenue stream.",
+   "by": "design-critic",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0377",
+   "at": "2026-12-29T16:25:34Z"
   }
  ]
 }

@@ -8229,29 +8229,6 @@
   "output": "00-hq/knowledge/M-b3-tracker-2026w52-copy-r2.md"
  },
  {
-  "id": "OW-mapstory-buyer-page",
-  "world": "marketing",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
-  "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:38+00:00",
-  "updated": "2026-12-29T00:53:38Z",
-  "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
-  "role": "exec-ceo",
-  "tries": 3,
-  "vigil_notes": "FIX:\n- Replace all “UNVERIFIED” placeholder sections with the actual copy from the Map Story page (who it is for, real uses, limitations, post‑payment steps). If the exact wording isn’t in the repo, mark each new fact as UNVERIFIED.\n- Ensure the “What you get” description only contains verified facts or is marked UNVERIFIED; keep the paid‑Claude‑plan requirement unmarked (it’s verified).\n- Keep the payment paragraph exactly as in the COMPANY FACTS (₹299, Razorpay UPI/card, India link, “opens soon” for outside India) and do not add any extra sales language.\n- Verify that no personal data or prohibited claims (e.g., guarantees, results) are added.\n- Limit the final copy to plain English, under 5 bullet points per list if you use lists.",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 5
-  }
- },
- {
   "id": "M-b4-tab-lifeboat-2026w52-copy-r3",
   "world": "marketing",
   "priority": "P0",
@@ -8933,5 +8910,15 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ]
+ },
+ {
+  "id": "OW-mapstory-buyer-page",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
+  "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
+  "status": "todo",
+  "created": "2026-12-29T03:13:29+00:00"
  }
 ]

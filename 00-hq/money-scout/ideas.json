@@ -2933,6 +2933,88 @@
    "blocked_why": "",
    "licence_note": "",
    "researched": "2026-12-28T18:15:33.561793+00:00"
+  },
+  "MS0062": {
+   "id": "MS0062",
+   "concept": "AI Trading Safety Service",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.43316v1",
+     "title": "Who Watches the Trader? A Control Architecture and Factorial Simulation for LLM/Agentic AI Safety in Financial Decision-Making",
+     "text": "LLM agents are moving from summarising markets to acting in them, so a manipulated or stale-data trading agent can create irreversible financial positions. We propose WATCHER, a seven-layer control architecture--Witness, Authorize, Throttle, Corroborate, Halt, Evaluate, Record--in which safety-critical controls are enforced outside the LLM in deterministic code. We define a factorial evaluation protocol crossing control configurations with clean, fake-headline injection, and stale-data-plus-volatility scenarios, and run it in a reproducible synthetic simulation (2,000 Monte Carlo paths per cell, 252 days each; no real LLM, market data, or capital). Controls are failure-mode specific: source corroboration cut injection-following from 100% to 30.7%, while limits and halts bounded damage. Full WATCHER reduced mean maximum drawdown under injection from 13.95% to 4.94% and daily 95% VaR from 1.51% to 0.59%, with a leverage-matched baseline showing composition adds value beyond deleveraging. Safety has a measurable price, mostly in upside: clean mean return 5.59% vs 11.76% unguarded, but Sharpe 0.92 vs 0.78. We argue this safety budget should be reported as a first-class result in financial agent evaluations.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-27T07:19:10Z",
+     "ok": true,
+     "concept": "AI Trading Safety Service",
+     "who_pays": "Financial firms, hedge funds, fintech platforms",
+     "how_earns": "Subscription fees, per‑transaction monitoring charges",
+     "kalpa_angle": "Offer a free open‑source watchdog library and premium hosted dashboard that integrates with Kalpa's existing trading extensions",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Financial firms, hedge funds, fintech platforms",
+   "how_earns": "Subscription fees, per‑transaction monitoring charges",
+   "kalpa_angle": "Offer a free open‑source watchdog library and premium hosted dashboard that integrates with Kalpa's existing trading extensions",
+   "stage": "new",
+   "found": "2026-12-29T05:15:30.423080+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0063": {
+   "id": "MS0063",
+   "concept": "AI Oversight Simulation Platform",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.42537v1",
+     "title": "Attributing Coordination in LLM Social Simulations: A Game with Exact equilibrium",
+     "text": "Social simulations are routinely used to investigate the behaviour of many interacting agents in a game-theoretic environment, where their behaviour is influenced by incentives in the game, their understanding of the rules, and the identities of the players they represent. In this work we use Claude agents to study a game where five middle powers including a regulatory market bloc (e.g., the European Union) invest in frontier AI oversight research, while the United States and China respond. We consider 7,776 total policy profiles and estimate payoffs for each. We identify three pure-strategy Nash equilibrium, including a coordination trap in which all five middle powers invest in their own oversight and none benefit from switching policies individually. We find that the middle powers can escape the coordination trap in the first round out of 40 runs across four different prompt conditions. We also find that the division of the work among the middle powers depends on how we describe the game. When we describe the game as a real-world AI oversight simulation \\textit{and} explain how the payoffs are determined, the market bloc specializes in regulation in 90\\% of runs, compared to only 10\\% when the game is described in abstract terms with a payoff explanation. If we replace the description of the players with arbitrary labels in the simulation, it leaves the specialization rate unchanged at 90\\%. But when we swap the descriptions of two players while keeping their capabilities fixed, the rate falls to 0\\% and group utility declines. This work shows why escape and role specialization should be evaluated separately.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-26T04:48:24Z",
+     "ok": true,
+     "concept": "AI Oversight Simulation Platform",
+     "who_pays": "Governments, regulatory agencies, research institutes",
+     "how_earns": "License fees, enterprise subscriptions for custom scenario building",
+     "kalpa_angle": "Provide a free basic simulation engine and charge for advanced policy modules, data packs, and consulting services using Kalpa's free API ecosystem",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Governments, regulatory agencies, research institutes",
+   "how_earns": "License fees, enterprise subscriptions for custom scenario building",
+   "kalpa_angle": "Provide a free basic simulation engine and charge for advanced policy modules, data packs, and consulting services using Kalpa's free API ecosystem",
+   "stage": "new",
+   "found": "2026-12-29T05:15:30.423080+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3022,7 +3104,9 @@
   "https://news.ycombinator.com/item?id=51084326",
   "https://news.ycombinator.com/item?id=50680168",
   "https://news.ycombinator.com/item?id=50724017",
-  "https://news.ycombinator.com/item?id=51083354"
+  "https://news.ycombinator.com/item?id=51083354",
+  "http://arxiv.org/abs/2612.43316v1",
+  "http://arxiv.org/abs/2612.42537v1"
  ],
  "stats": {
   "github": {
@@ -3046,7 +3130,7 @@
    "wins": 0
   },
   "arxiv": {
-   "finds": 10,
+   "finds": 12,
    "planned": 0,
    "wins": 0
   },
@@ -3057,5 +3141,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 61
+ "next_id": 63
 }

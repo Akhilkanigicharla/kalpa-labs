@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T04:45:44.529738+00:00",
+ "at": "2026-12-29T05:15:30.423080+00:00",
  "funnel": {
-  "found": 87,
-  "ideas": 61,
-  "new": 46,
+  "found": 89,
+  "ideas": 63,
+  "new": 48,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1617,6 +1617,36 @@
    ]
   },
   {
+   "id": "MS0063",
+   "concept": "AI Oversight Simulation Platform",
+   "world": "b3",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Governments, regulatory agencies, research institutes",
+   "how_earns": "License fees, enterprise subscriptions for custom scenario building",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.42537v1",
+     "title": "Attributing Coordination in LLM Social Simulations: A Game with Exact equilibrium",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0001",
    "concept": "SaaS Starter Kit",
    "world": "hq",
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0058",
-   "concept": "LLM Transcript Verifier",
-   "world": "hq",
-   "score": 28.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Enterprises using LLMs",
-   "how_earns": "Subscription to verification API",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.37918v1",
-     "title": "Putting Words in the Model's Mouth: Checking LLM Transcripts",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1953,7 +1953,7 @@
   {
    "name": "arxiv",
    "budget": 8,
-   "finds": 10,
+   "finds": 12,
    "planned": 0,
    "wins": 0
   },

@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-23T06:36 | autopilot | waiting | 20261225-tg-evening | marketing | legal review unavailable: no free model answered |
 | 2026-12-23T20:50 | marketing | request | M-b8-pinveil-launch-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-carousel | Chitra | Kavi -> Chitra |
 | 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-reel | Natya | Kavi -> Natya |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-29T09:22 | marketing | handoff | M-hq-site-2026w53-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-29T10:21 | marketing | request | M-b3-tracker-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-29T14:21 | marketing | handoff | M-hq-book1-part107-launch-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
+| 2026-12-29T16:51 | marketing | handoff | M-hq-site-2026w53-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |

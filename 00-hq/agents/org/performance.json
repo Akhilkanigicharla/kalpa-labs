@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T09:24:44Z",
+ "at": "2026-12-29T09:55:27Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -237,9 +237,9 @@
    "agent": "SRE and DevOps",
    "role": "eng-sre",
    "dept": "eng",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.5,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Release manager",
@@ -670,7 +670,7 @@
    "role": "mkt-gate",
    "dept": "marketing",
    "stars": 4.5,
-   "n": 21,
+   "n": 22,
    "rejected": 0
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-29T09:24:44Z",
+ "updated": "2026-12-29T09:55:27Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1212,10 +1212,10 @@
   "eng-sre": {
    "name": "SRE and DevOps",
    "dept": "eng",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.47,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1860,11 +1860,11 @@
   "mkt-gate": {
    "name": "Marketing reviewer",
    "dept": "marketing",
-   "tasks": 21,
-   "good": 21,
+   "tasks": 22,
+   "good": 22,
    "stars": 4.5,
-   "score": 4.48,
-   "rank_score": 0.8454,
+   "score": 4.5,
+   "rank_score": 0.8513,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2260,12 +2260,12 @@
   "exec": 0.566,
   "product": 0.413,
   "rnd": 0.513,
-  "eng": 0.426,
+  "eng": 0.425,
   "quality": 0.438,
   "security": 0.428,
   "design": 0.904,
   "content": 0.657,
-  "marketing": 0.629,
+  "marketing": 0.631,
   "sales": 0.656,
   "customer": 0.535,
   "finance": 0.483,

@@ -73,6 +73,12 @@
   ],
   "Trading": [
    "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+  ],
+  "Oracle": [
+   "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files."
+  ],
+  "Vidhi": [
+   "Always include complete legal identity, grievance officer details, refund terms, dated launch claims, explicit separate consent mechanisms, and full privacy notice details whenever collecting data or making offers."
   ]
  },
  "experiments": [
@@ -877,7 +883,7 @@
   {
    "id": "AR015",
    "agent": "Oracle",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files."
@@ -937,7 +943,12 @@
      true
     ]
    },
-   "started": "2026-12-23T11:27:13Z"
+   "started": "2026-12-23T11:27:13Z",
+   "decided": "2026-12-29T01:36:17Z",
+   "result": {
+    "rate": 0.4,
+    "n": 5
+   }
   },
   {
    "id": "AR016",
@@ -5744,7 +5755,7 @@
   {
    "id": "AR053",
    "agent": "Vidhi",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Always include complete legal identity, grievance officer details, refund terms, dated launch claims, explicit separate consent mechanisms, and full privacy notice details whenever collecting data or making offers."
@@ -6040,7 +6051,12 @@
      true
     ]
    },
-   "started": "2026-12-28T16:53:00Z"
+   "started": "2026-12-28T16:53:00Z",
+   "decided": "2026-12-29T01:36:17Z",
+   "result": {
+    "rate": 0.6666666666666666,
+    "n": 6
+   }
   },
   {
    "id": "AR054",
@@ -6764,6 +6780,103 @@
     ]
    },
    "started": "2026-12-29T01:01:12Z"
+  },
+  {
+   "id": "AR061",
+   "agent": "Oracle",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark any unavailable or absent corporate event dates and metrics strictly as UNVERIFIED or use the exact repo fallback text; never invent or assume values."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "K021": [
+     0,
+     true
+    ],
+    "K031": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261217": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261217": [
+     3,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261218": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261218": [
+     1,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261221": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261221": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261222": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261222": [
+     1,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261223": [
+     1,
+     false
+    ],
+    "R-b7-desk-news-20261223": [
+     0,
+     true
+    ],
+    "R-b7-desk-fundamentals-20261224": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261224": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261225": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261225": [
+     0,
+     true
+    ],
+    "R-b7-desk-fundamentals-20261228": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261228": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261229": [
+     0,
+     true
+    ],
+    "R-b7-desk-news-20261229": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-29T01:36:17Z"
   }
  ],
  "log": [
@@ -7682,6 +7795,33 @@
    "agent": "Trading",
    "line": "Ensure every required company news item is included with its exact NSE filing link, or explicitly state if there is no news.",
    "baseline_rate": 0.4,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-29T01:36:17Z",
+   "event": "kept",
+   "id": "AR015",
+   "agent": "Oracle",
+   "rate": 0.4,
+   "n": 5,
+   "baseline": 0.25
+  },
+  {
+   "at": "2026-12-29T01:36:17Z",
+   "event": "kept",
+   "id": "AR053",
+   "agent": "Vidhi",
+   "rate": 0.667,
+   "n": 6,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-29T01:36:17Z",
+   "event": "started",
+   "id": "AR061",
+   "agent": "Oracle",
+   "line": "Mark any unavailable or absent corporate event dates and metrics strictly as UNVERIFIED or use the exact repo fallback text; never invent or assume values.",
+   "baseline_rate": 0.3,
    "baseline_n": 10
   }
  ],

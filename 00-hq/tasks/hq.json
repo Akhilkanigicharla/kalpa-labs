@@ -3182,7 +3182,7 @@
   "owner": "Kavi",
   "title": "Incident communications (Customer): What we tell buyers when payments or downloads break",
   "details": "Three ready messages: we know, we are fixing it, it is fixed. Drafts only. read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md proof: three messages under 60 words each checked by: cs-gate target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "read": [
    "00-hq/launch/ROLLBACK.md",
    "00-hq/agents/company-facts.md"
@@ -3201,7 +3201,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-cs-incident-comms.md"
+  "output": "00-hq/knowledge/W-first-cs-incident-comms.md",
+  "reviewed": "2026-12-29T01:31:44Z",
+  "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-eng-ml",
@@ -3238,8 +3241,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
-  "details": "Compare the health checks with the job list and name each unwatched one. read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md proof: a list of unwatched jobs by name checked by: eng-code-reviewer target: tech; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "Compare the health checks with the job list and name each unwatched one. read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md proof: a list of unwatched jobs by name checked by: eng-code-reviewer target: tech; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-20b): The draft relies on unverified assumptions and may miss other unwatched jobs; verification against the actual files is required.",
+  "status": "todo",
   "read": [
    "00-hq/status/health-checks.json",
    "00-hq/RUNS-WITHOUT-CLAUDE.md"
@@ -3248,7 +3251,7 @@
   "role": "eng-sre",
   "checker": "eng-code-reviewer",
   "proof": "a list of unwatched jobs by name",
-  "updated": "2026-12-28T08:54:19Z",
+  "updated": "2026-12-29T01:31:44Z",
   "kind": "code",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -3259,7 +3262,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/W-first-eng-sre.md"
+  "output": "00-hq/knowledge/W-first-eng-sre.md",
+  "editor_fix": 1
  },
  {
   "id": "W-HYGIENE-TMP-TRIP-MEDIA",
@@ -3268,7 +3272,7 @@
   "owner": "Kavi",
   "title": "Hygiene check red on PRs from a stray branch's history",
   "details": "gitleaks (quality.yml hygiene, fetch-depth 0) flags commit cd0a387e on branch tmp/trip-media (map-story trip media HTML theme tokens, 00-hq/brain/test_private.py). It turns other PRs red (312, 316). Either clean or delete that temp branch with its owner's OK, or scan only the PR's own commits (gitleaks git --log-opts=base..HEAD). Then re-run hygiene on 312 and 316.",
-  "status": "review",
+  "status": "done",
   "read": [],
   "created": "2026-12-25T13:30:27+00:00",
   "updated": "2026-12-28T08:55:35Z",
@@ -3281,7 +3285,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-HYGIENE-TMP-TRIP-MEDIA.md"
+  "output": "00-hq/knowledge/W-HYGIENE-TMP-TRIP-MEDIA.md",
+  "reviewed": "2026-12-29T01:31:44Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): Draft provides a clear, grounded solution with no invented data and follows repository context.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-cs-gate",
@@ -3289,10 +3296,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
-  "details": "From the open-work list (the brain handed it out). Steps: Written from our refund page and facts, with one good and one bad example each.; read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html; proof: five rules, ten examples; checked by: exec-gatekeeper; target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Written from our refund page and facts, with one good and one bad example each.; read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html; proof: five rules, ten examples; checked by: exec-gatekeeper; target: quality; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft includes specific product names, prices, and refund conditions that cannot be verified from the provided files.",
+  "status": "todo",
   "created": "2026-12-26T02:47:35+00:00",
-  "updated": "2026-12-28T10:21:37Z",
+  "updated": "2026-12-29T01:31:44Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -3303,7 +3310,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-cs-gate.md"
+  "output": "00-hq/knowledge/OW-first-cs-gate.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-cs-incident-comms",
@@ -3312,7 +3320,7 @@
   "owner": "Kalpa",
   "title": "Incident communications (Customer): What we tell buyers when payments or downloads break",
   "details": "From the open-work list (the brain handed it out). Steps: Three ready messages: we know, we are fixing it, it is fixed. Drafts only.; read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md; proof: three messages under 60 words each; checked by: cs-gate; target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-26T02:47:39+00:00",
   "updated": "2026-12-28T11:52:50Z",
   "kind": "reasoning",
@@ -3326,7 +3334,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-cs-incident-comms.md"
+  "output": "00-hq/knowledge/OW-first-cs-incident-comms.md",
+  "reviewed": "2026-12-29T01:31:44Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): Draft meets word limits, uses placeholders, and contains no invented data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-design-motion",
@@ -3334,10 +3345,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Motion and interaction designer (Design): Which taps still give no feedback",
-  "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
+  "status": "todo",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2026-12-28T19:54:41Z",
+  "updated": "2026-12-29T01:31:44Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3349,7 +3360,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-design-motion.md"
+  "output": "00-hq/knowledge/OW-first-design-motion.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-eng-database",
@@ -3357,10 +3369,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Database engineer (Engineering): Which stored data has no backup",
-  "details": "From the open-work list (the brain handed it out). Steps: From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose.; read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md; proof: one row per database; checked by: eng-code-reviewer; target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose.; read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md; proof: one row per database; checked by: eng-code-reviewer; target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Kalpa QR is backed up nightly per qr-backup.yml, so the draft incorrectly marks it as UNVERIFIED.",
+  "status": "todo",
   "created": "2026-12-26T02:47:54+00:00",
-  "updated": "2026-12-28T21:25:17Z",
+  "updated": "2026-12-29T01:31:44Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3370,7 +3382,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-eng-database.md"
+  "output": "00-hq/knowledge/OW-first-eng-database.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-eng-ml",
@@ -3378,10 +3391,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "LLM and ML engineer (Engineering): Why so many agent drafts are sent back",
-  "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks the requested instruction change and is not fully grounded in the provided files.",
+  "status": "todo",
   "created": "2026-12-26T02:47:56+00:00",
-  "updated": "2026-12-29T00:51:20Z",
+  "updated": "2026-12-29T01:31:44Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
@@ -3392,7 +3405,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-first-eng-ml.md"
+  "output": "00-hq/knowledge/OW-first-eng-ml.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-eng-sre",
@@ -3401,7 +3415,7 @@
   "owner": "Kalpa",
   "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the health checks with the job list and name each unwatched one.; read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md; proof: a list of unwatched jobs by name; checked by: eng-code-reviewer; target: tech; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-26T02:47:57+00:00",
   "updated": "2026-12-29T00:52:37Z",
   "kind": "code",
@@ -3414,7 +3428,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-first-eng-sre.md"
+  "output": "00-hq/knowledge/OW-first-eng-sre.md",
+  "reviewed": "2026-12-29T01:31:44Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): The draft admits missing files and does not provide a verified list of unwatched jobs.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-exec-chief-of-staff",

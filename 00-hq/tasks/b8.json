@@ -990,7 +990,7 @@
   "owner": "Kavi",
   "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
   "details": "Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands. read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md proof: six ideas a designer can draw without asking checked by: design-critic target: marketing; product: Chart Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft omits the mandatory \"one number\" for each idea as specified in the task details.",
-  "status": "review",
+  "status": "done",
   "read": [
    "00-hq/marketing/launch/chart-story-facts.md",
    "00-hq/design/BRAND-WORDS.md"
@@ -1011,7 +1011,10 @@
   },
   "output": "00-hq/knowledge/W-first-design-illustrator.md",
   "editor_fix": 1,
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-29T01:31:44Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft provides six distinct thumbnail ideas that follow all formatting constraints and include the mandatory \"one number\" component.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-eng-backend",

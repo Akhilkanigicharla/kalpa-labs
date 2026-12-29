@@ -144,9 +144,3 @@ _2026-12-24T21:16:18Z · `00-hq/knowledge/L-R-b4-seo-20261223.md`_
 - 1. P0 · L7 · "It will open soon." · Rule: Urgency or availability claims like "opens soon" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).
 - 2. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Display legal entity details site-wide · Fix: Add footer with Kalpa Labs legal name, address, email, and phone.
 - 3. P0 · L26 · MISSING: Specific data retention period and privacy contact details · Rule: Privacy policy must specify retention and query contact · Fix: Add retention period and privacy query contact email.
-
-### L-M-tips-b3-2026w51b-pack-r4 · Legal check of M-tips-b3-2026w51b-pack-r4 (marketing): Marketing pack for legal review: po
-_2026-12-24T17:57:07Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r4.md`_
-- 1. P0 · L1 · "Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy" · Rule: Seller identity and contact details must be clearly displayed on the platform · Fix: Ensure the Telegram channel description or pinned post explicitly lists the seller identity a
-- 2. P1 · L18 · "A free study tracker for Telugu state and central exams is available" · Rule: Claims about free items or educational materials must be accurate and non-misleading · Fix: Add a brief disclaimer that study tips do not guarantee exam results.
-- Lawyer read: NEEDS LAWYER - terms and grievance mechanisms require formal legal review before publishing | none needed for these findings

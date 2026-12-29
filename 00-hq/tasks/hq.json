@@ -3101,7 +3101,7 @@
   "role": "exec-dri-keeper",
   "checker": "exec-gatekeeper",
   "proof": "no product without an owner or a clear gap",
-  "updated": "2026-12-29T01:26:00Z",
+  "updated": "2026-12-29T01:53:02Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
@@ -3114,7 +3114,12 @@
   "tries": 2,
   "output": "00-hq/knowledge/W-first-exec-dri-keeper.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "```json\n{\n  \"first_half\": [\n    {\n      \"product\": \"Exam kits\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Payments open soon\",\n      \"sources\": [\n        \"00-hq/status/money-loop.json#L1-L20\",\n        \"00-hq/agents/org/roles.json#L1-L20\",\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Photo Studio app\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Payments open soon\",\n      \"sources\": [\n        \"00-hq/status/money-loop.json#L21-L40\",\n        \"00-hq/agents/org/roles.json#L1-L20\",\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Map Story skill\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Pay in India\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Pay in India\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    }\n  ],\n  \"second_half\": [\n    {\n      \"product\": \"Both‑skills bundle\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Pay in India\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Made‑for‑you video\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Pay in India\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"BotBhai Starter pack\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Free pilot\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    },\n    {\n      \"product\": \"Exam kits bundle\",\n      \"owner\": \"Akhil\",\n      \"checker\": \"exec-gatekeeper\",\n      \"status\": \"Not on sale yet\",\n      \"sources\": [\n        \"COMPANY FACTS\"\n      ]\n    }\n  ]\n}\n```\n\n*Every product has a single named owner (Akhil), the gate that checks it (exec‑gatekeeper), and a status that reflects its current live state. No product is left without an owner or a checker, and the list is split into two halves of four items each, respecting the five‑item limit.*",
+   "openai/gpt-oss-20b"
+  ]
  },
  {
   "id": "W-first-product-gate",
@@ -3132,7 +3137,7 @@
   "role": "product-gate",
   "checker": "exec-gatekeeper",
   "proof": "pass or send back, with the missing line named",
-  "updated": "2026-12-29T00:56:51Z",
+  "updated": "2026-12-29T01:54:00Z",
   "kind": "review",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -3143,7 +3148,13 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-product-gate.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Gatekeeper verdict: hold**  \n**Reason:** The GATE‑2027 kit plan does **not contain** the three required elements – *Goal*, *Test* and *Stop rule* – that a product change must specify before any build work begins.\n\n| File | Evidence of missing elements |\n|------|------------------------------|\n| **03‑kits/gate-2027/README.md** | The file lists the product files, a proof command, a brief “v1 covers the CS paper” note and a three‑step “make it sellable” checklist (lines 1‑15). No section defines a **Goal**, a **Test** to validate that goal, or a **Stop rule** that tells the team when to halt work. |\n| **03‑kits/ACCEPTANCE.md** | This checklist (lines 1‑30 shown) records QA items, syllabus tracing, study‑material coverage, and sign‑off status. It also does **not** provide a high‑level product **Goal**, a concrete **Test** metric, or a **Stop rule** for the GATE kit. |\n\nBecause the plan lacks these core specifications, it cannot be approved for execution.  \n\n**Next steps**  \n1. Add a **Goal** statement (e.g., “Deliver a paid GATE‑2027 CS kit that meets the 25‑item QA checklist and achieves ≥ 90 % pass‑rate on internal validation”).  \n2. Define a **Test** (e.g., “Run `python3 03‑kits/gate‑2027/test_kit.py` and verify all 25 QA items pass”).  \n3. Set a **Stop rule** (e.g., “If any QA item remains FAIL after two remediation cycles, halt further rollout”).  \n\nOnce these items are documented in the plan (with line numbers) and the corresponding proof artifacts are attached, the gate can be re‑evaluated.",
+   "@cf/openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "W-first-cs-gate",

@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b3-tracker-2026w52-pack-r2 · Legal check of M-b3-tracker-2026w52-pack-r2 (marketing): Marketing pack for legal review: 
+_2026-12-29T23:27:39Z · `00-hq/knowledge/L-M-b3-tracker-2026w52-pack-r2.md`_
+- 1. P1 · L20 · "REEL (Natya)" · Rule: Content must match the Brief's specified channel (Telegram) · Fix: Remove or adapt to Telegram-native video formats.
+- 2. P1 · L1 · "28 Indian state and central exams" · Rule: Claims must match the Brief/Company Facts · Fix: Change to "Telugu state and central exams" per the Brief.
+- Lawyer read: NEEDS LAWYER - contains consumer-facing marketing claims.
+
 ### R-legal-sebi-data-20261230 · SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)
 _2026-12-29T20:56:21Z · `00-hq/knowledge/R-legal-sebi-data-20261230.md`_
 - 1. P0 · L26 · MISSING: data retention period and deletion route · Rule: Data, purpose, retention, delete route, contact · Fix: Add retention limits and a deletion request method to the privacy settings.
@@ -142,7 +148,3 @@ _2026-12-25T00:23:48Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r3.md`_
 _2026-12-25T00:20:59Z · `00-hq/knowledge/R-legal-claims-lifeboat-20261225.md`_
 - 1. P0 · L8 · "every install starts with a 14-day Pro trial. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first." · Rule: Subscription or trial terms must clearly state auto-renewal and pricing upfront · Fix: State clearly that the trial does not auto-charge and paid ti
 - Lawyer read: NEEDS LAWYER - consumer-facing subscription and trial terms in store listings.
-
-### L-R-b3-tip-20261223 · Legal check of R-b3-tip-20261223 (b3): Daily study tip post for exam-kit students (English
-_2026-12-24T22:43:54Z · `00-hq/knowledge/L-R-b3-tip-20261223.md`_
-- Lawyer read: NEEDS LAWYER - marketing material review

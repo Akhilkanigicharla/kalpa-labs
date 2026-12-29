@@ -1090,8 +1090,8 @@
   {
    "id": "S46b8f108",
    "product": "kits-shop",
-   "status": "ready",
-   "why_status": "no model answered",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 52464157140)",
    "title": "Inline tap.css to eliminate a render‑blocking stylesheet request",
    "why": "Lighthouse flags `tap.css` as a render‑blocking request. The file is tiny (only a few rules) so inlining it removes the extra network round‑trip and improves First Contentful Paint.",
    "evidence": "lighthouse: Render blocking requests (score 0.00) at https://kalpalabs.dpdns.org/kits/tap.css",
@@ -1103,9 +1103,9 @@
    "check": "Run Lighthouse again – the \"Render‑blocking resources\" metric should no longer list `tap.css` and the estimated 430 ms saving will be reflected.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-28T04:27:53Z",
-   "tries": 0,
-   "coder_model": null,
-   "last_try": "2026-12-29T04:31:22Z"
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-29T06:30:18Z"
   },
   {
    "id": "Sb02a83b7",

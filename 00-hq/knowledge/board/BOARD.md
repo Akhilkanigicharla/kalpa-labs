@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-reel | Natya | Kavi -> Natya |
 | 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-image | Rekha | Kavi -> Rekha |
 | 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-telugu | Bhasha | Kavi -> Bhasha |
 | 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-hindi | Vani | Kavi -> Vani |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-29T16:51 | marketing | handoff | M-hq-site-2026w53-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
 | 2026-12-29T17:21 | marketing | handoff | M-hq-book1-part107-launch-proof | Scout | Sutradhar -> Scout |
 | 2026-12-29T17:51 | marketing | handoff | M-hq-site-2026w53-proof | Scout | Sutradhar -> Scout |
+| 2026-12-29T18:53 | marketing | start | M-b8-map-story-2026w53 | advisory | campaign started for b8-map-story |

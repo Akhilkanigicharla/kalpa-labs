@@ -1130,7 +1130,7 @@
    "id": "Scc0fd82c",
    "product": "kits-tracker",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "Guard against missing DOM elements to stop console errors",
    "why": "Lighthouse shows “Browser errors were logged to the console”. The script assumes #app, #tabs and #dlg exist; if they are absent the code throws a TypeError, polluting the console. Providing safe fallbacks prevents those errors.",
    "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
@@ -1141,7 +1141,9 @@
    "check": "Open the app in Chrome DevTools and verify that no errors appear in the console; Lighthouse’s ‘Browser errors’ audit should now score 100.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-28T04:28:39Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2026-12-29T10:29:30Z"
   },
   {
    "id": "S9cfd5cc5",

@@ -1,10 +1,10 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-29T09:55:27Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-29T10:24:41Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 23 (23) | keep |
+| 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 24 (24) | keep |
 | 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
 | 3 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
 | 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 22 (22) | keep |
@@ -18,8 +18,8 @@ _Updated 2026-12-29T09:55:27Z. Stars from reviewer scores, real outcomes and Sir
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 56 (32) | keep |
 | 13 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 31 (18) | keep |
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 88 (43) | keep |
-| 15 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
-| 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 29 (15) | keep |
+| 15 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 31 (17) | keep |
+| 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
 | 17 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 39 (16) | keep |

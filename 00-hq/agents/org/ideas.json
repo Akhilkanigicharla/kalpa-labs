@@ -5809,6 +5809,38 @@
    "rice": 0.0,
    "id": "IDEA0362",
    "at": "2026-12-29T09:24:45Z"
+  },
+  {
+   "title": "UX Writing & Microcopy Audit Kit",
+   "kind": "kit",
+   "why": "The UX writer role has the lowest success rate (4/9 good) and lowest star rating (3.0) among active roles, indicating a quality gap in copy that likely affects user trust and conversion. A standardized kit or checklist to fix this would improve product reliability and professional polish.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0363",
+   "at": "2026-12-29T10:24:42Z"
+  },
+  {
+   "title": "Design QA Automation Extension",
+   "kind": "extension",
+   "why": "Product/UI and Brand designers have high volume (22 tasks each) and high satisfaction (4.5 stars), but the UX writer's low score suggests inconsistent output. A browser extension that automatically checks for common UX writing errors or design inconsistencies would standardize quality across the high-volume design tasks, reducing the need for manual review and increasing reliability.",
+   "by": "design-critic",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0364",
+   "at": "2026-12-29T10:24:42Z"
   }
  ]
 }

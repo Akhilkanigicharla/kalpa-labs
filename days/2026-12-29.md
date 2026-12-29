@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2026-12-29
 
-Read 10 papers, 4 Hugging Face pages, 3 books, 1 GitHub project; 18 new rules from them, 3017 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 15 papers, 6 books, 6 Hugging Face pages, 4 GitHub projects; 33 new rules from them, 4531 rules tested in all, 0 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 16593 rules, 0 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 18107 rules, 0 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -26,6 +26,19 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [nieledran/backtesting-engine  23 stars](https://github.com/nieledran/backtesting-engine) (GitHub project, mit, readme and 3 strategy files): 1 rules, 1 new
 - [klevai/xauusd-prop-firm-benchmarks](https://huggingface.co/datasets/klevai/xauusd-prop-firm-benchmarks) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
 - [ta4500/xauusd](https://huggingface.co/datasets/ta4500/xauusd) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
+- [S&P500 Forecasting and Trading using Convolution Analysis of Major Asset Classes](https://arxiv.org/abs/1612.04370) (paper, arXiv, read only, summary only): 0 rules, 0 new
+- [Deep Reinforcement Learning for Trading](https://arxiv.org/abs/1911.10107) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Empirical Analysis of Indirect Internal Conversions in Cryptocurrency Exchanges](https://arxiv.org/abs/2002.12274) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [151 Estrategias de Trading  151 Trading Strategies](https://arxiv.org/abs/1912.04492) (paper, arXiv, read only, full text): 3 rules, 3 new
+- [Does a Structural Model Add Anything to the Closing Price? Calibrated forecasting, incremental information, and match leverage in the Italia](https://arxiv.org/abs/2608.11505) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 37% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 3 rules, 3 new
+- [reminiscences of a stock operator (1923), 40% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 42% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 2 rules, 2 new
+- [51bitquant/howtrader  978 stars](https://github.com/51bitquant/howtrader) (GitHub project, mit, readme and 3 strategy files): 1 rules, 1 new
+- [leoncuhk/awesome-quant-ai  711 stars](https://github.com/leoncuhk/awesome-quant-ai) (GitHub project, apache-2.0, readme and 1 strategy files): 3 rules, 3 new
+- [rsandx/AlphaSuite  254 stars](https://github.com/rsandx/AlphaSuite) (GitHub project, mit, readme and 3 strategy files): 3 rules, 3 new
+- [Fatihrizkia/autotrain-xauusdh4timestamp-100145147571](https://huggingface.co/Fatihrizkia/autotrain-xauusdh4timestamp-100145147571) (Hugging Face page, apache-2.0, its page): 0 rules, 0 new
+- [JonusNattapong/xauusd-trading-ai](https://huggingface.co/JonusNattapong/xauusd-trading-ai) (Hugging Face page, mit, its page): 0 rules, 0 new
 
 ## Tested from what was read
 
@@ -49,6 +62,21 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 | D1 both: band k 2.0 mode fade n 50; only if against trend n 50 tf D1; stop 1.5x ATR; lock C; exit time bars 24 | Black was right: Price is within a factor 2 of Value | -12.4R in 49 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
 | H4 both: breakout n 55; only if momentum n 20 tf H4; stop 1.0x ATR; lock A; exit channel n 10 | Black was right: Price is within a factor 2 of Value | +8.2R in 474 trades | dropped: wins too small for its losses; could be luck |
 | H1 both: streak mode fade n 3; stop 2.0x ATR; lock D; exit time bars 6 | nieledran/backtesting-engine  23 stars | -223.3R in 4022 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 buy: momentum n 20; only if trend n 50 tf H4; stop 2.0x ATR; lock D; exit none | 151 Estrategias de Trading  151 Trading Strategies | +2.3R in 216 trades | dropped: wins too small for its losses; too many losing years; could be luck |
+| H1 both: momentum n 10; stop 1.5x ATR; lock A; exit time bars 12 | 151 Estrategias de Trading  151 Trading Strategies | -533.2R in 4030 trades | dropped: loses after costs; too many losing years; could be luck |
+| D1 both: momentum n 40; only if momentum n 60 tf D1; stop 2.5x ATR; lock C; exit channel n 10 | 151 Estrategias de Trading  151 Trading Strategies | +4.3R in 20 trades | dropped: too few trades; could be luck |
+| H4 sell: breakout n 55; only if trend n 100 tf D1; stop 2.0x ATR; lock D; exit none | reminiscences of a stock operator (1923), 37% read | +4.4R in 86 trades | dropped: too few trades; too many losing years; could be luck |
+| M15 sell: big bar k 2.0 mode follow; only if momentum n 20 tf H1; stop 1.5x ATR; lock C; exit time bars 12 | reminiscences of a stock operator (1923), 37% read | -185.6R in 1193 trades | dropped: loses after costs; too many losing years; could be luck |
+| H1 sell: momentum n 20; only if trend n 50 tf D1; stop 2.5x ATR; lock A; exit channel n 10 | reminiscences of a stock operator (1923), 37% read | +38.0R in 689 trades | dropped: too many losing years; could be luck |
+| H4 both: breakout n 20; only if trend n 50 tf D1; stop 1.5x ATR; lock D; exit time bars 24 | reminiscences of a stock operator (1923), 42% read | +42.8R in 399 trades | dropped: could be luck |
+| H1 both: momentum n 20; only if momentum n 10 tf H1, trend n 50 tf H4; stop 2.0x ATR; lock C; exit channel n 10 | reminiscences of a stock operator (1923), 42% read | +64.3R in 1122 trades | dropped: could be luck |
+| H1 both: rsi level 15 n 4; stop 1.5x ATR; lock C; exit none | 51bitquant/howtrader  978 stars | -66.4R in 1254 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 both: breakout n 150; only if trend n 100 tf H4; stop 2.5x ATR; lock D; exit none | leoncuhk/awesome-quant-ai  711 stars | +2.2R in 159 trades | dropped: wins too small for its losses; too many losing years; could be luck |
+| D1 both: ma cross fast 20 slow 150; only if against trend n 200 tf D1; stop 3.0x ATR; lock C; exit time bars 48 | leoncuhk/awesome-quant-ai  711 stars | -1.0R in 1 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| H4 both: momentum n 120; only if adx level 20 side above tf H4; stop 2.0x ATR; lock A; exit channel n 10 | leoncuhk/awesome-quant-ai  711 stars | -1.8R in 174 trades | dropped: loses after costs; could be luck |
+| H4 both: breakout n 150; only if trend n 100 tf D1; stop 2.0x ATR; lock D; exit none | rsandx/AlphaSuite  254 stars | +6.1R in 155 trades | dropped: too many losing years; could be luck |
+| D1 both: ma cross fast 30 slow 80; only if trend n 50 tf H4; stop 1.5x ATR; lock C; exit time bars 48 | rsandx/AlphaSuite  254 stars | +7.1R in 9 trades | dropped: too few trades; too many losing years; could be luck |
+| H1 both: momentum n 120; only if against trend n 20 tf H1; stop 2.5x ATR; lock A; exit channel n 10 | rsandx/AlphaSuite  254 stars | -24.3R in 352 trades | dropped: loses after costs; too many losing years; could be luck |
 
 ## Rules being followed
 
@@ -60,11 +88,11 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Why rules fail most
 
-- could be luck: 99
-- too many losing years: 89
-- loses after costs: 67
-- too few trades: 26
-- wins too small for its losses: 8
+- could be luck: 114
+- too many losing years: 100
+- loses after costs: 73
+- too few trades: 30
+- wins too small for its losses: 10
 
 ## Demo trades (real demo record)
 

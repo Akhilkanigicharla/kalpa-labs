@@ -1,19 +1,17 @@
 {
  "fetch": {
-  "found": 8,
-  "problems": [
-   "books: HTTPError HTTP Error 500: Internal Server Error"
-  ],
-  "at": "2026-12-29 13:31:26"
+  "found": 13,
+  "problems": [],
+  "at": "2026-12-29 22:44:21"
  },
  "build": {
-  "read": 8,
+  "read": 13,
   "left": 0,
-  "rules": 7,
-  "at": "2026-12-29 13:34:46"
+  "rules": 15,
+  "at": "2026-12-29 22:52:27"
  },
  "test": {
-  "read_rules": 7,
+  "read_rules": 15,
   "mixes": 1500,
   "passed_learning": 0,
   "looks": 0,
@@ -22,13 +20,13 @@
    "watch": 0,
    "fail": 0
   },
-  "at": "2026-12-29 13:37:14"
+  "at": "2026-12-29 22:54:58"
  },
  "shadow": {
   "in_shadow": 0,
   "ready": 0,
   "moves": [],
   "offered": 0,
-  "at": "2026-12-29 13:37:15"
+  "at": "2026-12-29 22:54:59"
  }
 }

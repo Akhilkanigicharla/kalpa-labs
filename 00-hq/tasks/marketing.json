@@ -9080,7 +9080,7 @@
    "00-hq/research/competitors-2026-11-11.md",
    "00-hq/research/marketing-sales-tools-2026-12-22.md"
   ],
-  "updated": "2026-12-29T09:55:00Z",
+  "updated": "2026-12-29T10:23:45Z",
   "last_error": "no model answered"
  },
  {
@@ -9110,5 +9110,24 @@
    "00-hq/research/competitors-2026-11-11.md",
    "00-hq/research/marketing-sales-tools-2026-12-22.md"
   ]
+ },
+ {
+  "id": "M-b3-tracker-2026w52-pack-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-b3-tracker-2026w52)",
+  "output": "00-hq/knowledge/marketing/packs/M-b3-tracker-2026w52-r2.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-b3-tracker-2026w52",
+  "stage": "pack",
+  "round": 2,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "created": "2026-12-29T00:00:00Z",
+  "updated": "2026-12-29T00:00:00Z"
  }
 ]

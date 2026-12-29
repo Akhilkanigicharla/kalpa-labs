@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-23T00:25 | marketing | handoff | M-b8-pinveil-launch-copy-r3 | Kavi | legal findings back to Kavi |
 | 2026-12-23T00:50 | marketing | handoff | M-b3-tracker-2026w52-copy | Kavi | Ankush -> Kavi |
 | 2026-12-23T06:36 | autopilot | waiting | 20261225-tg-evening | marketing | legal review unavailable: no free model answered |
 | 2026-12-23T20:50 | marketing | request | M-b8-pinveil-launch-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-29T08:52 | marketing | request | M-tips-b8-2026w52-pack-r3-retry | legal | legal review again: the first review failed its own checks |
 | 2026-12-29T08:52 | marketing | handoff | M-hq-book1-part107-launch-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-29T09:22 | marketing | handoff | M-hq-site-2026w53-competitor | Pratidwandi | Janata -> Pratidwandi |
+| 2026-12-29T10:21 | marketing | request | M-b3-tracker-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |

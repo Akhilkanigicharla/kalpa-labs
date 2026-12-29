@@ -788,25 +788,22 @@
   "owner": "Kalpa",
   "title": "Photo Studio: five help answers for ID photos",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It presents file-sourced specs (2×2 inches, 300 dpi, background rules) as facts, but no repo files are provided to verify them, so those claims must be marked UNVERIFIED.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-28T02:47:33+00:00",
-  "updated": "2026-12-29T01:20:57Z",
+  "updated": "2026-12-29T01:52:22Z",
   "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 4,
+   "accuracy": 5,
+   "usefulness": 5,
    "complete": 5,
-   "rules": 4
+   "rules": 5
   },
   "tries": 2,
   "output": "00-hq/knowledge/OW-photo-help-pages.md",
-  "editor_fix": 1,
-  "vigil_notes": "FIX:\n- Mark all product‑specific claims (e.g., “the app processes locally”, “no data is stored or shared”, “privacy is guaranteed”) with **UNVERIFIED** or remove them if they cannot be verified from the repo.\n- Add a brief note that the Photo Studio tool is available as a free 14‑day pilot (as per company facts) if relevant, and avoid implying any paid features not listed.\n- Ensure no mention of “software” or “app” features that are not confirmed; keep advice generic (e.g., “the photo is processed on your device” → UNVERIFIED).\n- Keep the five help answers concise and in English only, as required.\n- Verify that no price or sale information is included for Photo Studio beyond the free pilot.",
-  "draft_prev": "**1. Taking the photo at home**\nUse a plain wall. Stand one meter away. Ask a friend to hold the phone at eye level. Keep your face straight and neutral. Do not smile too wide. Ensure your eyes are open and looking at the lens. Take ten shots. Pick the one where your face is fully visible and not blurry. Avoid shadows on your face. Good light comes from a window in front of you, not behind. If the image is dark, move closer to the light source. Check the edges of your head. They must be inside the frame. Do not crop too tight. Leave space above your head. This helps the software work better.\n\n**2. The background**\nThe background must be plain. White or light blue is best. No patterns. No logos. No other people. No furniture. The wall should be clean. If you have a white sheet, hang it behind you. It must be flat. No wrinkles. No shadows on the wall. Your head and shoulders should stand out clearly. The software needs a clear line between you and the wall. If the background is busy, the cutout may fail. Keep it simple. A plain wall is enough. Do not use a complex scene. The goal is a clean ID photo. Simplicity works best here.\n\n**3. The right size for a form**\nMost forms need specific dimensions. Check the form instructions first. Common sizes are 2x2 inches or 3.5x4.5 cm. The file must be a JPG or PNG. The resolution should be high. 300 DPI is standard for print. If the form asks for a digital upload, check the file size limit. Usually, it is under 2 MB. Do not stretch the image. Keep the aspect ratio correct. If you crop, do it carefully. The head size matters. Your head should take up 70-80% of the height. If it is too small, the form may reject it. If it is too big, it looks bad. Follow the form’s exact rule.\n\n**4. A photo that was refused**\nIf a form rejects your photo, check the file type. It must be JPG or PNG. Check the file size. It might be too big. Compress it. Check the dimensions. They must match the requirement exactly. Check the background. It must be plain. Check the face. It must be clear and not blurry. Check the lighting. No shadows. Check the head size. It must be correct. If all looks right, try a different photo. Sometimes the software is strict. Try again with a new shot. Do not use an old photo. Use a fresh one. If it still fails, contact the form provider. They may have hidden rules. Be patient.\n\n**5. Where the photo goes**\nThe photo stays on your phone. It does not go to the cloud. It does not go to a server. It is processed locally on your device. Your data is private. No one else sees it. The app uses your phone’s power to work. This is faster. It is safer. You keep control. You can delete the photo anytime. The app does not store it. It does not share it. It does not sell it. Your privacy is protected. The photo is only for your use. You decide what to do with it. This is a key feature. Your data remains yours. Always. No exceptions. No hidden servers. No tracking. Just your phone.",
-  "best_rank": 15
+  "editor_fix": 1
  },
  {
   "id": "R-b2-security-20261229",

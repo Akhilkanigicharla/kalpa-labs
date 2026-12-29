@@ -1399,20 +1399,20 @@
   ],
   "created": "2026-12-29T00:00:00Z",
   "recurring": "desk-news",
-  "updated": "2026-12-29T00:21:54Z",
+  "updated": "2026-12-29T00:51:16Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 2,
-   "usefulness": 3,
-   "complete": 4,
-   "rules": 2
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Remove the specific board‑meeting date “2027‑01‑11” for HINDALCO or mark it UNVERIFIED without giving a precise date.\n- Correct INDUSINDBK’s board‑meeting info: either state the verified date (23‑Jan‑2027) or mark any guessed date as UNVERIFIED.\n- Add the SHRIRAMFIN event from 28‑Dec‑2026 (Allotment of Securities) to the “Event” line.\n- Ensure no invented dates are presented without the UNVERIFIED tag.",
-  "draft_prev": "**BAJAJFINSV**\n*   **Bull:** Profit growth of +23.2% and revenue growth of +17.2% show strong operational momentum.\n*   **Bear:** Price is below a falling 200-day average, signaling weak technical trend.\n*   **Event:** Next results date 2027-02-04.\n\n**HINDALCO**\n*   **Bull:** Profit growth of +58.8% and revenue growth of +38.8% indicate robust business expansion.\n*   **Bear:** Price is down -19.7% from its 1-year high and below a falling 200-day average.\n*   **Event:** Board meeting scheduled for 2027-01-11 (UNVERIFIED: Sheet lists \"1…\" without full date; next results date is 2027-02-11).\n\n**INDUSINDBK**\n*   **Bull:** Price is above a rising 200-day average, indicating positive technical momentum.\n*   **Bear:** P/E of 26.1 is higher than peers, and profit growth data is missing from the sheet.\n*   **Event:** Board meeting and financial results scheduled for 2027-01-21.\n\n**SHRIRAMFIN**\n*   **Bull:** No verified bull point in sheet; price is below falling 200-day average.\n*   **Bear:** Price is down -10.4% in 1 month and below a falling 200-day average.\n*   **Event:** No scheduled corporate events in the next 30 days.\n\n**GOLDBEES**\n*   **Bull:** No verified bull point in sheet; price is below falling 200-day average.\n*   **Bear:** Price is down -30.3% from 1-year high and -18.7% in 3 months.\n*   **Event:** No scheduled corporate events in the next 30 days.\n\nPaper research for Akhil's own use, not advice.",
-  "best_rank": 11
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Replace the “Bull” points for **SHRIRAMFIN** and **GOLDBEES** with a statement that no verified bull point is available and mark it **UNVERIFIED** (e.g., “Bull: UNVERIFIED – no positive metric in sheet”).  \n- Remove the inaccurate claim that “price is below falling 200‑day average” from the **SHRIRAMFIN** bull line; keep it only in the bear line.  \n- Ensure every bullet that is not directly supported by the repo file is labeled **UNVERIFIED** (e.g., missing profit growth for INDUSINDBK).  \n- Add the Yahoo Finance link for each paper (as in the repo) after the heading.  \n- Keep the rest of the draft unchanged, preserving the “Bull / Bear / Event” structure and avoiding any buy/sell language.",
+  "draft_prev": "**BAJAJFINSV**\n*   **Bull:** Profit growth of +23.2% and revenue growth of +17.2% show strong operational momentum.\n*   **Bear:** Price is below a falling 200-day average, signaling weak technical trend.\n*   **Event:** Next results date 2027-02-04.\n\n**HINDALCO**\n*   **Bull:** Profit growth of +58.8% and revenue growth of +38.8% indicate robust business expansion.\n*   **Bear:** Price is down -19.7% from its 1-year high and below a falling 200-day average.\n*   **Event:** Board meeting date UNVERIFIED (sheet lists \"1…\" without full date); next results date is 2027-02-11.\n\n**INDUSINDBK**\n*   **Bull:** Price is above a rising 200-day average, indicating positive technical momentum.\n*   **Bear:** P/E of 26.1 is higher than peers, and profit growth data is missing from the sheet.\n*   **Event:** Board meeting and financial results scheduled for 23-Jan-2027.\n\n**SHRIRAMFIN**\n*   **Bull:** No verified bull point in sheet; price is below falling 200-day average.\n*   **Bear:** Price is down -10.4% in 1 month and below a falling 200-day average.\n*   **Event:** Allotment of Securities on 28-Dec-2026.\n\n**GOLDBEES**\n*   **Bull:** No verified bull point in sheet; price is below falling 200-day average.\n*   **Bear:** Price is down -30.3% from 1-year high and -18.7% in 3 months.\n*   **Event:** No scheduled corporate events in the next 30 days.\n\nPaper research for Akhil's own use, not advice.",
+  "best_rank": 16
  },
  {
   "id": "R-b7-desk-technicals-20261229",
@@ -1426,6 +1426,20 @@
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-29T00:00:00Z",
-  "recurring": "desk-technicals"
+  "recurring": "desk-technicals",
+  "updated": "2026-12-29T00:52:04Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add HINDALCO news items with their three NSE filing links.\n- Add INDUSINDBK news items with their three NSE filing links.\n- Add SHRIRAMFIN news item with its NSE filing link.\n- State that BAJAJFINSV and GOLDBEES have no news in the last 7 days.\n- Ensure each news fact is listed alongside its source link.",
+  "draft_prev": "**Research Desk: Trend Facts for 5 Paper Names**\nSource: `07-trading/research/desk/latest.md` (A486), dated 2026-12-28.\n\n**BAJAJFINSV**\nPrice 1825.0 is below the falling 200-day average of 1825.05; down 3.2% in 1 month, 1.2% in 3 months, and 13.3% from the 1-year high.\n\n**HINDALCO**\nPrice 918.0 is below the falling 200-day average of 975.31; up 0.3% in 1 month, down 8.6% in 3 months, and 19.7% from the 1-year high.\n\n**INDUSINDBK**\nPrice 1010.0 is above the rising 200-day average of 927.61; up 4.5% in 1 month, 5.3% in 3 months, and 5.5% from the 1-year high.\n\n**SHRIRAMFIN**\nPrice 862.0 is below the falling 200-day average of 975.3; down 10.4% in 1 month.\n*Note: 3-month change and 1-year high distance are UNVERIFIED (text truncated in provided file).*\n\n**GOLDBEES**\nPrice 102.11 is below the falling 200-day average of 120.35; down 0.9% in 1 month, 18.7% in 3 months, and 30.3% from the 1-year high.\n\n**List Summary**\n1 out of 5 names (INDUSINDBK) is above a rising 200-day average.\n\n**Tested Base Rate**\nStocks above a rising 200-day average earned +3.4% per 3 months after costs, +0.55% over the index (A485, Nifty 100, 2011-2026). This is past data, not a forecast.\n\nPaper research for Akhil's own use, not advice.",
+  "best_rank": 13
  }
 ]

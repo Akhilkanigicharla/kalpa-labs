@@ -1,5 +1,18 @@
 {
- "BAJAJFINSV": [],
+ "BAJAJFINSV": [
+  {
+   "title": "Bajaj Finserv Limited has informed the Exchange about Closure of Trading Window SUBJECT:…",
+   "publisher": "NSE filing, announcement",
+   "date": "2026-12-29",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2749_WebXMLFile_20261229_164827921.xml"
+  },
+  {
+   "title": "Bajaj Finserv Limited has informed the Exchange regarding the Trading Window closure purs…",
+   "publisher": "NSE filing, announcement",
+   "date": "2026-12-29",
+   "url": "https://nsearchives.nseindia.in/corporate/walimbelk_29122026162928_BFSTWCIntimation.pdf"
+  }
+ ],
  "HINDALCO": [
   {
    "title": "HINDALCO INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window SUB…",
@@ -96,6 +109,12 @@
    "url": "https://nsearchives.nseindia.in/corporate/Mathew_29122026121458_BSENSETradingWindowClosureDec26.pdf"
   },
   {
+   "title": "Confirmation of Redemption/Payment of Interest and Principal SUBJECT: Confirmation of Red…",
+   "publisher": "NSE filing, announcement",
+   "date": "2026-12-29",
+   "url": "https://nsearchives.nseindia.in/content/debt/WDM/Mathew_29122026160218_intimationINE721A08CX6.pdf"
+  },
+  {
    "title": "SHRIRAM FINANCE LIMITED has informed the Exchange regarding Allotment of Securities SUBJE…",
    "publisher": "NSE filing, announcement",
    "date": "2026-12-28",
@@ -130,12 +149,6 @@
    "publisher": "NSE filing, announcement",
    "date": "2026-12-22",
    "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_1464_WebXMLFile_20261222_133705608.xml"
-  },
-  {
-   "title": "Updates SUBJECT: Updates",
-   "publisher": "NSE filing, announcement",
-   "date": "2026-12-22",
-   "url": "https://nsearchives.nseindia.in/content/debt/WDM/Mathew_22122026114644_NSEBSEReg30PenaltyDec222026.pdf"
   }
  ]
 }

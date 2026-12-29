@@ -992,7 +992,7 @@
   "playbook": "ai-cost-advisor",
   "kind": "reasoning",
   "context_chars": 30000,
-  "updated": "2026-12-29T20:55:37Z",
+  "updated": "2026-12-29T21:23:34Z",
   "last_error": "no model answered"
  }
 ]

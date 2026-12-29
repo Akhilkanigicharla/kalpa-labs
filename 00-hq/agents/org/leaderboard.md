@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-29T08:55:16Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-29T09:24:44Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -44,13 +44,13 @@ _Updated 2026-12-29T08:55:16Z. Stars from reviewer scores, real outcomes and Sir
 | 38 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 39 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 40 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
-| 41 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 24 (4) | keep |
-| 42 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 43 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 44 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 20 (3) | keep |
-| 45 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
-| 46 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 4 (1) | keep |
-| 47 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 14 (2) | keep |
+| 41 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 15 (3) | keep |
+| 42 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 24 (4) | keep |
+| 43 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 44 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 45 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 20 (3) | keep |
+| 46 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
+| 47 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 4 (1) | keep |
 | 48 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 26 (3) | keep |
 | 49 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 50 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 8 (1) | keep |

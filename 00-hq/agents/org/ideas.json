@@ -5793,6 +5793,22 @@
    "rice": 0.0,
    "id": "IDEA0361",
    "at": "2026-12-29T08:25:35Z"
+  },
+  {
+   "title": "Automated Design Consistency Checker Extension",
+   "kind": "extension",
+   "why": "Product/UI and Brand designers have high volume (22 tasks each) and high satisfaction (4.5 stars), suggesting a mature design system. A browser extension that validates UI elements against this system would reduce manual QA time, prevent inconsistent releases, and can be sold as a pro tool to other agencies or used internally to speed up delivery.",
+   "by": "design-critic",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0362",
+   "at": "2026-12-29T09:24:45Z"
   }
  ]
 }

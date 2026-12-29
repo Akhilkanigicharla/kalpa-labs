@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T08:55:16Z",
+ "at": "2026-12-29T09:24:44Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -542,7 +542,7 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.0,
-   "n": 14,
+   "n": 15,
    "rejected": 12
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-29T08:55:16Z",
+ "updated": "2026-12-29T09:24:44Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -999,7 +999,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.05,
+   "score": 3.06,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1668,11 +1668,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 14,
-   "good": 2,
+   "tasks": 15,
+   "good": 3,
    "stars": 3.0,
-   "score": 2.96,
-   "rank_score": 0.0401,
+   "score": 3.0,
+   "rank_score": 0.0705,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2255,7 +2255,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.616,
+ "company_mean": 0.617,
  "dept_mean": {
   "exec": 0.566,
   "product": 0.413,

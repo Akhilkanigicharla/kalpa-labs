@@ -5601,6 +5601,22 @@
    "rice": 0.0,
    "id": "IDEA0349",
    "at": "2026-12-29T03:57:14Z"
+  },
+  {
+   "title": "UX Writing Content Pack",
+   "kind": "content",
+   "why": "UX Writer delivered only 4 out of 9 good tasks and a low 3.0‑star rating, indicating a gap that can be filled by a curated UX copy service, improving product clarity and reducing lost sales.",
+   "by": "design-critic",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0350",
+   "at": "2026-12-29T04:26:44Z"
   }
  ]
 }

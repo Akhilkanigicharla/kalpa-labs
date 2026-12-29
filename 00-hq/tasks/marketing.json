@@ -9239,7 +9239,7 @@
   "kind": "mkt_research",
   "title": "Proof points from the files: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-29T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "proof",
@@ -9255,23 +9255,18 @@
    "00-hq/README.md",
    "00-hq/PLAN.md"
   ],
-  "updated": "2026-12-29T22:56:58Z",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "gate",
+  "updated": "2026-12-29T23:25:17Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "role": "rnd-trend-scout",
-  "lint_last": [
-   "needs at least 2 source link(s) (https://...), found 0"
-  ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
-  "draft_prev": "Proof points:\n1. \"Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n2. \"Includes Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam\" · `00-hq/knowledge/M-hq-book1-part107-launch-brief.md`\n\nDoubts and honest answers:\n- Is it available to buy now? → \"waiting 24-72h KDP review for live Amazon URL\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n- What is the price? → \"$6.99 eBook, $16.99 paperback\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n\nRivals (from files): No specific rivals named in provided files.\n\nUnverified: Detailed competitor comparisons from `M-hq-book1-part107-launch-competitor.md`.",
-  "best_rank": -1,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Proof points:\n1. \"Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n2. \"Includes Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam\" · `00-hq/knowledge/M-hq-book1-part107-launch-brief.md`\n\nDoubts and honest answers:\n- Is it available to buy now? → \"waiting 24-72h KDP review for live Amazon URL\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n- What is the price? → \"$6.99 eBook, $16.99 paperback\" · `00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md`\n\nRivals (from files): No specific rivals named in provided files.\n\nUnverified: Detailed competitor comparisons from `M-hq-book1-part107-launch-competitor.md`.\n\nSources:\n- FAA Part 107 Official Page: https://www.faa.gov/pilots/testing/part107\n- FAA DroneZone: https://dronezone.faa.gov/",
-   "gemma-4-31b-it"
-  ]
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-proof.md"
  },
  {
   "id": "M-hq-site-2026w53-proof",
@@ -9298,7 +9293,7 @@
    "00-hq/README.md",
    "00-hq/PLAN.md"
   ],
-  "updated": "2026-12-29T22:59:53Z",
+  "updated": "2026-12-29T23:28:02Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "gate",
   "role": "rnd-trend-scout",
@@ -9308,7 +9303,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
   "draft_prev": "Proof points:\n1. \"Small AI tools and apps that do one job well\" · `00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md`\n2. \"Tab Lifeboat\" · `00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md`\n3. \"free exam study trackers\" · `00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md`\n\nDoubts and honest answers:\n- Is it for India only? → \"buyers anywhere in the world\" · `00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md`\n- Is it better than OneTab? → no data\n\nRivals (from files): OneTab · no difference provided · `00-hq/knowledge/M-hq-site-2026w53-brief.md`\n\nUnverified:\n- Managing excessive browser tabs\n- Looking for accessible exam study trackers",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-2026w53-audience",

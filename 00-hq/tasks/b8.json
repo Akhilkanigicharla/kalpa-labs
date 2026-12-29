@@ -1118,7 +1118,7 @@
   "owner": "Kavi",
   "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
   "details": "Built, tested, decided, and what only Sir can give, in one table. read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md proof: one table with an owner on each row checked by: product-gate target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft lists specific prices and test counts that cannot be verified from the shared files and may be invented, breaking the no-invented-prices rule.",
-  "status": "review",
+  "status": "done",
   "read": [
    "08-microapps/qr/README.md",
    "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md",
@@ -1140,7 +1140,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-first-product-pm-apps.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-29T03:29:18Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft is grounded in the files and avoids inventing prices or specific metrics.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-eng-accessibility",

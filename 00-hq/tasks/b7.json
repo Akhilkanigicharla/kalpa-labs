@@ -1454,14 +1454,23 @@
   "owner": "Oracle",
   "title": "Research desk: company figures and filings for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-30T00:00:00Z",
   "recurring": "desk-fundamentals",
-  "updated": "2026-12-29T20:22:52Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T20:53:50Z",
+  "kind": "reasoning",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261230.md"
  },
  {
   "id": "R-b7-desk-news-20261230",
@@ -1475,7 +1484,9 @@
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-30T00:00:00Z",
-  "recurring": "desk-news"
+  "recurring": "desk-news",
+  "updated": "2026-12-29T20:54:36Z",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b7-desk-technicals-20261230",

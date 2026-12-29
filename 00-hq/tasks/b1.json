@@ -2780,5 +2780,23 @@
   "reviewed": "2026-12-29T03:56:39Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides clear, concise objections and responses without inventing prices, customers, results, or dates, and follows all guidelines.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20261230",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-30T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-29T18:52:35Z",
+  "last_error": "no model answered"
  }
 ]

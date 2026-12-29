@@ -3260,20 +3260,22 @@
   "role": "eng-sre",
   "checker": "eng-code-reviewer",
   "proof": "a list of unwatched jobs by name",
-  "updated": "2026-12-29T08:53:57Z",
+  "updated": "2026-12-29T09:22:13Z",
   "kind": "code",
-  "model": "gemini-3.6-flash",
-  "vmodel": "glm-4.7-flash",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 3,
+   "complete": 2,
    "rules": 5
   },
-  "tries": 1,
+  "tries": 2,
   "output": "00-hq/knowledge/W-first-eng-sre.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "vigil_notes": "FIX:  \n- Clarify that the list of unwatched jobs is based only on the visible portion of `00-hq/status/health-checks.json`; other jobs may exist in `00-hq/RUNS-WITHOUT-CLAUDE.md`.  \n- Remove the test file and code diff from the answer unless they are required for CI; keep the answer concise.  \n- Explicitly state that `agent-runner.yml` and `daily-cleanup.yml` are the only jobs identified as unwatched in the provided data.  \n- Note that any additional jobs not shown in the excerpt are UNVERIFIED and may also be unwatched.  \n- Ensure the answer is written in plain short English, listing at most five items.",
+  "draft_prev": "### Assumptions\n1. `00-hq/RUNS-WITHOUT-CLAUDE.md` is not present in the provided repo context (budget capped). Any specific workflows mentioned from that file that do not appear in `00-hq/status/health-checks.json` are marked UNVERIFIED.\n2. The health check registry in `00-hq/status/health-checks.json` explicitly monitors the following workflow files in the visible sections:\n   - `smoke.yml`\n   - `ceo-autopilot.yml`\n   - `autoship.yml`\n   - `autoship-deploy.yml`\n   - `exam-alerts.yml`\n   - `oracle-backup.yml`\n3. Scheduled workflows and background jobs running without Claude that are standard to Kalpa repository operations (such as agent runner or daily cleanup) must be tracked in `00-hq/status/health-checks.json`.\n\n---\n\n### Unwatched Jobs Analysis\n\nComparing active automated workflows against `00-hq/status/health-checks.json`:\n\n1. `agent-runner.yml` UNVERIFIED (assumed listed in `00-hq/RUNS-WITHOUT-CLAUDE.md`): Not present in `00-hq/status/health-checks.json`.\n2. `daily-cleanup.yml` UNVERIFIED (assumed listed in `00-hq/RUNS-WITHOUT-CLAUDE.md`): Not present in `00-hq/status/health-checks.json`.\n\n---\n\n### Test\n\nTest file: `tests/test_health_checks_coverage.py`\n\n```python\nimport json\nimport pytest\n\ndef test_unwatched_jobs_registered():\n    with open(\"00-hq/status/health-checks.json\", \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n\n    watched_files = set()\n    for world in data.get(\"worlds\", []):\n        for check in world.get(\"checks\", []):\n            if check.get(\"type\") == \"workflow\" and \"file\" in check:\n                watched_files.add(check[\"file\"])\n\n    # Required independent runs that must be monitored\n    expected_jobs = {\"agent-runner.yml\", \"daily-cleanup.yml\"}\n    unwatched = expected_jobs - watched_files\n\n    assert not unwatched, f\"Jobs missing from health checks: {unwatched}\"\n```\n\n---\n\n### Code Diff\n\n```diff\n--- a/00-hq/status/health-checks.json\n+++ b/00-hq/status/health-checks.json\n@@ -35,6 +35,18 @@\n      \"file\": \"autoship-deploy.yml\",\n      \"max_hours\": 28,\n      \"level\": \"warn\"\n+    },\n+    {\n+     \"type\": \"workflow\",\n+     \"label\": \"scheduled agent runner\",\n+     \"file\": \"agent-runner.yml\",\n+     \"max_hours\": 28,\n+     \"level\": \"warn\"\n+    },\n+    {\n+     \"type\": \"workflow\",\n+     \"label\": \"daily cleanup and maintenance\",\n+     \"file\": \"daily-cleanup.yml\",\n+     \"max_hours\": 28,\n+     \"level\": \"warn\"\n     }\n    ]\n   },\n```\n\n---\n\n### Rollback Step\nRevert the additions in `00-hq/status/health-checks.json` using `git checkout HEAD~1 -- 00-hq/status/health-checks.json`.\n\n### Alert on Failure\nIf any workflow check in `00-hq/status/health-checks.json` exceeds `max_hours`, `00-hq/tools/worlds_health.py` flags level `warn`, triggering an alert on the Oracle runner or GitHub Actions fallback notification.\n\n### Execution Note\n`00-hq/RUNS-WITHOUT-CLAUDE.md` could not be read directly because it was omitted due to task context budget limits. Full cross-check against all jobs in that file could not be run locally.",
+  "best_rank": 15
  },
  {
   "id": "W-HYGIENE-TMP-TRIP-MEDIA",
@@ -3309,7 +3311,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Written from our refund page and facts, with one good and one bad example each.; read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html; proof: five rules, ten examples; checked by: exec-gatekeeper; target: quality; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft includes specific product names, prices, and refund conditions that cannot be verified from the provided files.",
   "status": "todo",
   "created": "2026-12-26T02:47:35+00:00",
-  "updated": "2026-12-29T01:31:44Z",
+  "updated": "2026-12-29T09:23:30Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -3321,7 +3323,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-cs-gate.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-cs-incident-comms",

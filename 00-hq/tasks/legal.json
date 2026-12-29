@@ -2714,5 +2714,136 @@
    "complete": 5,
    "rules": 5
   }
+ },
+ {
+  "id": "R-legal-sebi-data-20261230",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Raksha",
+  "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
+  "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "07-trading/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md"
+  ],
+  "created": "2026-12-30T00:00:00Z",
+  "recurring": "sebi-data",
+  "playbook": "sebi-data-guard",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2026-12-29T18:55:15Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "L-M-tips-b8-2026w52-pack-r3-retry",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b8-2026w52-pack-r3-retry (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b8-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r3.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "source_task": "M-tips-b8-2026w52-pack-r3-retry",
+  "pack": true
+ },
+ {
+  "id": "L-M-b3-tracker-2026w52-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-b3-tracker-2026w52-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-b3-tracke",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-b3-tracker-2026w52-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "source_task": "M-b3-tracker-2026w52-pack-r2",
+  "pack": true
+ },
+ {
+  "id": "L-CEO-b1-20261229-1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b1-20261229-1 (b1): BotBhai local shop outreach message drafts",
+  "details": "Follow your SOP. The first file is the draft to check (written by Doot); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b1-20261229-1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "source_task": "CEO-b1-20261229-1"
+ },
+ {
+  "id": "L-W-first-eng-accessibility",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-first-eng-accessibility (b8): Accessibility engineer (Engineering): Can a blind user make a QR code ",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-first-eng-accessibility.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "source_task": "W-first-eng-accessibility"
+ },
+ {
+  "id": "L-R-b6-insight-20261229",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b6-insight-20261229 (b6): AI FinOps + guardrails: one LinkedIn-style insight post from our consu",
+  "details": "Follow your SOP. The first file is the draft to check (written by Ledger); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b6-insight-20261229.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "source_task": "R-b6-insight-20261229"
+ },
+ {
+  "id": "L-R-b1-objections-20261229",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-objections-20261229 (b1): Weekly: 5 owner objections + short honest replies for BotBhai",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-objections-20261229.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "source_task": "R-b1-objections-20261229"
  }
 ]

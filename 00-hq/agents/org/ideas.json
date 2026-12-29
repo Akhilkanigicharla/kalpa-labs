@@ -6177,6 +6177,38 @@
    "rice": 0.0,
    "id": "IDEA0385",
    "at": "2026-12-29T19:57:48Z"
+  },
+  {
+   "title": "UX Writing Quality Assurance & Rewrite Service",
+   "kind": "service",
+   "why": "UX writer has the lowest success rate (4/9 good) and lowest star rating (3.0) among active roles, indicating a quality gap that likely causes user confusion or lost conversions in exam kits and apps. A dedicated service to audit and rewrite microcopy would directly improve product reliability and user experience.",
+   "by": "design-critic",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0386",
+   "at": "2026-12-29T20:28:53Z"
+  },
+  {
+   "title": "Design System Consistency Audit for Exam Kits",
+   "kind": "process",
+   "why": "Product/UI and Brand designers have high volume (22 tasks each) and high satisfaction (4.5 stars), suggesting strong output but potential for inconsistency across multiple products. A standardized design system audit process would ensure professional uniformity across the worldwide portfolio, reducing rework and improving brand trust.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0387",
+   "at": "2026-12-29T20:28:53Z"
   }
  ]
 }

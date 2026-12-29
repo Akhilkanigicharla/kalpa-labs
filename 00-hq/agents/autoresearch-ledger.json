@@ -79,6 +79,9 @@
   ],
   "Vidhi": [
    "Always include complete legal identity, grievance officer details, refund terms, dated launch claims, explicit separate consent mechanisms, and full privacy notice details whenever collecting data or making offers."
+  ],
+  "Sutra": [
+   "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output."
   ]
  },
  "experiments": [
@@ -5199,7 +5202,7 @@
   {
    "id": "AR050",
    "agent": "Sutra",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output."
@@ -5359,7 +5362,12 @@
      false
     ]
    },
-   "started": "2026-12-28T15:24:48Z"
+   "started": "2026-12-28T15:24:48Z",
+   "decided": "2026-12-29T20:28:52Z",
+   "result": {
+    "rate": 0.8,
+    "n": 5
+   }
   },
   {
    "id": "AR051",
@@ -7823,6 +7831,15 @@
    "line": "Mark any unavailable or absent corporate event dates and metrics strictly as UNVERIFIED or use the exact repo fallback text; never invent or assume values.",
    "baseline_rate": 0.3,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-29T20:28:52Z",
+   "event": "kept",
+   "id": "AR050",
+   "agent": "Sutra",
+   "rate": 0.8,
+   "n": 5,
+   "baseline": 0.6
   }
  ],
  "floor_since": {}

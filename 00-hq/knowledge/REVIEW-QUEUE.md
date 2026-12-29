@@ -16,7 +16,7 @@
 | 9 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 53 d |
 | 10 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 53 d |
 | 11 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 53 d |
-| 12 | [R-b6-insight-20261229](R-b6-insight-20261229.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 0 d |
-| 13 | [R-b6-seo-20261230](R-b6-seo-20261230.md) SEO page draft for AI FinOps + guardrails: next 'todo' row in the cont | b6 | Sutra | 5/5/5/5 |  | 0 d |
-| 14 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 21 d |
-| 15 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 23 d |
+| 12 | [R-b6-seo-20261230](R-b6-seo-20261230.md) SEO page draft for AI FinOps + guardrails: next 'todo' row in the cont | b6 | Sutra | 5/5/5/5 |  | 0 d |
+| 13 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 21 d |
+| 14 | [R-b6-insight-20261229](R-b6-insight-20261229.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 1 d |
+| 15 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 24 d |

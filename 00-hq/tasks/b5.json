@@ -1236,33 +1236,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-book-20-layouts",
-  "world": "b5",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only after Akhil's yes",
-  "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Uses UNVERIFIED instead of UNKNOWN for unsourced items, violating the required marking convention.",
-  "status": "rejected",
-  "created": "2026-12-26T02:47:24+00:00",
-  "updated": "2026-12-28T01:22:11Z",
-  "kind": "reasoning",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
-  },
-  "tries": 2,
-  "output": "00-hq/knowledge/OW-book-20-layouts.md",
-  "editor_fix": 1,
-  "reviewed": "2026-12-28T04:26:32Z",
-  "review_note": "free editor (gemma-4-31b-it): The draft uses UNVERIFIED for dates instead of the required UNKNOWN marker.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-book-17-study-habits",
   "world": "b5",
   "priority": "P1",
@@ -1456,5 +1429,15 @@
   "reviewed": "2026-12-29T00:29:09Z",
   "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-book-20-layouts",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
+  "status": "todo",
+  "created": "2026-12-29T02:47:07+00:00"
  }
 ]

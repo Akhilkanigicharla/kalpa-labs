@@ -252,6 +252,45 @@
     "count": 0,
     "money": {}
    }
+  },
+  {
+   "day": "2026-12-30",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": false,
+    "why": "store page gave 701837 bytes without a user count"
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 2,
+    "store": 0,
+    "sources": [
+     [
+      "direct",
+      2,
+      0
+     ]
+    ]
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
   }
  ]
 }

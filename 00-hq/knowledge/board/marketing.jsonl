@@ -141,3 +141,4 @@
 {"at": "2026-12-29T07:21:33+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b4-tab-lifeboat-2026w52", "to": "hq", "note": "legal still found P0/P1 after a rewrite; needs a human"}
 {"at": "2026-12-29T08:52:49+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b8-2026w52-pack-r3-retry", "to": "legal", "note": "legal review again: the first review failed its own checks"}
 {"at": "2026-12-29T08:52:49+00:00", "team": "marketing", "kind": "handoff", "ref": "M-hq-book1-part107-launch-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}
+{"at": "2026-12-29T09:22:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-hq-site-2026w53-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}

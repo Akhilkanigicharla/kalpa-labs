@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T06:15:31.781925+00:00",
+ "at": "2026-12-29T06:45:32.243585+00:00",
  "funnel": {
   "found": 89,
   "ideas": 63,
@@ -1979,6 +1979,7 @@
   "reddit r/microsaas: HTTP 403",
   "reddit r/EntrepreneurRideAlong: HTTP 403",
   "reddit r/indiehackers: HTTP 403",
-  "reddit r/chrome_extensions: HTTP 403"
+  "reddit r/chrome_extensions: HTTP 403",
+  "arxiv: HTTP 429"
  ]
 }

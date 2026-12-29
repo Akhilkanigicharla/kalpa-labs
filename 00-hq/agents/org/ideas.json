@@ -5425,6 +5425,38 @@
    "rice": 0.0,
    "id": "IDEA0338",
    "at": "2026-12-28T22:23:44Z"
+  },
+  {
+   "title": "UX Writing & Content QA Service",
+   "kind": "service",
+   "why": "UX writer has a 44% success rate (4/9 good) and lowest star rating (3.0), indicating a quality gap in copy that likely hurts conversion for exam kits and apps. A dedicated QA service fixes this reliability issue.",
+   "by": "design-critic",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0339",
+   "at": "2026-12-29T00:31:53Z"
+  },
+  {
+   "title": "Chart & Data Visualization Module",
+   "kind": "api",
+   "why": "Chart specialist has 0/1 good tasks, showing a failure in data presentation. A reliable, pre-built charting API for exam analytics or app dashboards solves this reliability gap and adds a sellable component.",
+   "by": "design-critic",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0340",
+   "at": "2026-12-29T00:31:53Z"
   }
  ]
 }

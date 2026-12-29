@@ -2533,7 +2533,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-29T00:00:00Z",
   "source_task": "R-b5-post-20261229",
   "updated": "2026-12-29T00:23:40Z",
@@ -2546,7 +2546,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b5-post-20261229.md"
+  "output": "00-hq/knowledge/L-R-b5-post-20261229.md",
+  "reviewed": "2026-12-29T00:29:09Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261228",
@@ -2562,7 +2565,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-29T00:00:00Z",
   "source_task": "R-b5-post-20261228",
   "updated": "2026-12-29T00:25:41Z",
@@ -2575,7 +2578,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b5-post-20261228.md"
+  "output": "00-hq/knowledge/L-R-b5-post-20261228.md",
+  "reviewed": "2026-12-29T00:29:09Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-W-first-cs-incident-comms",

@@ -1,27 +1,21 @@
 {
  "calls": {
-  "GROQ_API_KEY|openai/gpt-oss-120b": 5,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 5,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 4
+  "GROQ_API_KEY|openai/gpt-oss-120b": 14,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 3
  },
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "google_date": "2026-12-28",
  "spent": [],
  "spent_models": {},
  "tokens": {
   "GROQ_API_KEY|openai/gpt-oss-120b": [
-   5430,
-   1185,
-   0
-  ],
-  "GROQ_API_KEY|openai/gpt-oss-20b": [
-   8307,
-   3313,
-   0
+   22040,
+   3898,
+   256
   ],
   "GROQ_API_KEY|qwen/qwen3.8-27b": [
-   3154,
-   142,
+   2414,
+   105,
    0
   ]
  }

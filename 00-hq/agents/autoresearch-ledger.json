@@ -2,62 +2,62 @@
  "version": 1,
  "credit": "Method: chrisworsey55/atlas-gic (MIT) autoresearch + Darwinian weights; Kalpa re-implementation.",
  "weights": {
-  "Ankush": 1.3400956406250004,
-  "Bhasha": 1.3400956406250004,
+  "Ankush": 1.4071004226562505,
+  "Bhasha": 1.4071004226562505,
   "BotBhai": 1.0,
-  "Chitra": 1.3400956406250004,
-  "Chitti": 0.7350918906249998,
+  "Chitra": 1.4071004226562505,
+  "Chitti": 0.6983372960937497,
   "Deals": 1.0,
   "Disha": 1.1576250000000001,
   "Doot": 1.0,
   "Echo": 1.0,
-  "Editor": 0.7350918906249998,
+  "Editor": 0.6983372960937497,
   "FinOps": 1.0,
   "Forge": 1.1025,
-  "Ganaka": 1.0,
+  "Ganaka": 0.95,
   "Ganit": 1.05,
-  "Goldfish": 0.7350918906249998,
+  "Goldfish": 0.6983372960937497,
   "Guard": 0.9025,
   "Guru": 1.0,
   "HQ": 1.0,
   "Janata": 1.2155062500000002,
   "Kalpa": 1.0,
   "Kavi": 0.8145062499999999,
-  "Kits": 0.7350918906249998,
-  "Ledger": 1.3400956406250004,
-  "Lens": 1.3400956406250004,
-  "Lifeboat": 0.7350918906249998,
-  "Linguist": 0.7350918906249998,
+  "Kits": 0.6983372960937497,
+  "Ledger": 1.4071004226562505,
+  "Lens": 1.4071004226562505,
+  "Lifeboat": 0.6983372960937497,
+  "Linguist": 0.6983372960937497,
   "Mantri": 1.0,
-  "Mudra": 0.7350918906249998,
-  "Natya": 1.2762815625000004,
-  "Niti": 0.9025,
+  "Mudra": 0.6983372960937497,
+  "Natya": 1.3400956406250004,
+  "Niti": 0.8573749999999999,
   "Nyaya": 1.0,
   "Oracle": 1.0,
   "Pixel": 1.0,
   "Prachar": 0.8573749999999999,
   "Pratidwandi": 1.0,
-  "Probe": 0.7737809374999999,
+  "Probe": 0.7350918906249998,
   "Quill": 1.0,
-  "Raksha": 0.7350918906249998,
-  "Reel": 0.7737809374999999,
-  "Rekha": 1.3400956406250004,
+  "Raksha": 0.6983372960937497,
+  "Reel": 0.7350918906249998,
+  "Rekha": 1.4071004226562505,
   "Research": 1.0,
   "Sahaya": 0.8573749999999999,
   "Satya": 1.0,
-  "Scout": 1.3400956406250004,
-  "Scribe": 0.7350918906249998,
-  "Setu": 1.3400956406250004,
+  "Scout": 1.4071004226562505,
+  "Scribe": 0.6983372960937497,
+  "Setu": 1.4071004226562505,
   "Spardha": 1.0,
-  "Sutra": 1.0,
-  "Sutradhar": 1.3400956406250004,
+  "Sutra": 1.05,
+  "Sutradhar": 1.4071004226562505,
   "Trading": 1.0,
   "Translator": 1.0,
-  "Vani": 1.3400956406250004,
-  "Vidhi": 1.1576250000000001,
+  "Vani": 1.4071004226562505,
+  "Vidhi": 1.2155062500000002,
   "Vigil": 1.0
  },
- "last_weight_day": "2026-12-28",
+ "last_weight_day": "2026-12-29",
  "overlays": {
   "Mantri": [
    "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case."
@@ -4474,7 +4474,7 @@
   {
    "id": "AR049",
    "agent": "Kavi",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Strictly use exact prices, links, and facts from the provided repo files only; mark any unverified claims or external details as UNVERIFIED without inventing URLs or data."
@@ -5170,7 +5170,12 @@
      true
     ]
    },
-   "started": "2026-12-28T14:38:48Z"
+   "started": "2026-12-28T14:38:48Z",
+   "decided": "2026-12-29T00:31:50Z",
+   "result": {
+    "rate": 0.5,
+    "n": 6
+   }
   },
   {
    "id": "AR050",
@@ -5437,7 +5442,7 @@
   {
    "id": "AR052",
    "agent": "Kalpa",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Mark any unverified repo claim as UNVERIFIED, ensure responses meet length minimums, rely only on provided files, and strictly follow build-mode constraints."
@@ -5721,7 +5726,12 @@
      false
     ]
    },
-   "started": "2026-12-28T16:26:21Z"
+   "started": "2026-12-28T16:26:21Z",
+   "decided": "2026-12-29T00:31:50Z",
+   "result": {
+    "rate": 0.2857142857142857,
+    "n": 7
+   }
   },
   {
    "id": "AR053",
@@ -6528,6 +6538,107 @@
     ]
    },
    "started": "2026-12-28T23:55:55Z"
+  },
+  {
+   "id": "AR059",
+   "agent": "Setu",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Only flag errors that are explicitly present in the source; do not add notes for non‑existent words or status changes."
+   },
+   "baseline": {
+    "rate": 0.9,
+    "n": 10,
+    "passes": 9
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-backcheck": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-backcheck": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-backcheck": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-backcheck": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-backcheck-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-backcheck-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-backcheck": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-backcheck": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-backcheck": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-backcheck-r3": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-29T00:31:50Z"
   }
  ],
  "log": [
@@ -7369,6 +7480,65 @@
    "agent": "Vani",
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.8,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-29T00:31:50Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.4071,
+    "Bhasha": 1.4071,
+    "Chitra": 1.4071,
+    "Chitti": 0.6983,
+    "Editor": 0.6983,
+    "Ganaka": 0.95,
+    "Goldfish": 0.6983,
+    "Kits": 0.6983,
+    "Ledger": 1.4071,
+    "Lens": 1.4071,
+    "Lifeboat": 0.6983,
+    "Linguist": 0.6983,
+    "Mudra": 0.6983,
+    "Natya": 1.3401,
+    "Niti": 0.8574,
+    "Probe": 0.7351,
+    "Raksha": 0.6983,
+    "Reel": 0.7351,
+    "Rekha": 1.4071,
+    "Scout": 1.4071,
+    "Scribe": 0.6983,
+    "Setu": 1.4071,
+    "Sutra": 1.05,
+    "Sutradhar": 1.4071,
+    "Vani": 1.4071,
+    "Vidhi": 1.2155
+   }
+  },
+  {
+   "at": "2026-12-29T00:31:50Z",
+   "event": "reverted",
+   "id": "AR049",
+   "agent": "Kavi",
+   "rate": 0.5,
+   "n": 6,
+   "baseline": 0.5
+  },
+  {
+   "at": "2026-12-29T00:31:50Z",
+   "event": "reverted",
+   "id": "AR052",
+   "agent": "Kalpa",
+   "rate": 0.286,
+   "n": 7,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-29T00:31:50Z",
+   "event": "started",
+   "id": "AR059",
+   "agent": "Setu",
+   "line": "Only flag errors that are explicitly present in the source; do not add notes for non‑existent words or status changes.",
+   "baseline_rate": 0.9,
    "baseline_n": 10
   }
  ],

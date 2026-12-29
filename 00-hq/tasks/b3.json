@@ -4046,8 +4046,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ap-dsc-sa Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ap-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ap-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 12 questions, lacks the required 15, and explanations are not detailed step‑by‑step as required.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/ap-dsc-sa.json",
    "03-kits/ACCEPTANCE.md",
@@ -4057,7 +4057,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T08:21:17Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-20b",
@@ -4068,7 +4068,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/B3-Q01.md"
+  "output": "00-hq/knowledge/B3-Q01.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q02",
@@ -4076,8 +4077,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ap-dsc-sgt Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ap-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ap-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The RTE Act teacher‑student ratio given (1:40) is inaccurate; the correct ratio is 1:30 for primary schools, so the explanation must be corrected.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/ap-dsc-sgt.json",
    "03-kits/ACCEPTANCE.md",
@@ -4087,7 +4088,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T09:20:47Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -4098,7 +4099,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q02.md"
+  "output": "00-hq/knowledge/B3-Q02.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q03",
@@ -4106,8 +4108,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ap-police-constable Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ap-police-constable (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ap-police-constable (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (truncated JSON, only 13 of 15 questions) and needs the missing questions and proper JSON closure.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/ap-police-constable.json",
    "03-kits/ACCEPTANCE.md",
@@ -4117,7 +4119,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T09:21:33Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -4127,7 +4129,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q03.md"
+  "output": "00-hq/knowledge/B3-Q03.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q04",
@@ -4135,8 +4138,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ap-tet Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ap-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ap-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 11 questions and total_questions is set to 15, so it’s incomplete and needs the remaining questions added.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/ap-tet.json",
    "03-kits/ACCEPTANCE.md",
@@ -4146,7 +4149,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T09:51:40Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "long",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -4156,7 +4159,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q04.md"
+  "output": "00-hq/knowledge/B3-Q04.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q05",
@@ -4164,8 +4168,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original appsc-group-1 Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for appsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for appsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (only 10 questions and JSON is cut off) and thus does not meet the requirement of 15 fully formed questions in the specified schema.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/appsc-group-1.json",
    "03-kits/ACCEPTANCE.md",
@@ -4175,7 +4179,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T09:54:31Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "long",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -4185,7 +4189,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q05.md"
+  "output": "00-hq/knowledge/B3-Q05.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q06",
@@ -4193,8 +4198,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original appsc-group-2 Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for appsc-group-2 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for appsc-group-2 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (only 13 questions, last one cut off) and needs verification/corrections before it can be accepted.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/appsc-group-2.json",
    "03-kits/ACCEPTANCE.md",
@@ -4204,7 +4209,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T10:50:36Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -4214,7 +4219,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q06.md"
+  "output": "00-hq/knowledge/B3-Q06.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q07",
@@ -4222,8 +4228,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ctet Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ctet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ctet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (only 12 questions, missing 3) and contains JSON syntax errors (e.g., stray “v” before options) that must be corrected.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/ctet.json",
    "03-kits/ACCEPTANCE.md",
@@ -4233,7 +4239,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T10:52:12Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -4243,7 +4249,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q07.md"
+  "output": "00-hq/knowledge/B3-Q07.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q08",
@@ -4251,8 +4258,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ibps-clerk Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ibps-clerk (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ibps-clerk (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The syllabus citations are too generic and may not match the required exact syllabus lines; they need to be specified precisely per the exam schema.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/ibps-clerk.json",
    "03-kits/ACCEPTANCE.md",
@@ -4262,7 +4269,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-28T12:23:15Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "long",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -4273,7 +4280,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q08.md"
+  "output": "00-hq/knowledge/B3-Q08.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q09",

@@ -986,8 +986,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
-  "details": "Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands. read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md proof: six ideas a designer can draw without asking checked by: design-critic target: marketing; product: Chart Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands. read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md proof: six ideas a designer can draw without asking checked by: design-critic target: marketing; product: Chart Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft omits the mandatory \"one number\" for each idea as specified in the task details.",
+  "status": "todo",
   "read": [
    "00-hq/marketing/launch/chart-story-facts.md",
    "00-hq/design/BRAND-WORDS.md"
@@ -996,7 +996,7 @@
   "role": "design-illustrator",
   "checker": "design-critic",
   "proof": "six ideas a designer can draw without asking",
-  "updated": "2026-12-28T01:52:08Z",
+  "updated": "2026-12-29T00:29:09Z",
   "kind": "mkt_image",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
@@ -1006,7 +1006,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-design-illustrator.md"
+  "output": "00-hq/knowledge/W-first-design-illustrator.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-eng-backend",

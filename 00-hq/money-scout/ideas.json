@@ -2932,7 +2932,7 @@
    "world": "b2",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-28T18:15:33.561793+00:00"
+   "researched": "2026-12-29T18:15:35.979260+00:00"
   },
   "MS0062": {
    "id": "MS0062",
@@ -3308,6 +3308,50 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0071": {
+   "id": "MS0071",
+   "concept": "Chat-driven video editor",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/paullovelace/clueso-lets-you-edit-video-by-chatting-pricing-export-limits-and-when-fliki-is-cheaper-5a96",
+     "title": "Clueso Lets You Edit Video by Chatting: Pricing, Export Limits, and When Fliki Is Cheaper",
+     "text": "Clueso Lets You Edit Video by Chatting: Pricing, Export Limits, and When Fliki Is Cheaper Clueso launched on Product Hunt on December 17, 2026 with the simplest pitch in video tools right...",
+     "signals": {
+      "upvotes": 8,
+      "comments": 14
+     },
+     "licence": "n/a",
+     "at": "2026-12-17T17:42:06Z",
+     "ok": true,
+     "concept": "Chat-driven video editor",
+     "who_pays": "Content creators and marketers",
+     "how_earns": "Subscription tiers and export fees",
+     "kalpa_angle": "Provide a free basic editor using open‑source video tools and free LLMs, then sell premium AI models, higher export limits, and advanced templates",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Content creators and marketers",
+   "how_earns": "Subscription tiers and export fees",
+   "kalpa_angle": "Provide a free basic editor using open‑source video tools and free LLMs, then sell premium AI models, higher export limits, and advanced templates",
+   "stage": "new",
+   "found": "2026-12-29T18:15:35.979260+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.056,
+    "revenue": 0.5,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 42.2,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3407,7 +3451,8 @@
   "http://arxiv.org/abs/2612.40937v2",
   "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1",
   "http://arxiv.org/abs/2612.45258v1",
-  "https://dev.to/inkandchoice/we-handed-our-mobile-games-entire-marketing-to-an-ai-agent-three-weeks-of-honest-numbers-57jb"
+  "https://dev.to/inkandchoice/we-handed-our-mobile-games-entire-marketing-to-an-ai-agent-three-weeks-of-honest-numbers-57jb",
+  "https://dev.to/paullovelace/clueso-lets-you-edit-video-by-chatting-pricing-export-limits-and-when-fliki-is-cheaper-5a96"
  ],
  "stats": {
   "github": {
@@ -3421,7 +3466,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 21,
+   "finds": 22,
    "planned": 0,
    "wins": 0
   },
@@ -3442,5 +3487,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 70
+ "next_id": 71
 }

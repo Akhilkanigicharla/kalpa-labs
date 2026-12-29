@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T17:45:31.171989+00:00",
+ "at": "2026-12-29T18:15:35.979260+00:00",
  "funnel": {
-  "found": 97,
-  "ideas": 70,
-  "new": 55,
+  "found": 98,
+  "ideas": 71,
+  "new": 56,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1167,6 +1167,36 @@
    ]
   },
   {
+   "id": "MS0071",
+   "concept": "Chat-driven video editor",
+   "world": "hq",
+   "score": 42.2,
+   "features": {
+    "demand": 0.056,
+    "revenue": 0.5,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Content creators and marketers",
+   "how_earns": "Subscription tiers and export fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/paullovelace/clueso-lets-you-edit-video-by-chatting-pricing-export-limits-and-when-fliki-is-cheaper-5a96",
+     "title": "Clueso Lets You Edit Video by Chatting: Pricing, Export Limits, and When Fliki Is Cheaper",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0029",
    "concept": "Startup Email Provider Insights",
    "world": "hq",
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0034",
-   "concept": "Zero‑Dependency Offline Tools",
-   "world": "hq",
-   "score": 28.6,
-   "features": {
-    "demand": 0.012,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Developers and users",
-   "how_earns": "One‑time purchase or donations",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "devto",
-     "url": "https://dev.to/cmsmaster_tools/why-i-build-tiny-zero-dependency-offline-html-tools-instead-of-monthly-saas-4pc8",
-     "title": "Why I Build Tiny Zero-Dependency Offline HTML Tools Instead of Monthly SaaS",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1939,7 +1939,7 @@
   {
    "name": "devto",
    "budget": 11,
-   "finds": 21,
+   "finds": 22,
    "planned": 0,
    "wins": 0
   },

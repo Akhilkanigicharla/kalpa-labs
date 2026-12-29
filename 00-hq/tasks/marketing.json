@@ -8891,7 +8891,7 @@
   "kind": "mkt_research",
   "title": "Audience notes: M-hq-book1-part107-launch",
   "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Mughal Empire; विधान परिषद; National Payments Corporation of India; కె. ఎస్. చిత్ర; తెలంగాణ.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-29T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "audience",
@@ -8908,8 +8908,16 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-29T07:52:11Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-29T08:24:10Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-audience.md"
  },
  {
   "id": "M-tips-b8-2026w52-pack-r3",
@@ -8955,6 +8963,13 @@
    "00-hq/README.md",
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "updated": "2026-12-29T08:25:05Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Readers:\n1. Global buyer looking for small AI tools · source: 00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md \"buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world')\"\n2. Heavy-tab Chrome user · source: 00-hq/marketing/gtm/README.md \"Heavy-tab Chrome users worldwide\"\n\nPains:\n- Group 1:\n  - Finding small AI apps that do one job well · source: 00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md \"Small AI tools and apps that do one job well\"\n  - Needing tools accessible globally without region-locked framing · source: 00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md \"buyers anywhere in the world\"\n  - Looking for accessible exam study trackers · source: 00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md \"free exam study trackers\"\n- Group 2:\n  - Managing excessive browser tabs · source: 00-hq/marketing/gtm/README.md \"Heavy-tab Chrome users worldwide\"\n  - Dealing with poorly rated existing tab managers · source: 00-hq/marketing/gtm/README.md \"rated only 3.3–3.8★\"\n  - Keeping browser sessions organized and lightweight · source: 00-hq/marketing/gtm/README.md \"Tab Lifeboat\"\n\nQuestions they ask:\n- Group 1:\n  - Where can I find small AI tools that focus on a single job? · source: 00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md \"Small AI tools and apps that do one job well\"\n  - Can I access these tools from outside India? · source: 00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md \"buyers anywhere in the world\"\n  - Are the exam study trackers free to use? · source: 00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md \"free exam study trackers\"\n- Group 2:\n  - How can I manage heavy browser tabs efficiently? · source: 00-hq/marketing/gtm/README.md \"Heavy-tab Chrome users worldwide\"\n  - Where can I find a reliable tab manager? · source: 00-hq/marketing/gtm/README.md \"Tab Lifeboat\"\n  - Is there a better alternative to current tab extensions? · source: 00-hq/marketing/gtm/README.md \"OneTab 2M users\"\n\nLanguages: Plain English for global buyers, with extra Telugu and Hindi posts as optional additions · source: 00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md \"plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\"\n\nTrend fit: Mughal Empire (campaign card trend idea, not a fact); fits a helpful study tip for aspirants preparing for UPSC CSE 2027 using the free exam study trackers.",
+   "gemini-3.5-flash-lite"
   ]
  },
  {

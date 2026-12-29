@@ -1419,25 +1419,23 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-29T00:00:00Z",
   "recurring": "desk-technicals",
-  "updated": "2026-12-29T01:25:18Z",
+  "updated": "2026-12-29T01:51:53Z",
   "kind": "reasoning",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
+   "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Remove the opening line “We need to fetch missing part of SHRIRAMFIN line.” (unfinished internal note; not part of the research brief)",
-  "draft_prev": "We need to fetch missing part of SHRIRAMFIN line.\n**Research Desk: Trend Facts for 5 Paper Names**  \nSource: `07‑trading/research/desk/latest.md` (A486), dated 2026‑12‑28.\n\n---\n\n### BAJAJFINSV  \n- **Trend:** price 1825.0 **below** the **falling** 200‑day average 1825.05; ‑3.2 % 1‑month, ‑1.2 % 3‑month, ‑13.3 % from the 1‑year high.  \n- **News (last 7 days):** none 【https://finance.yahoo.com/quote/BAJAJFINSV.NS】.\n\n### HINDALCO  \n- **Trend:** price 918.0 **below** the **falling** 200‑day average 975.31; +0.3 % 1‑month, ‑8.6 % 3‑month, ‑19.7 % from the 1‑year high.  \n- **News (last 7 days):**  \n  1. “Closure of Trading Window SUB…” – NSE filing 【https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1230_WebXMLFile_20261222_173206076.xml】  \n  2. “Board Meeting to be held on 1…” – NSE filing 【https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1230_WebXMLFile_20261222_173126404.xml】  \n  3. “Trading Window closure” – NSE filing 【https://nsearchives.nseindia.in/corporate/HINDALCOIND_22122026172943_BM_Intimation_Dec26_final_signed.pdf】  \n\n### INDUSINDBK  \n- **Trend:** price 1010.0 **above** the **rising** 200‑day average 927.61; +4.5 % 1‑month, +5.3 % 3‑month, ‑5.5 % from the 1‑year high.  \n- **News (last 7 days):**  \n  1. “Board Meeting to be held on 23‑Jan‑…” – NSE filing 【https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1656_WebXMLFile_20261222_164433236.xml】  \n  2. “Board Meeting Intimation Meeting Date: 23‑Jan‑2027” – NSE filing 【https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_1656_WebXMLFile_20261222_164433236.xml】  \n  3. “Financial Results Meeting Date: 23‑Jan‑2027” – NSE filing 【https://nsearchives.nseindia.com/corporate/INDUSINDBK3_22122026164154_Final.pdf】  \n\n### SHRIRAMFIN  \n- **Trend:** price 862.0 **below** the **falling** 200‑day average 975.3; ‑10.4 % 1‑month, **UNVERIFIED** 3‑month change, **UNVERIFIED** distance from 1‑year high.  \n- **News (last 7 days):** “Allotment of Securities” – NSE filing 【https://nsearchives.nseindia.in/content/debt/WDM/Mathew_28122026155911_BSENSE28122026.pdf】  \n\n### GOLDBEES  \n- **Trend:** price 102.11 **below** the **falling** 200‑day average 120.35; ‑0.9 % 1‑month, ‑18.7 % 3‑month, ‑30.3 % from the 1‑year high.  \n- **News (last 7 days):** none 【https://finance.yahoo.com/quote/GOLDBEES.NS】.\n\n---\n\n### List Summary  \n**1 out of 5** names (INDUSINDBK) is **above a rising** 200‑day average.\n\n### Tested Base Rate  \nStocks above a rising 200‑day average earned **+3.4 % per 3 months** after costs, **+0.55 %** over the index (A485, Nifty 100, 2011‑2026). **This is past data, not a forecast.**\n\n*Paper research for Akhil's own use, not advice.*",
-  "best_rank": 19
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261229.md"
  }
 ]

@@ -884,7 +884,20 @@
   "created": "2026-12-30T00:00:00Z",
   "recurring": "rules-watch",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-29T23:54:25Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T00:20:41Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "role": "sec-appsec",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n* Draft is empty; no specs listed.\n* Task asks for unchecked/older than 6 months; no analysis provided.\n* Missing required columns: `rules_checked_on`, `status` (checked/unchecked/stale).\n* No verdict (go/kill/hold/recycle) as required by Gatekeeper Board.\n* No severity or fix for any finding.",
+  "draft_prev": "| ID | Country | Document | Verify URL | Verify Also | Size (mm) | Head % | Background | Upload Limits |\n|----|---------|----------|-----------|-------------|-----------|--------|------------|----------------|",
+  "best_rank": 8
  }
 ]

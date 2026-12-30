@@ -6881,6 +6881,22 @@
    "rice": 0.0,
    "id": "IDEA0429",
    "at": "2026-12-30T10:27:48Z"
+  },
+  {
+   "title": "AI-Powered Exam Content Generation App",
+   "kind": "app",
+   "why": "The 'Video producer' (4.5 stars, 22/23 good) and 'Voice and narration' (4.5 stars, 23/23 good) roles are highly successful, indicating strong demand for multimedia exam prep. An app that leverages these high-performing assets to generate personalized video lessons and audio summaries for students would capitalize on the proven quality of these specific content types, differentiating Kalpa from text-only competitors.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 8.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0430",
+   "at": "2026-12-30T10:54:23Z"
   }
  ]
 }

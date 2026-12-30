@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-30T20:56:11Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-30T21:29:35Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ _Updated 2026-12-30T20:56:11Z. Stars from reviewer scores, real outcomes and Sir
 | 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 49 (33) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 58 (34) | keep |
 | 13 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
-| 14 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 32 (18) | keep |
+| 14 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 33 (19) | keep |
 | 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 93 (45) | keep |
 | 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
 | 17 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 44 (21) | keep |

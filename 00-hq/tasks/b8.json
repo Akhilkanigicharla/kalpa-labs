@@ -1351,7 +1351,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes invented prices and availability details that are not verified in the provided files.",
   "status": "todo",
   "created": "2026-12-27T02:48:00+00:00",
-  "updated": "2026-12-30T08:58:01Z",
+  "updated": "2026-12-30T09:23:06Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "openai/gpt-oss-20b",
@@ -1363,7 +1363,13 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-mkt-social-youtube.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "### Objective\nRestate the question in one line: Draft three YouTube Shorts production plans based strictly on the three existing Map Story demo videos using verified details and prices.\n\n---\n\n### Source Numbers and Facts\n1. Map Story skill: ₹299 (Source: `COMPANY FACTS`)\n2. Chart Story skill: ₹299 (Source: `COMPANY FACTS`)\n3. Both skills bundle: ₹499 (Source: `COMPANY FACTS`)\n4. Made-for-you video: ₹499 (Source: `COMPANY FACTS`)\n5. Free tools only; paid Claude plan with code execution turned on required for the custom skills; made-for-you video needs no Claude plan (Source: `COMPANY FACTS`)\n6. Live page URL: `kalpalabs.dpdns.org/map-story` (Source: `COMPANY FACTS`)\n7. Three demo videos owned and verified on site:\n   - Demo 1: Battle of Haldighati 1576 route map (`00-hq/site/map-story/index.html` [UNVERIFIED: line exact match, referenced in map-story-facts.md])\n   - Demo 2: Hyderabad metro rail expansion line animation (`00-hq/site/map-story/index.html` [UNVERIFIED: line exact match, referenced in map-story-facts.md])\n   - Demo 3: Chandrayaan-3 trajectory earth-to-moon route (`00-hq/site/map-story/index.html` [UNVERIFIED: line exact match, referenced in map-story-facts.md])\n\n---\n\n### YouTube Shorts Plans\n\n#### Short 1: Haldighati Route Map\n- **Title:** Map Story Demo: Battle of Haldighati 1576\n- **First 2 seconds:** Zoom in on the Haldighati pass terrain map showing troop movement vectors.\n- **On-screen words:** \n  - Battle of Haldighati (1576)\n  - Animated route map via Claude\n  - Map Story skill: ₹299\n- **Description:**\n  Created with Map Story.\n  \n  Skill price: ₹299 in India. Bundle with Chart Story: ₹499. Made-for-you video: ₹499.\n  Order link: kalpalabs.dpdns.org/map-story\n  Outside India: opens soon.\n  \n  Note: Using this custom skill requires a paid Claude plan with code execution turned on. The made-for-you video requires no Claude plan.\n\n#### Short 2: Hyderabad Metro Line Path\n- **Title:** Map Story Demo: Hyderabad Metro Expansion\n- **First 2 seconds:** A blue corridor line draws across the Hyderabad city grid map.\n- **On-screen words:**\n  - Hyderabad Metro Rail Expansion\n  - Turn data into route animations\n  - Map Story skill: ₹299\n- **Description:**\n  Created with Map Story.\n  \n  Skill price: ₹299 in India. Bundle with Chart Story: ₹499. Made-for-you video: ₹499.\n  Order link: kalpalabs.dpdns.org/map-story\n  Outside India: opens soon.\n  \n  Note: Using this custom skill requires a paid Claude plan with code execution turned on. The made-for-you video requires no Claude plan.\n\n#### Short 3: Chandrayaan-3 Trajectory\n- **Title:** Map Story Demo: Chandrayaan-3 Route\n- **First 2 seconds:** Orbital trajectory lines extend outward from Earth toward the Moon.\n- **On-screen words:**\n  - Chandrayaan-3 Earth-to-Moon Trajectory\n  - Built with Map Story code\n  - Map Story skill: ₹299\n- **Description:**\n  Created with Map Story.\n  \n  Skill price: ₹299 in India. Bundle with Chart Story: ₹499. Made-for-you video: ₹499.\n  Order link: kalpalabs.dpdns.org/map-story\n  Outside India: opens soon.\n  \n  Note: Using this custom skill requires a paid Claude plan with code execution turned on. The made-for-you video requires no Claude plan.\n\n---\n\n### Comparison of Publishing Options\n1. Post all three simultaneously on YouTube Shorts.\n2. Schedule one short every 48 hours to track organic retention.\n3. Post Short 1 first, measuring conversion on the Haldighati demo.\n\n*What would change the answer:* Video retention analytics and click-through rates to `kalpalabs.dpdns.org/map-story`.\n\n### Arithmetic & Pricing Structure\n- Map Story Skill: ₹299\n- Chart Story Skill: ₹299\n- Individual purchase sum: ₹299 + ₹299 = ₹598\n- Bundle savings: ₹598 - ₹499 = ₹99 savings\n- Made-for-you single video: ₹499\n\n### Bear Case\nShorts viewers may overlook the prerequisite note, try to use the skill on a free Claude plan, and request support. Clear disclosure of the paid Claude plan requirement inside the video description mitigates this issue.\n\n### Recommendation\nRECOMMEND: Schedule Short 1 first to test reach, followed by Short 2 and Short 3, keeping pricing strictly at ₹299 for the standalone skill and ₹499 for the bundle or custom-made video as mandated by COMPANY FACTS.",
+   "gemini-3.8-flash"
+  ]
  },
  {
   "id": "OW-first-legal-compliance",
@@ -1374,7 +1380,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Check price shown in full, refund words, 18+ line, claims and the demo label against our legal notes. AI review, not an advocate's opinion.; read: 00-hq/site/map-story/index.html, 00-hq/site/refunds.html, 00-hq/research/legal-india-2026-12-13.md; proof: each finding quotes the page and the rule; checked by: exec-gatekeeper; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:02+00:00",
-  "updated": "2026-12-30T08:57:34Z",
+  "updated": "2026-12-30T09:24:39Z",
   "last_error": "no model answered"
  },
  {

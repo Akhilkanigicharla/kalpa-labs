@@ -1,1 +1,1 @@
-Read 4 papers, 2 Hugging Face pages; 8 new rules from them, 1507 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 6 papers, 4 Hugging Face pages, 3 books; 13 new rules from them, 3012 rules tested in all, 0 reached the unseen years, 0 passed.

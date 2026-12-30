@@ -3563,8 +3563,13 @@
   "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
   "status": "todo",
   "created": "2026-12-27T02:48:21+00:00",
-  "updated": "2026-12-30T17:51:35Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T18:23:25Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "**Ready for sale (India)**\n\nProduct: Made-for-you video\nPay today: Yes\nStuck: None\nChange: None\nFile: COMPANY FACTS\n\nProduct: Map Story skill\nPay today: Yes\nStuck: Paid Claude plan required\nChange: User buys Claude plan\nFile: COMPANY FACTS\n\nProduct: Chart Story skill\nPay today: Yes\nStuck: Paid Claude plan required\nChange: User buys Claude plan\nFile: COMPANY FACTS\n\nProduct: Both skills bundle\nPay today: Yes\nStuck: Paid Claude plan required\nChange: User buys Claude plan\nFile: COMPANY FACTS\n\nProduct: BotBhai\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\n**Opens soon (Group 1)**\n\nProduct: Exam kits\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\nProduct: Tab Lifeboat Pro\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\nProduct: Agent template\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\nProduct: Kalpa Photo Studio\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\nProduct: Telugu naming kit\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\n**Opens soon (Group 2)**\n\nProduct: Bhasha Kids family pack\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\nProduct: Kalpa QR shop stand\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\nProduct: Kalpa QR Pro\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS\n\nProduct: SearchMyAIChats Pro\nPay today: No\nStuck: Payment keys and legal pages not live\nChange: Akhil activates pages\nFile: COMPANY FACTS",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-first-rnd-revenue-modeller",
@@ -3574,7 +3579,9 @@
   "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
   "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:25+00:00"
+  "created": "2026-12-27T02:48:25+00:00",
+  "updated": "2026-12-30T18:26:11Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-sales-deal-desk",

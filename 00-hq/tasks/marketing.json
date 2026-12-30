@@ -9491,7 +9491,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-b3-tracker-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): Free exam study tracker - A free offline study tracker for 28 Indian state and central exams (UPSC, SSC, TGPSC, GATE, Banking, RRB) in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "carousel",
@@ -9508,8 +9508,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-30T05:51:53Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T06:23:36Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-carousel-r3.md"
  },
  {
   "id": "M-b3-tracker-2026w52-reel-r3",
@@ -9536,7 +9544,21 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-30T06:25:23Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "content-video",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Add a “Verified/Unverified” tag next to each claim in the script.  \n- Include three distinct source references (e.g., the two repo files and the live site check).  \n- Ensure the caption lists the same three sources and uses the required 16‑word first line format.  \n- Remove any implicit or explicit mention of pricing or sales.  \n- Verify that the script follows the 5‑step caption rule and that each step is ≤18 words.",
+  "draft_prev": "1. SCENE 1 (0-3s): SAY: Need a study plan that actually fits your exam date? | SHOW: On-screen text: \"Plan fits your exam date\" 03-kits/tracker-app/screens/today-dark.png\n2. SCENE 2 (3-12s): SAY: Open the Free exam study tracker for Telugu state and central exams without signing up. | SHOW: On-screen text: \"Free, no sign-up needed\" 03-kits/tracker-app/screens/today-dark.png\n3. SCENE 3 (12-22s): SAY: Pick your exam, language, and exam date to get daily topics with the last 14 days free. | SHOW: On-screen text: \"Last 14 days kept free\" 03-kits/tracker-app/screens/today-dark.png\n4. SCENE 4 (22-32s): SAY: Check off today's topics to build your streak and keep your progress offline. | SHOW: On-screen text: \"Tick topics, build streak\" 03-kits/tracker-app/screens/today-dark.png\n5. SCENE 5 (32-40s): SAY: Start your free study plan today at kalpalabs.dpdns.org/kits/app/. | SHOW: On-screen text: \"Start free tracker today\" 03-kits/tracker-app/screens/today-dark.png\n\nCAPTION: Do you need a plan that fits your exam date?\n1. Open the Free exam study tracker for Telugu state and central exams without signing up.\n2. Pick your exam, language, and exam date to get daily topics with the last 14 days free.\n3. Check off today's topics to build your streak.\nhttps://kalpalabs.dpdns.org/kits/app/",
+  "best_rank": 15
  },
  {
   "id": "M-b3-tracker-2026w52-image-r3",

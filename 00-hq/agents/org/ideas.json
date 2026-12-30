@@ -6897,6 +6897,38 @@
    "rice": 0.0,
    "id": "IDEA0430",
    "at": "2026-12-30T10:54:23Z"
+  },
+  {
+   "title": "Launch 'Exam Subject Expert' API for Automated Syllabus Verification",
+   "kind": "api",
+   "why": "The 'Exam subject expert' role has the highest volume (114 tasks) but a mediocre success rate (62 good, 3.5 stars), while the 'Syllabus verifier' role has a low success rate (26/58 good, 3.0 stars). This indicates a high demand for exam content but inconsistent quality in manual verification. By building an API that automates the verification of exam questions against syllabi using the successful patterns from the 62 'good' tasks, Kalpa can offer a reliable, sellable product to ed-tech platforms",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0431",
+   "at": "2026-12-30T11:23:54Z"
+  },
+  {
+   "title": "Fix 'Question Bank Author' Workflow to Reduce Churn",
+   "kind": "process",
+   "why": "The 'Question bank author' role has a critically low success rate (2/20 good, 3.0 stars). This suggests that the current process for generating question banks is unreliable, leading to lost sales or refunds. Implementing a strict validation layer (using the 'Syllabus verifier' logic) before delivering question banks would stop lost sales and improve the reliability of this specific offer, turning a weak point into a stable revenue stream.",
+   "by": "content-fact-checker",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0432",
+   "at": "2026-12-30T11:23:54Z"
   }
  ]
 }

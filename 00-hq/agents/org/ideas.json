@@ -7185,6 +7185,38 @@
    "rice": 0.0,
    "id": "IDEA0448",
    "at": "2026-12-30T17:24:36Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' API for Verified Syllabus & Question Banks",
+   "kind": "api",
+   "why": "Current data shows high volume but low quality in 'Exam subject expert' (54% good) and 'Syllabus verifier' (45% good), indicating a reliability gap. A paid API that guarantees verified content (using the high-performing 'Fact checker' and 'Voice' workflows as internal QA) solves the trust issue for B2B clients and monetizes the existing high-volume task pipeline.",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0449",
+   "at": "2026-12-30T17:55:40Z"
+  },
+  {
+   "title": "Automated Multilingual Exam Kit Generator App",
+   "kind": "app",
+   "why": "Leverage the top-performing 'Translator (Telugu and Hindi)' (93% good) and 'Voice and narration' (100% good) workflows to create a consumer app that generates localized, audio-enabled exam kits. This capitalizes on the highest reliability metrics in the dataset to offer a premium, low-churn product in the Indian market.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0450",
+   "at": "2026-12-30T17:55:40Z"
   }
  ]
 }

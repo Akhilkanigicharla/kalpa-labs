@@ -1324,23 +1324,20 @@
   "owner": "Kalpa",
   "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
   "details": "From the open-work list (the brain handed it out). Steps: From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN.; read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md; proof: every place carries its rule from the file; checked by: mkt-gate; target: reach; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:47:56+00:00",
-  "updated": "2026-12-30T07:53:12Z",
+  "updated": "2026-12-30T08:23:56Z",
   "kind": "copy",
-  "model": "gemma-4-31b-it",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 2,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:  \n- Add a brief posting method for each listed community (e.g., “post a link with a short description” or “share a video in a dedicated thread”).  \n- Remove the “Non‑Selling Drafts” section, as the task only asks for communities and how to post.  \n- Keep the answer concise, plain English, and ensure no mention of prices or sales.",
-  "draft_prev": "These are the Reddit communities where showing a map video is allowed, based on `00-hq/marketing/launch/places-to-post.md`.\n\n**Allowed Communities**\n* r/sideproject: \"Show and tell your project. Be open about it being yours.\"\n* r/indiehackers: \"Share your journey, builds, and milestones.\"\n* r/ClaudeAI: \"Discussing Claude and its capabilities. Sharing prompts/skills is encouraged.\"\n* r/maps: \"Maps and map-related content. No blatant advertising.\"\n* r/dataisbeautiful: \"Strictly for data visualization. No self-promotion unless it's a high-quality visualization and you engage with the community.\"\n\n**Posting Method**\nUNKNOWN (The file does not specify the exact posting method).\n\n**Non-Selling Drafts**\n\n1. For r/ClaudeAI\n\"I found a way to make animated map videos using Claude's code execution. It is a simple way to visualize geographic data without a full GIS setup. Happy to discuss the logic if anyone is experimenting with similar skills.\"\n\n2. For r/sideproject\n\"I just finished a tool that turns data into map stories. It took some time to get the animations right in Claude, but it is finally working. Posting the result here to see if this is useful for other makers.\"",
-  "best_rank": 16,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/OW-first-mkt-social-reddit.md"
  },
  {
   "id": "OW-first-mkt-social-youtube",
@@ -1350,7 +1347,9 @@
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
   "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:00+00:00"
+  "created": "2026-12-27T02:48:00+00:00",
+  "updated": "2026-12-30T08:29:05Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-legal-compliance",

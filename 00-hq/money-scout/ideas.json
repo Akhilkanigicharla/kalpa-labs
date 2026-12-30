@@ -3352,6 +3352,50 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0072": {
+   "id": "MS0072",
+   "concept": "AI audit log tool",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
+     "title": "Over 400 comments fixed my AI audit record",
+     "text": "Over 400 comments fixed my AI audit record Six months after an AI system makes a decision, someone will ask you to explain it. It might be a...",
+     "signals": {
+      "upvotes": 81,
+      "comments": 82
+     },
+     "licence": "n/a",
+     "at": "2026-12-27T22:23:34Z",
+     "ok": true,
+     "concept": "AI audit log tool",
+     "who_pays": "AI product companies and regulated firms",
+     "how_earns": "subscription tiers or enterprise licensing",
+     "kalpa_angle": "provide a free logging extension and basic explanation API, charge for advanced compliance reports, retention, and integrations",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "AI product companies and regulated firms",
+   "how_earns": "subscription tiers or enterprise licensing",
+   "kalpa_angle": "provide a free logging extension and basic explanation API, charge for advanced compliance reports, retention, and integrations",
+   "stage": "new",
+   "found": "2026-12-30T01:45:34.366425+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.328,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 41.5,
+   "world": "b6",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3452,7 +3496,8 @@
   "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1",
   "http://arxiv.org/abs/2612.45258v1",
   "https://dev.to/inkandchoice/we-handed-our-mobile-games-entire-marketing-to-an-ai-agent-three-weeks-of-honest-numbers-57jb",
-  "https://dev.to/paullovelace/clueso-lets-you-edit-video-by-chatting-pricing-export-limits-and-when-fliki-is-cheaper-5a96"
+  "https://dev.to/paullovelace/clueso-lets-you-edit-video-by-chatting-pricing-export-limits-and-when-fliki-is-cheaper-5a96",
+  "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7"
  ],
  "stats": {
   "github": {
@@ -3466,7 +3511,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 22,
+   "finds": 23,
    "planned": 0,
    "wins": 0
   },
@@ -3487,5 +3532,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 71
+ "next_id": 72
 }

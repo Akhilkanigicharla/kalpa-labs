@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T01:15:31.282466+00:00",
+ "at": "2026-12-30T01:45:34.366425+00:00",
  "funnel": {
-  "found": 98,
-  "ideas": 71,
-  "new": 56,
+  "found": 99,
+  "ideas": 72,
+  "new": 57,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1257,6 +1257,36 @@
    ]
   },
   {
+   "id": "MS0072",
+   "concept": "AI audit log tool",
+   "world": "b6",
+   "score": 41.5,
+   "features": {
+    "demand": 0.328,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "AI product companies and regulated firms",
+   "how_earns": "subscription tiers or enterprise licensing",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
+     "title": "Over 400 comments fixed my AI audit record",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0032",
    "concept": "Free Tools Marketplace",
    "world": "b2",
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0069",
-   "concept": "Grammar checker SaaS",
-   "world": "hq",
-   "score": 28.9,
-   "features": {
-    "demand": 0.024,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Non‑native English writers, students, professionals",
-   "how_earns": "Subscription tiers, premium features, API usage fees",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "devto",
-     "url": "https://dev.to/longlyabs/my-site-has-been-live-for-5-months-zero-registered-users-m1",
-     "title": "My site has been live for 5 months. Zero registered users.",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1939,7 +1939,7 @@
   {
    "name": "devto",
    "budget": 11,
-   "finds": 22,
+   "finds": 23,
    "planned": 0,
    "wins": 0
   },

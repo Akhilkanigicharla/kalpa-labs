@@ -9824,7 +9824,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-hq-site-2026w53",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. You do not need a complex app for every small task.\n2. Study trackers do not have to be expensive or complicated.\n3. Three ways to organize your browser tabs more efficiently.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "copy",
@@ -9841,13 +9841,16 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-30T11:22:21Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "POST 1 | channels: telegram\nYou do not need a complex app for every small task.\n1. Pick one task you want to finish today.\n2. Open a small AI tool built for that single job.\n3. Finish the work without learning a heavy software suite.\nKalpa Labs builds small AI tools and apps that do one job well, for buyers anywhere in the world.\nhttps://kalpalabs.dpdns.org/\n\nPOST 2 | channels: telegram\nStudy trackers do not have to be expensive or complicated.\n1. Write down the exam topics you need to cover.\n2. Group them into small daily goals you can finish.\n3. Check off each topic as you study it.\nKalpa Labs offers free exam study trackers for buyers anywhere in the world.\nhttps://kalpalabs.dpdns.org/\n\nPOST 3 | channels: telegram\nThree ways to organize your browser tabs more efficiently.\n1. Close tabs you have not read in days.\n2. Group related tabs by the project you are working on.\n3. Use Tab Lifeboat when you need a focused tool for the job.\nKalpa Labs builds small AI tools and apps that do one job well.\nhttps://kalpalabs.dpdns.org/",
-   "gemini-4-hydrogen"
-  ]
+  "updated": "2026-12-30T11:52:44Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-copy.md"
  },
  {
   "id": "M-b3-tracker-2026w52-backcheck-r3",
@@ -9873,7 +9876,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-telugu-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-hindi-r3.md"
   ],
-  "updated": "2026-12-30T11:23:22Z",
+  "updated": "2026-12-30T11:53:32Z",
   "last_error": "no model answered"
  },
  {

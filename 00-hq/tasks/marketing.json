@@ -9751,7 +9751,7 @@
   "kind": "mkt_research",
   "title": "Competitor notes: M-b8-map-story-2026w53",
   "details": "Follow your SOP. Compare only what our own research files say about other options; no web search.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "competitor",
@@ -9766,7 +9766,17 @@
    "00-hq/marketing/launch/map-story-facts.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-audience.md",
    "00-hq/marketing/gtm/README.md"
-  ]
+  ],
+  "updated": "2026-12-30T09:23:50Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-competitor.md"
  },
  {
   "id": "M-hq-book1-part107-launch-copy",
@@ -9793,7 +9803,9 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-30T09:27:48Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-site-2026w53-copy",

@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-26T19:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-26T21:53 | marketing | handoff | M-b3-tracker-2026w52-copy-r2 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-27T09:26 | marketing | handoff | M-b4-tab-lifeboat-2026w52-copy-r3 | Kavi | legal findings back to Kavi |
 | 2026-12-28T21:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-seo | Sutra | Kavi -> Sutra |
 | 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-outreach | Doot | Kavi -> Doot |
 | 2026-12-30T14:21 | marketing | request | M-b3-tracker-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-30T15:51 | marketing | handoff | M-b8-map-story-2026w53-proof | Scout | Sutradhar -> Scout |

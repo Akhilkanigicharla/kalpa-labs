@@ -6929,6 +6929,38 @@
    "rice": 0.0,
    "id": "IDEA0432",
    "at": "2026-12-30T11:23:54Z"
+  },
+  {
+   "title": "Premium Video & Voice‑over API for e‑learning platforms",
+   "kind": "api",
+   "why": "Video producer/editor (22/23 good, 4.5★) and Voice & narration (23/23 good, 4.5★) show exceptionally high quality, indicating a ready‑made, sellable service that can be packaged as an API for schools, tutoring apps, and corporate training providers.",
+   "by": "content-fact-checker",
+   "reach": 286.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0433",
+   "at": "2026-12-30T12:25:32Z"
+  },
+  {
+   "title": "Enhanced QA process for Syllabus Verification & Question‑Bank Authoring",
+   "kind": "process",
+   "why": "Syllabus verifier (26/58 good, 3.0★) and Question bank author (3/21 good, 3.0★) have low success rates, risking lost sales and credibility. Introducing a double‑review workflow and automated consistency checks will raise reliability and reduce customer churn.",
+   "by": "content-fact-checker",
+   "reach": 286.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0434",
+   "at": "2026-12-30T12:25:32Z"
   }
  ]
 }

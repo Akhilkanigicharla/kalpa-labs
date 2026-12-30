@@ -4278,7 +4278,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ibps-clerk Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ibps-clerk (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The syllabus citations are too generic and may not match the required exact syllabus lines; they need to be specified precisely per the exam schema.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/ibps-clerk.json",
    "03-kits/ACCEPTANCE.md",
@@ -4300,7 +4300,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/B3-Q08.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-30T04:22:07Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The syllabus citations are generic and do not match the required exact syllabus lines per the exam schema.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "B3-Q09",

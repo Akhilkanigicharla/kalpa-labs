@@ -3412,7 +3412,7 @@
   "owner": "Kalpa",
   "title": "Owner registry keeper (Executive and PMO): One named owner for each product",
   "details": "From the open-work list (the brain handed it out). Steps: From the role list: who owns each live product, who checks it, and which has nobody.; read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json; proof: no product without an owner or a clear gap; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-26b-a4b-it): The draft includes a redundant \"Both Skills\" entry and unrequested \"verdict\" and \"reason\" fields.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-27T02:47:45+00:00",
   "updated": "2026-12-30T03:21:23Z",
   "kind": "extract",
@@ -3425,7 +3425,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-exec-dri-keeper.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-30T03:55:30Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft correctly maps owners and checkers to live products without inventing data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-fin-tax",
@@ -3433,10 +3436,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Tax (GST and VAT) (Finance): What changes in tax the day PayPal opens",
-  "details": "From the open-work list (the brain handed it out). Steps: From our own tax note only: India, EU, UK and US, one line each, and what Sir must decide. AI review, not a tax adviser's opinion.; read: 00-hq/worldwide-readiness.md, 00-hq/research/worldwide-2026-12-22/legal-tax.md; proof: each line cites the note; checked by: fin-auditor; target: money; product: Sales abroad; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: From our own tax note only: India, EU, UK and US, one line each, and what Sir must decide. AI review, not a tax adviser's opinion.; read: 00-hq/worldwide-readiness.md, 00-hq/research/worldwide-2026-12-22/legal-tax.md; proof: each line cites the note; checked by: fin-auditor; target: money; product: Sales abroad; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The decision line incorrectly refers to Akhil instead of Sir, violating the requirement to state what Sir must decide.",
+  "status": "todo",
   "created": "2026-12-27T02:47:49+00:00",
-  "updated": "2026-12-30T03:24:05Z",
+  "updated": "2026-12-30T03:55:30Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3446,7 +3449,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-fin-tax.md"
+  "output": "00-hq/knowledge/OW-first-fin-tax.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-mkt-ads",

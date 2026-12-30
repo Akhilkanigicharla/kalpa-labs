@@ -7009,6 +7009,38 @@
    "rice": 0.0,
    "id": "IDEA0437",
    "at": "2026-12-30T13:27:11Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' API with Verified Syllabus & Question Bank",
+   "kind": "api",
+   "why": "The 'Syllabus verifier' (3.0 stars) and 'Question bank author' (3.0 stars) roles show high failure rates (32/58 and 18/21 bad tasks). This indicates the current manual process is unreliable for B2B clients. By building an API that automates verification and generation using the high-performing 'Exam subject expert' data (62 good tasks) and 'Voice' assets, Kalpa can sell a reliable, automated product to edtech platforms, fixing the reliability gap and creating a new revenue stream.",
+   "by": "content-fact-checker",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0438",
+   "at": "2026-12-30T13:54:10Z"
+  },
+  {
+   "title": "Automated Multilingual Exam Content Pipeline App",
+   "kind": "app",
+   "why": "The 'Translator (Telugu and Hindi)' role has a 93% success rate (26/28 good) and 4.5 stars, while 'Video producer' and 'Voice' also have 4.5 stars. However, 'Exam subject expert' has a 54% success rate. An app that bundles the high-quality translation and voice/video assets with a stricter, AI-assisted review layer for the subject experts can reduce the 52 bad tasks from the expert role, improving overall kit reliability and allowing for premium pricing on localized exam kits.",
+   "by": "content-fact-checker",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0439",
+   "at": "2026-12-30T13:54:10Z"
   }
  ]
 }

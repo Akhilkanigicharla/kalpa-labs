@@ -8983,23 +8983,21 @@
   "owner": "Kalpa",
   "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
   "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-29T03:13:29+00:00",
-  "updated": "2026-12-30T00:29:45Z",
+  "updated": "2026-12-30T00:56:32Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 1,
-   "complete": 1,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Swap UNKNOWN for UNVERIFIED where repo files/COMPANY FACTS have no answer (deliverables, audience, uses, limits, post-payment).\n- Add: on sale today in India via Razorpay UPI/card at ₹299.\n- Add: buyers outside India — opens soon.\n- Keep the paid Claude plan with code execution requirement visible to buyers.\n- Fill in real buyer-facing words for each section; do not leave placeholders.",
-  "draft_prev": "**What you get**  \nUNKNOWN – the exact deliverables are not listed in the repository.\n\n**Who it is for**  \nUNKNOWN – the target audience is not described in the available files.\n\n**Three real uses**  \n1. UNKNOWN – a possible use case is not documented.  \n2. UNKNOWN – another example is not provided.  \n3. UNKNOWN – a third scenario is not mentioned.\n\n**What it cannot do**  \nUNKNOWN – limitations are not specified in the source material.\n\n**After you pay**  \nUNKNOWN – the post‑payment process is not detailed in the files.\n\nRequires a paid Claude plan with code execution turned on.  \nPrice: ₹299 via Razorpay UPI/card.",
-  "best_rank": 10
+  "output": "00-hq/knowledge/OW-mapstory-buyer-page.md"
  },
  {
   "id": "M-b3-tracker-2026w52-backcheck-r2",
@@ -9066,7 +9064,8 @@
   "stage": "pack",
   "created": "2026-12-29T00:00:00Z",
   "updated": "2026-12-29T00:00:00Z",
-  "lint_checked": true
+  "lint_checked": true,
+  "legal": "blocked"
  },
  {
   "id": "M-hq-book1-part107-launch-competitor",
@@ -9347,7 +9346,9 @@
    "08-microapps/README.md",
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
-  ]
+  ],
+  "updated": "2026-12-30T01:01:18Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b3-tracker-2026w52-copy-r3",
@@ -9401,6 +9402,44 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-audience.md"
+  ]
+ },
+ {
+  "id": "M-tips-b8-2026w52-stopped",
+  "world": "marketing",
+  "priority": "P2",
+  "status": "done",
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "stopped",
+  "crew_version": 3,
+  "owner": "Vidhi",
+  "title": "Stopped after 3 legal reviews: needs a human (M-tips-b8-2026w52)",
+  "created": "2026-12-30T00:00:00Z"
+ },
+ {
+  "id": "M-hq-site-2026w53-hooks",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Ankush",
+  "playbook": "mkt-hooks",
+  "kind": "mkt_hooks",
+  "title": "10 opening hooks: M-hq-site-2026w53",
+  "details": "Follow your SOP. Files: the brief, the proof notes, the audience notes. Write 10 HOOK lines.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "hooks",
+  "round": 1,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md",
+   "00-hq/knowledge/M-hq-site-2026w53-proof.md",
+   "00-hq/knowledge/M-hq-site-2026w53-audience.md"
   ]
  }
 ]

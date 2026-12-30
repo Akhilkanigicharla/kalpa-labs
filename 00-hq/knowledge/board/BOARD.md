@@ -4,8 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-hindi | Vani | Kavi -> Vani |
-| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-seo | Sutra | Kavi -> Sutra |
 | 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-outreach | Doot | Kavi -> Doot |
 | 2026-12-24T00:50 | marketing | handoff | M-tips-b8-2026w52-copy-r3 | Kavi | legal findings back to Kavi |
 | 2026-12-24T14:21 | marketing | start | M-b4-tab-lifeboat-2026w52 | advisory | campaign started for b4-tab-lifeboat |
@@ -44,3 +42,5 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-29T18:53 | marketing | start | M-b8-map-story-2026w53 | advisory | campaign started for b8-map-story |
 | 2026-12-29T23:53 | marketing | handoff | M-b3-tracker-2026w52-copy-r3 | Kavi | legal findings back to Kavi |
 | 2026-12-29T23:53 | marketing | handoff | M-hq-book1-part107-launch-hooks | Ankush | Scout -> Ankush |
+| 2026-12-30T00:55 | marketing | blocked | M-tips-b8-2026w52 | hq | legal still found P0/P1 after a rewrite; needs a human |
+| 2026-12-30T00:55 | marketing | handoff | M-hq-site-2026w53-hooks | Ankush | Scout -> Ankush |

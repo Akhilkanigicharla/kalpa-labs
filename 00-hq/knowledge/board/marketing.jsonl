@@ -150,3 +150,5 @@
 {"at": "2026-12-29T18:53:44+00:00", "team": "marketing", "kind": "start", "ref": "M-b8-map-story-2026w53", "to": "advisory", "note": "campaign started for b8-map-story"}
 {"at": "2026-12-29T23:53:14+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-copy-r3", "to": "Kavi", "note": "legal findings back to Kavi"}
 {"at": "2026-12-29T23:53:14+00:00", "team": "marketing", "kind": "handoff", "ref": "M-hq-book1-part107-launch-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
+{"at": "2026-12-30T00:55:33+00:00", "team": "marketing", "kind": "blocked", "ref": "M-tips-b8-2026w52", "to": "hq", "note": "legal still found P0/P1 after a rewrite; needs a human"}
+{"at": "2026-12-30T00:55:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-hq-site-2026w53-hooks", "to": "Ankush", "note": "Scout -> Ankush"}

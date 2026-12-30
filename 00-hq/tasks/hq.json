@@ -3389,24 +3389,21 @@
   "owner": "Kalpa",
   "title": "Chief of staff (Executive and PMO): One honest page: what we promised Sir and where it stands",
   "details": "From the open-work list (the brain handed it out). Steps: From the open work list and handover: every open promise with owner, next step and proof needed. Oldest first.; read: 00-hq/HANDOVER-25DEC.md, 00-hq/READINESS.md; proof: every line has an owner and a next step; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:47:41+00:00",
-  "updated": "2026-12-30T02:21:37Z",
+  "updated": "2026-12-30T02:52:43Z",
   "kind": "reasoning",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "tries": 2,
-  "vigil_notes": "FIX:\n- Mark every fact taken from HANDOVER-25DEC.md / READINESS.md as UNVERIFIED (those files are not in the provided repo).\n- Match COMPANY FACTS: Map Story, Chart Story and Made-for-You video are ON SALE TODAY in India; replace “payment page pending” / “opens soon” with Pay in India links and add the paid-Claude-plan note for the two skills.\n- Add a date to each promise row (gatekeeper rule: every OKR needs a number and a date).\n- Remove the “≥ 10 sign-ups” customer-count target unless a repo file proves it.\n- Base the HOLD reason on verified gate evidence (e.g., payment keys / Terms-Refund-Shipping pages not live for non-sale items), not “PR # UNVERIFIED”.",
-  "draft_prev": "**Open Promises – Status Overview (oldest → newest)**  \n\n| # | Promise (as listed in HANDOVER‑25DEC.md & READINESS.md) | Owner | Next step | Proof needed |\n|---|--------------------------------------------------------|-------|-----------|--------------|\n| 1 | Launch **Map Story** skill (₹299) – payment page pending | **Akhil** – founder (Company Facts) | Publish the India‑only Razorpay payment link and add the “paid‑Claude‑plan required” note on the product page | Live product page with correct price and plan disclaimer (screenshot) |\n| 2 | Launch **Chart Story** skill (₹299) – payment page pending | **Akhil** – founder (Company Facts) | Same as above for Chart Story; ensure the combined‑offer price (₹499) is shown correctly | Live product page with combined‑offer pricing (screenshot) |\n| 3 | Release **Made‑for‑You video** (₹499) – order flow pending | **Akhil** – founder (Company Facts) | Enable the “opens soon” banner and collect early‑interest emails | Email list export showing ≥ 10 sign‑ups |\n| 4 | Deploy **BotBhai 14‑day pilot** (free) – access credentials pending | **Akhil** – founder (Company Facts) | Generate and share pilot login details via Telegram | Confirmation email sent to pilot participants |\n| 5 | Activate **Exam‑Study Tracker** (free) – dashboard ready pending | **Akhil** – founder (Company Facts) | Connect the tracker to the live database and publish the public URL | Live URL responding with user‑specific data |\n\n**Checked by:** exec‑gatekeeper  \n\n**Gatekeeper verdict:** **HOLD** – payment‑gateway integration for Map Story/Chart Story remains open (PR # UNVERIFIED) and must be merged before the offers can go live.  \n\n**Not legal advice:** checked against Kalpa checks L1‑L30 only.  \n\n**Lawyer read:** none needed for these findings.",
-  "best_rank": 8,
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/OW-first-exec-chief-of-staff.md"
  },
  {
   "id": "OW-first-exec-dri-keeper",
@@ -3415,10 +3412,19 @@
   "owner": "Kalpa",
   "title": "Owner registry keeper (Executive and PMO): One named owner for each product",
   "details": "From the open-work list (the brain handed it out). Steps: From the role list: who owns each live product, who checks it, and which has nobody.; read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json; proof: no product without an owner or a clear gap; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:47:45+00:00",
-  "updated": "2026-12-30T01:54:45Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T02:53:32Z",
+  "kind": "extract",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-exec-dri-keeper.md"
  },
  {
   "id": "OW-first-fin-tax",

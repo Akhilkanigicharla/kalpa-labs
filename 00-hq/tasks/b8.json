@@ -1374,8 +1374,13 @@
   "details": "From the open-work list (the brain handed it out). Steps: Check price shown in full, refund words, 18+ line, claims and the demo label against our legal notes. AI review, not an advocate's opinion.; read: 00-hq/site/map-story/index.html, 00-hq/site/refunds.html, 00-hq/research/legal-india-2026-12-13.md; proof: each finding quotes the page and the rule; checked by: exec-gatekeeper; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:02+00:00",
-  "updated": "2026-12-30T11:21:17Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T11:53:14Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Not legal advice: checked against Kalpa checks L1-L30 only.\n\n1. P0 · 00-hq/site/map-story/index.html#L22‑L25 · \"Get the Map Story skill for ₹299\" · Rule: Every post for the skills must say the paid-Claude-plan requirement. · Fix: Add \"Requires a paid Claude plan with code execution turned on.\"\n\n2. P0 · 00-hq/site/map-story/index.html#L140‑L145 · [Missing 18+ line] · Rule: Payment pages must state the user is 18 or older. · Fix: Add \"You must be 18 or older to make a purchase.\"\n\n3. P0 · 00-hq/site/refunds.html#L10‑L12 · \"Refunds are processed based on request\" · Rule: Conditions and timeline for refunds must be clear; no discretion allowed (7-day window, full refund if it doesn't work as described). · Fix: Change to \"Full refund if asked within 7 days of paying and it doesn't work as described.\"\n\n4. P1 · 00-hq/site/map-story/index.html#L45‑L50 · \"See the skill in action\" · Rule: Demos must be clearly labeled as demos. · Fix: Change label to \"Demo: See the skill in action.\"\n\n5. P1 · 00-hq/site/map-story/index.html#L110‑L112 · \"Available for all users\" · Rule: Paying from outside India \"opens soon\". · Fix: Change to \"Pay in India via Razorpay. For buyers outside India: opens soon.\"\n\nLawyer read: NEEDS LAWYER - P0 issues regarding age consent and refund transparency.",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-first-product-pm-api",
@@ -1385,7 +1390,9 @@
   "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
   "details": "From the open-work list (the brain handed it out). Steps: One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.; read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md; proof: a build or drop line with its reason; checked by: product-gate; target: money; product: Chart Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:06+00:00"
+  "created": "2026-12-27T02:48:06+00:00",
+  "updated": "2026-12-30T11:54:42Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-qa-e2e",

@@ -6737,6 +6737,38 @@
    "rice": 0.0,
    "id": "IDEA0420",
    "at": "2026-12-30T07:27:02Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' API for automated syllabus verification and fact-checking",
+   "kind": "api",
+   "why": "The 'Syllabus verifier' role has a low success rate (26/58 good, 3.0 stars) and 'Fact checker' is moderate (5/9 good, 3.5 stars), indicating that manual human verification is inconsistent and slow. By building an API that automates the initial pass of syllabus alignment and fact-checking using LLMs, Kalpa can sell a reliable, scalable verification service to other EdTech platforms or publishers, turning a weak internal process into a sellable product.",
+   "by": "content-fact-checker",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0421",
+   "at": "2026-12-30T07:54:43Z"
+  },
+  {
+   "title": "Productize 'Video & Voice' Bundle as a Premium Content Service",
+   "kind": "service",
+   "why": "The 'Video producer and editor' (22/22 good, 4.5 stars) and 'Voice and narration' (22/22 good, 4.5 stars) roles have perfect success rates and high ratings. This indicates a highly reliable, high-quality production pipeline. Kalpa should package this specific combination into a premium 'Ready-to-Use Exam Video Kit' service for schools and coaching centers, leveraging the proven reliability to command higher prices and secure long-term contracts.",
+   "by": "content-fact-checker",
+   "reach": 200.0,
+   "impact": 2.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0422",
+   "at": "2026-12-30T07:54:43Z"
   }
  ]
 }

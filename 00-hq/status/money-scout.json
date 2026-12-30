@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T02:45:58.267513+00:00",
+ "at": "2026-12-30T03:15:34.339197+00:00",
  "funnel": {
-  "found": 99,
-  "ideas": 72,
-  "new": 57,
+  "found": 107,
+  "ideas": 80,
+  "new": 65,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1467,6 +1467,126 @@
    ]
   },
   {
+   "id": "MS0076",
+   "concept": "Authorization History Guard",
+   "world": "b8",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Enterprises deploying persistent LLM agents",
+   "how_earns": "license or support contracts for the guard library",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45906v1",
+     "title": "HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0077",
+   "concept": "Domain-Specific Robustness Benchmark",
+   "world": "b8",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "AI safety teams and developers of agentic commerce systems",
+   "how_earns": "subscription for benchmark access and automated scoring",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45896v1",
+     "title": "Domain-Specific Attacks are Necessary for Measuring Agent Robustness",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0078",
+   "concept": "Relational Shield for LLM Agents",
+   "world": "b6",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Businesses using LLM agents over relational databases",
+   "how_earns": "SaaS shield service or per‑call licensing",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45692v1",
+     "title": "RelShield: Maximally Permissive Shields for Tool-Using Agents over Relational Data",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0079",
+   "concept": "Enterprise LLM Judge Evaluator",
+   "world": "b3",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Enterprises with internal LLM agents",
+   "how_earns": "subscription for compliance‑focused evaluation suite",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45506v1",
+     "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0025",
    "concept": "AI Gateway SaaS",
    "world": "b2",
@@ -1795,126 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0067",
-   "concept": "Multimodal Agent Platform",
-   "world": "b2",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "developers, SMEs, service providers needing AI agents",
-   "how_earns": "usage‑based API fees and tiered plans",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.43893v1",
-     "title": "HyperCLOVA X Omni: Orchestrating Helpful and Reliable Agents for Real-World Services",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0068",
-   "concept": "Aerospace Design Chatbot",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "aircraft manufacturers, aerospace consultancies, engineering teams",
-   "how_earns": "licensing or subscription per project for the design‑assistant chatbot",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.40937v2",
-     "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0001",
-   "concept": "SaaS Starter Kit",
-   "world": "hq",
-   "score": 29.9,
-   "features": {
-    "demand": 0.102,
-    "revenue": 0.0,
-    "competition": 0.9,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Developers building multi‑tenant SaaS",
-   "how_earns": "License or subscription fees for the starter kit",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "github",
-     "url": "https://github.com/kriasoft/react-starter-kit",
-     "title": "react-starter-kit",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0002",
-   "concept": "Free Tier Service Guide",
-   "world": "hq",
-   "score": 29.0,
-   "features": {
-    "demand": 0.067,
-    "revenue": 0.0,
-    "competition": 0.9,
-    "cost": 1.0,
-    "fit": 0.0,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Sponsors or affiliate partners",
-   "how_earns": "Sponsorship or affiliate commissions",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "github",
-     "url": "https://github.com/255kb/stack-on-a-budget",
-     "title": "stack-on-a-budget",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1952,8 +1952,8 @@
   },
   {
    "name": "arxiv",
-   "budget": 8,
-   "finds": 18,
+   "budget": 7,
+   "finds": 26,
    "planned": 0,
    "wins": 0
   },

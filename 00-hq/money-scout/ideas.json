@@ -3396,6 +3396,334 @@
    "world": "b6",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0073": {
+   "id": "MS0073",
+   "concept": "Evidence-Aware Web Test Harness",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.46261v1",
+     "title": "Bounded Observation and Evidence-Strength Matching in Automated Web Testing",
+     "text": "Automated web testing is increasingly delegated to tool-using agents, yet the conclusions produced by existing harnesses are routinely stronger than the evidence that supports them. An action that returns successfully, a page that changes in any way, or an endpoint that answers with a success status is commonly recorded as a pass, even when the expected condition already held before the action, when no expectation was declared at all, or when the observation window simply expired. This paper presents a testing method in which every conclusion is derived from an explicitly bounded observation and is never stronger than the evidence collected within it. The method establishes an isolated headless session over a loopback-only protocol channel, subjects every request to a request-level authorization gate, verifies action preconditions in an isolated execution world, separates causal verification from the observation of terminal states, jointly verifies negative business constraints through rejection, feedback freshness, and declared invariants, and reduces outcomes to six states by a fixed priority. We formalize the decision criteria, analyse the failure modes that each criterion excludes, and discuss the limits of the approach. The resulting procedure produces reports that can be audited step by step.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-29T09:13:50Z",
+     "ok": true,
+     "concept": "Evidence-Aware Web Test Harness",
+     "who_pays": "QA teams and developers",
+     "how_earns": "subscription for advanced reporting",
+     "kalpa_angle": "use free open‑source testing frameworks, add premium UI and analytics",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "QA teams and developers",
+   "how_earns": "subscription for advanced reporting",
+   "kalpa_angle": "use free open‑source testing frameworks, add premium UI and analytics",
+   "stage": "new",
+   "found": "2026-12-30T03:15:34.339197+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b6",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0074": {
+   "id": "MS0074",
+   "concept": "Benchmark Auditing Platform",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45996v1",
+     "title": "BenchAudit: Auditing Construct Validity and Oracle Reliability in App-Generation Benchmarks",
+     "text": "Large language model (LLM) agents increasingly generate complete applications from natural-language requirements, and multi-dimensional benchmarks rank these agents by aggregating scores over success, quality, experience, stability, aesthetics, and backend completeness. However, the actual measurement of each dimension is rarely verified: dimensions may compute unintended constructs, judges can be unreliable, and rankings often depend on aggregation rules, allowing internally consistent benchmarks to measure the wrong properties. To address this limitation, we propose BenchAudit, a validity-audit protocol that treats the scoring pipeline itself as the object of study and explicitly separates construct alignment, judge reliability, and rule sensitivity. BenchAudit reconstructs every scoring formula from source, audits construct alignment over the full production corpus with declared denominators, measures judge reliability by controlled re-scoring under byte-exact archived prompts, and recomputes agent rankings under ten aggregation rules, distilling the findings into a five-rule calibration protocol. We evaluate BenchAudit on a production corpus of 2,120 platform entries from 172 workspaces and show that validity failures in app-generation benchmarks materially alter both metric meaning and agent ranking. Our audit finds that the success-rate metric collapses to a generation-and-launch gate on all 2,119 checkable entries, with 98.6\\% of perfect-score entries still failing at least one business test case. We further find that ...",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-29T06:00:51Z",
+     "ok": true,
+     "concept": "Benchmark Auditing Platform",
+     "who_pays": "AI research labs and companies running benchmarks",
+     "how_earns": "licensing or SaaS access to audit dashboards",
+     "kalpa_angle": "release open‑source audit scripts, sell hosted audit service and consulting",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "AI research labs and companies running benchmarks",
+   "how_earns": "licensing or SaaS access to audit dashboards",
+   "kalpa_angle": "release open‑source audit scripts, sell hosted audit service and consulting",
+   "stage": "new",
+   "found": "2026-12-30T03:15:34.339197+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0075": {
+   "id": "MS0075",
+   "concept": "Financial LLM Risk Analyzer",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45911v1",
+     "title": "Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents",
+     "text": "We identify experience mirage in financial large language model (LLM) agents: even real trading experiences can provide unreliable or harmful guidance. Combining statistical analyses with controlled interventions, our multi-year evaluations across six memory methods, three LLMs, and three market datasets show that this problem arises during both memory formation and memory reuse. During memory formation, trading returns reflect both market movements and trading actions. Agents may remember a profitable rebalance as a success even when it earned less than leaving holdings unchanged. During memory reuse, a lesson from a trade that outperformed its reference can lower the next decision's net return, even when the agent sees current market conditions and past reuse outcomes. Controlled experiments show that models can accurately select useful experiences when the rules for applying them are clear or can be learned from sufficient examples. In real markets, however, models still struggle to identify which experiences benefit current decisions, even when they state the conditions for reuse and check whether the current context matches. Stronger reasoning also does not consistently improve returns: it sometimes avoids harmful choices but can reduce returns by missing more profitable opportunities. Reliable financial memory requires correctly evaluating past actions and judging whether their lessons apply to current decisions. Our source code is available at https://github.com/AgenticFinLab/Experience-Mirage .",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-29T04:27:27Z",
+     "ok": true,
+     "concept": "Financial LLM Risk Analyzer",
+     "who_pays": "Fintech firms and hedge funds using LLM agents",
+     "how_earns": "subscription for risk‑monitoring API",
+     "kalpa_angle": "provide a free risk‑analysis library, charge for continuous monitoring and alerts",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Fintech firms and hedge funds using LLM agents",
+   "how_earns": "subscription for risk‑monitoring API",
+   "kalpa_angle": "provide a free risk‑analysis library, charge for continuous monitoring and alerts",
+   "stage": "new",
+   "found": "2026-12-30T03:15:34.339197+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0076": {
+   "id": "MS0076",
+   "concept": "Authorization History Guard",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45906v1",
+     "title": "HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents",
+     "text": "Persistent large language model (LLM) agents execute consequential tool-driven actions across tasks, runtime sessions, worker handoffs, and process failures. Authorizing these actions requires tracking prior approvals, protected data accesses, and cumulative resource use. However, the relevant history depends on each policy's logical authorization scope, which may not align with runtime session or principal identities. Binding authorization state to a narrower scope fragments shared histories and may permit unauthorized actions, while binding it to a broader scope merges unrelated histories and may deny legitimate requests. To address this problem, we present \\textsc{HistBound}, a framework for checking and enforcing authorization-history scopes. \\textsc{HistBound} makes each policy's logical history owner explicit and verifies that monitored events, storage keys, and lifecycle transitions preserve the intended scope. It further applies domain scope invariants to identify cases where structurally consistent mappings violate the policy's intended business scope. At runtime, \\textsc{HistBound} uses transactional gates to mediate external effects, coordinate concurrent reservations, and reconcile failures using authenticated provider evidence when available. We evaluate \\system using a 2,304-episode benchmark, native agent SDKs, stateless MCP retry flows, policy-session bridges, LLM workloads, and multi-process fault injection. The results show that \\textsc{HistBound} detects structural misconfigurations and the evaluated domain-scope errors while preventing unauthorized provider commits across the tested agent lifecycles.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-29T04:23:12Z",
+     "ok": true,
+     "concept": "Authorization History Guard",
+     "who_pays": "Enterprises deploying persistent LLM agents",
+     "how_earns": "license or support contracts for the guard library",
+     "kalpa_angle": "open‑source SDK for history checks, premium enterprise support and policy manager",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Enterprises deploying persistent LLM agents",
+   "how_earns": "license or support contracts for the guard library",
+   "kalpa_angle": "open‑source SDK for history checks, premium enterprise support and policy manager",
+   "stage": "new",
+   "found": "2026-12-30T03:15:34.339197+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.3,
+   "world": "b8",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0077": {
+   "id": "MS0077",
+   "concept": "Domain-Specific Robustness Benchmark",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45896v1",
+     "title": "Domain-Specific Attacks are Necessary for Measuring Agent Robustness",
+     "text": "Agent capabilities are benchmarked across diverse tasks and harnesses for a holistic evaluation, yet agent robustness is still largely evaluated using general-purpose harmful-query benchmarks. Further, adversarial attacks are developed and optimized against these general-purpose benchmarks, leading to a scenario in which both attacks and evaluations can miss the threat surfaces exposed by domain-specific deployments. We introduce CaveatBench, a novel agentic-commerce benchmark in which LLM shopping agents rank competing product listings and make purchases, mirroring real-world deployments while enabling fine-grained control over the adversarial threat model. Further, we propose a domain-informed evaluation that, instead of optimizing new attacks, applies strategies attackers already use in the domain: identifying the signals an agent treats as evidence of legitimacy and copying them across coordinated identities. Our systematic experiments show that even the strongest general-purpose attack changes shopping agents' product rankings in only 31.7% of targeted queries while domain-specific strategies change them in 72.5%. Moreover, general-purpose attacks rate Gemma-3-12B as more robust than Qwen2.5-1.5B (10.1% vs 55.2%), but a ring of coordinated storefronts that copies a competitor's listing reverses the order (72.5% vs 60.2%). Our findings suggest that, with platform help, an attacker could make the agent buy from a fraudulent ring in 81.5% of runs and cut purchases from the honest seller from 93.2% to 16.8%. We conclude with a forward-looking discussion mapping out how our domain-specific evaluation could be generalized beyond commerce.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-29T04:14:30Z",
+     "ok": true,
+     "concept": "Domain-Specific Robustness Benchmark",
+     "who_pays": "AI safety teams and developers of agentic commerce systems",
+     "how_earns": "subscription for benchmark access and automated scoring",
+     "kalpa_angle": "publish free benchmark data, charge for hosted evaluation platform and reporting",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "AI safety teams and developers of agentic commerce systems",
+   "how_earns": "subscription for benchmark access and automated scoring",
+   "kalpa_angle": "publish free benchmark data, charge for hosted evaluation platform and reporting",
+   "stage": "new",
+   "found": "2026-12-30T03:15:34.339197+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.3,
+   "world": "b8",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0078": {
+   "id": "MS0078",
+   "concept": "Relational Shield for LLM Agents",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45692v1",
+     "title": "RelShield: Maximally Permissive Shields for Tool-Using Agents over Relational Data",
+     "text": "Tool-using language agents can automate business processes without hard-coding a separate control flow for every user request, but they must still satisfy standing requirements over the data they modify. Existing guardrails typically enforce safety specifications over simplified views of application state, which may omit relationships needed to enforce them correctly. This can cause guardrails to permit unsafe calls or unnecessarily block safe ones. To alleviate this problem, we introduce RelShield, a novel shielding framework that synthesizes restrictions directly from a first-order safety requirement over the underlying relational application state, together with tool specifications, legal initial states, and uncontrollable environment actions. From these inputs, we provide the safety-game fixed point characterization of the maximally permissive shield, i.e., the largest set of grounded calls that can remain available at each state while guaranteeing that every execution preserves the requirement. We first prove that shield synthesis is undecidable in this relational setting, and then give a general sound symbolic synthesis procedure. For a class of instances whose reachable safe states have bounded size, we prove synthesis becomes decidable and give a sound and complete synthesis method. We implement both procedures in RelShield and evaluate them on relational instances constructed from three established tool-using agentic benchmarks. Under a fixed budget, RelShield successfully synthesizes the maximally permissive shield for 97.6% of instances. For 40.0% of solved instances, RelShield proves that no additional shield restrictions are needed, certifying that the environment itself enforces compliance. Finally, we compare against an LLM baseline and find that its synthesized shields fail to match those produced by RelShield on more than a quarter of instances.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-29T00:06:14Z",
+     "ok": true,
+     "concept": "Relational Shield for LLM Agents",
+     "who_pays": "Businesses using LLM agents over relational databases",
+     "how_earns": "SaaS shield service or per‑call licensing",
+     "kalpa_angle": "release free shield library, offer managed cloud enforcement and compliance dashboard",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Businesses using LLM agents over relational databases",
+   "how_earns": "SaaS shield service or per‑call licensing",
+   "kalpa_angle": "release free shield library, offer managed cloud enforcement and compliance dashboard",
+   "stage": "new",
+   "found": "2026-12-30T03:15:34.339197+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.3,
+   "world": "b6",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0079": {
+   "id": "MS0079",
+   "concept": "Enterprise LLM Judge Evaluator",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45506v1",
+     "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+     "text": "Reliable LLM judges are potential building blocks for the audit and update-release layers of evolving enterprise agents. We study whether these judges can distinguish successful outcomes from compliance with standard operating procedures (SOPs). One judge serves many agents across business domains, so the SOP is the only business knowledge it has. A run therefore counts as a success only if it followed the SOP. Yet judges are usually validated by how often they agree with benchmark labels, and for procedure benchmarks those labels check only the end state or the final output. In order to close this gap, in this paper we make three contributions. First, we introduce a family of SOP-grounded judges that combine the full SOP with light guidance, a domain-independent seven-rule rubric, and worked examples. Second, we build human-annotated labels for every test run of four public benchmarks, and show that the benchmark label disagrees with them on 23% of our sampled runs. Judges tuned on benchmark labels therefore look best against those labels (81%) but fall to 76% against the human-annotated labels. Third, we map which judge design works for which kind of SOP. For policy SOPs, the SOP with light guidance is enough (90% on $τ^2$-bench), and a generic rubric adds little. For decision-procedure SOPs, neither the SOP alone (71%) nor a rubric (68%) suffices. The judge needs worked examples (84%), and when the same examples carry checked instead of benchmark labels, accuracy rises from 87% to 89%. Planted defects confirm that the rubric makes judges stricter. Disagreements with benchmark labels should be reviewed, not counted as judge errors.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-28T20:07:18Z",
+     "ok": true,
+     "concept": "Enterprise LLM Judge Evaluator",
+     "who_pays": "Enterprises with internal LLM agents",
+     "how_earns": "subscription for compliance‑focused evaluation suite",
+     "kalpa_angle": "provide open‑source evaluation scripts, sell hosted SOP‑validation service and analytics",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Enterprises with internal LLM agents",
+   "how_earns": "subscription for compliance‑focused evaluation suite",
+   "kalpa_angle": "provide open‑source evaluation scripts, sell hosted SOP‑validation service and analytics",
+   "stage": "new",
+   "found": "2026-12-30T03:15:34.339197+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0080": {
+   "id": "MS0080",
+   "concept": "AI-Optimized Database Service",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.45476v1",
+     "title": "Zeta: One Log, Many Consumers -- A Database Family Built for AI Agents",
+     "text": "AI agents are becoming a new kind of database user. They build and operate enterprise applications whose business data is as large as any, and they keep state of their own: they explore and back out, keep append-only records of what they did, run everywhere from a browser tab to a cloud fleet, and know the database interfaces in their training data. Zeta is a family of databases, written from scratch in Rust, built on one decision: transaction state lives in the log and in memory, never in the stored data, and the stores that serve reads, from the row store and its indexes to a columnar store for analytics, a change stream and branches of the whole database, are consumers of that log. This report describes the architecture that follows from the decision and how it serves two goals. For agents, versioned data gives branches that copy no data, a view of the past for as long as it is kept, and undo at the grain of a statement, a savepoint or a branch, behind PostgreSQL and MySQL interfaces, with agent memory (Zengram) and an agent-facing query language (Pipette) in layers above an engine that stays compatible. For scale, a commit on one shard is one append, no reader looks up another transaction's status on another node, nothing is left to clean up after commit, and isolating analytics from transactions becomes a choice of where a log consumer runs. We ground the agent requirements in a survey of production agent systems, compare where transaction state lives in Zeta and in Spanner, CockroachDB, YugabyteDB and TiDB, and say what the TLA+ models of its commit protocol have found. Each part is marked as built, designed or planned: this is a report on work in progress, and performance is left for later ones.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-28T19:29:55Z",
+     "ok": true,
+     "concept": "AI-Optimized Database Service",
+     "who_pays": "Developers building AI‑driven applications",
+     "how_earns": "DBaaS subscription based on usage",
+     "kalpa_angle": "offer free client SDK, charge for managed database hosting and scaling",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Developers building AI‑driven applications",
+   "how_earns": "DBaaS subscription based on usage",
+   "kalpa_angle": "offer free client SDK, charge for managed database hosting and scaling",
+   "stage": "new",
+   "found": "2026-12-30T03:15:34.339197+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3497,7 +3825,15 @@
   "http://arxiv.org/abs/2612.45258v1",
   "https://dev.to/inkandchoice/we-handed-our-mobile-games-entire-marketing-to-an-ai-agent-three-weeks-of-honest-numbers-57jb",
   "https://dev.to/paullovelace/clueso-lets-you-edit-video-by-chatting-pricing-export-limits-and-when-fliki-is-cheaper-5a96",
-  "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7"
+  "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
+  "http://arxiv.org/abs/2612.46261v1",
+  "http://arxiv.org/abs/2612.45996v1",
+  "http://arxiv.org/abs/2612.45911v1",
+  "http://arxiv.org/abs/2612.45906v1",
+  "http://arxiv.org/abs/2612.45896v1",
+  "http://arxiv.org/abs/2612.45692v1",
+  "http://arxiv.org/abs/2612.45506v1",
+  "http://arxiv.org/abs/2612.45476v1"
  ],
  "stats": {
   "github": {
@@ -3521,7 +3857,7 @@
    "wins": 0
   },
   "arxiv": {
-   "finds": 18,
+   "finds": 26,
    "planned": 0,
    "wins": 0
   },
@@ -3532,5 +3868,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 72
+ "next_id": 80
 }

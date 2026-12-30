@@ -6673,6 +6673,38 @@
    "rice": 0.0,
    "id": "IDEA0416",
    "at": "2026-12-30T06:29:21Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' API for Automated Syllabus Verification",
+   "kind": "api",
+   "why": "The 'Syllabus verifier' role has the lowest quality score (3.0 stars) with only 26/58 tasks rated good, indicating a high failure rate in manual verification. Automating this via a sellable API that cross-references exam boards' official syllabi with question banks would solve a critical reliability gap, reduce manual errors, and create a new B2B revenue stream for edtech platforms.",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0417",
+   "at": "2026-12-30T06:58:02Z"
+  },
+  {
+   "title": "Implement AI-Assisted Question Bank Authoring Workflow",
+   "kind": "process",
+   "why": "The 'Question bank author' role has the worst performance ratio (2/19 good, 3.0 stars), suggesting that manual authoring is inconsistent and slow. Introducing an internal process where AI drafts questions based on verified syllabi (from the API above) and human experts only review/edit would drastically improve throughput and quality, turning a weak point into a scalable asset for exam kit sales.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0418",
+   "at": "2026-12-30T06:58:02Z"
   }
  ]
 }

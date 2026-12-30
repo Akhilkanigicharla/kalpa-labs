@@ -7457,6 +7457,38 @@
    "rice": 0.0,
    "id": "IDEA0465",
    "at": "2026-12-30T23:29:14Z"
+  },
+  {
+   "title": "Launch 'Kalpa Verify' API for Automated Syllabus & Fact Checking",
+   "kind": "api",
+   "why": "The 'Syllabus verifier' role has a low success rate (27/59 good, 3.0 stars) and 'Fact checker' is moderate (5/9 good, 3.5 stars), indicating that manual verification is a bottleneck and error-prone. By productizing this as an API, Kalpa can sell reliable, automated verification to other edtech platforms, turning a weak internal process into a revenue-generating B2B service.",
+   "by": "content-fact-checker",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0466",
+   "at": "2026-12-30T23:56:55Z"
+  },
+  {
+   "title": "Create 'Kalpa Exam Kit' Subscription for High-Volume Subject Experts",
+   "kind": "kit",
+   "why": "The 'Exam subject expert' role has the highest volume (114 tasks) but only a 54% success rate (62 good, 3.5 stars), suggesting inconsistent quality in exam content creation. Packaging this into a standardized, QA-backed 'Exam Kit' subscription for students or institutions would allow Kalpa to charge a premium for guaranteed quality, leveraging the high demand shown by the task volume while mitigating the quality risk through structured templates.",
+   "by": "content-fact-checker",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0467",
+   "at": "2026-12-30T23:56:55Z"
   }
  ]
 }

@@ -3437,11 +3437,11 @@
   "owner": "Kalpa",
   "title": "Tax (GST and VAT) (Finance): What changes in tax the day PayPal opens",
   "details": "From the open-work list (the brain handed it out). Steps: From our own tax note only: India, EU, UK and US, one line each, and what Sir must decide. AI review, not a tax adviser's opinion.; read: 00-hq/worldwide-readiness.md, 00-hq/research/worldwide-2026-12-22/legal-tax.md; proof: each line cites the note; checked by: fin-auditor; target: money; product: Sales abroad; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The decision line incorrectly refers to Akhil instead of Sir, violating the requirement to state what Sir must decide.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:47:49+00:00",
-  "updated": "2026-12-30T04:26:51Z",
+  "updated": "2026-12-30T04:51:27Z",
   "kind": "review",
-  "model": "gemma-4-31b-it",
+  "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -3450,8 +3450,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-fin-tax.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "OW-first-mkt-ads",
@@ -3462,7 +3461,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:47:54+00:00",
-  "updated": "2026-12-30T03:51:26Z",
+  "updated": "2026-12-30T04:56:21Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "facts_check",
@@ -3472,7 +3471,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- price ₹400 is not in the price files or the repo files given",
   "draft_prev": "{\n  \"plan\": [\n    {\n      \"product\": \"Map Story\",\n      \"allocation\": \"₹400\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Chart Story\",\n      \"allocation\": \"₹300\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Exam Kits\",\n      \"allocation\": \"₹200\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Photo Studio\",\n      \"allocation\": \"₹100\",\n      \"verified\": false\n    }\n  ],\n  \"stop_rule\": \"Stop if spend exceeds ₹1,000 or ROAS falls below 1.5\",\n  \"cost_choice\": \"₹1,000\",\n  \"verdict\": \"go\",\n  \"reason\": \"money-loop.json shows a ₹1,000 cap; reach plan recommends prioritising Map and Chart Story; no blockers in the queue; all products are open for promotion\",\n  \"gate_evidence\": [\n    \"00-hq/status/money-loop.json\",\n    \"00-hq/marketing/REACH-PLAN-2026-12-17.md\"\n  ],\n  \"checked_by\": \"mkt-gate\",\n  \"target\": \"marketing\",\n  \"product\": \"All open products\",\n  \"date\": \"25 Dec 2026\",\n  \"legal_disclaimer\": \"Not legal advice: checked against Kalpa checks L1-L30 only.\",\n  \"lawyer_read\": \"none needed for these findings\"\n}",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-product-gate",

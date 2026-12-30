@@ -3459,25 +3459,20 @@
   "owner": "Kalpa",
   "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:47:54+00:00",
-  "updated": "2026-12-30T05:52:14Z",
+  "updated": "2026-12-30T06:21:37Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "price ₹104 is not in the price files or the repo files given"
-  ],
+  "vmodel": "glm-4.7-flash",
   "tries": 2,
-  "vigil_notes": "FIX:\n- price ₹104 is not in the price files or the repo files given",
-  "draft_prev": "{\n  \"plan\": [\n    {\n      \"product\": \"Map Story\",\n      \"allocation\": \"₹299\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Chart Story\",\n      \"allocation\": \"₹299\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Exam Kits\",\n      \"allocation\": \"₹199\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Photo Studio\",\n      \"allocation\": \"₹99\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"unallocated\",\n      \"allocation\": \"₹104\",\n      \"verified\": false\n    }\n  ],\n  \"stop_rule\": \"Stop if spend exceeds ₹1,000 or ROAS falls below 1.5\",\n  \"cost_choice\": \"₹1,000\",\n  \"verdict\": \"go\",\n  \"reason\": \"money-loop.json shows a ₹1,000 cap; reach plan recommends prioritising Map and Chart Story; no blockers in the queue; all products are open for promotion\",\n  \"gate_evidence\": [\n    \"00-hq/status/money-loop.json\",\n    \"00-hq/marketing/REACH-PLAN-2026-12-17.md\"\n  ],\n  \"checked_by\": \"mkt-gate\",\n  \"target\": \"marketing\",\n  \"product\": \"All open products\",\n  \"legal_disclaimer\": \"Not legal advice: checked against Kalpa checks L1-L30 only.\",\n  \"lawyer_read\": \"none needed for these findings\"\n}",
-  "best_rank": -1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "{\n  \"plan\": [\n    {\n      \"product\": \"Map Story\",\n      \"allocation\": \"₹300\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Chart Story\",\n      \"allocation\": \"₹300\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Exam Kits\",\n      \"allocation\": \"₹200\",\n      \"verified\": false\n    },\n    {\n      \"product\": \"Photo Studio\",\n      \"allocation\": \"₹200\",\n      \"verified\": false\n    }\n  ],\n  \"stop_rule\": \"Stop if spend exceeds ₹1,000 or ROAS falls below 1.5\",\n  \"cost_choice\": \"₹1,000\",\n  \"verdict\": \"go\",\n  \"reason\": \"money-loop.json shows a ₹1,000 cap; reach plan recommends prioritising Map and Chart Story; no blockers in the queue; all products are open for promotion\",\n  \"gate_evidence\": [\n    \"00-hq/status/money-loop.json\",\n    \"00-hq/marketing/REACH-PLAN-2026-12-17.md\"\n  ],\n  \"checked_by\": \"mkt-gate\",\n  \"target\": \"marketing\",\n  \"product\": \"All open products\",\n  \"legal_disclaimer\": \"Not legal advice: checked against Kalpa checks L1-L30 only.\",\n  \"lawyer_read\": \"none needed for these findings\"\n}",
-   "openai/gpt-oss-20b"
-  ]
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-mkt-ads.md"
  },
  {
   "id": "OW-first-product-gate",
@@ -3488,7 +3483,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:01+00:00",
-  "updated": "2026-12-30T05:56:11Z",
+  "updated": "2026-12-30T06:24:27Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",

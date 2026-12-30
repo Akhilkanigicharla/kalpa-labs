@@ -3,7 +3,7 @@
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 4,
   "GEMINI_API_KEY|gemma-4-31b-it": 4,
   "GROQ_API_KEY|openai/gpt-oss-120b": 1,
-  "ZAI_API_KEY|glm-4.7-flash": 3
+  "ZAI_API_KEY|glm-4.7-flash": 5
  },
  "date": "2026-12-30",
  "google_date": "2026-12-30",
@@ -21,9 +21,9 @@
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   3061,
-   17,
-   2
+   5722,
+   303,
+   5
   ]
  }
 }

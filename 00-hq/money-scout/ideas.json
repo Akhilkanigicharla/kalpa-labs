@@ -3768,6 +3768,50 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0082": {
+   "id": "MS0082",
+   "concept": "Voice AI EQ benchmark",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50840628",
+     "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
+     "text": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI Hi HN, I am Tarush, CEO of Cekura and we are working on voice AI benchmarks. We have been running evals for leading voice AI teams for the last 2 years and when we looked through our customer notes - which model to use was the biggest question. So we released benchmarks -  https:&#x2F;&#x2F;benchmarks.cekura.ai  for voice AI. Today we are launching the most exciting addition to that - an Emotional Intelligence benchmark (CK-EQ). When trying to categorise what people really care about from their voice AI systems it can be safely concluded to: * Task Completion - Does the voice agent complete the task it&#x27;s designed for. Tau-Voice is the first and arguably the most popular one here. We have CK-Task ( https:&#x2F;&#x2F;benchmarks.cekura.ai&#x2F;speech-to-speech&#x2F;real-calls ) measuring this and we improve upon tau by using real recordings instead of synthetic. * Naturalness&#x2F;EQ - How human is their agent while completing these tasks. CK-EQ is designed specifically to measure this. We put leading voice models under stressful scenarios executed by real callers (no simulations for this). We then get human annotators to judge the conversations on a rubric designed to measure Emotional Intelligence of these models. And the results turned out as exciting as the process of building this bench. CK-EQ Methodology: * We started with a standard prompt and tools for all 7 speech agents - one for each industry - financial services support, healthcare support, sales representative ",
+     "signals": {
+      "points": 82,
+      "comments": 51
+     },
+     "licence": "n/a",
+     "at": "2026-12-10T16:47:56Z",
+     "ok": true,
+     "concept": "Voice AI EQ benchmark",
+     "who_pays": "Voice AI developers and enterprises",
+     "how_earns": "Subscription fees or paid API access for benchmark results",
+     "kalpa_angle": "Offer a free web‑based benchmark tool and browser extension; upsell premium reports and API integration",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Voice AI developers and enterprises",
+   "how_earns": "Subscription fees or paid API access for benchmark results",
+   "kalpa_angle": "Offer a free web‑based benchmark tool and browser extension; upsell premium reports and API integration",
+   "stage": "new",
+   "found": "2026-12-30T08:15:44.361018+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.205,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 43.5,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3878,7 +3922,8 @@
   "http://arxiv.org/abs/2612.45692v1",
   "http://arxiv.org/abs/2612.45506v1",
   "http://arxiv.org/abs/2612.45476v1",
-  "https://news.ycombinator.com/item?id=51105330"
+  "https://news.ycombinator.com/item?id=51105330",
+  "https://news.ycombinator.com/item?id=50840628"
  ],
  "stats": {
   "github": {
@@ -3887,7 +3932,7 @@
    "wins": 0
   },
   "hn": {
-   "finds": 22,
+   "finds": 23,
    "planned": 0,
    "wins": 0
   },
@@ -3913,5 +3958,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 81
+ "next_id": 82
 }

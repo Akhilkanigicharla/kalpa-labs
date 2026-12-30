@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T07:45:33.799050+00:00",
+ "at": "2026-12-30T08:15:44.361018+00:00",
  "funnel": {
-  "found": 108,
-  "ideas": 81,
-  "new": 66,
+  "found": 109,
+  "ideas": 82,
+  "new": 67,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1107,6 +1107,36 @@
    ]
   },
   {
+   "id": "MS0082",
+   "concept": "Voice AI EQ benchmark",
+   "world": "hq",
+   "score": 43.5,
+   "features": {
+    "demand": 0.205,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Voice AI developers and enterprises",
+   "how_earns": "Subscription fees or paid API access for benchmark results",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50840628",
+     "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0015",
    "concept": "Backlink Submission Toolkit",
    "world": "hq",
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0064",
-   "concept": "World Model Auditing Tool",
-   "world": "b6",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "AI research labs and model developers",
-   "how_earns": "subscription or license for audit reports and dashboards",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.44547v1",
-     "title": "When Do World Models Get \"What If\" Right? Auditing Self-Imagined Interventions via Checkpoint-Forked Rung-2 CATE",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1928,7 +1928,7 @@
   {
    "name": "hn",
    "budget": 18,
-   "finds": 22,
+   "finds": 23,
    "planned": 0,
    "wins": 0
   },

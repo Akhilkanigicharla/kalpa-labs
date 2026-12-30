@@ -6961,6 +6961,22 @@
    "rice": 0.0,
    "id": "IDEA0434",
    "at": "2026-12-30T12:25:32Z"
+  },
+  {
+   "title": "High-Volume Voice & Video Production Service",
+   "kind": "service",
+   "why": "The 'Video producer' (4.5 stars, 22/23 good) and 'Voice and narration' (4.5 stars, 23/23 good) roles are the most reliable and high-performing assets. Packaging these into a premium, guaranteed-quality B2B service leverages the proven 95-100% success rate to generate immediate high-margin revenue without needing to fix the lower-performing content roles.",
+   "by": "content-fact-checker",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0435",
+   "at": "2026-12-30T12:54:06Z"
   }
  ]
 }

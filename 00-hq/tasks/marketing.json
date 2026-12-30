@@ -9508,7 +9508,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-30T04:54:35Z",
+  "updated": "2026-12-30T05:25:46Z",
   "last_error": "no model answered"
  },
  {
@@ -9719,6 +9719,33 @@
    "00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
+   "00-hq/marketing/skills/brand-voice.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-hq-site-2026w53-copy",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "mkt-copywriter",
+  "kind": "mkt_copy",
+  "title": "3 English posts: M-hq-site-2026w53",
+  "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. You do not need a complex app for every small task.\n2. Study trackers do not have to be expensive or complicated.\n3. Three ways to organize your browser tabs more efficiently.",
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "copy",
+  "round": 1,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md",
+   "00-hq/knowledge/M-hq-site-2026w53-proof.md",
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ]

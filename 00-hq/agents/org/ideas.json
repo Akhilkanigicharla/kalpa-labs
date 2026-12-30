@@ -7249,6 +7249,38 @@
    "rice": 0.0,
    "id": "IDEA0452",
    "at": "2026-12-30T18:26:41Z"
+  },
+  {
+   "title": "Automated Syllabus Verification & Compliance API",
+   "kind": "api",
+   "why": "The 'Syllabus verifier' role has the lowest quality score (3.0 stars) with only 26/58 tasks marked good, indicating high error rates in manual verification. An API that automates this using structured data would reduce errors, increase reliability for exam kits, and allow selling verification services to other ed-tech platforms.",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0453",
+   "at": "2026-12-30T18:59:54Z"
+  },
+  {
+   "title": "AI-Powered Question Bank Quality Control Module",
+   "kind": "app",
+   "why": "The 'Question bank author' role has a 3.0-star rating with only 3/21 good tasks, suggesting significant quality issues in generated or authored questions. A dedicated app/module that uses the high-performing 'Fact checker' (3.5 stars) and 'Exam subject expert' workflows to auto-grade and filter questions before release would stop lost sales due to bad content and improve kit reliability.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0454",
+   "at": "2026-12-30T18:59:54Z"
   }
  ]
 }

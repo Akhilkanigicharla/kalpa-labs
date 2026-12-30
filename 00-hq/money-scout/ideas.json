@@ -3724,6 +3724,50 @@
    "world": "b4",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0081": {
+   "id": "MS0081",
+   "concept": "Marlin-4B, 2.6 GB model beating Mistral",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51105330",
+     "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+     "text": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s https://github.com/simeronAI/marlin",
+     "signals": {
+      "points": 481,
+      "comments": 123
+     },
+     "licence": "n/a",
+     "at": "2026-12-29T15:45:09Z",
+     "ok": true,
+     "concept": "Marlin-4B, 2.6 GB model beating Mistral",
+     "who_pays": "Developers and startups",
+     "how_earns": "Subscription or pay‑per‑use",
+     "kalpa_angle": "Leverage free open‑source model, add Kalpa API layer, free tier for low usage",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Developers and startups",
+   "how_earns": "Subscription or pay‑per‑use",
+   "kalpa_angle": "Leverage free open‑source model, add Kalpa API layer, free tier for low usage",
+   "stage": "new",
+   "found": "2026-12-30T04:45:43.404117+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3833,7 +3877,8 @@
   "http://arxiv.org/abs/2612.45896v1",
   "http://arxiv.org/abs/2612.45692v1",
   "http://arxiv.org/abs/2612.45506v1",
-  "http://arxiv.org/abs/2612.45476v1"
+  "http://arxiv.org/abs/2612.45476v1",
+  "https://news.ycombinator.com/item?id=51105330"
  ],
  "stats": {
   "github": {
@@ -3842,7 +3887,7 @@
    "wins": 0
   },
   "hn": {
-   "finds": 21,
+   "finds": 22,
    "planned": 0,
    "wins": 0
   },
@@ -3868,5 +3913,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 80
+ "next_id": 81
 }

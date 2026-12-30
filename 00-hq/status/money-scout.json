@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T04:15:29.780726+00:00",
+ "at": "2026-12-30T04:45:43.404117+00:00",
  "funnel": {
-  "found": 107,
-  "ideas": 80,
-  "new": 65,
+  "found": 108,
+  "ideas": 81,
+  "new": 66,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -892,6 +892,36 @@
      "source": "huggingface",
      "url": "https://huggingface.co/spaces/facebook/MusicGen",
      "title": "MusicGen",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0081",
+   "concept": "Marlin-4B, 2.6 GB model beating Mistral",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Developers and startups",
+   "how_earns": "Subscription or pay‑per‑use",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51105330",
+     "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
      "ok": true
     }
    ]
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0065",
-   "concept": "Automated Proof Review Service",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "theorem‑proving platforms, academic publishers, legal/tech firms",
-   "how_earns": "SaaS subscription and per‑proof verification fees",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.43895v1",
-     "title": "Simon's Principle and the Sustainability of Automated Proof-Solving",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1927,8 +1927,8 @@
   },
   {
    "name": "hn",
-   "budget": 19,
-   "finds": 21,
+   "budget": 18,
+   "finds": 22,
    "planned": 0,
    "wins": 0
   },

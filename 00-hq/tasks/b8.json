@@ -1415,10 +1415,19 @@
   "owner": "Kalpa",
   "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:12+00:00",
-  "updated": "2026-12-30T17:51:38Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T18:22:44Z",
+  "kind": "code",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-qa-e2e.md"
  },
  {
   "id": "OW-first-rnd-experiment",
@@ -1428,7 +1437,9 @@
   "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:18+00:00"
+  "created": "2026-12-27T02:48:18+00:00",
+  "updated": "2026-12-30T18:25:29Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-product-pm-apps",

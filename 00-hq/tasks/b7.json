@@ -1482,26 +1482,24 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-30T00:00:00Z",
   "recurring": "desk-news",
-  "updated": "2026-12-30T00:23:42Z",
+  "updated": "2026-12-30T00:52:40Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 3
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- INDUSINDBK: the filing shows board meeting on 23-Jan-2027, not 2027-01-21; correct the date or relabel 2027-01-21 as the next results date.\n- Replace “Yahoo Finance link.” placeholders with the actual Yahoo Finance URL for each stock.",
-  "draft_prev": "**Restated task:** Provide one bull point, one bear point and any dated corporate event (next 30 days) for each of the five paper names, using only the facts in sheet A486 and linking each news fact.\n\n---\n\n### BAJAJFINSV  \n- **Bull:** Revenue growth +17.2 % and profit growth +23.2 % show strong top‑line and bottom‑line momentum【07‑trading/research/desk/latest.md】 – Yahoo Finance link.  \n- **Bear:** Share price ₹1,813.9 is ₹10.7 below its 200‑day average (₹1,824.57) which is falling, indicating downside pressure【07‑trading/research/desk/latest.md】 – Yahoo Finance link.  \n- **Next 30 days:** No scheduled corporate events in the next 30 days.  \n\n### HINDALCO  \n- **Bull:** Profit growth +58.8 % and revenue growth +38.8 % highlight robust earnings expansion【07‑trading/research/desk/latest.md】 – Yahoo Finance link.  \n- **Bear:** Share price ₹901.7 sits below its falling 200‑day average (₹975.07), a bearish technical signal【07‑trading/research/desk/latest.md】 – Yahoo Finance link.  \n- **Next 30 days:** No scheduled corporate events in the next 30 days.  \n\n### INDUSINDBK  \n- **Bull:** Revenue growth +63.1 % and profit margin 15.7 % point to strong profitability and growth potential【07‑trading/research/desk/latest.md】 – Yahoo Finance link.  \n- **Bear:** Price is still 7.6 % below its 1‑year high despite being above the 200‑day average, suggesting lingering weakness【07‑trading/research/desk/latest.md】 – Yahoo Finance link.  \n- **Next 30 days:** Board meeting scheduled for 2027‑01‑21 (see filing)【07‑trading/research/desk/latest.md】 – https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1656_WebXMLFile_20261222_164433236.xml  \n\n### SHRIRAMFIN  \n- **Bull:** **UNVERIFIED – no positive metric in sheet**.  \n- **Bear:** Trading‑window closure announced, potentially restricting share‑holder activity【07‑trading/research/desk/latest.md】 – https://nsearchives.nseindia.in/corporate/Mathew_29122026121458_BSENSETradingWindowClosureDec26.pdf  \n- **Next 30 days:** No scheduled corporate events in the next 30 days (date not present in sheet).  \n\n### GOLDBEES  \n- **Bull:** **UNVERIFIED – no positive metric in sheet**.  \n- **Bear:** Share price ₹102.52 is well below its falling 200‑day average (₹120.01), a clear bearish technical stance【07‑trading/research/desk/latest.md】 – Yahoo Finance link.  \n- **Next 30 days:** No scheduled corporate events in the next 30 days.  \n\n---\n\n**Paper research for Akhil's own use, not advice.**",
-  "best_rank": 14
+  "output": "00-hq/knowledge/R-b7-desk-news-20261230.md"
  },
  {
   "id": "R-b7-desk-technicals-20261230",
@@ -1510,25 +1508,23 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-30T00:00:00Z",
   "recurring": "desk-technicals",
-  "updated": "2026-12-30T00:25:44Z",
+  "updated": "2026-12-30T00:54:13Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "scores": {
-   "accuracy": 4,
+   "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- SHRIRAMFIN: do not claim the sheet lacks data; write \"price/200-day data not visible in the provided excerpt; UNVERIFIED\" and keep all SHRIRAMFIN trend facts UNVERIFIED.\n- Summary: qualify \"Only 1 of 5 names\" as based on visible data only, since SHRIRAMFIN trend is unknown.",
-  "draft_prev": "**Trend facts (as of 2026‑12‑29)**  \n\n- **BAJAJFINSV** – price ₹1,813.9 **below** its 200‑day average ₹1,824.57, which is **falling**; 1‑month ‑1.9 %, 3‑months +2.9 %; 1‑year‑high distance ‑13.8 %【07‑trading/research/desk/latest.md】.  \n- **HINDALCO** – price ₹901.7 **below** its 200‑day average ₹975.07, which is **falling**; 1‑month ‑2.3 %, 3‑months ‑8.2 %; 1‑year‑high distance ‑21.2 %【07‑trading/research/desk/latest.md】.  \n- **INDUSINDBK** – price ₹988.0 **above** its 200‑day average ₹927.87, which is **rising**; 1‑month +3.1 %, 3‑months +7.4 %; 1‑year‑high distance ‑7.6 %【07‑trading/research/desk/latest.md】.  \n- **GOLDBEES** – price ₹102.52 **below** its 200‑day average ₹120.01, which is **falling**; 1‑month +1.6 %, 3‑months ‑17.8 %; 1‑year‑high distance ‑30.0 %【07‑trading/research/desk/latest.md】.  \n- **SHRIRAMFIN** – trend data not provided in the sheet; **UNVERIFIED**【UNVERIFIED】.  \n\n**Summary:** Only **1** of the 5 names (INDUSINDBK) is **above a rising 200‑day average**.  \n\n**Tested base‑rate (past data, not a forecast):** “Stocks above a rising 200‑day average earned +3.4 % per 3 months after costs, +0.55 % over the index” (A485)【07‑trading/research/desk/latest.md】.  \n\n*Paper research for Akhil's own use, not advice.*",
-  "best_rank": 19
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261230.md"
  }
 ]

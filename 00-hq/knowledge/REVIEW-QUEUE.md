@@ -18,5 +18,5 @@
 | 11 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 24 d |
 | 12 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 25 d |
 | 13 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 25 d |
-| 14 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 55 d |
+| 14 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 56 d |
 | 15 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 33 d |

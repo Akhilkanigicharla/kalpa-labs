@@ -7137,6 +7137,38 @@
    "rice": 0.0,
    "id": "IDEA0445",
    "at": "2026-12-30T15:55:44Z"
+  },
+  {
+   "title": "Launch 'Exam-Ready' Verified Question Bank API",
+   "kind": "api",
+   "why": "Current 'Question bank author' (3.0 stars) and 'Syllabus verifier' (3.0 stars) roles show high error rates, risking product reliability. However, 'Exam subject expert' has high volume (114 tasks) and 'Voice/Video' roles are top-rated (4.5 stars). By creating an API that serves only questions that have passed a strict 'Syllabus Verifier' + 'Fact Checker' pipeline (using the high-performing verification logic), Kalpa can sell reliable, exam-ready content to edtech apps, fixing the 'lost sales' cau",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0446",
+   "at": "2026-12-30T16:27:43Z"
+  },
+  {
+   "title": "Automated Multilingual Exam Kit Generator (Telugu/Hindi)",
+   "kind": "kit",
+   "why": "The 'Translator (Telugu and Hindi)' role is a top performer (4.5 stars, 26/28 good), indicating high reliability in localization. Combining this with the high-volume 'Exam subject expert' data allows Kalpa to offer a premium 'Regional Exam Kit' product. This leverages the strongest asset (translation quality) to create a sellable, localized exam prep package for the large Indian market, differentiating from generic English-only competitors.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0447",
+   "at": "2026-12-30T16:27:43Z"
   }
  ]
 }

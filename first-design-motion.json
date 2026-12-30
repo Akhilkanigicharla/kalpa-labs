@@ -3,7 +3,7 @@
  "title": "Motion and interaction designer (Design): Which taps still give no feedback",
  "waits": "team",
  "world": "hq",
- "status": "open",
+ "status": "done",
  "next": [
   "From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.",
   "read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css",
@@ -11,14 +11,14 @@
   "checked by: design-critic",
   "target: quality; product: Every product page; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:28+00:00",
+ "touched": "2026-12-30T02:47:35+00:00",
  "role": "design-motion",
  "read": [
   "00-hq/design/tap.css",
   "00-hq/design/MOTION-20.md",
   "08-microapps/qr/styles.css"
  ],
- "proof": "a list of controls by page",
+ "proof": "file 00-hq/knowledge/OW-first-design-motion.md (judges passed it)",
  "checker": "design-critic",
  "rank": 41,
  "product": "Every product page",

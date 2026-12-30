@@ -1,0 +1,52 @@
+{
+ "items": [
+  {
+   "id": "20270101-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-01T03:00:00+00:00",
+   "text": "పరీక్షల చదువు ప్రణాళికను ట్రాక్ చేయలేకపోతున్నారా?  \nKalpa Kits యాప్‌ను డౌన్‌లోడ్ చేసి, ఆఫ్‌లైన్‌లో మీ పురోగతిని నమోదు చేయండి.  \nఒక పేజీలో లక్ష్యాలు వ్రాసి, రోజువారీ పూర్తి చేసిన అంశాలను గుర్తించండి.  \nఇది తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \nహైదరాబాద్‌లోని విద్యార్థులకు ఇది ప్రత్యేకంగా రూపొందించబడింది.  \n\nCan't keep track of your exam study plan?  \nDownload the Kalpa Kits app and record your progress offline.  \nWrite your goals on one page and tick off topics each day.  \nIt works in Telugu, English and Hindi for UPSC, SSC, GATE, banking and RRB exams.  \nDesigned for students in Hyderabad and across India.  \n\n#Hyderabad #ExamPrep #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-30T00:31:22.693958+00:00"
+  },
+  {
+   "id": "20270101-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-01T14:00:00+00:00",
+   "text": "హైదరాబాద్‌లో పరీక్షా సిద్ధతను ట్రాక్ చేయడానికి సరైన సాధనం కావాలి.  \nఉచిత ఆఫ్‌లైన్ ట్రాకర్‌ను డౌన్‌లోడ్ చేయండి.  \nమీ పరీక్షను ఎంచుకుని, ఇంటర్నెట్ లేకుండా ఉపయోగించండి.  \nరోజువారీ లక్ష్యాలు, అధ్యాయాలు, సమీక్షలను నమోదు చేయండి.  \nఇది తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో 28 రాష్ట్ర‑కేంద్ర పరీక్షలకు పనిచేస్తుంది.  \n\nA reliable way to track exam prep in Hyderabad.  \nDownload the free offline tracker.  \nSelect your exam and use it without internet.  \nLog daily goals, chapters, and review notes.  \nIt works in Telugu, English and Hindi for 28 state and central exams.  \n\n#Hyderabad #StudyTracker #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-30T00:32:28.873523+00:00"
+  }
+ ]
+}

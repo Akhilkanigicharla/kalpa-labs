@@ -6369,6 +6369,38 @@
    "rice": 0.0,
    "id": "IDEA0397",
    "at": "2026-12-30T00:35:24Z"
+  },
+  {
+   "title": "Two-stage verification protocol for Question Bank and Syllabus content",
+   "kind": "process",
+   "why": "Exam subject expert (62/114 good), Syllabus verifier (26/58 good), and Question bank author (2/16 good, 3.0 stars) show high failure rates that degrade exam kit reliability and quality. Implementing a standardized rubric and peer validation loop before publishing will resolve content accuracy issues.",
+   "by": "content-fact-checker",
+   "reach": 1500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0398",
+   "at": "2026-12-30T01:04:27Z"
+  },
+  {
+   "title": "Multilingual Video & Audio Exam Prep Module Offer",
+   "kind": "kit",
+   "why": "Voice and narration (22/22 good, 4.5 stars), Video producer and editor (21/22 good, 4.5 stars), and Translators for Telugu and Hindi (25/27 good, 4.5 stars) consistently perform at peak quality. Packaging these high-performing capabilities into translated multimedia exam revision modules directly monetizes our strongest content assets.",
+   "by": "content-fact-checker",
+   "reach": 2500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0399",
+   "at": "2026-12-30T01:04:27Z"
   }
  ]
 }

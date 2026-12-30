@@ -1482,7 +1482,7 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -1499,7 +1499,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b7-desk-news-20261230.md"
+  "output": "00-hq/knowledge/R-b7-desk-news-20261230.md",
+  "reviewed": "2026-12-30T01:01:48Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft cites specific financial figures and dates (e.g., 2027 board meeting, specific growth percentages) that are not present in the provided context, violating the rule to mark unseen facts as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-technicals-20261230",
@@ -1508,7 +1511,7 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -1525,6 +1528,9 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b7-desk-technicals-20261230.md"
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261230.md",
+  "reviewed": "2026-12-30T01:01:48Z",
+  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): It cites A485 for the tested base rate, but the task says A486 is the fact sheet and A485 is the failed momentum-reset test.",
+  "closed_by": "closer (free models)"
  }
 ]

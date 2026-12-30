@@ -1178,31 +1178,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-cs-voc",
-  "world": "b8",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
-  "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The agent invented a price (₹299) and specific technical results (2s FCP) without marking them as UNVERIFIED.",
-  "status": "rejected",
-  "created": "2026-12-26T02:47:42+00:00",
-  "updated": "2026-12-29T08:53:41Z",
-  "kind": "reasoning",
-  "model": "gemini-3.6-flash",
-  "vmodel": "openai/gpt-oss-20b",
-  "role": "exec-ceo",
-  "tries": 3,
-  "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 2,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-first-cs-voc.md",
-  "editor_fix": 1,
-  "vigil_notes": "FIX:  \n- Correct the Claude‑plan statement: Map Story skills require a paid Claude plan with code execution turned on; the made‑for‑you video option requires no Claude plan."
- },
- {
   "id": "OW-first-design-ux-research",
   "world": "b8",
   "priority": "P1",
@@ -1496,5 +1471,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-27T02:48:42+00:00"
+ },
+ {
+  "id": "OW-first-cs-voc",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
+  "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-30T02:47:31+00:00"
  }
 ]

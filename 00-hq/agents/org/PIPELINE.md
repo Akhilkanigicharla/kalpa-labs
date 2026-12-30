@@ -13,7 +13,7 @@
 | G8 approval | - |
 | G9 release | - |
 
-Overdue: IDEA0162 (G0 idea, 118 h), IDEA0163 (G0 idea, 118 h), IDEA0243 (G0 idea, 87 h), IDEA0242 (G0 idea, 87 h), IDEA0262 (G0 idea, 75 h), IDEA0263 (G0 idea, 75 h)
+Overdue: IDEA0162 (G0 idea, 119 h), IDEA0163 (G0 idea, 118 h), IDEA0243 (G0 idea, 88 h), IDEA0242 (G0 idea, 87 h), IDEA0262 (G0 idea, 76 h), IDEA0263 (G0 idea, 75 h)
 Open sev1/sev2 incidents without postmortem: none
 Audit trail intact: yes
 

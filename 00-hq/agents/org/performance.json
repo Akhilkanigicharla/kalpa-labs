@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T08:58:04Z",
+ "at": "2026-12-30T09:28:28Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -662,7 +662,7 @@
    "role": "mkt-strategist",
    "dept": "marketing",
    "stars": 4.0,
-   "n": 32,
+   "n": 33,
    "rejected": 2
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-30T08:58:04Z",
+ "updated": "2026-12-30T09:28:28Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1215,7 +1215,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.39,
+   "score": 3.4,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.39,
+   "score": 3.4,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1848,11 +1848,11 @@
   "mkt-strategist": {
    "name": "Campaign strategist",
    "dept": "marketing",
-   "tasks": 32,
-   "good": 29,
+   "tasks": 33,
+   "good": 30,
    "stars": 4.0,
-   "score": 4.2,
-   "rank_score": 0.7578,
+   "score": 4.22,
+   "rank_score": 0.7643,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2265,7 +2265,7 @@
   "security": 0.438,
   "design": 0.908,
   "content": 0.654,
-  "marketing": 0.643,
+  "marketing": 0.645,
   "sales": 0.652,
   "customer": 0.535,
   "finance": 0.461,

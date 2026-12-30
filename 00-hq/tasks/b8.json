@@ -1372,15 +1372,19 @@
   "owner": "Kalpa",
   "title": "Compliance officer (Legal and compliance): Compliance read of the one page that takes money",
   "details": "From the open-work list (the brain handed it out). Steps: Check price shown in full, refund words, 18+ line, claims and the demo label against our legal notes. AI review, not an advocate's opinion.; read: 00-hq/site/map-story/index.html, 00-hq/site/refunds.html, 00-hq/research/legal-india-2026-12-13.md; proof: each finding quotes the page and the rule; checked by: exec-gatekeeper; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:02+00:00",
-  "updated": "2026-12-30T13:51:49Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Not legal advice: checked against Kalpa checks L1-L30 only.\n\n1. P0 · 00-hq/site/map-story/index.html#L22‑L25 · \"Get the Map Story skill for ₹299\" · Rule: Every post for the skills must say the paid-Claude-plan requirement. · Fix: Add \"Requires a paid Claude plan with code execution turned on.\"\n\n2. P0 · 00-hq/site/map-story/index.html#L140‑L145 · [Missing 18+ line] · Rule: Payment pages must state the user is 18 or older. · Fix: Add \"You must be 18 or older to make a purchase.\"\n\n3. P0 · 00-hq/site/refunds.html#L10‑L12 · \"Refunds are processed based on request\" · Rule: Conditions and timeline for refunds must be clear; no discretion allowed (7-day window, full refund if it doesn't work as described). · Fix: Change to \"Full refund if asked within 7 days of paying and it doesn't work as described.\"\n\n4. P1 · 00-hq/site/map-story/index.html#L45‑L50 · \"See the skill in action\" · Rule: Demos must be clearly labeled as demos. · Fix: Change label to \"Demo: See the skill in action.\"\n\n5. P1 · 00-hq/site/map-story/index.html#L110‑L112 · \"Available for all users\" · Rule: Paying from outside India \"opens soon\". · Fix: Change to \"Pay in India via Razorpay. For buyers outside India: opens soon.\"\n\nLawyer read: NEEDS LAWYER - P0 issues regarding age consent and refund transparency.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-30T14:21:54Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-legal-compliance.md"
  },
  {
   "id": "OW-first-product-pm-api",
@@ -1389,15 +1393,20 @@
   "owner": "Kalpa",
   "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
   "details": "From the open-work list (the brain handed it out). Steps: One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.; read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md; proof: a build or drop line with its reason; checked by: product-gate; target: money; product: Chart Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:06+00:00",
-  "updated": "2026-12-30T13:52:34Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Target: Small newsrooms and automated content sites—users needing visual data stories without the dev overhead.\nEndpoint: `POST /v1/chart-story`—payload: JSON data and theme; response: SVG or interactive HTML.\nLimits: 5 requests per minute—throttled to protect the LLM budget.\nCosts: Claude 3.5 Sonnet API—the heavy lifter. Cloudflare Workers—negligible on the free tier (00-hq/CLOUDFLARE.md).\nBuild. High-margin B2B potential. Current Chart Story (08-microapps/chart-story/README.md) requires a user's paid Claude plan; an API shifts that cost to us. We charge a premium for the convenience.\n\nLawyer read: none needed for these findings.",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2026-12-30T14:23:12Z",
+  "kind": "reasoning",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-product-pm-api.md"
  },
  {
   "id": "OW-first-qa-e2e",

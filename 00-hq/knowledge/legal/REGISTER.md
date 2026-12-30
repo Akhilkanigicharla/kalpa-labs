@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b1-objections-20261229 · Legal check of R-b1-objections-20261229 (b1): Weekly: 5 owner objections + short honest re
+_2026-12-30T04:51:53Z · `00-hq/knowledge/L-R-b1-objections-20261229.md`_
+- 1. P0 · L23 · "Costs are per message (utility/marketing) plus GST." · Rule: No GST wording without a GSTIN · Fix: Remove “plus GST”.
+- 2. P0 · L3 · "Just one fixed monthly price." · Rule: Total price must disclose all components (setup fee + recurring fee) · Fix: Add mention of the applicable BotBhai setup fee before stating the monthly price.
+
 ### L-R-b6-insight-20261229 · Legal check of R-b6-insight-20261229 (b6): AI FinOps + guardrails: one LinkedIn-style insi
 _2026-12-30T02:23:49Z · `00-hq/knowledge/L-R-b6-insight-20261229.md`_
 - 1. P0 · L11 · "I provide a free AI bill X-ray" · Rule: Ads styled as news or insights must be labeled · Fix: Ensure the post is clearly identifiable as a promotional post by Kalpa Labs, not just a generic insight.
@@ -155,7 +160,3 @@ _2026-12-25T09:44:12Z · `00-hq/knowledge/L-R-b3-faq-20261223.md`_
 - 1. P0 · L4 · MISSING: refund policy · Rule: Conditions and timeline must be clear · Fix: Add "Full refund available if requested within 7 days and the kit does not work as described"
 - 2. P0 · L2 · MISSING: grievance officer details · Rule: Officer name and contact required · Fix: Add "Grievance Officer: [Name], email [grievance@kalpalabs.com]"
 - Lawyer read: NEEDS LAWYER - Grievance officer is a real person
-
-### L-R-hq-youtube-20261224 · Legal check of R-hq-youtube-20261224 (hq): YouTube Short script for @KalpaLabs: this week'
-_2026-12-25T09:21:10Z · `00-hq/knowledge/L-R-hq-youtube-20261224.md`_
-- 1. P1 · L11 · "Try our free static tool: [Link to Kalpa QR World - UNVERIFIED URL placeholder]" · Rule: Disguised ad or self-promotional software tool link in content requires clear brand attribution or ad label · Fix: "Try our free static tool on Kalpa Labs: [Link to Kalpa QR World - UNVERIFIED URL

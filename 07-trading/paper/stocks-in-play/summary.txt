@@ -1,5 +1,7 @@
-Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-29 · Rs 5,000
-Busiest sectors by opening volume (x normal): FMCG 9.66x, Energy 2.02x, Auto 1.41x
-  NTPC       Energy     short vol 3.84x in 09:25 @ 315.69 out 09:25 @ 316.34 (stop) -0.31%
-Running: 24 trades over 27 sessions, win 12%, net -0.79% of capital
+Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-30 · Rs 5,000
+Busiest sectors by opening volume (x normal): Financials 3.32x, Consumer 2.9x, Metals 1.73x
+  TRENT      Consumer   long  vol 4.65x in 09:25 @ 3339.87 out 10:00 @ 3331.12 (stop) -0.37%
+  BAJAJFINSV Financials long  vol 4.21x in 09:25 @ 1859.77 out 09:25 @ 1856.14 (stop) -0.30%
+  BAJFINANCE Financials long  vol 2.43x in 09:25 @ 1101.22 out 10:35 @ 1098.48 (stop) -0.36%
+Running: 27 trades over 28 sessions, win 11%, net -1.13% of capital
 REJECTED on Aug-Nov 2026 data (-3.7% after costs). Paper only. Not advice.

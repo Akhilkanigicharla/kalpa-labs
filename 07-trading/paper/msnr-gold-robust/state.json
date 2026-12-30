@@ -5,14 +5,14 @@
  "candidates": {
   "1h_fresh_short_k2": {
    "trades": 45,
-   "sum_r": 12.87,
-   "avg_r": 0.286,
+   "sum_r": 14.48,
+   "avg_r": 0.322,
    "verdict": "earning"
   },
   "1h_fresh_short_k2_story": {
    "trades": 45,
-   "sum_r": 12.87,
-   "avg_r": 0.286,
+   "sum_r": 14.48,
+   "avg_r": 0.322,
    "verdict": "earning"
   },
   "4h_fresh_short_k5": {

@@ -2860,8 +2860,18 @@
   ],
   "created": "2026-12-31T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-30T21:20:38Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T21:52:25Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "role": "content-syllabus-verifier",
+  "lint_last": [
+   "needs at least 2 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
+  "draft_prev": "1. L55: Standard tier includes win-back, but COMPANY FACTS lists it as a ₹999 add-on. Fix: Move win-back to add-ons.\n2. L55: The plan lists the SEO mini-site in Standard, but COMPANY FACTS lists website glow-up as a ₹4,999 add-on. Fix: Move mini-site to add-ons.\n3. L24: The ₹85,000 revenue for Month 12 exceeds the MRR of the 26 listed clients. Fix: Adjust revenue or increase client count.\n4. L28: The pause condition on 31 Jan 2027 lacks a corresponding milestone in the revenue table. Fix: Add a \"Pause/Go\" milestone to the table.\n5. L55: Web voice appears in Standard, but COMPANY FACTS does not define or price it. Fix: Define web voice or mark as UNVERIFIED.",
+  "best_rank": -1
  },
  {
   "id": "R-b1-enhance-20261231",
@@ -2876,6 +2886,13 @@
    "01-botbhai/README.md"
   ],
   "created": "2026-12-31T00:00:00Z",
-  "recurring": "enhance"
+  "recurring": "enhance",
+  "updated": "2026-12-30T21:54:54Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "1. Update empty state copy\nChange \"No messages yet\" to \"Inbox is clear. BotBhai is on duty.\" This matches the helpful tone of other empty states.\nWhere: Inbox screen.\nHow to test: Open the inbox on a 390 px phone with no active chats.\n\n2. Add language toggle (UNVERIFIED)\nAdd a selector for English, Telugu, Hindi, Tenglish, and Hinglish to let owners switch the interface language.\nWhere: Dashboard footer.\nHow to test: Tap the toggle and verify the UI text changes to the selected language.\n\n3. Reduce taps for dashboard access\nAdd a Dashboard icon to the chat header so the user can jump to the main screen without going back to the chat list first.\nWhere: Inbox chat view.\nHow to test: Open any chat on a 390 px phone and tap the icon to return to the dashboard in one tap.",
+   "gemma-4-31b-it"
+  ]
  }
 ]

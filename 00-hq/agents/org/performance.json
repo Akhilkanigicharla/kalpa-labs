@@ -1,13 +1,13 @@
 {
- "at": "2026-12-30T07:54:42Z",
+ "at": "2026-12-30T08:30:04Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 4.0,
-   "n": 41,
-   "rejected": 13
+   "n": 42,
+   "rejected": 15
   },
   {
    "agent": "Chief of staff",
@@ -406,7 +406,7 @@
    "role": "design-ui",
    "dept": "design",
    "stars": 4.5,
-   "n": 22,
+   "n": 23,
    "rejected": 0
   },
   {
@@ -510,7 +510,7 @@
    "role": "content-voice",
    "dept": "content",
    "stars": 4.5,
-   "n": 22,
+   "n": 23,
    "rejected": 0
   },
   {
@@ -542,8 +542,8 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.0,
-   "n": 19,
-   "rejected": 17
+   "n": 20,
+   "rejected": 18
   },
   {
    "agent": "Translator (Telugu and Hindi)",
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-30T07:54:42Z",
+ "updated": "2026-12-30T08:30:04Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 41,
-   "good": 28,
+   "tasks": 42,
+   "good": 27,
    "stars": 4.0,
-   "score": 3.82,
-   "rank_score": 0.5302,
+   "score": 3.79,
+   "rank_score": 0.4917,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1464,11 +1464,11 @@
   "design-ui": {
    "name": "Product and UI designer",
    "dept": "design",
-   "tasks": 22,
-   "good": 22,
+   "tasks": 23,
+   "good": 23,
    "stars": 4.5,
-   "score": 4.49,
-   "rank_score": 0.8513,
+   "score": 4.5,
+   "rank_score": 0.8569,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1620,11 +1620,11 @@
   "content-voice": {
    "name": "Voice and narration",
    "dept": "content",
-   "tasks": 22,
-   "good": 22,
+   "tasks": 23,
+   "good": 23,
    "stars": 4.5,
-   "score": 4.47,
-   "rank_score": 0.8513,
+   "score": 4.49,
+   "rank_score": 0.8569,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1668,11 +1668,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 19,
+   "tasks": 20,
    "good": 2,
    "stars": 3.0,
-   "score": 2.9,
-   "rank_score": 0.0294,
+   "score": 2.87,
+   "rank_score": 0.0279,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2257,13 +2257,13 @@
  },
  "company_mean": 0.624,
  "dept_mean": {
-  "exec": 0.647,
+  "exec": 0.64,
   "product": 0.413,
   "rnd": 0.518,
   "eng": 0.425,
   "quality": 0.438,
   "security": 0.438,
-  "design": 0.907,
+  "design": 0.908,
   "content": 0.654,
   "marketing": 0.642,
   "sales": 0.643,

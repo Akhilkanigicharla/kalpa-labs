@@ -3437,7 +3437,7 @@
   "owner": "Kalpa",
   "title": "Tax (GST and VAT) (Finance): What changes in tax the day PayPal opens",
   "details": "From the open-work list (the brain handed it out). Steps: From our own tax note only: India, EU, UK and US, one line each, and what Sir must decide. AI review, not a tax adviser's opinion.; read: 00-hq/worldwide-readiness.md, 00-hq/research/worldwide-2026-12-22/legal-tax.md; proof: each line cites the note; checked by: fin-auditor; target: money; product: Sales abroad; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The decision line incorrectly refers to Akhil instead of Sir, violating the requirement to state what Sir must decide.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-27T02:47:49+00:00",
   "updated": "2026-12-30T04:51:27Z",
   "kind": "review",
@@ -3450,7 +3450,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-fin-tax.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-30T08:29:34Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly follows all task instructions, cites the required research file, covers India, EU, UK, and US in one line each, and accurately specifies what Sir must decide.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-mkt-ads",
@@ -3458,10 +3461,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
-  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemini-3.5-flash-lite): The draft says verdict is go, but nothing is on sale and no money is spent until Akhil says go.",
+  "status": "todo",
   "created": "2026-12-27T02:47:54+00:00",
-  "updated": "2026-12-30T06:21:37Z",
+  "updated": "2026-12-30T08:29:34Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
@@ -3472,7 +3475,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-mkt-ads.md"
+  "output": "00-hq/knowledge/OW-first-mkt-ads.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-product-gate",
@@ -3480,10 +3484,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
-  "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes an unverified date, which violates the rule against inventing dates.",
+  "status": "todo",
   "created": "2026-12-27T02:48:01+00:00",
-  "updated": "2026-12-30T06:55:46Z",
+  "updated": "2026-12-30T08:29:34Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",
@@ -3495,7 +3499,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-product-gate.md"
+  "output": "00-hq/knowledge/OW-first-product-gate.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-reply-set",
@@ -3504,7 +3509,7 @@
   "owner": "Kalpa",
   "title": "Ready replies for the eight questions buyers ask most",
   "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:15+00:00",
   "updated": "2026-12-30T08:23:59Z",
   "kind": "reasoning",
@@ -3517,7 +3522,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-reply-set.md"
+  "output": "00-hq/knowledge/OW-first-reply-set.md",
+  "reviewed": "2026-12-30T08:29:34Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): Draft uses placeholders and claims not supported by any provided file, so it is not grounded in the repository data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-rnd-idea-generator",
@@ -3526,7 +3534,7 @@
   "owner": "Kalpa",
   "title": "Idea generator (R&D (money research)): Three products we could sell worldwide from parts we already have",
   "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:19+00:00",
   "updated": "2026-12-30T08:24:49Z",
   "kind": "extract",
@@ -3538,7 +3546,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-rnd-idea-generator.md"
+  "output": "00-hq/knowledge/OW-first-rnd-idea-generator.md",
+  "reviewed": "2026-12-30T08:29:34Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): The draft cites unverified parts and prices not supported by the provided repository files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-sale-gaps",

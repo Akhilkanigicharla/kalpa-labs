@@ -6769,6 +6769,22 @@
    "rice": 0.0,
    "id": "IDEA0422",
    "at": "2026-12-30T07:54:43Z"
+  },
+  {
+   "title": "AI-Powered Question Bank Quality Filter",
+   "kind": "process",
+   "why": "The Question Bank Author role has the worst performance ratio (2/20 good, 10% success rate) with a 3.0-star rating. This suggests the current process for generating or validating questions is failing. Implementing an automated quality filter or AI-assisted validation step before human review would stop low-quality content from entering the exam kits, improving product reliability and reducing rework costs.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0423",
+   "at": "2026-12-30T08:30:06Z"
   }
  ]
 }

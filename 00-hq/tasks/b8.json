@@ -1238,7 +1238,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.; read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md; proof: each miss quotes the tag; checked by: eng-code-reviewer; target: quality; product: Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific line numbers and code snippets that are not present in the provided context, violating the rule that facts not in the repo files must be marked UNVERIFIED without fabrication.",
   "status": "todo",
   "created": "2026-12-26T02:48:05+00:00",
-  "updated": "2026-12-30T04:18:17Z",
+  "updated": "2026-12-30T04:24:12Z",
   "kind": "code",
   "model": "openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",

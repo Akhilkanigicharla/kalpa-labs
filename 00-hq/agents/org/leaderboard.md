@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-30T02:27:13Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-30T02:57:47Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -16,10 +16,10 @@ _Updated 2026-12-30T02:27:13Z. Stars from reviewer scores, real outcomes and Sir
 | 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 84 (65) | keep |
 | 11 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 58 (34) | keep |
 | 12 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
-| 13 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 90 (44) | keep |
-| 14 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 31 (17) | keep |
-| 15 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
-| 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 37 (19) | keep |
+| 13 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 33 (20) | keep |
+| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 90 (44) | keep |
+| 15 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 31 (17) | keep |
+| 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
 | 17 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 41 (18) | keep |

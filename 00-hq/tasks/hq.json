@@ -3411,10 +3411,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Owner registry keeper (Executive and PMO): One named owner for each product",
-  "details": "From the open-work list (the brain handed it out). Steps: From the role list: who owns each live product, who checks it, and which has nobody.; read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json; proof: no product without an owner or a clear gap; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: From the role list: who owns each live product, who checks it, and which has nobody.; read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json; proof: no product without an owner or a clear gap; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-26b-a4b-it): The draft includes a redundant \"Both Skills\" entry and unrequested \"verdict\" and \"reason\" fields.",
+  "status": "todo",
   "created": "2026-12-27T02:47:45+00:00",
-  "updated": "2026-12-30T02:53:32Z",
+  "updated": "2026-12-30T02:54:46Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
@@ -3424,7 +3424,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-exec-dri-keeper.md"
+  "output": "00-hq/knowledge/OW-first-exec-dri-keeper.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-fin-tax",

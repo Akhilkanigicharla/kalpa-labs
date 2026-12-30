@@ -6465,6 +6465,22 @@
    "rice": 0.0,
    "id": "IDEA0403",
    "at": "2026-12-30T01:58:58Z"
+  },
+  {
+   "title": "High-Volume Voice Narration Service for Exam Kits",
+   "kind": "service",
+   "why": "The 'Voice and narration' role has a perfect 100% success rate (22/22 good, 4.5 stars), proving this is a high-quality, scalable asset. Offering this as a premium add-on service (e.g., 'Audio Study Mode') for exam kits leverages a proven strength to increase average order value and differentiate Kalpa from static text-only competitors.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0404",
+   "at": "2026-12-30T02:27:44Z"
   }
  ]
 }

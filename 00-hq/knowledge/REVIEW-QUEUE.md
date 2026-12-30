@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-338 drafts wait for review: advisory 25, b1 13, b2 2, b3 1, b4 11, b5 1, b6 5, b8 3, hq 3, legal 26, marketing 248.
+338 drafts wait for review: advisory 25, b1 13, b2 2, b3 1, b4 11, b5 1, b6 4, b8 3, hq 3, legal 26, marketing 249.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -15,8 +15,8 @@
 | 8 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 53 d |
 | 9 | [R-b6-seo-20261230](R-b6-seo-20261230.md) SEO page draft for AI FinOps + guardrails: next 'todo' row in the cont | b6 | Sutra | 5/5/5/5 |  | 0 d |
 | 10 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 21 d |
-| 11 | [R-b6-insight-20261229](R-b6-insight-20261229.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 1 d |
-| 12 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 24 d |
-| 13 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 24 d |
-| 14 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 24 d |
-| 15 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 55 d |
+| 11 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 24 d |
+| 12 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 24 d |
+| 13 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 24 d |
+| 14 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 55 d |
+| 15 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 33 d |

@@ -897,7 +897,7 @@
   "owner": "Ledger",
   "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
   "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
@@ -915,7 +915,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b6-insight-20261229.md"
+  "output": "00-hq/knowledge/R-b6-insight-20261229.md",
+  "reviewed": "2026-12-30T02:27:11Z",
+  "review_note": "legal: 1. P0 · L11 · \"I provide a free AI bill X-ray\" · Rule: Ads styled as news or insights must be labeled · Fix: Ensure the post is clearly identifiable as a promotional post by Kalpa Labs, not just a generic insight.; 2. P0 · L26 · \"DM for det",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-enhance-20261229",

@@ -3812,6 +3812,50 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0083": {
+   "id": "MS0083",
+   "concept": "Follower aware ad blocker",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/azeep/i-built-an-ad-blocker-that-tells-you-who-was-following-you-22k6",
+     "title": "I built an ad blocker that tells you who was following you",
+     "text": "I built an ad blocker that tells you who was following you Every ad blocker I tried did the same thing: it blocked stuff, showed a number in the toolbar, and...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 1
+     },
+     "licence": "n/a",
+     "at": "2026-12-28T18:45:41Z",
+     "ok": true,
+     "concept": "Follower aware ad blocker",
+     "who_pays": "individual users",
+     "how_earns": "subscription or premium upgrade",
+     "kalpa_angle": "launch free extension, add paid premium for detailed follower analytics using open‑source tools",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "individual users",
+   "how_earns": "subscription or premium upgrade",
+   "kalpa_angle": "launch free extension, add paid premium for detailed follower analytics using open‑source tools",
+   "stage": "new",
+   "found": "2026-12-30T12:45:50.389482+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.4,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -3923,7 +3967,8 @@
   "http://arxiv.org/abs/2612.45506v1",
   "http://arxiv.org/abs/2612.45476v1",
   "https://news.ycombinator.com/item?id=51105330",
-  "https://news.ycombinator.com/item?id=50840628"
+  "https://news.ycombinator.com/item?id=50840628",
+  "https://dev.to/azeep/i-built-an-ad-blocker-that-tells-you-who-was-following-you-22k6"
  ],
  "stats": {
   "github": {
@@ -3937,7 +3982,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 23,
+   "finds": 24,
    "planned": 0,
    "wins": 0
   },
@@ -3958,5 +4003,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 82
+ "next_id": 83
 }

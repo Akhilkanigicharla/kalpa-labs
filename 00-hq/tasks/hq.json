@@ -3359,23 +3359,22 @@
   "owner": "Kalpa",
   "title": "Motion and interaction designer (Design): Which taps still give no feedback",
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2026-12-29T23:52:25Z",
+  "updated": "2026-12-30T00:23:31Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "role": "exec-ceo",
   "tries": 1,
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 3,
+   "complete": 4,
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-design-motion.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "OW-first-eng-database",
@@ -3386,18 +3385,22 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose.; read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md; proof: one row per database; checked by: eng-code-reviewer; target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Kalpa QR is backed up nightly per qr-backup.yml, so the draft incorrectly marks it as UNVERIFIED.",
   "status": "todo",
   "created": "2026-12-26T02:47:54+00:00",
-  "updated": "2026-12-29T01:31:44Z",
+  "updated": "2026-12-30T00:25:28Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 1
   },
   "output": "00-hq/knowledge/OW-first-eng-database.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark BotBhai, JobCard, and Kalpa QR backup schedules as UNVERIFIED (or remove if not verified).\n- Clearly identify which stored data has **no** backup, e.g., “Ledger Peaks has no backup” and mark it UNVERIFIED if not in repo.\n- Ensure no invented facts are presented without the UNVERIFIED label.\n- Align answer to the task: list only the data items lacking backup, not those with backup.\n- Keep language plain English, max 5 bullet points.",
+  "draft_prev": "BotBhai: Nightly (.github/workflows/db-backup.yml)\nJobCard: Nightly (.github/workflows/db-backup.yml)\nKalpa QR: Nightly (.github/workflows/qr-backup.yml)\nLedger Peaks: UNVERIFIED",
+  "best_rank": 4
  },
  {
   "id": "OW-first-eng-ml",

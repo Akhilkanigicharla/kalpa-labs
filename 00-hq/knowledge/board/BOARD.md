@@ -4,13 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-25T14:53 | marketing | handoff | M-b4-tab-lifeboat-2026w52-reel | Natya | Kavi -> Natya |
-| 2026-12-25T14:53 | marketing | handoff | M-b4-tab-lifeboat-2026w52-image | Rekha | Kavi -> Rekha |
-| 2026-12-25T14:53 | marketing | handoff | M-b4-tab-lifeboat-2026w52-telugu | Bhasha | Kavi -> Bhasha |
-| 2026-12-25T14:53 | marketing | handoff | M-b4-tab-lifeboat-2026w52-hindi | Vani | Kavi -> Vani |
-| 2026-12-25T14:53 | marketing | handoff | M-b4-tab-lifeboat-2026w52-seo | Sutra | Kavi -> Sutra |
-| 2026-12-25T14:53 | marketing | handoff | M-b4-tab-lifeboat-2026w52-outreach | Doot | Kavi -> Doot |
-| 2026-12-26T02:54 | marketing | handoff | M-b4-tab-lifeboat-2026w52-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-26T05:54 | marketing | handoff | M-b4-tab-lifeboat-2026w52-copy-r2 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-26T19:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-26T21:53 | marketing | handoff | M-b3-tracker-2026w52-copy-r2 | Kavi | queue checks back to Kavi before legal |
@@ -44,3 +37,10 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-30T11:21 | marketing | handoff | M-hq-book1-part107-launch-hindi | Vani | Kavi -> Vani |
 | 2026-12-30T11:21 | marketing | handoff | M-hq-book1-part107-launch-seo | Sutra | Kavi -> Sutra |
 | 2026-12-30T11:21 | marketing | handoff | M-hq-book1-part107-launch-outreach | Doot | Kavi -> Doot |
+| 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-carousel | Chitra | Kavi -> Chitra |
+| 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-reel | Natya | Kavi -> Natya |
+| 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-image | Rekha | Kavi -> Rekha |
+| 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-telugu | Bhasha | Kavi -> Bhasha |
+| 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-hindi | Vani | Kavi -> Vani |
+| 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-seo | Sutra | Kavi -> Sutra |
+| 2026-12-30T12:21 | marketing | handoff | M-hq-site-2026w53-outreach | Doot | Kavi -> Doot |

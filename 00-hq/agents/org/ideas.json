@@ -6705,6 +6705,38 @@
    "rice": 0.0,
    "id": "IDEA0418",
    "at": "2026-12-30T06:58:02Z"
+  },
+  {
+   "title": "Launch 'Kalpa ExamKit Pro' with Verified Syllabus & Expert-Reviewed Questions",
+   "kind": "kit",
+   "why": "Current data shows 'Syllabus verifier' (3.0 stars, 26/58 good) and 'Question bank author' (3.0 stars, 2/19 good) are the weakest links, risking product reliability. 'Exam subject expert' has high volume (114 tasks) but only 3.5 stars. By creating a premium kit that bundles only 'good' rated expert content and verified syllabi, Kalpa can differentiate from free tools, justify a higher price point, and stop lost sales due to low-quality basic content.",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0419",
+   "at": "2026-12-30T07:27:02Z"
+  },
+  {
+   "title": "Automated Syllabus Verification API for EdTech Partners",
+   "kind": "api",
+   "why": "The 'Syllabus verifier' role has processed 58 tasks, indicating a clear internal need for this function. Externalizing this as a paid API allows Kalpa to monetize a process that is currently a cost center with mediocre quality (3.0 stars). By refining the verification logic to ensure higher accuracy (learning from the 32 'not good' tasks), Kalpa can sell a reliable 'Syllabus Check' endpoint to other exam prep apps, turning a weak internal process into a B2B revenue stream.",
+   "by": "content-fact-checker",
+   "reach": 200.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0420",
+   "at": "2026-12-30T07:27:02Z"
   }
  ]
 }

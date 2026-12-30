@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T06:58:01Z",
+ "at": "2026-12-30T07:26:31Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -550,7 +550,7 @@
    "role": "content-translator",
    "dept": "content",
    "stars": 4.5,
-   "n": 27,
+   "n": 28,
    "rejected": 2
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-30T06:58:01Z",
+ "updated": "2026-12-30T07:26:31Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -879,7 +879,7 @@
    "tasks": 8,
    "good": 2,
    "stars": 3.0,
-   "score": 2.86,
+   "score": 2.87,
    "rank_score": 0.0715,
    "provisional": true,
    "action": "keep",
@@ -1047,7 +1047,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.41,
+   "score": 3.42,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1239,7 +1239,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.33,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1251,7 +1251,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.48,
+   "score": 3.49,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1419,7 +1419,7 @@
    "tasks": 4,
    "good": 2,
    "stars": 3.5,
-   "score": 3.41,
+   "score": 3.42,
    "rank_score": 0.15,
    "provisional": true,
    "action": "keep",
@@ -1680,11 +1680,11 @@
   "content-translator": {
    "name": "Translator (Telugu and Hindi)",
    "dept": "content",
-   "tasks": 27,
-   "good": 25,
+   "tasks": 28,
+   "good": 26,
    "stars": 4.5,
-   "score": 4.35,
-   "rank_score": 0.7663,
+   "score": 4.37,
+   "rank_score": 0.7735,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1779,7 +1779,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.33,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1947,7 +1947,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.41,
+   "score": 3.42,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2255,7 +2255,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.623,
+ "company_mean": 0.624,
  "dept_mean": {
   "exec": 0.647,
   "product": 0.413,
@@ -2264,7 +2264,7 @@
   "quality": 0.438,
   "security": 0.438,
   "design": 0.907,
-  "content": 0.653,
+  "content": 0.654,
   "marketing": 0.642,
   "sales": 0.643,
   "customer": 0.535,

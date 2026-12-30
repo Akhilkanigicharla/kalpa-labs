@@ -2957,7 +2957,7 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 34000,
-  "updated": "2026-12-30T23:27:05Z",
+  "updated": "2026-12-30T23:55:28Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [

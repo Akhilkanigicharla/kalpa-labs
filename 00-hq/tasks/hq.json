@@ -3488,12 +3488,12 @@
   "owner": "Kalpa",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
   "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes an unverified date, which violates the rule against inventing dates.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:01+00:00",
-  "updated": "2026-12-30T16:23:06Z",
+  "updated": "2026-12-30T16:53:43Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "gate",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "tries": 2,
   "scores": {
@@ -3503,14 +3503,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-product-gate.md",
-  "editor_fix": 1,
-  "lint_last": [
-   "too thin: 60 words, at least 80 needed"
-  ],
-  "vigil_notes": "FIX:\n- too thin: 60 words, at least 80 needed",
-  "draft_prev": "Question: Does the GATE kit plan have a goal, test, and stop rule?\nNumbers: None.\nOptions: Pass (if all three exist) or Send back (if any are missing). Providing the files would change the answer.\nArithmetic: N/A.\nRecommendation: SEND BACK. Files 03-kits/gate-2027/README.md and 03-kits/ACCEPTANCE.md are missing. Goal, test, and stop rule are UNVERIFIED. Bear case: The plan is missing entirely.",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "OW-first-reply-set",
@@ -3569,7 +3562,9 @@
   "title": "What stops a stranger paying today, product by product",
   "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
   "status": "todo",
-  "created": "2026-12-27T02:48:21+00:00"
+  "created": "2026-12-27T02:48:21+00:00",
+  "updated": "2026-12-30T16:56:28Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-rnd-revenue-modeller",

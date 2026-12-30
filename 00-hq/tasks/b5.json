@@ -1514,5 +1514,23 @@
   "reviewed": "2026-12-30T05:27:40Z",
   "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft is grounded in the files, follows all constraints, and correctly identifies friction points with suggested improvements.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b5-post-20261231",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-30T18:53:12Z",
+  "last_error": "no model answered"
  }
 ]

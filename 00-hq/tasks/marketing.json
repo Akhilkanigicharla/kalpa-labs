@@ -9454,7 +9454,7 @@
   "kind": "mkt_hooks",
   "title": "10 opening hooks: M-hq-site-2026w53",
   "details": "Follow your SOP. Files: the brief, the proof notes, the audience notes. Write 10 HOOK lines.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "hooks",
@@ -9470,8 +9470,17 @@
    "00-hq/knowledge/M-hq-site-2026w53-proof.md",
    "00-hq/knowledge/M-hq-site-2026w53-audience.md"
   ],
-  "updated": "2026-12-30T04:25:00Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T04:53:49Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "role": "mkt-social-x",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-hooks.md"
  },
  {
   "id": "M-b3-tracker-2026w52-carousel-r3",
@@ -9498,7 +9507,9 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-30T04:54:35Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b3-tracker-2026w52-reel-r3",

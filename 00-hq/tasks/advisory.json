@@ -876,5 +876,26 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-advisory-rivals-lifeboat-20261229.md"
+ },
+ {
+  "id": "R-advisory-unit-economics-20261231",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Ganit",
+  "title": "Unit economics and break-even per product (Thursday)",
+  "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
+  "status": "todo",
+  "read": [
+   "03-kits/docs/go-to-market-2026-12-04.md",
+   "00-hq/revenue/received.csv",
+   "00-hq/revenue/README.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "unit-economics",
+  "playbook": "unit-economics",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-30T18:55:27Z",
+  "last_error": "no model answered"
  }
 ]

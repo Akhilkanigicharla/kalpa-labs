@@ -9990,8 +9990,13 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
   ],
-  "updated": "2026-12-30T17:24:06Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T17:53:34Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "1. SCENE 1 (0-3s): SAY: Struggling to understand airspace regulations and Remote ID rules? | SHOW: On-screen text: \"Airspace rules confusing?\" Clean dark background with a drone airspace chart graphic.\n2. SCENE 2 (3-12s): SAY: Meet the FAA Part 107 Remote Pilot Study Guide 2027 for your commercial drone license test. | SHOW: On-screen text: \"Part 107 Study Guide\" Book cover graphic on a clean light background.\n3. SCENE 3 (12-22s): SAY: Review clear breakdowns of Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam. | SHOW: On-screen text: \"Clear exam breakdowns\" Simple icons for Remote ID, weather, and practice test.\n4. SCENE 4 (22-30s): SAY: Prepare for your commercial drone license test with this complete 19,596-word study guide. Check LINK_HERE. | SHOW: On-screen text: \"Get ready to pass\" Clean call-to-action card showing LINK_HERE.\n\nCAPTION: Struggling to understand airspace regulations and Remote ID rules?\n\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Review clear breakdowns of Remote ID, airspace, and METARs.\n3. Prepare for your commercial drone license test.\n\nLINK_HERE",
+   "gemini-4-hydrogen"
+  ]
  },
  {
   "id": "M-hq-book1-part107-launch-image",
@@ -10017,6 +10022,13 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/marketing/brands/hq.json"
+  ],
+  "updated": "2026-12-30T17:55:07Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "IMAGE 1: Editorial UI illustration of a minimalist drone silhouette navigating glowing amber airspace boundaries. Slate `#0B0F19` background, high contrast, clean lines. Amber `#F59E0B` digital flight paths. Text \"Remote ID\". | ALT: A minimalist drone icon flying through amber digital airspace lines on a dark slate background.\nIMAGE 2: Editorial UI illustration of a stylized digital tablet showing drone flight math equations and a checkmark. Slate `#0B0F19` background, amber `#F59E0B` glowing UI elements. High contrast, clean composition. Text \"Exam Ready\". | ALT: A digital tablet displaying amber glowing math equations and a checkmark on a dark slate background.\nIMAGE 3: Editorial UI illustration of a minimalist weather data interface with wind and cloud icons. Slate `#0B0F19` background, amber `#F59E0B` glowing meteorological symbols. High contrast, uncluttered. Text \"METAR Data\". | ALT: Stylized amber weather icons and data points on a dark slate digital interface.",
+   "gemma-4-26b-a4b-it"
   ]
  },
  {

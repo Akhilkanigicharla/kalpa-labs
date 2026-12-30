@@ -1228,31 +1228,6 @@
   "vigil_notes": "FIX:\n- Remove all specific line numbers (72, 85, 110, 125, 22, 30) as they are not in the empty repo files and are therefore invented facts.\n- Mark the entire code flow description (file names, status transitions, and logic) as UNVERIFIED since no repo files were provided to verify them.\n- Do not state that \"no email or notification trigger exists\" as a verified fact; mark this absence as UNVERIFIED due to lack of source code.\n- Clarify that the draft currently contains zero verified facts from the repo, failing the accuracy requirement."
  },
  {
-  "id": "OW-first-design-illustrator",
-  "world": "b8",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
-  "details": "From the open-work list (the brain handed it out). Steps: Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands.; read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md; proof: six ideas a designer can draw without asking; checked by: design-critic; target: marketing; product: Chart Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Includes an unverified date (“25 Dec”) which violates the rule against inventing dates.",
-  "status": "rejected",
-  "created": "2026-12-26T02:47:58+00:00",
-  "updated": "2026-12-30T01:51:49Z",
-  "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 5,
-   "rules": 2
-  },
-  "output": "00-hq/knowledge/OW-first-design-illustrator.md",
-  "editor_fix": 1,
-  "tries": 3,
-  "vigil_notes": "FIX:\n- Split the six ideas into two lists of three (rule: lists of 5 at most).\n- Remove invented repo file paths; say only that no repo files were provided.\n- Add that the draft can be rendered in Telugu, Hindi, Tenglish, or Hinglish (Kalpa 5-language rule).\n- Keep all chart types marked UNVERIFIED.\n- Keep no prices or “on sale” claims."
- },
- {
   "id": "OW-first-eng-performance",
   "world": "b8",
   "priority": "P1",
@@ -1481,5 +1456,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-30T02:47:31+00:00"
+ },
+ {
+  "id": "OW-first-design-illustrator",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
+  "details": "From the open-work list (the brain handed it out). Steps: Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands.; read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md; proof: six ideas a designer can draw without asking; checked by: design-critic; target: marketing; product: Chart Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-30T02:47:36+00:00"
  }
 ]

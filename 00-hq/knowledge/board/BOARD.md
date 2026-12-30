@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-24T18:20 | marketing | blocked | M-tips-b3-2026w51b | hq | legal still found P0/P1 after a rewrite; needs a human |
 | 2026-12-25T00:50 | marketing | handoff | M-b3-tracker-2026w52-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-25T09:43 | marketing | handoff | M-b4-tab-lifeboat-2026w52-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-25T09:56 | marketing | handoff | M-b4-tab-lifeboat-2026w52-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-30T01:55 | marketing | handoff | M-b8-map-story-2026w53-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-30T02:52 | marketing | handoff | M-hq-book1-part107-launch-copy | Kavi | Ankush -> Kavi |
 | 2026-12-30T05:21 | marketing | handoff | M-hq-site-2026w53-copy | Kavi | Ankush -> Kavi |
+| 2026-12-30T09:52 | marketing | handoff | M-b8-map-story-2026w53-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |

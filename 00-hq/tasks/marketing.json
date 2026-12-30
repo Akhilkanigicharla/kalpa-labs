@@ -9804,8 +9804,13 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-30T09:27:48Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T09:54:50Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "POST 1 | channels: telegram\nStruggling to understand airspace regulations and Remote ID rules?\n\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Review clear breakdowns of Remote ID, airspace, and METARs.\n3. Prepare for your commercial drone license test.\n\nLINK_HERE\n\nPOST 2 | channels: telegram\nPreparing for the commercial drone license test can feel overwhelming.\n\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Study worked calculations and a 60-question practice exam.\n3. Master the material with a complete 19,596-word guide.\n\nLINK_HERE\n\nPOST 3 | channels: telegram\nMove from confusing airspace rules to clear exam prep.\n\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Practice with real exam calculations and METAR weather decoding.\n3. Build confidence with a full 60-question practice test.\n\nLINK_HERE",
+   "gemini-3.6-flash"
+  ]
  },
  {
   "id": "M-hq-site-2026w53-copy",
@@ -9832,7 +9837,9 @@
    "00-hq/knowledge/M-hq-site-2026w53-proof.md",
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-30T09:55:37Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b3-tracker-2026w52-backcheck-r3",
@@ -9857,6 +9864,36 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-telugu-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-hindi-r3.md"
+  ]
+ },
+ {
+  "id": "M-b8-map-story-2026w53-brief",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Sutradhar",
+  "playbook": "mkt-strategist",
+  "kind": "mkt_plan",
+  "title": "Campaign brief: M-b8-map-story-2026w53",
+  "details": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post. Live channels (data, pick only from these): telegram.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Reserve Bank of India; Indian Space Research Organisation; Hyderabad State; परीक्षा पे चर्चा; Google.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-30T00:00:00Z",
+  "campaign": "M-b8-map-story-2026w53",
+  "stage": "brief",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-map-story-2026w53.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-audience.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-competitor.md",
+   "00-hq/marketing/autopilot/products.json",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/knowledge/advisory/BOARD.md"
   ]
  }
 ]

@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-tips-b8-2026w52-pack-r3-retry · Legal check of M-tips-b8-2026w52-pack-r3-retry (marketing): Marketing pack for legal revie
+_2026-12-30T00:28:38Z · `00-hq/knowledge/L-M-tips-b8-2026w52-pack-r3-retry.md`_
+- 1. P1 · L18 · "(UNVERIFIED)" · Rule: Internal verification markers must not appear in consumer‑facing copy. · Fix: Remove “(UNVERIFIED)” from all posts and ensure technical claims are verified.
+- 2. P1 · L18 · MISSING: Exam result disclaimer. · Rule: Content regarding exam preparation must include a disclaimer that results are not guaranteed. · Fix: Add “Study tips are for guidance only; results are not guaranteed” if exam content is added.
+- Lawyer read: NEEDS LAWYER – The campaign brief includes an angle for “exam preparation and revision schedules”; if this content is added to the copy, a lawyer must review the disclaimer and the nature of the claims to avoid issues regarding educational/career promises.
+
 ### L-M-b3-tracker-2026w52-pack-r2 · Legal check of M-b3-tracker-2026w52-pack-r2 (marketing): Marketing pack for legal review: 
 _2026-12-29T23:27:39Z · `00-hq/knowledge/L-M-b3-tracker-2026w52-pack-r2.md`_
 - 1. P1 · L20 · "REEL (Natya)" · Rule: Content must match the Brief's specified channel (Telegram) · Fix: Remove or adapt to Telegram-native video formats.
@@ -143,8 +149,3 @@ _2026-12-25T00:23:48Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r3.md`_
 - 2. P1 · L26 · MISSING: Privacy notice and data deletion route in outreach opt-in. · Rule: Opt-in and data collection messages must state purpose, retention, and delete route. · Fix: Append a clear data privacy notice and deletion instruction to outreach.
 - 3. P1 · L7 · "Visit the early list when PinVeil opens." · Rule: Urgency or availability claims must not lack specific launch dates or reference unreleased sales. · Fix: Change to state that PinVeil opens soon for the early list without price or sale claims.
 - Lawyer read: NEEDS LAWYER - outreach cold messaging and privacy opt-in structures require formal compliance review | none needed for these findings
-
-### R-legal-claims-lifeboat-20261225 · Claims and subscription-trap check: Tab Lifeboat store listing (Friday)
-_2026-12-25T00:20:59Z · `00-hq/knowledge/R-legal-claims-lifeboat-20261225.md`_
-- 1. P0 · L8 · "every install starts with a 14-day Pro trial. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first." · Rule: Subscription or trial terms must clearly state auto-renewal and pricing upfront · Fix: State clearly that the trial does not auto-charge and paid ti
-- Lawyer read: NEEDS LAWYER - consumer-facing subscription and trial terms in store listings.

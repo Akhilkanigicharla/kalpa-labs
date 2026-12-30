@@ -2759,21 +2759,22 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r3-retry",
   "pack": true,
-  "updated": "2026-12-29T23:54:40Z",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 6: name the checklist rule it breaks (L1-L30)"
-  ],
+  "updated": "2026-12-30T00:28:38Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- line 6: name the checklist rule it breaks (L1-L30)",
-  "draft_prev": "Scope: 00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r3.md · Marketing pack for Telegram posts and carousel.\n\nFindings (max 10, P0 first):\n1. P1 · L18 · \"(UNVERIFIED)\" · Rule: Internal verification markers must not appear in consumer-facing copy. · Fix: Remove \"(UNVERIFIED)\" from all posts and ensure technical claims are verified.\n2. P1 · L18 · MISSING: Exam result disclaimer. · Rule: Content regarding exam preparation must include a disclaimer that results are not guaranteed. · Fix: Add \"Study tips are for guidance only; results are not guaranteed\" if exam content is added.\n3. P2 · (Mismatch) · \"tracking competitive exams\" (Brief) vs No exam content (Copy). · Rule: Marketing content must align with the campaign brief. · Fix: Either include exam-related posts or remove the exam angle from the brief.\n\nFacts check: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - The campaign brief includes an angle for \"exam preparation and revision schedules\"; if this content is added to the copy, a lawyer must review the disclaimer and the nature of the claims to avoid issues regarding educational/career promises.",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-tips-b8-2026w52-pack-r3-retry.md"
  },
  {
   "id": "L-M-b3-tracker-2026w52-pack-r2",
@@ -2821,7 +2822,17 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-30T00:00:00Z",
-  "source_task": "CEO-b1-20261229-1"
+  "source_task": "CEO-b1-20261229-1",
+  "updated": "2026-12-30T00:33:47Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'",
+  "draft_prev": "Scope: CEO-b1-20261229-1.md · BotBhai local shop outreach message drafts\n\nFindings (max 10, P0 first):\n1. P0 · L2 · MISSING: Grievance officer name and contact · Rule: Officer name and contact; 48 h / 1 month · Fix: Add Kalpa Labs grievance officer details to the footer or end of the message. · Facts check: match · Not legal advice: checked against Kalpa checks L1-L30 only. · Lawyer read: NEEDS LAWYER - contracts/data requirements\n2. P0 · L4 · \"14-day pilot\" · Rule: Conditions and timeline; no \"discretion\" · Fix: Add refund conditions and timeline (e.g., \"Full refund if it doesn't work as described within 7 days\"). · Facts check: match · Not legal advice: checked against Kalpa checks L1-L30 only. · Lawyer read: NEEDS LAWYER - contracts/data requirements\n3. P0 · L7 · \"Payment for BotBhai opens soon\" · Rule: \"Limited/ends/opens soon\" is true and dated · Fix: Add a specific launch date (e.g., \"opens on 15 Jan 2027\"). · Facts check: match · Not legal advice: checked against Kalpa checks L1-L30 only. · Lawyer read: none needed\n4. P0 · L26 · \"BotBhai provides the automation platform only\" · Rule: Data, purpose, retention, delete route, contact · Fix: Add a privacy notice and data handling details (e.g., \"We process bookings via WhatsApp; see privacy notice for data usage\"). · Facts check: match · Not legal advice: checked against Kalpa checks L1-L30 only. · Lawyer read: NEEDS LAWYER - contracts/data requirements\n5. P1 · L3/L13 · \"Starter pack is ₹999\" · Rule: Timestamp and \"may change\" · Fix: Add timestamp and \"may change\" disclaimer (e.g., \"Price valid until 31 Dec 2026; may change\"). · Facts check: match · Not legal advice: checked against Kalpa checks L1-L30 only. · Lawyer read: none needed\n6. P1 · L5 · \"BotBhai provides the automation platform only\" · Rule: How and when the digital item arrives · Fix: Explain how the digital item arrives (e.g., \"You will receive login credentials via email\"). · Facts check: match · Not legal advice: checked against Kalpa checks L1-L30 only. · Lawyer read: none needed\n7. P1 · L8 · \"Starter pack is ₹999\" · Rule: One final price; billing interval clear · Fix: Clarify if it is one-time or recurring (e.g., \"Starter pack ₹999 once\"). · Facts check: match · Not legal advice: checked against Kalpa checks L1-L30 only. · Lawyer read: none needed\n\nFails if: a quote is not word-for-word in the draft, a finding has no L-id, a law outside the checklist is cited, or anything is called \"legal\", \"compliant\" or \"safe\".",
+  "best_rank": -1
  },
  {
   "id": "L-W-first-eng-accessibility",

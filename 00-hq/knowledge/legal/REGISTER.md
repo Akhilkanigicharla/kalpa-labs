@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b6-insight-20261229 · Legal check of R-b6-insight-20261229 (b6): AI FinOps + guardrails: one LinkedIn-style insi
+_2026-12-30T02:23:49Z · `00-hq/knowledge/L-R-b6-insight-20261229.md`_
+- 1. P0 · L11 · "I provide a free AI bill X-ray" · Rule: Ads styled as news or insights must be labeled · Fix: Ensure the post is clearly identifiable as a promotional post by Kalpa Labs, not just a generic insight.
+- 2. P0 · L26 · "DM for details." · Rule: Data collection requires purpose, retention, and contact details · Fix: Ensure the DM flow includes a privacy notice and consent mechanism.
+- 3. P1 · L27 · "DM for details." · Rule: Marketing opt-in must be separate · Fix: Verify that any follow-up from the DM does not trigger unsolicited marketing without explicit opt-in.
+- Lawyer read: NEEDS LAWYER - The "free AI bill X-ray" and "regulatory guardrails" claims may involve interpreting laws (EU AI Act/DPDP), which constitutes legal advice.
+
 ### L-CEO-b1-20261229-1 · Legal check of CEO-b1-20261229-1 (b1): BotBhai local shop outreach message drafts
 _2026-12-30T01:24:56Z · `00-hq/knowledge/L-CEO-b1-20261229-1.md`_
 - 1. P0 · L29 · "BotBhai handles your WhatsApp bookings 24/7" · Rule: Opt-in log; STOP honoured; no bulk SMS · Fix: Add explicit opt-in mechanism and STOP command instructions for WhatsApp outreach.

@@ -2860,7 +2860,7 @@
   ],
   "created": "2026-12-31T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-30T21:52:25Z",
+  "updated": "2026-12-30T22:21:03Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -2871,7 +2871,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
   "draft_prev": "1. L55: Standard tier includes win-back, but COMPANY FACTS lists it as a ₹999 add-on. Fix: Move win-back to add-ons.\n2. L55: The plan lists the SEO mini-site in Standard, but COMPANY FACTS lists website glow-up as a ₹4,999 add-on. Fix: Move mini-site to add-ons.\n3. L24: The ₹85,000 revenue for Month 12 exceeds the MRR of the 26 listed clients. Fix: Adjust revenue or increase client count.\n4. L28: The pause condition on 31 Jan 2027 lacks a corresponding milestone in the revenue table. Fix: Add a \"Pause/Go\" milestone to the table.\n5. L55: Web voice appears in Standard, but COMPANY FACTS does not define or price it. Fix: Define web voice or mark as UNVERIFIED.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "R-b1-enhance-20261231",

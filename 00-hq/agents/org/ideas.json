@@ -6513,6 +6513,38 @@
    "rice": 0.0,
    "id": "IDEA0406",
    "at": "2026-12-30T02:57:49Z"
+  },
+  {
+   "title": "Automated Syllabus Verification API",
+   "kind": "api",
+   "why": "The 'Syllabus verifier' role has the lowest quality score (3.0 stars) with only 26/58 tasks rated good, indicating high manual error rates and inconsistency. Converting this into a deterministic API that cross-references exam kits against official syllabi would eliminate human error, increase reliability, and allow for scalable B2B sales to other ed-tech platforms.",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0407",
+   "at": "2026-12-30T03:26:54Z"
+  },
+  {
+   "title": "Premium Voice-Over & Video Bundle",
+   "kind": "service",
+   "why": "The 'Video producer' (21/22 good, 4.5 stars) and 'Voice and narration' (22/22 good, 4.5 stars) roles show near-perfect quality and high task volume. Packaging these into a premium, high-margin 'Exam Video Kit' service leverages the strongest assets to earn more money by selling finished, high-quality video content rather than just raw exam papers.",
+   "by": "content-fact-checker",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0408",
+   "at": "2026-12-30T03:26:54Z"
   }
  ]
 }

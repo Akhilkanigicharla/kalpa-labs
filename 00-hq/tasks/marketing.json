@@ -9917,7 +9917,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-30T14:22:10Z",
+  "updated": "2026-12-30T14:52:23Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
@@ -9950,8 +9950,13 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
   ],
-  "updated": "2026-12-30T14:25:04Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T14:54:23Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "SLIDE 1: Confused by airspace and Remote ID rules? | ALT: Text asking about drone airspace and Remote ID rules.\nSLIDE 2: Meet the FAA Part 107 Remote Pilot Study Guide 2027. | ALT: Title of the FAA Part 107 study guide.\nSLIDE 3: Review clear breakdowns of Remote ID and airspace. | ALT: Graphic showing drone airspace regulations.\nSLIDE 4: Master METAR weather reports with detailed guides. | ALT: Graphic showing weather report decoding.\nSLIDE 5: Prepare for your commercial drone license test. | ALT: Image of a drone pilot studying.\nSLIDE 6: Opens soon: LINK_HERE | ALT: Call to action with a link.\n\nCAPTION: Read more about the FAA Part 107 study guide.",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "M-hq-book1-part107-launch-reel",

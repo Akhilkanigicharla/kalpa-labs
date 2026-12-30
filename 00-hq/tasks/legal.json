@@ -2957,8 +2957,16 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 34000,
-  "updated": "2026-12-30T20:25:09Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T20:54:42Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 13: name the checklist rule it breaks (L1-L30)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 13: name the checklist rule it breaks (L1-L30)",
+  "draft_prev": "Scope: 00-hq/site/terms.html, 00-hq/site/refunds.html · Missing pages: 00-hq/site/shipping.html\n\n| Item | Page says | COMPANY FACTS |\n| :--- | :--- | :--- |\n| Exam kits | ₹199 / ₹499; delivery within 24 hours | ₹199 / ₹499; delivery UNVERIFIED |\n| Photo Studio | ₹99 / $4.99 | ₹99; refund 7 days |\n| Tab Lifeboat Pro | $4 / $19 / $36 | Not on sale; never say it can be bought |\n| Map Story video | ₹499 / $15; delivery within 24 hours | ₹499; delivery UNVERIFIED |\n| Refund window | Links to policy | 7 days for 4 specific products |\n| Contact | hustlerlobo29@gmail.com / aakhiil51458@gmail.com | Match |\n\nFindings (max 10, P0 first):\n1. P0 · COMPANY FACTS · \"Tab Lifeboat Pro\" (in table) · Rule: Not on sale yet; never say Pro can be bought. · Fix: Remove Tab Lifeboat Pro from the \"What we sell\" table.\n2. P0 · L24 · MISSING: shipping and delivery policy page · Rule: 6 pages live and consistent. · Fix: Build 00-hq/site/shipping.html.\n3. P0 · L5 · \"within 24 hours\" · Rule: How and when the digital item arrives. · Fix: Remove \"within 24 hours\" for exam kits and videos as it is UNVERIFIED.\n4. P0 · L4 · \"refund and cancellation policy\" · Rule: Conditions and timeline; no \"discretion\". · Fix: Explicitly state the 7-day refund window for Photo Studio, naming kit, Bhasha Kids, and agent template.\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - L1 (no street address per Akhil's decision) | L24 (missing shipping page)",
+  "best_rank": -1
  },
  {
   "id": "R-legal-claims-botbhai-20261231",
@@ -2977,7 +2985,9 @@
   "recurring": "claims-botbhai",
   "playbook": "claims-checker",
   "kind": "legal",
-  "context_chars": 20000
+  "context_chars": 20000,
+  "updated": "2026-12-30T20:55:30Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-M-b3-tracker-2026w52-pack-r3",

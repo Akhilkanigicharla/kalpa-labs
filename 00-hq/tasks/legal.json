@@ -2888,7 +2888,21 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-30T00:00:00Z",
-  "source_task": "R-b6-insight-20261229"
+  "source_task": "R-b6-insight-20261229",
+  "updated": "2026-12-30T01:52:28Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark \"free AI bill X-ray\" as UNVERIFIED; it is not in the COMPANY FACTS free list or repo files.\n- Flag L11 (Disguised ads): The post is a service offer; ensure it is clearly identifiable as a promotional post by Kalpa Labs, not just a generic insight.\n- Flag L26 (Privacy): \"DM for details\" implies data collection; ensure the DM flow includes a privacy notice and consent mechanism as per DPDP/SPDI.\n- Flag L27 (Consent): Verify that any follow-up from the DM does not trigger unsolicited marketing without explicit opt-in.\n- Clarify \"regulatory guardrails\" claim: Ensure the \"free X-ray\" does not constitute legal advice (NEEDS LAWYER if it interprets laws).",
+  "draft_prev": "Scope: 00-hq/knowledge/R-b6-insight-20261229.md · one LinkedIn-style insight post on AI FinOps + guardrails; readers: LinkedIn public.\n\nFindings (max 10, P0 first):\nNone. No issue found against checks L1-L30.\n\nFacts check: \"free AI bill X-ray\" is not in the COMPANY FACTS free list (BotBhai 14-day pilot, exam study tracker, Telugu Deals calculators, Tab Lifeboat free plan); the post has no price, refund, urgency, or outcome claim; otherwise match.\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\n\nLawyer read: NEEDS LAWYER - none needed for these findings.",
+  "best_rank": 13
  },
  {
   "id": "L-R-b1-objections-20261229",
@@ -2906,6 +2920,20 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-30T00:00:00Z",
-  "source_task": "R-b1-objections-20261229"
+  "source_task": "R-b1-objections-20261229",
+  "updated": "2026-12-30T01:58:18Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- GST is tax; the rubric requires NEEDS LAWYER for tax, so change “Lawyer read: NEEDS LAWYER - none needed” to “NEEDS LAWYER” for the GST finding.\n- Facts check is wrong: “Just one fixed monthly price” omits the BotBhai setup fee in COMPANY FACTS; correct it or add a finding.\n- For L23, COMPANY FACTS records no GSTIN, so the only fix is to remove “plus GST”; do not suggest adding or displaying a GSTIN.\n- Do not call anything legal/compliant/safe; keep “not legal advice” only.",
+  "draft_prev": "Scope: 00-hq/knowledge/R-b1-objections-20261229.md · Weekly owner objections + short honest replies for BotBhai (internal use)\n\nFindings (max 10, P0 first):\n1. P0 · L23 · \"Costs are per message (utility/marketing) plus GST.\" · Rule: No GST wording without a GSTIN · Fix: Remove “plus GST” (or add a GST‑IN disclaimer and display the GSTIN if GST is to be mentioned).\n\nFacts check: No price, refund, or plan claim contradicts COMPANY FACTS; the only mismatch is the GST reference above.\n\nNot legal advice: checked against Kalpa checks L1‑L30 only.  \nLawyer read: NEEDS LAWYER - none needed for these findings.",
+  "best_rank": 11
  }
 ]

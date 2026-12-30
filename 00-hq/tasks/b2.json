@@ -877,27 +877,25 @@
   "owner": "Guard",
   "title": "Photo rules watch: which specs.json entries are unchecked or older than 6 months",
   "details": "List every entry in specs.json with verified:false or verified_on older than 6 months, with its verify_url and verify_also links, and the exact numbers a person must compare (size, head, background, upload limits). Table only. Do not change specs.json and do not guess numbers.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json"
   ],
   "created": "2026-12-30T00:00:00Z",
   "recurring": "rules-watch",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-30T00:50:41Z",
+  "updated": "2026-12-30T01:20:58Z",
   "kind": "review",
-  "model": "openai/gpt-oss-120b",
+  "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
   "role": "sec-appsec",
   "scores": {
-   "accuracy": 1,
-   "usefulness": 1,
-   "complete": 1,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 3
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- List every spec entry with `rules_checked_on` older than 6 months (before 25 Jun 2026) or missing.\n- Mark any entry without a `rules_checked_on` date as UNVERIFIED.\n- Provide a specific verdict (go/kill/hold/recycle) for each flagged entry.\n- Include severity and fix for each finding as required by the gatekeeper rules.\n- Do not output a single \"go\" row if unchecked or stale entries exist in the repo file.",
-  "draft_prev": "| ID | Country | Document | Verify URL | Verify Also | Size (mm) | Head % | Background | Upload Limits | Rules Checked On | Status | Verdict | Severity | Fix |\n|----|---------|----------|-----------|-------------|-----------|--------|------------|----------------|-------------------|--------|---------|----------|-----|\n| — | — | — | — | — | — | — | — | — | — | — | go | none | none |",
-  "best_rank": 8
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   **in-passport** is verified in the repo (checked 23 Dec 2026); do not mark it UNVERIFIED or \"unchecked\".\n*   **Philippines** and **Malaysia** are `not_offered` in the repo; they do not need specs or a `rules_checked_on` date, so they should not be flagged as \"High\" severity or \"hold\".\n*   The task asks for entries \"older than 6 months\"; the repo shows all checks are recent (Dec 2026), so there are no stale entries to report.\n*   Remove the incorrect \"Verify URL\" for in-passport (it points to NZ, not India).\n*   Clarify that no entries are currently unchecked or older than 6 months based on the provided repo data."
  }
 ]

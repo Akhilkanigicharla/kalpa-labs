@@ -8984,7 +8984,22 @@
   "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
   "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
   "status": "todo",
-  "created": "2026-12-29T03:13:29+00:00"
+  "created": "2026-12-29T03:13:29+00:00",
+  "updated": "2026-12-30T00:29:45Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Swap UNKNOWN for UNVERIFIED where repo files/COMPANY FACTS have no answer (deliverables, audience, uses, limits, post-payment).\n- Add: on sale today in India via Razorpay UPI/card at ₹299.\n- Add: buyers outside India — opens soon.\n- Keep the paid Claude plan with code execution requirement visible to buyers.\n- Fill in real buyer-facing words for each section; do not leave placeholders.",
+  "draft_prev": "**What you get**  \nUNKNOWN – the exact deliverables are not listed in the repository.\n\n**Who it is for**  \nUNKNOWN – the target audience is not described in the available files.\n\n**Three real uses**  \n1. UNKNOWN – a possible use case is not documented.  \n2. UNKNOWN – another example is not provided.  \n3. UNKNOWN – a third scenario is not mentioned.\n\n**What it cannot do**  \nUNKNOWN – limitations are not specified in the source material.\n\n**After you pay**  \nUNKNOWN – the post‑payment process is not detailed in the files.\n\nRequires a paid Claude plan with code execution turned on.  \nPrice: ₹299 via Razorpay UPI/card.",
+  "best_rank": 10
  },
  {
   "id": "M-b3-tracker-2026w52-backcheck-r2",
@@ -9278,7 +9293,7 @@
   "kind": "mkt_research",
   "title": "Proof points from the files: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-29T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "proof",
@@ -9294,18 +9309,18 @@
    "00-hq/README.md",
    "00-hq/PLAN.md"
   ],
-  "updated": "2026-12-29T23:53:34Z",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "gate",
+  "updated": "2026-12-30T00:27:12Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
   "role": "rnd-trend-scout",
-  "lint_last": [
-   "needs at least 2 source link(s) (https://...), found 0"
-  ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
-  "draft_prev": "Proof points:\n1. \"Small AI tools and apps that do one job well\" · `00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md`\n2. \"Tab Lifeboat\" · `00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md`\n3. \"free exam study trackers\" · `00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md`\n\nDoubts and honest answers:\n- Is it for India only? → \"buyers anywhere in the world\" · `00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md`\n- Is it better than OneTab? → no data\n\nRivals (from files): OneTab · no difference provided · `00-hq/knowledge/M-hq-site-2026w53-brief.md`\n\nUnverified:\n- Managing excessive browser tabs\n- Looking for accessible exam study trackers",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-proof.md"
  },
  {
   "id": "M-b8-map-story-2026w53-audience",

@@ -7101,6 +7101,67 @@
     ]
    },
    "started": "2026-12-30T01:33:16Z"
+  },
+  {
+   "id": "AR064",
+   "agent": "Janata",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly forbid inventing facts or leaving empty placeholders; every claim and language detail must cite a repo source or be explicitly tagged as UNVERIFIED without any price language."
+   },
+   "baseline": {
+    "rate": 0.8,
+    "n": 10,
+    "passes": 8
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-audience": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w51-audience-r1-old": [
+     3,
+     false
+    ],
+    "M-b3-tracker-2026w51-audience": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-audience": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-audience": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-audience": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-audience": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-audience": [
+     1,
+     true
+    ],
+    "M-hq-book1-part107-launch-audience": [
+     0,
+     true
+    ],
+    "M-hq-site-2026w53-audience": [
+     0,
+     true
+    ],
+    "M-b8-map-story-2026w53-audience": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-30T01:58:51Z"
   }
  ],
  "log": [
@@ -8124,6 +8185,15 @@
    "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED.",
    "baseline_rate": 0.0,
    "baseline_n": 3
+  },
+  {
+   "at": "2026-12-30T01:58:51Z",
+   "event": "started",
+   "id": "AR064",
+   "agent": "Janata",
+   "line": "Strictly forbid inventing facts or leaving empty placeholders; every claim and language detail must cite a repo source or be explicitly tagged as UNVERIFIED without any price language.",
+   "baseline_rate": 0.8,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

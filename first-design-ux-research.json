@@ -3,7 +3,7 @@
  "title": "UX researcher (Design): What a buyer still doubts before paying ₹299",
  "waits": "team",
  "world": "b8",
- "status": "open",
+ "status": "done",
  "next": [
   "From our page and research note: the eight questions a buyer has, which the page answers today (quote it), and which it does not.",
   "read: 00-hq/site/map-story/index.html, 08-microapps/map-story/research/research-2026-12-19.md, 00-hq/agents/company-facts.md",
@@ -11,14 +11,14 @@
   "checked by: design-critic",
   "target: quality; product: Map Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:28+00:00",
+ "touched": "2026-12-30T02:47:37+00:00",
  "role": "design-ux-research",
  "read": [
   "00-hq/site/map-story/index.html",
   "08-microapps/map-story/research/research-2026-12-19.md",
   "00-hq/agents/company-facts.md"
  ],
- "proof": "eight rows, each answered with a quote or marked missing",
+ "proof": "file 00-hq/knowledge/OW-first-design-ux-research.md (judges passed it)",
  "checker": "design-critic",
  "rank": 3,
  "product": "Map Story",

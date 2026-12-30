@@ -1417,7 +1417,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:12+00:00",
-  "updated": "2026-12-30T16:51:47Z",
+  "updated": "2026-12-30T17:21:24Z",
   "last_error": "no model answered"
  },
  {

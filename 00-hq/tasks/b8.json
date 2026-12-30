@@ -1438,8 +1438,13 @@
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:18+00:00",
-  "updated": "2026-12-30T18:25:29Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T18:55:08Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "**Test Card**\n**Product:** Map Story\n**Target:** Money\n**Metric:** Order page opens\n**Pass Mark:** 10% CTR\n**Check:** rnd-gate\n\n**Experiment Design**\n- **Headline A (Control):** [UNVERIFIED — check 00-hq/site/map-story/index.html]\n- **Headline B (Variant):** \"Turn data into maps in seconds\"\n- **Traffic Split:** 50/50\n- **Required Visits:** 1,000 total (500 per variant)\n- **End Date:** 05 Jan 2027\n\n**Guardrails**\n- Both versions must state the paid Claude plan requirement.\n- Non-India users must see \"opens soon\".\n- No personal data used in tracking.\n- Price (₹299) remains fixed for India.\n\n**Design Critique**\n- Contrast: UNVERIFIED.\n- Tap feedback: UNVERIFIED.\n- Button states: UNVERIFIED.\n- Have others used this?: UNVERIFIED.\n\nReady for deployment.\n\nEnglish: Ready.\nTelugu: సిద్ధం.\nHindi: तैयार है.\nTenglish: Ready undi.\nHinglish: Test ready hai.",
+   "gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "OW-first-product-pm-apps",
@@ -1449,7 +1454,9 @@
   "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:20+00:00"
+  "created": "2026-12-27T02:48:20+00:00",
+  "updated": "2026-12-30T18:55:54Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-qa-exploratory",

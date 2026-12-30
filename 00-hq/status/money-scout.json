@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T17:45:33.697827+00:00",
+ "at": "2026-12-30T18:15:51.203752+00:00",
  "funnel": {
-  "found": 110,
-  "ideas": 83,
-  "new": 68,
+  "found": 111,
+  "ideas": 84,
+  "new": 69,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1939,7 +1939,7 @@
   {
    "name": "devto",
    "budget": 11,
-   "finds": 24,
+   "finds": 25,
    "planned": 0,
    "wins": 0
   },

@@ -6817,6 +6817,38 @@
    "rice": 0.0,
    "id": "IDEA0425",
    "at": "2026-12-30T09:28:29Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' with Verified Syllabus & Fact-Checked Content",
+   "kind": "kit",
+   "why": "Current data shows 'Syllabus verifier' (3.0 stars, 45% good) and 'Question bank author' (3.0 stars, 10% good) are weak points, while 'Video producer' and 'Voice' are strong (4.5 stars). By integrating the high-quality video/voice assets with a rigorous, automated fact-checking pipeline (leveraging the 55% success rate of current fact checkers but aiming for higher reliability), Kalpa can sell premium, error-free exam kits. This fixes the 'lost sales' caused by low-quality question banks and unve",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0426",
+   "at": "2026-12-30T09:57:43Z"
+  },
+  {
+   "title": "API for Verified Exam Content Generation",
+   "kind": "api",
+   "why": "The 'Exam subject expert' role has high volume (114 tasks) but moderate quality (3.5 stars, 54% good). By packaging a reliable API that combines the strong 'Voice and narration' (100% good) and 'Video producer' (95% good) capabilities with a strict verification layer, Kalpa can sell B2B access to edtech platforms. This monetizes the high-performing creative assets while mitigating the risk of the weaker text-based roles through automated validation.",
+   "by": "content-fact-checker",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 8.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0427",
+   "at": "2026-12-30T09:57:43Z"
   }
  ]
 }

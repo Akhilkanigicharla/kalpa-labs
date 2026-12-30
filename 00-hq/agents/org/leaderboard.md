@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-30T01:03:08Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-30T01:33:17Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -11,15 +11,15 @@ _Updated 2026-12-30T01:03:08Z. Stars from reviewer scores, real outcomes and Sir
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 22 (22) | keep |
 | 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 22 (21) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 27 (25) | keep |
-| 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 31 (28) | keep |
-| 9 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 81 (62) | keep |
+| 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 32 (29) | keep |
+| 9 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 83 (64) | keep |
 | 10 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
 | 11 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 58 (34) | keep |
 | 12 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
-| 13 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 31 (18) | keep |
-| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 89 (43) | keep |
-| 15 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 35 (19) | keep |
-| 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
+| 13 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 90 (44) | keep |
+| 14 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 31 (17) | keep |
+| 15 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
+| 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 36 (19) | keep |
 | 17 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 58 (26) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 41 (18) | keep |
@@ -45,13 +45,13 @@ _Updated 2026-12-30T01:03:08Z. Stars from reviewer scores, real outcomes and Sir
 | 39 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 40 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 41 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
-| 42 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 24 (4) | keep |
+| 42 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 25 (4) | keep |
 | 43 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
 | 44 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 22 (3) | keep |
 | 45 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 46 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 4 (1) | keep |
 | 47 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 27 (3) | keep |
-| 48 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 16 (2) | keep |
+| 48 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 18 (2) | keep |
 | 49 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 50 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 8 (1) | keep |
 | 51 | Owner registry keeper (`exec-dri-keeper`) | Executive and PMO | ★★★½ 3.5 provisional | 1 (0) | keep |
@@ -84,12 +84,13 @@ _Updated 2026-12-30T01:03:08Z. Stars from reviewer scores, real outcomes and Sir
 | 78 | Deal desk (`sales-deal-desk`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 79 | Voice of customer analyst (`cs-voc`) | Customer | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 80 | Customer reviewer (`cs-gate`) | Customer | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 81 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 82 | Billing and refunds (`fin-billing`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 83 | Tax (GST and VAT) (`fin-tax`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 84 | Product, IP and licensing (`legal-ip`) | Legal and compliance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 85 | Compliance officer (`legal-compliance`) | Legal and compliance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 81 | AI cost advisor (`fin-ai-cost`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 82 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 83 | Billing and refunds (`fin-billing`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 84 | Tax (GST and VAT) (`fin-tax`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 85 | Product, IP and licensing (`legal-ip`) | Legal and compliance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 86 | Compliance officer (`legal-compliance`) | Legal and compliance | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 106 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 2 (0) | keep |
 | 107 | Solutions architect (`sales-solutions`) | Sales | ★★★ 3.0 provisional | 2 (0) | keep |
 
-20 roles have no finished tasks yet (they start at the company average).
+19 roles have no finished tasks yet (they start at the company average).

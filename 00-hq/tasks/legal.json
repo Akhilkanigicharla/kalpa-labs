@@ -2820,7 +2820,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-30T00:00:00Z",
   "source_task": "CEO-b1-20261229-1",
   "updated": "2026-12-30T01:24:56Z",
@@ -2834,7 +2834,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-CEO-b1-20261229-1.md"
+  "output": "00-hq/knowledge/L-CEO-b1-20261229-1.md",
+  "reviewed": "2026-12-30T01:33:15Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-W-first-eng-accessibility",
@@ -2850,7 +2853,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-30T00:00:00Z",
   "source_task": "W-first-eng-accessibility",
   "updated": "2026-12-30T01:27:43Z",
@@ -2864,7 +2867,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-W-first-eng-accessibility.md"
+  "output": "00-hq/knowledge/L-W-first-eng-accessibility.md",
+  "reviewed": "2026-12-30T01:33:15Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b6-insight-20261229",

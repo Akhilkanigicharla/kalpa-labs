@@ -6401,6 +6401,38 @@
    "rice": 0.0,
    "id": "IDEA0399",
    "at": "2026-12-30T01:04:27Z"
+  },
+  {
+   "title": "Automated Syllabus & Question Bank Verification API",
+   "kind": "api",
+   "why": "The 'Syllabus verifier' (3.0 stars, 26/58 good) and 'Question bank author' (3.0 stars, 2/18 good) roles show significant quality gaps. Automating this with a reliable API that cross-references exam syllabi and validates question accuracy would fix the reliability issue, reduce manual error, and create a sellable product for other edtech platforms.",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0400",
+   "at": "2026-12-30T01:33:18Z"
+  },
+  {
+   "title": "High-Volume Exam Content Pipeline (Video & Voice)",
+   "kind": "service",
+   "why": "The 'Video producer' (4.5 stars, 21/22 good) and 'Voice and narration' (4.5 stars, 22/22 good) roles are performing exceptionally well. Scaling this proven, high-quality production line into a dedicated service for exam prep video courses would leverage the strongest assets to earn more money with high reliability.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0401",
+   "at": "2026-12-30T01:33:18Z"
   }
  ]
 }

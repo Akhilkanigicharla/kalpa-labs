@@ -1152,7 +1152,7 @@
   "owner": "Kavi",
   "title": "Accessibility engineer (Engineering): Can a blind user make a QR code with our page?",
   "details": "Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix. read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md proof: each miss quotes the tag checked by: eng-code-reviewer target: quality; product: Kalpa QR; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "read": [
    "08-microapps/qr/index.html",
    "00-hq/design/FORM-CHECKS.md"
@@ -1172,7 +1172,10 @@
    "rules": 3
   },
   "tries": 1,
-  "output": "00-hq/knowledge/W-first-eng-accessibility.md"
+  "output": "00-hq/knowledge/W-first-eng-accessibility.md",
+  "reviewed": "2026-12-30T01:33:15Z",
+  "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-cs-voc",

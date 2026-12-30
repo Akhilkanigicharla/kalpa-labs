@@ -2733,7 +2733,7 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "BotBhai local shop outreach message drafts",
   "details": "Draft personalized direct outreach templates targeting local salon and gym owners for BotBhai. Focus on clear value propositions, local pricing (₹999), and a immediate call-to-action for a demo. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/PLAN.md",
@@ -2751,7 +2751,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b1-20261229-1.md"
+  "output": "00-hq/knowledge/CEO-b1-20261229-1.md",
+  "reviewed": "2026-12-30T01:33:15Z",
+  "review_note": "legal: 1. P0 · L29 · \"BotBhai handles your WhatsApp bookings 24/7\" · Rule: Opt-in log; STOP honoured; no bulk SMS · Fix: Add explicit opt-in mechanism and STOP command instructions for WhatsApp outreach.; 2. P0 · L7 · \"Payment for BotBhai opens so",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "CEO-b1-20261229-2",

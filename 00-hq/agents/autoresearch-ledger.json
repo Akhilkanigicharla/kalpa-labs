@@ -83,6 +83,9 @@
   ],
   "Sutra": [
    "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output."
+  ],
+  "Janata": [
+   "Only include facts from the repo; if no source, tag as UNVERIFIED; do not add placeholders or price language; all statements must cite a repo file."
   ]
  },
  "experiments": [
@@ -3355,7 +3358,7 @@
   {
    "id": "AR035",
    "agent": "Janata",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Only include facts from the repo; if no source, tag as UNVERIFIED; do not add placeholders or price language; all statements must cite a repo file."
@@ -3395,7 +3398,12 @@
      true
     ]
    },
-   "started": "2026-12-23T18:55:53Z"
+   "started": "2026-12-23T18:55:53Z",
+   "decided": "2026-12-30T01:33:16Z",
+   "result": {
+    "rate": 0.8,
+    "n": 5
+   }
   },
   {
    "id": "AR036",
@@ -7072,6 +7080,27 @@
     ]
    },
    "started": "2026-12-29T23:28:31Z"
+  },
+  {
+   "id": "AR063",
+   "agent": "Mitavyayi",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-b6-ai-cost-20261230": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-30T01:33:16Z"
   }
  ],
  "log": [
@@ -8077,6 +8106,24 @@
     "Vani": 1.4775,
     "Mitavyayi": 0.95
    }
+  },
+  {
+   "at": "2026-12-30T01:33:16Z",
+   "event": "kept",
+   "id": "AR035",
+   "agent": "Janata",
+   "rate": 0.8,
+   "n": 5,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-30T01:33:16Z",
+   "event": "started",
+   "id": "AR063",
+   "agent": "Mitavyayi",
+   "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
   }
  ],
  "floor_since": {}

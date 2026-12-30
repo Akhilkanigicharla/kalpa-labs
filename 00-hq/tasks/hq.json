@@ -3585,7 +3585,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:25+00:00",
-  "updated": "2026-12-30T23:23:32Z",
+  "updated": "2026-12-30T23:51:50Z",
   "kind": "extract",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",

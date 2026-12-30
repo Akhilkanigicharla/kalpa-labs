@@ -9917,7 +9917,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-30T13:52:52Z",
+  "updated": "2026-12-30T14:22:10Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
@@ -9949,7 +9949,9 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-30T14:25:04Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-book1-part107-launch-reel",
@@ -10286,5 +10288,24 @@
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/knowledge/M-hq-site-2026w53-proof.md"
   ]
+ },
+ {
+  "id": "M-b3-tracker-2026w52-pack-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-b3-tracker-2026w52)",
+  "output": "00-hq/knowledge/marketing/packs/M-b3-tracker-2026w52-r3.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-b3-tracker-2026w52",
+  "stage": "pack",
+  "round": 3,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "created": "2026-12-30T00:00:00Z",
+  "updated": "2026-12-30T00:00:00Z"
  }
 ]

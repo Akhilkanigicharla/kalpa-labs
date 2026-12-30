@@ -9876,8 +9876,13 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-telugu-r3.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-hindi-r3.md"
   ],
-  "updated": "2026-12-30T12:52:01Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T13:23:26Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "POST 1 TE: OK | back: Do you want a plan for your exam date? Open the Free exam study tracker for Telugu state and central exams without signing up, pick your exam, language, and date to get daily topics (last 14 days free), and tick topics to build a streak.\nPOST 2 TE: OK | back: Is it hard to finish a big syllabus in little time? Open the Free exam study tracker in English, Telugu, or Hindi on your phone, set your daily load to see topics, and tick the checklist to update your streak.\nPOST 3 TE: OK | back: Do you use a tracker that works without internet? Open the Free exam study tracker on your phone without an account, pick your exam to mark studied topics, and track daily topics offline with backup options.\nPOST 1 HI: OK | back: Do you need a plan for your exam date? Open the Free exam study tracker for Telugu state and central exams without signing up, choose your exam, language, and date for daily topics (last 14 days free), and check topics to build a streak.\nPOST 2 HI: OK | back: Is there too much syllabus and too little time? Open the Free exam study tracker in English, Telugu, or Hindi on your phone, set your daily load to see topics, and tap the checklist to update your streak.\nPOST 3 HI: OK | back: Do you want an offline study tracker? Open the Free exam study tracker on your phone without an account, choose your exam to mark studied topics, and track daily topics offline with backup options.",
+   "gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "M-b8-map-story-2026w53-brief",
@@ -9907,6 +9912,13 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
+  ],
+  "updated": "2026-12-30T13:25:10Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Audience: Content creators and students needing animated map videos for explainers or exam revision.\nProblem: Creating map animations is either too technical or too expensive.\nAngles:\n1. No installation required · source: map-story-facts.md \"Works inside the Claude app with nothing to install\"\n2. Local language support · source: map-story-facts.md \"none does Telugu or Hindi or India's own map view\"\n3. Historical map topics · source: M-b8-map-story-2026w53-audience.md \"Hyderabad State fits because it is a historical map topic\"\nChannels: telegram\nClaims allowed:\n- Animated vintage-map explainer videos with English, Telugu or Hindi subtitles (campaign card)\n- Needs a paid Claude plan with code execution turned on (map-story-facts.md)\n- No Claude plan needed for made-for-you videos (map-story-facts.md)\n- Usually ready in a few hours, at most 24 hours (map-story-facts.md)\nClaims banned:\n- Don't write: \"free tool\" (map-story-facts.md)\n- Don't write: \"turns your photos into a map\" (map-story-facts.md)\n- Don't write: \"guaranteed results\" (UNVERIFIED)\n- Don't write: \"best map tool\" (UNVERIFIED)\n- Don't write: \"available now\" for buyers outside India (map-story-facts.md)\nCall to action: https://kalpalabs.dpdns.org/map-story/",
+   "gemma-4-26b-a4b-it"
   ]
  },
  {

@@ -6593,6 +6593,38 @@
    "rice": 0.0,
    "id": "IDEA0411",
    "at": "2026-12-30T04:29:25Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' API for automated syllabus verification and question bank generation",
+   "kind": "api",
+   "why": "Current internal data shows 'Syllabus verifier' (3.0 stars, 26/58 good) and 'Question bank author' (3.0 stars, 2/19 good) are the weakest links, indicating high error rates in manual or semi-automated processes. By building a reliable API that uses the high-performing 'Video producer' (4.5 stars) and 'Voice' (4.5 stars) pipelines to generate verified content, Kalpa can sell a B2B solution that guarantees accuracy, turning a weak internal process into a premium, reliable product for ed-tech compa",
+   "by": "content-fact-checker",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0412",
+   "at": "2026-12-30T04:58:53Z"
+  },
+  {
+   "title": "Implement AI-assisted QA layer for Exam Subject Experts to reduce rework",
+   "kind": "reliability",
+   "why": "The 'Exam subject expert' role has the highest volume (114 tasks) but only a 54% success rate (62 good), leading to significant hidden costs in rework and potential loss of client trust. Implementing a mandatory AI fact-checking and logic-verification step (leveraging the existing 'Fact checker' role which has a 55% success rate but can be improved with stricter prompts) before final delivery would increase the 'good' task ratio, reduce churn, and allow for higher pricing due to guaranteed quali",
+   "by": "content-fact-checker",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0413",
+   "at": "2026-12-30T04:58:53Z"
   }
  ]
 }

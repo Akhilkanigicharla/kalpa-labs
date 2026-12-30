@@ -3563,7 +3563,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
   "status": "todo",
   "created": "2026-12-27T02:48:21+00:00",
-  "updated": "2026-12-30T19:56:14Z",
+  "updated": "2026-12-30T20:24:19Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -3580,8 +3580,22 @@
   "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:25+00:00",
-  "updated": "2026-12-30T19:57:25Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T20:27:02Z",
+  "kind": "extract",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹293 is not in the price files or the repo files given",
+   "price ₹489 is not in the price files or the repo files given",
+   "price ₹979 is not in the price files or the repo files given",
+   "price ₹195 is not in the price files or the repo files given",
+   "price ₹97 is not in the price files or the repo files given",
+   "price ₹391 is not in the price files or the repo files given"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- price ₹293 is not in the price files or the repo files given\n- price ₹489 is not in the price files or the repo files given\n- price ₹979 is not in the price files or the repo files given\n- price ₹195 is not in the price files or the repo files given\n- price ₹97 is not in the price files or the repo files given",
+  "draft_prev": "The math is simple—but the targets are real. Revenue needs volume.\n\nSince the cost of one hour of work is UNVERIFIED, this model calculates the number of buyers required to reach a ₹10,000 revenue milestone. Calculations assume a 2% payment processing fee.\n\n**On Sale Today (India)**\n*   **Map Story**: ₹293 (Net) | 35 buyers for ₹10k | Akhil | Pay in India (Requires paid Claude plan)\n*   **Chart Story**: ₹293 (Net) | 35 buyers for ₹10k | Akhil | Pay in India (Requires paid Claude plan)\n*   **Both Skills**: ₹489 (Net) | 21 buyers for ₹10k | Akhil | Pay in India (Requires paid Claude plan)\n*   **Made-for-you video**: ₹489 (Net) | 21 buyers for ₹10k | Akhil | Pay in India\n\n**Opens Soon**\n*   **BotBhai Starter**: ₹979 (Net) | 11 buyers for ₹10k | Akhil\n*   **Exam Kit**: ₹195 (Net) | 52 buyers for ₹10k | Akhil\n*   **Agent Template**: ₹293 (Net) | 35 buyers for ₹10k | Akhil\n*   **Kalpa Photo Studio**: ₹97 (Net) | 104 buyers for ₹10k | Akhil\n*   **Kalpa QR Shop Stand**: ₹391 (Net) | 26 buyers for ₹10k | Akhil\n\n**Verdict: GO**\nReason: All pricing and availability status matches COMPANY FACTS.\n\nTargeting volume is the only way forward.",
+  "best_rank": -6
  },
  {
   "id": "OW-first-sales-deal-desk",

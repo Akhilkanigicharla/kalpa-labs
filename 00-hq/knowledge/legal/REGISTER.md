@@ -2,6 +2,16 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-CEO-b1-20261229-1 · Legal check of CEO-b1-20261229-1 (b1): BotBhai local shop outreach message drafts
+_2026-12-30T01:24:56Z · `00-hq/knowledge/L-CEO-b1-20261229-1.md`_
+- 1. P0 · L29 · "BotBhai handles your WhatsApp bookings 24/7" · Rule: Opt-in log; STOP honoured; no bulk SMS · Fix: Add explicit opt-in mechanism and STOP command instructions for WhatsApp outreach.
+- 2. P0 · L7 · "Payment for BotBhai opens soon." · Rule: "Limited/ends/opens soon" is true and dated · Fix: Keep "opens soon" as it is true per COMPANY FACTS; do not invent a date.
+- 3. P0 · L3 · "The Starter pack is ₹999." · Rule: One final price; billing interval clear · Fix: State "Starter pack ₹999 once" to match COMPANY FACTS wording.
+- 4. P1 · L5 · "BotBhai provides the automation platform only." · Rule: How and when the digital item arrives · Fix: Do not invent delivery times; state "Access provided after pilot approval."
+- 5. P1 · L4 · "Would you like a 14-day pilot to see it work for your salon?" · Rule: Conditions and timeline; no "discretion" · Fix: Clarify pilot is free; refund policy applies only to paid items.
+- 6. P1 · L13 · MISSING: price timestamp and "may change" disclaimer · Rule: Timestamp and "may change" · Fix: Add "Price valid as of 29 Dec 2026; may change."
+- 7. P1 · L27 · "BotBhai handles your WhatsApp bookings 24/7" · Rule: Marketing and WhatsApp opt-in separate · Fix: Ensure WhatsApp opt-in is separate from general marketing consent.
+
 ### L-M-tips-b8-2026w52-pack-r3-retry · Legal check of M-tips-b8-2026w52-pack-r3-retry (marketing): Marketing pack for legal revie
 _2026-12-30T00:28:38Z · `00-hq/knowledge/L-M-tips-b8-2026w52-pack-r3-retry.md`_
 - 1. P1 · L18 · "(UNVERIFIED)" · Rule: Internal verification markers must not appear in consumer‑facing copy. · Fix: Remove “(UNVERIFIED)” from all posts and ensure technical claims are verified.
@@ -142,10 +152,3 @@ _2026-12-25T09:44:12Z · `00-hq/knowledge/L-R-b3-faq-20261223.md`_
 ### L-R-hq-youtube-20261224 · Legal check of R-hq-youtube-20261224 (hq): YouTube Short script for @KalpaLabs: this week'
 _2026-12-25T09:21:10Z · `00-hq/knowledge/L-R-hq-youtube-20261224.md`_
 - 1. P1 · L11 · "Try our free static tool: [Link to Kalpa QR World - UNVERIFIED URL placeholder]" · Rule: Disguised ad or self-promotional software tool link in content requires clear brand attribution or ad label · Fix: "Try our free static tool on Kalpa Labs: [Link to Kalpa QR World - UNVERIFIED URL
-
-### L-M-b8-pinveil-launch-pack-r3 · Legal check of M-b8-pinveil-launch-pack-r3 (marketing): Marketing pack for legal review: p
-_2026-12-25T00:23:48Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r3.md`_
-- 1. P0 · L1 · "Try it here: LINK_HERE. Reply STOP and we won't write again." · Rule: Outreach messages must include full seller identity, support contact, and grievance officer details. · Fix: Add seller identity and grievance officer footer to the outreach message.
-- 2. P1 · L26 · MISSING: Privacy notice and data deletion route in outreach opt-in. · Rule: Opt-in and data collection messages must state purpose, retention, and delete route. · Fix: Append a clear data privacy notice and deletion instruction to outreach.
-- 3. P1 · L7 · "Visit the early list when PinVeil opens." · Rule: Urgency or availability claims must not lack specific launch dates or reference unreleased sales. · Fix: Change to state that PinVeil opens soon for the early list without price or sale claims.
-- Lawyer read: NEEDS LAWYER - outreach cold messaging and privacy opt-in structures require formal compliance review | none needed for these findings

@@ -1349,10 +1349,20 @@
   "owner": "Kalpa",
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
   "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:00+00:00",
-  "updated": "2026-12-30T08:29:05Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T08:54:49Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-mkt-social-youtube.md"
  },
  {
   "id": "OW-first-legal-compliance",
@@ -1362,7 +1372,9 @@
   "title": "Compliance officer (Legal and compliance): Compliance read of the one page that takes money",
   "details": "From the open-work list (the brain handed it out). Steps: Check price shown in full, refund words, 18+ line, claims and the demo label against our legal notes. AI review, not an advocate's opinion.; read: 00-hq/site/map-story/index.html, 00-hq/site/refunds.html, 00-hq/research/legal-india-2026-12-13.md; proof: each finding quotes the page and the rule; checked by: exec-gatekeeper; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:02+00:00"
+  "created": "2026-12-27T02:48:02+00:00",
+  "updated": "2026-12-30T08:57:34Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-product-pm-api",

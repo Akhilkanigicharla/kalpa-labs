@@ -992,18 +992,21 @@
   "playbook": "ai-cost-advisor",
   "kind": "reasoning",
   "context_chars": 30000,
-  "updated": "2026-12-30T00:23:00Z",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "updated": "2026-12-30T00:51:01Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 2,
    "usefulness": 4,
    "complete": 5,
    "rules": 4
   },
-  "tries": 1,
-  "vigil_notes": "FIX:  \n- “Per call ≈ ₹189” mixes the 30‑day projected cost with the 7‑day call count; the repo’s 54,091 calls are for the sample week, so unit cost is ≈ ₹43/call on weekly figures. Remove or correct it, and mark any derived figure not in the repo as UNVERIFIED.  \n- The customer list has 6 items; Kalpa style caps lists at 5.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- price ₹43 is not in the price files or the repo files given",
   "draft_prev": "**Who spent it:**  \n- **By feature** – support_reply ₹1,365,532; classify ₹676,612; rag_search ₹275,615; summarise ₹30,588. *(06‑finops/design/xray.html)*  \n- **By model** – claude‑sonnet‑4‑5 ₹1,365,532; gpt‑4o ₹676,612; gemini‑2.5‑flash ₹275,615; gpt‑4o‑mini ₹30,588. *(06‑finops/design/xray.html)*  \n- **By customer** – Biryani Bazaar ₹6,168,718; Kirana Cloud ₹2,079,551; MedPlus Lite ₹959,845; Auto Adda ₹584,319; Saree Studio ₹274,938; Tiffin Tracker ₹136,194. *(06‑finops/design/xray.html)*  \n\n**Cost of one:**  \n- **Per call** ≈ ₹189 (₹10,203,567 ÷ 54,091 calls). *(06‑finops/design/xray.html)*  \n- **Per customer** as listed above.  \n\n**Savings:**  \n\n| rupees / month | how sure | risk | owner |\n|----------------|----------|------|-------|\n| ₹2,763,476 – downgrade *classify* to gpt‑4o‑mini | medium (needs 200‑ticket test) | accuracy could drop >2 pts | client ops |\n| ₹2,045,612 – cache repeated *support_reply* prompt | high (70 % of prompt static, Anthropic cache read cost known) | minimal – only cache‑read fees | client dev / infra |\n| ₹66,439 – run nightly *summarise* via OpenAI Batch API (50 % off) | low (batch timing safe) | delayed summaries may affect UX | client ops |\n\n**Total estimated saving:** **₹4,875,527 per month** (matches the X‑ray’s “savings_month”).  \n\n**Alert:** If you don’t cache the static FAQ prompt now, you’ll keep paying the full Anthropic charge on every support reply – the biggest single waste in a day.  \n\n**Say to the customer:**  \nYour AI spend is about **₹10.2 million each month**. Implementing the three ideas above can shave **≈ ₹4.9 million** off that bill every month.  \n\n**Sources:** `06-finops/design/xray.html` (embedded JSON data).",
-  "best_rank": 15
+  "best_rank": 15,
+  "lint_last": [
+   "price ₹43 is not in the price files or the repo files given"
+  ]
  }
 ]

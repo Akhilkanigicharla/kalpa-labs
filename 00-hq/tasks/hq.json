@@ -3443,7 +3443,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the open work list and handover: every open promise with owner, next step and proof needed. Oldest first.; read: 00-hq/HANDOVER-25DEC.md, 00-hq/READINESS.md; proof: every line has an owner and a next step; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:47:41+00:00",
-  "updated": "2026-12-30T01:53:00Z",
+  "updated": "2026-12-30T02:21:37Z",
   "kind": "reasoning",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
@@ -3457,7 +3457,8 @@
    "usefulness": 2,
    "complete": 2,
    "rules": 2
-  }
+  },
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-exec-dri-keeper",

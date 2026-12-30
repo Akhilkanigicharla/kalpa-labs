@@ -7073,6 +7073,38 @@
    "rice": 0.0,
    "id": "IDEA0441",
    "at": "2026-12-30T14:54:57Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' API for Syllabus Verification & Fact Checking",
+   "kind": "api",
+   "why": "Current internal data shows the 'Syllabus verifier' role has a low success rate (26/58 good, 3.0 stars) and 'Fact checker' is moderate (5/9 good, 3.5 stars). This indicates a need for higher reliability. By productizing these checks into a paid API with strict quality gates (leveraging the high-performing 'Video producer' and 'Voice' teams for content validation if applicable, or focusing on the exam niche), Kalpa can sell reliability to B2B clients who need verified exam content. The high volum",
+   "by": "content-fact-checker",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0442",
+   "at": "2026-12-30T15:23:53Z"
+  },
+  {
+   "title": "Automated 'Exam Content QA' Extension for Browser",
+   "kind": "extension",
+   "why": "The 'Question bank author' role has a very low success rate (3/21 good, 3.0 stars), suggesting significant rework or lost client trust. A browser extension that assists authors in real-time with fact-checking and syllabus alignment (using the logic from the 'Syllabus verifier' and 'Fact checker' roles) would improve output quality. This tool can be sold as a SaaS add-on to the exam kits or sold directly to other ed-tech companies. It directly addresses the reliability gap in the lowest-performin",
+   "by": "content-fact-checker",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0443",
+   "at": "2026-12-30T15:23:53Z"
   }
  ]
 }

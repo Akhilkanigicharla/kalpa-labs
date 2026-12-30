@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T14:54:56Z",
+ "at": "2026-12-30T15:23:51Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -662,7 +662,7 @@
    "role": "mkt-strategist",
    "dept": "marketing",
    "stars": 4.0,
-   "n": 33,
+   "n": 34,
    "rejected": 2
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-30T14:54:56Z",
+ "updated": "2026-12-30T15:23:51Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -891,7 +891,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.54,
+   "score": 3.55,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -1215,7 +1215,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.41,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.41,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1599,7 +1599,7 @@
    "tasks": 6,
    "good": 3,
    "stars": 3.5,
-   "score": 3.45,
+   "score": 3.46,
    "rank_score": 0.1876,
    "provisional": true,
    "action": "keep",
@@ -1839,7 +1839,7 @@
    "tasks": 27,
    "good": 3,
    "stars": 2.5,
-   "score": 2.66,
+   "score": 2.67,
    "rank_score": 0.0385,
    "provisional": false,
    "action": "keep",
@@ -1848,11 +1848,11 @@
   "mkt-strategist": {
    "name": "Campaign strategist",
    "dept": "marketing",
-   "tasks": 33,
-   "good": 30,
+   "tasks": 34,
+   "good": 31,
    "stars": 4.0,
-   "score": 4.22,
-   "rank_score": 0.7643,
+   "score": 4.24,
+   "rank_score": 0.7704,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1935,7 +1935,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.2,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2265,7 +2265,7 @@
   "security": 0.438,
   "design": 0.909,
   "content": 0.655,
-  "marketing": 0.649,
+  "marketing": 0.65,
   "sales": 0.652,
   "customer": 0.535,
   "finance": 0.461,

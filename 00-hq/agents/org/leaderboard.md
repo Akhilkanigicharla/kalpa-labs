@@ -1,12 +1,12 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-30T05:56:41Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-30T06:29:20Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
 | 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 24 (24) | keep |
-| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
-| 3 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
+| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 23 (23) | keep |
+| 3 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 22 (22) | keep |
 | 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 22 (22) | keep |
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 22 (22) | keep |
 | 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 22 (21) | keep |
@@ -14,7 +14,7 @@ _Updated 2026-12-30T05:56:41Z. Stars from reviewer scores, real outcomes and Sir
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 32 (29) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 9 (9) | keep |
 | 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 85 (66) | keep |
-| 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 39 (26) | keep |
+| 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 40 (27) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 58 (34) | keep |
 | 13 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
 | 14 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 31 (17) | keep |

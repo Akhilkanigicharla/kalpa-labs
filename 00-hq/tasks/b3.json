@@ -4288,19 +4288,22 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-29T00:29:09Z",
+  "updated": "2026-12-30T01:53:10Z",
   "kind": "long",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "glm-4.7-flash",
-  "tries": 1,
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "tries": 2,
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 3,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
   },
   "output": "00-hq/knowledge/B3-Q08.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX: • Finish the JSON: all 15 questions (Q12 is truncated) with every array/object closed so it parses.\n• Do not state invented facts/dates as verified (RBI 25 bps cut, rural cash dominance, \"1st of July 2026\"); tag non-repo claims UNVERIFIED.\n• Cite a source in every explanation (ibps-clerk.json / IBPS CRP CSA XVI sources).\n• Mark each explanation claim verified / wrong / unproven.\n• Give three sources for key claims (IBPS portal, notification page, notification PDF).",
+  "draft_prev": "```json\n{\n  \"exam\": \"IBPS Clerk\",\n  \"paper\": \"Preliminary\",\n  \"section\": \"English Language\",\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"question\": \"Read the passage and answer the question.\\n\\n\\\"The Reserve Bank of India (RBI) announced a reduction in the repo rate by 25 basis points to stimulate credit flow to small‑scale enterprises. Analysts expect that lower borrowing costs will boost investments in the manufacturing sector, which has been sluggish due to high input prices. However, the RBI cautioned that inflationary pressures must be kept in check.\\\"\\n\\nWhat is the most likely inference that can be drawn from the passage?\\n\\nA) Inflation has already risen sharply.\\nB) Small‑scale enterprises are expected to benefit from cheaper credit.\\nC) The manufacturing sector is currently expanding rapidly.\\nD) The RBI will increase the repo rate soon.\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"B\",\n      \"explanation\": \"The passage states that the RBI reduced the repo rate to stimulate credit flow to small‑scale enterprises and that analysts expect lower borrowing costs to boost investments. Hence, the inference is that small‑scale enterprises are expected to benefit – option B. Options A, C, and D are not supported by the text.\",\n      \"syllabus\": \"Reading Comprehension (Economy, Social & Inference Questions)\"\n    },\n    {\n      \"id\": 2,\n      \"question\": \"Read the passage and answer the question.\\n\\n\\\"Despite the rapid growth of digital payments, cash remains the dominant medium of transaction in rural India. The government's push for a cash‑less economy faces challenges such as limited internet connectivity and low financial literacy. To bridge this gap, banks are introducing mobile banking vans that travel to remote villages, offering basic banking services and digital payment assistance.\\\"\\n\\nWhich of the following statements is NOT implied by the passage?\\n\\nA) Mobile banking vans are a response to low financial literacy.\\nB) Rural areas have excellent internet connectivity.\\nC) Cash is still widely used in rural India.\\nD) The government aims for a cash‑less economy.\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"B\",\n      \"explanation\": \"The passage mentions \\\"limited internet connectivity\\\" in rural areas, so statement B (excellent connectivity) is NOT implied. All other statements are directly supported or inferred from the text.\",\n      \"syllabus\": \"Reading Comprehension (Economy, Social & Inference Questions)\"\n    },\n    {\n      \"id\": 3,\n      \"question\": \"Fill in the blanks with the most appropriate word(s).\\n\\n\\\"The bank’s new policy aims to _________ customer grievances within 48 hours, thereby enhancing trust and reducing attrition.\\\"\\n\\nA) expedite\\nB) expeditiously\\nC) expediting\\nD) expeditious\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"A\",\n      \"explanation\": \"The sentence needs a verb to complete the phrase \\\"aims to ____ customer grievances\\\". \\\"Expedite\\\" (verb) fits correctly: \\\"aims to expedite customer grievances\\\". Options B (adverb), C (present participle), and D (adjective) do not fit grammatically.\",\n      \"syllabus\": \"Cloze Test & Double/Single Fillers\"\n    },\n    {\n      \"id\": 4,\n      \"question\": \"Choose the word that best replaces the underlined part.\\n\\n\\\"The manager’s decision was _______________ by the board’s unanimous approval.\\\"\\n\\nA) ratified\\nB) ratify\\nC) ratifying\\nD) ratification\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"A\",\n      \"explanation\": \"The sentence needs a past‑tense verb to describe what the board did. \\\"Ratified\\\" (past tense) correctly conveys that the board approved the decision. The other forms are grammatically incorrect in this context.\",\n      \"syllabus\": \"Error Spotting, Phrase Replacement & Sentence Improvement\"\n    },\n    {\n      \"id\": 5,\n      \"question\": \"Identify the error in the following sentence.\\n\\n\\\"Neither the auditors nor the senior manager were able to locate the missing transaction records.\\\"\\n\\nA) Neither\\nB) the auditors\\nC) were\\nD) missing\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"C\",\n      \"explanation\": \"When subjects are joined by \\\"neither…nor,\\\" the verb must agree with the nearer subject. Here the nearer subject is \\\"senior manager\\\" (singular), so the verb should be \\\"was\\\" not \\\"were\\\". Hence, option C is the error.\",\n      \"syllabus\": \"Error Spotting, Phrase Replacement & Sentence Improvement\"\n    },\n    {\n      \"id\": 6,\n      \"question\": \"Select the most appropriate synonym for the underlined word.\\n\\n\\\"The clerk’s meticulous record‑keeping prevented any discrepancies during the audit.\\\"\\n\\nA) careless\\nB) hasty\\nC) thorough\\nD) vague\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"C\",\n      \"explanation\": \"\\\"Meticulous\\\" means very careful and precise. The synonym that matches this meaning is \\\"thorough\\\" (option C). The other options convey opposite meanings.\",\n      \"syllabus\": \"Error Spotting, Phrase Replacement & Sentence Improvement\"\n    },\n    {\n      \"id\": 7,\n      \"question\": \"Choose the correct preposition to complete the sentence.\\n\\n\\\"The bank is committed _______ providing financial inclusion to under‑banked populations.\\\"\\n\\nA) on\\nB) in\\nC) to\\nD) for\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"C\",\n      \"explanation\": \"The verb \\\"committed\\\" is followed by the preposition \\\"to\\\" when indicating purpose or intention: \\\"committed to providing…\\\". Hence, option C is correct.\",\n      \"syllabus\": \"Cloze Test & Double/Single Fillers\"\n    },\n    {\n      \"id\": 8,\n      \"question\": \"Select the sentence that is grammatically correct.\\n\\nA) \\\"If the customer had submitted the form earlier, his account would have been activated.\\\"\\nB) \\\"If the customer had submitted the form earlier, his account will be activated.\\\"\\nC) \\\"If the customer submits the form earlier, his account would have been activated.\\\"\\nD) \\\"If the customer submits the form earlier, his account will be activated.\\\"\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"A\",\n      \"explanation\": \"Option A correctly uses the third conditional (past perfect in the if‑clause + would have + past participle) to describe an unreal past situation. Options B, C, and D mix tenses incorrectly.\",\n      \"syllabus\": \"Error Spotting, Phrase Replacement & Sentence Improvement\"\n    },\n    {\n      \"id\": 9,\n      \"question\": \"Fill in the blank with the most suitable word.\\n\\n\\\"The new software update is expected to _________ the processing speed of transactions, thereby reducing customer wait times.\\\"\\n\\nA) augment\\nB) augmenting\\nC) augmentation\\nD) augments\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"A\",\n      \"explanation\": \"The sentence requires a verb after \\\"is expected to\\\". \\\"Augment\\\" (verb) fits: \\\"is expected to augment the processing speed\\\". The other forms are not appropriate after \\\"to\\\".\",\n      \"syllabus\": \"Cloze Test & Double/Single Fillers\"\n    },\n    {\n      \"id\": 10,\n      \"question\": \"Identify the error in the following sentence.\\n\\n\\\"The bank’s policy, which was revised last month, will be effective from the 1st of July, 2026.\\\"\\n\\nA) The bank’s policy\\nB) which was revised last month\\nC) will be effective from the 1st of July, 2026\\nD) No error\",\n      \"options\": [\n        \"A\",\n        \"B\",\n        \"C\",\n        \"D\"\n      ],\n      \"answer\": \"C\",\n      \"explanation\": \"When a date includes the day, month, and year, the article \\\"the\\\" before the day is unnecessary. The correct phrase is \\\"effective from 1st July 2026\\\". Therefore, option C contains the error.\",\n      \"syllabus\": \"Error Spotting, Phrase Replacement & Sentenc",
+  "best_rank": 9
  },
  {
   "id": "B3-Q09",
@@ -4352,20 +4355,26 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-29T00:20:49Z",
+  "updated": "2026-12-30T01:55:31Z",
   "kind": "long",
-  "model": "nvidia/nemotron-3.5-super-vl:free",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 5,
    "usefulness": 2,
    "complete": 1,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Add the exact syllabus topic lines (with line numbers) for Reasoning and Numerical Ability from `03-kits/exam-kits/exams/ibps-rrb-clerk.json`.\n- Include the full JSON schema/content of `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json`.\n- Provide the complete acceptance criteria from `03-kits/ACCEPTANCE.md`.\n- After adding the above, write the 15 original IBPS‑RRB‑Clerk Section 1 / Paper I questions, each citing the syllabus lines.\n- Mark any information not found in the repo as **UNVERIFIED** and avoid inventing prices, dates, or results.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- price ₹1,800 is not in the price files or the repo files given\n- price ₹1,500 is not in the price files or the repo files given\n- price ₹1,600 is not in the price files or the repo files given\n- price ₹1,700 is not in the price files or the repo files given",
   "draft_prev": "I can't match a schema I haven't seen, and the editor has rejected prior drafts for schema mismatches and incomplete syllabus citations. I need three things before I write the 15 questions:\n\n1. Full content of `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` (the exact JSON schema to match)\n2. Full content of `03-kits/ACCEPTANCE.md` (acceptance criteria)\n3. The truncated portion of `03-kits/exam-kits/exams/ibps-rrb-clerk.json` — specifically the exact syllabus topic lines (Reasoning and Numerical Ability) with line numbers, since the file was cut off mid-syllabus\n\nI have the exam structure (Preliminary: Reasoning 40/40/25 min, Numerical Ability 40/40/20 min; Main sections) but not the full topic-wise syllabus lines, which I must cite exactly per question. I won't invent URLs, prices, or syllabus text; anything I can't see will be marked UNVERIFIED.\n\nSend those files and I'll write the finished JSON deliverable.",
-  "best_rank": 13
+  "best_rank": 13,
+  "lint_last": [
+   "price ₹1,800 is not in the price files or the repo files given",
+   "price ₹1,500 is not in the price files or the repo files given",
+   "price ₹1,600 is not in the price files or the repo files given",
+   "price ₹1,700 is not in the price files or the repo files given"
+  ]
  },
  {
   "id": "B3-Q11",

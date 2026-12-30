@@ -9897,7 +9897,7 @@
   "kind": "mkt_plan",
   "title": "Campaign brief: M-b8-map-story-2026w53",
   "details": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post. Live channels (data, pick only from these): telegram.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Reserve Bank of India; Indian Space Research Organisation; Hyderabad State; परीक्षा पे चर्चा; Google.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "brief",
@@ -9917,13 +9917,17 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-30T14:52:23Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Audience: Content creators and students needing animated map videos for explainers or exam revision.\nProblem: Creating map animations is either too technical or too expensive.\nAngles:\n1. No installation required · source: map-story-facts.md \"Works inside the Claude app with nothing to install\"\n2. Local language support · source: map-story-facts.md \"none does Telugu or Hindi or India's own map view\"\n3. Historical map topics · source: M-b8-map-story-2026w53-audience.md \"Hyderabad State fits because it is a historical map topic\"\nChannels: telegram\nClaims allowed:\n- Animated vintage-map explainer videos with English, Telugu or Hindi subtitles (campaign card)\n- Needs a paid Claude plan with code execution turned on (map-story-facts.md)\n- No Claude plan needed for made-for-you videos (map-story-facts.md)\n- Usually ready in a few hours, at most 24 hours (map-story-facts.md)\nClaims banned:\n- Don't write: \"free tool\" (map-story-facts.md)\n- Don't write: \"turns your photos into a map\" (map-story-facts.md)\n- Don't write: \"guaranteed results\" (UNVERIFIED)\n- Don't write: \"best map tool\" (UNVERIFIED)\n- Don't write: \"available now\" for buyers outside India (map-story-facts.md)\nCall to action: https://kalpalabs.dpdns.org/map-story/",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2026-12-30T15:22:02Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-strategist",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
  },
  {
   "id": "M-hq-book1-part107-launch-carousel",
@@ -9950,7 +9954,7 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
   ],
-  "updated": "2026-12-30T14:54:23Z",
+  "updated": "2026-12-30T15:23:18Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [

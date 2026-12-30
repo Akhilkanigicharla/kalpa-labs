@@ -1212,7 +1212,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.; read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json; proof: file sizes measured, not guessed; checked by: eng-code-reviewer; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents performance metrics and file sizes not present in the repository, violating the no‑invented‑data rule.",
   "status": "todo",
   "created": "2026-12-26T02:48:02+00:00",
-  "updated": "2026-12-30T02:51:11Z",
+  "updated": "2026-12-30T03:23:07Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",

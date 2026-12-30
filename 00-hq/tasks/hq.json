@@ -3481,21 +3481,21 @@
   "owner": "Kalpa",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
   "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:01+00:00",
-  "updated": "2026-12-30T06:24:27Z",
+  "updated": "2026-12-30T06:55:46Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "gate",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "exec-ceo",
-  "lint_last": [
-   "too thin: 29 words, at least 80 needed"
-  ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- too thin: 29 words, at least 80 needed",
-  "draft_prev": "Verdict: HOLD\nOwner: Akhil\nReason: Send back. Goal, test, and stop rule are UNVERIFIED. The files `03-kits/gate-2027/README.md` and `03-kits/ACCEPTANCE.md` were not provided for review.\nDate: 25 Dec 2026 (UNVERIFIED)",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-product-gate.md"
  },
  {
   "id": "OW-first-reply-set",
@@ -3505,7 +3505,9 @@
   "title": "Ready replies for the eight questions buyers ask most",
   "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
-  "created": "2026-12-27T02:48:15+00:00"
+  "created": "2026-12-27T02:48:15+00:00",
+  "updated": "2026-12-30T06:56:32Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-rnd-idea-generator",

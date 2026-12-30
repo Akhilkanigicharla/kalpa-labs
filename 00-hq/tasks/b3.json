@@ -4147,7 +4147,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ap-tet Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ap-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 11 questions and total_questions is set to 15, so it’s incomplete and needs the remaining questions added.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/ap-tet.json",
    "03-kits/ACCEPTANCE.md",
@@ -4169,7 +4169,10 @@
   },
   "output": "00-hq/knowledge/B3-Q04.md",
   "editor_fix": 1,
-  "tries": 2
+  "tries": 2,
+  "reviewed": "2026-12-30T00:34:16Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft contains only 11 questions while total_questions is set to 15, so it is incomplete and needs the remaining questions added.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "B3-Q05",
@@ -4178,7 +4181,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original appsc-group-1 Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for appsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (only 10 questions and JSON is cut off) and thus does not meet the requirement of 15 fully formed questions in the specified schema.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/appsc-group-1.json",
    "03-kits/ACCEPTANCE.md",
@@ -4199,7 +4202,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/B3-Q05.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-30T00:34:16Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft contains only 14 incomplete questions and the JSON is cut off, not meeting the requirement of 15 complete questions in the specified schema.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "B3-Q06",

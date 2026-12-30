@@ -6337,6 +6337,38 @@
    "rice": 0.0,
    "id": "IDEA0395",
    "at": "2026-12-29T23:55:43Z"
+  },
+  {
+   "title": "Syllabus Verification API",
+   "kind": "api",
+   "why": "The Syllabus Verifier role has the lowest success rate (45% good) and rating (3.0 stars), indicating a high volume of errors or inconsistencies in current manual processes. Automating this with a deterministic API that cross-references standard curriculum databases would eliminate human error, ensure 100% reliability for exam kits, and allow selling this verification service to other ed-tech platforms or schools.",
+   "by": "content-fact-checker",
+   "reach": 10000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0396",
+   "at": "2026-12-30T00:35:24Z"
+  },
+  {
+   "title": "Automated Question Bank Quality Gate",
+   "kind": "process",
+   "why": "The Question Bank Author role has the second-lowest success rate (12.5% good) and rating (3.0 stars), suggesting that manually authored questions are frequently flawed or rejected. Implementing an automated 'Quality Gate' process (using LLMs to check for ambiguity, difficulty calibration, and factual accuracy before human review) would drastically reduce the rejection rate, speed up kit production, and lower the cost per valid question, directly improving margins.",
+   "by": "content-fact-checker",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0397",
+   "at": "2026-12-30T00:35:24Z"
   }
  ]
 }

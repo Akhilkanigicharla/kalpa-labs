@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "money": {
   "today": {},
   "d7": {},
@@ -55,10 +55,9 @@
    "page": "open"
   }
  ],
- "deals_posted_7d": 4,
+ "deals_posted_7d": 5,
  "assigned": [
-  "CEO-b1-20261229-1",
-  "CEO-b1-20261229-2"
+  "CEO-b5-20261230-1"
  ],
- "model": "gemini-3.6-flash"
+ "model": null
 }

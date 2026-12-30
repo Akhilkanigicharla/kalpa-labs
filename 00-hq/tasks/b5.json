@@ -1484,5 +1484,21 @@
   "reviewed": "2026-12-29T21:54:55Z",
   "review_note": "claim problems: free-claim \"Free tool\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b5-20261230-1",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "marketing-growth-hacker",
+  "title": "Why no sale yet: Telugu deals channel (affiliate)",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "00-hq/MONEY-LOOP.md"
+  ],
+  "created": "2026-12-30T00:00:00Z",
+  "from": "ceo-autopilot"
  }
 ]

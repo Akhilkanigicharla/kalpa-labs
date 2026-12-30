@@ -895,7 +895,12 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-30T22:54:15Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T23:28:45Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Per product:\n- Exam Kit (Single): ₹194.30\n- Exam Kit (Bundle): ₹487.22\n- Exam Kit (Institute): ₹96.66\n- Map/Chart Skills (Single/Bundle): ₹291.94 / ₹487.22\n- Made-for-you Video: ₹487.22\n\nMonthly costs: ₹0 (free tier)\n\nMaths:\n- 199 × 0.0236 = 4.70\n- 199 - 4.70 = 194.30\n- 499 × 0.0236 = 11.78\n- 499 - 11.78 = 487.22\n- 99 × 0.0236 = 2.34\n- 99 - 2.34 = 96.66\n- 299 × 0.0236 = 7.06\n- 299 - 7.06 = 291.94\n- 0 / 194.30 = 0\n\nBreak-even:\n- 0 sales per month\n\nMoney received: ₹0\n\nVerdict: RECOMMEND focus on bundles to maximize net per sale\n\nMissing data:\n- Monthly recurring costs (domain/hosting)\n- `received.csv` content\n- Razorpay KYC fee (one-time, unverified)\n\nSources:\n- `03-kits/docs/go-to-market-2026-12-04.md`\n- `COMPANY FACTS`",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

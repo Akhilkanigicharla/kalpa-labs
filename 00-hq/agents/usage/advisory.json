@@ -1,11 +1,18 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 10,
-  "GEMINI_API_KEY|gemma-4-31b-it": 13
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 11,
+  "GEMINI_API_KEY|gemma-4-31b-it": 14,
+  "ZAI_API_KEY|glm-4.7-flash": 2
  },
  "date": "2026-12-30",
  "google_date": "2026-12-30",
  "spent": [],
  "spent_models": {},
- "tokens": {}
+ "tokens": {
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
+   8116,
+   378,
+   0
+  ]
+ }
 }

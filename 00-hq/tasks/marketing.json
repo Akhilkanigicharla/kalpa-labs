@@ -9567,7 +9567,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-b3-tracker-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Free exam study tracker - A free offline study tracker for 28 Indian state and central exams (UPSC, SSC, TGPSC, GATE, Banking, RRB) in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "image",
@@ -9584,13 +9584,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/marketing/brands/b3.json"
   ],
-  "updated": "2026-12-30T07:52:14Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "IMAGE 1: Dark slate phone screen with amber accents, showing a calendar view highlighting an exam date, a list of daily topics with checkboxes, a streak counter at top, minimal text 'Daily Topics' in amber, clean UI, high contrast, uncluttered, no people, no logos. | ALT: Phone screen showing exam calendar and daily topics list with streak counter.  \n\nIMAGE 2: Slate phone screen with amber progress bar at top, a list of today's study topics with checkboxes, a timer icon, minimal text 'Study Load' in amber, clean UI, high contrast, uncluttered, no people, no logos. | ALT: Phone screen displaying today's study topics with a progress bar and timer.  \n\nIMAGE 3: Slate phone screen with amber backup icon, a list of study topics with checkboxes, a 'Backup' button, minimal text 'Offline' in amber, clean UI, high contrast, uncluttered, no people, no logos. | ALT: Phone screen showing study topics list with backup button and offline indicator.",
-   "openai/gpt-oss-20b"
-  ]
+  "updated": "2026-12-30T08:21:58Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-image-r3.md"
  },
  {
   "id": "M-b3-tracker-2026w52-telugu-r3",
@@ -9636,7 +9639,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-b3-tracker-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Free exam study tracker - A free offline study tracker for 28 Indian state and central exams (UPSC, SSC, TGPSC, GATE, Banking, RRB) in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "hindi",
@@ -9651,8 +9654,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-30T07:54:02Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T08:23:40Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-hindi-r3.md"
  },
  {
   "id": "M-b3-tracker-2026w52-seo-r3",

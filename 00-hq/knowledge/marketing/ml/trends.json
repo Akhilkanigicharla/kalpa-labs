@@ -1,107 +1,107 @@
 {
- "date": "2026-12-28",
- "ranked_on": "2026-12-29",
+ "date": "2026-12-29",
+ "ranked_on": "2026-12-30",
  "relevance": "char-3gram gate + multilingual-e5-small rank",
  "topics": [
   {
-   "topic": "Indian Space Research Organisation",
+   "topic": "Reserve Bank of India",
    "wiki": "en.wikipedia",
-   "views": 60,
+   "views": 1268,
    "source": "syllabus watch",
-   "growth_z": 1.563,
+   "growth_z": 2.218,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.7722
+   "score": 0.8649
+  },
+  {
+   "topic": "Indian Space Research Organisation",
+   "wiki": "en.wikipedia",
+   "views": 58,
+   "source": "syllabus watch",
+   "growth_z": 1.243,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.7349
   },
   {
    "topic": "Hyderabad State",
    "wiki": "en.wikipedia",
-   "views": 477,
+   "views": 486,
    "source": "syllabus watch",
-   "growth_z": 1.112,
+   "growth_z": 1.23,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.7121
+   "score": 0.7332
   },
   {
-   "topic": "Constitution of India",
-   "wiki": "en.wikipedia",
-   "views": 899,
-   "source": "syllabus watch",
-   "growth_z": 1.08,
-   "relevance": 1.0,
-   "pillar": "exam-prep",
-   "score": 0.7078
-  },
-  {
-   "topic": "Directive Principles",
-   "wiki": "en.wikipedia",
-   "views": 9,
-   "source": "syllabus watch",
-   "growth_z": 1.012,
-   "relevance": 1.0,
-   "pillar": "exam-prep",
-   "score": 0.6987
-  },
-  {
-   "topic": "Cuban Revolution",
-   "wiki": "en.wikipedia",
-   "views": 26550,
-   "source": "top list",
-   "growth_z": 2.01,
-   "relevance": 0.837,
-   "pillar": "study-skills",
-   "score": 0.6028
-  },
-  {
-   "topic": "विधान परिषद",
+   "topic": "परीक्षा पे चर्चा",
    "wiki": "hi.wikipedia",
-   "views": 213,
+   "views": 229,
    "source": "top list",
-   "growth_z": 0.213,
-   "relevance": 0.885,
+   "growth_z": 0.627,
+   "relevance": 0.924,
    "pillar": "exam-prep",
-   "score": 0.5462
+   "score": 0.6224
+  },
+  {
+   "topic": "Google",
+   "wiki": "en.wikipedia",
+   "views": 22257,
+   "source": "top list",
+   "growth_z": 1.817,
+   "relevance": 0.925,
+   "pillar": "tech-tools",
+   "score": 0.6123
   },
   {
    "topic": "National Payments Corporation of India",
    "wiki": "en.wikipedia",
-   "views": 42432,
+   "views": 324263,
    "source": "top list",
-   "growth_z": 0.065,
+   "growth_z": 0.639,
    "relevance": 0.89,
    "pillar": "exam-prep",
-   "score": 0.5285
+   "score": 0.6104
   },
   {
-   "topic": "भूगोल",
-   "wiki": "hi.wikipedia",
-   "views": 245,
+   "topic": "Cuban Revolution",
+   "wiki": "en.wikipedia",
+   "views": 26134,
    "source": "top list",
-   "growth_z": -0.855,
-   "relevance": 1.0,
+   "growth_z": 1.86,
+   "relevance": 0.837,
+   "pillar": "study-skills",
+   "score": 0.5828
+  },
+  {
+   "topic": "తెలంగాణా బీసీ కులాల జాబితా",
+   "wiki": "te.wikipedia",
+   "views": 37,
+   "source": "top list",
+   "growth_z": -0.133,
+   "relevance": 0.841,
    "pillar": "exam-prep",
-   "score": 0.4498
+   "score": 0.4879
   },
   {
    "topic": "తెలంగాణ",
    "wiki": "te.wikipedia",
-   "views": 40,
+   "views": 53,
    "source": "top list",
-   "growth_z": -0.887,
+   "growth_z": -0.835,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.4455
+   "score": 0.4579
   },
   {
-   "topic": "भारतीय संविधान सभा",
+   "topic": "भूगोल",
    "wiki": "hi.wikipedia",
-   "views": 170,
+   "views": 251,
    "source": "top list",
-   "growth_z": -0.67,
-   "relevance": 0.921,
+   "growth_z": -0.885,
+   "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.4429
+   "score": 0.4512
   }
  ],
  "exams": [
@@ -109,40 +109,40 @@
    "exam": "GATE 2027 CS",
    "event": "City allotment notification",
    "date": "2027-01-04",
-   "days": 6,
-   "nearness": 0.819,
+   "days": 5,
+   "nearness": 0.846,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   },
   {
    "exam": "UPSC CSE 2027",
    "event": "Notification: CSE 2027",
    "date": "2027-01-13",
-   "days": 15,
-   "nearness": 0.607,
+   "days": 14,
+   "nearness": 0.627,
    "source": "https://www.upsc.gov.in/examinations/exam-calendar"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-06",
-   "days": 39,
-   "nearness": 0.273,
+   "days": 38,
+   "nearness": 0.282,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-07",
-   "days": 40,
-   "nearness": 0.264,
+   "days": 39,
+   "nearness": 0.273,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Result",
    "date": "2027-03-19",
-   "days": 80,
-   "nearness": 0.069,
+   "days": 79,
+   "nearness": 0.072,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   }
  ],

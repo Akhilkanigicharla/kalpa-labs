@@ -1530,7 +1530,12 @@
   "created": "2026-12-31T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-30T19:51:02Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-30T20:22:51Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "#ad\nడబ్బు ప్లానింగ్? చాలా ఈజీ.\nమా {Calculator Name} వాడండి.\n- సింపుల్ లెక్కలు\n- ఖచ్చితమైన రిజల్ట్స్\n- ఆఫ్‌లైన్‌లో కూడా పనిచేస్తుంది\nఇప్పుడే ట్రై చేయండి: {Link}\n\nMoney planning? Chala easy.\nMa {Calculator Name} vadandi.\n- Simple calculations\n- Accurate results\n- Works offline too\nIppude try cheyandi: {Link}",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

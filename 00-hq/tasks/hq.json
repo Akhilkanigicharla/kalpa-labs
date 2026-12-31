@@ -3389,7 +3389,7 @@
   "owner": "Kalpa",
   "title": "Chief of staff (Executive and PMO): One honest page: what we promised Sir and where it stands",
   "details": "From the open-work list (the brain handed it out). Steps: From the open work list and handover: every open promise with owner, next step and proof needed. Oldest first.; read: 00-hq/HANDOVER-25DEC.md, 00-hq/READINESS.md; proof: every line has an owner and a next step; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:47:41+00:00",
   "updated": "2026-12-30T02:52:43Z",
   "kind": "reasoning",
@@ -3403,7 +3403,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-exec-chief-of-staff.md"
+  "output": "00-hq/knowledge/OW-first-exec-chief-of-staff.md",
+  "reviewed": "2026-12-31T13:27:14Z",
+  "review_note": "legal: 1. P0 · L24 · \"Payment keys and the Terms, Refund, and Shipping pages are not live\" · Rule: 6 Razorpay pages must be live and consistent · Fix: Deploy the required legal pages before launching paid items.; 2. P1 · L4 · MISSING: Refund condi",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-exec-dri-keeper",

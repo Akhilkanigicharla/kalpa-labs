@@ -19,7 +19,7 @@ import { checkMsg, errorText, fromUs } from "../lib/messages";
 import { usageOf } from "../lib/usage";
 import { installPoints, pointsMsg } from "../lib/points-bg";
 import { appClear, appDaily, appHandoff, appPro, appRestore, appStatus } from "../lib/apppay-bg"; import { healedNote, syncSpare } from "../lib/spare";
-import { damagedCount } from "../lib/points";
+import { damagedCount, proEndedAt } from "../lib/points";
 import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
 import { DODO_KEY, externalKey, externalShare, LICENCE_API, proState, refreshDue, replaces } from "../lib/pay";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, failWord, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry"; import { hasConsent, isFirefox } from "../lib/consent";
@@ -58,7 +58,7 @@ const appDeps = { get store() { return browser.storage.local as never; }, thanks
 const spareNow = () => syncSpare({ get store() { return browser.storage.local as never; }, list: listSessions, trash: () => listTrash(), restoreAll }).catch(() => 0);   // before a forever-delete too
 let spareT: ReturnType<typeof setTimeout> | undefined; const spareSoon = () => { spareT ??= setTimeout(() => { spareT = undefined; void spareNow(); }, 3000); };   // at most one run per 3 s
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
-const pointDeps = { br: browser, plan, proUntil: () => proUntil() };
+const pointDeps = { br: browser, plan, proEnded: async () => proEndedAt((await planInfo()).trialEnds, (await licenceStatus()).graceUntil ?? null, Date.now()) };   // v2.8.1: restore points made before the last Pro period that is over stay (lib/points.ts)
 /** v2.4 payments: where the stored licence stands (lib/pay.ts). An expired key still says when it ended. */
 async function licenceStatus(now = Date.now()) {
   const { licence } = await browser.storage.local.get("licence");

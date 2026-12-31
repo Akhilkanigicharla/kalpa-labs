@@ -4,7 +4,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { backupSet, parseBackup, toBackup } from "../lib/backup";
 import type { Br } from "../lib/capture";
 import type { Session } from "../lib/model";
-import { canonical, cfgFor, checkCfg, checkPoint, damagedCount, defaultCfg, limitStep, POINTS, pointsToDrop, samePoint, seal } from "../lib/points";
+import type { Msg } from "../lib/messages";
+import { canonical, cfgFor, checkCfg, checkPoint, damagedCount, defaultCfg, limitStep, POINTS, proEndedAt, pointsToDrop, samePoint, seal } from "../lib/points";
 import { checkAllPoints, checkLimit, pointsMsg, startPoint, takePoint } from "../lib/points-bg";
 import { markDone, pickSomeday, SOMEDAY } from "../lib/someday";
 import { _clearForTests, listSessions, pruneAuto, putSession } from "../lib/store";
@@ -91,6 +92,15 @@ describe("keeping restore points apart from 5-minute snapshots", () => {
     expect(drop).toEqual(["a3", "a4"]);   // none of the 14 trial points; the 3 newest after it stay
     expect(pointsToDrop([...during, ...after], 3)).toHaveLength(16);   // without the trial end (Pro on) the plain keep rule applies
   });
+  it("proEndedAt: only a Pro period that is already over counts (trial, or a paid plan with its grace days)", () => {
+    const now = Date.now();
+    expect(proEndedAt(null, null, now)).toBe(0);                       // never had Pro
+    expect(proEndedAt(now + D, null, now)).toBe(0);                    // trial still running
+    expect(proEndedAt(now - D, null, now)).toBe(now - D);              // trial over
+    expect(proEndedAt(now - 20 * D, now + 30 * D, now)).toBe(now - 20 * D);   // paid Pro on now: the trial's end still protects
+    expect(proEndedAt(now - 20 * D, now - 2 * D, now)).toBe(now - 2 * D);     // paid plan lapsed too: its end counts
+    expect(proEndedAt(Number.NaN, Infinity, now)).toBe(0);             // junk from storage counts for nothing
+  });
   it("free pruning (newest 3 snapshots) never deletes a restore point", async () => {
     const now = Date.now();
     for (let i = 0; i < 6; i++) await putSession(sess(`s${i}`, [`https://s${i}.test`], { createdAt: now - i * 60_000 }));
@@ -139,11 +149,27 @@ describe("restore points in the browser (fake browser + real IndexedDB)", () => 
   it("the trial ending deletes no restore point made during it: a new point after it trims only newer ones", async () => {
     const now = Date.now(), ended = now - 2 * D;
     for (let i = 0; i < 10; i++) await putSession(sess(`trial${i}`, [`https://trial${i}.test`], { createdAt: ended - (i + 1) * 3_600_000, point: "daily" }));
-    const f = fakeBr([]); const d = { br: f.br, plan: async () => "free" as const, proUntil: async () => ended };
+    const f = fakeBr([]); const d = { br: f.br, plan: async () => "free" as const, proEnded: async () => ended };
     for (let i = 0; i < 5; i++) { f.tabs.splice(0, f.tabs.length, `https://after${i}.test`); await takePoint(d, "now"); await new Promise((r) => setTimeout(r, 2)); }
     const pts = (await listSessions()).filter((s) => s.point);
     expect(pts.filter((s) => s.id.startsWith("trial"))).toHaveLength(10);   // every trial point is still there
     expect(pts.filter((s) => !s.id.startsWith("trial"))).toHaveLength(3);   // Free keeps the newest 3 made after the trial
+  });
+  it("saving the restore point settings after the trial ended deletes no trial point (second delete path)", async () => {
+    const now = Date.now(), ended = now - 2 * D;
+    for (let i = 0; i < 10; i++) await putSession(sess(`trial${i}`, [`https://trial${i}.test`], { createdAt: ended - (i + 1) * 3_600_000, point: "daily" }));
+    const f = fakeBr([]); const d = { br: f.br, plan: async () => "free" as const, proEnded: async () => ended };
+    expect(await pointsMsg(d, { type: "points-set", text: JSON.stringify({ keep: 3, limit: 60 }) } as Msg)).toMatchObject({ ok: true });
+    expect((await listSessions()).filter((s) => s.point)).toHaveLength(10);   // all 10 still there after Save
+  });
+  it("Pro starting again (a paid plan after the trial) deletes no point from the earlier trial", async () => {
+    const now = Date.now(), trialEnd = now - 5 * D;
+    for (let i = 0; i < 12; i++) await putSession(sess(`trial${i}`, [`https://trial${i}.test`], { createdAt: trialEnd - (i + 1) * 3_600_000, point: "daily" }));
+    const f = fakeBr([], { points: { keep: 3 } }); const d = { br: f.br, plan: async () => "pro" as const, proEnded: async () => trialEnd };
+    for (let i = 0; i < 5; i++) { f.tabs.splice(0, f.tabs.length, `https://paid${i}.test`); await takePoint(d, "now"); await new Promise((r) => setTimeout(r, 2)); }
+    const pts = (await listSessions()).filter((s) => s.point);
+    expect(pts.filter((s) => s.id.startsWith("trial"))).toHaveLength(12);   // the earlier trial's points all stay
+    expect(pts.filter((s) => !s.id.startsWith("trial"))).toHaveLength(3);    // the paid period rolls over under its own keep
   });
   it("only the newest `keep` points stay; nothing is kept when no web page is open", async () => {
     const f = fakeBr([]); const d = { br: f.br, plan: async () => "free" as const };

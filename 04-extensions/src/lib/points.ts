@@ -53,10 +53,17 @@ export function limitStep(armed: boolean, count: number, limit: number | null): 
 }
 
 /** The restore points to delete: unstarred ones past the newest `keep`. Starred ones became the person's own.
- *  `proUntil` (passed only once Pro or the trial has ended): points made while Pro was on are kept and don't count
- *  toward the Free 3, so the trial ending deletes nothing (the Pro card promises it; 25 Dec 2026 review). */
-export function pointsToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "point" | "starred">[], keep: number, proUntil = 0): string[] {
-  return sessions.filter((s) => s.kind === "auto" && s.point && !s.starred && !(proUntil && s.createdAt <= proUntil)).sort((a, b) => b.createdAt - a.createdAt).slice(Math.max(0, keep)).map((s) => s.id);
+ *  `proEnded` (proEndedAt below): points made during a Pro period that is already over (the trial, or a paid plan
+ *  with its grace days) are kept and don't count toward `keep`, whatever the plan is now. So the trial ending
+ *  deletes nothing (the Pro card promises it; 25 Dec 2026 review), and neither does Pro starting again later. */
+export function pointsToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "point" | "starred">[], keep: number, proEnded = 0): string[] {
+  return sessions.filter((s) => s.kind === "auto" && s.point && !s.starred && !(proEnded && s.createdAt <= proEnded)).sort((a, b) => b.createdAt - a.createdAt).slice(Math.max(0, keep)).map((s) => s.id);
+}
+
+/** When the last Pro period that is already over ended: the trial's end, or a paid plan's end with its grace days.
+ *  0 when none has ended yet (a trial or plan still running doesn't count: its points roll over under `keep`). */
+export function proEndedAt(trialEnds: number | null, paidGraceUntil: number | null, now: number): number {
+  return Math.max(0, ...[trialEnds, paidGraceUntil].filter((t): t is number => typeof t === "number" && Number.isFinite(t) && t <= now));
 }
 /** True when the newest restore point already holds exactly these tabs (a second copy would add nothing). */
 export function samePoint(sessions: Session[], s: Pick<Session, "windows">): boolean {

@@ -911,7 +911,14 @@
    "02-jobcard/apps/photo-studio/README.md"
   ],
   "created": "2027-01-01T00:00:00Z",
-  "recurring": "enhance"
+  "recurring": "enhance",
+  "updated": "2026-12-31T20:04:58Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "### Weekly: 3 customer-visible improvements for Kalpa Photo Studio\n\nError messages sit at the bottom—too easy to miss on a 390px screen. These updates fix visibility and language gaps for mobile users.\n\n**1. Centered Error Overlays**\n*   **What to change:** Move `fileProblem` and `imageProblem` text from the bottom margin to a centered overlay within the image preview area. Use existing Kalpa error CSS classes to avoid new styles.\n*   **File:** `apps/photo-studio/app.js`\n*   **How to test:** Upload a non-photo file on a mobile browser; verify the error message appears in the center of the viewport without scrolling.\n\n**2. Anchored Loading Status**\n*   **What to change:** Anchor the \"Finding your face on this phone...\" pulsing status to the center of the image container instead of sitting above it.\n*   **File:** `apps/photo-studio/app.js`\n*   **How to test:** Use a device with a slow processor; confirm the status text stays visible over the image while the 15 MB face-finder loads.\n\n**3. Local Language Instructions (UNVERIFIED)**\n*   **What to change:** Add Telugu and Hindi translations for \"No face found. Fit the box by hand\" and \"Finding your face on this phone...\". \n*   **File:** `apps/photo-studio/app.js`\n*   **How to test:** Inspect the DOM on a mobile device to ensure the new string keys are present.\n*   **Note:** These strings require review by a Telugu speaker and a Hindi speaker before go-live.\n\nSmall tweaks, big impact.",
+   "gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "R-b2-seo-photo-20270101",
@@ -928,7 +935,12 @@
   "created": "2027-01-01T00:00:00Z",
   "recurring": "seo-photo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-31T19:27:29Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T20:03:10Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Meta Title: India Passport Photo Rules | ICAO 630 x 810 Guide\nMeta Description: Learn the official ICAO photo requirements for India passports at Indian missions abroad. Includes 630x810 pixel specs, head percentage, and background rules.\n\n# India Passport Photo Requirements: ICAO Standards\n\nPassport applications are high-stakes. A single error—a shadow, a slightly off-center head, or the wrong file size—can lead to delays at Indian missions abroad. Following the ICAO standards for Global Passport Seva 2.0 is essential. It is not just about a picture; it is about meeting a technical standard. One wrong move—and you are back at the start of the application process.\n\n## Digital Image Specifications\n\nDigital requirements are strict. For online uploads, the image must be exactly 630 x 810 pixels. This is not a square format—it is a vertical rectangle. The file must be a JPEG. If the dimensions are off, the system might reject the upload immediately. Using the wrong resolution or a different file type—like a PNG—often leads to errors during the submission stage.\n\n## Physical Print Dimensions\n\nIf you are preparing a physical photo, the dimensions change. The standard print size is 35mm in width and 45mm in height. Precision is everything.\n\n## Head Proportions and Background\n\nProportions are where most people stumble. The head height—measured from the chin to the top of the head, including hair—must occupy between 80% and 85% of the total photo height. This specific ratio ensures the face is clearly identifiable. If the head is too small or too large, the photo fails the technical check.\n\nThe background must be plain white. No textures. No patterns. No shadows. Even a slight shadow behind the head can cause issues. We use #FFFFFF to ensure the digital background matches the requirement perfectly.\n\n## Privacy and Data\n\nYour privacy is a priority. Photos never leave your phone (UNVERIFIED).\n\nData checked on: 2026-12-25.\nSource: https://www.passports.govt.nz/passport-photos/check-your-photo-meets-the-technical-requirements\n\n## Frequently Asked Questions\n\n**What is the required pixel size for an India passport photo?**\nThe digital requirement is exactly 630 x 810 pixels in JPEG format.\n\n**How much of the photo should my head occupy?**\nThe head height—from chin to the top of the hair—must be between 80% and 85% of the total image height.\n\n**Can I use a colored background?**\nNo. The requirement is a plain white background with no shadows.",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

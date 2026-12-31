@@ -36,7 +36,7 @@ jobs:
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
         run: |
           install -d -m 700 ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
-          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null && grep -q "^$HOST " ~/.ssh/known_hosts || { echo "::error::$HOST does not answer on SSH"; exit 1; }
       - name: Run
         run: |
           set -euo pipefail

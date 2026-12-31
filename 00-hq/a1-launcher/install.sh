@@ -15,7 +15,9 @@ case "${1:-install}" in
     else
       systemctl enable --now kalpa-a1.timer && echo "timer on: one try every 10 minutes"
     fi ;;
-  try)  systemctl start kalpa-a1.service || true ;;
+  try)
+    [ -f /etc/systemd/system/kalpa-a1.service ] || { echo "not installed yet: run install first"; exit 1; }
+    systemctl start kalpa-a1.service || true ;;
   status) ;;
   remove)
     systemctl disable --now kalpa-a1.timer 2>/dev/null || true

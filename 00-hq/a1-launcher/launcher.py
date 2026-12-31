@@ -49,11 +49,14 @@ def save(st):
 
 
 def ssh_keys(path="/home/ubuntu/.ssh/authorized_keys"):
+    """The first key only: the one Oracle put there when this server was made (the same pair GitHub uses), with any
+    options in front left out, so no other key that was added later reaches the new server."""
     with open(path) as f:
-        keys = [ln.strip() for ln in f if re.match(r"^(ssh-(rsa|ed25519)|ecdsa-sha2-\S+) [A-Za-z0-9+/=]{60,}", ln.strip())]
-    if not keys:
-        raise RuntimeError("no SSH public key in authorized_keys")
-    return "\n".join(keys)
+        for ln in f:
+            m = re.search(r"(?:^|\s)((?:ssh-(?:rsa|ed25519)|ecdsa-sha2-\S+) [A-Za-z0-9+/=]{60,})", ln.strip())
+            if m and not ln.lstrip().startswith("#"):
+                return m.group(1)
+    raise RuntimeError("no SSH public key in authorized_keys")
 
 
 def api(o, method, path, body=None):
@@ -106,7 +109,7 @@ def set_env(key, value):
     lines = []
     if os.path.exists(ENV):
         with open(ENV) as f:
-            lines = [ln for ln in f if not ln.startswith(key + "=")]
+            lines = [ln if ln.endswith("\n") else ln + "\n" for ln in f if not ln.startswith(key + "=")]
     lines.append(f"{key}={value}\n")
     with open(os.open(ENV + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
         f.writelines(lines)
@@ -128,17 +131,22 @@ def telegram(text, http=oci_sign.http):
 def finish(st, o, inst, run):
     ip = public_ip(o, inst)
     if not ip:
+        save(st)
         say("the server exists but has no public address yet; looking again next run")
         return 0
     set_env("A1_HOST", ip)
     ok = ssh_answers(ip)
-    st.update(done=True, ssh=ok, at=int(time.time()), instance_state=inst.get("lifecycleState"))
-    save(st)
-    sent = telegram("Sir, the free Oracle server kalpa-brain is ready: 2 cores, 12 GB, 50 GB disk. "
+    st["finish_runs"] = st.get("finish_runs", 0) + 1
+    sent = st.get("told") or telegram("Sir, the free Oracle server kalpa-brain is ready: 2 cores, 12 GB, 50 GB disk. "
                     + ("It answers on SSH. " if ok else "It does not answer on SSH yet. ")
                     + "Next the brain installs its own model there. The permission you gave the launcher can now be removed.", http=o["http"])
-    say(f"done: server saved for the brain, ssh {'answers' if ok else 'not yet'}, Telegram {'sent' if sent else 'not sent'}")
-    run(["systemctl", "disable", "--now", "kalpa-a1.timer"], capture_output=True)
+    st.update(told=bool(sent), ssh=ok, at=int(time.time()))
+    st["done"] = bool(ok and sent) or st["finish_runs"] >= 6  # an hour of checks at most, then it stops for good
+    save(st)
+    say(f"server saved for the brain, ssh {'answers' if ok else 'not yet'}, Telegram {'sent' if sent else 'not sent'}"
+        + ("; done, timer off" if st["done"] else "; checking again next run"))
+    if st["done"]:
+        run(["systemctl", "disable", "--now", "kalpa-a1.timer"], capture_output=True)
     return 0
 
 
@@ -166,13 +174,23 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
                 + (" (waiting for the permission)" if code in (401, 403, 404) else ""))
             return 0
         if a1:
-            running = [i for i in a1 if i.get("lifecycleState") == "RUNNING"]
-            if running:
-                return finish(st, o, running[0], run)
+            ours = [i for i in a1 if i.get("displayName") == "kalpa-brain" and i.get("lifecycleState") == "RUNNING"]
+            if ours:
+                return finish(st, o, ours[0], run)
+            other = a1[0]
+            if other.get("displayName") == "kalpa-brain":
+                save(st)
+                say(f"our server is {other.get('lifecycleState')}; waiting for it to run")
+                return 0
+            if not st.get("told_block"):
+                st["told_block"] = telegram(f"Sir, the server creator found an A1 server named {other.get('displayName', '?')} "
+                                            f"({other.get('lifecycleState', '?').lower()}), so it will not make a second one. "
+                                            "If that is the brain's, nothing to do; if not, tell Claude which server the brain should use.",
+                                            http=http)
             save(st)
-            say(f"an A1 server already exists ({a1[0].get('lifecycleState')}); never a second one; waiting for it")
+            say(f"an A1 server already exists ({other.get('lifecycleState')}); never a second one; waiting")
             return 0
-        body = {"availabilityDomain": AD, "compartmentId": tenancy, "displayName": "kalpa-brain", "shape": SHAPE,
+        body = {"availabilityDomain": AD, "compartmentId": comp, "displayName": "kalpa-brain", "shape": SHAPE,
                 "shapeConfig": {"ocpus": 2, "memoryInGBs": 12},
                 "sourceDetails": {"sourceType": "image", "imageId": IMAGE, "bootVolumeSizeInGBs": 50},
                 "createVnicDetails": {"subnetId": SUBNET, "assignPublicIp": True},

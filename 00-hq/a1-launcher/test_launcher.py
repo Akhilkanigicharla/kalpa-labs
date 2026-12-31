@@ -6,7 +6,9 @@ os.environ["A1_STATE"], os.environ["BRAIN_ENV"] = os.path.join(d, "state.json"),
 import launcher as L, oci_sign
 
 open(os.environ["BRAIN_ENV"], "w").write("TELEGRAM_BOT_TOKEN=t\nCEO_CHAT_ID=1\n")
+_real_keys = L.ssh_keys
 L.ssh_keys = lambda path=None: "ssh-ed25519 " + "A" * 68 + " kalpa"
+L.ssh_keys.__wrapped__ = _real_keys
 L.ssh_answers = lambda ip, connect=None: True
 TEN, COMP = "ocid1.tenancy.oc1..aaaa", "ocid1.compartment.oc1..bbbb"
 
@@ -68,7 +70,7 @@ b = launch[0][2]
 assert (b["shape"], b["shapeConfig"], b["availabilityDomain"], b["displayName"]) == (L.SHAPE, {"ocpus": 2, "memoryInGBs": 12}, L.AD, "kalpa-brain")
 assert b["sourceDetails"] == {"sourceType": "image", "imageId": L.IMAGE, "bootVolumeSizeInGBs": 50}
 assert not [c for c in calls if "/images" in c[1]]  # not covered by the permission, so never asked
-assert b["createVnicDetails"]["assignPublicIp"] is True and b["compartmentId"] == TEN
+assert b["createVnicDetails"]["assignPublicIp"] is True and b["compartmentId"] == COMP  # the brain server's own compartment
 assert "ocid1.tenancy" not in out and "ocid1.…" in out or "ocid1" not in out
 # both compartments were listed before the try
 assert sum("/instances?compartmentId=" in c[1] for c in calls) == 2
@@ -96,9 +98,9 @@ assert "no try" in go(http) and not [c for c in calls if c[0] == "POST"]
 reset()
 http, calls = oracle(launch=(200, {"lifecycleState": "PROVISIONING"}))
 assert "created" in go(http)
-a1 = [{"shape": L.SHAPE, "lifecycleState": "PROVISIONING", "id": "ocid1.instance.a", "compartmentId": TEN}]
+a1 = [{"shape": L.SHAPE, "displayName": "kalpa-brain", "lifecycleState": "PROVISIONING", "id": "ocid1.instance.a", "compartmentId": TEN}]
 http, calls = oracle(listing=(200, a1))
-assert "never a second" in go(http, now=1_000_700) and not [c for c in calls if c[0] == "POST"]
+assert "waiting for it to run" in go(http, now=1_000_700) and not [c for c in calls if c[0] == "POST"]
 
 # 6. already there and running: address saved for the brain, Telegram once, timer off, nothing more ever
 a1[0]["lifecycleState"] = "RUNNING"
@@ -112,6 +114,37 @@ assert ["systemctl", "disable", "--now", "kalpa-a1.timer"] in ran
 assert oct(os.stat(os.environ["BRAIN_ENV"]).st_mode)[-3:] == "600"
 http, calls = oracle()
 assert "already done" in go(http, now=1_002_000) and not calls
+
+# 6b. an A1 that is not ours: never used for the brain, never a second one, Sir told once
+reset()
+other = [{"shape": L.SHAPE, "displayName": "other-project", "lifecycleState": "RUNNING", "id": "o", "compartmentId": TEN}]
+http, calls = oracle(listing=(200, other))
+assert "never a second" in go(http) and not [c for c in calls if c[0] == "POST" and c[1].endswith("/instances")]
+assert len([c for c in calls if "api.telegram.org" in c[1]]) == 1 and not L.load().get("done")
+http, calls = oracle(listing=(200, other))
+go(http, now=1_000_700)
+assert not [c for c in calls if "api.telegram.org" in c[1]]  # only once
+
+# 6c. ours runs but SSH does not answer yet: the timer stays on and checks again, Sir told once; after six runs it stops
+reset()
+L.ssh_answers = lambda ip, connect=None: False
+a1[0]["lifecycleState"] = "RUNNING"
+for n in range(6):
+    http, calls = oracle(listing=(200, a1))
+    out = go(http, now=1_010_000 + n * 600)
+    assert len([c for c in calls if "api.telegram.org" in c[1]]) == (1 if n == 0 else 0), (n, out)
+    assert (["systemctl", "disable", "--now", "kalpa-a1.timer"] in ran) == (n == 5), n
+L.ssh_answers = lambda ip, connect=None: True
+
+# 6d. brain.env without a final newline is not broken
+open(os.environ["BRAIN_ENV"], "w").write("TELEGRAM_BOT_TOKEN=t\nCEO_CHAT_ID=1")
+L.set_env("A1_HOST", "203.0.113.9")
+assert open(os.environ["BRAIN_ENV"]).read() == "TELEGRAM_BOT_TOKEN=t\nCEO_CHAT_ID=1\nA1_HOST=203.0.113.9\n"
+
+# 6e. only the first key, options in front left out
+kf = os.path.join(d, "ak")
+open(kf, "w").write('no-port-forwarding ssh-ed25519 ' + "A" * 68 + ' first\nssh-rsa ' + "B" * 80 + ' later\n')
+assert L.ssh_keys.__wrapped__(kf) == "ssh-ed25519 " + "A" * 68
 
 # 7. a terminated A1 does not block a new one
 reset()

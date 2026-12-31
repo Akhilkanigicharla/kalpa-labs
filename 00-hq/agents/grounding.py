@@ -118,7 +118,7 @@ def hollow(draft, read=(), cite=False):  # cite may be the task itself: its sour
     names = {p for f in read or () for p in (f, os.path.basename(f), os.path.basename(f).rsplit(".", 1)[0])}
     if cite and read and not any(n and n.lower() in text.lower() for n in names):
         return "the answer names none of the files it was given: say which file each fact comes from"
-    return recipes.check(text, task.get("check")) if task else ""
+    return recipes.check(text, task.get("check"), read) if task else ""
 
 
 def reopen(queue, root=ROOT):

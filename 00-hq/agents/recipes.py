@@ -71,8 +71,10 @@ def rows(text):
     return table[1:] if table else [], [l for l in lines if re.match(r"\d{1,2}[.)]\s+\S", l)]
 
 
-def check(draft, c):
-    """"" when the answer meets the written job's check, else the reason. Plain code; a judge cannot pass it."""
+def check(draft, c, read=()):
+    """"" when the answer meets the written job's check, else the reason. Plain code; a judge cannot pass it.
+    A row may name its file by path, by the file's own name, or as COMPANY FACTS (the runner sends
+    company-facts.md under that heading)."""
     if not c:
         return ""
     text = str(draft or "")
@@ -83,7 +85,8 @@ def check(draft, c):
         return f"the written job needs at least {c['numbered_steps_min']} numbered steps; the answer has {len(steps)}"
     if c.get("every_row_names_a_file"):
         items = table or steps
-        bare = [i for i in items if not FILE.search(i)]
+        names = [n.lower() for f in read or () for n in (f, os.path.basename(f))] + ["company facts"]
+        bare = [i for i in items if not FILE.search(i) and not any(n in i.lower() for n in names)]
         if not items or bare:
             return f"{len(bare) or 'all'} rows or steps name no file: give the file each one comes from"
     gone = [w for w in c.get("mentions", ()) if w.lower() not in text.lower()]

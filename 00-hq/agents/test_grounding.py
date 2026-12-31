@@ -73,4 +73,5 @@ assert recipes.check(steps, {"numbered_steps_min": 6, "every_row_names_a_file": 
 assert 'leaves out "refund"' in recipes.check(steps.replace("refund", "money back"), {"mentions": ["refund"]})
 rt = recipes.to_task(book["R03-price-check"])
 assert "rows" in grounding.hollow("| P | Q |\n|---|---|\n| a | 00-hq/agents/company-facts.md |", rt["read"], rt)
+assert recipes.check("| A | B |\n|---|---|\n| x | `COMPANY FACTS` |\n| y | money-loop.json |", c, ["00-hq/status/money-loop.json"]) == ""
 print("recipes: all checks passed")

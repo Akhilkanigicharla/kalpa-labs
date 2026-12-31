@@ -3584,7 +3584,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:14+00:00",
-  "updated": "2026-12-31T07:24:52Z",
+  "updated": "2026-12-31T07:51:48Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "facts_check",
@@ -3611,7 +3611,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:17+00:00",
-  "updated": "2026-12-31T04:17:22Z",
+  "updated": "2026-12-31T07:52:33Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

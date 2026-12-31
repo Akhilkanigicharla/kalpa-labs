@@ -7,6 +7,7 @@ Research only: no server, no orders. Simulated, not investment advice."""
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -30,6 +31,8 @@ TIERS = [(1 / 3, 0.5), (2 / 3, 1.0), (0.95, 1.5), (0.99, 2.0), (1.01, 3.0)]     
 
 # preset Demo_v28_active10_10K.set (28 Dec 2026); its three new H1 setups (Fresh long, QM long and short) have no trade list here
 W28 = {"Donchian H1": 1.0, "Donchian M30": 0.75, "Pullback M15": 0.75, "Pullback M5": 0.5, "VWAP fail M5": 0.5, "EMT M5": 0.5, "Friend SMC M15": 0.5}
+
+LOOK = int(os.environ.get("FB_LOOK") or 80)                                                         # trades in the look-ahead test
 
 
 def say(tag, x):
@@ -90,10 +93,10 @@ def make_inputs(out, price_file, fx_dir, macro_csv):
     ctx[:, 14], ctx[:, 15] = news_hours(ti); ctx[:, 16:20] = own(t, sims["A"]["end"], sims["A"]["r"])
     h1 = C.hourly(m); F = C.inputs(m, h1, ti, s, t.risk_px.values, ctx); ok = F.side.notna().values; say("TRADES", dict(all=len(t), with_inputs=int(ok.sum()), by_setup=t.name.value_counts().to_dict()))
     rng = np.random.default_rng(5); bad = 0                                                       # look-ahead test: prices from the entry minute on replaced by rubbish
-    for j in rng.choice(np.flatnonzero(ok), 80, replace=False):
+    for j in rng.choice(np.flatnonzero(ok), LOOK, replace=False):
         z = m[(m.index >= ti[j] - pd.Timedelta(days=140)) & (m.index < ti[j] + pd.Timedelta(days=2))].copy(); q = z.index >= ti[j].floor("min"); z.loc[q] = z.loc[q].values * rng.uniform(.8, 1.2, (int(q.sum()), 5))
         y = C.inputs(z, C.hourly(z), ti[[j]], s[[j]], t.risk_px.values[[j]], ctx[[j]]); d = np.abs(np.nan_to_num(y.values[0], nan=-9) - np.nan_to_num(F.values[j], nan=-9)); bad += int((d > 1e-6 * (1 + np.abs(np.nan_to_num(F.values[j])))).sum())
-    say("LOOKAHEAD_TEST 80 trades, inputs changed by later prices", bad); assert bad == 0
+    say(f"LOOKAHEAD_TEST {LOOK} trades, inputs changed by later prices", bad); assert bad == 0
     say("FILLED", {c: round(float(F[c][ok].notna().mean()), 2) for c in F}); Y = np.column_stack([Q.net_r(sims[k]["r"], t.risk_px.values, s, t.t_in.values, sims[k]["end"]) for k in "AW"]); end = np.maximum(sims["A"]["end"], sims["W"]["end"])
     t.to_parquet(out / "fb_trades.parquet"); F.to_parquet(out / "fb_inputs.parquet"); np.savez_compressed(out / "fb_arrays.npz", Y=Y, end=end, ok=ok, **{f"{k}_{q}": sims[k][q] for k in "AW" for q in ("r", "end", "peak", "safe")})
 

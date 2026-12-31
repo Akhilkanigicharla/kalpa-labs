@@ -126,3 +126,11 @@ def test_copying_late_and_martingale_signs(m):
 def test_mistakes_page():
     d = pd.DataFrame(dict(t_in=["2026-12-20"] * 6, setup="Turtle", r=[-1, -1, 0.5, -1, 0.2, -1], why="buy; Asia hours")); p = mistakes.page(d)
     assert "6 closed trades" in p and "2 winners, 4 losers, net -3.30R" in p and "Lost most" in p and mistakes.LEARNED.match("learn 0123456789ab x") and not mistakes.LEARNED.match("learn x")
+
+
+def test_luck_bar_matches_the_theorem_and_plain_simulation():
+    """A640: the False Strategy theorem (Bailey, Lopez de Prado 2014) against the best of N random numbers."""
+    from learn.luckbar import luck_bar
+    sim_best = np.random.default_rng(1).normal(size=(4000, 1000)).max(1).mean(); b = luck_bar(1000, 8)
+    assert abs(b["best_t_by_luck"] - sim_best) < 0.05 and b["best_sharpe_by_luck"] < b["upper_limit_sharpe"]
+    assert luck_bar(24157, 8)["best_t_by_luck"] == 4.07 and luck_bar(0, 8)["tries"] == 2

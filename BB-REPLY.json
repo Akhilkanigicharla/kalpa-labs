@@ -1,0 +1,11 @@
+{
+ "id": "BB-REPLY",
+ "title": "BotBhai: answer website and Telegram customers from the inbox",
+ "next": [
+  "The inbox reply sends only to WhatsApp numbers. Send to tg: contacts through Telegram and store the reply so the website chat shows it; add tests"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:39:10+00:00",
+ "at": "2026-12-31T09:39:10+00:00"
+}

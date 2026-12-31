@@ -1471,15 +1471,20 @@
   "owner": "Kalpa",
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:27+00:00",
-  "updated": "2026-12-31T08:58:14Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Ten buyer types for the ₹499 made-for-you map video, ranked by payment likelihood.\n\nTop 5 prospects:\n1. History channels: Visualizes empire growth or battle moves. Search: \"animated history map\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n2. Exam teachers: Explains borders and geography for students. Search: \"geography map animation\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n3. Travel creators: Shows the route of a trip. Search: \"travel itinerary map\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n4. News pages: Marks the location of a current event. Search: \"news map video\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n5. Real estate marketers: Shows proximity to landmarks. Search: \"location map video\". (Source: UNVERIFIED)\n\nNext 5 prospects:\n6. Political analysts: Visualizes election results by region. Search: \"election map video\". (Source: UNVERIFIED)\n7. Logistics bloggers: Maps shipping and supply routes. Search: \"supply chain map\". (Source: UNVERIFIED)\n8. Tourism promoters: Highlights local attractions in a city. Search: \"city tour map\". (Source: UNVERIFIED)\n9. Genealogy researchers: Maps family migration paths. Search: \"migration map video\". (Source: UNVERIFIED)\n10. Sports analysts: Shows team travel schedules. Search: \"sports travel map\". (Source: UNVERIFIED)",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T09:54:36Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-lead-research.md"
  },
  {
   "id": "OW-first-sales-partnerships",
@@ -1488,8 +1493,20 @@
   "owner": "Kalpa",
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-27T02:48:29+00:00"
+  "status": "review",
+  "created": "2026-12-27T02:48:29+00:00",
+  "updated": "2026-12-31T09:55:52Z",
+  "kind": "reasoning",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-partnerships.md"
  },
  {
   "id": "OW-first-qa-usability",

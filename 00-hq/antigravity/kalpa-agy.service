@@ -10,4 +10,6 @@ TimeoutStartSec=3600
 Nice=10
 MemoryMax=700M
 OOMPolicy=continue
+# when the server runs short, this goes first, never the brain or n8n
+OOMScoreAdjust=900
 PrivateTmp=true

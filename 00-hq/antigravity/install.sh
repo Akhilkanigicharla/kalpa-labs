@@ -18,7 +18,7 @@ install -d -m 700 /etc/kalpa
 
 echo "2/3 Worker and timer"
 install -m 755 agy_worker.py /opt/kalpa-agy/agy_worker.py
-install -m 644 agy_list.py kalpa_coder.py /opt/kalpa-agy/   # shared helpers: token file, GitHub calls, private Telegram note
+install -m 644 agy_list.py agy_hand.py kalpa_coder.py /opt/kalpa-agy/   # shared helpers: token file, GitHub calls, private Telegram note
 printf '#!/bin/sh\nexec /usr/bin/python3 /opt/kalpa-agy/agy_worker.py "$@"\n' > /usr/local/bin/kalpa-agy && chmod 755 /usr/local/bin/kalpa-agy
 install -m 644 kalpa-agy.service kalpa-agy.timer /etc/systemd/system/
 if [ -d /etc/apparmor.d ] && [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then   # Ubuntu 24.04: Google's own fix for its sandbox

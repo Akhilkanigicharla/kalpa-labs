@@ -7,7 +7,7 @@ Runs as root from kalpa-agy.timer on a server that isn't the gold bot's. Three u
   kalpaagy    is signed in to Antigravity by Akhil, once. Runs the official `agy` in a throwaway copy of the public repo. Has no other key.
   kalpacheck  runs the finished code's tests. Can read neither the token nor the Antigravity sign-in.
 Only the job's own files come back, and they pass the free builder's rules (policy.json) and tests. The sign-in stays inside `agy`:
-nothing here reads, copies or prints it. Usage: kalpa-agy signin | settings | status | smoke | run. Standard library only."""
+nothing here reads, copies or prints it. Usage: kalpa-agy signin | settings | link | status | smoke | run. Standard library only."""
 import base64, datetime as dt, fcntl, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.realpath(__file__))
@@ -209,17 +209,13 @@ def keep(path, st):
     os.replace(path + ".new", path)
 
 
-def by_hand(*args):
-    """Akhil's own steps, in his own terminal: `agy` shows a link and takes the code he pastes, or opens its settings. Nothing here sees them."""
-    os.chdir(HOME)
-    return subprocess.run([*AS, *agy_env(), f"TERM={os.environ.get('TERM', 'xterm-256color')}", AGY, *args]).returncode
-
-
 def main(mode="run"):
-    if mode in ("signin", "settings"):
-        return by_hand(*(["login", "--no-browser"] if mode == "signin" else []))
+    if mode in ("signin", "settings", "link"):
+        import agy_hand
+        os.chdir(HOME)
+        return getattr(agy_hand, mode)([*AS, *agy_env()], AGY, lambda: end_all(USER))
     if mode not in ("run", "status", "smoke"):
-        print("kalpa-agy signin | settings | status | smoke | run")
+        print("kalpa-agy signin | settings | link | status | smoke | run")
         return 2
     os.makedirs(STATE_DIR, exist_ok=True)
     with open(f"{STATE_DIR}/lock", "w") as lock:

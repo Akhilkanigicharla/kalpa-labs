@@ -5,7 +5,7 @@ name: antigravity-worker
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: "install | install-agy (also Google's program) | status | smoke | off", default: "status" }
+      mode: { description: "look (changes nothing) | install | install-agy (also Google's program) | link | status | smoke | off", default: "status" }
       host: { description: "Server IP (empty = variable AGY_HOST, else N8N_ORACLE_HOST)", default: "" }
 permissions: { contents: read }
 concurrency: { group: antigravity-worker, cancel-in-progress: false }
@@ -26,19 +26,23 @@ jobs:
         run: |
           [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
           [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server; refusing"; exit 1; }
-          case "$MODE" in install|install-agy|status|smoke|off) ;; *) echo "::error::unknown mode"; exit 1;; esac
+          case "$MODE" in look|install|install-agy|link|status|smoke|off) ;; *) echo "::error::unknown mode"; exit 1;; esac
           [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
           install -m 700 -d ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; exit 1; }
       - name: Do it
         run: |
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          look() { ssh "${O[@]}" "$U@$HOST" 'sudo bash -s' < 00-hq/antigravity/look.sh; }
           case "$MODE" in
+            look) look ;;
             install*)
+              echo "BEFORE"; look
               ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-agy'
-              scp "${O[@]}" 00-hq/antigravity/{install.sh,agy_worker.py,agy_list.py,kalpa-agy.service,kalpa-agy.timer} 00-hq/oracle-coder/kalpa_coder.py "$U@$HOST:~/kalpa-agy/"
-              ssh "${O[@]}" "$U@$HOST" "sudo bash ~/kalpa-agy/install.sh $([ "$MODE" = install-agy ] && echo agy)" ;;
-            status|smoke) ssh "${O[@]}" "$U@$HOST" "sudo systemd-run --quiet --wait --pipe -p MemoryMax=700M -p OOMPolicy=continue -p PrivateTmp=true /usr/local/bin/kalpa-agy $MODE"
+              scp "${O[@]}" 00-hq/antigravity/{install.sh,agy_worker.py,agy_list.py,agy_hand.py,kalpa-agy.service,kalpa-agy.timer} 00-hq/oracle-coder/kalpa_coder.py "$U@$HOST:~/kalpa-agy/"
+              ssh "${O[@]}" "$U@$HOST" "sudo bash ~/kalpa-agy/install.sh $([ "$MODE" = install-agy ] && echo agy)"
+              echo "AFTER"; look ;;
+            link|status|smoke) ssh "${O[@]}" "$U@$HOST" "sudo systemd-run --quiet --wait --pipe -p MemoryMax=700M -p OOMScoreAdjust=900 -p OOMPolicy=continue -p PrivateTmp=true /usr/local/bin/kalpa-agy $MODE"
               if [ "$MODE" = smoke ]; then ssh "${O[@]}" "$U@$HOST" 'sudo systemctl enable --now kalpa-agy.timer && echo "passed: the timer is on"'; fi ;;
             off) ssh "${O[@]}" "$U@$HOST" 'sudo systemctl disable --now kalpa-agy.timer; sudo systemctl stop kalpa-agy.service' ;;
           esac

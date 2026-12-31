@@ -90,7 +90,7 @@ night coder. **Not proven there**: Google doesn't say how much memory `agy` need
 test that passes switches the timer on. If it doesn't
 fit, the same steps are done once more on the bigger server.
 
-`antigravity-worker.yml`: `install`, `install-agy` (also Google's program), `status`, `smoke`, `off`. Tests: `python3 00-hq/crew/test_agy_jobs.py`,
+`antigravity-worker.yml`: `look` (memory, disk, services; changes nothing), `link` (does the sign-in show a link), `install`, `install-agy` (also Google's program), `status`, `smoke`, `off`. Tests: `python3 00-hq/crew/test_agy_jobs.py`,
 `python3 00-hq/antigravity/test_agy_worker.py`.
 
 Not known until the first real run: memory, how many jobs a week holds, how long a sign-in lasts (Google doesn't say), and whether `agy` keeps

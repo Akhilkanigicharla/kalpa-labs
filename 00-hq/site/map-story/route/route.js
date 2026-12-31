@@ -144,7 +144,7 @@
 
   function recordVideo() {
     if (!canvas.captureStream || !window.MediaRecorder) {
-      $("rStatus").textContent = "Recording not supported in this browser — try Chrome.";
+      $("rStatus").textContent = "Recording not supported in this browser. Try Chrome.";
       return;
     }
     const stream = canvas.captureStream(30);

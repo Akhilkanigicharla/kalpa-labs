@@ -25,7 +25,8 @@
     ["pm", "evening|night|sayantram|saayantram|sayantra|ratri|shaam|sham|raat|సాయంత్రం|రాత్రి|शाम|रात"],
   ];
   const PART = PARTS.map((p) => p[1]).join("|");
-  const MARK = "baje|bje|ki|ku|gantalaku|gantalaki|gantaku|gantaki|o'?clock|oclock|గంటలకు|గంటలకి|గంటకు|గంటకి|బజే|बजे";
+  const MARK = "baje|bje|ki|ku|gantalaku|gantalaki|gantaku|gantaki|o'?clock|oclock|"
+    + "గంటలకు|గంటలకి|గంటకు|గంటకి|బజే|बजे";
   const NUM = "(?<![\\d₹.:/\\-])(\\d{1,2})(?:[:.](\\d{2}))?(?![\\d/:%])";
   const SEP = "(?:\\s+(?:ko|ki|lo|ke|ku|at|in the|the))?\\s+";
   // "shaam (ko) 4 (baje)" · "4 (baje) shaam" · "4 baje"
@@ -44,20 +45,26 @@
     return m ? { open: min(m[1], m[2], m[3]), close: min(m[4], m[5], m[6]) } : { open: 600, close: 1260 };
   }
 
+  // Which half of the day an hour with no day word means: the one inside opening hours; if both or neither fit, 9 to 11 is morning.
+  function guessHalf(h, mm, o) {
+    const am = (h % 12) * 60 + mm, pm = am + 720;
+    const inAm = am >= o.open && am <= o.close, inPm = pm >= o.open && pm <= o.close;
+    if (inAm !== inPm) return inAm ? "am" : "pm";
+    return h >= 9 && h <= 11 ? "am" : "pm";
+  }
+  // A day word decides the half, except at its edges: "morning 12" is noon, "afternoon 11" is before noon.
+  function halfOf(h, mm, part, o) {
+    if (part === "am") return h === 12 ? "pm" : "am";
+    if (part === "noon") return h === 11 ? "am" : "pm";
+    if (part === "pm") return "pm";
+    return guessHalf(h, mm, o);
+  }
   function clock(h, mm, part, o) {
     h = +h; mm = +(mm || 0);
     if (h > 23 || mm > 59 || (h === 0 && !part)) return null;
-    if (h > 12) return `${h - 12}${mm ? ":" + String(mm).padStart(2, "0") : ""} pm`; // "18 baje"
-    let ap;
-    if (part === "am") ap = h === 12 ? "pm" : "am";
-    else if (part === "noon") ap = h === 11 ? "am" : "pm";
-    else if (part === "pm") ap = "pm";
-    else {
-      const am = (h % 12) * 60 + mm, pm = am + 720, inAm = am >= o.open && am <= o.close, inPm = pm >= o.open && pm <= o.close;
-      ap = inAm && !inPm ? "am" : inPm && !inAm ? "pm" : h >= 9 && h <= 11 ? "am" : "pm";
-    }
-    if (h === 0) h = 12;
-    return `${h}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${ap}`;
+    const mins = mm ? ":" + String(mm).padStart(2, "0") : "";
+    if (h > 12) return `${h - 12}${mins} pm`; // "18 baje"
+    return `${h || 12}${mins} ${halfOf(h, mm, part, o)}`;
   }
 
   function normalize(text, opts) {
@@ -65,7 +72,12 @@
     if (!raw.trim() || raw.length > 2000 || HAS_AMPM.test(raw) || !/\d/.test(raw)) return raw;
     const o = Object.assign({ open: 600, close: 1260 }, opts || {});
     let out = raw, done = false;
-    const swap = (lead, h, mm, part) => { if (done) return null; const c = clock(h, mm, partOf(part), o); if (!c) return null; done = true; return `${lead}${c}`; };
+    const swap = (lead, h, mm, part) => {
+      const c = done ? null : clock(h, mm, partOf(part), o);
+      if (!c) return null;
+      done = true;
+      return `${lead}${c}`;
+    };
     out = out.replace(RE[0], (m, lead, part, h, mm) => swap(lead, h, mm, part) || m);
     if (!done) out = out.replace(RE[1], (m, lead, h, mm, part) => swap(lead, h, mm, part) || m);
     if (!done) out = out.replace(RE[2], (m, lead, h, mm) => swap(lead, h, mm, null) || m);

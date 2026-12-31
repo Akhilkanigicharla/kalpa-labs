@@ -19,7 +19,9 @@
   }
   // Two made-up customers already hold tomorrow 5:00 PM, so that hour is full (2 chairs) and the bot offers the nearest.
   function seed(tomorrowIso, tomorrowLabel) {
-    return ["Sample customer A", "Sample customer B"].map((name, i) => ({ id: "seed" + i, name, service: i ? "Hair spa" : "Haircut (men)", date: tomorrowLabel, date_iso: tomorrowIso, slot: "5:00 PM", status: "booked", sample: true }));
+    const day = { date: tomorrowLabel, date_iso: tomorrowIso, slot: "5:00 PM", status: "booked", sample: true };
+    const one = (name, service, i) => Object.assign({ id: "seed" + i, name, service }, day);
+    return [one("Sample customer A", "Haircut (men)", 0), one("Sample customer B", "Hair spa", 1)];
   }
   return { config, seed, SLOTS };
 });

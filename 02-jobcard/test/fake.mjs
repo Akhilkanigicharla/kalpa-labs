@@ -1,5 +1,8 @@
 // In-memory stand-in for Supabase REST/RPC/Edge Functions and the Meta Graph API (tests only, no network).
 import crypto from "node:crypto";
+// Postgres compares two timestamps as moments, not as text: 2026-12-31T19:00Z is after 2027-01-01T00:00+05:30.
+const STAMP = /^\d{4}-\d{2}-\d{2}T.*(Z|[+-]\d{2}:\d{2})$/;
+const order = (a, b) => { const [x, y] = STAMP.test(a) && STAMP.test(b) ? [Date.parse(a), Date.parse(b)] : [String(a), String(b)]; return x < y ? -1 : x > y ? 1 : 0; };
 export function installFake(seed = {}) {
   Object.assign(process.env, { WA_VERIFY_TOKEN: "verify", WA_ACCESS_TOKEN: "x", WA_APP_SECRET: "appsecret", SUPABASE_URL: "https://fake.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "k" });
   const store = { technicians: [], customers: [], job_cards: [], invoices: [], bot_sessions: [], wa_processed: [], usage_minutes: [], invoice_counters: [], amc_contracts: [], ...seed };
@@ -45,9 +48,9 @@ export function installFake(seed = {}) {
     const table = u.pathname.split("/").pop(); const rows = store[table]; if (!rows) return fail(404);
     const filt = (list) => { for (const [k, v] of u.searchParams) {
       if (v.startsWith("eq.")) list = list.filter((r) => String(r[k]) === decodeURIComponent(v.slice(3)));
-      if (v.startsWith("lt.")) list = list.filter((r) => r[k] != null && String(r[k]) < decodeURIComponent(v.slice(3)));
-      if (v.startsWith("lte.")) list = list.filter((r) => r[k] != null && String(r[k]) <= v.slice(4));
-      if (v.startsWith("gte.")) list = list.filter((r) => r[k] != null && String(r[k]) >= v.slice(4));
+      if (v.startsWith("lt.")) list = list.filter((r) => r[k] != null && order(r[k], decodeURIComponent(v.slice(3))) < 0);
+      if (v.startsWith("lte.")) list = list.filter((r) => r[k] != null && order(r[k], v.slice(4)) <= 0);
+      if (v.startsWith("gte.")) list = list.filter((r) => r[k] != null && order(r[k], v.slice(4)) >= 0);
       if (v.startsWith("in.(")) { const set = v.slice(4, -1).split(","); list = list.filter((r) => set.includes(String(r[k]))); } }
       return list; };
     if (method === "GET") return ok(filt(rows));

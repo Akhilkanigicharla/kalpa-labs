@@ -37,6 +37,13 @@ def build(root, roadmap, now):
             for t in d if isinstance(d, list) else d.get("tasks", []):
                 jobs.setdefault(world_of(t.get("world")), []).append(t)
     week = now - timedelta(days=7)
+    try:  # his steps that wait for something else, or are over (00-hq/office/his_steps.json), aren't "his next step"
+        his = json.load(open(os.path.join(root, "00-hq/office/his_steps.json"), encoding="utf-8"))
+        short = {i: w["do"] for i, w in his["now"].items()}
+        extra, order = his["extra"], {i: n for n, i in enumerate(his["now"])}
+        waits = set(his["later"]) | set(his["done"]) | {r["id"] for r in roadmap if r["id"].startswith("A")}
+    except (OSError, ValueError, KeyError):
+        waits, extra, order, short = set(), [], {}, {}
     rows = []
     for w in worlds:
         wid = w["id"]
@@ -44,7 +51,9 @@ def build(root, roadmap, now):
         recent = [t for t in mine if (parse(t.get("updated", t.get("created", ""))) or week) > week]
         last = max((t.get("updated", t.get("created", "")) for t in mine), default="")
         rm = [r for r in roadmap if world_of(r["world"]) == wid]
-        ceo = [r for r in rm if r["queue"] != "Agents" and r["status"] != "done"]
+        ceo = [r for r in rm if r["queue"] != "Agents" and r["status"] != "done" and r["id"] not in waits]
+        ceo = [dict(r, title=short.get(r["id"], r["title"])) for r in ceo]
+        ceo = sorted(ceo, key=lambda r: order.get(r["id"], 999)) + [x for x in extra if x["world"] == wid]
         rows.append({
             "world": wid, "name": w["name"], "live": w["live"], "money_path": w["money_path"], "checked": w["checked"],
             "revenue_inr": round(money.get(wid, 0)),

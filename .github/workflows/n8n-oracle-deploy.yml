@@ -48,6 +48,12 @@ jobs:
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; exit 1; }
       - name: Look inside n8n (read-only)
         run: ssh -i ~/.ssh/oracle -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'sudo bash -s' < 00-hq/n8n-oracle/inspect.sh
+      - name: Probe the free model from the server (key over stdin, never printed)
+        if: env.ACTION == 'status'
+        env: { K: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          scp -i ~/.ssh/oracle -o BatchMode=yes 00-hq/n8n-oracle/probe_model.sh "$U@$HOST:/tmp/kalpa-probe.sh"
+          printf '%s\n' "$K" | ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'sudo bash /tmp/kalpa-probe.sh; rm -f /tmp/kalpa-probe.sh'
       - name: Copy the kit and install
         if: env.ACTION == 'update'
         env:

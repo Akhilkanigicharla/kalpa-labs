@@ -1,0 +1,41 @@
+# One gold formula made of several small ones (A642)
+
+Akhil, 31 Dec 2026: "deviate a new formula which combines or beats existing all the formulas".
+
+Written and committed before any result of this file. **Known when it was written:** all our earlier results (nothing passed), the 72 let-it-run settings (A640), and Antigravity's blind check pasted by
+him at 5:18 PM (its quiet-Asian-morning breakout was positive in all three periods, and the H4 breakout and the daily range breakout were its best setups). So parts 1 to 3 below were picked with later years in view. 2018 to 2024 is
+a weaker proof than it looks and 2025 to 2026 is no clean test at all. Only new trades on the demo can be one. Everything is SIMULATED. Code: `research/one_formula.py`.
+
+## The idea, and why it could work where each part fails
+
+One edge with a t of 1.5 can't be told from luck. Four edges with a t of 1.5 that don't lose at the same time give about 1.5 x sqrt(4) = 3.0 together, with a much
+smaller drop for the same profit. This is how trend funds live (many weak bets, sized by risk). It only works if the parts have different reasons, so each part has one:
+
+1. **H4 breakout** (trend): close beyond the 20 bars before it, stop 2 ATR, out at the opposite 10-bar channel. Slow money keeps following for days.
+2. **Daily range breakout** (volatility): price travels half of yesterday's range from today's open. Stop the same distance; out at the first later open in profit or the seventh day's open.
+3. **Quiet Asian morning** (compression): the range 00:00 to 08:00 is at most 45% of yesterday's; an M5 close outside it between 08:00 and 16:00, with yesterday's 20-day trend; stop on the other side; flat at 22:00. (Antigravity's idea.)
+4. **Five-day break** (trend, slower trigger): first touch beyond the last five days, stop 1.5 daily ATR, goal twice the risk. The closest of our 88 reel rules.
+5. **Long trend** (time-series momentum, Moskowitz, Ooi, Pedersen 2012): the majority of the 21, 63 and 252-day moves; in at 02:00, stop 3 daily ATR, out when the majority turns.
+6. **Time of day**: eight three-hour windows, bought and sold, stop one daily ATR, out at the window's end. A window is only used in a year if the years before it show t of 2 or more after double costs.
+
+## How they are put together (12 versions, all counted)
+
+- **Sizes, set each January from earlier years only:** (a) the same risk for every part; (b) risk by inverse variance and correlation of the weekly results, no view on profit; (c) the
+  same with each part's own past average, pulled halfway to the common average, and zero for a part whose past average is below zero. Stops are in ATR, so every trade is already sized by volatility.
+- **Trade or skip:** none, or a small boosted-tree brain that has seen only earlier years and skips the third of trades it expects least from (trend, ADX, 12-month move, gold volatility against real
+  volatility, dollar, yields, funds' positions, hour, big releases, the part's own last ten trades).
+- **Exits:** plain, or Akhil's exact trailing steps on every trade.
+- 3 x 2 x 2 = 12. Average risk 0.5% a trade, the bot's own limits: 0.01 lot steps, at most 2% open, 10 trades a day, 1% day stop. Double costs, slippage and night fees.
+
+## Marks
+
+- Each part is learned walk-forward. **Choose** on 2013 to 2017: at least 100 trades and a profit, then the highest weekly t. **Check** on 2018 to 2024. 2025 to 2026 is shown only if the check passes, and marked as seen before.
+- **Pass:** 100 trades or more, profit, profit factor 1.10 or more, 5 of 7 good years, worst drop under $1,500, better than 95 of 100 copies of the same trades on random days, weekly t above the luck line for 34 + 1 + 72 + 5 + 12 = 124 tries.
+- **It must also beat** (profit divided by worst drop, 2018 to 2024): every part alone, the bot's current list under his steps, and 95 of 100 mixes with random sizes.
+- **Then the harder test:** one minute later; 0.30 dollars more on every trade; double slippage; shuffled direction; each year alone; box 35 to 55%, trend 10 to 50 days, box end 07:00 to 09:00; the account at $10,000, $5,000 and $2,000 with real lot steps.
+- If it fails, the closest version and what stopped it are named. Losers are always shown. Nothing goes on the demo without his yes.
+
+## Antigravity's numbers, checked beside it
+
+The same engine runs its five setups exactly as the written message says (no night fees, no slippage, spread 0.20 and 0.40, exits A and B), and its quiet-morning rule from its own text. Its answer doesn't say: one trade a day or more, whether the box
+must have a minimum size, and what "trend" is exactly. We take one trade a day, no minimum beyond the $1.50 stop, and yesterday's close against its 20-day average.

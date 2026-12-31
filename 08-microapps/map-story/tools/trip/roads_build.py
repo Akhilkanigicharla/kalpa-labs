@@ -1,7 +1,7 @@
 """Kept segments -> small static graph tiles the browser can route on.
 l/<x>_<y>.bin 1 degree, all classes; m/.. 4 degree, motorway-primary + ferry; r/.. 4 degree rail.
 Tile: 'KRT1' | varint n edges | per edge: class u8, varint points, zigzag-delta lng,lat in 1/32768 degree (first point absolute)."""
-import sys,os,pickle,collections,gzip,shutil,time
+import sys,os,collections,gzip,shutil,time
 import numpy as np, shapely
 Q=32768
 def split(segs,keep):
@@ -60,7 +60,7 @@ def write(edges,size,tol,out):
         z=gzip.compress(bytes(o),9,mtime=0); open(f'{out}/{x}_{y}.bin','wb').write(z); tot+=len(z); S.append(len(z))
     S.sort(); print(out,'tiles',len(S),'MB',round(tot/1e6,1),'median KB',S[len(S)//2]//1000,'max KB',S[-1]//1000,'edges',sum(map(len,T.values())))
 if __name__=='__main__':
-    segs=pickle.load(open(sys.argv[1],'rb')); out=sys.argv[2]; t=time.time()
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from roads_extract import load; segs=load(sys.argv[1]); out=sys.argv[2]; t=time.time()
     write(contract(split(segs,{0,1,2,3,4,5})),1,25,out+'/l'); print(round(time.time()-t))
     write(contract(split(segs,{0,1,2,5})),4,60,out+'/m')
     write(contract(split(segs,{8})),4,40,out+'/r'); print(round(time.time()-t))

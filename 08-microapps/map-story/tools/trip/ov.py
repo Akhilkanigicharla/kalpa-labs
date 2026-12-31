@@ -1,5 +1,5 @@
 """Range-reads Overture parquet over HTTPS (no login, public bucket)."""
-import io,re,urllib.request,time,sys,pickle,os
+import io,re,urllib.request,time,sys,json,os
 from concurrent.futures import ThreadPoolExecutor
 import pyarrow.parquet as pq, pyarrow as pa
 B='https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/'
@@ -16,7 +16,7 @@ def ls(p):
     out=[];tok=''
     while 1:
         u=f"{B}?list-type=2&prefix={REL+p}"+(f"&continuation-token={urllib.request.quote(tok,safe='')}" if tok else '')
-        x=urllib.request.urlopen(u).read().decode()
+        x=urllib.request.urlopen(u,timeout=60).read().decode()
         out+=[(k,int(s)) for k,s in re.findall(r'<Key>(.*?)</Key>.*?<Size>(\d+)</Size>',x)]
         m=re.search(r'<NextContinuationToken>(.*?)<',x)
         if not m: return out
@@ -39,10 +39,17 @@ def footer(ks):
     k,size=ks; f=Range(k,size); f.load(max(0,size-3_000_000),size)
     return pq.read_metadata(f)
 def footers(p,cache):
-    if os.path.exists(cache): return pickle.load(open(cache,'rb'))
+    # cache = a folder: the file list as JSON and each footer as a plain Parquet metadata file
+    idx=f'{cache}/list.json'
+    if os.path.exists(idx):
+        with open(idx,encoding='utf-8') as f: l=[tuple(x) for x in json.load(f)]
+        return [(k,pq.read_metadata(f'{cache}/{i}.meta')) for i,k in enumerate(l)]
     l=ls(p)
     with ThreadPoolExecutor(16) as ex: ms=list(ex.map(footer,l))
-    r=list(zip(l,ms)); pickle.dump(r,open(cache,'wb')); return r
+    os.makedirs(cache,exist_ok=True)
+    for i,m in enumerate(ms): m.write_metadata_file(f'{cache}/{i}.meta')
+    with open(idx,'w',encoding='utf-8') as f: json.dump(l,f)
+    return list(zip(l,ms))
 def groups(meta,bbox):
     w,s,e,n=bbox; out=[]
     names=[meta.schema.column(i).path for i in range(meta.num_columns)]

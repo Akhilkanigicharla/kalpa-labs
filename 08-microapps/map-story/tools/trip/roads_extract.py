@@ -1,12 +1,12 @@
-"""Overture segments -> kept roads, rails and ferries. Usage: roads_extract.py w,s,e,n out.pkl [part/of]"""
-import sys,os,pickle,time
+"""Overture segments -> kept roads, rails and ferries. Usage: roads_extract.py w,s,e,n out.npz [part/of]"""
+import sys,os,time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, shapely, pyarrow.compute as pc
 sys.path.insert(0,os.path.dirname(__file__)); import ov
 ROAD={'motorway':0,'trunk':1,'primary':2,'secondary':3,'tertiary':4}
 RAIL={'standard_gauge':8,'narrow_gauge':8,'unknown':8}
 def run(bbox,out,part=0,of=1):
-    F=ov.footers('theme=transportation/type=segment/','data/seg.pkl'); jobs=[]
+    F=ov.footers('theme=transportation/type=segment/','data/seg-footers'); jobs=[]
     for i,(ks,m) in enumerate(F):
         if i%of==part: jobs+=[(ks,m,g) for g in ov.groups(m,bbox)]
     w,s,e,n=bbox
@@ -34,7 +34,15 @@ def run(bbox,out,part=0,of=1):
         for i,r in enumerate(ex.map(one,jobs)):
             res+=r
             if i%50==0: print(i,len(jobs),len(res),round(time.time()-t0),flush=True)
-    pickle.dump(res,open(out,'wb'),protocol=5); print('kept',len(res),round(time.time()-t0))
+    save(res,out); print('kept',len(res),round(time.time()-t0))
+# Segments as flat arrays: class, points per segment, points, connectors per segment, connector ids and their place along the line.
+def save(res,out):
+    np.savez_compressed(out,cls=np.array([r[0] for r in res],np.int8),n=np.array([len(r[1]) for r in res],np.int64),xy=np.concatenate([r[1] for r in res]) if res else np.zeros((0,2)),
+        cn=np.array([len(r[2]) for r in res],np.int64),cid=np.array([h for r in res for h,_ in r[2]],np.uint64),cat=np.array([a for r in res for _,a in r[2]],np.float64))
+def load(path):
+    with np.load(path,allow_pickle=False) as z: cls,n,xy,cn,cid,cat=(z[k] for k in('cls','n','xy','cn','cid','cat'))
+    a=np.concatenate([[0],np.cumsum(n)]); b=np.concatenate([[0],np.cumsum(cn)])
+    return [(int(cls[i]),xy[a[i]:a[i+1]],list(zip(cid[b[i]:b[i+1]].tolist(),cat[b[i]:b[i+1]].tolist()))) for i in range(len(cls))]
 def hash_id(s): 
     import hashlib
     return int.from_bytes(hashlib.blake2b(s.encode(),digest_size=8).digest(),'little')

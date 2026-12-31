@@ -5,13 +5,13 @@ import cv2
 OUT='data/s2w'; os.makedirs(OUT,exist_ok=True)
 def keys():
     p='data/s2keys.txt'
-    if os.path.exists(p): return open(p).read().split()
+    if os.path.exists(p): return open(p,encoding='utf-8').read().split()
     r=[]
-    dirs=re.findall(r'<Prefix>(rgbnir/2021/[NS]\d\d/)<',urllib.request.urlopen(B+'?list-type=2&delimiter=/&prefix=rgbnir/2021/').read().decode())
-    def l(d): return re.findall(r'v200_([NS]\d\d[EW]\d{3})_',urllib.request.urlopen(B+'?list-type=2&prefix='+d).read().decode())
+    dirs=re.findall(r'<Prefix>(rgbnir/2021/[NS]\d\d/)<',urllib.request.urlopen(B+'?list-type=2&delimiter=/&prefix=rgbnir/2021/',timeout=60).read().decode())
+    def l(d): return re.findall(r'v200_([NS]\d\d[EW]\d{3})_',urllib.request.urlopen(B+'?list-type=2&prefix='+d,timeout=60).read().decode())
     with ThreadPoolExecutor(16) as ex:
         for k in ex.map(l,dirs): r+=k
-    r=sorted(set(r)); open(p,'w').write(' '.join(r)); return r
+    r=sorted(set(r)); open(p,'w',encoding='utf-8').write(' '.join(r)); return r
 def one(k):
     p=f'{OUT}/{k}.npy'
     if os.path.exists(p) or time.time()>END: return 0

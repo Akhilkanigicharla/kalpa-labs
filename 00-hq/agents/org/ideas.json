@@ -8033,6 +8033,22 @@
    "rice": 0.0,
    "id": "IDEA0501",
    "at": "2026-12-31T11:44:11Z"
+  },
+  {
+   "title": "Automate Instagram Content Repurposing from High-Performing Campaigns",
+   "kind": "app",
+   "why": "Instagram has the highest task volume (98 tasks) and good count (50 good), but the Campaign Strategist (31 good) is the most reliable source of quality. An app that automatically converts successful campaign strategies into Instagram-ready content would leverage the two strongest data points to increase output reliability and reduce manual effort for the largest channel.",
+   "by": "mkt-gate",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0502",
+   "at": "2026-12-31T12:52:04Z"
   }
  ]
 }

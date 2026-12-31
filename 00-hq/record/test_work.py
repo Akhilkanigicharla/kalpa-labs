@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """work.py: entries are one file each and never edited; a checker is never the writer; real and simulated facts never
 replace each other; disputed values are both shown; "why" answers only from a recorded cause."""
-import os, sys, tempfile
+import json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import work as W  # noqa: E402
 import ask as A  # noqa: E402
@@ -27,13 +27,8 @@ for bad, why in ((dict(e, checked_by="C65a", at="2026-12-31T10:00:01Z"), "checke
         assert why in str(x), (why, str(x))
 es = W.entries(r)
 assert len(es) == 1 and not es[0]["_checked"]
-# why: from the cause field only
-w = A.why("why did the brain's jobs come back empty files refused", r)
-assert w["cause"].startswith("jobs went out") and "not checked yet" in w["line"]
-assert A.why("why is the home page white", r)["cause"] is None
-# a correction replaces, and the replaced entry no longer answers
+# a correction replaces the old entry
 W.add(dict(e, at="2026-12-31T11:00:00Z", cause="no files were attached by code", replaces=es[0]["id"]), r)
-assert A.why("why did jobs have no files", r)["cause"] == "no files were attached by code"
 # facts: simulated replaced by simulated; real is its own key; disputed shows both
 W.set_fact("gold.v2_2.profit_double_costs", "6047", "USD", "2018-2026 walk-forward", "simulated", "entry-brain-2026-12-24.md", as_of="2026-12-24", root=r)
 W.set_fact("gold.v2_2.profit_double_costs", "-743", "USD", "2018-2026 broker lots", "simulated", "GitHub run 51720556180", "Kw7Z", as_of="2026-12-25", root=r)
@@ -54,9 +49,26 @@ assert "simulated figure" in A.say_fact("gold.v2_2.profit_double_costs", r) and 
 assert W.check(files=["00-hq/agents/x.py"], warn=True, root=r) == 0
 assert W.check(files=["00-hq/agents/x.py"], root=r) == 1
 assert W.check(files=["00-hq/agents/x.py", "00-hq/record/entries/2026-12-31/20261231T100000Z-claude-c65a.json"], root=r) == 0
-W.use({"entries": W.entries(r), "facts": W.all_facts(r)})  # the brain's way: from the index, no files
-assert A.reply("why did jobs have no files").startswith("no files were attached")
-assert "25% of trades" in A.reply("gold demo win rate") and A.reply("gold price today") is None
-assert "No root cause" in A.reply("why is the home page white")
-W.use(None)
 print("work record: all checks passed")
+
+# pick.py: a model only picks ids; code refuses unknown ids and prints; a second family confirms; no model = exact only
+import pick as P  # noqa: E402
+W.add(dict(e, at="2026-12-31T12:00:00Z", changed="site: home page white", cause="From the PR's own text (before the change): the page was dark"), r)
+idx = {"entries": [{k: v for k, v in x.items() if not k.startswith("_")} for x in W.entries(r)], "facts": W.all_facts(r),
+       "lists": {"sale": "On sale: Map Story skill Rs 299", "pending": ""}}
+lines, by = P.items(idx)
+ids = {it["changed"]: pid for pid, (kind, it) in by.items() if kind == "entry"}
+fact_id = next(pid for pid, (kind, it) in by.items() if kind == "fact" and it["key"] == "gold.demo.win_rate")
+say = lambda ids_: (lambda m: (json.dumps({"ids": ids_}), "fam-a"))  # noqa: E731
+yes, no = (lambda m, f: ("yes", "fam-b")), (lambda m, f: ("no", "fam-b"))
+out, how = P.reply("gold bot win rate entha", idx, say([fact_id]), yes)
+assert "Disputed, both shown" in out and "confirmed by fam-b" in how
+assert P.reply("gold bot win rate", idx, say(["e999", "rm -rf"]), yes)[0] == "Not in the record."  # ids not in the list
+assert P.reply("gold bot win rate", idx, say([fact_id]), no)[0] == "Not in the record."  # the second family says no
+assert P.reply("why did the site fail", idx, say([ids["site: home page white"]]), yes)[0] == "Not in the record."  # purpose, not a failure cause
+assert P.reply("why is the page white now", idx, say([ids["site: home page white"]]), yes)[0].startswith("From the PR's own text")
+assert P.reply("what can people buy", idx, say(["L:sale"]), yes)[0].startswith("On sale")
+assert "for 2026-12-31" in P.reply("what happened on 31 december", idx, say(["L:day:2026-12-31"]), yes)[0]
+assert P.reply("anything", idx, lambda m: ("I think the answer is 42", "fam-a"), yes)[0] == "Not in the record."
+assert P.reply("gold bot win rate entha", idx)[0] == "Not in the record."  # no model: no loose match
+print("pick: all checks passed")

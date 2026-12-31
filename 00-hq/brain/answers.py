@@ -12,12 +12,10 @@ from datetime import datetime, timedelta, timezone
 from knowledge import Knowledge
 from council import convene
 import record
-try:  # 31 Dec 2026: the shared work record; on the server both files sit beside this one, in the repo in 00-hq/record
-    import ask as work_ask, work as work_record
+try:  # 31 Dec 2026: the shared work record; on the server its files sit beside this one, in the repo in 00-hq/record
+    import pick as work_pick
 except ImportError:
-    import os, sys
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "record"))
-    import ask as work_ask, work as work_record
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "record")); import pick as work_pick  # noqa: E401,E702
 from util import IST, URLISH, first_json, now_utc, parse_ts, redact
 
 # question words -> (extra search words, kinds of piece to lift)
@@ -229,14 +227,17 @@ class Answers:
                 return e["a"] + f"\n(same question at {at:%H:%M} IST: answer reused, no new model call)"
         return None
 
-    def from_work_record(self, question):
-        """31 Dec 2026 (Akhil: one right answer, with its root cause): why, who/when and figures come from the work record
-        by code (00-hq/record/index.json, rebuilt on every change); no model picks them. None: the record has nothing."""
-        try:
-            work_record.use(json.loads(self.gh.file("00-hq/record/index.json")))
-            return work_ask.reply(question)
-        except Exception:  # no index yet or GitHub unreachable: the usual answer
+    def from_work_record(self, question):  # 31 Dec 2026: a model picks by id, code prints, another family confirms (pick.py)
+        try:  # no index yet or GitHub unreachable: the usual answer
+            idx = json.loads(self.gh.file("00-hq/record/index.json"))
+        except Exception:
             return None
+        out, how = work_pick.reply(question, idx, lambda m: self._pick_ask(m), lambda m, f: self._pick_ask(m, f))
+        return self.st.log("record", how=how) or (None if out.startswith("Not in the record") else out)
+
+    def _pick_ask(self, msgs, avoid=None):  # (text, family): a short pick or yes/no, never a written answer
+        text, m = self.models.ask(msgs, max_tokens=200, job="ask", quick=True, avoid=avoid)
+        return text, next((x.get("family") or m for x in self.models.chain("ask") if x["id"] == m), m) if m else None
 
     def answer(self, question, council=False):
         """Akhil asks anything in the bot: an answer with its sources, from the `ask` route (long-context models first).

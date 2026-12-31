@@ -1,0 +1,26 @@
+name: record-eval
+# The work record's question test (31 Dec 2026): a free model picks records, another family checks, code prints.
+# Questions are written by Claude in Akhil's style (no private words); answers come from the public record. Free keys only.
+on:
+  workflow_dispatch:
+    inputs:
+      set: { description: "tune | unseen | all", default: "tune" }
+permissions: { contents: read }
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Build the index (record, checkout list, open-work list)
+        run: git fetch -q origin open-work && python3 00-hq/record/ask.py index
+      - name: Ask the questions
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          SET: ${{ inputs.set }}
+        run: |
+          case "$SET" in tune|unseen|all) ;; *) echo "set must be tune, unseen or all"; exit 1;; esac
+          cd 00-hq/record && python3 evalrun.py "$SET"

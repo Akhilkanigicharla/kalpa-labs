@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261226T122925Z-claude-a-claude-session-pr364"
+ "id": "20261226T122925Z-claude-a-claude-session-pr364",
+ "cause": "From the PR's own text (before the change): the outreach writer's card (sales-sdr) said it drafts personal first messages to leads, and the lead researcher's card (sales-lead-research) said it finds businesses that fit. A free agent reading them could draft cold messages or collect contact lists."
 }

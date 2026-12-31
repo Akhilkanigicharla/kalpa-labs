@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261225T072711Z-claude-a-claude-session-pr332"
+ "id": "20261225T072711Z-claude-a-claude-session-pr332",
+ "cause": "From the PR's own text (before the change): on 25 Dec at 09:17 IST the newly installed company loop started five work-list jobs at once. brain-task.yml had a concurrency group, and GitHub keeps only one waiting run per group, so three of the five were cancelled before they ran: hand-offs and closings lost until the next morning."
 }

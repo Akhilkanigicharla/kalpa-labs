@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261225T032931Z-claude-a-claude-session-pr325"
+ "id": "20261225T032931Z-claude-a-claude-session-pr325",
+ "cause": "From the PR's own text (before the change): installing PR 310 stopped at step 3 (config check) with \"No module named 'agent_cards'\". brain.yml copied the three new files to the server, but install.sh's own install line didn't put them in /opt/kalpa-brain. The running brain still has the old code loaded; the new brain.py on disk can't start until this lands."
 }

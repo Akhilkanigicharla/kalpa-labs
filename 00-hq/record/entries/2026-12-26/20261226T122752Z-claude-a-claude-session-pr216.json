@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261226T122752Z-claude-a-claude-session-pr216"
+ "id": "20261226T122752Z-claude-a-claude-session-pr216",
+ "cause": "From the PR's own text (before the change): SearchMyAIChats could only get a chat by reading the AI site's page while the person had it open. Six of the seven sites' terms ban copying their pages automatically, and nothing had been proven on a real signed-in page. Its import read five sites' export files and missed Copilot, Gemini's default HTML file and ChatGPT's newer split files."
 }

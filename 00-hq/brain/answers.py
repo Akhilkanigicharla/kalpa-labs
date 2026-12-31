@@ -288,7 +288,7 @@ class Answers:
         cite = "; ".join(f"[{', '.join(ns)}] {src}" for src, ns in groups.items())
         if not cite and hits:  # the model gave no [n]: still show where the answer came from
             cite = "; ".join(list(dict.fromkeys(f"{h['src']} ({h['date']})" for h in hits))[:3])
-        out = body + (f"\n\nSources: {cite}" if cite else "") + f"\n({model})"
+        out = "Not in the work record; from the brain's search:\n" + body + (f"\n\nSources: {cite}" if cite else "") + f"\n({model})"
         self.say(out)
         log = self.st.d.setdefault("asks_log", [])  # kept on the server only (never in the journal, which status prints)
         self.st.log("answer-time", model=model, secs=round(time.time() - start))

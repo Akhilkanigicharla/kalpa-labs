@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261226T123011Z-claude-a-claude-session-pr275"
+ "id": "20261226T123011Z-claude-a-claude-session-pr275",
+ "cause": "From the PR's own text (before the change): the demo bot let one setup re-enter after every stop, had no per-setup day stop, and let trades that were well in profit fall back to a full loss."
 }

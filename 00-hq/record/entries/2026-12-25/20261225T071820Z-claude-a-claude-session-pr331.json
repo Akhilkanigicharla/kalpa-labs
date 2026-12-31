@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261225T071820Z-claude-a-claude-session-pr331"
+ "id": "20261225T071820Z-claude-a-claude-session-pr331",
+ "cause": "From the PR's own text (before the change): the Tab Lifeboat listing on the Chrome Web Store still links its privacy policy to the old GitHub Pages address, which names the account and the code repository. That page still shows the full old site."
 }

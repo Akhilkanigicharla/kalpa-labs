@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261226T123004Z-claude-a-claude-session-pr360"
+ "id": "20261226T123004Z-claude-a-claude-session-pr360",
+ "cause": "From the PR's own text (before the change): the gold research jobs collected 10 paper titles and read none of them. Nothing turned a paper, a book or an open project into a tested rule."
 }

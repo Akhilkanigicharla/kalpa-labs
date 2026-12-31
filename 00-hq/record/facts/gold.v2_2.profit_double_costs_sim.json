@@ -25,5 +25,6 @@
    "note": "the old 24 Dec figure of 6047 was wrong because that table used fixed 10K list sizes; with the broker's own lot sizes and double costs v2.2 loses 743 over 2018-2026 (simulated). The gold audit replaces this when it lands.",
    "status": "current"
   }
- ]
+ ],
+ "label": "Gold bot v2.2, simulated profit over 2018-2026 at double costs"
 }

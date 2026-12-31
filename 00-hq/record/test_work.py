@@ -48,15 +48,15 @@ except ValueError as x:
 W.set_fact("gold.demo.win_rate", "25%", "of trades", "11-24 Dec 2026", "real", "demo record", as_of="2026-12-24", root=r)
 W.set_fact("gold.demo.win_rate", "27%", "of trades", "27 Nov-24 Dec 2026", "real", "other count", dispute=True, as_of="2026-12-31", root=r)
 c = W.current("gold.demo.win_rate", r)
-assert c["disputed"] and len(c["values"]) == 2 and "disputed, both shown" in A.say_fact("gold.demo.win_rate", r)
-assert "(simulated" in A.say_fact("gold.v2_2.profit_double_costs", r) and "checked by Kw7Z" in A.say_fact("gold.v2_2.profit_double_costs", r)
+assert c["disputed"] and len(c["values"]) == 2 and "Disputed, both shown" in A.say_fact("gold.demo.win_rate", r)
+assert "simulated figure" in A.say_fact("gold.v2_2.profit_double_costs", r) and "checked by Kw7Z" in A.say_fact("gold.v2_2.profit_double_costs", r)
 # check: code without an entry is reported; warn mode never fails
 assert W.check(files=["00-hq/agents/x.py"], warn=True, root=r) == 0
 assert W.check(files=["00-hq/agents/x.py"], root=r) == 1
 assert W.check(files=["00-hq/agents/x.py", "00-hq/record/entries/2026-12-31/20261231T100000Z-claude-c65a.json"], root=r) == 0
 W.use({"entries": W.entries(r), "facts": W.all_facts(r)})  # the brain's way: from the index, no files
 assert A.reply("why did jobs have no files").startswith("no files were attached")
-assert A.reply("gold demo win rate").startswith("gold.demo.win_rate: 25%") and A.reply("gold price today") is None
+assert "25% of trades" in A.reply("gold demo win rate") and A.reply("gold price today") is None
 assert "No root cause" in A.reply("why is the home page white")
 W.use(None)
 print("work record: all checks passed")

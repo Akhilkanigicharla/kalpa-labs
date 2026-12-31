@@ -10,7 +10,8 @@ Write one with `python3 00-hq/record/work.py add ...` (it refuses an entry that 
 | Field | What it holds |
 |---|---|
 | id | time and writer, e.g. `20261231T104628Z-claude-c65a` (no counter, so writers never clash) |
-| at | UTC time |
+| at | UTC time the entry was written |
+| when | (optional) UTC time the change itself happened, when it differs from `at` |
 | who | `kind` (claude, antigravity, brain, agent, sir, unknown), `name`, `known_by` (a session or job id, or "inferred"): what the writer claims; every commit carries one GitHub name |
 | asked | the job id, or Akhil's wish in neutral words |
 | changed | what changed, one line |

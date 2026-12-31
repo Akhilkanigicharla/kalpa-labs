@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261225T162125Z-claude-a-claude-session-pr358"
+ "id": "20261225T162125Z-claude-a-claude-session-pr358",
+ "cause": "From the PR's own text (before the change): the gold demo's 24-hour forecast should be refreshed every hour, but GitHub's own schedule started it only about four times a day on 24 and 25 December. The bot ignores a forecast older than 150 minutes, so most of the day it traded without one."
 }

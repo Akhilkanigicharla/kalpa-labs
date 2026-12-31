@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261225T114301Z-claude-a-claude-session-pr351"
+ "id": "20261225T114301Z-claude-a-claude-session-pr351",
+ "cause": "From the PR's own text (before the change): the brain only knew what it read at the moment someone asked (open and recently merged pull requests, sales, the scorecard). It kept no record of what happened, so \"what failed last night\" or \"what did I approve\" had no source."
 }

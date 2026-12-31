@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-31T10:58:01Z",
+ "asked": "Why did the gold bot stop on 28 December",
+ "changed": "Gold demo bot off from 28 Dec 18:45 server time; restarted 31 Dec with 5 to 15 trades a day",
+ "where": [
+  "gold demo server",
+  "Demo_v28_active10_10K.set"
+ ],
+ "proof": [
+  "EA log 28 Dec 18:45:15: FATAL Invalid MaxDailyTrades=15, must be 1..10 (read by the gold thread)",
+  "GitHub run 52335566816 installed the v2.8 settings"
+ ],
+ "result": "works",
+ "known": "inferred",
+ "cause": "v2.8's settings asked for 15 trades a day while the bot's code allowed 10 at most, so the bot refused to start (INIT_FAILED) and stayed off",
+ "next": "confirm the restarted bot trades with 5 to 15 a day",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "id": "20261231T105801Z-claude-c65a"
+}

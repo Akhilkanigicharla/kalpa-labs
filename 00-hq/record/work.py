@@ -120,7 +120,7 @@ def fact(key, root=ROOT):
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
-def set_fact(key, value, unit, period, kind, source, checked_by=None, as_of=None, note="", dispute=False, root=ROOT):
+def set_fact(key, value, unit, period, kind, source, checked_by=None, as_of=None, note="", dispute=False, root=ROOT, label=None):
     """A new value: the current one becomes replaced (or, with dispute, both stand as disputed). Real and simulated are
     different facts with different keys, so one never replaces the other."""
     if kind not in FACT_KINDS:
@@ -136,7 +136,7 @@ def set_fact(key, value, unit, period, kind, source, checked_by=None, as_of=None
             if not dispute:
                 old["replaced_by"] = v["as_of"]
     f["history"].append(v)
-    f.update(unit=unit, period=period)
+    f.update(unit=unit, period=period, **({"label": label} if label else {}))  # label: the plain words an answer uses
     os.makedirs(os.path.dirname(fact_path(key, root)), exist_ok=True)
     with open(fact_path(key, root), "w", encoding="utf-8") as out:
         json.dump(f, out, indent=1, ensure_ascii=False)
@@ -188,7 +188,7 @@ def main(argv=None):
     a.add_argument("--inferred", action="store_true")
     f = sub.add_parser("fact")
     f.add_argument("key")
-    for k in ("set", "unit", "period", "kind", "source", "checked-by", "as-of", "note"):
+    for k in ("set", "unit", "period", "kind", "source", "checked-by", "as-of", "note", "label"):
         f.add_argument("--" + k)
     f.add_argument("--dispute", action="store_true")
     c = sub.add_parser("check")
@@ -203,7 +203,7 @@ def main(argv=None):
         print(add(e))
     elif o.cmd == "fact":
         if o.set is not None:
-            set_fact(o.key, o.set, o.unit, o.period, o.kind, o.source, o.checked_by, o.as_of, o.note or "", o.dispute)
+            set_fact(o.key, o.set, o.unit, o.period, o.kind, o.source, o.checked_by, o.as_of, o.note or "", o.dispute, label=o.label)
         print(ask.say_fact(o.key))
     else:
         return check(o.base, o.warn)

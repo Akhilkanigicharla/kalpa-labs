@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261225T114259Z-claude-a-claude-session-pr337"
+ "id": "20261225T114259Z-claude-a-claude-session-pr337",
+ "cause": "From the PR's own text (before the change): the brain counted only its own calls. The GitHub agent teams use the same free Groq, Gemini, Cloudflare and OpenRouter keys, so by 10:24 IST on 25 Dec they had spent them, a plain answer took 68 s and the council got 0 answers. A \"used up for today\" answer also shut a model for 24 hours, though Cloudflare and OpenRouter start again at 00:00 UTC."
 }

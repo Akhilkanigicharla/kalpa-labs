@@ -1,0 +1,19 @@
+{
+ "key": "map_story.pro.tested",
+ "kind": "status",
+ "unit": "",
+ "period": "live version (27 Dec code)",
+ "history": [
+  {
+   "value": "Not tested end to end: in the live version's code Pro unlocks 1080p, 4K, no mark and the night look after the server confirms a payment, but no test payment has been made",
+   "unit": "",
+   "period": "live version (27 Dec code)",
+   "as_of": "2026-12-31",
+   "source": "00-hq/site/map-story/studio.js at commit f1379b558, read 31 Dec",
+   "checked_by": null,
+   "note": "",
+   "status": "current"
+  }
+ ],
+ "label": "Map Story Pro, does a buyer get what the page promises"
+}

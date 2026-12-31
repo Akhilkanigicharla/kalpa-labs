@@ -16,5 +16,6 @@
  "result": "unknown",
  "known": "inferred",
  "next": null,
- "id": "20261226T123256Z-claude-a-claude-session-pr70"
+ "id": "20261226T123256Z-claude-a-claude-session-pr70",
+ "cause": "From the PR's own text (before the change): no test of quicker profit-taking on the v1.5 trade list."
 }

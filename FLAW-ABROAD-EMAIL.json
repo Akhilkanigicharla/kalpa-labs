@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-ABROAD-EMAIL",
+ "title": "Pay page for buyers outside India: a box to leave an email until paying opens",
+ "next": [
+  "On the pay page shown when a product is not open for that region (text 'opens for sale soon'), add one email field 'Tell me when it opens' with a consent line and a link to the privacy notice; store through the existing lead function, no new service. Test: a page test loads the closed state, submits a made-up address and sees the thank-you line; a second test refuses an empty or malformed address. Number to watch for R&D: emails left per 100 visits to this page."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T14:08:55+00:00",
+ "at": "2026-12-31T14:08:55+00:00"
+}

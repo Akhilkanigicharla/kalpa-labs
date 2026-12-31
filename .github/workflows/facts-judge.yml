@@ -1,0 +1,28 @@
+name: Grounding judge for launch drafts
+# A622: a judge model from another family than the writer must quote the fact-sheet line behind every claim
+# in each launch draft (00-hq/marketing/launch/drafts.md); the quote is then verified in code. Runs the free
+# OpenRouter judge on a GitHub runner (not on Claude tokens). Without the key it runs the 0-token gate only.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ["hq/truthful-facts-2026-12-24"]
+    paths:
+      - "00-hq/marketing/launch/drafts.md"
+      - "00-hq/marketing/launch/*-facts.md"
+      - "00-hq/agents/facts_judge*.py"
+      - ".github/workflows/facts-judge.yml"
+permissions:
+  contents: read
+concurrency: { group: "facts-judge", cancel-in-progress: true }
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fact gate + cross-family grounding judge on every launch draft
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 00-hq/agents/facts_judge_run.py | tee -a "$GITHUB_STEP_SUMMARY"

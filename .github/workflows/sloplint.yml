@@ -9,6 +9,9 @@ on:
     paths: ["00-hq/site/**", ".claude/skills/hallmark/**", ".github/workflows/sloplint.yml"]
 permissions:
   contents: read
+concurrency:  # a newer push stops this branch's older check (25 Dec 2026); a run someone started is never stopped
+  group: sloplint-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
 jobs:
   lint:
     runs-on: ubuntu-latest

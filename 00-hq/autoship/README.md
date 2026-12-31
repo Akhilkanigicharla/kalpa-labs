@@ -21,6 +21,8 @@ Autoship now also builds queued company tasks, not only site fixes. One task per
    throwaway copy, the model key stays in `model_door.py`, and only the task's own files come back. Off: `policy.json` > `build` >
    `second_try` = `off`.
 3. **Gates:** the rules in `policy.json` > `build`, Kalpa quality on that exact commit, and a review by a model of another family.
+   **Slow machines or no reviewer:** after an hour the run stops waiting but keeps the finished branch (`parked.py`). The next run takes
+   it straight to the review if its checks passed, and builds something else if they are still running.
 4. **Merge** onto main (at most 6 builds a day). A refused task gets one more try with the reason, then stays closed and shows in the report.
 
 Never built this way (they stay Akhil's or a person's work): payments, prices, licences, legal pages, trading, posts and messages to

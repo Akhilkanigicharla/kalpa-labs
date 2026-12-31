@@ -1,0 +1,70 @@
+name: brain-ready
+# The read-and-ready list for Akhil's yes without Claude (25 Dec 2026, 00-hq/brain/merge_card.py). A Claude session that
+# has read the whole change runs this with the PR number, the exact commit it read and the plain words Akhil will see.
+# It writes one entry to /var/lib/kalpa-brain/ready.json on the brain's server only (never in this public repo); the brain
+# offers a Merge card only for a change whose head is that exact commit. The brain itself cannot start this workflow (it is
+# on the brain's never-touch list). action=remove takes a PR off the list. Inputs arrive as env, never pasted into a shell line.
+# Runs can land out of order: each entry keeps its run's id, and an older run never undoes a newer one (an older "add"
+# never brings back a change a newer "remove" took off).
+# For the reader: the code's second locks catch many risky changes, but some only you can catch. Hidden sections
+# (display:none, an HTML comment around a section), a swapped line in a Deals site .astro page, and what a change does to
+# people are yours to read. The words you give show in this run's public log, so keep private things out of them.
+on:
+  workflow_dispatch:
+    inputs:
+      action: { description: "add | remove", default: "add" }
+      pr: { description: "pull request number", required: true }
+      sha: { description: "the exact head commit you read (40 hex)", default: "" }
+      words: { description: "what it does, in plain words for Akhil (one or two sentences)", default: "" }
+      host: { description: "brain server IP", default: "129.159.237.246" }
+permissions: { contents: read }
+# No concurrency group: GitHub keeps only one waiting run per group and cancels the rest, so a burst would lose entries.
+# Each run takes a file lock on the server instead, so runs line up there and none is lost.
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      KEY: ${{ secrets.ORACLE_SSH_KEY }}
+      GOLD: ${{ vars.ORACLE_HOST }}
+      U: ${{ vars.ORACLE_USER || 'ubuntu' }}
+      HOST: ${{ inputs.host }}
+      ACTION: ${{ inputs.action }}
+      PR: ${{ inputs.pr }}
+      SHA: ${{ inputs.sha }}
+      WORDS: ${{ inputs.words }}
+      BY: ${{ github.actor }}
+      RUN: ${{ github.run_id }}
+    steps:
+      - name: Write the entry on the brain's server
+        run: |
+          set -euo pipefail
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
+          [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server; refusing"; exit 1; }
+          [[ "$PR" =~ ^[0-9]{1,6}$ ]] || { echo "::error::bad PR number"; exit 1; }
+          case "$ACTION" in
+            add) if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || [ ${#WORDS} -lt 20 ] || [ ${#WORDS} -gt 400 ]; then
+                   echo "::error::add needs the 40-hex commit and 20-400 characters of plain words (the card shows them all)"; exit 1
+                 fi ;;
+            remove) ;;
+            *) echo "::error::action must be add or remove"; exit 1 ;;
+          esac
+          entry=$(python3 -c 'import json,os,datetime; print(json.dumps({"action": os.environ["ACTION"], "pr": os.environ["PR"],
+            "sha": os.environ["SHA"], "words": " ".join(os.environ["WORDS"].split()), "by": os.environ["BY"], "run": int(os.environ["RUN"]),
+            "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}))')
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/oracle; chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          printf '%s' "$entry" | ssh -i ~/.ssh/oracle -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'sudo python3 -c "
+          import fcntl, json, os, sys
+          e = json.load(sys.stdin); p = \"/var/lib/kalpa-brain/ready.json\"
+          lock = open(p + \".lock\", \"a\"); fcntl.flock(lock, fcntl.LOCK_EX)
+          try: d = json.load(open(p))
+          except Exception: d = {}
+          gone = d.setdefault(\"_removed\", {})
+          last = max(d.get(e[\"pr\"], {}).get(\"run\", 0), gone.get(e[\"pr\"], 0))
+          if e[\"run\"] < last: print(\"an older run; the newer entry stands\"); sys.exit(0)
+          if e[\"action\"] == \"remove\": d.pop(e[\"pr\"], None); gone[e[\"pr\"]] = e[\"run\"]
+          else: d[e[\"pr\"]] = {k: e[k] for k in (\"sha\", \"words\", \"by\", \"at\", \"run\")}
+          t = p + \".new\"; json.dump(d, open(t, \"w\"), indent=1); os.chmod(t, 0o600)
+          os.system(\"chown kalpabrain:kalpabrain \" + t); os.replace(t, p)
+          print(len(d) - 1, \"changes on the read-and-ready list\")"'

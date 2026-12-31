@@ -15,10 +15,10 @@ import memory  # noqa: E402  A171 lesson memory
 import facts_check, draft_checks  # noqa: E401,E402  A479 claim check in code before Vigil; leak cuts (24 Dec 2026)
 import team_checks  # noqa: E402  A491 legal quotes, advisory sources + maths checked in code before Vigil
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org"))
-import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
+import org  # noqa: E402  A530 the specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read, judge_council, quota_clock, quota_share  # noqa: E402,E401  24 Dec: high-stakes drafts get a 3-judge council
+import context_read, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  council + quota + A622 craft skills
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -80,10 +80,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # (Qwen card Aug 2026; qubrid.com independent AA Index 52 on v4.1.1); Nemotron 3 Ultra SWE-bench Verified 71.9 vs
     # gpt-oss-120b 62.4 (cards). So reasoning starts on Qwen (also keeps OpenRouter's 50 a day for legal and advice), code keeps
     # Nemotron first and Qwen second. Evidence and limits: 00-hq/research/agent-quality-2026-12-22.md (most scores vendor-reported).
-    "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
-    "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
-                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "code": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), SN_BIG, LOCAL],
+    "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.8-flash"),
+                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), SN_BIG, LOCAL],
     # 18 Dec 2026 (marketing swarm research, 00-hq/marketing/swarm/research/free-models-2026-12-18.md): Gemma 4 31B scored
     # Telugu 61.4% / Hindi 66.9% on IndicQuest v2 vs Sarvam 30B 37.6% / 38.6%; no Telugu score was found for Qwen 3.8, so
     # Gemini 3.8 Flash (strongest free writer) and Gemma 4 31B now come first. Telugu still gets a native-speaker read.
@@ -91,8 +91,8 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
               (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "copy": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"),
              (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
-    "review": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "review": [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.8-flash"),
+               (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), SN_BIG, LOCAL],
     "extract": [(GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-20b"),
                 (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "long": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
@@ -103,12 +103,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # reading (Nemotron 3 Ultra, 1M context; public pages only, as NVIDIA's free endpoint logs prompts); advice = numbers.
     # Team files are long (pages + checklist, 16-36k characters): the 13 Dec sample run got Groq 413/429 on them (free Groq =
     # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
-    "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
-              (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 22 Dec: flash-lite wrote 6 of 9 weak legal reviews
-              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
-    "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
-               (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "legal": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 35), (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+              (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), SN_BIG, LOCAL],
+    "advice": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 35), (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"),
+               (GQ, GQ_URL, "qwen/qwen3.8-27b"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), SN_BIG, LOCAL],
     # Marketing team v3 (Akhil, 18 Dec 2026: "best AI marketing team in the world ... use open source best model"): every
     # marketing agent gets its own best-first free list, spread over 4 providers so one quota running out never stops the team.
     # Evidence (00-hq/marketing/swarm/research/team-v3-2026-12-18.md, checked 18 Dec): Gemini 4 Hydrogen on the Gemini free tier
@@ -164,7 +162,7 @@ JUDGE_NOTES = {
 # Judges: Vigil must come from another model family than the writer (Zheng et al. 2023; Panickssery et al. 2024: judges favour
 # their own family's text). First judge whose family differs wins.
 JUDGES = [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 25 Dec: Nemotron 3 Ultra
-          (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 40), judge_council.ZAI, (CF, CF_URL, "@cf/openai/gpt-oss-20b")]  # out (404 for 2 days), Z.ai in
+          (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 40), judge_council.ZAI, (GQ, GQ_URL, "openai/gpt-oss-20b"), (CF, CF_URL, "@cf/openai/gpt-oss-20b")]  # out (404 for 2 days), Z.ai in
 FAMILIES = [("gpt-oss", "openai"), ("qwen", "qwen"), ("gemma", "google"), ("gemini", "google"), ("nemotron", "nvidia"),
             ("llama", "meta"), ("muse", "meta"), ("deepseek", "deepseek"), ("kimi", "moonshot"), ("glm", "zhipu")]
 CODE_OWNERS, REVIEW_OWNERS = {"Forge", "Probe"}, {"Goldfish", "Guard", "Vigil", "Nyaya"}
@@ -252,7 +250,10 @@ FACTS_FILE = "00-hq/agents/company-facts.md"
 def company_facts(root=ROOT):
     """12 Dec 2026: the locked company facts (prices, what is on sale, refunds) every agent and every judge reads first."""
     try:
-        return open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()[:3000].strip()
+        raw = open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()
+        if len(raw) > 3300:  # don't truncate silently: the file grew past the cap; the "Always" guardrails sit at the TOP so they still survive, but warn so it gets trimmed (test_quality gates the raw length too)
+            print(f"WARNING: {FACTS_FILE} is {len(raw)} chars, over the 3300 cap; agents saw it cut. Trim it.", file=sys.stderr)
+        return raw[:3300].strip()  # cap keeps the prompt small for free models; guardrails are first in the file, so this cap never cuts them
     except OSError:
         return ""
 
@@ -574,9 +575,9 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
            + " (Hyderabad, one founder, Akhil). Write the finished deliverable, ready to use, not a plan to make it.")
     if CACHE_ORDER:  # the same words first in every agent's prompt, so the free hosts can cache them (see CACHE_ORDER)
         sys_msg = (f"{RULES}\n{style_rules(root)}\n" + (f"\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}\n" if facts else "")
-                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (lambda c: f"\n{c}\n" if c else "")(craft_rules(kind, role, root)) + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     else:
-        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n"
+        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n" + (lambda c: f"\n{c}\n" if c else "")(craft_rules(kind, role, root)) + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "")
                    + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     try:  # Autoresearch ON (Akhil, 11 Nov 2026): kept + pending playbook lines from autoresearch-ledger.json. Add-only;
         import autoresearch  # compose() refuses output that lost a KALPA RULES line. Lazy import (autoresearch imports runner).

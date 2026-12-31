@@ -1,0 +1,91 @@
+{
+ "made_at_utc": "2026-12-28 03:00:00",
+ "setups": [
+  {
+   "setup": "Donchian H1 + Donchian M30",
+   "side": -1,
+   "trigger": 3577.4,
+   "cancel": 3651.6,
+   "kind": "breakout below the channel",
+   "distance_atr": 2.32,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.465,
+   "p_side_24h": 0.605,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "dollar and real yields agree"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.422,
+   "rank": 1
+  },
+  {
+   "setup": "Donchian H4 + Prior-week high/low + H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3569.8,
+   "cancel": 3651.6,
+   "kind": "breakout below the channel",
+   "distance_atr": 2.8,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.391,
+   "p_side_24h": 0.605,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "dollar and real yields agree"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.355,
+   "rank": 2
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3648.1,
+   "cancel": 3582.45,
+   "kind": "run through resting buy stops",
+   "distance_atr": 2.15,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.541,
+   "p_side_24h": 0.395,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.2137,
+   "rank": 3
+  },
+  {
+   "setup": "Donchian H4 + Donchian H1 + Donchian M30 + H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3651.6,
+   "cancel": 3569.8,
+   "kind": "breakout above the channel",
+   "distance_atr": 2.37,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.503,
+   "p_side_24h": 0.395,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1989,
+   "rank": 4
+  },
+  {
+   "setup": "Prior-week high/low",
+   "side": 1,
+   "trigger": 3720.0,
+   "cancel": 3569.8,
+   "kind": "break of last week's high",
+   "distance_atr": 6.69,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.0,
+   "p_side_24h": 0.395,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.0,
+   "rank": 5
+  }
+ ]
+}

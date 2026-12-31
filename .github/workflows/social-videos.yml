@@ -1,17 +1,18 @@
 # A118: BotBhai Social Team videos with HyperFrames (heygen-com/hyperframes, Apache-2.0, npm pinned 0.8.169).
-# Renders the 2 sample 9:16 videos (offer + Telugu stickman explainer) from 01-botbhai/botbhai/social/video-samples,
-# checks the frames (size, 12 s, every scene drawn, scenes differ, motion) and uploads them as a private run
+# Renders the 3 sample 9:16 videos (offer, Telugu stickman explainer, and a product video of our own study tracker) from 01-botbhai/botbhai/social/video-samples,
+# checks the frames (size, length, every scene drawn, scenes differ, motion) and uploads them as a private run
 # artifact for review. CSS animations + local fonts only: no network assets, no paid API, nothing published.
+# 24 stills of each go to the bot-only branch shots/social-videos (like shots/tab-lifeboat), to review on a phone.
 name: Social videos (HyperFrames)
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths: ["01-botbhai/botbhai/social/hfvideo.py", "01-botbhai/botbhai/social/test_hfvideo.py",
-            "01-botbhai/botbhai/social/video-templates/**", "01-botbhai/botbhai/social/video-samples/**",
+            "01-botbhai/botbhai/social/video-templates/**", "01-botbhai/botbhai/social/video-samples/**", "01-botbhai/botbhai/social/shots.py", "01-botbhai/botbhai/social/product_video.py",
             ".github/workflows/social-videos.yml"]
 permissions:
-  contents: read
+  contents: write   # only for the bot-only branch shots/social-videos
 concurrency:
   group: social-videos
   cancel-in-progress: true
@@ -31,23 +32,41 @@ jobs:
         with: { node-version: "22" }
       - name: ffmpeg + Pillow
         run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg && pip install pillow==13.0.0
-      - name: Tests (incl. render of both samples + frame checks)
+      - name: Tests (incl. render of the samples + frame checks)
         working-directory: 01-botbhai/botbhai
         run: python social/test_hfvideo.py
-      - name: Render the 2 sample videos for review
+      - name: Render the 3 sample videos for review
+        if: always()   # when a frame check fails, the video is what shows why
         working-directory: 01-botbhai/botbhai
         run: |
           set -e
           out="$RUNNER_TEMP/videos"
           python -m social.hfvideo build --template offer --data social/video-samples/offer-salon.json --out "$out/offer"
           python -m social.hfvideo build --template explainer --data social/video-samples/explainer-te.json --out "$out/explainer"
-          for v in offer explainer; do
+          python -m social.hfvideo build --template product --data social/video-samples/product-tracker.json --out "$out/product"
+          for v in offer explainer product; do
             python -m social.hfvideo render --project "$out/$v" --out "$out/$v.mp4"
+            python -m social.hfvideo sheet --video "$out/$v.mp4" --out "$out/stills/$v.png"
+          done
+          for v in offer explainer product; do
             python -m social.hfvideo check --video "$out/$v.mp4"
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: social-videos
           path: ${{ runner.temp }}/videos/*.mp4
           retention-days: 14
           if-no-files-found: error
+      - name: Push the stills to shots/social-videos
+        if: always()
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/videos/stills"
+          printf '# Sample video stills\n\nBuilt from commit %s. Read left to right, top to bottom.\n' "$GITHUB_SHA" > README.md
+          git init -q -b shots/social-videos
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Sample video stills from $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" shots/social-videos

@@ -1,9 +1,9 @@
 // <pin-veil-pad> custom element. Attributes: session, token, api-base, mode, pair-url, left-hand, large-keys,
-// haptics, sound, lang. Set `refresh`, `labels` and `theme` as properties. Events (no digits, no result):
-// pinveil-done {session}, pinveil-change {count,length}, pinveil-error {code,message,status}, pinveil-restart {reason}.
+// haptics, sound, lang, alternative (shows "Use another way" and fires pinveil-alternative). Set `refresh`, `labels` and `theme` as properties. Events (no digits, no result):
+// pinveil-done {session}, pinveil-change {count,length}, pinveil-state {phase,mode,pairing,count,length}, pinveil-error {code,message,status}, pinveil-restart {reason}.
 import { mount } from "./pad.js";
 
-const ATTRS = ["session", "token", "api-base", "mode", "pair-url", "left-hand", "large-keys", "haptics", "sound", "lang"];
+const ATTRS = ["session", "token", "api-base", "mode", "pair-url", "left-hand", "large-keys", "haptics", "sound", "lang", "alternative"];
 
 export function defineElement(name = "pin-veil-pad") {
   if (typeof customElements === "undefined" || typeof HTMLElement === "undefined") return null;
@@ -39,6 +39,8 @@ export function defineElement(name = "pin-veil-pad") {
           onDone: (d) => fire("pinveil-done", d),
           onChange: (d) => fire("pinveil-change", d),
           onRestart: (d) => fire("pinveil-restart", d),
+          onState: (d) => fire("pinveil-state", d),
+          onAlternative: flag("alternative") ? (d) => fire("pinveil-alternative", d) : undefined,
           onError: (e) => fire("pinveil-error", { code: e.code, message: e.message, status: e.status }),
         });
       } catch (e) { fire("pinveil-error", { code: e.code || "error", message: e.message, status: e.status || 0 }); }

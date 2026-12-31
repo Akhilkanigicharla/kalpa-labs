@@ -12,6 +12,7 @@ without .git, so it can't read a key. Standard library only.
 plan_tasks.py adds tasks when the list runs short. The workflow is .github/workflows/autoship.yml.
 """
 import fnmatch, json, os, re, shutil, subprocess, sys, tempfile
+import ui_rules
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -119,7 +120,8 @@ def add_specs(queue, pol, at, specs=None, root=ROOT):
             "status": "needs_sir" if bad else "ready", "why_status": "; ".join(bad)[:300] or "in scope", "title": s.get("title", "")[:160],
             "why": s.get("why", ""), "evidence": s.get("source", ""), "files": (s.get("files") or []) + (s.get("new_files") or []),
             "new_files": s.get("new_files") or [], "read": s.get("read") or [], "change": s.get("change", ""),
-            "check": s.get("check") or [], "created": at, "tries": 0})
+            "check": s.get("check") or [], "created": at, "tries": 0,
+            **{k: s[k] for k in ("role", "checker", "ui_rules") if s.get(k)}})
         added += 1
     return added
 
@@ -230,6 +232,7 @@ def prompt(item, root, limit):
     parts = [f"TASK: {item['title']}", f"WHY: {item['why']}", f"WHAT: {item['change']}",
              "FILES YOU MAY EDIT: " + (", ".join(f for f in item["files"] if f not in item["new_files"]) or "none"),
              "NEW FILES TO WRITE: " + (", ".join(item["new_files"]) or "none"), "IT MUST PASS: " + " ; ".join(item["check"])]
+    parts += [t for t in (ui_rules.role_text(item, root), ui_rules.text(item, root)) if t]
     if item.get("tries") and item.get("why_status"):
         parts.append("THE LAST TRY WAS REFUSED BECAUSE: " + item["why_status"])
     for f in [f for f in item["files"] if f not in item["new_files"]] + item.get("read", []):

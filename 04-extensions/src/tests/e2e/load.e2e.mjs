@@ -10,6 +10,7 @@ const ext = path.resolve(import.meta.dirname, "../../.output/chrome-mv3");
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "lifeboat-load-"));
 const ctx = await chromium.launchPersistentContext(profile, { headless: true, channel: "chromium",
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"] });
+await ctx.addInitScript(() => { try { localStorage.setItem("tlb-group", "all"); } catch { /* storage off */ } });   // settings groups (25 Dec): tests reach every section at once
 let failed = false;
 const check = (ok, m) => { console.log(`  ${ok ? "✓" : "✗"} ${m}`); if (!ok) failed = true; };
 try {

@@ -5,10 +5,11 @@
   "description": "PinVeil v0.1: a PIN pad that cameras and AI can't read. Shuffles every tap and hides the layout (Earphone Shift, Phone Veil).",
   "license": "UNLICENSED",
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test --test-force-exit test/*.test.js",
     "test:browser": "node --test test/app.browser.js",
     "test:e2e": "node --test test/e2e.browser.js",
-    "dev": "node dev/server.mjs"
+    "dev": "node dev/server.mjs",
+    "test:flows": "node --test test/flows.browser.js"
   },
   "devDependencies": {
     "jsdom": "25.0.1"

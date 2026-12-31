@@ -1,5 +1,5 @@
 {
- "tg_offset": 492694440,
+ "tg_offset": 492694455,
  "paused": false,
  "telegram_channel": {
   "id": "-1005948662582",
@@ -33,5 +33,10 @@
  },
  "live_channels": [
   "telegram"
+ ],
+ "imported": [
+  "M-b8-map-story-launch-en1",
+  "M-b8-map-story-launch-en2",
+  "M-b8-map-story-launch-en3"
  ]
 }

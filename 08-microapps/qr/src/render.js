@@ -6,12 +6,14 @@
   var qrcode = typeof module === "object" && module.exports ? require("../vendor/qrcode.js") : root.qrcode;
   var LEVELS = ["L", "M", "Q", "H"];
 
-  function matrix(text, level) {
+  // minType (picture codes): the smallest version allowed, so a picture has enough modules to show.
+  function matrix(text, level, minType) {
     if (LEVELS.indexOf(level) < 0) level = "M";
     qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
-    var q = qrcode(0, level); // type 0 = smallest version that fits
-    q.addData(text, "Byte");
-    q.make(); // throws "code length overflow" when text is too long for 40-level
+    var q = null;
+    for (var v = minType || 0; v <= 40 && !q; v = v ? v + 1 : 41) {   // type 0 = smallest version that fits
+      try { q = qrcode(v, level); q.addData(text, "Byte"); q.make(); } catch (e) { q = null; if (!minType || v === 40) throw e; }
+    }
     var n = q.getModuleCount(), rows = [];
     for (var r = 0; r < n; r++) { var row = []; for (var c = 0; c < n; c++) row.push(q.isDark(r, c)); rows.push(row); }
     return rows;

@@ -34,3 +34,5 @@ The live model order is `ROUTES["copy"]` in `00-hq/agents/runner.py` (first free
 - `00-hq/design/SEO-CHECKS.md`
 - `00-hq/marketing/swarm/research/team-v3-2026-12-18.md`
 - Akhil's shared reels, screenshots and resources: `00-hq/research/resources-inventory-2026-12-22.md` (PR 170) and the `00-hq/research/reel*` notes.
+- `00-hq/agents/FREE-RESOURCES.md`
+- `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`

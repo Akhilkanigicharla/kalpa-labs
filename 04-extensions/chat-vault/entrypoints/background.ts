@@ -2,7 +2,8 @@
 // runs the keyboard shortcut and tidies the trash. It has no network code at all (Pro checks run in the vault page).
 import { cleanParts } from "../lib/parts";
 import { type Access, accessOf, diffAccess, MANIFEST_KEY, UPDATE_KEY, type UpdateNote } from "../lib/trust";
-import { emptyOldTrash, saveChat } from "../lib/db";
+import { emptyOldTrash, kvSet, saveChat, saveLinks } from "../lib/db";
+import { chatFromVisit, findInHistory } from "../lib/history";
 import { SITE_IDS, type SiteId } from "../lib/model";
 import type { Extracted } from "../lib/sites";
 
@@ -15,6 +16,11 @@ const okChat = (c: unknown): c is Extracted => {
 };
 
 export default defineBackground(() => {
+  // "Find chats I've opened" (lib/history.ts), only once the person has allowed reading history: keep each AI chat page
+  // they open as a link, and look through history again when Chrome starts, so nothing is lost when Chrome forgets a visit.
+  const scan = async () => { if (!browser.history) return; await saveLinks(await findInHistory(browser.history as never)); await kvSet("history.scannedAt", Date.now()); };
+  browser.history?.onVisited.addListener((v) => { const f = chatFromVisit(v); if (f) void saveLinks([f]).catch(() => {}); });
+  browser.runtime.onStartup.addListener(() => { void scan().catch(() => {}); });
   browser.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true }).catch(() => {});
 
   browser.runtime.onInstalled.addListener((d) => {

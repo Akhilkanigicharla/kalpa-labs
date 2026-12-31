@@ -1,0 +1,52 @@
+{
+ "items": [
+  {
+   "id": "20270101-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-01T03:00:00+00:00",
+   "text": "హైదరాబాద్‌లో మీ చదువు ట్రాకింగ్‌లో ఇబ్బంది ఉందా?  \nఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్‌ను డౌన్‌లోడ్ చేయండి.  \nమీరు సిద్ధం అవుతున్న పరీక్షను ఎంచుకుని రోజువారీ ప్లాన్ సెట్ చేయండి.  \nఆఫ్‌లైన్‌లో పురోగతిని నమోదు చేసి, ప్రతి రోజూ సమీక్షించండి.  \nమీ చదువు నిర్వహణ సులభమవుతుంది.  \n\nStruggling to track your study plan in Hyderabad?  \nDownload the free offline study tracker.  \nChoose the exam you’re preparing for and set a daily plan.  \nLog your progress offline and review it each day.  \nYour study management becomes simple.  \n\n#Hyderabad #Study #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 3,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-31T00:30:56.755588+00:00"
+  },
+  {
+   "id": "20270101-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-01T14:00:00+00:00",
+   "text": "హైదరాబాద్‌లో పరీక్ష సిద్ధతలో గందరగోళంగా ఉందా?  \nKalpa Kits యాప్‌ను మీ ఫోన్‌లో ఉచితంగా డౌన్‌లోడ్ చేయండి.  \nరోజు చదవు ప్రణాళికను నమోదు చేసి, లక్ష్యాలు సెట్ చేయండి.  \nప్రతి విషయం పురోగతిని ఆఫ్‌లైన్‌లో ట్రాక్ చేయండి.  \nయాప్ తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \n\nFeeling lost with exam prep in Hyderabad?  \nDownload the free Kalpa Kits app on your phone.  \nEnter your daily study plan and set goals.  \nTrack progress for each topic offline.  \nThe app works in Telugu, English and Hindi.  \n\nGet started: https://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #ExamPrep #StudyTracker",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 3,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-31T00:32:32.694087+00:00"
+  }
+ ]
+}

@@ -18,3 +18,11 @@ def record(action, key, path=PATH, now=None):
     doc["taps"] = doc["taps"][-500:]
     json.dump(doc, open(path, "w", encoding="utf-8"), indent=1)
     return NOTES[action]
+
+
+def left(data):
+    """Buttons that stay on a card after a tap on `data`: once an email is out, a reply or a "no thanks" can come any day."""
+    sd, action, key = (data.split(":", 2) + ["", "", ""])[:3]
+    if sd != "sd" or action not in ("s", "f"):
+        return []
+    return [[{"text": "📬 They replied", "callback_data": f"sd:r:{key}"}, {"text": "🚫 Stop", "callback_data": f"sd:o:{key}"}]]

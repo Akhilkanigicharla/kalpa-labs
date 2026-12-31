@@ -1100,6 +1100,115 @@
     "00-hq/SOFT-LAUNCH.md",
     "00-hq/marketing/CONTENT-PLAN.md"
    ]
+  },
+  {
+   "key": "first-visitor",
+   "world": "hq",
+   "role": "design-first-visitor",
+   "owner": "Atithi",
+   "playbook": "first-visitor",
+   "kind": "review",
+   "days": [
+    5
+   ],
+   "priority": "P1",
+   "context_chars": 30000,
+   "title": "First-time visitor walk: Map Story page",
+   "details": "Follow your SOP for the Map Story sales page. The visitor makes short videos and has never heard of Kalpa Labs.",
+   "read": [
+    "00-hq/site/map-story/index.html"
+   ]
+  },
+  {
+   "key": "store-listing",
+   "world": "b4",
+   "role": "mkt-store-listing",
+   "owner": "Dukaan",
+   "playbook": "store-listing",
+   "kind": "mkt_copy",
+   "days": [
+    5
+   ],
+   "priority": "P2",
+   "context_chars": 30000,
+   "title": "Store listing check: Tab Lifeboat on the Chrome Web Store",
+   "details": "Follow your SOP for our Chrome listing.",
+   "read": [
+    "04-extensions/store/listing.md",
+    "04-extensions/README.md"
+   ]
+  },
+  {
+   "key": "ai-cost",
+   "world": "b6",
+   "role": "fin-ai-cost",
+   "owner": "Mitavyayi",
+   "playbook": "ai-cost-advisor",
+   "kind": "reasoning",
+   "days": [
+    2
+   ],
+   "priority": "P2",
+   "context_chars": 30000,
+   "title": "AI cost advice on the sample X-ray",
+   "details": "Follow your SOP for the sample X-ray report. Use the rupee figures printed in it.",
+   "read": [
+    "06-finops/design/xray.html"
+   ]
+  },
+  {
+   "key": "chart-check",
+   "world": "b6",
+   "role": "design-charts",
+   "owner": "Chitragupta",
+   "playbook": "chart-checker",
+   "kind": "review",
+   "days": [
+    6
+   ],
+   "priority": "P2",
+   "context_chars": 30000,
+   "title": "Chart check: Ledger Peaks dashboard",
+   "details": "Follow your SOP for every chart and number card on the dashboard.",
+   "read": [
+    "06-finops/design/dashboard.html"
+   ]
+  },
+  {
+   "key": "stat-check",
+   "world": "b7",
+   "role": "rnd-statistician",
+   "owner": "Pramana",
+   "playbook": "statistician",
+   "kind": "reasoning",
+   "days": [
+    5
+   ],
+   "priority": "P1",
+   "context_chars": 30000,
+   "title": "Statistics check: the main number in the final gold bot report",
+   "details": "Follow your SOP for the headline profit figure in the report. Count every version tried before this one was picked. Research only: no trading advice, and nothing is changed in the bot.",
+   "read": [
+    "07-trading/research/final-gold-bot-2026-12-23.md"
+   ]
+  },
+  {
+   "key": "tool-check",
+   "world": "hq",
+   "role": "rnd-tool-evaluator",
+   "owner": "Parakh",
+   "playbook": "tool-evaluator",
+   "kind": "reasoning",
+   "days": [
+    2
+   ],
+   "priority": "P2",
+   "context_chars": 30000,
+   "title": "Tool check: one open question from the tool notes",
+   "details": "Pick one tool the notes call reference, trial or candidate and follow your SOP. Say which one you picked and why.",
+   "read": [
+    "00-hq/AGENT-TOOLS.md"
+   ]
   }
  ]
 }

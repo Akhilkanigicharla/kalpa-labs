@@ -28,3 +28,12 @@ Route `reasoning` in `00-hq/agents/runner.py` (best free model for this kind fir
 - `00-hq/design/LAUNCH-20.md`
 - `00-hq/audit/reel-checklists-2026-12-17.md`
 - Company structure source: GL (see `00-hq/research/company-org-2026-12-22.md`)
+
+## Free stack & open-source toolkit
+- Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
+- Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
+- Domain tools: `PostHog/posthog` funnel metrics, `mvanhorn/last30days-skill` demand signals, `00-hq/design/UX-PATTERNS.md`.
+
+## Autonomous Factory Playbook: Exam Kits & Amazon KDP Ops
+- Keep all 27 exam syllabi synced with official notifications via `topics_detail` + `moved/` + `topic-ids.json`.
+- Enforce Amazon KDP rules (`3` titles/day max, AI disclosure) and Associates ASIN verification (`VERIFIED` + `kalpalabs21-21`) in `03-kits/shop/books.json`.

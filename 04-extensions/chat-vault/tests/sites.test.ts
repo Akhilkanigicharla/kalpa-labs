@@ -42,6 +42,40 @@ describe("site readers", () => {
     expect(c.messages.map((m) => m.role)).toEqual(["user", "assistant"]);
     expect(c.messages[1]!.code).toEqual([{ lang: "python", code: "sorted(xs)" }]);
   });
+  it("ChatGPT November 2026 layout: search units give the roles; a hidden earlier chat is left out", () => {
+    const d = page(`<div hidden><div data-turn-key="old-1"><div data-content-search-unit-key="old-1:user">An older chat that is only hidden</div></div></div>
+      <main><div data-turn-key="t1"><div data-content-search-unit-key="m1:user"><span class="sr-only">You said:</span>How do I reverse a string?</div></div>
+      <div data-turn-key="t2"><div data-content-search-unit-key="m2:assistant"><h5 class="sr-only">ChatGPT said:</h5><div data-assistant-markdown><p>Use slicing:</p><pre><code class="language-python">s[::-1]</code></pre></div></div></div></main>`, "Reverse a string - ChatGPT");
+    const c = ok(extract(d, "https://chatgpt.com/c/new-layout-1"));
+    expect(c.messages.map((m) => m.role)).toEqual(["user", "assistant"]);
+    expect(c.messages[0]!.text).toBe("How do I reverse a string?");
+    expect(c.messages[1]!.text).not.toContain("ChatGPT said");
+    expect(c.messages[1]!.code).toEqual([{ lang: "python", code: "s[::-1]" }]);
+    expect(c.messages.some((m) => m.text.includes("older chat"))).toBe(false);
+  });
+  it("ChatGPT older layout: a hidden earlier chat is left out too", () => {
+    const d = page(`<div style="display: none"><div data-message-author-role="user">Hidden old question</div></div>
+      <div data-message-author-role="user">Visible question</div><div data-message-author-role="assistant"><div class="markdown"><p>Visible answer</p></div></div>`, "Q - ChatGPT");
+    const c = ok(extract(d, "https://chatgpt.com/c/old-layout-2"));
+    expect(c.messages.map((m) => m.text)).toEqual(["Visible question", "Visible answer"]);
+  });
+  it("Claude: the current thinking status block is left out", () => {
+    const d = page(`<div data-testid="user-message">Plan my week</div>
+      <div data-testid="assistant-message"><div data-cds="TurnStatus">Thought for 12 seconds</div><div class="font-claude-response"><p>Here is a plan.</p></div></div>`, "Week - Claude");
+    const c = ok(extract(d, "https://claude.ai/chat/turnstatus-1"));
+    expect(c.messages[1]!.text).toBe("Here is a plan.");
+  });
+  it("Gemini: the thoughts block and hidden labels are left out", () => {
+    const d = page(`<user-query><div class="query-text">Tallest mountain?</div></user-query>
+      <model-response><message-content><div class="markdown"><model-thoughts>Thinking about mountains</model-thoughts><span class="cdk-visually-hidden">Gemini said</span><p>Mount Everest.</p></div></message-content></model-response>`, "Gemini");
+    const c = ok(extract(d, "https://gemini.google.com/app/45bd2711b4130be9"));
+    expect(c.messages[1]!.text).toBe("Mount Everest.");
+  });
+  it("Copilot: data-content turns when the group classes are gone", () => {
+    const d = page(`<div data-content="user-message">Translate hello</div><div data-content="ai-message"><p>Hola</p></div>`, "Copilot");
+    const c = ok(extract(d, "https://copilot.microsoft.com/chats/abc123"));
+    expect(c.messages.map((m) => [m.role, m.text])).toEqual([["user", "Translate hello"], ["assistant", "Hola"]]);
+  });
   it("ChatGPT inside a custom GPT and a team workspace address", () => {
     expect(SITES[0]!.chatId(new URL("https://chatgpt.com/g/g-abc/c/xyz"))).toBe("xyz");
     expect(SITES[0]!.chatId(new URL("https://chatgpt.com/"))).toBeNull();

@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Auto-salvare file și grupuri"
+  "message": "Tab Lifeboat – Salvează și restaurează filele"
  },
  "extDesc": {
-  "message": "Salvează automat toate filele și grupurile la fiecare 5 minute. Restaurare dintr-un clic. Trimite file prin link sau QR. Fără cont."
+  "message": "Ai pierdut filele după o blocare sau o actualizare? Tab Lifeboat le salvează singur la 5 minute și le aduce înapoi dintr-un clic."
  }
 }

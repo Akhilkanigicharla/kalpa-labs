@@ -18,7 +18,7 @@ function scan(text, level) {
 
 test("round trip: URL, Telugu, Hindi, emoji, UPI and Wi-Fi codes scan back exactly", () => {
   const samples = [
-    P.url("kalpalabs.in/qr?a=1&b=2").text,
+    P.url("example.com/qr?a=1&b=2").text,
     "నమస్కారం, మా దుకాణానికి స్వాగతం",
     "नमस्ते, हमारी दुकान में आपका स्वागत है 🙏",
     P.upi({ vpa: "Shop.Name@okaxis", name: "Ravi Kirana & Sons", amount: "49.5", note: "Bill #12" }).text,

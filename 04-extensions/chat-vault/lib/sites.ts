@@ -20,6 +20,16 @@ const all = (root: ParentNode, sel: string) => Array.from(root.querySelectorAll(
 const firstOf = (root: ParentNode, sels: string[]) => { for (const s of sels) { const e = root.querySelector(s); if (e) return e; } return null; };
 const cleanTitle = (t: string, ...suffixes: RegExp[]) => suffixes.reduce((s, r) => s.replace(r, ""), (t || "").trim()).trim();
 const byOrder = (a: Element, b: Element) => (a.compareDocumentPosition(b) & 4 ? -1 : 1);   // DOCUMENT_POSITION_FOLLOWING
+/** On the page but hidden (ChatGPT keeps chats you opened earlier loaded and hidden; nuncaeslupus/ai-chat-exporter 1.4.2, MIT, 15 Dec 2026). */
+const hidden = (el: Element) => !!el.closest("[hidden], [aria-hidden='true'] [data-turn-key], [style*='display: none'], [style*='display:none']");
+const shown = (els: Element[]) => els.filter((e) => !hidden(e));
+/** A copy of an answer without screen-reader labels, buttons and "thinking" blocks. Works on a copy, never the page. */
+function strip(el: Element, sels: string[]): Element {
+  const c = el.cloneNode(true) as Element;
+  for (const x of Array.from(c.querySelectorAll(sels.join(", ")))) x.remove();
+  return c.textContent?.trim() ? c : el;
+}
+const COMMON_STRIP = [".sr-only", ".cdk-visually-hidden", "[data-testid='message-actions']"];
 
 /** Claude's answer without its "thinking" block; an artifact becomes one line naming it. Works on a copy, never the page.
  *  (Which blocks to skip: revivalstack/ai-chat-exporter, MIT, Dec 2026.) */
@@ -75,11 +85,19 @@ export const SITES: SiteDef[] = [
     chatId: (u) => u.pathname.match(/^(?:\/u\/[^/]+)?(?:\/g\/[^/]+)?\/c\/([^/?#]+)/)?.[1] ?? null,
     title: (d) => cleanTitle(firstOf(d, ["nav a[aria-current='page']"])?.textContent || d.title, /\s*[-|]\s*ChatGPT$/i, /^ChatGPT$/i),
     turns: (d) => {
-      const msgs = outermost(all(d, "[data-message-author-role]"));
+      // November 2026 rebuild: one [data-turn-key] per turn holding [data-content-search-unit-key="…:user|:assistant"] units
+      // (nuncaeslupus/ai-chat-exporter 1.3.1, MIT, 13 Nov 2026; not yet seen by us on a signed-in page)
+      const units = outermost(shown(all(d, "[data-content-search-unit-key$=':user'], [data-content-search-unit-key$=':assistant']")));
+      if (units.length) return units.map((el) => {
+        const user = /:user$/.test(el.getAttribute("data-content-search-unit-key") ?? "");
+        const body = user ? el : firstOf(el, ["[data-assistant-markdown]", "[data-markdown-text-style]", ".markdown"]) ?? el;
+        return { role: user ? "user" as Role : "assistant" as Role, el: strip(body, COMMON_STRIP) };
+      });
+      const msgs = outermost(shown(all(d, "[data-message-author-role]")));
       if (msgs.length) return msgs.map((el) => ({ role: el.getAttribute("data-message-author-role") === "user" ? "user" : "assistant", el: el.querySelector(".markdown") ?? el }));
       // newer layout: one section per turn; the role is in data-turn or in its hidden "You said:" / "ChatGPT said:" heading
       // (heading rule from revivalstack/ai-chat-exporter, MIT, Dec 2026)
-      const sec = outermost(all(d, "section[data-turn], [data-testid^='conversation-turn-']"));
+      const sec = outermost(shown(all(d, "section[data-turn], [data-testid^='conversation-turn-'], [data-turn-key]")));
       if (sec.length) return sec.map((el) => {
         const turn = el.getAttribute("data-turn");
         const user = turn ? turn === "user" : /^\s*you said/i.test(el.querySelector("h4, h5")?.textContent ?? "");
@@ -94,7 +112,7 @@ export const SITES: SiteDef[] = [
     chatId: (u) => u.pathname.match(/^\/chat\/([^/?#]+)/)?.[1] ?? null,
     title: (d) => cleanTitle(d.title, /\s+[-|]\s+Claude$/i, /^Claude$/i),
     turns: (d) => pair(d, "[data-testid='user-message']", "[data-testid='assistant-message'], [data-cds='AssistantMessage'], .font-claude-response:not(#markdown-artifact), .font-claude-message")
-      .map((t) => (t.role === "assistant" ? { ...t, el: claudeAnswer(t.el), parts: claudeArtifacts(t.el) } : t)),
+      .map((t) => (t.role === "assistant" ? { ...t, el: strip(claudeAnswer(t.el), [...COMMON_STRIP, "[data-cds='TurnStatus']"]), parts: claudeArtifacts(t.el) } : t)),
   },
   {
     id: "gemini",
@@ -103,7 +121,7 @@ export const SITES: SiteDef[] = [
     title: (d) => cleanTitle(firstOf(d, ["a[data-test-id='conversation'].selected .conversation-title", "conversation-actions .conversation-title"])?.textContent || d.title, /\s*[-|]\s*Gemini$/i, /^Gemini$/i, /^Google Gemini$/i),
     turns: (d) => all(d, "user-query, model-response").sort(byOrder).map((el) => el.tagName.toLowerCase() === "user-query"
       ? { role: "user" as Role, el: firstOf(el, [".query-text", "user-query-content", ".query-content"]) ?? el }
-      : { role: "assistant" as Role, el: firstOf(el, ["message-content .markdown", "message-content", ".markdown"]) ?? el }),
+      : { role: "assistant" as Role, el: strip(firstOf(el, ["message-content .markdown", "message-content", ".markdown"]) ?? el, [...COMMON_STRIP, "model-thoughts", ".thoughts-container"]) }),
   },
   {
     id: "deepseek",
@@ -125,7 +143,7 @@ export const SITES: SiteDef[] = [
     title: (d) => cleanTitle(firstOf(d, ["[data-testid='conversation-title']"])?.textContent || d.title, /\s*[-|]\s*Grok$/i, /^Grok$/i),
     turns: (d) => {
       const t = pair(d, "div[data-testid='user-message']", "div[data-testid='assistant-message']");
-      if (t.length) return t.map((x) => ({ ...x, el: x.el.querySelector(".response-content-markdown") ?? x.el }));
+      if (t.length) return t.map((x) => ({ ...x, el: strip(x.el.querySelector(".response-content-markdown") ?? x.el, [...COMMON_STRIP, ".thinking-container"]) }));
       return all(d, "div[id^='response-']").map((el) => ({ role: el.classList.contains("items-end") ? "user" as Role : "assistant" as Role, el: el.querySelector(".response-content-markdown, .message-bubble") ?? el }));
     },
   },
@@ -146,8 +164,9 @@ export const SITES: SiteDef[] = [
     chatId: (u) => u.pathname.match(/^\/chats\/([A-Za-z0-9_-]+)/)?.[1] ?? null,
     title: (d) => cleanTitle(d.title, /^Microsoft Copilot:\s*/i, /\s*[-|]\s*(?:Microsoft )?Copilot$/i, /^(?:Microsoft )?Copilot$/i),
     turns: (d) => {
-      const t = pair(d, "[class*='group/user-message']", "[class*='group/ai-message']");
-      return t.map((x) => ({ ...x, el: x.el.querySelector(x.role === "user" ? "[data-content='user-message']" : "[class*='group/ai-message-item'], [data-content='ai-message']") ?? x.el }));
+      let t = pair(d, "[class*='group/user-message']", "[class*='group/ai-message']");
+      if (!t.length) t = pair(d, "[data-content='user-message']", "[data-content='ai-message']");
+      return t.map((x) => ({ ...x, el: strip(x.el.querySelector(x.role === "user" ? "[data-content='user-message'], .fai-UserMessage__message" : "[class*='group/ai-message-item'], [data-content='ai-message'], [data-testid='markdown-reply'], [data-testid='ai-message-body'], .fai-CopilotMessage__content") ?? x.el, [...COMMON_STRIP, "[class*='__accessibleHeading']"]) }));
     },
   },
 ];

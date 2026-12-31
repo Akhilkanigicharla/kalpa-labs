@@ -15,7 +15,8 @@ const iso = (t) => new Date(t).toISOString();
 
 function createFake(opts = {}) {
   const st = {
-    health: opts.health || { status: 200, body: { ok: true, version: "2.0.0", checks: { store: "ok", secret: "ok" } } },
+    health: opts.health || { status: 200, body: { ok: true, status: "operational", version: "2.1.0", checked_at: iso(Date.now()), store_ms: 12, checks: { store: "ok", secret: "ok", webhooks: "ok" } } },
+    deliveries: opts.deliveries || [], resendLimited: !!opts.resendLimited,
     demoDown: !!opts.demoDown, signedIn: !!opts.signedIn, plan: opts.plan || "free",
     keys: new Map(), accounts: new Map(), sessions: new Map(), results: new Map(),
     owner: { id: "own_test", name: opts.ownerName || "Test Shop", plan: opts.plan || "free", created: iso(Date.now()), projects: 0,
@@ -51,10 +52,12 @@ function createFake(opts = {}) {
     st.calls.push({ method, route, headers, body: b });
     const auth = String(headers.authorization || headers.Authorization || "").replace(/^Bearer /, "");
 
+    if (u.pathname === "/api/region") return out(200, { country: st.country || "US", region: st.region || "intl", hold: false });
     if (u.pathname.startsWith("/__test/last")) { const s = [...st.sessions.values()].pop(); return out(200, s ? { session: s.id, p: s.pair && s.pair.p } : null); }
     if (u.pathname.startsWith("/__test/layout")) { const s = st.sessions.get(qp("s")); return out(200, s ? { layout: s.lays[s.taps.length], k: s.shifts && s.shifts[s.taps.length] } : null); }
     if (route === "health") return out(st.health.status, st.health.body);
     if (route.startsWith("dash/")) return dash(method, route.slice(5), b, headers);
+    if (route.startsWith("admin/")) return admin(method, route.slice(6), b, auth, qp);
     if (st.demoDown) return err(503, "not_configured", "PinVeil server checking isn't switched on yet.");
 
     if (method === "POST" && route === "demo/enrol") {
@@ -129,7 +132,22 @@ function createFake(opts = {}) {
     if (r === "register/verify" || r === "login/verify") { st.signedIn = true; if (b.response && opts.onPasskey) opts.onPasskey(b.response); return out(200, { owner: st.owner }); }
     if (!st.signedIn) return err(401, "signed_out", "Please sign in.");
     if (r === "me") return out(200, { ...st.owner, projects: st.projects.length });
-    if (r === "plan") return out(200, { plan: st.plan, ...PLANS[st.plan], billing: "off", plans: PLANS });
+    if (r === "plan") return out(200, { plan: st.plan, ...PLANS[st.plan], plan_until: st.planUntil || null, billing: "app-checkout", plans: PLANS,
+      offers: { starter: { in: { month: "pinveil-starter-in" }, intl: { month: "pinveil-starter-intl", year: "pinveil-starter-year-intl" } },
+                pro: { in: { month: "pinveil-pro-in" }, intl: { month: "pinveil-pro-intl", year: "pinveil-pro-year-intl" } } } });
+    if (r === "account" && method === "DELETE") {
+      if (b.confirm !== st.owner.name) return err(400, "confirm_name", "Type the account name exactly to delete it.");
+      st.deleted = true; st.signedIn = false; st.projects = [];
+      return out(200, { deleted: true, projects: 0 });
+    }
+    if (r === "billing/redeem" && method === "POST") {
+      const u = b.unlock || {}, plan = { "pinveil-starter": "starter", "pinveil-pro": "pro" }[u.item];
+      if (st.billingOff) return err(503, "billing_off", "Online payments aren't switched on yet. Nothing was charged.");
+      if (!plan || u.sig !== "good") return err(400, "invalid_unlock", "That payment couldn't be checked.");
+      if (st.usedElsewhere) return err(409, "unlock_used", "This payment already upgraded another PinVeil account.");
+      const changed = st.plan !== plan; st.plan = plan; st.planUntil = new Date(u.exp).toISOString(); st.redeemed = (st.redeemed || 0) + 1;
+      return out(200, { changed, plan, plan_until: st.planUntil, name: PLANS[plan].name });
+    }
     if (r === "projects" && method === "GET") return out(200, { data: st.projects.map(pub) });
     if (r === "projects" && method === "POST") {
       if (!b.name || b.name.length > 60) return err(400, "invalid_name", "Give the project a name of 1 to 60 characters.");
@@ -160,16 +178,61 @@ function createFake(opts = {}) {
     }
     if (/^webhook\/(test|live)\/test$/.test(rest)) return out(200, { delivered: true, status: 200, event: "evt_test" });
     if (/^webhook\/(test|live)\/roll$/.test(rest)) return out(200, { mode: parts[3], secret: "pv_hook_" + tok(32), note: "The old signing secret no longer works." });
-    if (rest === "usage") return out(200, { months: [{ month: "2026-12", live: 12, test: 40 }, { month: "2026-11", live: 0, test: 3 }], plan: st.plan, limit: PLANS[st.plan].monthly, used_this_month_all_projects: 12 });
-    if (rest === "events") return out(200, { data: st.events, has_more: false });
+    if (rest === "usage") return tagged(headers, 200, { months: [{ month: "2026-12", live: 12, test: 40 }, { month: "2026-11", live: 0, test: 3 }], plan: st.plan, limit: PLANS[st.plan].monthly, used_this_month_all_projects: 12 });
+    if (rest === "events") return tagged(headers, 200, { data: st.events, has_more: false });
+    if (rest === "deliveries") return tagged(headers, 200, { data: st.deliveries, has_more: false });
+    if (/^events\/evt_[A-Za-z0-9_-]+\/resend$/.test(rest) && method === "POST") {
+      if (st.resendLimited) return err(429, "rate_limited", "Too many test or resent webhooks this minute.", { retry_after_s: 60 });
+      const row = { id: "dlv_" + Date.now().toString(36).padStart(9, "0") + tok(9).slice(0, 12), event: parts[3], type: "pin.verified", attempt: 1, ok: true, status: 200, at: iso(Date.now()), ms: 41, next_retry_at: null, gave_up: false, how: "resend" };
+      st.deliveries.unshift(row);
+      return out(200, { delivered: true, status: 200, event: parts[3], delivery: row });
+    }
     return err(404, "not_found", "Unknown dashboard route.");
+  }
+
+  // the polled dashboard routes answer with a weak ETag, and 304 (no body) when If-None-Match matches (spec/API.md)
+  function tagged(headers, status, obj) {
+    const body = JSON.stringify(obj), tag = 'W/"' + crypto.createHash("sha256").update(body).digest("base64url").slice(0, 27) + '"';
+    if (String(headers["if-none-match"] || "") === tag) return { status: 304, body: "", headers: { etag: tag, "cache-control": "no-store" } };
+    return { status, body, headers: { "content-type": "application/json", "cache-control": "no-store", etag: tag } };
+  }
+
+  // owner admin (/admin/*): token-locked, in memory
+  function admin(method, r, b, auth, qp) {
+    if (!opts.adminToken) return err(404, "not_found", "No such route.");
+    if (auth !== opts.adminToken) return err(401, "admin_only", "Admin token needed.");
+    st.adminLog = st.adminLog || []; st.switches = st.switches || { sessions: true, demo: true, signups: true, webhooks: true };
+    st.customers = st.customers || [{ id: "own_aaaaaaaaaaaaaaaa", name: "Corner Gym", created: iso(Date.now() - 864e5), last_seen: iso(Date.now()), plan: "starter", plan_until: null, projects: 1, passkeys: 1, blocked: false, blocked_reason: null },
+      { id: "own_bbbbbbbbbbbbbbbb", name: "Asha's Café", created: iso(Date.now() - 2 * 864e5), last_seen: null, plan: "free", plan_until: null, projects: 0, passkeys: 1, blocked: false, blocked_reason: null }];
+    const log = (action, more) => st.adminLog.unshift({ id: "adm_" + tok(8), at: iso(Date.now()), action, ...more });
+    const parts = r.split("/"), who = st.customers.find((c) => c.id === parts[1]);
+    if (r.startsWith("owners?") || r === "owners") {
+      const q = qp("q").toLowerCase();
+      const data = st.customers.filter((c) => !q || c.name.toLowerCase().includes(q) || c.id.includes(q));
+      return out(200, { data, total: data.length });
+    }
+    if (parts[0] === "owners" && !who) return err(404, "not_found", "No such customer.");
+    if (parts[0] === "owners" && parts.length === 2) { log("viewed_as_customer", { owner: who.id }); return out(200, { owner: who, limits: PLANS[who.plan], projects: who.projects ? [{ id: "prj_x", name: "Front desk", created: iso(Date.now()), origins: ["https://gym.example"], keys: { test: true, live: true }, webhooks: { test: false, live: true }, usage_this_month: { month: "2026-12", live: 12, test: 40 } }] : [] }); }
+    if (parts[2] === "block") { log(b.blocked ? "blocked" : "unblocked", { owner: who.id, reason: b.reason }); who.blocked = !!b.blocked; who.blocked_reason = b.blocked ? b.reason : null; return out(200, who); }
+    if (parts[2] === "plan") { log("plan_set", { owner: who.id, plan: b.plan }); who.plan = b.plan; who.plan_until = b.until; return out(200, who); }
+    if (parts[2] === "recovery") { log("signin_help", { owner: who.id }); return out(200, { link: "https://pinveil.test/pinveil/dashboard/#recover=pvr_" + "x".repeat(32), expires_at: iso(Date.now() + 18e5), note: "Send this link to the customer yourself." }); }
+    if (r.startsWith("backup")) { log("backup", {}); return out(200, { at: iso(Date.now()), format: "pinveil-backup-1", total: 2, items: { "owner/own_aaaaaaaaaaaaaaaa": { id: "own_aaaaaaaaaaaaaaaa" }, "proj/prj_x": { id: "prj_x" } }, next: null }); }
+    if (r.startsWith("errors")) return out(200, { data: st.adminErrors || [{ at: iso(Date.now()), route: "dash/projects/:id/usage", message: "blob read failed", owner: "own_aaaaaaaaaaaaaaaa" }], next: null });
+    if (r.startsWith("log")) return out(200, { data: st.adminLog, next: null });
+    if (r === "switches" && method === "GET") return out(200, st.switches);
+    if (r === "switches" && method === "PUT") { log("switches", b); Object.assign(st.switches, b); return out(200, st.switches); }
+    return err(404, "not_found", "No such admin route.");
   }
 
   // window.fetch for jsdom: same answers, as a minimal Response
   function fetch(url, init = {}) {
+    if (/\/status\/incidents\.json$|^incidents\.json$/.test(String(url))) {   // the status page's static history file
+      const body = opts.incidents !== undefined ? JSON.stringify(opts.incidents) : require("node:fs").readFileSync(require("node:path").join(__dirname, "../status/incidents.json"), "utf8");
+      return Promise.resolve({ status: 200, ok: true, headers: { get: () => null }, json: () => Promise.resolve(JSON.parse(body)), text: () => Promise.resolve(body) });
+    }
     const hdr = {}; Object.entries(init.headers || {}).forEach(([k, v]) => { hdr[k.toLowerCase()] = v; });
     const r = handle(init.method || "GET", String(url), hdr, init.body || "");
-    return Promise.resolve({ status: r.status, ok: r.status >= 200 && r.status < 300, headers: { get: (k) => r.headers[k.toLowerCase()] || null }, text: () => Promise.resolve(r.body) });
+    return Promise.resolve({ status: r.status, ok: r.status >= 200 && r.status < 300, headers: { get: (k) => r.headers[k.toLowerCase()] || null }, text: () => Promise.resolve(r.body), json: () => Promise.resolve(JSON.parse(r.body || "null")) });
   }
   return { state: st, handle, fetch };
 }

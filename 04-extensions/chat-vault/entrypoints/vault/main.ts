@@ -25,6 +25,7 @@ import "./features/reading";
 import "./features/organise";
 import "./features/prompts";
 import "./features/sync";
+import "./features/history";
 
 // the name lives in lib/brand.ts (still Akhil's pick); the static page shows it from there
 document.title = BRAND.name;

@@ -6,19 +6,25 @@ Why: GitHub's cron started 14 of ~190 agent slots (7-10 Dec) and free Render n8n
 ## What runs where
 | Piece | Where |
 |---|---|
-| n8n 2.46.4 (same pin as Render) | Docker on the second Oracle server, **127.0.0.1:5678 only**; editor through an SSH tunnel |
+| n8n 2.50.20, the **main** copy since 25 Dec 2026 (A626) | Docker on the second Oracle server, **127.0.0.1:5678 only**; editor through an SSH tunnel |
+| Its jobs | Morning councils 07:30 and evening update 21:00 IST, loaded from `../n8n-selfhost/workflows` with keys from GitHub secrets (`load_jobs.py`) |
+| The Render copy | Same two jobs 12 minutes later, only when this server started nothing in the last 45 minutes (`sync.py`, `standby()`) |
 | On-time timer | systemd `kalpa-timer.timer`, every 5 min on the minute → `kalpa_timer.py`: pings n8n 05:30-00:29 IST; starts `agents.yml` (:20/:50), `heartbeat.yml` (:50 even UTC hours), `daily-brief.yml` (21:00 IST) |
 | Firewall | Oracle's Ubuntu image already allows only SSH (22); nothing else is opened |
 | Deploy / update | `.github/workflows/n8n-oracle-deploy.yml` (SSH key `ORACLE_SSH_KEY`); refuses the gold-bot server |
 | Gold bot | **Untouched**, on its own server (`vars.ORACLE_HOST`) |
 
-## Phases
-1. **Proof day (now):** n8n runs on its own SQLite data; Render n8n keeps running untouched; the timer pings Render n8n so its morning jobs run.
-2. **Switch (after a green day, with Akhil's OK):** put Render's DB_* lines + `N8N_ENCRYPTION_KEY` (secret `N8N_ENV`) in the server's `.env` so the same Supabase workflows, credentials and login carry over, point the timer's ping at the Oracle n8n, then pause Render.
+## Updating n8n
+1. Change the version in `docker-compose.yml`; `n8n-upgrade-test.yml` tries it on a throwaway machine first (old version, update, a broken update going back, and the Render memory limit).
+2. Actions → n8n-oracle-deploy → Run workflow, action `update`. `update.sh` downloads it, stops n8n, makes a backup and proves it opens with the same content, loads the jobs, starts it. If anything fails, the old version and its data come back. The newest five backups stay in `/var/backups/kalpa-n8n`.
+3. Action `status` only looks: version, each job, last runs, space (`inspect.sh`).
+4. Render: dashboard → kalpa-n8n → Settings → Image → new version → Save (needs Akhil's sign-in).
+
+Why 2.50.20 and not 3.x: n8n 3 became the stable line in December 2026; 2.x keeps getting security fixes for 12 months after that (n8n's announcement). Move to 3.x in 2027, after reading its breaking changes.
+n8n Cloud isn't used: the trial ended on 31 Oct 2026 and there is no free Cloud plan (n8n.io/pricing, 25 Dec 2026).
 
 ## Akhil's steps (laptop)
 - Secret `GH_DISPATCH_TOKEN`: GitHub → Settings → Developer settings → Fine-grained token, only kalpa-labs, **Actions: Read and write**. Without it the timer only pings n8n.
-- For the switch: secret `N8N_ENV` with the Render kalpa-n8n environment lines (never in chat).
 
 ## Run / check
 - Tests: `python3 00-hq/n8n-oracle/test_kalpa_timer.py`

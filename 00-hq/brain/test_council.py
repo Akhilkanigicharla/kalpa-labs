@@ -61,9 +61,13 @@ class CouncilTests(unittest.TestCase):
             return reply(f"from {body['model']}")
         models, cfg = self.models(answer)
         text, label, notes = council.convene(models, cfg, "records", "q")
-        self.assertEqual(len(notes["answered"]), 3)  # no Cloudflare key here: only three families left
+        self.assertEqual(len(notes["answered"]), 4)  # the busy Z.ai seat goes to a ready family (Nemotron on OpenRouter)
         self.assertNotIn("glm-zai", notes["answered"])
-        self.assertIn("3 of 4 answered", label)  # the reply says so, never hides it
+        self.assertIn("4 of 4 answered", label)
+        models.env.pop("OPENROUTER_API_KEY")
+        models.state.d["llm"] = {"date": "x", "calls": {}, "cool": {}}
+        text, label, notes = council.convene(models, cfg, "records", "q")
+        self.assertIn("3 of 4 answered", label)  # fewer families ready: the reply says so, never hides it
 
     def test_ranking_parser(self):
         self.assertEqual(council.ranking("blah Answer A\nRANKING:\n1. Answer C\n2. Answer A", "ABC"), ["C", "A"])

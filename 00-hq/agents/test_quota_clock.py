@@ -41,12 +41,16 @@ class Clock(unittest.TestCase):
         self.assertEqual((after["calls"], after["tokens"]), ({GQ + "|q": 5}, {}))
         self.assertEqual(C.current({**f, "google_date": "2026-12-25"}, at("2026-12-26 02:00"))["calls"], {GM + "|g": 12})
 
-    def test_the_old_list_still_reads(self):
+    def test_the_old_list_and_its_dates_keep_nothing_shut(self):
+        """25 Dec, 03:37 UTC: the first run with this file still said "daily cap reached" for Groq, from the old list."""
+        noon = at("2026-12-25 12:00")
         old = {"date": "2026-12-25", "spent_models": [GQ + "|q"], "spent": [OR]}
-        self.assertIn(GQ + "|q", C.closed(old, at("2026-12-25 12:00")))
+        self.assertEqual(C.closed(old, noon), {})
+        turned = {"date": "2026-12-25", "spent_models": {GQ + "|q": "2026-12-25T23:59:59Z", GQ + "|r": "2026-12-25T12:30:00Z"}}
+        self.assertEqual(set(C.closed(turned, noon)), {GQ + "|r"})
         self.assertEqual(C.current(old, at("2026-12-26 00:01")), {"calls": {}, "tokens": {}, "spent": [], "spent_models": {}})
-        C.close(old, GM, "g", 429, None, at("2026-12-25 12:00"))
-        self.assertEqual(set(old["spent_models"]), {GQ + "|q", GM + "|g"})
+        C.close(old, GM, "g", 429, None, noon)
+        self.assertEqual(set(old["spent_models"]), {GM + "|g"})
 
     def test_reason_never_shows_an_account(self):
         self.assertEqual(C.why("Rate limit reached in organization `org_01abcXYZ`\n on tokens per day"),

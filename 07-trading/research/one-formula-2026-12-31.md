@@ -67,3 +67,17 @@ on buys) and with ours. Then the same marks as above, and these extra questions,
 
 **The last mix (2 tries, 221 in all):** the only part of ours that earned in both periods under both exits is the five-day break (stop 1.5 daily ATR, goal twice the risk). It joins Antigravity's three as a fourth part, total risk unchanged, sizes by Antigravity's own yearly rule. Plain exits, and Akhil's exact steps on
 every trade. It was picked with all the years in view, so a good number here proves nothing by itself; it only decides what is worth watching on the demo. It replaces the three-part formula only if profit per dollar of drop is higher in 2013 to 2017 AND in 2018 to 2024.
+
+## Result of the last mix (run 52982878271, simulated)
+
+| $10,000, our costs | Trades | Wins (a quarter of the risk or more) | Tiny wins | Losers | Result | Worst drop | Profit factor | Good years |
+|---|---|---|---|---|---|---|---|---|
+| Four parts, plain, 2018 to 2024 | 1,398 | 478 | 85 | 835 | +$1,812 | $1,105 | 1.11 | 5 of 7 |
+| Three parts, plain, 2018 to 2024 | 1,264 | 424 | 85 | 755 | +$1,870 | $1,578 | 1.11 | 5 of 7 |
+| Four parts, Akhil's exact steps, 2018 to 2024 | 1,625 | 404 | 545 | 676 | +$1,199 | $1,145 | 1.09 | 5 of 7 |
+| Three parts, Akhil's exact steps, 2018 to 2024 | 1,381 | 352 | 441 | 588 | +$1,155 | $1,325 | 1.08 | 5 of 7 |
+
+- **It replaces the three-part formula:** profit per dollar of drop is higher in both periods, under both exits (plain 4.63 against 4.56 and 1.64 against 1.19; his steps 5.16 against 4.05 and 1.05 against 0.87). The 2013 to 2017 gain with plain exits is tiny.
+- **Not proven.** Plain misses one mark, the luck line (t 1.26, needs 2.80 for 221 tries). His steps also miss the profit factor (1.09, needs 1.10). Without the best 1% of trades both lose (-$530 and -$1,071).
+- 2025 to 2026 (seen before): plain 119 trades, +$1,020, 243 skipped because the smallest lot is too big; his steps 138 trades, +$1,217, 277 skipped. At $5,000 only 37 and 50 trades fit.
+- Asian morning breakouts lost in 2018 to 2024 (-3.5 R, and -9.4 R with his steps) and earned in 2013 to 2017 and 2025 to 2026.

@@ -1,13 +1,13 @@
 {
- "at": "2026-12-31T01:32:46Z",
+ "at": "2026-12-31T02:00:58Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 49,
-   "rejected": 21
+   "n": 51,
+   "rejected": 23
   },
   {
    "agent": "Chief of staff",
@@ -685,8 +685,8 @@
    "agent": "Outreach writer",
    "role": "sales-sdr",
    "dept": "sales",
-   "stars": 3.5,
-   "n": 33,
+   "stars": 4.0,
+   "n": 34,
    "rejected": 15
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-31T01:32:46Z",
+ "updated": "2026-12-31T02:00:58Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 49,
+   "tasks": 51,
    "good": 28,
    "stars": 3.5,
-   "score": 3.69,
-   "rank_score": 0.4327,
+   "score": 3.66,
+   "rank_score": 0.4138,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1215,7 +1215,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.39,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.39,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1884,11 +1884,11 @@
   "sales-sdr": {
    "name": "Outreach writer",
    "dept": "sales",
-   "tasks": 33,
-   "good": 18,
-   "stars": 3.5,
-   "score": 3.75,
-   "rank_score": 0.3799,
+   "tasks": 34,
+   "good": 19,
+   "stars": 4.0,
+   "score": 3.76,
+   "rank_score": 0.3945,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2257,7 +2257,7 @@
  },
  "company_mean": 0.624,
  "dept_mean": {
-  "exec": 0.624,
+  "exec": 0.617,
   "product": 0.398,
   "rnd": 0.517,
   "eng": 0.425,
@@ -2266,7 +2266,7 @@
   "design": 0.912,
   "content": 0.652,
   "marketing": 0.653,
-  "sales": 0.648,
+  "sales": 0.653,
   "customer": 0.507,
   "finance": 0.452,
   "legal": 0.723

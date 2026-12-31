@@ -22,7 +22,7 @@ export function drawOverlay(x, { trip, plan, st, W, H, project, rider, seat = ne
   for (const { i, o } of st.labels) if (!reached.has(i)) { const p = project(trip.stops[i]); if (p.seen) { x.globalAlpha = o; x.lineWidth = 5 * u; x.strokeStyle = "#fff"; x.fillStyle = "rgba(6,12,24,.55)"; x.beginPath(); x.ellipse(p.x, p.y, 11 * u, 11 * u, 0, 0, 7); x.fill(); x.stroke(); x.globalAlpha = 1; } }
   if (st.pulse) { const p = project(trip.stops[st.pulse.stop]); if (p.seen) for (const d of [0, 0.22]) { const q = (st.pulse.p - d) / 0.75; if (q > 0 && q < 1) { x.strokeStyle = `rgba(255,255,255,${0.95 * (1 - q)})`; x.lineWidth = u * (7 - 4 * q); x.beginPath(); x.ellipse(p.x, p.y, u * (14 + 62 * smooth(q)), u * (14 + 62 * smooth(q)) * p.squash, 0, 0, 7); x.stroke(); } } }
 
-  if (rider && FLAT[rider.id]) drawFlat(x, { id: rider.id, px: rider.x, py: rider.y, size: rider.size * 1.45, left: rider.left, time: st.time });
+  if (rider && FLAT[rider.id]) drawFlat(x, { id: rider.id, px: rider.x, py: rider.y, size: rider.size * 1.25, left: rider.left, time: st.time });
 
   // names: newest first, a later label never covers an earlier one
   // things a label must not sit on: every other stop's dot, and the vehicle
@@ -98,7 +98,7 @@ function burst(x, { sign, sec, W, H, u }) {
   const night = sign.startsWith("\u{1F987}"), cy = H * 0.41, put = (size, px, py, turn, o) => { x.save(); x.globalAlpha = o; x.translate(px, py); x.rotate(turn); x.font = `${Math.round(size)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",${FONT}`; x.textBaseline = "middle"; if (night) x.filter = "brightness(0)"; x.fillText(sign, 0, 0); x.restore(); };
   const out = 1 - (1 - clamp(sec / 1.5, 0, 1)) ** 3, fade = 1 - smooth((sec - 0.7) / 0.9); x.shadowColor = "transparent";
   if (fade > 0) for (let i = 0; i < 24; i++) { const a = i * 2.39996, d = (260 + (i * 137) % 620) * u * out; put((56 + (i * 31) % 70) * u, W / 2 + Math.cos(a) * d, cy + Math.sin(a) * d * 1.25, Math.sin(i * 5) * 0.7 * out, fade); }
-  if (night) { const r = 270 * u * smooth(sec / 0.4), m = x.createRadialGradient(W / 2 - r * 0.3, cy - r * 0.3, r * 0.1, W / 2, cy, r); m.addColorStop(0, "#ff5a3c"); m.addColorStop(1, "#9c0f14"); x.save(); x.shadowColor = "rgba(255,40,20,.8)"; x.shadowBlur = 90 * u; x.fillStyle = m; x.beginPath(); x.arc(W / 2, cy, Math.max(1, r), 0, 7); x.fill(); x.restore(); }
+  if (night) { const r = 270 * u * smooth(sec / 0.4), m = x.createRadialGradient(W / 2 - r * 0.3, cy - r * 0.3, r * 0.1, W / 2, cy, r); m.addColorStop(0, "#ff5a3c"); m.addColorStop(1, "#9c0f14"); x.save(); x.shadowColor = "rgba(255,40,20,.8)"; x.shadowBlur = 90 * u; x.fillStyle = m; x.beginPath(); x.arc(W / 2, cy, Math.max(1, r), 0, 7); x.fill(); x.shadowColor = "transparent"; x.fillStyle = "rgba(90,8,10,.35)"; for (const [a, b, c] of [[-0.45, -0.4, 0.17], [0.5, -0.5, 0.11], [0.58, 0.3, 0.2], [-0.62, 0.32, 0.13], [-0.1, 0.72, 0.15], [0.1, -0.74, 0.09]]) { x.beginPath(); x.arc(W / 2 + a * r, cy + b * r, c * r, 0, 7); x.fill(); } x.restore(); }
   const t = clamp(sec / 0.45, 0, 1), pop = t < 1 ? 1 + 0.35 * Math.sin(Math.PI * t) : 1; put(230 * u * smooth(t / 0.6) * pop, W / 2, cy, Math.sin(sec * 2.6) * 0.07, 1); shade(x, u);
 }
 // Two lines of about the same length read better than one long line and a lone word.
@@ -128,6 +128,7 @@ function recap(x, { trip, plan, st, W, H, u }) {
   if (trip.guess) { // the answer lands big: the name first, and what follows its first comma on a smaller line
     const [big, ...more] = name.split(", "), small = more.join(", "), pop = 1 + 0.3 * (1 - smooth((sec - 0.9) / 0.35)); x.save(); x.translate(W / 2, y - (small ? 92 * u : 0)); x.scale(pop, pop); fitFont(x, big, 800, 132 * u, W * 0.9); x.fillText(big, 0, 0); x.restore();
     if (small) { fitFont(x, small, 700, 52 * u, W * 0.88); x.fillText(small, W / 2, y - 8 * u); }
+    const n = trip.stops.length; x.font = `700 ${46 * u}px ${FONT}`; const t = `Which clue gave it away, 1 to ${n}?`; fitFont(x, t, 700, 46 * u, W * 0.86); x.fillStyle = "#ffd34d"; x.fillText(t, W / 2, y + 88 * u); x.restore(); return; // a question under the answer brings more replies than the kilometres do
   } else { fitFont(x, name, 800, 78 * u, W * 0.88); x.fillText(name, W / 2, y); }
   const cw = Math.min(W * 0.3, 300 * u); stats.forEach(([a, b], i) => { const cx = W / 2 + (i - (stats.length - 1) / 2) * cw; fitFont(x, a, 800, 66 * u, cw * 0.92); x.fillStyle = "#fff"; x.fillText(a, cx, y + 92 * u); x.font = `600 ${30 * u}px ${FONT}`; x.fillStyle = "rgba(255,255,255,.82)"; x.fillText(b, cx, y + 132 * u); }); x.restore();
 }

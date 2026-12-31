@@ -1523,7 +1523,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:30+00:00",
-  "updated": "2026-12-31T11:06:04Z",
+  "updated": "2026-12-31T12:21:11Z",
   "last_error": "no model answered"
  },
  {

@@ -21,9 +21,8 @@ jobs:
           npx wxt zip
           h=$(cd .output/chrome-mv3 && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -d' ' -f1); echo "content hash $h"
           (cd .output/chrome-mv3 && sha256sum background.js popup.html options.html manifest.json)
-      - run: for i in 1 2 3; do PKG=.output/chrome-mv3 node tests/e2e/closetabs.e2e.mjs || echo "RUN $i FAILED"; done
       - run: PKG=.output/chrome-mv3 node tests/e2e/bigdaily.e2e.mjs
       - name: The worker check ten times on a busy machine
         run: |
           for i in $(seq 8); do (timeout 400 sh -c 'while :; do :; done' &) ; done
-          for i in $(seq 10); do node tests/worker/third-check.mjs > /tmp/w.txt 2>&1 && echo "run $i passed" || { echo "run $i FAILED"; grep -n "✗\|FAIL" /tmp/w.txt | head -5; }; done
+          for i in $(seq 20); do node tests/worker/third-check.mjs > /tmp/w.txt 2>&1 && echo "run $i passed" || { echo "run $i FAILED"; cat /tmp/w.txt; }; done

@@ -6,7 +6,7 @@ const PKG = process.env.PKG, tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tlb-bi
 fs.cpSync(PKG, copy, { recursive: true });
 const m = JSON.parse(fs.readFileSync(path.join(copy, "manifest.json"), "utf8")); m.permissions.push("downloads"); m.optional_permissions = (m.optional_permissions ?? []).filter((p) => p !== "downloads"); fs.writeFileSync(path.join(copy, "manifest.json"), JSON.stringify(m));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), H = 3600e3, now = Date.now();
-for (const [n, tabs] of [[10, 40], [150, 40], [400, 30]]) {
+for (const [n, tabs] of [[400, 45], [900, 40]]) {
   const ctx = await chromium.launchPersistentContext(path.join(tmp, "p" + n), { headless: true, channel: "chromium", acceptDownloads: true, args: ["--headless=new", `--disable-extensions-except=${copy}`, `--load-extension=${copy}`, "--no-sandbox"] });
   let [sw] = ctx.serviceWorkers(); sw ??= await ctx.waitForEvent("serviceworker"); await wait(3000);
   const id = new URL(sw.url()).host, page = await ctx.newPage(); await page.goto(`chrome-extension://${id}/options.html`);

@@ -1,10 +1,12 @@
 # The one sign-in, on Akhil's laptop (about 15 minutes)
 
-Do this after Claude says "Antigravity's worker is on the server". Use your own Gmail that has the Google plan, and only that one.
+Do this after Claude says "Antigravity's worker is on the server". Use the Gmail that has the Google plan (the same one you use for Claude),
+and only that one.
 
 **A. Your plan and your privacy switch**
-1. Open https://one.google.com and read the plan name near the top (Google AI Plus, Pro or Ultra, and whether it says trial). Tell Claude the name.
-2. Open https://antigravity.google.com, sign in, then **Settings** > **Usage**. Check that **Enable AI credit overages** is off.
+1. Done: your plan is Google AI Pro (5 TB), read from your picture of 31 December.
+2. Open https://antigravity.google.com, sign in, then **Settings** > **Usage**. If you see **Enable AI credit overages**, keep it off. If it isn't there, tell
+   Claude: Google offers it only on paid plans, so yours may still be a trial, which gives less.
 3. In **Settings** > **Account**, turn **Enable Telemetry** off. It is saved with your account, so it counts on the server too. If it isn't there,
    go on; step 9 has a second way.
 

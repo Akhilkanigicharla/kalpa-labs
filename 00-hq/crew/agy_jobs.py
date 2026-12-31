@@ -14,6 +14,7 @@ ME, NEXT = "antigravity", "builder"
 SILENT_MIN, LEASE_H, TRIES, AT_ONCE = 100, 6, 2, 3   # the worker writes every 30 minutes, or after a job of up to 32
 LIMITS = {"max_lines": 1200}                            # more room than the free builder; every other rule of policy.json stays
 KEEP = {"weekly": 0.25, "5h": 0.10}                     # left for Akhil's own use of his plan
+DAY = 1 / 7                                             # of the week's share: how far ahead of an even pace the jobs may run
 GROUP = "gemini"                                        # Google counts Gemini models apart from the others; jobs run on Gemini
 SIGN_IN = re.compile(r"authentication required|not (signed|logged) in|please (sign|log) in|unauthenticated|invalid_grant|\b401\b", re.I)
 NO_ROOM = re.compile(r"quota|rate.?limit|resource.?exhausted|limit (reached|exceeded)|hit your .{0,20}limit|no available models|\b429\b", re.I)
@@ -27,9 +28,10 @@ def when(text):
     return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
 
 
-def room(usage, keep=None):
+def room(usage, keep=None, now=None):
     """The answer of `agy usage --json` -> (may a job start?, what is left, until when it is shut). An answer in a form we don't know is no
-    permission: Google can change it, and guessing would spend Akhil's own share."""
+    permission: Google can change it, and guessing would spend Akhil's own share. Google prints no number of jobs for any plan, and users tell of
+    a week's share gone in two days, so the week is spread: what is above Akhil's part may be used one seventh a day, and no faster."""
     keep, left, shut = keep or KEEP, {}, []
     try:
         groups = usage["command"]["data"]["groups"]
@@ -42,6 +44,13 @@ def room(usage, keep=None):
         left[b["window"]] = round(float(b["remaining_fraction"]), 2)
         if b["remaining_fraction"] <= keep[b["window"]]:
             shut.append(when(b.get("reset_time")))
+        elif b["window"] == "weekly" and when(b.get("reset_time")):
+            now = now or dt.datetime.now(dt.timezone.utc)
+            ends, ours = when(b["reset_time"]), 1 - keep["weekly"]
+            days = min(7, max(0, (ends - now).total_seconds() / 86400))                      # still to go until Google's reset
+            used_up_to = (b["remaining_fraction"] - keep["weekly"]) / ours                    # what is left of our part, 1 to 0
+            if used_up_to < days * DAY - DAY:
+                shut.append(min(ends, now + dt.timedelta(days=days - 1 - used_up_to * 7)))    # when the even pace has caught up
     if "weekly" not in left:
         return False, left, None
     return not shut, left, max([t for t in shut if t], default=None)

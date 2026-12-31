@@ -11,7 +11,7 @@ import datetime as dt, json, os, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path[:0] = [os.path.join(ROOT, "00-hq", d) for d in ("tools", "crew", "autoship")]
 import autoship as A  # noqa: E402
-import agy_jobs, open_work  # noqa: E402
+import agy_jobs, bridge, open_work, review, review_asks  # noqa: E402
 from daily_brief import IST, private_chat  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
@@ -86,6 +86,10 @@ def main(argv):
             ROOT, open_work, now, queue, lambda n: api(f"pulls/{int(n)}", token), A.control()["paused"])) or "nothing to move"))
     except (Exception, SystemExit) as e:   # a help, never a reason to stop the rest
         print(f"Antigravity: jobs not moved: {str(e)[:120]}")
+    try:   # and reads Claude's riskiest open changes: the asks go in the shared inbox (review_asks.py)
+        print("Second reads: " + ("; ".join(review_asks.run(ROOT, bridge, lambda p: api(p, token), review.risk, now, A.control()["paused"])) or "nothing to ask"))
+    except (Exception, SystemExit) as e:
+        print(f"Second reads: not asked: {str(e)[:120]}")
     key, new = last.isoformat() if last else "", {}
     if start and not A.control()["paused"]:
         busy = [r for s in ("queued", "in_progress") for r in api(f"actions/workflows/autoship.yml/runs?branch=main&status={s}", token)["workflow_runs"]]

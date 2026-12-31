@@ -44,10 +44,15 @@ def main(path: str) -> int:
         k = ((t.t_in >= lo) & (t.t_in < hi)).values
         print("WINS list's own exits |", span, "|", split(t.usd.values[k], t.r.values[k], lot[k]), flush=True)
         print("SHARE |", span, "|", concentration(t[k]), flush=True)
-    for label, nm in (("his rule (+0.5R to entry + costs, then steps)", EB.A_NAME), ("v2.2 lock (+1.5R to +0.5R)", EB.B_NAME)):
+    for label, nm, nlc in (("list's own exits walked again with stop slippage", "v2.1 (no lock)", False), ("his rule (+0.5R to entry + costs, then steps)", EB.A_NAME, True),
+                           ("v2.2 lock (+1.5R to +0.5R)", EB.B_NAME, True)):
         v = np.array(X.VARIANTS[nm], dtype=np.float64)
-        res = [NLC.manage2(o, h, l, slip, int(a[j]), int(x[j]), int(s[j]), float(t.entry.iat[j]), float(t.stop.iat[j]), float(t.r.iat[j]), v, X.SPREAD, True, NLC.BUF) for j in range(len(t))]
+        res = [NLC.manage2(o, h, l, slip, int(a[j]), int(x[j]), int(s[j]), float(t.entry.iat[j]), float(t.stop.iat[j]), float(t.r.iat[j]), v, X.SPREAD, nlc, NLC.BUF) for j in range(len(t))]
         r = np.array([z[0] for z in res]); usd = r * risk * lot * 100.0
+        if not nlc:                                                       # how far the walk is from the list it starts from
+            far = np.abs(r - t.r.values) > 0.25
+            print("WALK differs from the list by more than 0.25R on", int(far.sum()), "of", len(t), "trades | list $", round(float(t.usd.sum())), "| walked $", round(float(usd.sum())),
+                  "| by setup:", {n: [int(far[(t.name == n).values].sum()), round(float((usd - t.usd.values)[(t.name == n).values].sum()))] for n in sorted(t.name.unique())}, flush=True)
         for span, lo, hi in SPANS:
             k = ((t.t_in >= lo) & (t.t_in < hi)).values
             print("WINS", label, "|", span, "|", split(usd[k], r[k], lot[k]), flush=True)

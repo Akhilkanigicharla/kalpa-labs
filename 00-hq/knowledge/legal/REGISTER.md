@@ -2,6 +2,19 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-OW-first-exec-chief-of-staff · Legal check of OW-first-exec-chief-of-staff (hq): Chief of staff (Executive and PMO): One 
+_2026-12-31T13:22:59Z · `00-hq/knowledge/L-OW-first-exec-chief-of-staff.md`_
+- 1. P0 · L24 · "Payment keys and the Terms, Refund, and Shipping pages are not live" · Rule: 6 Razorpay pages must be live and consistent · Fix: Deploy the required legal pages before launching paid items.
+- 2. P1 · L4 · MISSING: Refund conditions for paid skills/videos · Rule: Refund conditions and timeline must be clear · Fix: Define and link refund terms for these items.
+- 3. P1 · L5 · MISSING: Delivery method for paid skills/videos · Rule: How and when the digital item arrives must be stated · Fix: Define and link delivery terms for these items.
+- Lawyer read: NEEDS LAWYER - The draft tracks the status of legal contracts (Terms, Refund, and Shipping pages).
+
+### L-OW-first-mkt-email · Legal check of OW-first-mkt-email (b8): Email and lifecycle marketer (Marketing): The thre
+_2026-12-31T10:02:23Z · `00-hq/knowledge/L-OW-first-mkt-email.md`_
+- 1. P0 · L1 · MISSING: legal name, city, and email in the footer. · Rule: Website footer only (never posts): legal name, city, email. · Fix: Add "Kalpa Labs, Hyderabad, [email]" to the footer of each email.
+- 2. P0 · L2 · MISSING: Grievance Officer name and contact details. · Rule: Officer name and contact; 48 h / 1 month. · Fix: Add Grievance Officer name and contact details to the footer of each email.
+- Lawyer read: NEEDS LAWYER - contains consumer-facing refund and delivery claims.
+
 ### L-M-b3-tracker-2026w52-pack-r3 · Legal check of M-b3-tracker-2026w52-pack-r3 (marketing): Marketing pack for legal review: 
 _2026-12-31T08:52:31Z · `00-hq/knowledge/L-M-b3-tracker-2026w52-pack-r3.md`_
 - 1. P0 · L8 · "Reply STOP and we won't write again." · Rule: TRAI prohibits unsolicited SMS and calls without explicit opt-in proof · Fix: Add explicit opt-in confirmation or restrict outreach to Telegram channel broadcast
@@ -144,23 +157,3 @@ _2026-12-26T06:53:55Z · `00-hq/knowledge/L-R-b8-seo-20261224.md`_
 - 2. P0 · L1 · "Phone: [UNVERIFIED]" · Rule: No phone anywhere · Fix: Remove phone line.
 - 3. P0 · L1 · "Email: [UNVERIFIED]" · Rule: Website footer must have email · Fix: Provide actual email address.
 - Lawyer read: NEEDS LAWYER - Grievance officer and identity details are required for compliance.
-
-### L-R-b1-post-20261225 · Legal check of R-b1-post-20261225 (b1): One social post draft for BotBhai (gyms, salons or
-_2026-12-26T06:24:39Z · `00-hq/knowledge/L-R-b1-post-20261225.md`_
-- 1. P0 · L7 · "Free 14-day pilot opens soon" · Rule: Urgency claims must be true and dated. · Fix: Add a specific date (e.g., "opens 1 Jan 2027") or remove "opens soon" if no date is set.
-
-### L-W-tracker-parent-page · Legal check of W-tracker-parent-page (b3): Study tracker: one page that tells a student wh
-_2026-12-26T04:52:17Z · `00-hq/knowledge/L-W-tracker-parent-page.md`_
-- 1. P0 · L1 · MISSING: legal name, city, email in footer · Rule: Website footer must show legal identity · Fix: Add footer with "Kalpa Labs, Hyderabad, [email]"
-- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer details required on platform · Fix: Add "Grievance Officer: [Name], [Email], Response within 48 hours"
-- 3. P0 · L26 · MISSING: privacy policy link or data handling statement · Rule: Data purpose, retention, and deletion route must be stated · Fix: Add "We store data only on your device. No data leaves your phone. See Privacy Policy"
-- 4. P1 · L5 · "Free to use on your mobile browser." · Rule: Delivery method for digital item must be clear · Fix: Change to "Instant access via mobile browser. No download needed."
-- 5. P1 · L18 · "Track your daily prep for TGPSC, GATE, SSC, UPSC and more." · Rule: Edtech content must not imply guaranteed outcomes · Fix: Add disclaimer: "This tracker helps you organize study time. It does not guarantee exam results."
-- Lawyer read: NEEDS LAWYER - L1/L2 identity and grievance details require legal review for exact wording and compliance with E-Commerce Rules 2020
-
-### L-W-first-reply-set · Legal check of W-first-reply-set (hq): Ready replies for the eight questions buyers ask mo
-_2026-12-26T02:22:40Z · `00-hq/knowledge/L-W-first-reply-set.md`_
-- 1. P0 · L23 · "Map Story and Chart Story are paid tools" · Rule: No GST wording without a GSTIN · Fix: Remove any implied tax breakdown; state price only as "₹299" or "₹499" without tax labels.
-- 2. P0 · L26 · "We do not have a detailed data safety policy in our current files" · Rule: Privacy policy must state data, purpose, retention, delete route, contact · Fix: Replace with a link to a live privacy policy or state "Privacy policy coming soon; data is not sold."
-- 3. P1 · L4 · "full refund for select tools like Photo Studio and the agent template" · Rule: Refund conditions and timeline must be clear; no "discretion" · Fix: List all refundable items explicitly or link to the refund policy page when live.
-- 4. P1 · L7 · "direct checkout opens soon" · Rule: "Opens soon" must be true and dated · Fix: Add a specific date or remove the phrase if no date is set.

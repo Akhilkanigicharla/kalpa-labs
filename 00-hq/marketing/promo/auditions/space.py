@@ -2,7 +2,6 @@
 import pathlib
 import shutil
 import sys
-import time
 
 from gradio_client import Client
 
@@ -18,14 +17,11 @@ client.view_api()
 for seed in (827, 30, 132):
     for i, (tone, text) in LINES.items():
         for voice in ("Female", "Male"):
-            for go in range(2):
-                try:
-                    r = client.predict(text, voice, tone, seed, api_name="/generate")
-                    folder = out / f"caramel-{voice.lower()}"
-                    folder.mkdir(parents=True, exist_ok=True)
-                    shutil.copy(r[0], folder / f"{i}-{seed}.wav")
-                    print("OK", voice, i, seed, r[1], flush=True)
-                    break
-                except Exception as e:  # the free GPU line is shared: wait, then try once more
-                    print("WAIT", voice, i, seed, str(e)[:240], flush=True)
-                    time.sleep(20)
+            try:
+                r = client.predict(text, voice, tone, seed, api_name="/generate")
+            except Exception as e:  # the Space allows each visitor a few free runs: stop there, don't go round it
+                sys.exit(f"stopped at {voice} {i} {seed}: {str(e)[:160]}")
+            folder = out / f"caramel-{voice.lower()}"
+            folder.mkdir(parents=True, exist_ok=True)
+            shutil.copy(r[0], folder / f"{i}-{seed}.wav")
+            print("OK", voice, i, seed, r[1], flush=True)

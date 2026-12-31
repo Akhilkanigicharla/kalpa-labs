@@ -82,7 +82,7 @@
       if (data.hints && data.hints.email && !$("lEmail").value) $("lEmail").value = data.hints.email;
       speak(data.reply, data.lang, data.audioWavBase64 || "");
     } catch {
-      setStatus("Network busy — try again");
+      setStatus("Network busy, try again");
     }
   }
 
@@ -133,7 +133,7 @@
       mr.start();
       setTimeout(() => { if (mr.state === "recording") mr.stop(); }, 6000);
     } catch {
-      setStatus("Mic blocked — use text box");
+      setStatus("Mic blocked: use the text box");
     }
   }
 
@@ -205,10 +205,10 @@
         }),
       });
       const data = await res.json();
-      $("leadMsg").textContent = data.ok ? data.message : (data.error || "Could not save — check fields.");
+      $("leadMsg").textContent = data.ok ? data.message : (data.error || "Could not save. Please check the fields.");
       if (data.ok) $("leadForm").reset();
     } catch {
-      $("leadMsg").textContent = "Network error — please try again.";
+      $("leadMsg").textContent = "We could not send your enquiry. Please check your internet and try again, or write to hustlerlobo29@gmail.com.";
     }
   });
 })();

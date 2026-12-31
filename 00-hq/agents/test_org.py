@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -209,7 +210,8 @@ class StageGates(unittest.TestCase):
         lines[0] = lines[0].replace("Sell the syllabus API", "Something else")
         open(self.p.audit_path, "w").write("\n".join(lines) + "\n")
         self.assertFalse(self.p.verify())
-        self.assertEqual([i for i, _, _ in self.p.overdue("2026-12-30T00:00:00Z")], ["I1"])
+        late = (datetime.now(timezone.utc) + timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")  # a fixed day here passed on 30 Dec 2026
+        self.assertEqual([i for i, _, _ in self.p.overdue(late)], ["I1"])
 
     def test_kill_and_recycle(self):
         self.p.sign("I1", "rnd-gate", "recycle", "needs a clearer buyer")

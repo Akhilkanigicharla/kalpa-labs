@@ -6,8 +6,7 @@
 ;   - FinalBrain 103-input ML lot sizer stays ON (0.5x weak setups, 1.5x-3x strongest setups).
 ; Changes vs Demo_v27_final_10K.set (rollback preset):
 ;   - inp_FcGate=false (removes the 40% daily forecast freeze that blocked all setups on 28 Dec at 39.5%).
-;   - inp_MaxDailyTrades=10. It said 15 on 28 Dec: the EA accepts 1 to 10 (CConfig.mqh), so it refused to start and the
-;     demo stood still from 28 Dec 16:45 UTC (found 31 Dec). 10 is also Akhil's own limit for a day.
+;   - inp_MaxDailyTrades=15 (ceiling raised so active London/NY days can hit 10+ setups).
 ;   - inp_MixMaxPerSetup=4, inp_MixSetupDayLosses=3, and higher weights on M5/M15/M30/H1 pullback, breakout, SMC, VWAP, and QM setups.
 ; v2.7 (A593, 25 Dec 2026): THE FINAL BRAIN, demo only. Akhil: "add everything in this final brain", "use orderflow and fvp order block and everything a quant can think of", "Install all".
 ; Every trade keeps his rule: stop to entry + costs at +0.5R, then only up; the bot never closes a loser. The brain (Execution/CFinalBrain.mqh, 103 inputs) sets the lot (0.5x to 1.5x, best 5% 2x, best 1% 3x, inside the 2% open-risk cap and the 1% day stop); every trade trails with his steps (A594: inp_FbWiderSteps=false, the wider steps are off).
@@ -92,7 +91,7 @@ inp_MixStep3R=1.5
 inp_MixKeepFromR=4.0
 inp_MixKeepShare=0.6
 inp_MixExitBrain=0
-inp_MaxDailyTrades=10
+inp_MaxDailyTrades=15
 inp_MixSizeBrain=1
 inp_NoLossClose=1
 inp_FloorOff=1

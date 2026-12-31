@@ -5,6 +5,13 @@ import { $, clear, on } from "../../ui/dom.js";
 import { edit, trip } from "./ctx.js";
 import { fillSound } from "./sound-ui.js";
 
+// The route line's own colours, drawn from the same list the film uses.
+function swatch(colors) {
+  const c = document.createElement("canvas"), g = c.getContext && c.getContext("2d"); c.className = "sw"; c.width = 72; c.height = 16; c.setAttribute("aria-hidden", "true");
+  if (g) { const f = g.createLinearGradient(0, 0, 72, 0); colors.forEach((x, i) => f.addColorStop(i / (colors.length - 1), x)); g.fillStyle = f; g.fillRect(0, 0, 72, 16); }
+  return c;
+}
+
 const GROUPS = {
   aspect: [["9:16", "Reels, Shorts"], ["4:5", "Feed"], ["1:1", "Square"], ["16:9", "YouTube"]],
   look: Object.entries(LOOKS.looks).map(([k, v]) => [k, v.label]), line: Object.entries(LOOKS.lines).map(([k, v]) => [k, v.label, v.colors]),
@@ -15,7 +22,7 @@ export function buildLook() {
     const box = clear($(`g-${name}`));
     for (const [v, label, colors] of list) {
       const l = document.createElement("label"), r = document.createElement("input"), s = document.createElement("span"); r.type = "radio"; r.name = `g-${name}`; r.value = v;
-      if (colors) { const c = document.createElement("i"); c.className = "sw"; c.dataset.sw = v; c.setAttribute("aria-hidden", "true"); s.appendChild(c); }
+      if (colors) s.appendChild(swatch(colors));
       s.append(name === "aspect" ? `${v} ${label}` : label); l.append(r, s); on(r, "change", () => edit((t) => ({ ...t, [name]: v }))); box.appendChild(l);
     }
   }

@@ -121,8 +121,8 @@
         </div>
         <div id="m-set">
           <label for="v-music">Music volume <output class="leg-km" id="v-music-t" for="v-music">80%</output></label><input type="range" id="v-music" min="0" max="100" step="5" value="80">
-          <label class="check"><input type="checkbox" id="c-fadeIn"> Fade the music in</label>
-          <label class="check"><input type="checkbox" id="c-fadeOut"> Fade the music out</label>
+          <label class="check"><input type="checkbox" id="c-softStart"> Fade the music in</label>
+          <label class="check"><input type="checkbox" id="c-softEnd"> Fade the music out</label>
         </div>
         <label class="check"><input type="checkbox" id="c-chimes"> Trip sounds: engine, train, plane, sea and arrivals</label>
         <div id="v-trip-box"><label for="v-trip">Trip sound volume <output class="leg-km" id="v-trip-t" for="v-trip">60%</output></label><input type="range" id="v-trip" min="0" max="100" step="5" value="60"></div>
@@ -202,12 +202,12 @@
   </form>
 </dialog>
 <template id="tpl-stop"><li class="stop"><div class="stop-row"><button type="button" class="st-pick" aria-expanded="false"><span class="st-n"></span><span class="st-t"><b class="st-name"></b><small class="st-cc"></small></span></button>
-  <span class="st-btns"><button type="button" class="ib sm st-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" class="ib sm st-down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="ib sm st-del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
-  <div class="st-more scene" hidden><div class="field"><label>Name on the map</label><input type="text" class="m-name" maxlength="60"></div>
-  <div class="m-leg"><div class="field"><label>Distance to here, if you know it better <span class="hint">km</span></label><input type="text" class="m-km" inputmode="decimal" maxlength="8"></div>
-  <div class="field"><label>Your own track to here <span class="hint">GPX file</span></label><input type="file" class="m-gpx" accept=".gpx"></div></div>
-  <div class="field"><label>Photo shown on arrival <span class="hint">Stays on this device</span></label><input type="file" class="m-photo" accept="image/*"></div><button type="button" class="btn m-photo-x" hidden>Remove photo</button></div></li></template>
-<template id="tpl-leg"><li class="leg"><label class="sr"></label><select></select><span class="leg-km"></span><p class="leg-note"></p></li></template>
+  <span class="st-btns"><button type="button" class="ib sm st-up" aria-label="Move this stop up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" class="ib sm st-down" aria-label="Move this stop down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="ib sm st-del" aria-label="Remove this stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
+  <div class="st-more scene" hidden><div class="field"><label>Name on the map</label><input type="text" class="m-name" aria-label="Name on the map" maxlength="60"></div>
+  <div class="m-leg"><div class="field"><label>Distance to here, if you know it better <span class="hint">km</span></label><input type="text" class="m-km" aria-label="Distance to here" inputmode="decimal" maxlength="8"></div>
+  <div class="field"><label>Your own track to here <span class="hint">GPX file</span></label><input type="file" class="m-gpx" aria-label="GPX file for this part" accept=".gpx"></div></div>
+  <div class="field"><label>Photo shown on arrival <span class="hint">Stays on this device</span></label><input type="file" class="m-photo" aria-label="Photo shown on arrival" accept="image/*"></div><button type="button" class="btn m-photo-x" hidden>Remove photo</button></div></li></template>
+<template id="tpl-leg"><li class="leg"><label class="sr"></label><select aria-label="How you travel on this part"></select><span class="leg-km"></span><p class="leg-note"></p></li></template>
 <template id="tpl-trip"><li class="st-row"><div class="st-main"><b></b><small class="muted"></small></div><div class="row st-act"><button type="button" class="btn a-open">Open</button><button type="button" class="btn a-copy">Copy</button><button type="button" class="btn danger a-del">Delete</button></div></li></template>
 <template id="tpl-sample"><button type="button"><b></b><small></small></button></template>
 <footer><a href="/">Kalpa Labs</a><a href="/map-story/">Map Story</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><a href="/cookies">Cookies and storage</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>Map pictures: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Roads, railways and places: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation (ODbL). Sea depth: ETOPO1, NOAA. Flags: flag-icons (MIT). Music: Inspiration, City Sunshine (Kevin MacLeod) and Adventure (Rafael Krux) from FreePD (CC0). Trip sounds: The Designer's Choice, Nicholas A. Judy, and OpenGameArt (CC0).<br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>

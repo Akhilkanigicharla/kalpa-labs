@@ -23,7 +23,7 @@ async function ownSound(t) {
 // The finished sound for a film plan, as [left, right] at 48,000 a second, or null when the trip is silent.
 export async function soundFor(plan, t = trip()) {
   const own = t.track === "own"; if ((t.track === "none" || !t.musicVol || (own && !t.own)) && !(t.chimes && t.tripVol)) return null;
-  const segs = plan.segs.map((s) => [s.kind, s.mode || "", s.t0, s.t1]), key = JSON.stringify([segs, t.track, own && t.own && t.own.id, own && t.from, t.musicVol, t.tripVol, t.fadeIn, t.fadeOut, t.chimes]);
+  const segs = plan.segs.map((s) => [s.kind, s.mode || "", s.t0, s.t1]), key = JSON.stringify([segs, t.track, own && t.own && t.own.id, own && t.from, t.musicVol, t.tripVol, t.softStart, t.softEnd, t.chimes]);
   if (made.key === key) return made.pcm;
   const mine = own ? await ownSound(t) : null; await Promise.all(needs(plan, t).map(fetchSound));
   const pcm = mix(plan, t, bank, mine); made = { key, pcm }; return pcm;
@@ -49,9 +49,9 @@ export function fillSound() {
   text($("o-from-t"), clock(t.from)); const left = t.own ? t.own.seconds - t.from : 0, need = app.plan ? app.plan.total : 0;
   text($("o-fit"), !t.own || !need ? "" : left >= need ? `The video uses ${clock(t.from)} to ${clock(t.from + need)}.` : `The audio is shorter than the ${clock(need)} video, so it repeats.`);
   for (const [id, k] of [["v-music", "musicVol"], ["v-trip", "tripVol"]]) { if (document.activeElement !== $(id)) $(id).value = t[k]; text($(`${id}-t`), `${t[k]}%`); }
-  $("c-fadeIn").checked = t.fadeIn; $("c-fadeOut").checked = t.fadeOut; show($("v-trip-box"), t.chimes);
+  $("c-softStart").checked = t.softStart; $("c-softEnd").checked = t.softEnd; show($("v-trip-box"), t.chimes);
   if (own && t.own && !f) ownSound(t).then(fillSound, (e) => { if (e instanceof AudioProblem) { text($("o-msg"), e.message); } });
-  wave(f, t.from, need); const now = JSON.stringify([t.track, t.own && t.own.id, t.from, t.musicVol, t.tripVol, t.fadeIn, t.fadeOut, t.chimes]); if (heard && heard !== now && node) startSound(); heard = now;
+  wave(f, t.from, need); const now = JSON.stringify([t.track, t.own && t.own.id, t.from, t.musicVol, t.tripVol, t.softStart, t.softEnd, t.chimes]); if (heard && heard !== now && node) startSound(); heard = now;
 }
 function wave(f, from, need) {
   const c = $("o-wave"); show(c, !!f); if (!f) return; const w = c.clientWidth || 300, k = Math.min(2, devicePixelRatio || 1), h = 56; c.width = w * k; c.height = h * k; const x = c.getContext("2d"), css = getComputedStyle(c), n = Math.floor(w / 4); if (!f.bars || f.bars.length !== n) f.bars = shape(f.sound, n);
@@ -70,6 +70,6 @@ export function bindSound({ play }) {
   on($("o-from"), "input", (e) => edit((t) => ({ ...t, from: +e.target.value }), "o-from"));
   on($("o-x"), "click", () => { edit((t) => ({ ...t, own: undefined, from: 0 })); text($("o-msg"), ""); toast("Audio removed."); $("o-file").focus(); });
   on($("v-music"), "input", (e) => edit((t) => ({ ...t, musicVol: +e.target.value }), "v-music")); on($("v-trip"), "input", (e) => edit((t) => ({ ...t, tripVol: +e.target.value }), "v-trip"));
-  for (const k of ["fadeIn", "fadeOut"]) on($(`c-${k}`), "change", (e) => edit((t) => ({ ...t, [k]: e.target.checked })));
+  for (const k of ["softStart", "softEnd"]) on($(`c-${k}`), "change", (e) => edit((t) => ({ ...t, [k]: e.target.checked })));
   on($("s-play"), "click", () => { if (app.playing && soundTime() !== null) play(false); else { play(false); app.t = 0; play(true); } });
 }

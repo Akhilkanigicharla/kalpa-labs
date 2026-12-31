@@ -1,0 +1,10 @@
+// node ex.mjs <9:16|16:9> <1080|720> <out> : real export from the maker
+import fs from 'fs'; import {launch,context,ready,pro,newTrip,addAll} from './lib.mjs'; const [,,asp,q,out]=process.argv, T=Date.now(),lap=s=>console.log(((Date.now()-T)/1000).toFixed(0),s);
+const b=await launch(),c=await context(b,{viewport:{width:1100,height:800}}),p=await c.newPage(); p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://localhost:8123/map-story/trip/'); await ready(p); if(q!=='720')lap(await pro(p)); await newTrip(p); await addAll(p);
+lap(await p.evaluate(()=>[...document.querySelectorAll('.st-name,.leg-km,.leg-note,#t-total')].map(e=>e.textContent).join(' ')));
+const pick=(n,v)=>p.evaluate(([n,v])=>{const e=[...document.getElementsByName(n)].find(x=>x.value===v);if(e)e.click();return !!e},[n,v]);
+await p.evaluate(()=>document.getElementById('tab-look').click()); lap(await pick('g-aspect',asp)); await p.evaluate(()=>document.getElementById('tab-words').click()); await p.fill('#w-title','London to Corsica'); await p.fill('#w-subtitle','6 places by plane, train, car and boat'); await p.waitForTimeout(500);
+await p.evaluate(()=>document.getElementById('ms-export-open').click()); await p.waitForTimeout(900); lap(await p.evaluate(q=>{const e=[...document.querySelectorAll('#x-q input')].find(x=>x.value.includes(q));e.click();return e.value+' '+document.getElementById('x-plan').textContent},q)); await p.waitForTimeout(400); await p.evaluate(()=>document.getElementById('x-go').click());
+for(let i=0;i<700;i++){await p.waitForTimeout(3000);const s=await p.evaluate(()=>['done','fail'].map(k=>{const e=document.getElementById('x-'+k);return e.hidden?'':k+': '+e.innerText.replace(/\s+/g,' ').slice(0,140)}).join(''));if(i%10==0)lap(await p.textContent('#x-pct'));if(s){lap(s);break}}
+const u=await p.evaluate(async()=>{const a=new Uint8Array(await (await fetch(document.getElementById('x-dl').href)).arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)});fs.writeFileSync(out,Buffer.from(u,'base64'));await b.close();

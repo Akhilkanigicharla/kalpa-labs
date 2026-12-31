@@ -55,7 +55,7 @@ export function mix(plan, opts, bank, own = null) {
     const len = music[0].length / RATE, pieces = t.file ? builtInPieces(len, t.end, total) : ownPieces(len, opts.from || 0, total), even = t.file ? 1 : Math.max(0.2, Math.min(5, MUSIC_RMS / (rms(music, pieces[0].from, pieces[0].dur) || MUSIC_RMS)));
     const gain = even * (opts.musicVol / 80) ** 2, bed = [new Float32Array(out[0].length), new Float32Array(out[0].length)];
     pieces.forEach((p, i) => lay(bed, music, { ...p, gain, fi: i ? JOIN : 0.02, fo: i < pieces.length - 1 ? JOIN : 0.05 }));
-    lay(out, bed, { dur: total, fi: opts.fadeIn ? 1.2 : 0.05, fo: opts.fadeOut ? 2 : 0.08 });
+    lay(out, bed, { dur: total, fi: opts.softStart ? 1.2 : 0.05, fo: opts.softEnd ? 2 : 0.08 });
   }
   if (opts.chimes && opts.tripVol > 0) {
     const g = 0.36 * (opts.tripVol / 60) ** 2 * (music && opts.musicVol > 0 ? 1 : 2);

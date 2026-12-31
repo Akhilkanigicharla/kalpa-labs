@@ -9,7 +9,7 @@ const pick = (v, list, d) => (list.includes(v) ? v : d);
 let seq = 0;
 export const newId = () => `s${Date.now().toString(36)}${(seq++).toString(36)}`;
 
-export const blank = () => ({ v: 1, title: "", subtitle: "", endTitle: "", aspect: "9:16", pace: "normal", look: "natural", line: "electric", unit: "km", counter: "total", flags: true, intro: true, recap: true, track: "upbeat", musicVol: 80, tripVol: 60, from: 0, fadeIn: false, fadeOut: true, chimes: true, stops: [] });
+export const blank = () => ({ v: 1, title: "", subtitle: "", endTitle: "", aspect: "9:16", pace: "normal", look: "natural", line: "electric", unit: "km", counter: "total", flags: true, intro: true, recap: true, track: "upbeat", musicVol: 80, tripVol: 60, from: 0, softStart: false, softEnd: true, chimes: true, stops: [] });
 
 // stop: {id, name, lng, lat, cc, by (vehicle that brings you here), jump (a new trip starts here), km (typed distance), photo, color}
 export function cleanStop(s) {
@@ -24,9 +24,9 @@ export function cleanStop(s) {
 }
 export function clean(t) {
   const b = blank(), o = t && typeof t === "object" ? t : {};
-  const out = { ...b, title: str(o.title, 60), subtitle: str(o.subtitle, 80), endTitle: str(o.endTitle, 60), aspect: pick(o.aspect, Object.keys(ASPECTS), b.aspect), pace: pick(o.pace, ["calm", "normal", "quick"], b.pace), look: pick(o.look, ["natural", "vivid", "dusk", "night", "paper"], b.look), line: pick(o.line, ["electric", "sunrise", "lagoon", "rose", "flame", "white"], b.line), unit: pick(o.unit, ["km", "mi"], b.unit), counter: pick(o.counter, ["total", "leg"], b.counter), track: pick(o.track, ["upbeat", "relaxed", "cinematic", "own", "none"], b.track), musicVol: num(o.musicVol, 0, 100) ?? b.musicVol, tripVol: num(o.tripVol, 0, 100) ?? b.tripVol, from: num(o.from, 0, 3600) ?? 0, fadeIn: o.fadeIn === true };
+  const out = { ...b, title: str(o.title, 60), subtitle: str(o.subtitle, 80), endTitle: str(o.endTitle, 60), aspect: pick(o.aspect, Object.keys(ASPECTS), b.aspect), pace: pick(o.pace, ["calm", "normal", "quick"], b.pace), look: pick(o.look, ["natural", "vivid", "dusk", "night", "paper"], b.look), line: pick(o.line, ["electric", "sunrise", "lagoon", "rose", "flame", "white"], b.line), unit: pick(o.unit, ["km", "mi"], b.unit), counter: pick(o.counter, ["total", "leg"], b.counter), track: pick(o.track, ["upbeat", "relaxed", "cinematic", "own", "none"], b.track), musicVol: num(o.musicVol, 0, 100) ?? b.musicVol, tripVol: num(o.tripVol, 0, 100) ?? b.tripVol, from: num(o.from, 0, 3600) ?? 0, softStart: o.softStart === true };
   const a = o.own; if (a && /^a[\w-]{1,40}$/.test(a.id || "") && num(a.seconds, 0.5, 3600) !== null) { out.own = { id: a.id, name: str(a.name, 80) || "Your audio", seconds: +a.seconds }; out.from = Math.min(out.from, Math.max(0, out.own.seconds - 1)); }
-  for (const k of ["flags", "intro", "recap", "chimes", "fadeOut"]) out[k] = o[k] !== false;
+  for (const k of ["flags", "intro", "recap", "chimes", "softEnd"]) out[k] = o[k] !== false;
   out.stops = (Array.isArray(o.stops) ? o.stops : []).slice(0, MAX_STOPS).map(cleanStop).filter(Boolean);
   const ids = new Set(); for (const s of out.stops) { if (ids.has(s.id)) s.id = newId(); ids.add(s.id); }
   if (out.stops[0]) delete out.stops[0].jump;

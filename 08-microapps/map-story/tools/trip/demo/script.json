@@ -1,0 +1,67 @@
+[
+ {
+  "id": "result",
+  "title": "Your trip, as a video",
+  "say": "This trip video was made in a web browser. All it took was six place names."
+ },
+ {
+  "id": "start",
+  "title": "1. Type your places",
+  "say": "Here is how. Type where you start, then add each stop, all the way to the end. It knows over three million cities, towns and villages across the world."
+ },
+ {
+  "id": "route",
+  "title": "It finds the real way",
+  "say": "Map Story finds the real road or railway between your stops, or draws the flight or the boat trip, and counts the distance."
+ },
+ {
+  "id": "by",
+  "title": "2. Pick how you travel",
+  "say": "Choose how you travel on each part. Car, train, plane, boat, bus, bicycle, or on foot. There are eleven to pick from."
+ },
+ {
+  "id": "order",
+  "title": "Change anything",
+  "say": "Rename or move a stop, add a photo, follow your own G P S track, go back to the start, or paste your whole list at once."
+ },
+ {
+  "id": "look",
+  "title": "3. Choose the look",
+  "say": "Pick the shape for Reels, Shorts or YouTube. Then the map colours, the route line, the speed, the distance counter, and flags."
+ },
+ {
+  "id": "words",
+  "title": "4. Add words and sound",
+  "say": "Add a title and a closing map. Pick one of three music tracks, or use your own audio file. Choose where it starts, the volume, and the fades."
+ },
+ {
+  "id": "export",
+  "title": "5. Press Export",
+  "say": "Press Export. The video is made on your own device, and you download it as an MP4 file."
+ },
+ {
+  "id": "price",
+  "title": "What you get",
+  "say": "Free gives you seven twenty P, with a small Kalpa mark. Pro gives you ten eighty P and four K, with no mark, and you can use the videos in paid work. It is five dollars for thirty days, or nineteen dollars once."
+ },
+ {
+  "id": "pay",
+  "title": "After you pay",
+  "say": "After you pay, three things happen. One. The receipt comes to you by email, and your payment I D shows on the page. Save it."
+ },
+ {
+  "id": "back",
+  "title": "After you pay",
+  "say": "Two. Go back to the maker. Pro is already on, and ten eighty P is unlocked."
+ },
+ {
+  "id": "restore",
+  "title": "After you pay",
+  "say": "Three. On another phone or computer, open Restore Pro and enter the same payment I D. If you need help, write to the support email on the page."
+ },
+ {
+  "id": "end",
+  "title": "Map Story",
+  "say": "Map Story. Type your trip, and get the video."
+ }
+]

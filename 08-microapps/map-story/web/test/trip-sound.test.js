@@ -24,7 +24,7 @@ test("the mix is the film's length, never clips and is never silent in the middl
   let top = 0; for (const v of m[0]) top = Math.max(top, Math.abs(v)); assert.ok(top <= 0.8 + 1e-6 && top > 0.5); for (let s = 1; s < 27; s++) assert.ok(rms(m, s, 1) > 0.05, `second ${s}`);
 });
 test("a quiet own file is brought up, fades work, and volume 0 means silence", () => {
-  const o = opts({ track: "own", chimes: false, fadeIn: true }), m = mix(plan(20), o, {}, tone(60, 0.03)); assert.ok(rms(m, 5, 5) > 0.08); assert.ok(rms(m, 0, 0.1) < rms(m, 5, 5) / 4); assert.ok(rms(m, 19.9, 0.1) < rms(m, 5, 5) / 4);
+  const o = opts({ track: "own", chimes: false, softStart: true }), m = mix(plan(20), o, {}, tone(60, 0.03)); assert.ok(rms(m, 5, 5) > 0.08); assert.ok(rms(m, 0, 0.1) < rms(m, 5, 5) / 4); assert.ok(rms(m, 19.9, 0.1) < rms(m, 5, 5) / 4);
   const q = mix(plan(20), { ...o, musicVol: 0 }, {}, tone(60)); assert.equal(rms(q), 0); assert.deepEqual(needs(plan(20), { ...o, track: "none" }), []); assert.deepEqual(needs(plan(20), opts({})), ["upbeat", "s-train", "s-arrive"]);
 });
 test("the limiter leaves quiet sound alone and holds a sudden peak", () => { const a = tone(1, 0.2), b = [a[0].slice(), a[1].slice()]; limit(a); assert.deepEqual(a[0][5000], b[0][5000]); b[0][24000] = 3; limit(b); assert.ok(Math.abs(b[0][24000]) <= 0.8 + 1e-6); near(b[0][47000], a[0][47000], 0.02); });

@@ -895,9 +895,9 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-31T00:24:44Z",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "openai/gpt-oss-120b",
+  "updated": "2026-12-31T00:55:45Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
   "role": "fin-fpa",
   "scores": {
    "accuracy": 2,
@@ -905,9 +905,12 @@
    "complete": 2,
    "rules": 2
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Mark the Razorpay KYC fee and the “₹0 monthly cost” as **UNVERIFIED** (they are not confirmed in the repo files).\n- Add a brief note on the one‑time Razorpay KYC fee (if it applies) and how it affects the break‑even calculation.\n- Clarify that the break‑even is 0 only if there are truly no recurring or one‑time costs; otherwise state the required sales to cover the KYC fee.\n- Remove the “Money received: ₹0” line – it adds no value and isn’t a required part of the unit‑economics table.\n- Ensure each product’s net amount is tied to a source (e.g., cite the ON SALE TODAY section for Map/Chart Skills and the Razorpay fee source for the net calculations).",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
   "draft_prev": "Per product:\n- Exam Kit (Single): ₹194.30\n- Exam Kit (Bundle): ₹487.22\n- Exam Kit (Institute): ₹96.66\n- Map/Chart Skills (Single/Bundle): ₹291.94 / ₹487.22\n- Made-for-you Video: ₹487.22\n\nMonthly costs: ₹0 (free tier)\n\nMaths:\n- 199 × 0.0236 = 4.70\n- 199 - 4.70 = 194.30\n- 499 × 0.0236 = 11.78\n- 499 - 11.78 = 487.22\n- 99 × 0.0236 = 2.34\n- 99 - 2.34 = 96.66\n- 299 × 0.0236 = 7.06\n- 299 - 7.06 = 291.94\n- 0 / 194.30 = 0\n\nBreak-even:\n- 0 sales per month\n\nMoney received: ₹0\n\nVerdict: RECOMMEND focus on bundles to maximize net per sale\n\nMissing data:\n- Monthly recurring costs (domain/hosting)\n- `received.csv` content\n- Razorpay KYC fee (one-time, unverified)\n\nSources:\n- `03-kits/docs/go-to-market-2026-12-04.md`\n- `COMPANY FACTS`",
-  "best_rank": 8
+  "best_rank": 8,
+  "lint_last": [
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'"
+  ]
  }
 ]

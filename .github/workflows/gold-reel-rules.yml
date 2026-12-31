@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-reel-rules]
-    paths: ["07-trading/research/reels_dec31.py"]
+    paths: ["07-trading/research/reels_dec31.py", "07-trading/research/reels_dec31b.py"]
 permissions: { contents: read }
 concurrency: { group: gold-reel-rules, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }
@@ -44,5 +44,6 @@ jobs:
           print(open("/tmp/gvz.csv").read()[:60])
           PY
       - run: python3 -u research/reels_dec31.py /tmp/gold/m1.parquet /tmp/silver /tmp/gvz.csv /tmp/out
+      - run: python3 -u research/reels_dec31b.py /tmp/gold/m1.parquet /tmp/gvz.csv /tmp/out
       - uses: actions/upload-artifact@v4
         with: { name: gold-reel-rules, path: /tmp/out, retention-days: 30 }

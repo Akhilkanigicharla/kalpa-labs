@@ -67,7 +67,7 @@ class Stop(unittest.TestCase):
         writes = dict(self.run_main([])[1])
         self.assertIn("started_for", writes[C.open_work.STATE])
         self.assertTrue([n for n in writes if n.startswith("bridge/msg-")])           # the day's R&D ask went out in the same run
-        self.assertEqual(self.run_main([], control=True)[1], [])                       # paused: nothing is written at all
+        self.assertEqual(list(dict(self.run_main([], control=True)[1])), [C.open_work.STATE])   # paused: only that Akhil was told
 
 
 if __name__ == "__main__":

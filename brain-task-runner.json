@@ -1,0 +1,11 @@
+{
+ "id": "brain-task-runner",
+ "title": "Brain: job runner on the server for /task jobs whose words stay private",
+ "next": [
+  "On the brain's server, read private_jobs from the brain state, do small ones with the free models or the new server's own model, keep the result private and tell Sir on Telegram; nothing goes to GitHub"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:04:00+00:00",
+ "at": "2026-12-31T09:04:00+00:00"
+}

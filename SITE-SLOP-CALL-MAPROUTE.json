@@ -1,0 +1,12 @@
+{
+ "id": "SITE-SLOP-CALL-MAPROUTE",
+ "title": "Site slopcheck red on main: /call/ and /map-story/route/",
+ "next": [
+  "Kalpa quality 'slopcheck' fails on main since 28 Dec with 6 hits: /call/ (border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font) and /map-story/route/ (nested-cards, overused-font). Fix those two pages by modifying only (keep approved content), then re-run slopcheck."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-31T09:28:24+00:00",
+ "world": "hq",
+ "at": "2026-12-31T09:28:24+00:00"
+}

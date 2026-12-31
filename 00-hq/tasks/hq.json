@@ -3456,32 +3456,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-sale-gaps",
-  "world": "hq",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "What stops a stranger paying today, product by product",
-  "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft lacks verification from the actual files, repeats unverified reasons, and omits the required ranking by fewest steps left.",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:21+00:00",
-  "updated": "2026-12-31T00:51:39Z",
-  "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 4,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-first-sale-gaps.md",
-  "editor_fix": 1,
-  "reviewed": "2026-12-31T00:59:14Z",
-  "review_note": "free editor (openai/gpt-oss-20b): The draft refuses to answer and does not provide the required product‑by‑product analysis.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-rnd-revenue-modeller",
   "world": "hq",
   "priority": "P1",
@@ -3655,5 +3629,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:28+00:00"
+ },
+ {
+  "id": "OW-first-sale-gaps",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "What stops a stranger paying today, product by product",
+  "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
+  "status": "todo",
+  "created": "2026-12-31T02:47:30+00:00"
  }
 ]

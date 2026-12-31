@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2026-12-31
 
-Read 5 papers, 3 books, 2 Hugging Face pages; 17 new rules from them, 1517 rules tested in all, 1 reached the unseen years, 0 passed.
+Read 10 papers, 6 books, 4 Hugging Face pages; 17 new rules from them, 3017 rules tested in all, 1 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 24157 rules, 1 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 25657 rules, 1 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -18,6 +18,16 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [reminiscences of a stock operator (1923), 63% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 2 rules, 2 new
 - [MOHDMUBASHIR/qwen2.5-1.5b-trading-agent-lora](https://huggingface.co/MOHDMUBASHIR/qwen2.5-1.5b-trading-agent-lora) (Hugging Face page, apache-2.0, its page): 3 rules, 3 new
 - [BrutalzJo/Gemma-4-e2b-trading](https://huggingface.co/BrutalzJo/Gemma-4-e2b-trading) (Hugging Face page, mit, its page): 0 rules, 0 new
+- [Enhanced Momentum with Momentum Transformers](https://arxiv.org/abs/2412.12516) (paper, arXiv, read only, summary only): 0 rules, 0 new
+- [DeepUnifiedMom: Unified Time-series Momentum Portfolio Construction via Multi-Task Learning with Multi-Gate Mixture of Experts](https://arxiv.org/abs/2406.08742) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Is Dogecoin a Viable Investment? Insights from Network and Bubble Effects](https://arxiv.org/abs/2210.09884) (paper, arXiv, read only, summary only): 0 rules, 0 new
+- [Determining Optimal Stop-Loss Thresholds via Bayesian Analysis of Drawdown Distributions](https://arxiv.org/abs/1609.00869) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [How brokers can optimally plot against traders](https://arxiv.org/abs/1605.04949) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 65% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 68% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 70% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [THULab/xauusd 1m](https://huggingface.co/datasets/THULab/xauusd_1m) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
+- [tekkick/xauusd-session-breakout](https://huggingface.co/datasets/tekkick/xauusd-session-breakout) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
 
 ## Tested from what was read
 
@@ -66,9 +76,9 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Demo trades (real demo record)
 
-18 closed trades since 2026-12-22: 4 winners, 14 losers, net -8.70R. Few trades: a hint, not a proof.
+19 closed trades since 2026-12-22: 5 winners, 14 losers, net -8.20R. Few trades: a hint, not a proof.
 
 - Lost most: sell, -8.85R in 15 trades, 13 losers
 - Lost most: with the 4-hour trend, -8.85R in 15 trades, 13 losers
-- Lost most: calm market, -8.70R in 18 trades, 14 losers
+- Lost most: calm market, -8.20R in 19 trades, 14 losers
 - Lost most: setup Pullback M5, -6.81R in 9 trades, 8 losers

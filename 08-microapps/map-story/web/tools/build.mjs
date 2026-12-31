@@ -1,5 +1,6 @@
 // Builds Map Story Studio into the company site folder (00-hq/site/map-story/), which is what Netlify serves:
 //   studio.js            src/main.js bundled and minified by esbuild (no source map: anti-clone row 5 / eng 121, 144)
+//   trip/trip.js         src/trip/main.js, the trip video maker (three.js inside)
 //   data/world-v1.json   the skill's Natural Earth map, trimmed for the web (places >= 50,000 people or capitals; lake boxes)
 //   fonts/NotoSerif-Bold.ttf  serif for cards and stamps (SIL OFL 1.1, from the skill's assets)
 // node tools/build.mjs           write the files
@@ -35,5 +36,11 @@ const res = await build({
   banner: { js: "/* Kalpa Map Story Studio. (c) 2026 Kalpa Labs. Bundles mp4-muxer (MIT, Vanilagy). */" },
 });
 emit(OUT + "studio.js", res.outputFiles[0].contents);
+const trip = await build({
+  entryPoints: [here("../src/trip/main.js")], bundle: true, format: "iife", target: ["es2022"], minify: true, write: false,
+  sourcemap: false, legalComments: "inline", charset: "utf8", logLevel: "warning",
+  banner: { js: "/* Kalpa Map Story trip video maker. (c) 2026 Kalpa Labs. Bundles three.js (MIT) and mp4-muxer (MIT, Vanilagy). */" },
+});
+emit(OUT + "trip/trip.js", trip.outputFiles[0].contents);
 if (check && stale.length) { console.error("STALE build output (run npm run build in 08-microapps/map-story/web):\n" + stale.join("\n")); process.exit(1); }
 console.log(check ? "map-story build: up to date" : "map-story build: written");

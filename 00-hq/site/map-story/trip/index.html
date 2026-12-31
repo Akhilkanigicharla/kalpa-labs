@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip video maker: your route on a satellite map · Kalpa</title>
+<meta name="description" content="Type a start, an end and your stops. Get a satellite map video with a car, train or plane driving your real route and counting the distance. Free 720p.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF8">
+<meta name="trip-data" content="/map-story/trip/data">
+<meta name="trip-sat" content="/map-story/trip/sat">
+<meta name="trip-zoom" content="10">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/map-story/trip/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalpa Labs">
+<meta property="og:title" content="Trip video maker: your route on a satellite map">
+<meta property="og:description" content="Type your stops, pick a car, train or plane, and export a map video of your trip for Reels, Shorts or YouTube.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/map-story/trip/">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/map-story/media/trip-og.jpg">
+<meta property="og:image:alt" content="A satellite map of South India with a route from Hyderabad to Dhanushkodi and a small train on it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/map-story/tokens.css">
+<link rel="stylesheet" href="/map-story/ms.css">
+<link rel="stylesheet" href="/tap.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Kalpa Map Story: trip video maker","url":"https://kalpalabs.dpdns.org/map-story/trip/","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","browserRequirements":"Chrome, Edge, Safari 17+ or Firefox with 3D graphics on","description":"Turns a list of places into a satellite map video: a vehicle follows the real road or railway between them while the distance counts up. Exports MP4 on your own device.","image":"https://kalpalabs.dpdns.org/map-story/media/trip-og.jpg","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free: every feature, 720p MP4 with a small Kalpa mark"},"publisher":{"@type":"Organization","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/"}},
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the route follow real roads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cars, buses and bikes follow roads and trains follow railways from OpenStreetMap. Planes and boats fly or sail a curve. If no road joins two stops, the line is drawn plain and the maker tells you."}},{"@type":"Question","name":"Are my trips or photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Trips and photos stay in your own browser and the video is made on your own device. The page only downloads map files."}}]}]}</script>
+<link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/map-story/studio.css"><link rel="stylesheet" href="/map-story/trip/trip.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
+<body data-page="studio">
+<a class="skip" href="#ms-editor">Skip to the stops</a>
+<header class="top"><div class="top-in studio-top">
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-word">Kalpa Labs</span></a>
+  <div class="bar" role="toolbar" aria-label="Trip">
+    <button type="button" class="ib" id="ms-list-open" aria-label="My trips" title="My trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <button type="button" class="ib" id="ms-undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button type="button" class="ib" id="ms-redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <span class="chip save" id="ms-save" role="status" aria-live="polite" data-state="idle">Not saved yet</span>
+    <button type="button" class="chip tier" id="ms-tier" aria-haspopup="dialog">Free</button>
+    <button type="button" class="btn primary" id="ms-export-open" disabled>Export</button>
+  </div>
+</div></header>
+
+<main id="main">
+<section class="studio" id="studio" aria-labelledby="ms-h1">
+  <div class="studio-head">
+    <h1 id="ms-h1">Trip video maker <span>your route, drawn on a satellite map</span></h1>
+    <p class="lead">Type where you started, where you ended and the stops between. The video makes itself.</p>
+  </div>
+  <noscript><p class="note">The maker needs JavaScript.</p></noscript>
+  <div class="studio-grid">
+    <div class="pane-preview">
+      <div class="stage trip-stage" id="ms-stage" data-aspect="9:16" aria-busy="true">
+        <canvas id="ms-canvas" width="360" height="640" role="img" aria-label="Video preview, loading"></canvas>
+        <div class="stage-skel" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="t-empty" id="t-empty" hidden><p><b>Your map appears here</b></p><p>Add a start and an end to see the first trip.</p></div>
+        <p class="t-loading" id="t-loading" hidden>Loading map pictures…</p>
+        <div class="stage-error" id="ms-error" role="alert" hidden><p id="ms-error-text">The road map did not load. Check your connection.</p><button type="button" class="btn primary" id="ms-retry">Try again</button></div>
+      </div>
+      <div class="transport" role="group" aria-label="Playback">
+        <button type="button" class="ib play" id="ms-play" aria-label="Play" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg></button>
+        <label class="sr" for="ms-scrub">Position in the video</label>
+        <input type="range" id="ms-scrub" min="0" max="10" step="0.05" value="0" disabled>
+        <output id="ms-time" for="ms-scrub" aria-live="off">0:00 / 0:00</output>
+        <button type="button" class="ib" id="ms-loop" aria-label="Loop" aria-pressed="true" title="Loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+      </div>
+    </div>
+    <div class="pane-edit" id="ms-editor" tabindex="-1">
+      <div class="tabs" role="tablist" aria-label="Editor">
+        <button type="button" role="tab" id="tab-route" aria-controls="panel-route" aria-selected="true">Route</button>
+        <button type="button" role="tab" id="tab-look" aria-controls="panel-look" aria-selected="false" tabindex="-1">Look</button>
+        <button type="button" role="tab" id="tab-words" aria-controls="panel-words" aria-selected="false" tabindex="-1">Words and sound</button>
+      </div>
+      <div role="tabpanel" id="panel-route" aria-labelledby="tab-route">
+        <ol class="stops" id="t-stops" aria-label="Stops in order"></ol>
+        <div class="find" data-local-only>
+          <label for="t-find" id="t-find-l">Where does the trip start?</label>
+          <div class="find-box"><input type="text" id="t-find" maxlength="80" aria-describedby="t-find-msg"><ul class="find-list" id="t-list" aria-label="Places found" hidden></ul></div>
+          <p class="live-status" id="t-find-msg" role="status" aria-live="polite"></p>
+        </div>
+        <div id="t-first"><p class="small muted">Have a list already? <button type="button" class="link" id="t-paste-open">Paste all places at once</button></p></div>
+        <div id="t-after" hidden>
+          <div class="row t-acts"><button type="button" class="btn" id="t-home"><span id="t-home-l">Back to the start</span></button><button type="button" class="btn" id="t-trip">Another trip from home</button><button type="button" class="btn" id="t-paste-open2">Paste a list</button></div>
+          <p class="t-total" id="t-total" role="status" aria-live="polite"></p>
+        </div>
+        <h2 class="h3">Start from a ready trip</h2>
+        <div class="tpl" id="t-samples"></div>
+      </div>
+      <div role="tabpanel" id="panel-look" aria-labelledby="tab-look" class="scene" hidden>
+        <p class="label" id="l-aspect">Video shape</p><div class="seg" role="radiogroup" aria-labelledby="l-aspect" id="g-aspect"></div>
+        <p class="label" id="l-look">Map colours</p><div class="seg" role="radiogroup" aria-labelledby="l-look" id="g-look"></div>
+        <p class="label" id="l-line">Route line</p><div class="seg" role="radiogroup" aria-labelledby="l-line" id="g-line"></div>
+        <p class="label" id="l-pace">Speed</p><div class="seg" role="radiogroup" aria-labelledby="l-pace" id="g-pace"></div>
+        <p class="label" id="l-unit">Distance in</p><div class="seg" role="radiogroup" aria-labelledby="l-unit" id="g-unit"></div>
+        <p class="label" id="l-counter">The counter shows</p><div class="seg" role="radiogroup" aria-labelledby="l-counter" id="g-counter"></div>
+        <label class="check"><input type="checkbox" id="c-flags"> Show flag and country under each stop</label>
+      </div>
+      <div role="tabpanel" id="panel-words" aria-labelledby="tab-words" class="scene" data-local-only hidden>
+        <label class="check"><input type="checkbox" id="c-intro"> Opening title</label>
+        <label for="w-title">Title</label><input type="text" id="w-title" maxlength="60" placeholder="e.g. South India by road">
+        <label for="w-subtitle">Line under the title</label><input type="text" id="w-subtitle" maxlength="80" placeholder="e.g. 9 places in 12 days">
+        <label class="check"><input type="checkbox" id="c-recap"> Closing map with the total distance</label>
+        <label for="w-endTitle">Closing title <span class="hint">Leave empty to use the title</span></label><input type="text" id="w-endTitle" maxlength="60" placeholder="e.g. My 2026 trips">
+        <p class="label" id="l-track">Music</p><div class="seg" role="radiogroup" aria-labelledby="l-track" id="g-track"></div>
+        <div class="row"><button type="button" class="btn" id="s-play">Hear it</button></div>
+        <label class="check"><input type="checkbox" id="c-chimes"> Trip sounds (leaving and arriving)</label>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toasts" id="ms-toasts" aria-live="polite"></div>
+<dialog id="d-list" class="sheet" aria-labelledby="d-list-h"><form method="dialog" class="sheet-in">
+  <div class="sheet-top"><h2 id="d-list-h">My trips</h2><button class="ib" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <button type="button" class="btn primary" id="t-new">New trip</button>
+  <ul class="stories" id="t-list-items"></ul>
+  <p class="small muted">Trips are saved in this browser on this device.</p>
+</form></dialog>
+<dialog id="d-paste" class="sheet" aria-labelledby="d-paste-h"><form method="dialog" class="sheet-in" data-local-only>
+  <div class="sheet-top"><h2 id="d-paste-h">Paste your places</h2><button class="ib" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <label for="t-paste">One place on each line, or a long Google Maps directions link</label>
+  <textarea id="t-paste" rows="7" maxlength="8000" placeholder="Hyderabad&#10;Hampi&#10;Goa" aria-describedby="t-paste-msg"></textarea>
+  <p class="live-status" id="t-paste-msg" role="status" aria-live="polite"></p>
+  <div class="row"><button type="button" class="btn primary" id="t-paste-go">Build the route</button></div>
+  <p class="small muted">This replaces the stops you have now. You can undo it.</p>
+</form></dialog>
+<dialog id="d-export" class="sheet" aria-labelledby="d-export-h">
+  <form method="dialog" class="sheet-in">
+    <div class="sheet-top"><h2 id="d-export-h">Export video</h2><button class="ib" value="close" id="d-export-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="x-pick">
+      <p class="label" id="x-q-l">Quality</p>
+      <div class="seg col" role="radiogroup" aria-labelledby="x-q-l" id="x-q"></div>
+      <p class="note" id="x-plan">Checking what this device can make…</p>
+      <p class="fwarn" id="x-issues" hidden></p>
+      <div class="row"><button type="button" class="btn primary" id="x-go">Make the video</button></div>
+    </div>
+    <div id="x-run" hidden>
+      <p id="x-run-h"><b>Making your video…</b> Keep this tab open.</p>
+      <div class="bar-out" aria-hidden="true"><div class="bar-in" id="x-bar"></div></div>
+      <p class="small" id="x-pct" role="status" aria-live="polite">0%</p>
+      <div class="row"><button type="button" class="btn" id="x-cancel">Cancel</button></div>
+    </div>
+    <div id="x-done" hidden>
+      <p class="okmsg" id="x-done-h" role="status">Your video is ready.</p>
+      <p class="small muted" id="x-done-meta"></p>
+      <div class="row"><a class="btn primary" id="x-dl" href="#" download>Download</a><button type="button" class="btn" id="x-share" hidden>Share</button><button type="button" class="btn" id="x-again">Make another</button></div>
+      <p class="small muted" id="x-free-note" hidden>Made with the free plan: 720p with a small Kalpa mark. <button type="button" class="link" id="x-to-pro">See Pro</button></p>
+    </div>
+    <div id="x-fail" hidden>
+      <p class="err" id="x-fail-h" role="alert"></p>
+      <div class="row"><button type="button" class="btn primary" id="x-retry">Try again</button><button type="button" class="btn" id="x-lower" hidden>Try 720p</button></div>
+      <p class="small muted">Still stuck? Write to <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> with your browser and phone model.</p>
+    </div>
+  </form>
+</dialog>
+<dialog id="d-pro" class="sheet" aria-labelledby="d-pro-h">
+  <form method="dialog" class="sheet-in">
+    <div class="sheet-top"><h2 id="d-pro-h">Map Story Pro</h2><button class="ib" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p id="d-pro-state" class="note">You're on the free plan.</p>
+    <ul class="ticks"><li>Export 1080p and 4K (where your device can encode it)</li><li>No Kalpa mark on your videos</li><li>Works for map stories and trip videos</li><li>Use your videos in paid work, ads and client projects</li></ul>
+    <div class="plans">
+      <div class="card plan"><h3>Lifetime</h3><p class="price" data-price-in="₹999" data-price-intl="$19">₹999 · $19</p><p class="small muted">One payment. Adds the Map Story skill for Claude.</p>
+        <a class="btn primary" data-region-only="in" href="/apps/pay/mapstory-pro-in/">Get lifetime (India)</a>
+        <a class="btn primary" data-region-only="intl" data-hold-hide href="/apps/pay/mapstory-pro-intl/">Get lifetime</a></div>
+      <div class="card plan"><h3>30 days</h3><p class="price" data-price-in="₹249" data-price-intl="$5">₹249 · $5</p><p class="small muted">One payment, no renewal. For a single project.</p>
+        <a class="btn" data-region-only="in" href="/apps/pay/mapstory-pass-in/">Get 30 days (India)</a>
+        <a class="btn" data-region-only="intl" data-hold-hide href="/apps/pay/mapstory-pass-intl/">Get 30 days</a></div>
+    </div>
+    <p class="small muted" data-hold-show hidden>Buying from the EU or UK opens soon.</p>
+    <p class="small muted">UPI and cards in India through Razorpay; PayPal from other countries. The pay page shows the final price before you pay. <button type="button" data-region-switch class="link"></button></p>
+    <details id="d-pro-restore"><summary>Paid already? Restore Pro</summary>
+      <label for="d-pro-pid">Payment ID <span class="hint">From your receipt: starts with pay_, pp_ or dd_</span></label>
+      <input type="text" id="d-pro-pid" maxlength="44" autocapitalize="off" spellcheck="false" aria-describedby="d-pro-msg">
+      <div class="row"><button type="button" class="btn" id="d-pro-go">Restore</button></div>
+      <p id="d-pro-msg" aria-live="polite"></p>
+    </details>
+    <p class="small muted" id="d-pro-skill" hidden><a href="/map-story/download/">Download the Map Story skill for Claude</a></p>
+  </form>
+</dialog>
+<template id="tpl-stop"><li class="stop"><div class="stop-row"><button type="button" class="st-pick" aria-expanded="false"><span class="st-n"></span><span class="st-t"><b class="st-name"></b><small class="st-cc"></small></span></button>
+  <span class="st-btns"><button type="button" class="ib sm st-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" class="ib sm st-down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="ib sm st-del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
+  <div class="st-more scene" hidden><div class="field"><label>Name on the map</label><input type="text" class="m-name" maxlength="60"></div>
+  <div class="m-leg"><div class="field"><label>Distance to here, if you know it better <span class="hint">km</span></label><input type="text" class="m-km" inputmode="decimal" maxlength="8"></div>
+  <div class="field"><label>Your own track to here <span class="hint">GPX file</span></label><input type="file" class="m-gpx" accept=".gpx"></div></div>
+  <div class="field"><label>Photo shown on arrival <span class="hint">Stays on this device</span></label><input type="file" class="m-photo" accept="image/*"></div><button type="button" class="btn m-photo-x" hidden>Remove photo</button></div></li></template>
+<template id="tpl-leg"><li class="leg"><label class="sr"></label><select></select><span class="leg-km"></span><p class="leg-note"></p></li></template>
+<template id="tpl-trip"><li class="st-row"><div class="st-main"><b></b><small class="muted"></small></div><div class="row st-act"><button type="button" class="btn a-open">Open</button><button type="button" class="btn a-copy">Copy</button><button type="button" class="btn danger a-del">Delete</button></div></li></template>
+<template id="tpl-sample"><button type="button"><b></b><small></small></button></template>
+<footer><a href="/">Kalpa Labs</a><a href="/map-story/">Map Story</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><a href="/cookies">Cookies and storage</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>Map pictures: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Roads, railways and places: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation (ODbL). Sea depth: ETOPO1, NOAA. Flags: flag-icons (MIT).<br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
+<script src="/tap.js" defer></script>
+<script src="/region.js" defer></script>
+<script src="/map-story/trip/trip.js" defer></script>
+</body>
+</html>

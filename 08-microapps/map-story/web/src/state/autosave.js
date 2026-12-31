@@ -38,13 +38,13 @@ export function createAutosave(store, { delay = DELAY, onState = () => {}, timer
 // A project list entry, small enough to show in "My stories" without loading every story.
 export const summary = (rec) => ({ id: rec.id, title: rec.story.title, updated: rec.updated || 0, scenes: rec.story.scenes.length, aspect: rec.story.aspect });
 
-export function memoryStore() {
+export function memoryStore(line = summary, only = () => true) {
   const m = new Map();
   return {
     kind: "memory",
     async get(id) { const v = m.get(id); return v ? JSON.parse(v) : null; },
     async put(rec) { m.set(rec.id, JSON.stringify(rec)); },
     async del(id) { m.delete(id); },
-    async list() { return [...m.values()].map((v) => summary(JSON.parse(v))).sort((a, b) => b.updated - a.updated); },
+    async list() { return [...m.values()].map((v) => JSON.parse(v)).filter(only).map(line).sort((a, b) => b.updated - a.updated); },
   };
 }

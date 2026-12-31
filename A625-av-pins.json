@@ -1,0 +1,11 @@
+{
+ "id": "A625-av-pins",
+ "title": "Caption/voice tool tests should run by themselves",
+ "next": [
+  "In .github/workflows/av-tool-tests.yml install CPU-only torch (--index-url https://download.pytorch.org/whl/cpu) and a matching faster-whisper + huggingface_hub, and install httpx; drop the commit-back step and set permissions to read only (keep the artifact upload); make av_tool_test.py exit non-zero only if the cutting test fails. Goal: a real caption/voice result or the exact error, nothing written back."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T09:06:50+00:00",
+ "at": "2026-12-31T09:06:50+00:00"
+}

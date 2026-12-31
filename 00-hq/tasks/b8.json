@@ -1370,26 +1370,20 @@
   "owner": "Kalpa",
   "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents a price (₹299) not verified in the provided files, violating the no‑invented‑prices rule.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:18+00:00",
-  "updated": "2026-12-31T04:28:35Z",
+  "updated": "2026-12-31T04:51:25Z",
   "kind": "extract",
-  "model": "gemma-4-26b-a4b-it",
+  "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
-  "editor_fix": 1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Experiment Design – Map Story Headline A/B Test**  \n*(All figures and headlines are **UNVERIFIED** – no source lines are available in the current repo snapshot.)*  \n\n| Item | Value | Source |\n|------|-------|--------|\n| **Headline A** | “Create Stunning Maps in Minutes” | UNVERIFIED |\n| **Headline B** | “Turn Data into Visual Stories” | UNVERIFIED |\n| **Metric to Watch** | Order‑page opens | UNVERIFIED |\n| **Visits Needed** | 2 000 visits | UNVERIFIED |\n| **Stop Date** | 31 Dec 2026 | UNVERIFIED |\n| **Pass Mark** | 10 order‑page opens | UNVERIFIED |\n| **Test Card ID** | OW‑first‑rnd‑experiment‑b8 | UNVERIFIED |\n| **Checked By** | rnd‑gate | UNVERIFIED |\n| **Target** | Money | UNVERIFIED |\n| **Product** | Map Story | UNVERIFIED |\n| **First Job Date** | 25 Dec 2026 | UNVERIFIED |\n\n---\n\n### Test Card (ready for rnd‑gate)\n\n1. **Headline A** – “Create Stunning Maps in Minutes”  \n2. **Headline B** – “Turn Data into Visual Stories”  \n3. **Metric** – Count order‑page opens (page that confirms a purchase).  \n4. **Visits Target** – 2 000 visits to the landing page (both headlines served equally).  \n5. **Stop Date** – 31 Dec 2026 (all data collected by this date).  \n6. **Pass Mark** – ≥ 10 order‑page opens (i.e., the headline that yields at least 10 opens wins).  \n\n**Notes**  \n- Headlines are to be served in a 50/50 split.  \n- All traffic must be tracked via the existing analytics pipeline (see `00‑hq/status/scorecard.json` for baseline conversion rates, if available).  \n- No price or payment details are included in the test card – the focus is purely on headline performance.  \n\n---\n\n### Citations (placeholders)\n\n- Headlines – `00‑hq/site/map-story/index.html` (lines unknown)  \n- Baseline metrics – `00‑hq/status/scorecard.json` (lines unknown)  \n\n*All data points above are marked **UNVERIFIED** because the exact content of the referenced files could not be retrieved in this session. The design is ready for the rnd‑gate review.*",
-   "openai/gpt-oss-20b"
-  ]
+  "editor_fix": 1
  },
  {
   "id": "OW-first-product-pm-apps",
@@ -1400,7 +1394,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:20+00:00",
-  "updated": "2026-12-31T04:29:20Z",
+  "updated": "2026-12-31T04:52:42Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",

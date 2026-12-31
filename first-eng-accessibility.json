@@ -3,7 +3,7 @@
  "title": "Accessibility engineer (Engineering): Can a blind user make a QR code with our page?",
  "waits": "team",
  "world": "b8",
- "status": "open",
+ "status": "done",
  "next": [
   "Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.",
   "read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md",
@@ -11,13 +11,13 @@
   "checked by: eng-code-reviewer",
   "target: quality; product: Kalpa QR; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:28+00:00",
+ "touched": "2026-12-31T02:47:03+00:00",
  "role": "eng-accessibility",
  "read": [
   "08-microapps/qr/index.html",
   "00-hq/design/FORM-CHECKS.md"
  ],
- "proof": "each miss quotes the tag",
+ "proof": "file 00-hq/knowledge/OW-first-eng-accessibility.md (judges passed it)",
  "checker": "eng-code-reviewer",
  "rank": 43,
  "product": "Kalpa QR",

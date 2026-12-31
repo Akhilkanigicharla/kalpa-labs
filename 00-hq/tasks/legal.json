@@ -3177,7 +3177,7 @@
   "role": "legal-contracts",
   "checker": "legal-compliance",
   "proof": "each finding quotes the line it is about",
-  "updated": "2026-12-31T18:25:01Z",
+  "updated": "2026-12-31T18:59:46Z",
   "last_error": "no model answered"
  },
  {
@@ -3197,5 +3197,95 @@
   "role": "legal-privacy",
   "checker": "legal-compliance",
   "proof": "all five parts are there and every service named is in the files"
+ },
+ {
+  "id": "R-legal-claims-lifeboat-20270101",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
+  "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "04-extensions/store/listing.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "claims-lifeboat",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000
+ },
+ {
+  "id": "L-W-TLB-SYNC-KEEP-OLDER",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-TLB-SYNC-KEEP-OLDER (b4): Tab Lifeboat sync: keep the older edit as a copy instead of dropping i",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-TLB-SYNC-KEEP-OLDER.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "W-TLB-SYNC-KEEP-OLDER"
+ },
+ {
+  "id": "L-W-TLB-281-STORE",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-TLB-281-STORE (b4): Tab Lifeboat 2.8.1 to the Chrome store (waits on Sir's yes)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-TLB-281-STORE.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "W-TLB-281-STORE"
+ },
+ {
+  "id": "L-W-GATE-LAUNCH-LINES",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-GATE-LAUNCH-LINES (b4): Standard gate red on main: contact, privacy, terms and copyright lines",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-GATE-LAUNCH-LINES.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "W-GATE-LAUNCH-LINES"
+ },
+ {
+  "id": "L-CEO-b1-20261231-1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b1-20261231-1 (b1): BotBhai Salon Outreach Draft",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b1-20261231-1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "CEO-b1-20261231-1"
  }
 ]

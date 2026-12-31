@@ -32,10 +32,11 @@ def run(pg, base, scheme, shots, bad):
     def shot(sel, name):
         if not shots:
             return
-        el = pg.locator(sel)
-        el.evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
-        pg.wait_for_timeout(350)
-        el.screenshot(path=str(shots / f"{name}-{scheme}.png"))
+        # what a phone shows: the part just under the page's own top bar, one screen, bars and all
+        pg.locator(sel).evaluate("""el=>{el.scrollIntoView({block:'start',behavior:'instant'});
+            const h=document.querySelector('header');scrollBy(0,-((h?h.getBoundingClientRect().height:0)+12))}""")
+        pg.wait_for_timeout(450)
+        pg.screenshot(path=str(shots / f"{name}-{scheme}.png"))
 
     def text(sel):   # the page skips drawing sections that are off screen (content-visibility), so look at it first
         el = pg.locator(sel)
@@ -66,10 +67,11 @@ def run(pg, base, scheme, shots, bad):
     pg.fill("#lossWorth", "800")
     check(text("#lossMonth") == "₹17,333", "20 missed, 5 booked, ₹800 each should read ₹17,333 a month")
     check("₹4,000 a week" in text("#lossHow"), "the working is not shown")
-    shot("#cost", "2-sum-filled")
+    shot("#loss", "2-sum-filled")
     beside = text("#lossBeside")
     check("₹17,333" in beside and "will not win back every one" in beside, "the owner's number is not beside the prices")
     shot("#founding", "3-prices-beside-your-number")
+    shot("#lossBeside", "3b-prices-under-your-number")
 
     pg.fill("#lossBook", "25")
     check(pg.locator("#lossOut").is_hidden() and pg.locator("#loss-err").is_visible(), "more bookings than missed messages is accepted")
@@ -83,7 +85,7 @@ def run(pg, base, scheme, shots, bad):
         s.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
         s.click()
         check(pg.locator(f'p[data-lk="a{k[1]}"]').is_visible(), f"answer {k} does not open")
-    shot("#faq", "5-plain-answers")
+    shot('summary[data-lk="q6"]', "5-plain-answers")
 
     pg.locator('.lang button[data-lang="te"]').first.evaluate("el=>el.click()")
     pg.wait_for_timeout(400)
@@ -91,7 +93,8 @@ def run(pg, base, scheme, shots, bad):
     check("52 వారాలు" in text("#lossHow"), "the working stays in English under Telugu")
     check(text('summary[data-lk="q6"]').startswith("ఇది నా సిబ్బంది"), "the new answers stay in English under Telugu")
     shot("#cost", "6-sum-telugu")
-    shot("#faq", "7-plain-answers-telugu")
+    shot("#loss", "6b-sum-result-telugu")
+    shot('summary[data-lk="q6"]', "7-plain-answers-telugu")
     over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
     check(over <= 1, f"Telugu page runs {over}px past the screen edge")
     pg.locator('.lang button[data-lang="en"]').first.evaluate("el=>el.click()")
@@ -103,9 +106,6 @@ def run(pg, base, scheme, shots, bad):
     for sel in ("#lossMiss", "#lossBook", "#lossWorth", "#loss a.btn", 'summary[data-lk="q6"]', 'summary[data-lk="q7"]', 'summary[data-lk="q8"]'):
         tall(sel)
     check(pg.evaluate("document.querySelector('#cost').compareDocumentPosition(document.querySelector('#demo'))&4") == 4, "the sum is not before the demo")
-    if shots:   # the whole page as a phone shows it, the sum filled in
-        pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(300)
-        pg.screenshot(path=str(shots / f"0-whole-page-{scheme}.png"), full_page=True)
 
 
 def main():

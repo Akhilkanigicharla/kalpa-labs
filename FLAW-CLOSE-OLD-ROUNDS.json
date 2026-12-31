@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-CLOSE-OLD-ROUNDS",
+ "title": "Close marketing drafts whose round was replaced, and jobs with no file",
+ "next": [
+  "163 unread drafts have a stage ending in -old or -legalfail: a newer round replaced them. 34 jobs marked done name a file that does not exist or name none. In 00-hq/agents/closer.py: close replaced rounds as 'replaced' (not counted as work), and refuse to mark a job done when its output file is missing or under 200 bytes. Tests: one for each rule in test_closer.py."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T14:11:01+00:00",
+ "at": "2026-12-31T14:11:01+00:00"
+}

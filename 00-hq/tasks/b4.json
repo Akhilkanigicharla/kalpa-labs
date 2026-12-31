@@ -1484,5 +1484,23 @@
   "reviewed": "2026-12-31T01:32:38Z",
   "review_note": "free editor (qwen/qwen3.8-27b): The draft includes a row for CSP that is not present in the engineering check file, violating the instruction to list only rows from the provided check.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "W-GATE-LAUNCH-LINES",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Standard gate red on main: contact, privacy, terms and copyright lines missing",
+  "details": "standard-gate (launch-exposure 20) fails on main since 28 Dec: Tab Lifeboat popup/options/feedback pages and 07-trading/dashboard/ml-check.html lack business name, contact link, privacy and terms links, the 2026 Kalpa Labs copyright line, and a consent line by the feedback form. Add one small footer to each page (no street address, no repo link), then re-run standard-gate.",
+  "status": "todo",
+  "read": [],
+  "created": "2026-12-31T09:16:02+00:00",
+  "updated": "2026-12-31T09:35:54Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Tab Lifeboat (Popup, Options, and Feedback pages)**\n\n*Footer HTML:*\n```html\n<footer style=\"font-size: 12px; text-align: center; padding: 15px 0;\">\n  Kalpa Labs, Hyderabad • contact@kalpalabs.dpdns.org • <a href=\"/privacy\">Privacy</a> • <a href=\"/terms\">Terms</a> • © 2026 Kalpa Labs\n</footer>\n```\n\n*Feedback Form Consent (place below the submit button):*\n```html\n<p style=\"font-size: 11px; margin-top: 10px;\">\n  By submitting, you agree to our Privacy Policy and Terms.\n</p>\n```\n\n**ML Check Dashboard (07-trading/dashboard/ml-check.html)**\n\n*Footer HTML:*\n```html\n<footer style=\"font-size: 12px; text-align: center; padding: 15px 0;\">\n  Kalpa Labs, Hyderabad • contact@kalpalabs.dpdns.org • <a href=\"/privacy\">Privacy</a> • <a href=\"/terms\">Terms</a> • © 2026 Kalpa Labs\n</footer>\n```\n\nReady for re-running standard-gate.",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

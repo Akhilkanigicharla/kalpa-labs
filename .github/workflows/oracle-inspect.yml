@@ -39,6 +39,6 @@ jobs:
           echo "== A598 files the EA writes (names, sizes, last write)"; sudo -n ls -la --time-style=+%F_%T "$F" | cut -c1-200
           echo "== A598 PART2 final brain per-trade log"; sudo -n cat "$F/kalpa_brain_log.csv" 2>/dev/null | mask | cut -c1-2000
           REMOTE
-          rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; head -c 300000 /tmp/inspect.txt | grep -n 'A598 PART1' -A400 | head -400
+          rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4
         with: { name: "oracle-inspect-${{ github.run_id }}", path: /tmp/inspect.txt, retention-days: 30 }

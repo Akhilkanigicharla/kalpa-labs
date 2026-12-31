@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T23:45:29.515439+00:00",
+ "at": "2026-12-31T00:00:47.033629+00:00",
  "funnel": {
   "found": 111,
   "ideas": 84,
@@ -1974,6 +1974,7 @@
   "proof": 0.1
  },
  "notes": [
+  "hn 'Show HN': HTTP 0",
   "reddit r/SideProject: HTTP 403",
   "reddit r/SaaS: HTTP 403",
   "reddit r/microsaas: HTTP 403",

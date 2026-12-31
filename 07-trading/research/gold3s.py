@@ -1,5 +1,5 @@
 """A642, part 2: Antigravity's formula GOLD_3S_RP_VT rebuilt from its written rules alone, with its costs and with ours, and the questions we wrote
-down before the run (research/one-formula-2026-12-31.md). Usage: python3 research/gold3s.py M1_VOL.parquet OUTSIDE.csv MACRO.csv OUT.json
+down before the run (research/one-formula-2026-12-31.md). Usage: python3 research/gold3s.py M1_VOL.parquet OUTSIDE.csv MACRO.csv OUT.json, or: four M1_VOL.parquet OUTSIDE.csv MACRO.csv
 Research only: no server, no orders. Simulated, not investment advice."""
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ T = pd.Timedelta; say = H.say; NAMES = ["ASIA", "H4", "MS"]; NONE = O.PLAIN
 
 
 @Q.njit(cache=True)
-def fill(o, h, l, sp, slip, a, x, s, dist, stop, v):
+def fill(o, h, l, sp, slip, a, x, s, dist, stop, v, goal):
     """One open trade a part. x: first minute at or after the exit time. stop: its price when finite, else dist from the entry. Spread of the minute itself. -> taken, r, exit, entry price, risk, best, safe bar"""
     m = len(a); n = len(o); ok = np.zeros(m, np.bool_); r = np.zeros(m); e = np.zeros(m, np.int64); en = np.zeros(m); rk = np.ones(m); pk = np.zeros(m); sf = np.zeros(m, np.int64); free = -1
     for j in range(m):
@@ -39,6 +39,7 @@ def fill(o, h, l, sp, slip, a, x, s, dist, stop, v):
             adv = l[i] if sd > 0 else h[i] + add
             if sd * (adv - cur) <= 0: px = (oi if sd * (oi - cur) < 0 else cur) - sd * slip; z = i; break
             q = sd * ((h[i] if sd > 0 else l[i] + add) - ent) / R
+            if q >= goal[j]: g = ent + sd * goal[j] * R; px = oi if sd * (oi - g) > 0 else g; z = i; best = goal[j]; break
             if q > best:
                 best = q; w = -1e9
                 for k in range(3):
@@ -85,9 +86,16 @@ class G3:
 
     def play(self, f, spread=.2, slip=.05, swap=.065, v=NONE, later=0, extra=0.0, wide=3.0):
         """swap: a year's share of the price on buys; None: the demo broker's logged fee on both sides."""
-        f = f.sort_values("a", kind="stable").reset_index(drop=True); ok, r, e, en, rk, pk, sf = fill(self.o, self.h, self.l, np.where(self.wide, wide * spread, spread), slip, np.minimum(f.a.values + later, self.last), f.x.values.astype(np.int64), f.s.values.astype(np.int64), f.dist.values.astype(float), f.stop.values.astype(float), v)
+        f = f.sort_values("a", kind="stable").reset_index(drop=True); ok, r, e, en, rk, pk, sf = fill(self.o, self.h, self.l, np.where(self.wide, wide * spread, spread), slip, np.minimum(f.a.values + later, self.last), f.x.values.astype(np.int64), f.s.values.astype(np.int64), f.dist.values.astype(float), f.stop.values.astype(float), v, f.goal.fillna(np.inf).values if "goal" in f else np.full(len(f), np.inf))
         q = pd.DataFrame(dict(name=f.name.values, side=f.s.values, t_in=self.ns[np.minimum(f.a.values + later, self.last)], end=self.ns[e], risk_px=rk, r=r, peak=pk, safe=self.ns[sf]))[ok].reset_index(drop=True); nt = Q.nights(q.t_in, q.end); fee = nt * en[ok] * swap / 365 * (q.side > 0) if swap is not None else nt * np.where(q.side > 0, Q.SWAP_LONG, Q.SWAP_SHORT) / 100
         q["net"] = q.r - (fee + extra) / q.risk_px; q["noswap"] = q.r - extra / q.risk_px; q["day"] = pd.DatetimeIndex(q.end).normalize(); return q
+
+    def five(self):
+        """Our fourth part: the first touch beyond the last five days, stop 1.5 daily ATR, goal twice the risk."""
+        d = self.d; o0 = self.at(d.index.values); day = np.searchsorted(o0, np.arange(len(self.o)), "right") - 1; ok = day >= 0; dd = np.maximum(day, 0); U, L, at = d.high.rolling(5).max().shift().values[dd], d.low.rolling(5).min().shift().values[dd], d.atr.shift().values[dd]; F = []
+        for hit, s in ((self.h > U, 1), (self.l < L, -1)):
+            k = np.flatnonzero(hit & ok); k = k[~pd.Series(day[k]).duplicated().values]; k = k[np.isfinite(at[k]) & (k < self.last - 1)]; F.append(pd.DataFrame(dict(a=k + 1, s=s, dist=1.5 * at[k], stop=np.nan, x=self.last, name="FIVE", goal=2.0)))
+        return pd.concat(F)
 
     def all3(self, asia=None, h4=None, ms=None, **k):
         return pd.concat([self.play(f, **k) for f in (self.asia() if asia is None else asia, self.h4() if h4 is None else h4, self.month() if ms is None else ms)]).sort_values(["t_in", "name"], kind="stable").reset_index(drop=True)
@@ -96,7 +104,7 @@ class G3:
         """Each January from 2010 up to then: one over spread of the daily results and shared movement; then today's volatility against its median."""
         P = q.pivot_table(index="day", columns="name", values="net", aggfunc="sum").reindex(columns=NAMES).reindex(self.days).fillna(0.0); W = {}
         for y in range(2013, 2027):
-            p = P[(P.index.year >= 2010) & (P.index.year < y)]; c = np.maximum(p.corr().fillna(0).values, 0); raw = 1 / (p.std().values * c.sum(axis=1)); W[y] = raw * 3 / raw.sum()
+            p = P[(P.index.year >= 2010) & (P.index.year < y)]; c = np.maximum(p.corr().fillna(0).values.reshape(len(NAMES), -1), 0); raw = 1 / (p.std().values * c.sum(axis=1)); W[y] = raw * 3 / raw.sum() if len(NAMES) > 1 else np.ones(1)
         ap = (self.d.atr / self.d.close); med = {y: float(ap[(ap.index.year >= 2010) & (ap.index.year < y)].median()) for y in range(2013, 2027)}; prev = ap.shift().reindex(pd.DatetimeIndex(q.t_in).normalize(), method="ffill").values; yr = pd.DatetimeIndex(q.t_in).year.values
         w = np.array([W[y][NAMES.index(n)] * np.clip(med[y] / v, .5, 1.5) if y in W and np.isfinite(v) else 0.0 for y, n, v in zip(yr, q.name.values, prev)]); return w, W
 
@@ -111,6 +119,23 @@ def money(q, w, eq, double=0.0):
     t = q.assign(r=q.net, w0=2 * w)[w > 0].reset_index(drop=True); z = dict(zip(("SWAP_LONG", "SWAP_SHORT"), (Q.SWAP_LONG, Q.SWAP_SHORT))); Q.SWAP_LONG = Q.SWAP_SHORT = 0.0                                                     # fees are in `net` already
     try: return O.money(t.drop(columns=["w0"]), t.w0.values, eq, False)
     finally: Q.SWAP_LONG, Q.SWAP_SHORT = z["SWAP_LONG"], z["SWAP_SHORT"]
+
+
+def four(price, ext_csv, macro):
+    """The last mix: Antigravity's three parts and our five-day break, total risk unchanged."""
+    global NAMES
+    m = B.prices(price); rd = lambda p: pd.read_csv(p, parse_dates=["date"]).set_index("date").sort_index()  # noqa: E731
+    g = G3(m, rd(ext_csv), rd(macro).ry); lt = luck_bar(221, 7)["best_t_by_luck"]; say("LUCK line for 221 tries", str(lt)); OUR = dict(swap=None, extra=.2)
+    for ex, v in (("plain", NONE), ("Akhil's exact steps", O.STEPS)):
+        R = {}
+        for nm, parts in (("three parts", ["ASIA", "H4", "MS"]), ("four parts", ["ASIA", "H4", "MS", "FIVE"]), ("five-day break alone", ["FIVE"])):
+            NAMES = parts; q = pd.concat([g.play({"ASIA": g.asia, "H4": g.h4, "MS": g.month, "FIVE": g.five}[n](), v=v, **OUR) for n in parts]).sort_values(["t_in", "name"], kind="stable").reset_index(drop=True); w, W = g.weight(q)
+            if len(parts) == 1: w = (w > 0) * 1.0
+            for eq in (10000.0, 5000.0):
+                for a, b in ((2013, 2017), (2018, 2024), (2025, 2026)): z = X.report(*money(q, w, eq), a, b); R[(nm, eq, a)] = z; say(f"FOUR {nm} | {ex} | ${eq:,.0f} | {a}-{b}", {c: z.get(c) for c in (*O.KEEP, "without_best_1pct", "losing_run", "skipped", "by_year")} | {"profit_per_drop": O.ratio(z)})
+            say(f"FOUR in R | {nm} | {ex}", {f"{a}-{b}": line(g, q, w, a, b) for a, b in ((2013, 2024), (2018, 2024), (2025, 2026))}); say("FOUR sizes", {y: dict(zip(NAMES, x.round(2))) for y, x in W.items() if y in (2013, 2018, 2026)})
+        x, y = R[("four parts", 1e4, 2013)], R[("four parts", 1e4, 2018)]; better = O.ratio(x) > O.ratio(R[("three parts", 1e4, 2013)]) and O.ratio(y) > O.ratio(R[("three parts", 1e4, 2018)])
+        why = [t for bad, t in ((y["profit"] <= 0, "loses after costs"), ((y["pf"] or 0) < 1.1, "wins too small for its losses"), (y["good_years"] < 5, "too many losing years"), (y["worst_drop"] >= 1500, "drop too deep"), (y["t"] < lt, f"could be luck (t {y['t']}, needs {lt})")) if bad]; say(f"VERDICT four parts | {ex}:", ("better than three in both periods; " if better else "not better than three in both periods; ") + ("PASSED" if not why else "marks missed: " + "; ".join(why)))
 
 
 def main(price, ext_csv, macro, out):
@@ -166,4 +191,4 @@ def solo(o, h, l, sp, slip, a, x, s, dist):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    four(*sys.argv[2:]) if sys.argv[1] == "four" else main(*sys.argv[1:])

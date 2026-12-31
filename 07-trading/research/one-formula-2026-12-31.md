@@ -55,3 +55,15 @@ on buys) and with ours. Then the same marks as above, and these extra questions,
 4. What is left without the best five trades of each year, one minute later, and at $10,000, $5,000 and $2,000 with real lot steps and the bot's own limits?
 5. What do his exact trailing steps do to it?
 6. It tried 90 rules on these prices and we had tried 124: the luck line for both is 214 tries.
+
+## Results (run 52978470095, simulated) and one last mix, written before it runs (8:40 PM)
+
+- Antigravity's formula is real as written: our rebuild has 2,144 trades (the same), 41.37% wins (the same) and +150.88 weighted R against its +148.45 for 2013 to 2024. At its first check our program and its program agreed too (11,621 against 11,515 trades, +841.61 R against +852.65 R).
+- It is the best thing we have tested: $10,000, 2018 to 2024, our costs: 1,264 trades, 424 wins of a quarter of the risk or more, 85 tiny wins, 755 losers, +$1,870, worst drop $1,578, profit factor 1.11, 5 of 7 good years; it beats 300 of 300 random copies. It fails the luck line (t 1.20 on the account, 2.42
+  in its own daily sizes for 2013 to 2024; needed 2.79 for 214 tries), the drop is $78 over the mark, and without the best five trades a year it loses.
+- Month-start buys: the first pair of trading days is the best of the pairs only in 2018 to 2024; in 2013 to 2017 it earned +0.9 R. Weak. The yield and dollar gate: the same gate with data from 2 or 7 years before does as well, so the gate itself adds nothing sure.
+- Our own six-part mix failed: +$840, worst drop $1,370, 4 of 7 good years, beats 91 of 100 random copies and 86 of 100 random mixes, and the H4 breakout alone has a better profit for its drop.
+- No time-of-day window had t of 2 in earlier years, so that part never traded. The trade-or-skip brain had no skill (rank correlation -0.02 and 0.00).
+
+**The last mix (2 tries, 221 in all):** the only part of ours that earned in both periods under both exits is the five-day break (stop 1.5 daily ATR, goal twice the risk). It joins Antigravity's three as a fourth part, total risk unchanged, sizes by Antigravity's own yearly rule. Plain exits, and Akhil's exact steps on
+every trade. It was picked with all the years in view, so a good number here proves nothing by itself; it only decides what is worth watching on the demo. It replaces the three-part formula only if profit per dollar of drop is higher in 2013 to 2017 AND in 2018 to 2024.

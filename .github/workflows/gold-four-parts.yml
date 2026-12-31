@@ -1,0 +1,77 @@
+# A642 (31 Dec 2026), last mix: Antigravity's three parts and our five-day break. Plan first: research/one-formula-2026-12-31.md. Research only: no server, no orders.
+name: gold-four-parts
+on:
+  workflow_dispatch:
+  push:
+    branches: [gold-hedge-90]
+    paths: ["07-trading/research/gold3s.py"]
+permissions: { contents: read, actions: read }
+concurrency: { group: gold-four-parts, cancel-in-progress: true }
+defaults: { run: { working-directory: 07-trading } }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: OANDA gold 1-minute with tick volume, hourly EURUSD, USDJPY and silver (public datasets)
+        run: |
+          sed 's/range(2015, 2027)/range(2009, 2027)/' research/oanda_download.py > /tmp/dl.py
+          for i in 1 2 3 4; do if python3 /tmp/dl.py; then break; fi; sleep $((i * 60)); done
+          test -s /tmp/oanda_m1_vol.parquet
+          python3 - <<'PY'
+          import calendar, concurrent.futures as cf, pathlib, time, urllib.request
+          pathlib.Path("/tmp/fx").mkdir(exist_ok=True); jobs = []
+          for n in ("EURUSD_EURUSD", "USDJPY_USDJPY", "XAGUSD_Silver"):
+              for y in range(2009, 2027):
+                  for m in range(1, 13):
+                      jobs.append((n, f"OANDA_{n}_60_{y}-{m:02d}-01_to_{y}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}.parquet"))
+          def get(j):
+              for i in range(4):
+                  try:
+                      d = urllib.request.urlopen(f"https://huggingface.co/datasets/bunqi/OANDA_{j[0]}/resolve/main/60/{j[1]}", timeout=60).read()
+                      pathlib.Path("/tmp/fx", j[1]).write_bytes(d); return 1
+                  except Exception as x:
+                      if "404" in str(x): return 0
+                      time.sleep(5 * (i + 1))
+              return 0
+          with cf.ThreadPoolExecutor(6) as p:
+              print("FX files", sum(p.map(get, jobs)), "of", len(jobs))
+          PY
+      - name: FRED yields, dollar index and VIX
+        run: |
+          python3 - <<'PY'
+          import io, time, urllib.request, pandas as pd
+          def get(u):
+              for i in range(5):
+                  try:
+                      return urllib.request.urlopen(u, timeout=90).read()
+                  except Exception as x:
+                      print(x); time.sleep(30 * (i + 1))
+              raise SystemExit("FRED did not answer")
+          out = None
+          for sid, col in (("DTWEXBGS", "dxy"), ("DFII10", "ry"), ("DGS10", "us10"), ("VIXCLS", "vix")):
+              d = pd.read_csv(io.BytesIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")))
+              d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); out = d if out is None else out.merge(d, on="date", how="outer")
+          out.sort_values("date").to_csv("/tmp/macro.csv", index=False)
+          PY
+      - name: Outside data, two-year and ten-year yields, inflation expectation, dollar and gold volatility
+        run: |
+          python3 - <<'PY'
+          import io, time, urllib.request, pandas as pd
+          out = None
+          for sid, col in (("DGS2", "us2"), ("DGS10", "us10"), ("T10YIE", "infl"), ("DTWEXBGS", "dxy"), ("GVZCLS", "gvz")):
+              for i in range(5):
+                  try:
+                      d = pd.read_csv(io.BytesIO(urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=90).read())); break
+                  except Exception as x:
+                      print(x); time.sleep(30 * (i + 1))
+              else: raise SystemExit("FRED did not answer")
+              d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); print(sid, d.date.min(), d.date.max(), len(d)); out = d if out is None else out.merge(d, on="date", how="outer")
+          out.sort_values("date").to_csv("/tmp/outside.csv", index=False)
+          PY
+      - name: Three parts and four parts, plain and with his exact steps
+        run: python3 -u -W ignore research/gold3s.py four /tmp/oanda_m1_vol.parquet /tmp/outside.csv /tmp/macro.csv

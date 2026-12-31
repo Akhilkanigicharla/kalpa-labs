@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-hedge-90]
-    paths: ["07-trading/research/one_formula.py", "07-trading/research/gold3s.py"]
+    paths: ["07-trading/research/one_formula.py"]
 permissions: { contents: read, actions: read }
 concurrency: { group: gold-one-formula, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }

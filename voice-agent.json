@@ -1,11 +1,11 @@
 {
  "id": "voice-agent",
- "title": "BotBhai voice agent: call record, test calls, web practice call (draft 428)",
+ "title": "BotBhai voice agent: guard, test calls, web practice call (draft 428)",
  "next": [
-  "Read the Voice test calls run on the voice/ branch: fix what the 20 calls and the robot calls show, then ask the owner before any tunnel or phone line"
+  "Run the Voice test calls workflow once when the free daily model allowance is back (one run only, the key is shared), read all 20 calls, fix what they show. A public address for the owner's own test call waits for his yes."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T14:14:04+00:00",
+ "touched": "2026-12-31T15:29:24+00:00",
  "at": "2026-12-31T11:25:58+00:00"
 }

@@ -13,7 +13,7 @@ import base64, datetime as dt, fcntl, json, os, re, shutil, subprocess, sys, tem
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "oracle-coder")]   # install.sh puts kalpa_coder.py beside this file
 import kalpa_coder as K  # noqa: E402
-from agy_list import GOOGLE_KEY, hide, jobs, put, save_result, started  # noqa: E402
+from agy_list import GOOGLE_KEY, entry_for, hide, jobs, put, save_result, started  # noqa: E402
 
 STATE_DIR = "/var/lib/kalpa-agy"
 USER, HOME, CHECKER = "kalpaagy", "/home/kalpaagy", "kalpacheck"
@@ -149,12 +149,20 @@ def judge(item, pol, A, B, private):
     return bad or [f"tests failed: {x[-900:]}" for x in [B.run_checks(item, REPO, {"PATH": "/usr/local/bin:/usr/bin:/bin", **({"KL_BUILD_USER": CHECKER} if AS else {})})] if x]
 
 
+def record(job, item):
+    path, entry = entry_for(job, item, now())
+    os.makedirs(os.path.dirname(f"{REPO}/{path}"), exist_ok=True)
+    with open(f"{REPO}/{path}", "w", encoding="utf-8") as f:
+        json.dump(entry, f, ensure_ascii=False, indent=1)
+    return path
+
+
 def deliver(token, job, item, words, private):
     branch = f"agy/{job['id'].lower()}"
     git(["checkout", "-q", "-B", branch])
-    git(["add", "--", *[f for f in item["files"] if os.path.isfile(f"{REPO}/{f}")]])
+    git(["add", "--", *[f for f in item["files"] if os.path.isfile(f"{REPO}/{f}")], record(job, item)])
     git(["-c", "user.name=kalpa-antigravity", "-c", "user.email=84580207+Akhilkanigicharla@users.noreply.github.com", "commit", "-q",
-         "--no-verify", "-m", f"antigravity: {item['title'][:70]}", "-m", f"Open work {job['id']}, built by Akhil's Google Antigravity."])
+         "--no-verify", "-m", f"antigravity: {item['title'][:70]}", "-m", f"Open work {job['id']}, built by Google Antigravity.\n\nWorked-by: antigravity"])
     git(["push", "-q", "--no-verify", "--force", "origin", f"{branch}:refs/heads/{branch}"], env=git_env(token), timeout=300)
     words = words[:1500] if not private.found(words) else "(left out: it held something that looked private)"
     code, pr = K.github(token, "POST", f"/repos/{K.REPO}/pulls", {

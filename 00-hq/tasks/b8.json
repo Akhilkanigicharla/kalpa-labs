@@ -1521,8 +1521,20 @@
   "owner": "Kalpa",
   "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
   "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-27T02:48:30+00:00"
+  "status": "review",
+  "created": "2026-12-27T02:48:30+00:00",
+  "updated": "2026-12-31T12:54:02Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-qa-usability.md"
  },
  {
   "id": "OW-qr-help-pages",
@@ -1531,8 +1543,19 @@
   "owner": "Kalpa",
   "title": "Kalpa QR: five help answers for a shop",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
-  "created": "2026-12-27T02:48:42+00:00"
+  "status": "review",
+  "created": "2026-12-27T02:48:42+00:00",
+  "updated": "2026-12-31T13:51:00Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-qr-help-pages.md"
  },
  {
   "id": "OW-first-cs-voc",
@@ -1542,7 +1565,9 @@
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-30T02:47:31+00:00"
+  "created": "2026-12-30T02:47:31+00:00",
+  "updated": "2026-12-31T18:55:04Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-design-illustrator",

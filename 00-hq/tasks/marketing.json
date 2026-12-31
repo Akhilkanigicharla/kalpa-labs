@@ -10469,7 +10469,7 @@
   "kind": "mkt_research",
   "title": "Proof points from the files: M-b8-map-story-2026w53",
   "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "proof",
@@ -10485,18 +10485,18 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "08-microapps/README.md"
   ],
-  "updated": "2026-12-31T07:56:46Z",
-  "model": "gemma-4-31b-it",
-  "vmodel": "gate",
+  "updated": "2026-12-31T08:23:38Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "rnd-trend-scout",
-  "lint_last": [
-   "needs at least 2 source link(s) (https://...), found 0"
-  ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
-  "draft_prev": "Proof points:\n1. \"Works inside the Claude app with nothing to install\" · 00-hq/marketing/launch/map-story-facts.md\n2. \"none does Telugu or Hindi or India's own map view\" · 00-hq/marketing/launch/map-story-facts.md\n3. \"subtitles appear word by word, in English, Telugu or Hindi\" · 00-hq/marketing/launch/map-story-facts.md\n4. \"Demos made with it: the Salt March, 1930\" · 00-hq/marketing/launch/map-story-facts.md\n\nDoubts and honest answers:\n- Can I use my own photos? → \"Never say... turns your photos into a map\" · 00-hq/marketing/launch/map-story-facts.md\n- Is it free? → \"Needs a paid Claude plan with code execution turned on\" · 00-hq/marketing/launch/map-story-facts.md\n- Is it available outside India? → \"paying from outside India opens soon\" · 00-hq/marketing/launch/map-story-facts.md\n- How long does a custom video take? → \"Usually ready in a few hours, at most 24 hours\" · 00-hq/marketing/launch/map-story-facts.md\n\nRivals (from files): \n- doorlessai/explainer-video, cth9191/animate, claude-shorts-skills · need Claude Code on a computer; no Telugu, Hindi or India map view · 00-hq/marketing/launch/map-story-facts.md\n- Fiverr map-animation gigs · start at $5 for 10 s and $50 for 20 s · 00-hq/marketing/launch/map-story-facts.md\n\nUnverified: \n- \"Hyderabad State fits because it is a historical map topic\" (cited in brief from a file not provided).",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-proof.md"
  },
  {
   "id": "M-hq-book1-part107-launch-backcheck",
@@ -10507,7 +10507,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-hq-book1-part107-launch",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "backcheck",
@@ -10522,8 +10522,17 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-telugu.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-hindi.md"
   ],
-  "updated": "2026-12-31T06:57:38Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T08:26:09Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-backcheck.md"
  },
  {
   "id": "M-hq-site-2026w53-backcheck",

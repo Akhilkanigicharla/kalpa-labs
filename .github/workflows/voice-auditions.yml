@@ -9,33 +9,37 @@ permissions:
   contents: write
 jobs:
   try:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.on }}
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      matrix: { who: [caramel, voxcpm, qwen] }
+      matrix:
+        include:   # the macOS machines have a shorter queue; Caramel-2 only needs one to ask its public Space
+          - { who: caramel, on: ubuntu-latest }
+          - { who: caramel-mac, on: macos-latest }
+          - { who: voxcpm, on: ubuntu-latest }
+          - { who: qwen, on: ubuntu-latest }
     steps:
       - uses: actions/checkout@v4
       - name: Is this voice asked for in run.txt?
-        run: grep -qw ${{ matrix.who }} 00-hq/marketing/promo/auditions/run.txt && echo "GO=1" >> "$GITHUB_ENV" || true
+        run: grep -qx ${{ matrix.who }} 00-hq/marketing/promo/auditions/run.txt && echo "GO=1" >> "$GITHUB_ENV" || true
       - uses: actions/setup-python@v5
         if: env.GO
         with: { python-version: "3.12" }
       - name: Tools
         if: env.GO
         run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg sox >/dev/null
           case ${{ matrix.who }} in
-            caramel) pip -q install gradio_client ;;
-            voxcpm) pip -q install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install voxcpm soundfile ;;
-            qwen) pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts soundfile ;;
+            caramel*) pip -q install gradio_client ;;
+            voxcpm) sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg sox >/dev/null; pip -q install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install voxcpm soundfile ;;
+            qwen) sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg sox >/dev/null; pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts soundfile ;;
           esac
       - name: Read the lines
         if: env.GO
         timeout-minutes: 140
         run: |
           mkdir -p "$RUNNER_TEMP/out"; cd 00-hq/marketing/promo/auditions
-          if [ "${{ matrix.who }}" = caramel ]; then python space.py "$RUNNER_TEMP/out"; else timeout 7800 python local.py ${{ matrix.who }} "$RUNNER_TEMP/out" || echo "stopped early"; fi
+          if [[ "${{ matrix.who }}" == caramel* ]]; then python space.py "$RUNNER_TEMP/out"; else timeout 7800 python local.py ${{ matrix.who }} "$RUNNER_TEMP/out" || echo "stopped early"; fi
       - name: Keep the takes on their own branch
         if: always() && env.GO
         env: { GH_TOKEN: "${{ github.token }}" }

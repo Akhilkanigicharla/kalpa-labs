@@ -3511,7 +3511,21 @@
   "title": "Database engineer (Engineering): Which stored data has no backup",
   "details": "From the open-work list (the brain handed it out). Steps: From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose.; read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md; proof: one row per database; checked by: eng-code-reviewer; target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-30T02:47:41+00:00"
+  "created": "2026-12-30T02:47:41+00:00",
+  "updated": "2026-12-31T03:53:01Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Mark BotBhai and JobCard as UNVERIFIED.  \n- Clarify that no other databases are confirmed to have backups.  \n- Note that backup status for other databases cannot be confirmed from the available repo files.  \n- Remove any unverified claims about backup status.  \n- Add a brief statement that further verification is required.",
+  "draft_prev": "Assumptions: Based on .github/workflows and 00-hq/backups/README.md.\n\nDatabase | Backup Status\n--- | ---\nLedger Peaks | UNVERIFIED\nKalpa QR | UNVERIFIED\n\nBotBhai and JobCard are the only databases with confirmed nightly backups.",
+  "best_rank": 12
  },
  {
   "id": "R-hq-youtube-20261231",
@@ -3536,7 +3550,7 @@
   "owner": "Probe",
   "title": "Weekly code security review of the site chat function (Thursday)",
   "details": "Follow your SOP. Review the website chat function as an attacker would (input limits, prompt injection, secrets, rate limits, errors, headers). Defensive findings and smallest fixes only.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/netlify/functions/chat.mjs"
   ],
@@ -3544,7 +3558,17 @@
   "recurring": "security",
   "playbook": "security-reviewer",
   "kind": "code",
-  "context_chars": 20000
+  "context_chars": 20000,
+  "updated": "2026-12-31T03:55:21Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-security-20261231.md"
  },
  {
   "id": "OW-first-mkt-ads",

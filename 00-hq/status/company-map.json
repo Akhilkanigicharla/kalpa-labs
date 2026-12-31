@@ -1,110 +1,110 @@
 {
- "built": "2026-12-25T03:57+00:00",
+ "built": "2026-12-31T03:40+00:00",
  "source": "repo files only (roles, task queues, money ledger); no model",
  "departments": [
   {
    "id": "exec",
    "name": "Executive and PMO",
    "roles": 5,
-   "working": 0,
-   "active": 3,
-   "idle": 2
+   "working": 1,
+   "active": 4,
+   "idle": 0
   },
   {
    "id": "product",
    "name": "Product",
    "roles": 8,
-   "working": 1,
-   "active": 2,
-   "idle": 5
+   "working": 0,
+   "active": 8,
+   "idle": 0
   },
   {
    "id": "rnd",
    "name": "R&D (money research)",
-   "roles": 7,
+   "roles": 9,
    "working": 0,
-   "active": 3,
-   "idle": 4
+   "active": 8,
+   "idle": 1
   },
   {
    "id": "eng",
    "name": "Engineering",
    "roles": 16,
    "working": 0,
-   "active": 1,
-   "idle": 15
+   "active": 7,
+   "idle": 9
   },
   {
    "id": "quality",
    "name": "Quality assurance",
    "roles": 5,
-   "working": 1,
-   "active": 0,
-   "idle": 4
+   "working": 0,
+   "active": 4,
+   "idle": 1
   },
   {
    "id": "security",
    "name": "Security",
    "roles": 7,
-   "working": 1,
-   "active": 1,
+   "working": 0,
+   "active": 2,
    "idle": 5
   },
   {
    "id": "design",
    "name": "Design",
-   "roles": 8,
-   "working": 0,
-   "active": 4,
-   "idle": 4
+   "roles": 10,
+   "working": 1,
+   "active": 7,
+   "idle": 2
   },
   {
    "id": "content",
    "name": "Content",
    "roles": 9,
    "working": 2,
-   "active": 5,
-   "idle": 2
+   "active": 7,
+   "idle": 0
   },
   {
    "id": "marketing",
    "name": "Marketing",
-   "roles": 14,
-   "working": 4,
-   "active": 4,
-   "idle": 6
+   "roles": 15,
+   "working": 2,
+   "active": 12,
+   "idle": 1
   },
   {
    "id": "sales",
    "name": "Sales",
    "roles": 7,
-   "working": 1,
-   "active": 0,
-   "idle": 6
+   "working": 0,
+   "active": 7,
+   "idle": 0
   },
   {
    "id": "customer",
    "name": "Customer",
    "roles": 6,
    "working": 0,
-   "active": 1,
-   "idle": 5
+   "active": 6,
+   "idle": 0
   },
   {
    "id": "finance",
    "name": "Finance",
-   "roles": 5,
+   "roles": 6,
    "working": 0,
-   "active": 2,
-   "idle": 3
+   "active": 5,
+   "idle": 1
   },
   {
    "id": "legal",
    "name": "Legal and compliance",
    "roles": 4,
    "working": 1,
-   "active": 1,
-   "idle": 2
+   "active": 3,
+   "idle": 0
   }
  ],
  "roles": [
@@ -122,13 +122,13 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "active",
-   "jobs_14d": 2,
+   "state": "working",
+   "jobs_14d": 63,
    "last_job": {
-    "id": "K016",
-    "title": "Soft-launch readiness gap list: for each of the 5 offers, what is missing for 13 Dec, owner (Claude/Akhil/agents) and th",
-    "result": "rejected by the judges: no reason saved",
-    "date": "2026-12-22"
+    "id": "OW-first-product-pm-apps",
+    "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
+    "result": "waiting to be worked",
+    "date": "2026-12-31"
    }
   },
   {
@@ -145,13 +145,13 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
+   "state": "active",
+   "jobs_14d": 1,
    "last_job": {
-    "id": "K241",
-    "title": "A296 prep: phone-harness + free Android emulator in GitHub Actions, how-to notes",
-    "result": "passed its checks (file 00-hq/knowledge/K241.md)",
-    "date": "2026-12-06"
+    "id": "W-first-exec-chief-of-staff",
+    "title": "Chief of staff (Executive and PMO): One honest page: what we promised Sir and where it stands",
+    "result": "rejected by the judges: FIX: - Add a single gatekeeper verdict (go/kill/hold/recycle) with a reason citing gate evidence (e.g., PR 324 still open and blocking the q",
+    "date": "2026-12-28"
    }
   },
   {
@@ -169,7 +169,7 @@
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 3,
+   "jobs_14d": 1,
    "last_job": {
     "id": "R-hq-pm-20261220",
     "title": "Sunday product plan: next week's 5 agent items and Akhil's 3 smallest steps",
@@ -188,9 +188,14 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-exec-dri-keeper",
+    "title": "Owner registry keeper (Executive and PMO): One named owner for each product",
+    "result": "rejected by the judges: FIX: - Split the list into 5 items or fewer (currently 8). - Add the missing products: Tab Lifeboat, Telugu Deals, SearchMyAIChats, Kalpa QR",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "exec-gatekeeper",
@@ -207,7 +212,7 @@
    "checked_by": "Regression gatekeeper",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 2,
+   "jobs_14d": 1,
    "last_job": {
     "id": "R-hq-mentor-20261220",
     "title": "Weekly mentor review: the one move worth the most money next week",
@@ -227,9 +232,14 @@
    ],
    "checked_by": "Product reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-product-pm-kits",
+    "title": "Product manager, exam kits (Product): What the first paid kit must have that the free tracker does not",
+    "result": "rejected by the judges: FIX: - missing the 'Acceptance' section",
+    "date": "2026-12-25"
+   }
   },
   {
    "id": "product-pm-extensions",
@@ -246,12 +256,12 @@
    "checked_by": "Product reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 3,
+   "jobs_14d": 5,
    "last_job": {
-    "id": "R-b4-listing-20261224",
+    "id": "R-b4-listing-20261231",
     "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
-    "result": "rejected by the judges: FIX: - leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it",
-    "date": "2026-12-24"
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-31"
    }
   },
   {
@@ -266,9 +276,14 @@
    ],
    "checked_by": "Product reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-product-pm-apps",
+    "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-product-pm-apps.md)",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "product-pm-botbhai",
@@ -284,13 +299,13 @@
    ],
    "checked_by": "Product reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
+   "state": "active",
+   "jobs_14d": 1,
    "last_job": {
-    "id": "K154",
-    "title": "A223 prep: WhatsApp per-message prices for India, with sources",
-    "result": "rejected by the judges: FIX: - The draft contains 6 numbered points for rates/sources, but the rules state lists must be at most 5 items. - URLs to facebook.com/doc",
-    "date": "2026-11-21"
+    "id": "W-first-product-pm-botbhai",
+    "title": "Product manager, BotBhai chatbots (Product): The smallest BotBhai a salon would keep after 14 days",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-product-pm-botbhai.md)",
+    "date": "2026-12-25"
    }
   },
   {
@@ -305,9 +320,14 @@
    ],
    "checked_by": "Product reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-product-pm-api",
+    "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
+    "result": "rejected by the judges: FIX: - missing the 'Acceptance' section",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "product-analyst",
@@ -321,12 +341,12 @@
    ],
    "checked_by": "Product reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "working",
+   "state": "active",
    "jobs_14d": 1,
    "last_job": {
     "id": "W-first-sale-gaps",
     "title": "What stops a stranger paying today, product by product",
-    "result": "waiting to be worked",
+    "result": "rejected by the judges: no reason saved",
     "date": "2026-12-25"
    }
   },
@@ -345,12 +365,12 @@
    "checked_by": "Product reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 1,
+   "jobs_14d": 2,
    "last_job": {
-    "id": "R-advisory-pricing-20261221",
+    "id": "R-advisory-pricing-20261228",
     "title": "Weekly pricing review against recorded rival prices (Monday)",
-    "result": "rejected by the judges: FIX: - price ₹2,099 is not in the price files or the repo files given",
-    "date": "2026-12-20"
+    "result": "rejected by the judges: FIX: - needs at least 1 source link(s) (https://...), found 0",
+    "date": "2026-12-28"
    }
   },
   {
@@ -364,9 +384,14 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-product-gate",
+    "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "rnd-trend-scout",
@@ -384,12 +409,12 @@
    "checked_by": "R&D reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 10,
+   "jobs_14d": 13,
    "last_job": {
-    "id": "M-b3-tracker-2026w52-proof",
-    "title": "Proof points from the files: M-b3-tracker-2026w52",
-    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-proof.md)",
-    "date": "2026-12-22"
+    "id": "M-hq-site-2026w53-proof",
+    "title": "Proof points from the files: M-hq-site-2026w53",
+    "result": "passed its checks (file 00-hq/knowledge/M-hq-site-2026w53-proof.md)",
+    "date": "2026-12-30"
    }
   },
   {
@@ -404,9 +429,14 @@
    ],
    "checked_by": "R&D reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-rnd-idea-generator",
+    "title": "Idea generator (R&D (money research)): Three products we could sell worldwide from parts we already have",
+    "result": "rejected by the judges: FIX: - needs at least 1 source link(s) (https://...), found 0",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "rnd-market-validator",
@@ -420,9 +450,14 @@
    ],
    "checked_by": "R&D reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-tab-manager-complaints",
+    "title": "What people complain about in other tab savers, and which of it we already solve",
+    "result": "rejected by the judges: FIX: - needs at least 3 source link(s) (https://...), found 0",
+    "date": "2026-12-25"
+   }
   },
   {
    "id": "rnd-revenue-modeller",
@@ -436,9 +471,14 @@
    ],
    "checked_by": "R&D reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-rnd-revenue-modeller",
+    "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
+    "result": "rejected by the judges: FIX: - price ₹291 is not in the price files or the repo files given - price ₹487 is not in the price files or the repo files given - price ₹",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "rnd-prototype",
@@ -475,6 +515,52 @@
    ],
    "checked_by": "R&D reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-rnd-experiment",
+    "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-rnd-experiment.md)",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "id": "rnd-statistician",
+   "name": "Statistician",
+   "dept": "rnd",
+   "aliases": [
+    "Pramana"
+   ],
+   "responsible_for": "Tests whether a number we are about to believe could be chance.",
+   "must_check": [
+    "sample size and number of tries stated",
+    "range given or marked missing"
+   ],
+   "checked_by": "R&D reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "R-b7-stat-check-20261226",
+    "title": "Statistics check: the main number in the final gold bot report",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "id": "rnd-tool-evaluator",
+   "name": "Tool evaluator",
+   "dept": "rnd",
+   "aliases": [
+    "Parakh"
+   ],
+   "responsible_for": "Decides whether a tool, repo or model earns a place at Kalpa.",
+   "must_check": [
+    "licence, cost and data gates answered",
+    "names the product or team that needs it"
+   ],
+   "checked_by": "R&D reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "idle",
    "jobs_14d": 0,
    "last_job": null
@@ -493,12 +579,12 @@
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 14,
+   "jobs_14d": 22,
    "last_job": {
-    "id": "R-b7-desk-news-20261225",
+    "id": "R-b7-desk-news-20261231",
     "title": "Research desk: bull and bear points for the 5 paper names",
-    "result": "passed its checks (file 00-hq/knowledge/R-b7-desk-news-20261225.md)",
-    "date": "2026-12-25"
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-31"
    }
   },
   {
@@ -531,9 +617,14 @@
    ],
    "checked_by": "Code reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-eng-backend",
+    "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
+    "result": "rejected by the judges: FIX: - no code: put the change in a fenced code block or a diff",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "eng-fullstack",
@@ -611,9 +702,14 @@
    ],
    "checked_by": "Code reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-eng-database",
+    "title": "Database engineer (Engineering): Which stored data has no backup",
+    "result": "rejected by the judges: FIX:   - Mark **Ledger Peaks** as `UNVERIFIED` instead of claiming it has no backup.   - Mark **Kalpa QR** as `UNVERIFIED` (already marked, ",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "eng-sre",
@@ -627,9 +723,14 @@
    ],
    "checked_by": "Code reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-eng-sre",
+    "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
+    "result": "rejected by the judges: FIX: - no code: put the change in a fenced code block or a diff",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "eng-release",
@@ -659,9 +760,14 @@
    ],
    "checked_by": "Code reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-eng-performance",
+    "title": "Performance engineer (Engineering): Is the Map Story page fast on a cheap phone?",
+    "result": "rejected by the judges: FIX:   - Remove the invented “Budget: 1.6 MB” line; no such figure is in the repo.   - Replace the “Total initial weight: UNVERIFIED” with a",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "eng-accessibility",
@@ -675,9 +781,14 @@
    ],
    "checked_by": "Code reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-eng-accessibility",
+    "title": "Accessibility engineer (Engineering): Can a blind user make a QR code with our page?",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-eng-accessibility.md)",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "eng-design-system",
@@ -725,13 +836,13 @@
    ],
    "checked_by": "Code reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
+   "state": "active",
+   "jobs_14d": 1,
    "last_job": {
-    "id": "K212",
-    "title": "A152 prep: 10 paid mobile app ideas with demand evidence (India + worldwide)",
-    "result": "passed its checks (file 00-hq/knowledge/K212.md)",
-    "date": "2026-12-08"
+    "id": "W-first-eng-ml",
+    "title": "LLM and ML engineer (Engineering): Why so many agent drafts are sent back",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-29"
    }
   },
   {
@@ -746,9 +857,14 @@
    ],
    "checked_by": "Code reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-eng-integration",
+    "title": "Integration engineer (Engineering): What is left before Tab Lifeboat Pro can take a payment",
+    "result": "rejected by the judges: FIX: - no code: put the change in a fenced code block or a diff",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "eng-code-reviewer",
@@ -763,8 +879,8 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "active",
-   "jobs_14d": 1,
+   "state": "idle",
+   "jobs_14d": 0,
    "last_job": {
     "id": "K419",
     "title": "Find every doc line that still calls a NEW Hugging Face Docker/Gradio Space free",
@@ -802,13 +918,13 @@
    ],
    "checked_by": "Regression gatekeeper",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
+   "state": "active",
+   "jobs_14d": 1,
    "last_job": {
-    "id": "K088",
-    "title": "Plain checklist: what a secret scanner must catch in our repo (A205 prep)",
-    "result": "passed its checks (file 00-hq/knowledge/K088.md)",
-    "date": "2026-11-12"
+    "id": "W-first-qa-exploratory",
+    "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
+    "result": "rejected by the judges: FIX: - needs numbered steps (1. 2. 3.)",
+    "date": "2026-12-26"
    }
   },
   {
@@ -823,9 +939,14 @@
    ],
    "checked_by": "Regression gatekeeper",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-qa-e2e",
+    "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "qa-usability",
@@ -839,9 +960,14 @@
    ],
    "checked_by": "Regression gatekeeper",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-qa-usability",
+    "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
+    "result": "rejected by the judges: FIX:   - Mark “Task success: 6 minutes” as UNVERIFIED.   - Mark the “Top 3 confusions” list as UNVERIFIED or clarify it is a usability obser",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "qa-regression-gate",
@@ -856,13 +982,13 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "working",
-   "jobs_14d": 9,
+   "state": "active",
+   "jobs_14d": 10,
    "last_job": {
-    "id": "R-b2-enhance-20261225",
-    "title": "Weekly: 3 customer-visible improvements for Kalpa Photo Studio",
-    "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "id": "R-b1-enhance-20261231",
+    "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-31"
    }
   },
   {
@@ -880,13 +1006,13 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "working",
-   "jobs_14d": 16,
+   "state": "active",
+   "jobs_14d": 20,
    "last_job": {
-    "id": "R-b5-security-20261225",
-    "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
-    "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "id": "R-b4-security-20261231",
+    "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-31"
    }
   },
   {
@@ -936,12 +1062,12 @@
    "checked_by": "Application security reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 2,
+   "jobs_14d": 4,
    "last_job": {
-    "id": "R-legal-sebi-data-20261223",
+    "id": "R-legal-sebi-data-20261230",
     "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
-    "result": "rejected by the judges: FIX: - unfinished placeholder \"XXXXXXXXXX\"",
-    "date": "2026-12-22"
+    "result": "passed its checks (file 00-hq/knowledge/R-legal-sebi-data-20261230.md)",
+    "date": "2026-12-29"
    }
   },
   {
@@ -1005,13 +1131,13 @@
    ],
    "checked_by": "Design critic",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "active",
-   "jobs_14d": 17,
+   "state": "working",
+   "jobs_14d": 25,
    "last_job": {
-    "id": "M-b3-tracker-2026w52-image",
-    "title": "Image prompts: M-b3-tracker-2026w52",
-    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-image.md)",
-    "date": "2026-12-24"
+    "id": "M-hq-site-2026w53-image",
+    "title": "Image prompts: M-hq-site-2026w53",
+    "result": "waiting to be worked",
+    "date": "2026-12-31"
    }
   },
   {
@@ -1026,9 +1152,14 @@
    ],
    "checked_by": "Design critic",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-design-ux-research",
+    "title": "UX researcher (Design): What a buyer still doubts before paying ₹299",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-design-ux-research.md)",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "design-motion",
@@ -1042,9 +1173,14 @@
    ],
    "checked_by": "Design critic",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-design-motion",
+    "title": "Motion and interaction designer (Design): Which taps still give no feedback",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-design-motion.md)",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "design-brand",
@@ -1060,12 +1196,12 @@
    "checked_by": "Design critic",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 17,
+   "jobs_14d": 25,
    "last_job": {
-    "id": "M-b3-tracker-2026w52-carousel",
-    "title": "Carousel script: M-b3-tracker-2026w52",
-    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-carousel.md)",
-    "date": "2026-12-23"
+    "id": "M-hq-site-2026w53-carousel",
+    "title": "Carousel script: M-hq-site-2026w53",
+    "result": "passed its checks (file 00-hq/knowledge/M-hq-site-2026w53-carousel.md)",
+    "date": "2026-12-31"
    }
   },
   {
@@ -1080,9 +1216,14 @@
    ],
    "checked_by": "Design critic",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-design-illustrator",
+    "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-design-illustrator.md)",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "design-ux-writer",
@@ -1099,7 +1240,7 @@
    "checked_by": "Design critic",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 2,
+   "jobs_14d": 1,
    "last_job": {
     "id": "R-hq-scorecard-20261219",
     "title": "Weekly scorecard: sign-ups, pilots, paid customers and rupees per world",
@@ -1137,12 +1278,53 @@
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 19,
+   "jobs_14d": 25,
    "last_job": {
-    "id": "M-b8-pinveil-launch-pack-r3",
-    "title": "Marketing pack for legal review: posts, page and outreach (M-b8-pinveil-launch)",
-    "result": "passed its checks (file 00-hq/knowledge/marketing/packs/M-b8-pinveil-launch-r3.md)",
-    "date": "2026-12-24"
+    "id": "M-b3-tracker-2026w52-pack-r3",
+    "title": "Marketing pack for legal review: posts, page and outreach (M-b3-tracker-2026w52)",
+    "result": "passed its checks (file 00-hq/knowledge/marketing/packs/M-b3-tracker-2026w52-r3.md)",
+    "date": "2026-12-30"
+   }
+  },
+  {
+   "id": "design-first-visitor",
+   "name": "First-time visitor",
+   "dept": "design",
+   "aliases": [
+    "Atithi"
+   ],
+   "responsible_for": "Reads a page as a stranger would and says where they would stop or not trust it.",
+   "must_check": [
+    "quotes words that are on the page",
+    "no new claim, price or number"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "design-charts",
+   "name": "Chart specialist",
+   "dept": "design",
+   "aliases": [
+    "Chitragupta"
+   ],
+   "responsible_for": "Checks that charts and number cards are honest and read correctly in three seconds.",
+   "must_check": [
+    "bars start at zero",
+    "every fault has a line and a fix"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "R-b6-chart-check-20261227",
+    "title": "Chart check: Ledger Peaks dashboard",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-26"
    }
   },
   {
@@ -1160,12 +1342,12 @@
    "checked_by": "Fact checker",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "working",
-   "jobs_14d": 3,
+   "jobs_14d": 5,
    "last_job": {
-    "id": "W-mapstory-buyer-page",
-    "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
+    "id": "R-hq-youtube-20261231",
+    "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
     "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "date": "2026-12-31"
    }
   },
   {
@@ -1180,9 +1362,14 @@
    ],
    "checked_by": "Fact checker",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 6,
+   "last_job": {
+    "id": "W-book-21-prompts",
+    "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
+    "result": "rejected by the judges: FIX: - needs at least 1 source link(s) (https://...), found 0",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "content-video",
@@ -1199,12 +1386,12 @@
    "checked_by": "Fact checker",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 17,
+   "jobs_14d": 25,
    "last_job": {
-    "id": "M-b3-tracker-2026w52-reel",
-    "title": "Reel script: M-b3-tracker-2026w52",
-    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-reel.md)",
-    "date": "2026-12-23"
+    "id": "M-hq-site-2026w53-reel",
+    "title": "Reel script: M-hq-site-2026w53",
+    "result": "passed its checks (file 00-hq/knowledge/M-hq-site-2026w53-reel.md)",
+    "date": "2026-12-31"
    }
   },
   {
@@ -1222,12 +1409,12 @@
    "checked_by": "Fact checker",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 17,
+   "jobs_14d": 25,
    "last_job": {
-    "id": "M-b3-tracker-2026w52-hindi",
-    "title": "Hindi versions of the 3 posts: M-b3-tracker-2026w52",
-    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-hindi.md)",
-    "date": "2026-12-25"
+    "id": "M-hq-book1-part107-launch-hindi",
+    "title": "Hindi versions of the 3 posts: M-hq-book1-part107-launch",
+    "result": "passed its checks (file 00-hq/knowledge/M-hq-book1-part107-launch-hindi.md)",
+    "date": "2026-12-30"
    }
   },
   {
@@ -1246,11 +1433,11 @@
    "checked_by": "Fact checker",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 66,
+   "jobs_14d": 19,
    "last_job": {
     "id": "R-b3-tip-20261225",
     "title": "Daily study tip post for exam-kit students (English + Telugu)",
-    "result": "passed its checks (file 00-hq/knowledge/R-b3-tip-20261225.md)",
+    "result": "rejected by the judges: no reason saved",
     "date": "2026-12-25"
    }
   },
@@ -1268,13 +1455,13 @@
    ],
    "checked_by": "Fact checker",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "working",
-   "jobs_14d": 42,
+   "state": "active",
+   "jobs_14d": 22,
    "last_job": {
-    "id": "R-hq-goldfish-20261225",
-    "title": "Weekly goldfish review of HQ PLAN.md",
-    "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "id": "R-b1-goldfish-20261231",
+    "title": "Weekly goldfish review of BotBhai PLAN.md",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-30"
    }
   },
   {
@@ -1292,12 +1479,12 @@
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 7,
+   "jobs_14d": 9,
    "last_job": {
-    "id": "R-legal-claims-lifeboat-20261225",
-    "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
-    "result": "passed its checks (file 00-hq/knowledge/R-legal-claims-lifeboat-20261225.md)",
-    "date": "2026-12-25"
+    "id": "R-legal-claims-botbhai-20261231",
+    "title": "Claims and dark-patterns check: BotBhai add-on pages (Thursday)",
+    "result": "rejected by the judges: FIX: - line 25: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+    "date": "2026-12-31"
    }
   },
   {
@@ -1312,9 +1499,14 @@
    ],
    "checked_by": "Fact checker",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "working",
+   "jobs_14d": 28,
+   "last_job": {
+    "id": "B3-Q16",
+    "title": "Question bank author (Content): 15 original ssc-chsl Section 1 / Paper I questions",
+    "result": "waiting to be worked",
+    "date": "2026-12-31"
+   }
   },
   {
    "id": "content-translator",
@@ -1333,12 +1525,12 @@
    "checked_by": "Fact checker",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 20,
+   "jobs_14d": 28,
    "last_job": {
-    "id": "K287",
-    "title": "Kalpa QR: review the Telugu and Hindi UI strings for natural, simple shop-owner language",
-    "result": "rejected by the judges: FIX:   - Mark every proposed string change as **UNVERIFIED** or revert to the original repo text.   - Provide a source (repo file) for any c",
-    "date": "2026-12-25"
+    "id": "M-hq-book1-part107-launch-telugu",
+    "title": "Telugu versions of the 3 posts: M-hq-book1-part107-launch",
+    "result": "passed its checks (file 00-hq/knowledge/M-hq-book1-part107-launch-telugu.md)",
+    "date": "2026-12-30"
    }
   },
   {
@@ -1355,13 +1547,13 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "working",
-   "jobs_14d": 30,
+   "state": "active",
+   "jobs_14d": 43,
    "last_job": {
-    "id": "M-b3-tracker-2026w52-seo",
-    "title": "SEO help page draft: M-b3-tracker-2026w52",
-    "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "id": "M-hq-book1-part107-launch-seo",
+    "title": "SEO help page draft: M-hq-book1-part107-launch",
+    "result": "passed its checks (file 00-hq/knowledge/M-hq-book1-part107-launch-seo.md)",
+    "date": "2026-12-30"
    }
   },
   {
@@ -1381,6 +1573,29 @@
    "last_job": null
   },
   {
+   "id": "mkt-store-listing",
+   "name": "Store listing specialist",
+   "dept": "marketing",
+   "aliases": [
+    "Dukaan"
+   ],
+   "responsible_for": "Makes store listings easy to find and clear in five seconds, inside store rules.",
+   "must_check": [
+    "character limits kept and counted",
+    "every feature is in the README"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "R-b4-store-listing-20261226",
+    "title": "Store listing check: Tab Lifeboat on the Chrome Web Store",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-26"
+   }
+  },
+  {
    "id": "mkt-social-instagram",
    "name": "Instagram manager",
    "dept": "marketing",
@@ -1394,13 +1609,13 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "active",
-   "jobs_14d": 39,
+   "state": "working",
+   "jobs_14d": 55,
    "last_job": {
-    "id": "R-b1-post-20261225",
-    "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
-    "result": "passed its checks (file 00-hq/knowledge/R-b1-post-20261225.md)",
-    "date": "2026-12-25"
+    "id": "CEO-b1-20261231-1",
+    "title": "BotBhai Salon Outreach Draft",
+    "result": "waiting to be worked",
+    "date": "2026-12-31"
    }
   },
   {
@@ -1415,9 +1630,14 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-mkt-social-youtube",
+    "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "mkt-social-x",
@@ -1434,12 +1654,12 @@
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 6,
+   "jobs_14d": 9,
    "last_job": {
-    "id": "M-b3-tracker-2026w52-hooks",
-    "title": "10 opening hooks: M-b3-tracker-2026w52",
-    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-hooks.md)",
-    "date": "2026-12-23"
+    "id": "M-hq-site-2026w53-hooks",
+    "title": "10 opening hooks: M-hq-site-2026w53",
+    "result": "passed its checks (file 00-hq/knowledge/M-hq-site-2026w53-hooks.md)",
+    "date": "2026-12-30"
    }
   },
   {
@@ -1457,12 +1677,12 @@
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 4,
+   "jobs_14d": 5,
    "last_job": {
-    "id": "R-b6-insight-20261225",
+    "id": "R-b6-insight-20261229",
     "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
-    "result": "passed its checks (file 00-hq/knowledge/R-b6-insight-20261225.md)",
-    "date": "2026-12-24"
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-28"
    }
   },
   {
@@ -1477,9 +1697,14 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-mkt-social-reddit",
+    "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
+    "result": "rejected by the judges: FIX: - Do not present subreddit rule quotes as “as written on the subreddit” when they are UNVERIFIED; change the table to “Self-promotion a",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "mkt-ads",
@@ -1493,9 +1718,14 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-mkt-ads",
+    "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
+    "result": "rejected by the judges: FIX: *   Remove \"Instagram Reels\" (KALPA RULES: no scraping/ads on Instagram). *   Add \"WhatsApp only with opt-in\" if suggesting contact, or",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "mkt-email",
@@ -1509,9 +1739,14 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-mkt-email",
+    "title": "Email and lifecycle marketer (Marketing): The three emails a buyer should get after paying",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "mkt-growth-analyst",
@@ -1528,12 +1763,12 @@
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 1,
+   "jobs_14d": 2,
    "last_job": {
-    "id": "R-advisory-promotion-20261219",
+    "id": "R-advisory-promotion-20261226",
     "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
-    "result": "rejected by the judges: FIX: - Shorten the \"Channels\" list to 5 items at most to obey the Kalpa list length rule. - Shorten the \"Rule flags\" list to 5 items at most",
-    "date": "2026-12-19"
+    "result": "passed its checks (file 00-hq/knowledge/R-advisory-promotion-20261226.md)",
+    "date": "2026-12-25"
    }
   },
   {
@@ -1548,9 +1783,14 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-mkt-pr",
+    "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-mkt-pr.md)",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "mkt-community",
@@ -1566,13 +1806,13 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "working",
-   "jobs_14d": 12,
+   "state": "active",
+   "jobs_14d": 15,
    "last_job": {
-    "id": "R-b5-post-20261225",
+    "id": "R-b5-post-20261231",
     "title": "Telugu Deals: one channel post template for today's calculator",
-    "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "result": "passed its checks (file 00-hq/knowledge/R-b5-post-20261231.md)",
+    "date": "2026-12-30"
    }
   },
   {
@@ -1592,13 +1832,13 @@
    ],
    "checked_by": "Marketing reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "working",
-   "jobs_14d": 22,
+   "state": "active",
+   "jobs_14d": 34,
    "last_job": {
-    "id": "M-b4-tab-lifeboat-2026w52-audience",
-    "title": "Audience notes: M-b4-tab-lifeboat-2026w52",
-    "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "id": "M-b8-map-story-2026w53-brief",
+    "title": "Campaign brief: M-b8-map-story-2026w53",
+    "result": "passed its checks (file 00-hq/knowledge/M-b8-map-story-2026w53-brief.md)",
+    "date": "2026-12-30"
    }
   },
   {
@@ -1615,12 +1855,12 @@
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "working",
-   "jobs_14d": 17,
+   "jobs_14d": 24,
    "last_job": {
-    "id": "M-b3-tracker-2026w52-backcheck",
-    "title": "Meaning check of the Telugu and Hindi posts: M-b3-tracker-2026w52",
+    "id": "M-hq-book1-part107-launch-backcheck",
+    "title": "Meaning check of the Telugu and Hindi posts: M-hq-book1-part107-launch",
     "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "date": "2026-12-31"
    }
   },
   {
@@ -1628,16 +1868,22 @@
    "name": "Lead researcher",
    "dept": "sales",
    "aliases": [],
-   "responsible_for": "Finds businesses that fit, from public sources only.",
+   "responsible_for": "Finds places that let us list our products (listings, directories, groups) and prepares each listing with true facts. Collects no one's contacts to write to them (company book 1.1, 25 Dec 2026).",
    "must_check": [
     "public sources only",
-    "fit reason per lead"
+    "each place's own rule quoted",
+    "no person's contact collected"
    ],
    "checked_by": "Deal desk",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-sales-lead-research",
+    "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "sales-sdr",
@@ -1646,21 +1892,21 @@
    "aliases": [
     "Doot"
    ],
-   "responsible_for": "Drafts personal first messages (sent only after approval).",
+   "responsible_for": "Drafts answers to people who wrote to us first, and the free trial's welcome, day 7 and day 13 notes. Never writes to a stranger; personal notes only to people Sir names or already knows, and every message waits for Sir (company book 1.1, 25 Dec 2026).",
    "must_check": [
-    "uses the lead's real name and need",
-    "opt-out line",
+    "answers only someone who wrote first or whom Sir named",
+    "one-tap stop line",
     "under 80 words"
    ],
    "checked_by": "Deal desk",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "working",
-   "jobs_14d": 23,
+   "state": "active",
+   "jobs_14d": 33,
    "last_job": {
-    "id": "R-b8-outreach-20261225",
-    "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
-    "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "id": "M-hq-book1-part107-launch-outreach",
+    "title": "Outreach message draft: M-hq-book1-part107-launch",
+    "result": "passed its checks (file 00-hq/knowledge/M-hq-book1-part107-launch-outreach.md)",
+    "date": "2026-12-31"
    }
   },
   {
@@ -1675,9 +1921,14 @@
    ],
    "checked_by": "Deal desk",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-sales-closer",
+    "title": "Account executive (Sales): Honest answers to the six reasons someone would not buy",
+    "result": "rejected by the judges: FIX: - add 'Sources:' with the repo files (in `backticks`) your numbers came from",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "sales-partnerships",
@@ -1691,9 +1942,14 @@
    ],
    "checked_by": "Deal desk",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-sales-partnerships",
+    "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "sales-renewals",
@@ -1707,9 +1963,14 @@
    ],
    "checked_by": "Deal desk",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-sales-renewals",
+    "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-sales-renewals.md)",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "sales-solutions",
@@ -1723,9 +1984,14 @@
    ],
    "checked_by": "Deal desk",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 2,
+   "last_job": {
+    "id": "W-bb-owner-doubts",
+    "title": "BotBhai: the ten doubts a shop owner has before saying yes",
+    "result": "rejected by the judges: FIX: - Mark claims not in repo files as UNVERIFIED: “your own Supabase database, not on our servers,” “stop the service at any time,” “expor",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "sales-deal-desk",
@@ -1738,9 +2004,14 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-sales-deal-desk",
+    "title": "Deal desk (Sales): One price sheet, checked against every file",
+    "result": "rejected by the judges: FIX:   - Add rows for all non‑sold products (BotBhai, Exam kits, Tab Lifeboat free plan, Agent template, Kalpa Photo Studio, Telugu naming k",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "cs-support",
@@ -1757,12 +2028,12 @@
    "checked_by": "Customer reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 5,
+   "jobs_14d": 6,
    "last_job": {
-    "id": "R-b6-faq-20261221",
+    "id": "R-b6-faq-20261228",
     "title": "Customer FAQ for AI FinOps + guardrails: 5 questions a first-time user really asks",
     "result": "rejected by the judges: no reason saved",
-    "date": "2026-12-20"
+    "date": "2026-12-28"
    }
   },
   {
@@ -1779,13 +2050,13 @@
    ],
    "checked_by": "Customer reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
+   "state": "active",
+   "jobs_14d": 5,
    "last_job": {
-    "id": "K238",
-    "title": "A287 follow-up: owner cost + ROI report lines in Telugu, Hindi, Tenglish, Hinglish",
-    "result": "rejected by the judges: no reason saved",
-    "date": "2026-12-06"
+    "id": "W-chats-help-pages",
+    "title": "SearchMyAIChats: five help answers for new users",
+    "result": "passed its checks (file 00-hq/knowledge/W-chats-help-pages.md)",
+    "date": "2026-12-26"
    }
   },
   {
@@ -1800,9 +2071,14 @@
    ],
    "checked_by": "Customer reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-cs-success",
+    "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-cs-success.md)",
+    "date": "2026-12-26"
+   }
   },
   {
    "id": "cs-voc",
@@ -1816,9 +2092,14 @@
    ],
    "checked_by": "Customer reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-cs-voc",
+    "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "cs-incident-comms",
@@ -1832,9 +2113,14 @@
    ],
    "checked_by": "Customer reviewer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-cs-incident-comms",
+    "title": "Incident communications (Customer): What we tell buyers when payments or downloads break",
+    "result": "passed its checks (file 00-hq/knowledge/W-first-cs-incident-comms.md)",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "cs-gate",
@@ -1847,9 +2133,14 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-cs-gate",
+    "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-29"
+   }
   },
   {
    "id": "fin-fpa",
@@ -1867,12 +2158,35 @@
    "checked_by": "Internal auditor",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 2,
+   "jobs_14d": 3,
    "last_job": {
-    "id": "R-advisory-unit-economics-20261224",
+    "id": "R-advisory-unit-economics-20261231",
     "title": "Unit economics and break-even per product (Thursday)",
-    "result": "rejected by the judges: FIX: - maths: \" 970 − 70.092 = 2\" is wrong; 970 − 70.092 = 899.91 - maths: \"970 × 2% = 59.40\" is wrong; 2% of 970 = 19.4 - maths: \" 970 × 2 ",
-    "date": "2026-12-24"
+    "result": "rejected by the judges: FIX:   - Compute break‑even sales per product (e.g., 2 sales for single kit to recover ₹199 KYC).   - Clarify that exam kits are not on sale",
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "fin-ai-cost",
+   "name": "AI cost advisor",
+   "dept": "finance",
+   "aliases": [
+    "Mitavyayi"
+   ],
+   "responsible_for": "Finds AI spending a customer can cut, in the right order, for Ledger Peaks.",
+   "must_check": [
+    "every saving shows its sum",
+    "waste before commitments"
+   ],
+   "checked_by": "Internal auditor",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "R-b6-ai-cost-20261230",
+    "title": "AI cost advice on the sample X-ray",
+    "result": "rejected by the judges: FIX: - Delete the invented subscription prices (₹1,999 / ₹4,999 / ₹7,999 per month) and the ₹4,999 audit purchase; COMPANY FACTS say nothing",
+    "date": "2026-12-30"
    }
   },
   {
@@ -1910,9 +2224,14 @@
    ],
    "checked_by": "Internal auditor",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-fin-billing",
+    "title": "Billing and refunds (Finance): What must match when the first real sale arrives",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "fin-tax",
@@ -1925,9 +2244,14 @@
    ],
    "checked_by": "Internal auditor",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-fin-tax",
+    "title": "Tax (GST and VAT) (Finance): What changes in tax the day PayPal opens",
+    "result": "rejected by the judges: FIX: - Remove the statement “Kalpa Labs is not registered under GST” or mark it **UNVERIFIED** since no repo file confirms GST registration ",
+    "date": "2026-12-27"
+   }
   },
   {
    "id": "fin-auditor",
@@ -1959,12 +2283,12 @@
    "checked_by": "Compliance officer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "working",
-   "jobs_14d": 58,
+   "jobs_14d": 89,
    "last_job": {
-    "id": "L-R-b5-post-20261224",
-    "title": "Legal check of R-b5-post-20261224 (b5): Telugu Deals: one channel post template for today's calculator",
+    "id": "L-M-b3-tracker-2026w52-pack-r3",
+    "title": "Legal check of M-b3-tracker-2026w52-pack-r3 (marketing): Marketing pack for legal review: posts, page and outreach (M-b3",
     "result": "waiting to be worked",
-    "date": "2026-12-25"
+    "date": "2026-12-31"
    }
   },
   {
@@ -1982,12 +2306,12 @@
    "checked_by": "Compliance officer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
    "state": "active",
-   "jobs_14d": 3,
+   "jobs_14d": 5,
    "last_job": {
-    "id": "R-legal-pages-terms-20261224",
+    "id": "R-legal-pages-terms-20261231",
     "title": "Terms, refund and delivery pages vs company facts (Thursday)",
-    "result": "rejected by the judges: FIX: - line 5: the quoted words \"Legal name, address, email & phone must appear sit\" are not in the file reviewed; copy them exactly or drop",
-    "date": "2026-12-23"
+    "result": "rejected by the judges: FIX: - line 22: the quoted words \"Buyers outside India pay in US dollars through Pay\" are not in the file reviewed; copy them exactly or dro",
+    "date": "2026-12-31"
    }
   },
   {
@@ -2002,9 +2326,14 @@
    ],
    "checked_by": "Compliance officer",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-legal-ip",
+    "title": "Product, IP and licensing (Legal and compliance): Licences of every map, font, icon and data set inside the two paid ski",
+    "result": "rejected by the judges: FIX: - line 27: the quoted words \"World Bank ‘Fair Use’ policy – permits non‑commerc\" are not in the file reviewed; copy them exactly or dro",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "legal-compliance",
@@ -2017,21 +2346,26 @@
    ],
    "checked_by": "Gatekeeper board",
    "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
-   "state": "idle",
-   "jobs_14d": 0,
-   "last_job": null
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-legal-compliance",
+    "title": "Compliance officer (Legal and compliance): Compliance read of the one page that takes money",
+    "result": "rejected by the judges: FIX: - line 7: name the checklist rule it breaks (L1-L30) - line 8: the quoted words \"Requires paid Claude plan with code execution\" are not",
+    "date": "2026-12-28"
+   }
   }
  ],
  "tasks_by_status": {
-  "review": 262,
-  "rejected": 363,
-  "done": 272,
-  "todo": 23
+  "review": 363,
+  "rejected": 505,
+  "done": 349,
+  "todo": 46
  },
  "money": {
   "real_payments_30d": 0,
   "refunds_30d": 0,
-  "ledger_date": "2026-12-25",
+  "ledger_date": "2026-12-31",
   "streams": [
    {
     "id": "kits",

@@ -1,6 +1,6 @@
 // The PinVeil v2 site in a simulated browser (jsdom) against an in-memory fake of the API (test/fake-api.js):
 // the landing sandbox in all three modes, the "what a camera sees" panel, the dashboard from sign-up to keys,
-// origins and confirms, the status page and the phone page, plus page-wide rules (CSP, no third parties, honest copy).
+// origins and confirms and the phone page (status page: status.test.js), plus page-wide rules (CSP, no third parties, honest copy).
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -168,7 +168,7 @@ test("sandbox, Earphones: asks for earphones first, speaks a number each step, d
   await until(() => t.$("sbVerdict").textContent === "Unlocked", "unlock");
   const ses = [...t.fake.state.sessions.values()].pop();
   assert.deepStrictEqual(t.w.spoken.slice(-4), ses.shifts.map(String), "one spoken number per step");
-  assert.strictEqual(t.$("camScreen").textContent, "6,561", "9 options per digit, said honestly");
+  assert.strictEqual(t.$("camScreen").textContent, "10,000", "offsets 0-9 (pen test F3): the camera learns nothing, said honestly");
   t.close();
 });
 
@@ -291,25 +291,6 @@ test("dashboard: a lost session sends you back to sign in with a reason", async 
   t.d.querySelector('#evMode [data-mode="test"]').click();
   await until(() => !t.$("auth").classList.contains("hidden"), "back to sign in");
   assert.match(t.$("authMsg").textContent, /signed out/);
-  t.close();
-});
-
-// ---------------- status ----------------
-test("status: working, failing and unreachable are each shown honestly", async () => {
-  let t = load("status/index.html");
-  await until(() => t.$("statusTitle").textContent !== "Checking…", "status");
-  assert.strictEqual(t.$("statusTitle").textContent, "All systems working");
-  assert.strictEqual(t.$("version").textContent, "2.0.0");
-  t.close();
-  t = load("status/index.html", { fakeOpts: { health: { status: 503, body: { ok: false, version: "2.0.0", checks: { store: "ok", secret: "missing" } } } } });
-  await until(() => t.$("statusTitle").textContent !== "Checking…", "status");
-  assert.strictEqual(t.$("statusTitle").textContent, "Not working right now");
-  assert.match(t.$("checks").textContent, /Not set up/);
-  t.close();
-  t = load("status/index.html", { before: (w) => { w.fetch = async () => { throw new TypeError("offline"); }; } });
-  await until(() => t.$("statusTitle").textContent !== "Checking…", "status");
-  assert.strictEqual(t.$("statusTitle").textContent, "Unknown");
-  assert.match(t.$("statusText").textContent, /won't guess/);
   t.close();
 });
 

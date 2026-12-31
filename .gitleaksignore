@@ -38,3 +38,32 @@ a539c48bac8199d57fc1211b059a2ee25320b3ba:.github/workflows/brain.yml:generic-api
 d1418a264023d3810e7453e2d926bf9779ad3811:.github/workflows/lib-docs.yml:generic-api-key:31
 # 24 Dec 2026: a made-up test payment ID typed into the #key-in box in a browser test (PR 298), not a secret.
 3d16d504bf944a4909cf3479c7aa7c18251100d0:04-extensions/src/tests/e2e/v29.e2e.mjs:generic-api-key:51
+# 25 Dec 2026: fake keys built in a test of the brain's privacy check (00-hq/brain/test_private.py), on another thread's branch; the whole-history scan reads every branch
+95c75e3dc8d5041d960a11ab93fdac1880c844b6:00-hq/brain/test_private.py:generic-api-key:19
+# 25 Dec 2026: Drupal theme_token in OpenGameArt pages saved by the Map Story trip media tool (another thread's branch), not a secret
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/mixkit_license.html:generic-api-key:50
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/mixkit_travel.html:generic-api-key:50
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_airplane.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_car+engine.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_motorcycle.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_ocean+waves.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_train.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_whoosh.html:generic-api-key:41
+
+# 26 Dec 2026: old deleted OpenGameArt audio/HTML download pages in commit df65a877 (not secrets; TruffleHog 0 secrets).
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_air-whoosh_whoosh2_0.wav.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_beach-ocean-waves_jasinski-wave-prev.ogg.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_beach-ocean-waves_jasinski-wave-prev.ogg:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_car-engine-start-01_engine_start_01.mp3.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_car-engine-start-01_engine_start_01.mp3:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_car-engine-start-up-02_engine_start_up_01.mp3.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_car-engine-start-up-02_engine_start_up_01.mp3:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_motor-sound-effect_motor_looping.mp3.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_swishes-sound-pack_swishprev.mp3.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_swishes-sound-pack_swishprev.mp3:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_water-waves_transitking-wave-prev.ogg.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_water-waves_transitking-wave-prev.ogg:generic-api-key:43
+# 31 Dec 2026: the public label "kalpa-order-claim-v1" that names a kind of signature (PR 407), not a key; both lines read at this
+# commit, and the branch has since been reworded. The scan reads old commits too.
+b42d0d17ddf6878979eda3e92dcc7dc0caa4fc33:00-hq/site/netlify/functions/_apps/claim.mjs:generic-api-key:17
+b42d0d17ddf6878979eda3e92dcc7dc0caa4fc33:00-hq/site/netlify/functions/_apps/claim.mjs:generic-api-key:22

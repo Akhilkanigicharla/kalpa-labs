@@ -789,5 +789,143 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/D-C05.md"
+ },
+ {
+  "id": "R-advisory-promotion-20261226",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Prachar",
+  "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
+  "details": "Follow your SOP. Rank channels by the numbers in the files, not by hope; flag any step that breaks Kalpa rules.",
+  "status": "review",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/SOFT-LAUNCH.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "created": "2026-12-26T00:00:00Z",
+  "recurring": "promotion",
+  "playbook": "growth-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-25T20:56:54Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-growth-analyst",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-promotion-20261226.md"
+ },
+ {
+  "id": "R-advisory-pricing-20261228",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mudra",
+  "title": "Weekly pricing review against recorded rival prices (Monday)",
+  "details": "Follow your SOP. Prices are in COMPANY FACTS; rival prices only from the research files given.",
+  "status": "rejected",
+  "read": [
+   "04-extensions/research/v2-pricing-2026-12-12.md",
+   "00-hq/research/competitors-2026-11-11.md",
+   "01-botbhai/docs/sales/prices.json"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "pricing",
+  "playbook": "pricing-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-28T01:26:13Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "gate",
+  "role": "product-pricing",
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0"
+ },
+ {
+  "id": "R-advisory-rivals-lifeboat-20261229",
+  "world": "advisory",
+  "priority": "P2",
+  "owner": "Spardha",
+  "title": "Competitor read-out: Tab Lifeboat (Tuesday)",
+  "details": "Follow your SOP for Tab Lifeboat. Date every fact with its file's date; data older than 60 days is a gap.",
+  "status": "review",
+  "read": [
+   "04-extensions/research/v2-competitors-2026-12-12.md",
+   "04-extensions/research/competitor-teardown-2026-12-04.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "rivals-lifeboat",
+  "playbook": "competitor-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-29T00:54:52Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-rivals-lifeboat-20261229.md"
+ },
+ {
+  "id": "R-advisory-unit-economics-20261231",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Ganit",
+  "title": "Unit economics and break-even per product (Thursday)",
+  "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
+  "status": "rejected",
+  "read": [
+   "03-kits/docs/go-to-market-2026-12-04.md",
+   "00-hq/revenue/received.csv",
+   "00-hq/revenue/README.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "unit-economics",
+  "playbook": "unit-economics",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-31T01:28:26Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "fin-fpa",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Compute break‑even sales per product (e.g., 2 sales for single kit to recover ₹199 KYC).  \n- Clarify that exam kits are not on sale yet; only Map/Chart skills and the video are.  \n- Mention the Razorpay new‑merchant offer (0% fee for 90 days) and its impact on unit economics.  \n- Add any cost of goods or recurring hosting/domain fees if they exist.  \n- Verify and include the actual Razorpay KYC fee (₹199) once confirmed."
+ },
+ {
+  "id": "R-advisory-rivals-kits-20270101",
+  "world": "advisory",
+  "priority": "P2",
+  "owner": "Spardha",
+  "title": "Competitor read-out: exam kits (Friday)",
+  "details": "Follow your SOP for the exam kits. Date every fact with its file's date; data older than 60 days is a gap.",
+  "status": "todo",
+  "read": [
+   "03-kits/research/a151-exam-market.md",
+   "03-kits/docs/go-to-market-2026-12-04.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "rivals-kits",
+  "playbook": "competitor-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-31T18:57:57Z",
+  "last_error": "no model answered"
  }
 ]

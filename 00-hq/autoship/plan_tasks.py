@@ -47,6 +47,18 @@ def from_open_work(jobs, data, pol):
     return added, ideas
 
 
+def hold(jobs, queue):
+    """Tasks whose job is with Google Antigravity just now (00-hq/crew/agy_jobs.py) are skipped here, so two builders never do one job.
+    -> True when something changed."""
+    away, changed = {f"T-{j['id']}" for j in jobs if j.get("waits") == "antigravity"}, False
+    for i in queue["items"]:
+        if bool(i.get("held")) != (i["id"] in away):
+            changed = True
+            i.pop("held", None)
+            i.update({"held": True} if i["id"] in away else {})
+    return changed
+
+
 def close_finished(jobs, queue, done):
     """A job whose task is merged comes off the open work list."""
     merged = {i["id"] for i in queue["items"] if i.get("status") == "merged"}
@@ -59,7 +71,7 @@ def close_finished(jobs, queue, done):
 def open_jobs():
     try:
         import open_work
-        return open_work.items(A.ROOT)
+        return [j for j in open_work.items(A.ROOT) if open_work.started(j)]
     except (Exception, SystemExit) as e:  # the list is a help, never a reason to build nothing
         print(f"open work list not read: {str(e)[:120]}")
         return []
@@ -73,6 +85,8 @@ def plan(env, dry_run=False, want=3, call=None, jobs=None):
     if live and jobs:
         import open_work
         close_finished(jobs, q, open_work.done)
+        if hold(jobs, q):
+            A.save(A.QUEUE, q)
     took, ideas = from_open_work(jobs, data, pol)
     if took and not dry_run:
         A.save(B.SPECS, data)

@@ -1,0 +1,126 @@
+{
+ "made_at_utc": "2026-12-29 03:00:00",
+ "setups": [
+  {
+   "setup": "H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3584.55,
+   "cancel": 3635.94,
+   "kind": "run through resting sell stops",
+   "distance_atr": 2.45,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.445,
+   "p_side_24h": 0.593,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.3959,
+   "rank": 1
+  },
+  {
+   "setup": "Donchian H1 + Donchian M30",
+   "side": 1,
+   "trigger": 3616.55,
+   "cancel": 3582.66,
+   "kind": "breakout above the channel",
+   "distance_atr": 0.32,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.925,
+   "p_side_24h": 0.407,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.3763,
+   "rank": 2
+  },
+  {
+   "setup": "Donchian H1 + Donchian M30 + Prior-day high/low + H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3582.66,
+   "cancel": 3616.55,
+   "kind": "breakout below the channel",
+   "distance_atr": 2.62,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.419,
+   "p_side_24h": 0.593,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.3727,
+   "rank": 3
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3619.86,
+   "cancel": 3589.77,
+   "kind": "run through resting buy stops",
+   "distance_atr": 0.61,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.858,
+   "p_side_24h": 0.407,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.3492,
+   "rank": 4
+  },
+  {
+   "setup": "Donchian H4 + Prior-week high/low",
+   "side": -1,
+   "trigger": 3570.16,
+   "cancel": 3651.95,
+   "kind": "breakout below the channel",
+   "distance_atr": 3.7,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.277,
+   "p_side_24h": 0.593,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.2467,
+   "rank": 5
+  },
+  {
+   "setup": "Prior-day high/low",
+   "side": 1,
+   "trigger": 3645.75,
+   "cancel": 3582.66,
+   "kind": "break of yesterday's high",
+   "distance_atr": 2.85,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.421,
+   "p_side_24h": 0.407,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1715,
+   "rank": 6
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3648.45,
+   "cancel": 3589.77,
+   "kind": "run through resting buy stops",
+   "distance_atr": 3.08,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.386,
+   "p_side_24h": 0.407,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1571,
+   "rank": 7
+  }
+ ]
+}

@@ -18,7 +18,7 @@ Proof run 21 Nov: `npm test` (19 pass), tap sweep `00-hq/site/tests/test_tap_swe
 | 11 | Reusable data table | ➖ Parent summary is a short list. |
 | 12 | Advanced filtering | ➖ Two languages, lesson list only. |
 | 13 | Keyboard shortcuts | ➖ Kids on phones/tablets. |
-| 14 | Tier-based UI indicators | ➖ No paid tier yet (C80). |
+| 14 | Tier-based UI indicators | ✅ 22 Dec 2026: family pack lessons show a lock and "Family pack" on the home list (only when the lock is on); the grown-ups screen shows free vs pack, price, and unlocked/checking/refunded state. No buy prompt on child screens. |
 | 15 | Onboarding data capture | ➖ No account; only the language choice. |
 | 16 | Referral pages | ➖ Not live. |
 | 17 | Custom 404 | ✅ `404.html` added 21 Nov (A328). |

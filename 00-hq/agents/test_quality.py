@@ -29,9 +29,9 @@ class Routing(unittest.TestCase):
                 if m[0] == R.OR:
                     self.assertTrue(m[2].endswith(":free"), m[2])  # OpenRouter only on free ids
         self.assertNotIn(R.GQ, {m[0] for m in R.ROUTES["long"]})  # Groq free 8k tokens/min can't take long context
-        # A530 bake-off: Gemma 4 31B (Google, free) writes first where it scored best; OpenRouter's Nemotron stays second for code
+        # A530 bake-off: Gemma 4 31B (Google, free) writes first where it scored best; Groq Qwen3.8 follows (Nemotron 404 fallback last)
         self.assertEqual(R.ROUTES["code"][0][2], "gemma-4-31b-it")
-        self.assertEqual(R.ROUTES["code"][1][0], R.OR)
+        self.assertEqual(R.ROUTES["code"][1][0], R.GQ)
 
     def test_judge_from_another_family(self):
         self.assertEqual(R.family("openai/gpt-oss-120b"), "openai")
@@ -51,7 +51,7 @@ class Routing(unittest.TestCase):
             return {"choices": [{"message": {"content": "ok"}}]}
         env = {"OPENROUTER_API_KEY": "o", "GROQ_API_KEY": "g"}
         self.assertEqual(R.call(R.ROUTES["copy"], [], env, post)[1], "openai/gpt-oss-120b")  # copy stops at 20
-        self.assertEqual(R.call(R.ROUTES["code"], [], env, post)[1], "nvidia/nemotron-3-ultra-550b-a55b:free")
+        self.assertEqual(R.call(R.ROUTES["code"], [], {"OPENROUTER_API_KEY": "o"}, post)[1], "nvidia/nemotron-3-ultra-550b-a55b:free")
         self.assertNotIn("google/gemma-4-31b-it:free", seen)
         R.USAGE.clear()
 

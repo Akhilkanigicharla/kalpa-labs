@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#262c4a">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="PinVeil owner admin: customers, plans, sign-in help, errors and feature switches. Kalpa admins only.">
+<title>PinVeil admin · Kalpa admins only</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../tap.css">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../kui/kalpa-ui.css">
+<script src="../tap.js" defer></script>
+</head>
+<body class="dash admin">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" width="32" height="32"><span>PinVeil admin</span></a>
+    <button type="button" class="linkbtn hidden" id="lockBtn">Lock this tab</button>
+    <button type="button" class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<main id="main" class="app-main">
+  <h1 class="sr">PinVeil owner admin</h1>
+
+  <form class="card auth" id="tokenForm" novalidate>
+    <h2>Kalpa admins only</h2>
+    <p class="muted">Type the admin token (the <code>PINVEIL_ADMIN_TOKEN</code> set in Netlify). It stays in this tab only and is checked by the server on every call. Every action here is logged before it runs.</p>
+    <div class="field">
+      <label for="tokenIn">Admin token</label>
+      <input id="tokenIn" type="password" autocomplete="off" spellcheck="false" minlength="32" maxlength="200" aria-describedby="tokenErr">
+      <p class="err" id="tokenErr" role="alert"></p>
+    </div>
+    <button type="submit" class="btn" id="tokenBtn">Open admin</button>
+  </form>
+
+  <div id="app" class="hidden">
+    <section class="card" aria-labelledby="swH">
+      <h2 id="swH">Feature switches</h2>
+      <p class="muted small">Turn a feature off at once, without a deploy. Customers see a plain “paused for now” message; webhooks wait in the queue and go out when switched back on.</p>
+      <div id="switches" class="switches" aria-busy="true"><span class="skel"></span><span class="skel"></span></div>
+      <p class="msg" id="swMsg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="custH">
+      <h2 id="custH">Customers <span class="muted small" id="custCount"></span></h2>
+      <form id="searchForm" class="row" role="search" novalidate>
+        <label class="sr" for="searchIn">Search by business name or account id</label>
+        <input id="searchIn" type="search" placeholder="Search by name or own_…" maxlength="60" autocomplete="off">
+        <button type="submit" class="btn small">Search</button>
+      </form>
+      <div class="table-wrap" tabindex="0" aria-label="Customers"><table class="tbl">
+        <thead><tr><th scope="col">Business</th><th scope="col">Joined</th><th scope="col">Last seen</th><th scope="col">Plan</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="custRows"></tbody></table></div>
+      <p class="muted hidden" id="custEmpty">No customers match.</p>
+      <div id="custErr"></div>
+    </section>
+
+    <section class="card hidden" id="detail" aria-labelledby="detH" tabindex="-1">
+      <h2 id="detH">Customer</h2>
+      <p class="muted small">Read-only: what this customer sees in their dashboard. Opening it was written to the admin log.</p>
+      <dl class="dl" id="detOwner"></dl>
+      <h3>Projects</h3>
+      <ul class="plain" id="detProjects"></ul>
+      <h3>Plan by hand</h3>
+      <form class="row" id="planForm" novalidate>
+        <label class="sr" for="planSel">Plan</label><select id="planSel"><option value="free">Free</option><option value="starter">Starter</option><option value="pro">Pro</option></select>
+        <label class="sr" for="planUntil">Until (empty = no end)</label><input id="planUntil" type="date">
+        <button type="submit" class="btn small quiet">Set plan</button>
+      </form>
+      <p class="muted small">Refunds are made in the Razorpay or PayPal dashboard; then end the plan here.</p>
+      <div class="row">
+        <button type="button" class="btn small quiet" id="helpBtn">Sign-in help link</button>
+        <button type="button" class="btn small danger" id="blockBtn">Pause account</button>
+        <button type="button" class="linkbtn" id="detClose">Close</button>
+      </div>
+      <div id="helpOut" class="note hidden"><p id="helpNote"></p><div class="code"><pre id="helpLink"></pre></div><button type="button" class="btn small quiet" id="helpCopy">Copy link</button></div>
+      <p class="msg" id="detMsg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="bkH">
+      <h2 id="bkH">Backup</h2>
+      <p class="muted small">A copy of every account, project, key index and PIN record (PINs only as peppered hashes). Keep it somewhere private; restore steps are in <code>dev/restore-backup.mjs</code>. Taking one is logged.</p>
+      <button type="button" class="btn small quiet" id="bkBtn">Download backup</button>
+      <p class="msg" id="bkMsg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="errH">
+      <h2 id="errH">Errors (14 days)</h2>
+      <ul class="plain list" id="errList"></ul>
+    </section>
+    <section class="card" aria-labelledby="logH">
+      <h2 id="logH">Admin log</h2>
+      <ul class="plain list" id="logList"></ul>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlgConfirm" aria-labelledby="cfTitle" aria-describedby="cfText"><h2 id="cfTitle"></h2><p id="cfText"></p>
+  <div class="field"><label for="cfReason">Reason (kept in the admin log)</label><input id="cfReason" type="text" maxlength="200" autocomplete="off"></div>
+  <div class="row"><button type="button" class="btn quiet" id="cfNo">Cancel</button><button type="button" class="btn danger" id="cfGo">Confirm</button></div></dialog>
+
+<footer class="foot app-foot"><div class="foot-in"><p>© 2026 Kalpa Labs · Admin</p><p class="foot-links"><a href="../privacy">Privacy</a><a href="https://kalpalabs.dpdns.org/terms">Terms</a><a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></p></div></footer>
+<script src="../src/site.js"></script>
+<script src="../src/api.js"></script>
+<script src="../src/admin.js"></script>
+</body>
+</html>

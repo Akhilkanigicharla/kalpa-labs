@@ -88,4 +88,4 @@ def test_pattern_says_only_what_the_notification_states():
 
 def test_sources_are_official_and_checked_today():
     assert SHEET["sources"][0] == SHEET["official_url"] == "https://www.tgprb.in" and len(SHEET["sources"]) >= 3
-    assert all(re.match(r"https://(www|doc)\.tgprb\.in(/|$)", u) for u in SHEET["sources"]) and SHEET["checked"] == "2026-12-05"
+    assert all(re.match(r"https://(www|doc)\.tgprb\.in(/|$)", u) for u in SHEET["sources"]) and SHEET["checked"] == "2026-12-26"

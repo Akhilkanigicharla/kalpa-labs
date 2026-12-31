@@ -1,0 +1,8 @@
+usage_date_utc,model,workspace,api_key,usage_type,token_type,usage
+2026-10-12,claude-sonnet-4-5-20250929,Support bot,support-prod,standard,input_tokens,300000
+2026-10-12,claude-sonnet-4-5-20250929,Support bot,support-prod,standard,output_tokens,150000
+2026-10-12,claude-sonnet-4-5-20250929,Support bot,support-prod,standard,cache_read_input_tokens,600000
+2026-10-12,claude-sonnet-4-5-20250929,Support bot,support-prod,standard,cache_creation_input_tokens,100000
+2026-10-12,claude-haiku-4-5-20251001,Tagging,tagger,standard,input_tokens,200000
+2026-10-12,claude-haiku-4-5-20251001,Tagging,tagger,standard,output_tokens,50000
+2026-10-12,claude-haiku-4-5-20251001,Tagging,tagger,standard,web_search_requests,3

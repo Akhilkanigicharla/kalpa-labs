@@ -189,6 +189,20 @@ rows_low = [{"date": dt.date(2026, 12, 3), "site": "kalpa-labs", "credits": 210}
 t("keeps a deploy in reserve for Akhil", A.plan(POL, {}, {}, "h", False, [c_auto], rows_low, D)["action"] == "go")
 rows_lower = [{"date": dt.date(2026, 12, 3), "site": "kalpa-labs", "credits": 225}]  # 1 left: reserve
 t("last deploy of the month stays with Akhil", A.plan(POL, {}, {}, "h", False, [c_auto], rows_lower, D)["action"] == "wait")
+rel = {"by": "Akhil, chat 25 Dec 12:55 UTC", "at": "2026-12-19T10:00:00Z", "expires": "2026-12-20T10:00:00Z"}
+noon = dt.datetime(2026, 12, 19, 12, 0, tzinfo=dt.timezone.utc)
+t("no word from Akhil = the reserve stays", A.reserve_release({}, noon) is None)
+t("a release without whose word it is = none", A.reserve_release({"reserve_release": dict(rel, by=" ")}, noon) is None)
+t("a release after it expires = none", A.reserve_release({"reserve_release": rel}, noon + dt.timedelta(days=2)) is None)
+t("Akhil's release counts before it expires", A.reserve_release({"reserve_release": rel}, noon) == rel)
+_now = A.now
+A.now = lambda: noon
+t("his word releases the last deploy of the month",
+  A.plan(POL, {"reserve_release": rel}, {}, "h", False, [c_auto], rows_lower, D)["action"] == "go")
+t("his word does not pass held changes", A.plan(POL, {"reserve_release": rel}, {}, "h", False, [c_auto, c_other], rows_lower, D)["action"] == "held")
+rows_none = [{"date": dt.date(2026, 12, 3), "site": "kalpa-labs", "credits": 240}]  # nothing left
+t("his word cannot spend past the Netlify cap", A.plan(POL, {"reserve_release": rel}, {}, "h", False, [c_auto], rows_none, D)["action"] == "wait")
+A.now = _now
 rows_today = rows + [{"date": D, "site": "kalpa-labs", "credits": 15}]
 t("one deploy a day (budget tool)", A.plan(POL, {}, {}, "h", False, [c_auto], rows_today, D)["action"] == "wait")
 
@@ -261,6 +275,17 @@ t("deploy plan: go with budget left", A.plan(POL, {}, {}, head, False, commits, 
 A.runner.call = old_call
 A.ROOT, A.QUEUE, A.STATE, A.CONTROL = saved
 shutil.rmtree(tmp, ignore_errors=True)
+
+# ---- one word = one deploy: recording the deploy removes Akhil's release
+import types
+rdir = tempfile.mkdtemp()
+_c, _s, _d = A.CONTROL, A.STATE, A.DEPLOYS
+A.CONTROL, A.STATE, A.DEPLOYS = (os.path.join(rdir, n) for n in ("control.json", "state.json", "deploys.csv"))
+A.save(A.CONTROL, {"paused": False, "reserve_release": {"by": "Akhil", "at": "2026-12-25T12:55:00Z", "expires": "2099-01-01T00:00:00Z"}})
+A.cmd_record(types.SimpleNamespace(sha="abc1234def", deploy_id="d1", rolled_back_to=""), {})
+t("a made deploy uses up the release", "reserve_release" not in A.load(A.CONTROL) and A.reserve_release(A.load(A.CONTROL)) is None)
+A.CONTROL, A.STATE, A.DEPLOYS = _c, _s, _d
+shutil.rmtree(rdir, ignore_errors=True)
 
 print(f"\nautoship tests: {ok} passed, {fail} failed")
 sys.exit(1 if fail else 0)

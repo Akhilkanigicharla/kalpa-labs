@@ -16,8 +16,10 @@ No key = no change: deals keep whatever link the team typed (EarnKaro links made
 A link is used only if Cuelinks says it earns (`affiliated: true`) AND following its redirects lands on the same
 product (same store, same item id). The key is never printed, logged or written to a file.
 """
+import ipaddress
 import json
 import re
+import socket
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -198,12 +200,20 @@ def _item_key(url: str):
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a, **k):
-        return None
+    def redirect_request(self, *a, **k): return None
 
 
 def _next_hop(url: str, timeout: float = 10) -> str | None:
     """One request without following redirects; returns the Location, or None when we arrived."""
+    u = urllib.parse.urlsplit(url)
+    if u.scheme != "https" or not (u.hostname or "").strip():
+        raise LinkError("refused non-https redirect")
+    try:
+        infos = socket.getaddrinfo(u.hostname, u.port or 443, type=socket.SOCK_STREAM)
+    except OSError:
+        raise LinkError("link host not reachable") from None
+    if not infos or any(not ipaddress.ip_address(s[4][0].split("%", 1)[0]).is_global for s in infos):
+        raise LinkError("refused non-public redirect target")
     opener = urllib.request.build_opener(_NoRedirect)
     for method in ("HEAD", "GET"):
         req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
@@ -285,9 +295,5 @@ def check(product_page: str, env: dict, out=print, post=_http_post, hop=_next_ho
 
 
 if __name__ == "__main__":
-    import os
-    import sys
-    if len(sys.argv) == 3 and sys.argv[1] == "--check":
-        sys.exit(check(sys.argv[2], os.environ))
-    print("usage: python affiliate.py --check <product page URL>")
-    sys.exit(2)
+    import os, sys
+    sys.exit(check(sys.argv[2], os.environ)) if len(sys.argv) == 3 and sys.argv[1] == "--check" else print("usage: python affiliate.py --check <product page URL>") or sys.exit(2)

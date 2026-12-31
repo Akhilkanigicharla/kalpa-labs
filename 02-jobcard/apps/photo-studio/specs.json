@@ -1,12 +1,12 @@
 {
-  "_about": "Kalpa Photo Studio photo rules. First written 7 Nov 2026; checked against official pages on 11 Dec 2026 (IST) for India passport, India e-Visa, US, UK, Canada and Australia, and on 22 Dec 2026 for Schengen (each 'sources' list = the pages read). On 23 Dec 2026 glasses, expression and editing rules were read for every entry, Canada visa and Japan visa were added, the Canada online-renewal pixel sizes were fixed, and UAE was moved to not_offered (no government page states a size). Re-check every 6 months or when a source changes.",
+  "_about": "Kalpa Photo Studio photo rules. First written 7 Nov 2026; checked against official pages on 11 Dec 2026 (IST) for India passport, India e-Visa, US, UK, Canada and Australia, and on 22 Dec 2026 for Schengen (each 'sources' list = the pages read). On 23 Dec 2026 glasses, expression and editing rules were read for every entry, Canada visa and Japan visa were added, the Canada online-renewal pixel sizes were fixed, and UAE was moved to not_offered (no government page states a size). Re-check every 6 months or when a source changes. On 25 Dec 2026 OCI card, US DV lottery, Ireland passport, China visa (print) and Singapore passport were added, each read on official pages; New Zealand, Philippines and Malaysia went to not_offered with the reason.",
   "_fields": {
     "print_mm": "Printed photo size, width x height in millimetres.",
     "head_mm": "Head height on the photo, chin to top of head (crown, including hair), in mm.",
     "head_pct": "Head height as a percentage of photo height, used when the rule is stated that way.",
     "eye_from_bottom_mm": "Eye line distance from the bottom edge, in mm.",
     "background": "What the rule says, in words. fill_hex is only the colour the beta background tool paints.",
-    "digital": "Rules for an online upload file: pixel limits, square or not, file size in KB, format.",
+    "digital": "Rules for an online upload file: pixel limits, square or not, file size in KB, format. make_px (optional) is the size the app makes when the official minimum is very small.",
     "self_print": "false when the official rule says a home-made or self-printed photo is not accepted for that use (the app then warns).",
     "sources": "Official pages (and for India, mission notices) read on verified_on, with what each one confirmed.",
     "glasses": "off = take glasses off; clear-ok = allowed if the eyes are clear, no tint, no glare; unstated = the rule says nothing.",
@@ -406,6 +406,249 @@
         "Embassy of Japan in Ireland visa form (read 23 Dec 2026): 45 x 35 mm",
         "Consulate-General of Japan in Mumbai photo page (read 23 Dec 2026): 45 x 45 mm, white (differs; noted)"
       ]
+    },
+    {
+      "id": "oci-card",
+      "country": "India",
+      "document": "OCI card (Overseas Citizen of India)",
+      "print_mm": {
+        "w": 51,
+        "h": 51
+      },
+      "head_mm": null,
+      "head_pct": {
+        "min": 70,
+        "max": 80
+      },
+      "eye_from_bottom_mm": null,
+      "background": "Plain light colour, not white, no border",
+      "fill_hex": "#E8E8E8",
+      "digital": {
+        "square": true,
+        "min_px": {
+          "w": 200,
+          "h": 200
+        },
+        "max_px": {
+          "w": 3500,
+          "h": 3500
+        },
+        "make_px": {
+          "w": 600,
+          "h": 600
+        },
+        "file_kb": {
+          "min": null,
+          "max": 500
+        },
+        "format": "JPEG"
+      },
+      "notes": "The OCI portal asks for a square JPEG of 200 to 3500 px (the app makes 600 x 600 for detail), at most 1 MB for registration and 500 KB for other services, so the app keeps it under 500 KB. The background must be light but not white. The portal says 80% face coverage; consulate guides say 70 to 80%.",
+      "confidence": "high",
+      "verify_url": "https://ociservices.gov.in/welcome",
+      "verify_also": [
+        "https://www.indembassyuae.gov.in/page/procedure-for-applying-oci/",
+        "https://cgibirmingham.gov.in/page/display/53"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-25",
+      "self_print": true,
+      "glasses": "clear-ok",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-25",
+      "sources": [
+        "OCI portal (ociservices.gov.in/welcome): square, 200 to 3500 px, JPEG, 1 MB registration / 500 KB other services, light background not white, 80% face, print at least 51 x 51 mm",
+        "Indian Embassy UAE OCI page: 51 x 51 mm, light background, not white",
+        "CGI Birmingham OCI page: no tinted glasses, do not retouch"
+      ]
+    },
+    {
+      "id": "us-dv-lottery",
+      "country": "United States",
+      "document": "Diversity Visa (green card lottery) entry photo",
+      "print_mm": {
+        "w": 51,
+        "h": 51
+      },
+      "head_mm": {
+        "min": 25,
+        "max": 35
+      },
+      "head_pct": null,
+      "eye_from_bottom_mm": null,
+      "background": "Plain white or off-white",
+      "fill_hex": "#FFFFFF",
+      "digital": {
+        "square": true,
+        "min_px": {
+          "w": 600,
+          "h": 600
+        },
+        "max_px": {
+          "w": 600,
+          "h": 600
+        },
+        "file_kb": {
+          "min": null,
+          "max": 240
+        },
+        "format": "JPEG"
+      },
+      "notes": "The entry photo must be exactly 600 x 600 px, JPEG, 240 KB or less, head 1 to 1 3/8 inch (50 to 69% of the height). No glasses. A changed photo, or the same photo as an earlier year's entry, can disqualify the entry.",
+      "confidence": "high",
+      "verify_url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html",
+      "verify_also": [
+        "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-25",
+      "self_print": true,
+      "glasses": "off",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-25",
+      "sources": [
+        "travel.state.gov photos page: DV entry 600 x 600 px square, JPEG, 240 kB or less; head 1 to 1 3/8 in, 50 to 69% of height; white or off-white; no eyeglasses; not digitally altered",
+        "DV-2026 plain language instructions (PDF): same numbers; manipulated photos may disqualify",
+        "travel.state.gov digital image page: square, 240 kB or less"
+      ]
+    },
+    {
+      "id": "ie-passport",
+      "country": "Ireland",
+      "document": "Passport (online and paper)",
+      "print_mm": {
+        "w": 35,
+        "h": 45
+      },
+      "head_mm": null,
+      "head_pct": {
+        "min": 70,
+        "max": 80
+      },
+      "eye_from_bottom_mm": null,
+      "background": "Plain light grey, white or cream",
+      "fill_hex": "#FFFFFF",
+      "digital": {
+        "square": false,
+        "min_px": {
+          "w": 715,
+          "h": 951
+        },
+        "max_px": null,
+        "file_kb": {
+          "min": null,
+          "max": 9216
+        },
+        "format": "JPEG"
+      },
+      "notes": "Online: colour JPEG at least 715 x 951 px, up to 9 MB, not edited. Paper: 35 x 45 mm to 38 x 50 mm. Someone else must take the photo (no selfie); clear glasses are fine if the frame does not cover the eyes.",
+      "confidence": "high",
+      "verify_url": "https://dfa.ie/passports/photo-guidelines/",
+      "verify_also": [
+        "https://dfa.ie/passportonline/onlinephotoguidelines/",
+        "https://dfa.ie/irish-embassy/malaysia/passports/passport-faqs/photo-guidelines/"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-25",
+      "self_print": true,
+      "glasses": "clear-ok",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-25",
+      "sources": [
+        "dfa.ie photo guidelines: 715 x 951 px minimum, 9 MB max, 35 x 45 to 38 x 50 mm, face 70 to 80% of frame, light grey/white/cream, no smile, no digital changes, no selfie",
+        "dfa.ie online photo guidelines: no selfie or webcam; a phone photo taken by another person is fine",
+        "Irish Embassy Malaysia: 35 x 45 mm minimum, 38 x 50 mm maximum, do not smile"
+      ]
+    },
+    {
+      "id": "cn-visa",
+      "country": "China",
+      "document": "Visa (printed photo)",
+      "print_mm": {
+        "w": 33,
+        "h": 48
+      },
+      "head_mm": {
+        "min": 28,
+        "max": 33
+      },
+      "head_pct": null,
+      "eye_from_bottom_mm": null,
+      "background": "White, no border",
+      "fill_hex": "#FFFFFF",
+      "digital": null,
+      "notes": "Printed photo 33 x 48 mm, head 28 to 33 mm tall and 15 to 22 mm wide, neutral face, ears visible. The online form asks for a JPEG up to 354 x 472 px, 40 to 120 KB, which is a different shape; the app makes the printed photo only for now.",
+      "confidence": "high",
+      "verify_url": "https://losangeles.china-consulate.gov.cn/eng/visa/chinavisa/201611/t20161122_5421687.htm",
+      "verify_also": [
+        "https://www.visaforchina.cn/SGP2_EN/generalinformation/news/282849.shtml"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-25",
+      "self_print": true,
+      "glasses": "clear-ok",
+      "smile_ok": false,
+      "edits": "light",
+      "rules_checked_on": "2026-12-25",
+      "sources": [
+        "Chinese Consulate General Los Angeles (gov.cn): 48 x 33 mm, head width 15 to 22 mm, height 28 to 33 mm, white, neutral, glasses allowed except thick-rimmed, tinted or glare",
+        "Chinese Visa Application Service Center Singapore notice: same numbers",
+        "visaforchina.cn London and Frankfurt FAQ: online JPEG up to 354 x 472, 40 to 120 KB"
+      ]
+    },
+    {
+      "id": "sg-passport",
+      "country": "Singapore",
+      "document": "Passport",
+      "print_mm": {
+        "w": 35,
+        "h": 45
+      },
+      "head_mm": {
+        "min": 25,
+        "max": 35
+      },
+      "head_pct": null,
+      "eye_from_bottom_mm": null,
+      "background": "Plain white (light grey if your hair is white)",
+      "fill_hex": "#FFFFFF",
+      "digital": {
+        "square": false,
+        "min_px": {
+          "w": 400,
+          "h": 514
+        },
+        "max_px": {
+          "w": 400,
+          "h": 514
+        },
+        "file_kb": {
+          "min": null,
+          "max": 8192
+        },
+        "format": "JPEG"
+      },
+      "notes": "Printed 35 x 45 mm, face 25 to 35 mm chin to crown, taken in the last 3 months, mouth closed. ICA e-Services uploads must be exactly 400 x 514 px, up to 8 MB. ICA advises asking someone else to take the photo.",
+      "confidence": "high",
+      "verify_url": "https://ica.gov.sg/photo-guidelines",
+      "verify_also": [
+        "https://www.ica.gov.sg/docs/default-source/ica/forms/forms_form_imme_11_os.pdf"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-25",
+      "self_print": true,
+      "glasses": "clear-ok",
+      "smile_ok": false,
+      "edits": "light",
+      "rules_checked_on": "2026-12-25",
+      "sources": [
+        "ica.gov.sg photo guidelines: 400 x 514 px for e-Services, JPG/PNG/HEIC, 8 MB max",
+        "ICA form IMM(E)11 overseas (2026): 35 x 45 mm, within 3 months, white (light grey for white hair), neutral mouth closed, face 25 to 35 mm chin to crown, no tinted glasses",
+        "ask.gov.sg ICA answer: 400 x 514 px, white background"
+      ]
     }
   ],
   "not_offered": [
@@ -429,6 +672,27 @@
       "why": "The Saudi foreign ministry page says only 'a recent photograph with white background' and gives no size we could check.",
       "source": "https://embassies.mofa.gov.sa/sites/Bangladesh/EN/AboutDiplomaticMission/Visas/Pages/PersonalVisitVisa.aspx",
       "checked_on": "2026-12-23"
+    },
+    {
+      "country": "New Zealand",
+      "document": "Passport",
+      "why": "The official page asks for a 3:4 online photo but gives no head size the app could check against. We will add it once that can be checked.",
+      "source": "https://www.passports.govt.nz/passport-photos/check-your-photo-meets-the-technical-requirements",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "country": "Philippines",
+      "document": "Passport",
+      "why": "The DFA takes the photo itself at the appointment, so no photo is brought or uploaded.",
+      "source": "https://consular.dfa.gov.ph/services/passport/passport-general-info",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "country": "Malaysia",
+      "document": "Passport",
+      "why": "In Malaysia the photo is taken live at the counter; missions abroad ask for different sizes and some want a studio stamp.",
+      "source": "https://www.imi.gov.my/",
+      "checked_on": "2026-12-25"
     }
   ]
 }

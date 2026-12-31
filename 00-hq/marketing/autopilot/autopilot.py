@@ -618,7 +618,7 @@ def tg(method: str, _token: str | None = None, **params):
 
 
 def ceo() -> str:
-    return os.environ.get("CEO_CHAT_ID", "")
+    return "" if (chat := os.environ.get("CEO_CHAT_ID", "")).startswith(("-", "@")) else chat  # private chat, never a channel
 
 
 def buttons(kind: str, key: str, label_yes="✅ Post") -> dict:
@@ -727,9 +727,11 @@ def poll(st: dict | None = None) -> dict:
             if parts[0] not in ("ap", "ch", "ld", "sd", "ms"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
                 done["ignored"] += 1
                 continue
-            note = "Done"
+            note, stay = "Done", []
             if len(parts) == 3 and parts[0] in ("sd", "ms"):  # sales desk (sales/desk/taps.py) or money scout (money-scout/ms_taps.py) cards
-                sys.path.insert(0, str(ROOT / "00-hq" / ("sales/desk" if parts[0] == "sd" else "money-scout"))); note = __import__("taps" if parts[0] == "sd" else "ms_taps").record(parts[1], parts[2])
+                sys.path.insert(0, str(ROOT / "00-hq" / ("sales/desk" if parts[0] == "sd" else "money-scout"))); taps = __import__("taps" if parts[0] == "sd" else "ms_taps"); note, stay = taps.record(parts[1], parts[2]), taps.left(cq["data"]) if parts[0] == "sd" else []
+                if parts[0] == "sd" and parts[1] in "ynrwl":
+                    st.setdefault("sales_taps", []).append({"tap": cq["id"], "action": parts[1], "lead": parts[2][:16], "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}); del st["sales_taps"][:-300]
             elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
@@ -752,7 +754,7 @@ def poll(st: dict | None = None) -> dict:
                 m = cq.get("message") or {}
                 if m.get("message_id"):
                     tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
-                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]]})
+                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]] + stay})
             except RuntimeError as e:  # an old card can't be edited; the decision is already saved
                 print(f"card update skipped: {e}")
         elif "my_chat_member" in u:
@@ -1147,8 +1149,6 @@ def unhook(env=None) -> str:
     tg("deleteWebhook", tok, drop_pending_updates=False)
     after = tg("getWebhookInfo", tok) or {}
     return "removed the old n8n Cloud webhook" if not (after.get("url") if isinstance(after, dict) else "") else "removal did not stick"
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook", "bio"])
@@ -1159,7 +1159,9 @@ def main(argv=None) -> int:
         ask = (lambda msgs: "Close the book and write down three things you remember from today's topic. "
                             "Then check what you missed. This recall habit beats re-reading.") if a.offline else None
         made = plan(a.days, ask)
-        print(json.dumps({"made": len(made), "card_ready": sum(1 for m in made if m["status"] == "draft"),
+        import render_reel  # noqa: PLC0415
+        reels = [] if a.offline else render_reel.render_missing_reels(ROOT, MEDIA)
+        print(json.dumps({"made": len(made), "reels": reels, "card_ready": sum(1 for m in made if m["status"] == "draft"),
                           "held": [f"{m['id']}: {m['problems'][:2]}" for m in made if m["problems"]]}, ensure_ascii=False))
     elif a.cmd == "unhook":
         print(unhook())

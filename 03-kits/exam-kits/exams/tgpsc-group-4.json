@@ -60,7 +60,7 @@
   "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzE5LTIwMjItR1JPVVAtSVYtTk9USUZJQ0FUSU9OMjAyMjEyMzEyMDMzMjUucGRmr95v17a0y2d8i13v"
  ],
  "id": "tgpsc-group-4",
- "checked": "2026-12-05",
+ "checked": "2026-12-26",
  "topics_te": {
   "1. Current affairs.": "1. వర్తమాన అంశాలు.",
   "2. International Relations and Events.": "2. అంతర్జాతీయ సంబంధాలు, సంఘటనలు.",
@@ -281,6 +281,232 @@
     "title": "Telangana Planning Department: publishes the Socio-Economic Outlook each year (use the 2026 edition)",
     "title_te": "తెలంగాణ ప్రణాళిక శాఖ: ప్రతి ఏటా సామాజిక ఆర్థిక ముఖచిత్రం (Socio-Economic Outlook) ప్రచురిస్తుంది (2026 ఎడిషన్ వాడండి)",
     "url": "https://www.telangana.gov.in/departments/planning/"
+   }
+  ]
+ },
+ "topics_detail": {
+  "1. Current affairs.": [
+   {
+    "en": "National & International Current Events (Last 12 Months)",
+    "te": "జాతీయ, అంతర్జాతీయ వర్తమాన అంశాలు (గత 12 నెలలు)"
+   },
+   {
+    "en": "Telangana State Current Affairs, Schemes & Appointments",
+    "te": "తెలంగాణ రాష్ట్ర వర్తమాన అంశాలు, పథకాలు, నియామకాలు"
+   },
+   {
+    "en": "Major Awards, Sports, Summits & Books in News",
+    "te": "ముఖ్యమైన అవార్డులు, క్రీడలు, సదస్సులు, వార్తల్లోని పుస్తకాలు"
+   }
+  ],
+  "2. International Relations and Events.": [
+   {
+    "en": "UN, WTO, IMF, World Bank, BRICS, G20 & ASEAN",
+    "te": "UN, WTO, IMF, ప్రపంచ బ్యాంక్, BRICS, G20, ASEAN"
+   },
+   {
+    "en": "India's Foreign Policy & Relations with Neighbours",
+    "te": "భారత విదేశాంగ విధానం, పొరుగు దేశాలతో సంబంధాలు"
+   },
+   {
+    "en": "Major Global Treaties, Climate & Security Summits",
+    "te": "ముఖ్య అంతర్జాతీయ ఒప్పందాలు, వాతావరణ, భద్రతా సదస్సులు"
+   }
+  ],
+  "3. General Science in everyday life.": [
+   {
+    "en": "Physics in Daily Life: Light, Sound, Heat, Electricity & Space (ISRO)",
+    "te": "నిత్యజీవితంలో భౌతికశాస్త్రం: కాంతి, ధ్వని, ఉష్ణం, విద్యుత్, ISRO"
+   },
+   {
+    "en": "Chemistry in Daily Life: Acids, Bases, Salts, Metals & Polymers",
+    "te": "నిత్యజీవితంలో రసాయనశాస్త్రం: ఆమ్లాలు, క్షారాలు, లోహాలు, పాలిమర్లు"
+   },
+   {
+    "en": "Biology in Daily Life: Nutrition, Vitamins, Human Diseases & Vaccines",
+    "te": "నిత్యజీవితంలో జీవశాస్త్రం: పోషకాహారం, విటమిన్లు, వ్యాధులు, టీకాలు"
+   }
+  ],
+  "4. Environmental Issues and Disaster Management.": [
+   {
+    "en": "Ecosystems, Biodiversity, Conservation & National Parks",
+    "te": "పర్యావరణ వ్యవస్థలు, జీవవైవిధ్యం, సంరక్షణ, జాతీయ ఉద్యానవనాలు"
+   },
+   {
+    "en": "Air, Water, Soil Pollution, Climate Change & Global Warming",
+    "te": "వాయు, జల, నేల కాలుష్యం, వాతావరణ మార్పు, భూతాపం"
+   },
+   {
+    "en": "Disaster Management: Floods, Cyclones, Droughts, Earthquakes & NDMA",
+    "te": "విపత్తు నిర్వహణ: వరదలు, తుఫానులు, కరువు, భూకంపాలు, NDMA"
+   }
+  ],
+  "5. Geography and Economy of India and Telangana.": [
+   {
+    "en": "Physical Geography of India: Physiography, Rivers, Monsoon & Soils",
+    "te": "భారత భౌతిక భూగోళం: నైసర్గిక స్వరూపం, నదులు, రుతుపవనాలు, నేలలు"
+   },
+   {
+    "en": "Telangana Geography: Districts, Godavari-Krishna Basins, Projects & Minerals",
+    "te": "తెలంగాణ భూగోళం: జిల్లాలు, గోదావరి-కృష్ణా బేసిన్లు, ప్రాజెక్టులు, ఖనిజాలు"
+   },
+   {
+    "en": "Indian Economy: National Income, Planning, RBI, Banking, GST & Budget",
+    "te": "భారత ఆర్థిక వ్యవస్థ: జాతీయ ఆదాయం, ప్రణాళికలు, RBI, బ్యాంకింగ్, GST, బడ్జెట్"
+   },
+   {
+    "en": "Telangana Economy: GSDP, Agriculture, IT/Pharma & Socio-Economic Outlook",
+    "te": "తెలంగాణ ఆర్థిక వ్యవస్థ: GSDP, వ్యవసాయం, IT/ఫార్మా, సామాజిక-ఆర్థిక సర్వే"
+   }
+  ],
+  "6. Indian Constitution: Salient Features.": [
+   {
+    "en": "Constitutional Making, Preamble, Sources & Schedules",
+    "te": "రాజ్యాంగ నిర్మాణం, ప్రవేశిక, ఆధారాలు, షెడ్యూళ్ళు"
+   },
+   {
+    "en": "Fundamental Rights, Directive Principles (DPSP) & Fundamental Duties",
+    "te": "ప్రాథమిక హక్కులు, ఆదేశిక సూత్రాలు (DPSP), ప్రాథమిక విధులు"
+   },
+   {
+    "en": "Major Constitutional Amendments & Basic Structure Doctrine",
+    "te": "ముఖ్య రాజ్యాంగ సవరణలు, మౌలిక నిర్మాణ సిద్ధాంతం"
+   }
+  ],
+  "7. Indian Political System and Government.": [
+   {
+    "en": "Union Executive & Parliament: President, PM, Council of Ministers, Bills",
+    "te": "కేంద్ర కార్యనిర్వాహక వర్గం, పార్లమెంట్: రాష్ట్రపతి, ప్రధాని, బిల్లులు"
+   },
+   {
+    "en": "State Government & Judiciary: Governor, CM, Supreme & High Courts",
+    "te": "రాష్ట్ర ప్రభుత్వం, న్యాయవ్యవస్థ: గవర్నర్, సీఎం, సుప్రీం, హైకోర్టులు"
+   },
+   {
+    "en": "Local Self-Government: 73rd & 74th Amendments, Panchayati Raj & Municipalities",
+    "te": "స్థానిక ప్రభుత్వాలు: 73, 74వ సవరణలు, పంచాయతీ రాజ్, మున్సిపాలిటీలు"
+   }
+  ],
+  "8. Modern Indian History with a focus on Indian National Movement.": [
+   {
+    "en": "British Expansion, 1857 Revolt & 19th-Century Social Reform Movements",
+    "te": "బ్రిటిష్ విస్తరణ, 1857 తిరుగుబాటు, 19వ శతాబ్దపు సామాజిక సంస్కరణలు"
+   },
+   {
+    "en": "Indian National Congress: Moderate, Extremist & Revolutionary Phases (1885–1919)",
+    "te": "భారత జాతీయ కాంగ్రెస్: మితవాద, అతివాద, విప్లవ దశలు (1885–1919)"
+   },
+   {
+    "en": "Gandhian Era: Non-Cooperation, Civil Disobedience, Quit India & Independence",
+    "te": "గాంధీ యుగం: సహాయ నిరాకరణ, శాసనోల్లంఘన, క్విట్ ఇండియా, స్వాతంత్ర్యం"
+   }
+  ],
+  "9. History of Telangana and Telangana Movement.": [
+   {
+    "en": "Satavahanas, Kakatiyas, Qutb Shahis & Asaf Jahis (Nizam Rule)",
+    "te": "శాతవాహనులు, కాకతీయులు, కుతుబ్ షాహీలు, అసఫ్ జాహీలు"
+   },
+   {
+    "en": "Hyderabad State Liberation (1948), Mulki Rules, Gentlemen's Agreement & 1969 Agitation",
+    "te": "హైదరాబాద్ విలీనం (1948), ముల్కీ నియమాలు, పెద్దమనుషుల ఒప్పందం, 1969 ఉద్యమం"
+   },
+   {
+    "en": "Telangana Movement Final Phase (2001–2014), Sakala Janula Samme & State Formation",
+    "te": "తెలంగాణ ఉద్యమ తుది దశ (2001–2014), సకల జనుల సమ్మె, రాష్ట్ర అవతరణ"
+   }
+  ],
+  "10. Society, Culture, Heritage, Arts and Literature of Telangana.": [
+   {
+    "en": "Festivals & Fairs: Bathukamma, Bonalu & Sammakka-Sarakka Jatara",
+    "te": "పండుగలు, జాతరలు: బతుకమ్మ, బోనాలు, సమ్మక్క-సారక్క జాతర"
+   },
+   {
+    "en": "Telangana Folk Arts, Music, Dance, Handicrafts & Heritage Monuments",
+    "te": "తెలంగాణ జానపద కళలు, సంగీతం, నృత్యం, హస్తకళలు, చారిత్రక కట్టడాలు"
+   },
+   {
+    "en": "Telangana Poets, Writers, Literary Movements & Social Structure",
+    "te": "తెలంగాణ కవులు, రచయితలు, సాహిత్య ఉద్యమాలు, సామాజిక నిర్మాణం"
+   }
+  ],
+  "11. Policies of Telangana State.": [
+   {
+    "en": "Agriculture & Irrigation Policies: Rythu Bharosa, Loan Waiver & Irrigation",
+    "te": "వ్యవసాయ, నీటిపారుదల విధానాలు: రైతు భరోసా, రుణమాఫీ, ప్రాజెక్టులు"
+   },
+   {
+    "en": "Welfare & Empowerment Schemes: Six Guarantees, Mahalakshmi & Indiramma Housing",
+    "te": "సంక్షేమ పథకాలు: ఆరు గ్యారంటీలు, మహాలక్ష్మి, ఇందిరమ్మ ఇళ్లు"
+   },
+   {
+    "en": "Industrial, IT, Education & Health Policies of Telangana",
+    "te": "తెలంగాణ పారిశ్రామిక, IT, విద్య, ఆరోగ్య విధానాలు"
+   }
+  ],
+  "1) Mental Ability. (Verbal and non-verbal)": [
+   {
+    "en": "Analogies, Classification & Odd One Out",
+    "te": "సారూప్యత, వర్గీకరణ, భిన్నమైనదాన్ని గుర్తించడం"
+   },
+   {
+    "en": "Number Series, Letter Series & Missing Characters",
+    "te": "సంఖ్యా శ్రేణులు, అక్షర శ్రేణులు, లోపించిన అక్షరాలు"
+   },
+   {
+    "en": "Mirror/Water Images, Paper Folding & Embedded Figures",
+    "te": "అద్దం/నీటి ప్రతిబింబాలు, పేపర్ ఫోల్డింగ్, దాగి ఉన్న ఆకృతులు"
+   }
+  ],
+  "2) Logical Reasoning.": [
+   {
+    "en": "Coding-Decoding, Blood Relations & Direction Sense",
+    "te": "కోడింగ్-డీకోడింగ్, రక్త సంబంధాలు, దిశల పరీక్ష"
+   },
+   {
+    "en": "Syllogism, Venn Diagrams, Clocks & Calendars",
+    "te": "సిలాజిజం, వెన్ చిత్రాలు, గడియారాలు, క్యాలెండర్లు"
+   },
+   {
+    "en": "Seating Arrangement, Ranking, Puzzles & Statements-Conclusions",
+    "te": "సీటింగ్ అమరిక, ర్యాంకింగ్, పజిల్స్, ప్రకటనలు-తీర్మానాలు"
+   }
+  ],
+  "3) Comprehension.": [
+   {
+    "en": "Reading Comprehension: Main Idea, Tone & Inference Questions",
+    "te": "రీడింగ్ కాంప్రహెన్షన్: ప్రధాన భావం, ఊహాత్మక ప్రశ్నలు"
+   },
+   {
+    "en": "Passage-Based Vocabulary: Synonyms, Antonyms & Contextual Meaning",
+    "te": "పేరాగ్రాఫ్ ఆధారిత పదజాలం: పర్యాయపదాలు, వ్యతిరేక పదాలు"
+   }
+  ],
+  "4) Re-arrangement of sentences with a view to improving analysis of a passage.": [
+   {
+    "en": "Para Jumbles: Ordering Opening, Connecting & Closing Sentences",
+    "te": "పారా జంబుల్స్: ప్రారంభ, అనుసంధాన, ముగింపు వాక్యాల అమరిక"
+   },
+   {
+    "en": "Sentence Correction, Grammar Flow & Cohesive Connectors",
+    "te": "వాక్య సవరణ, వ్యాకరణ ప్రవాహం, అనుసంధాన పదాలు"
+   }
+  ],
+  "5) Numerical and Arithmetical abilities.": [
+   {
+    "en": "Number System, LCM-HCF, Fractions, Decimals & Simplification",
+    "te": "సంఖ్యా వ్యవస్థ, క.సా.గు-గ.సా.భా, భిన్నాలు, దశాంశాలు, సూక్ష్మీకరణ"
+   },
+   {
+    "en": "Percentages, Profit & Loss, Ratio-Proportion & Averages",
+    "te": "శాతాలు, లాభనష్టాలు, నిష్పత్తి-అనుపాతం, సగటు"
+   },
+   {
+    "en": "Simple & Compound Interest, Time-Work, Time-Distance & Trains",
+    "te": "సాధారణ-చక్రవడ్డీ, కాలం-పని, కాలం-దూరం, రైళ్లు"
+   },
+   {
+    "en": "Data Interpretation (Tables, Bar/Pie Charts) & Basic Mensuration",
+    "te": "డేటా ఇంటర్‌ప్రిటేషన్ (పట్టికలు, గ్రాఫ్‌లు), ప్రాథమిక క్షేత్రమితి"
    }
   ]
  }

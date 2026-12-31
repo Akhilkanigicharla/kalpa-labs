@@ -6,6 +6,7 @@
 //+------------------------------------------------------------------+
 #ifndef CBRAINALL_MQH
 #define CBRAINALL_MQH
+#include "../Core/CClock.mqh"          // A590: research clock for the hour input
 
 #define BA_NF 16
 #define BA_NS 8
@@ -47,7 +48,7 @@ public:
       datetime day = r[L].time - (r[L].time % 86400);
       double hi = -DBL_MAX, lo = DBL_MAX;
       for(int k = L; k >= 0 && r[k].time >= day; k--) { hi = MathMax(hi, r[k].high); lo = MathMin(lo, r[k].low); }
-      MqlDateTime t; TimeToStruct(ti, t); double hr = t.hour + t.min / 60.0;
+      MqlDateTime t; TimeToStruct(CClock::ResearchTime(ti), t); double hr = t.hour + t.min / 60.0;   // A590
       ArrayResize(x, BA_NF); ArrayInitialize(x, 0.0);
       x[0] = Clip(MathSin(2 * M_PI * hr / 24)); x[1] = Clip(MathCos(2 * M_PI * hr / 24));
       x[2] = Clip(dist / atr); x[3] = Clip(side * (r[L].close - ema) / atr); x[4] = Clip(side * mom / atr);

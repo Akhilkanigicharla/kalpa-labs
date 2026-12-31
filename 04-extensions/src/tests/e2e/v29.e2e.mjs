@@ -78,7 +78,7 @@ try {
   for (let i = 0; i < 3; i++) await (await ctx.newPage()).goto(`${base}/work-${i}`);
   const saved = await viaPage({ type: "save", name: "Client work" });
   check(saved.ok, "saved a session called Client work");
-  check(await until(async () => typeof (await ctl.evaluate(() => chrome.storage.local.get("spare"))).spare === "string", 8000), "a spare copy was written a few seconds later");
+  check(await until(async () => String((await ctl.evaluate(() => chrome.storage.local.get("spare"))).spare ?? "").includes("Client work"), 8000), "a spare copy with Client work in it was written a few seconds later");   // an older spare copy (written before the save) does not count
   // empty the session database behind the extension's back, as a browser bug or a bad update would
   await ctl.evaluate(async () => {
     const db = await new Promise((ok, no) => { const r = indexedDB.open("tab-lifeboat"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });

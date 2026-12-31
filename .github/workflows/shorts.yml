@@ -1,0 +1,25 @@
+name: Shorts assembler test
+# A622: the free ffmpeg shorts assembler (00-hq/tools/reel/shorts.py) - cut a vertical Short from a long
+# video. ffmpeg is heavy for the hygiene job, so it runs here, on its own, when the reel tools change.
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "00-hq/tools/reel/shorts.py"
+      - "00-hq/tools/reel/test_shorts.py"
+      - ".github/workflows/shorts.yml"
+permissions:
+  contents: read
+concurrency: { group: "shorts-test", cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: Assemble a vertical Short from a generated clip and check it is 1080x1920
+        run: python3 00-hq/tools/reel/test_shorts.py

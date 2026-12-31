@@ -13,7 +13,7 @@ export async function createAccount(db, now = Date.now()) {
 export async function account(db, req) {
   const key = bearer(req);
   if (!key) throw new HttpError(401, "no_key", "Add your account key to continue.");
-  const row = await db.prepare("SELECT id, created_at, pro_until FROM accounts WHERE key_hash = ?1").bind(await sha256(key)).first();
+  const row = await db.prepare("SELECT id, created_at, pro_until, design FROM accounts WHERE key_hash = ?1").bind(await sha256(key)).first();
   if (!row) throw new HttpError(401, "bad_key", "That account key isn't right. Check it and try again.");
   return row;
 }
@@ -29,6 +29,7 @@ export async function deleteAccount(db, id, now = Date.now()) {
     db.prepare(`DELETE FROM scans WHERE code_id IN (${mine})`).bind(id),
     db.prepare("DELETE FROM codes WHERE account_id = ?1").bind(id),
     db.prepare("DELETE FROM passes WHERE account_id = ?1").bind(id),
+    db.prepare("DELETE FROM logos WHERE account_id = ?1").bind(id),
     db.prepare("DELETE FROM accounts WHERE id = ?1").bind(id),
   ]);
 }

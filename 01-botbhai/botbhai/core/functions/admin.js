@@ -124,13 +124,13 @@ const WHOLE = BY_CONTACT.concat(["members", "jobs", "client_activity"]);
 async function erase(client, b, who) {
   if (b.confirm !== "ERASE") return send(400, { error: 'Type ERASE to confirm. This deletes customer data for good.' });
   const contact = b.contact == null || b.contact === "" ? null : String(b.contact).trim();
-  if (contact !== null && !/^(web:[\w-]{6,64}|\+?[0-9 ]{8,20})$/.test(contact)) return send(400, { error: "Bad customer number." });
+  if (contact !== null && !/^((web|tg|ig|fb|meta):[\w-]{3,64}|\+?[0-9 ]{8,20})$/.test(contact)) return send(400, { error: "Bad customer number." });
   if (contact === null && client.active !== false) return send(409, { error: "Pause the salon first. Whole-salon erase is only for a salon that has stopped." });
-  const id = L.enc(client.id), c = contact && !contact.startsWith("web:") ? contact.replace(/\D/g, "") : contact;
+  const id = L.enc(client.id), c = contact && !contact.includes(":") ? contact.replace(/\D/g, "").replace(/^([6-9]\d{9})$/, "91$1") : contact; // saved numbers carry the 91
   try { await L.db("audit_log", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, action: contact ? "erase_contact" : "erase_all", detail: { by: who.by, contact: contact ? mask(c) : null } } }); }
   catch (e) { return send(503, { error: "Erase is off while the audit log is down." }); }
   const del = (path) => L.db(path, { method: "DELETE", prefer: "return=minimal" });
-  if (contact) await Promise.all(BY_CONTACT.map((t) => del(`${t}?client_id=eq.${id}&contact=eq.${L.enc(c)}`)).concat(del(`members?client_id=eq.${id}&phone=eq.${L.enc(c)}`)));
+  if (contact) await Promise.all(BY_CONTACT.map((t) => del(`${t}?client_id=eq.${id}&contact=eq.${L.enc(c)}`)).concat(del(`members?client_id=eq.${id}&phone=eq.${L.enc(c)}`), /^\d+$/.test(c) ? del(`jobs?client_id=eq.${id}&payload->>to=eq.${L.enc(c)}`) : [])); // a queued call holds the name and number too
   else await Promise.all(WHOLE.map((t) => del(`${t}?client_id=eq.${id}`)));
   return send(200, { erased: contact ? "contact" : "all", client_id: client.id });
 }

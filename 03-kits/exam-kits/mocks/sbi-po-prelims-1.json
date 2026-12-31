@@ -1,0 +1,274 @@
+{
+ "v": 1,
+ "exam": "sbi-po",
+ "id": "prelims-1",
+ "paper": 1,
+ "minutes": 12,
+ "checked": "2026-12-26",
+ "title": {
+  "en": "Practice set 1: SBI PO Prelims English Foundation"
+ },
+ "note": {
+  "en": "10-question syllabus-aligned starter set by Kalpa Labs (not an official SBI paper)."
+ },
+ "sections": [
+  {
+   "en": "Error Spotting, Phrase Replacement & Sentence Improvement"
+  },
+  {
+   "en": "Word Swap, Word Usage, Idioms & Vocabulary"
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "s": 0,
+   "q": {
+    "en": "Spot the error: 'Had he worked harder, he would have clear the interview.'"
+   },
+   "o": [
+    {
+     "en": "Had he worked harder"
+    },
+    {
+     "en": "he would have"
+    },
+    {
+     "en": "clear the interview"
+    },
+    {
+     "en": "No error"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Third conditional uses 'would have + past participle': 'cleared the interview'."
+   }
+  },
+  {
+   "n": 2,
+   "s": 0,
+   "q": {
+    "en": "Choose the correct sentence:"
+   },
+   "o": [
+    {
+     "en": "The committee are divided in their opinions."
+    },
+    {
+     "en": "The committee is divided in its opinions."
+    },
+    {
+     "en": "The committee was divided in their opinion."
+    },
+    {
+     "en": "The committee have been unanimous in their decision."
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "When a collective noun acts as individuals ('divided in opinions'), plural verb and pronoun ('are...their') are used."
+   }
+  },
+  {
+   "n": 3,
+   "s": 0,
+   "q": {
+    "en": "Replace the bracketed part: 'Despite [of] heavy rain, the branch opened on time.'"
+   },
+   "o": [
+    {
+     "en": "Despite"
+    },
+    {
+     "en": "In spite"
+    },
+    {
+     "en": "Although of"
+    },
+    {
+     "en": "No correction"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "'Despite' never takes 'of' ('In spite of' = 'Despite')."
+   }
+  },
+  {
+   "n": 4,
+   "s": 0,
+   "q": {
+    "en": "Spot the error: 'The number of digital transactions have risen sharply this year.'"
+   },
+   "o": [
+    {
+     "en": "The number of"
+    },
+    {
+     "en": "digital transactions"
+    },
+    {
+     "en": "have risen sharply"
+    },
+    {
+     "en": "this year"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "'The number of + plural noun' takes a singular verb ('has risen'); 'A number of' takes plural."
+   }
+  },
+  {
+   "n": 5,
+   "s": 0,
+   "q": {
+    "en": "Improve: 'It is high time we start preparing for the mains.'"
+   },
+   "o": [
+    {
+     "en": "started"
+    },
+    {
+     "en": "will start"
+    },
+    {
+     "en": "have started"
+    },
+    {
+     "en": "No improvement"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "'It is high time + subject' takes the past subjunctive ('started')."
+   }
+  },
+  {
+   "n": 6,
+   "s": 1,
+   "q": {
+    "en": "Choose the closest synonym of 'PRUDENT':"
+   },
+   "o": [
+    {
+     "en": "Reckless"
+    },
+    {
+     "en": "Cautious and wise"
+    },
+    {
+     "en": "Stubborn"
+    },
+    {
+     "en": "Indifferent"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "'Prudent' means acting with care and thought for the future."
+   }
+  },
+  {
+   "n": 7,
+   "s": 1,
+   "q": {
+    "en": "Choose the antonym of 'MITIGATE':"
+   },
+   "o": [
+    {
+     "en": "Alleviate"
+    },
+    {
+     "en": "Worsen"
+    },
+    {
+     "en": "Reduce"
+    },
+    {
+     "en": "Soothe"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "'Mitigate' means to make less severe; its opposite is 'worsen' or 'aggravate'."
+   }
+  },
+  {
+   "n": 8,
+   "s": 1,
+   "q": {
+    "en": "What does the idiom 'to weather the storm' mean?"
+   },
+   "o": [
+    {
+     "en": "To predict rain"
+    },
+    {
+     "en": "To survive a difficult period successfully"
+    },
+    {
+     "en": "To avoid responsibility"
+    },
+    {
+     "en": "To start an argument"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "'Weather the storm' means to endure and come through a crisis safely."
+   }
+  },
+  {
+   "n": 9,
+   "s": 1,
+   "q": {
+    "en": "Choose the correct word pair to swap: 'The audit will (A) verify whether the branch (B) complied with KYC norms.'"
+   },
+   "o": [
+    {
+     "en": "No swap needed"
+    },
+    {
+     "en": "Swap A and B"
+    },
+    {
+     "en": "Replace A with 'refuse'"
+    },
+    {
+     "en": "Replace B with 'ignored'"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Both 'verify' and 'complied' are grammatically and contextually right."
+   }
+  },
+  {
+   "n": 10,
+   "s": 1,
+   "q": {
+    "en": "Choose the closest meaning of 'UBIQUITOUS':"
+   },
+   "o": [
+    {
+     "en": "Rare"
+    },
+    {
+     "en": "Found everywhere"
+    },
+    {
+     "en": "Secret"
+    },
+    {
+     "en": "Outdated"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "'Ubiquitous' means present or appearing everywhere."
+   }
+  }
+ ]
+}

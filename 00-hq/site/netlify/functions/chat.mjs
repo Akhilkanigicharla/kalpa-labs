@@ -281,7 +281,9 @@ async function handle(req, context) {
   const ip = context?.ip || req.headers.get("x-nf-client-connection-ip") || "anon";
   const store = sharedStore();
   if (await limitedShared(ip, { store })) return json(429, { output: "You're sending messages very fast 🙂 Please wait a minute and try again." });
-  let body; try { body = await req.json(); } catch { return json(400, { error: "json" }); }
+  let raw; try { raw = await req.text(); } catch { return json(400, { error: "json" }); }
+  if (raw.length > 32768) return json(413, { error: "too long" });
+  let body; try { body = JSON.parse(raw); } catch { return json(400, { error: "json" }); }
   if (body?.type === "client_error") { log(204, Date.now(), { client_error: cleanClientError(body) }); return new Response(null, { status: 204 }); }
   const text = String(body?.chatInput || "").trim();
   if (!text) return json(400, { error: "empty" });

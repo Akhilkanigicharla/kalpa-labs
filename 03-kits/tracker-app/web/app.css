@@ -8,10 +8,7 @@
 @font-face{font-family:"Noto Serif";src:url(fonts/noto-serif-latin-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Serif Telugu";src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Serif Devanagari";src:url(fonts/noto-serif-devanagari-devanagari-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-/* Reading set (Akhil, 5 Dec 2026: "people need to read"): Noto Sans, the same family in English, Telugu and Hindi.
-   Headings moved from Noto Serif to Noto Sans 600 in the Kalpa UI pass (23 Dec 2026), so the app matches the sans type on every
-   Kalpa page. The serif faces stay declared for old cached pages but are no longer used, so browsers don't download them.
-   The heaviest weight is 600; a 700 in a rule below resolves to it. */
+/* Reading set (Akhil, 5 Dec 2026): Noto Sans across English, Telugu, Hindi; headings Noto Sans 600 (23 Dec 2026). */
 :root{--world:var(--l3);--ease:cubic-bezier(.23,1,.32,1);--tap:48px;--nav:64px;
   --f-body:"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif;
   --f-display:var(--f-body)}
@@ -38,7 +35,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,su
 .top{background:var(--hero);color:var(--hero-fg);padding-top:env(safe-area-inset-top,0px);position:sticky;top:0;z-index:5}
 /* Header: the exam's full name gets the whole first row (two lines if it needs them); the streak sits on the second row. */
 .top-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"l t t" "l s c";align-items:center;gap:2px 10px;padding:10px 16px}
-.logo{border-radius:9px;grid-area:l}
+.logo{border-radius:var(--r-s);grid-area:l}
 .ttl{display:contents}
 .ttl h1{grid-area:t;font-family:var(--f-body);font-size:17px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ttl small{grid-area:s;color:var(--hero-mute);font-size:13px}
@@ -59,7 +56,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 
 /* cards */
 .card{background:var(--panel);border-radius:var(--r-l);padding:16px;box-shadow:0 0 0 1px var(--rule),var(--shadow)}
-.hero{background:var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:18px;display:flex;align-items:center;gap:16px}
+.hero{background:linear-gradient(155deg,var(--hero),color-mix(in srgb,var(--hero) 85%,var(--world)));color:var(--hero-fg);border-radius:var(--r-l);padding:18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow)}
 .big{font:700 52px/1 var(--f-body);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--gold);flex:none}
 .hero p{color:var(--hero-mute);font-size:15px}
 .hero b{display:block;color:var(--hero-fg);font-size:18px;font-weight:600}
@@ -106,7 +103,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 .btn.danger-fill{background:var(--bad);color:var(--panel);box-shadow:none}
 .btn.wide{width:100%}
 .btn svg{width:20px;height:20px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);padding:4px;border-radius:calc(var(--r-m) + 4px)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);padding:4px;border-radius:var(--r-m)}
 .seg button{min-height:48px;border-radius:var(--r-m);font-weight:600;font-size:16px;color:var(--muted);transition:background-color .15s}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--fg);box-shadow:0 0 0 1px var(--rule),0 2px 6px -3px color-mix(in srgb,var(--fg) 30%,transparent)}
 .stack{display:flex;flex-direction:column;gap:10px}
@@ -118,7 +115,8 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 .ring .fg{stroke:var(--world);transition:stroke-dasharray .5s var(--ease)}
 .ring text{fill:var(--fg);font:700 15px var(--f-body);font-variant-numeric:tabular-nums}
 .subj{border-radius:var(--r-l);background:var(--panel);box-shadow:0 0 0 1px var(--rule),var(--shadow);overflow:hidden}
-.subj summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:72px;cursor:pointer}
+.subj summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:72px;cursor:pointer;transition:background-color .15s var(--ease)}
+.subj summary:active{background:var(--soft)}
 .subj summary::-webkit-details-marker{display:none}
 .subj summary .tb b{font-size:17px}
 .chev{flex:none;width:22px;height:22px;color:var(--muted);transition:transform .2s var(--ease)}
@@ -126,7 +124,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 .topic{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 14px;border-top:1px solid var(--rule)}
 .topic label{font-size:16px;font-weight:600}
 .dots{display:flex;gap:4px;margin-top:2px}
-.dots i{height:6px;flex:1;border-radius:3px;background:var(--soft)}
+.dots i{height:6px;flex:1;border-radius:999px;background:var(--soft)}
 .dots i.on{background:var(--world)}
 .s1{color:var(--warn)}.s2{color:var(--l2)}.s3{color:var(--ok)}
 
@@ -139,7 +137,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 .chart .d1{fill:var(--world)}.chart .d2{fill:var(--gold)}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:8px}
 .key span{display:inline-flex;align-items:center;gap:6px}
-.key i{width:18px;height:4px;border-radius:2px;background:var(--world)}
+.key i{width:18px;height:4px;border-radius:999px;background:var(--world)}
 .key i.k2{background:var(--gold)}
 .mock{display:flex;align-items:center;gap:12px;padding:10px 6px 10px 14px;border-radius:var(--r-l);background:var(--panel);box-shadow:0 0 0 1px var(--rule)}
 .mock .pc{font:700 22px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--world);min-width:64px}
@@ -207,7 +205,7 @@ dialog::backdrop{background:color-mix(in srgb,#000 45%,transparent)}
 .welcome .w-t{font-size:32px}   /* one h1 per screen (the exam name in the header); welcome titles are h2 (audit 17 Dec 2026) */
 .welcome p{font-size:18px;color:var(--muted)}
 .steps{display:flex;gap:6px}
-.steps i{height:6px;flex:1;border-radius:3px;background:var(--soft)}
+.steps i{height:6px;flex:1;border-radius:999px;background:var(--soft)}
 .steps i.on{background:var(--world)}
 .w-art{width:96px;height:96px;color:var(--world)}
 .langs{display:flex;flex-direction:column;gap:10px}
@@ -217,7 +215,7 @@ dialog::backdrop{background:color-mix(in srgb,#000 45%,transparent)}
 /* skeleton */
 .skel{display:flex;flex-direction:column;gap:12px}
 .sk{border-radius:var(--r-l);background:linear-gradient(90deg,var(--soft) 0%,color-mix(in srgb,var(--soft) 55%,var(--panel)) 50%,var(--soft) 100%) 0 0/200% 100%;animation:sh 1.3s linear infinite}
-.sk-hero{height:96px}.sk-line{height:22px;width:45%;border-radius:8px}.sk-row{height:72px}
+.sk-hero{height:96px}.sk-line{height:22px;width:45%;border-radius:var(--r-s)}.sk-row{height:72px}
 @keyframes sh{to{background-position:-200% 0}}
 
 /* 404 */
@@ -312,7 +310,8 @@ input[type=date],input[type=time]{min-height:52px}
 .tpass p{line-height:1.7;margin-top:8px}
 .tlines{list-style:none;padding:12px 16px;display:grid;gap:8px;line-height:1.6}
 .topts{display:grid;gap:10px}
-.topt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule);font-size:17px;line-height:1.5;color:var(--fg)}
+.topt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule);font-size:17px;line-height:1.5;color:var(--fg);transition:transform .12s var(--ease),box-shadow .15s var(--ease)}
+.topt:active{transform:scale(.98)}
 .topt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-size:15px}
 .topt[aria-checked=true]{box-shadow:0 0 0 2px var(--world);background:color-mix(in srgb,var(--world) 8%,var(--panel))}
 .topt[aria-checked=true] b{background:var(--world);color:var(--panel)}
@@ -334,7 +333,7 @@ input[type=date],input[type=time]{min-height:52px}
 .gs-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .gs-head h2{font-size:20px}
 .gs-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
-.gs-bar i{display:block;height:100%;background:var(--world);border-radius:inherit;transition:width .3s var(--ease)}
+.gs-bar i{display:block;height:100%;background:var(--world);border-radius:inherit;transform:translateX(-100%);transition:transform .3s var(--ease)}
 .gs ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .gs li{display:flex;align-items:center;gap:12px;min-height:48px}
 .gs .dot{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--world);display:grid;place-items:center;color:var(--accent-fg)}

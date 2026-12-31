@@ -51,7 +51,7 @@ input[type="search"], input[type="url"] { min-height: 44px; border-radius: var(-
 .drive { display: grid; gap: 4px; padding: 16px; margin: 4px 0 12px; border-radius: var(--r-card); background: var(--surface-2); border: 0; }
 .drive h3 { margin: 0; font: 560 18px/1.2 var(--f-display); }
 .drive .row { justify-content: flex-start; }
-.drive summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--accent-ink); }
+.drive summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--accent-ink); }
 .drive .sessions li { grid-template-columns: minmax(0, 1fr) auto; }
 .drive .sessions .meta span { overflow-wrap: anywhere; }
 .hint.ok { color: var(--fg); background: color-mix(in srgb, var(--ok) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--rule)); border-radius: var(--r-chip); padding: 4px 8px; }
@@ -86,7 +86,7 @@ h3.sub { margin: 16px 0 4px; font: 560 18px/1.2 var(--f-display); }
   .wrap > .jump { grid-column: 1; grid-row: 3 / span 60; align-self: start; top: 16px; flex-direction: column; gap: 16px; overflow: visible; box-shadow: none; padding: 0; }
   .jump > div { display: flex; flex-direction: column; gap: 2px; }
   .jump b { display: block; padding: 0 12px 4px; font: 700 12px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .jump a { min-height: 36px; }
+  .jump a { min-height: 44px; }
 }
 section[id] { scroll-margin-top: 64px; }
 #sessions .sess-list { margin-top: 8px; }
@@ -104,7 +104,7 @@ section[id] { scroll-margin-top: 64px; }
 .price button { width: 100%; align-self: end; }   /* v2.9: every card's button on one line */
 .price.best button { background: var(--accent); color: var(--accent-fg); border: 0; box-shadow: var(--lift); }
 .price.best button:hover:not(:disabled) { background: var(--accent-hover); }
-.what summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent-ink); cursor: pointer; }
+.what summary { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; color: var(--accent-ink); cursor: pointer; }
 .btn-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-btn); background: var(--accent); color: var(--accent-fg); font: 600 14px var(--f-body); text-decoration: none; box-shadow: var(--lift); }
 .btn-link:hover { background: var(--accent-hover); }
 .btn-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
@@ -144,7 +144,7 @@ main p, main li { max-width: 70ch; text-wrap: pretty; }
 /* small grey notes: ch is the width of a digit, so 58ch keeps them near 75 letters a line */
 main p.hint, p.hint { max-width: 58ch; }
 h1, h2 { text-wrap: balance; }
-details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+details > summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; }
 
 /* 25 Dec review: seven groups, one shown at a time (nav.ts). Buttons in place of links; the side list stays on wide screens. */
 .groups button { flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-btn); background: transparent; color: var(--text-2); font: 600 13px var(--f-body); box-shadow: none; }
@@ -162,3 +162,9 @@ main.wrap[data-g] > section[data-group]:not(.g-on) { display: none; }
 main p, main li, main .hint { max-width: 68ch; text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
 .sess-list li, .sessions li, .pt-list li { max-width: none; }
+/* 25 Dec review: the empty card's one main button on its own line under its sentence; full width on a phone */
+.st-empty { display: grid; gap: 10px; justify-items: start; margin-top: 12px; }
+.st-empty[hidden] { display: none; }
+.st-empty p { margin: 0; }
+.st-empty .primary { margin-top: 0; width: auto; padding: 0 20px; }
+@media (max-width: 559px) { .st-empty .primary { width: 100%; } }

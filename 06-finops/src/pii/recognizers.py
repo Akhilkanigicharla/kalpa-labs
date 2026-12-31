@@ -54,7 +54,10 @@ _B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 def gstin_ok(g: str) -> bool:
     g = g.upper()
-    if len(g) != 15 or not 1 <= int(g[:2]) <= 99:
+    if len(g) != 15 or not g[:2].isdigit():
+        return False
+    state_code = int(g[:2])
+    if not (1 <= state_code <= 38 or state_code == 97):
         return False
     total = 0
     for i, ch in enumerate(g[:14]):
@@ -114,7 +117,7 @@ RECOGNIZERS: list[Recognizer] = [
     ),
     Recognizer(
         "GSTIN",
-        re.compile(r"(?<![A-Za-z0-9])\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z](?![A-Za-z0-9])"),
+        re.compile(r"(?<![A-Za-z0-9])\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z](?![A-Za-z0-9])", re.IGNORECASE),
         gstin_ok,
         lambda v: v.upper(),
     ),
@@ -138,13 +141,13 @@ RECOGNIZERS: list[Recognizer] = [
     ),
     Recognizer(
         "PAN",
-        re.compile(r"(?<![A-Za-z0-9])[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z](?![A-Za-z0-9])"),
+        re.compile(r"(?<![A-Za-z0-9])[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z](?![A-Za-z0-9])", re.IGNORECASE),
         lambda v: True,
         lambda v: v.upper(),
     ),
     Recognizer(
         "IFSC",
-        re.compile(r"(?<![A-Za-z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Za-z0-9])"),
+        re.compile(r"(?<![A-Za-z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Za-z0-9])", re.IGNORECASE),
         lambda v: True,
         lambda v: v.upper(),
     ),

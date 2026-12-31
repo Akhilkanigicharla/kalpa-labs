@@ -150,9 +150,9 @@ def fresh_clone():
 
 def telegram(env, text):
     tok = env.get("TELEGRAM_BOT_TOKEN")
-    if not tok:
+    if not tok or (chat := env.get("CEO_CHAT_ID", "1905524851")).startswith(("-", "@")):  # private chat, never a channel
         return
-    data = json.dumps({"chat_id": env.get("TELEGRAM_CHAT_ID", "1905524851"), "text": text}).encode()
+    data = json.dumps({"chat_id": chat, "text": text}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data,
                                  {"Content-Type": "application/json"})
     try:

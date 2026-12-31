@@ -1,4 +1,17 @@
-# Map Story: animated map videos with Claude (b8 micro-app)
+# Map Story: animated map videos (b8 micro-app)
+
+**Since 24 Dec 2026 the main product is Map Story Studio**, a browser app at `/map-story/` (spec: `SPEC-STUDIO.md`,
+research: `research/map-story-research-2026-12-23.md`, source: `web/`, built into `00-hq/site/map-story/`). The Claude
+skill below stays as the bonus for lifetime Pro buyers and as its own ₹299 product.
+
+| Studio path | What |
+|---|---|
+| `web/src/` | studio source (geo, story model, renderer, state, export, licence, live data, UI) |
+| `web/test/` | node tests incl. jsdom page flows (`npm test`); Chromium test: `00-hq/site/tests/test_mapstory_studio.py` |
+| `web/tools/build.mjs` | `npm run build` writes `studio.js`, the web map and fonts; `--check` fails on stale output (CI) |
+| `00-hq/site/netlify/functions/ms-data.mjs` | live World Bank proxy (`_mapstory/live-data.mjs`, tests `00-hq/site/tests/mapstory-data.test.mjs`) |
+
+---
 
 Idea from Akhil's Facebook reel, 19 Dec 2026 (Nivedan Rathi showing Bruce's free "Map Story Kit"):
 "make … Claude skills and try to sell them as extension or another ways".

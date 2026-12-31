@@ -1,11 +1,12 @@
 // v2.8 popup extras: the newest restore point next to Save & close ("close tabs without fear", CHI 2021), and the
 // Someday card (one old saved tab a day, Tabs.do UIST 2021). Loaded by main.ts; talks only to our own background.
 import { relTime } from "../../lib/session-ui";
+import { localDay } from "../../lib/someday";
 
 const send = <T = Record<string, unknown>>(msg: object) =>
   (browser.runtime.sendMessage(msg) as Promise<T & { ok: boolean; error?: string }>).catch(() => ({ ok: false, error: "Tab Lifeboat is busy. Try again." }) as T & { ok: boolean; error?: string });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localDay();
 
 interface Last { at: number; id: string; why: string; state: string; tabs: number }
 async function showPoint() {

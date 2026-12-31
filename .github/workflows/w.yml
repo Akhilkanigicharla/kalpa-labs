@@ -1,0 +1,16 @@
+# Throwaway: the paid order walk. Never on main.
+name: order-walk
+on: { push: { branches: [tmp/order-walk] } }
+permissions: { contents: write }
+jobs:
+  pics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: mkdir -p "$RUNNER_TEMP/out"; (python3 00-hq/site/tests/test_mapstory_order.py --shots "$RUNNER_TEMP/out"; time python3 08-microapps/chart-story/test/test_app_browser.py) 2>&1 | tee "$RUNNER_TEMP/out/note.txt"
+      - run: |
+          cd "$RUNNER_TEMP/out" && git init -q -b shots/order-walk && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Home page pictures"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots/order-walk

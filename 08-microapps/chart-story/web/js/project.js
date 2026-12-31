@@ -131,11 +131,14 @@ export function moveScene(p, id, dir) {
 // Words that came with the example. They belong to its numbers, so they leave with them: a team's scores must never go out
 // under "The world's biggest economies". What the customer typed stays.
 export const EXAMPLE = { title: "The world's biggest economies, 2000-2024", captions: ['Thirty years of the world economy', 'Watch who climbs and who slips'] };
-export const periodTitle = (m) => [...new Set([m.periods[0], m.periods[m.periods.length - 1]])].filter(Boolean).join(' to ').slice(0, TEXT.title);
+export const periodTitle = (m) => [...new Set([m.periods[0], m.periods[m.periods.length - 1]])].filter(Boolean).join(' - ').slice(0, TEXT.title);
 
 // p with new numbers m. A title we wrote (the example's, a ready-made table's in `ours`, or the years) becomes `title`.
 export function withData(p, m, { title = periodTitle(m), ours = [] } = {}) {
   const wrote = !p.title || [EXAMPLE.title, periodTitle(p.data), ...ours].includes(p.title);
   return { ...p, data: m, title: wrote ? title : p.title,
-    scenes: p.scenes.map((s) => (EXAMPLE.captions.includes(s.caption) ? { ...s, caption: '' } : s)) };
+    scenes: p.scenes.map(({ period, ...s }) => (EXAMPLE.captions.includes(s.caption) ? { ...s, caption: '' } : s)) }; // a scene's chosen year was a place in the old numbers
 }
+
+// p after an edit in the grid: a title made of the years follows them, everything else stays.
+export const editData = (p, m) => ({ ...p, data: m, title: p.title && p.title === periodTitle(p.data) ? periodTitle(m) : p.title });

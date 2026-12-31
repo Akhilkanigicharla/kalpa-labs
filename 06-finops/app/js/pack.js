@@ -1,6 +1,6 @@
 // Ledger Peaks audit pack: opens with the buyer's own unlock (POST /ledger-peaks/api/pack), restore by payment ID
 // (POST /apps/api/restore). Usage files are never sent; only the unlock or the payment ID is.
-import { $, h, read, write, download } from "./dom.js";
+import { $, h, read, write, download, within } from "./dom.js";
 import { st, KEYS, SUPPORT, opts } from "./state.js";
 import { day, evidence, fill, packValues, packMarkdown } from "./view.js";
 import { drawPii } from "./panels.js";
@@ -12,11 +12,11 @@ export async function checkPack() {
   if (!u) { st.packState = "locked"; drawPackShell(); return; }
   st.packState = "checking"; drawPackShell();
   try {
-    const r = await fetch("/ledger-peaks/api/pack", { method: "POST", signal: AbortSignal.timeout(20000), headers: { "content-type": "application/json" }, body: JSON.stringify({ unlock: u }) });
+    const r = await fetch("/ledger-peaks/api/pack", { method: "POST", signal: within(20000), headers: { "content-type": "application/json" }, body: JSON.stringify({ unlock: u }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok && j.pack) { st.pack = j.pack; st.packState = "open"; }
     else { st.packState = j.refunded ? "refunded" : r.status === 503 ? "paused" : r.status === 429 ? "busy" : "failed"; st.packError = typeof j.error === "string" ? j.error.slice(0, 240) : ""; }
-  } catch { st.packState = "offline"; }
+  } catch (e) { st.packState = e?.name === "TimeoutError" ? "slow" : "offline"; }
   drawPackShell();
 }
 function drawPackShell() {
@@ -28,7 +28,7 @@ function drawPackShell() {
   if (st.packState === "open") { drawPack(); return; }
   const msg = { refunded: "This payment was refunded, so the pack is closed.", paused: "The audit pack is paused for a moment. Your payment is safe.",
     busy: "Too many checks in a minute. Please wait and try again.", offline: "You seem to be offline. Your payment is safe: try again when you are back online.",
-    failed: "We could not confirm this payment." }[st.packState];
+    slow: "That took too long. Your payment is safe: please try again.", failed: "We could not confirm this payment." }[st.packState];
   open.replaceChildren(h("div", { class: "alert", role: "alert" }, h("p", { text: msg }), st.packError ? h("p", { class: "small", text: st.packError }) : null,
     h("div", { class: "row" }, h("button", { type: "button", class: "btn", text: "Try again", on: { click: checkPack } }),
       h("a", { class: "btn ghost", href: `mailto:${SUPPORT}?subject=${encodeURIComponent("Ledger Peaks audit pack")}`, text: "Write to support" }))));
@@ -90,7 +90,7 @@ export function wireRestore() {
     pid.setAttribute("aria-invalid", "false"); err.textContent = "Checking…";
     const btn = form.querySelector("button"); btn.disabled = true; btn.setAttribute("aria-busy", "true");
     try {
-      const r = await fetch("/apps/api/restore", { method: "POST", signal: AbortSignal.timeout(20000), headers: { "content-type": "application/json" }, body: JSON.stringify({ payment_id: v, unlocks: "ledgerpeaks" }) });
+      const r = await fetch("/apps/api/restore", { method: "POST", signal: within(20000), headers: { "content-type": "application/json" }, body: JSON.stringify({ payment_id: v, unlocks: "ledgerpeaks" }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.unlock) { write(KEYS.unlock, j.unlock); err.textContent = ""; await checkPack(); }
       else err.textContent = (typeof j.error === "string" && j.error.slice(0, 240)) || (typeof j.message === "string" && j.message.slice(0, 240)) || "We could not restore that payment. Please try again.";

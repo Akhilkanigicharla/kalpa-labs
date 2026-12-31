@@ -41,7 +41,7 @@ sys.path.insert(0, HERE)
 
 from mapstory.geo import World  # noqa: E402
 from mapstory.story import StoryError, normalise  # noqa: E402
-from orders import cleanup, iso, ms, queue  # noqa: E402,F401
+from orders import cleanup, close, iso, money_back, ms, queue  # noqa: E402,F401
 
 MAX_ORDERS = 3
 MAX_ATTEMPTS = 3
@@ -50,7 +50,8 @@ MIN_SECONDS, MAX_SECONDS = 20.0, 45.0   # video length we promise on the sales p
 MAX_BYTES = 19 * 1024 * 1024   # Netlify streamed function responses stop at 20 MB
 FIRST_CRF, LAST_CRF = 24, 34
 KEEP_DAYS = 30
-RENDER_TIMEOUT = 40 * 60
+RENDER_TIMEOUT = 30 * 60   # all sizes of one video together; the whole run may last 60 minutes (map-story-orders.yml)
+START_WITHIN = 15 * 60     # no new order is begun later than this in a run, so it can end before GitHub stops the run
 
 GQ = "https://api.groq.com/openai/v1/chat/completions"
 CF = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
@@ -115,6 +116,10 @@ class Blobs:
     def delete(self, key):
         return self._run("del", key)
 
+    def sale_state(self, pid):
+        """"paid", "refunded", "disputed" or None: what the checkout wrote down about this payment."""
+        return self._run("sale", pid).get("state")
+
 
 # ---------------------------------------------------------------- models
 
@@ -156,6 +161,11 @@ def chat(models, messages, env, post=http_post, avoid=None, wait=20.0, max_token
                 break
             return text, model
     raise Retry("no free model answered (" + "; ".join(tried or ["no keys"]) + ")")
+
+
+def can_write(env):
+    """True when a writing model can be called: its key, and for Cloudflare the account too."""
+    return any(env.get(key) and ("{CLOUDFLARE_ACCOUNT_ID}" not in url or env.get("CLOUDFLARE_ACCOUNT_ID")) for key, url, _ in WRITERS)
 
 
 def extract_json(text):
@@ -313,10 +323,10 @@ def render(story, work, log=print, timeout=RENDER_TIMEOUT):
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(story, fh, ensure_ascii=False)
     out = os.path.join(work, "video.mp4")
-    crf = FIRST_CRF
+    crf, end = FIRST_CRF, time.monotonic() + timeout
     while True:
         r = subprocess.run([sys.executable, RENDER, "video", path, "-o", out, "--crf", str(crf), "--work", os.path.join(work, "parts")],
-                           capture_output=True, text=True, timeout=timeout)
+                           capture_output=True, text=True, timeout=max(1, end - time.monotonic()))
         if r.returncode != 0 or not os.path.isfile(out):
             tail = (r.stderr or r.stdout).strip().splitlines()[-1:] or ["no output"]
             raise Retry(f"render failed: {tail[0][:200]}")
@@ -345,13 +355,29 @@ def notify(text, env, post=http_post):
         return False
 
 
+def hand_over(order, tag, tries, why, env, post, now):
+    """This order goes to a person. After a delivered video the change is still owed, so its brief is kept 30 more days."""
+    notify(f"Map Story: {tag} needs a person after {tries} tries ({why[:120]}). Finish it by hand or refund.", env, post)
+    keep = {"expires_at": iso(now + timedelta(days=KEEP_DAYS))} if order.get("ready_at") else {}
+    return {**order, "state": "needs_help", "last_error": why, **keep}
+
+
 def process(key, order, etag, blobs, env, world, post=http_post, now=None, log=print, render_fn=None, draft_fn=None):
     now = now or datetime.now(timezone.utc)
     render_fn, draft_fn = render_fn or render, draft_fn or draft
     pid = key.split(":", 1)[1]
     tag = f"order …{pid[-6:]}"
     start_state = order.get("state")
-    tries = int(order.get("attempts") or 0) + 1
+    done_tries = int(order.get("attempts") or 0)
+    if money_back(blobs, key):
+        close(blobs, key, order, etag, "refunded", now)
+        log(f"  {tag}: the money went back, not drawn")
+        return "refunded"
+    if done_tries >= MAX_ATTEMPTS:   # its last run was stopped before it could say so: never start it for ever
+        if not blobs.set(key, hand_over(order, tag, done_tries, order.get("last_error") or "the run was stopped", env, post, now), etag):
+            return "skipped"
+        return "needs_help"
+    tries = done_tries + 1
     cur = {**order, "state": "drafting", "attempts": tries, "worker_at": iso(now)}
     if not blobs.set(key, cur, etag):  # someone else (another run) moved it first
         log(f"  {tag}: changed under us, skipped")
@@ -362,12 +388,15 @@ def process(key, order, etag, blobs, env, world, post=http_post, now=None, log=p
             story, model = draft_fn(brief, env, world, post, change=order.get("change"), prev=order.get("story"), log=log)
         else:
             story, model = draft_fn(brief, env, world, post, log=log)
-        cur = {**cur, "state": "rendering", "story": story, "script": lines_of(story)}
+        new = {"story": story, "script": lines_of(story)}
+        # A change is kept aside until its video is ready: the page shows the script of the video that is there, and another try
+        # starts from the delivered story, not from one that already has the change.
+        cur = {**cur, "state": "rendering", **({} if start_state == "revise" else new)}
         blobs.set(key, cur)
         with tempfile.TemporaryDirectory(prefix="ms-order-") as work:
             mp4 = render_fn(story, work, log=log)
             blobs.put(f"video:{pid}", mp4, f"map-story-{pid[-6:]}.mp4")
-        done = {**cur, "state": "ready", "ready_at": iso(now), "expires_at": iso(now + timedelta(days=KEEP_DAYS)),
+        done = {**cur, **new, "state": "ready", "attempts": 0, "ready_at": iso(now), "expires_at": iso(now + timedelta(days=KEEP_DAYS)),
                 "video_key": f"video:{pid}", "sources": ["your brief"], "model": model, "last_error": None}
         blobs.set(key, done)
         secs = sum(float(s.get("duration", 0)) for s in story.get("scenes", []))
@@ -378,8 +407,7 @@ def process(key, order, etag, blobs, env, world, post=http_post, now=None, log=p
         why = f"{type(e).__name__}: {e}"[:300] if isinstance(e, Retry) else type(e).__name__
         back = {**cur, "state": start_state, "last_error": why}
         if tries >= MAX_ATTEMPTS:
-            back["state"] = "needs_help"
-            notify(f"Map Story: {tag} needs a person after {tries} tries ({why[:120]}). Finish it by hand or refund.", env, post)
+            back = hand_over(back, tag, tries, why, env, post, now)
         blobs.set(key, back)
         log(f"  {tag}: try {tries} failed ({why[:160]}) -> {back['state']}")
         return back["state"]
@@ -443,17 +471,20 @@ def main(argv=None, env=None, blobs=None, post=http_post):
             print("Map Story orders: NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not set, nothing to do.")
             return 0
         blobs = Blobs(env)
-    if not a.cleanup_only and not any(env.get(key) for key, _, _ in WRITERS):  # else every order would use up its three tries
-        print("Map Story orders: no key for a writing model is set, so no order was touched.", file=sys.stderr)
-        return 1
+    began, results = time.monotonic(), []
     if not a.no_skill and not a.cleanup_only:
         skill_upload(blobs)
-    results = []
+    cleanup(blobs)   # first: what we promised to delete goes even when no video can be made
+    if not a.cleanup_only and not can_write(env):  # else every order would use up its three tries
+        print("Map Story orders: no key for a writing model is set, so no order was touched.", file=sys.stderr)
+        return 1
     if not a.cleanup_only:
         world = World()
         for key, order, etag in queue(blobs)[: max(0, a.max)]:
+            if time.monotonic() - began > START_WITHIN:
+                print("Map Story orders: the rest wait for the next run.")
+                break
             results.append(process(key, order, etag, blobs, env, world, post))
-    cleanup(blobs)
     print(f"Map Story orders: {len(results)} handled: " + (", ".join(results) or "none waiting"))
     return 0
 

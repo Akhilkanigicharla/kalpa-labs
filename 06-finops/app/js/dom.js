@@ -23,6 +23,8 @@ export function sv(tag, attrs = {}) {
 }
 export const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; } catch { return d; } };
 export const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+/** A time limit for fetch, or none on a browser that lacks it (Safari before 16): a price or a paid pack must still open there. */
+export const within = (ms) => (AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
 export function xIcon() {
   const s = sv("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
   s.append(sv("path", { d: "M6 6l12 12M18 6 6 18", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round" }));

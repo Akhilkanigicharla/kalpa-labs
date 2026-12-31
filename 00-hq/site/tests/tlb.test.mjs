@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac, webcrypto } from "node:crypto";
 import { DAY, handleEvent, lookup, readKey, redeem, refresh, settings, signKey, verifyWebhook } from "../netlify/functions/_tlb/core.mjs";
-import { buy } from "../netlify/functions/tlb-buy.mjs";
+import { buy as buyNow } from "../netlify/functions/tlb-buy.mjs"; const buy = (req, o = {}) => buyNow(req, { open: true, ...o }); // Pro on sale; the off-sale switch is tested in closed-offers.test.mjs
 import { webhook } from "../netlify/functions/tlb-webhook.mjs";
 import { key as keyFn } from "../netlify/functions/tlb-key.mjs";
 import { refreshKey } from "../netlify/functions/tlb-refresh.mjs";

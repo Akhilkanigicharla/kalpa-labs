@@ -26,11 +26,11 @@ def play(page, base, scheme):
     page.route("**/api/region", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(where),
                headers={"cache-control": "private, no-store"}))
     page.goto(base + "agent-team/", wait_until="networkidle")
-    # the visitor sees only their own region's checkout button
-    rupee, dollar = page.get_by_role("link", name="Get the template (₹299)"), page.get_by_role("link", name="Get the template ($9)")
+    # buying is closed until a test order works (Akhil, 31 Dec 2026): the price stays, no link reaches a checkout
     page.wait_for_function("document.documentElement.getAttribute('data-region') === '%s'" % where["region"], timeout=5000)
-    assert (rupee.is_visible(), dollar.is_visible()) == ((True, False) if where["region"] == "in" else (False, True)), \
-        f"{scheme}: wrong checkout button for {where['country']}"
+    assert page.locator('a[href*="/apps/pay/"]').count() == 0, f"{scheme}: a link still opens the checkout"
+    assert page.get_by_text("Buying opens soon", exact=True).count() == 2
+    assert ("₹299" if where["region"] == "in" else "$9") in page.locator("#buy").inner_text(), f"{scheme}: price for {where['country']} is gone"
     demo = page.locator("#at-demo")
     demo.scroll_into_view_if_needed()
     assert demo.locator(".task").count() >= 5, "demo board did not render"

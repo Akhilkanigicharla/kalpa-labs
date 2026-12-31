@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-LAUNCH-BOARD",
+ "title": "Launch check: one row for each product marked on sale",
+ "next": [
+  "00-hq/launch/check.py checks the old offers O0 to O4 and has no row for Map Story, Chart Story or the Agent Team template. Read the on-sale groups from the catalogue and require for each: page test, pay-page test, refund link, facts line. Test: adding an on-sale group without a readiness row fails."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T14:11:57+00:00",
+ "at": "2026-12-31T14:11:57+00:00"
+}

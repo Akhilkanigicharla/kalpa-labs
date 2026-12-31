@@ -1543,15 +1543,19 @@
   "owner": "Kalpa",
   "title": "Kalpa QR: five help answers for a shop",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:42+00:00",
-  "updated": "2026-12-31T13:21:36Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Which code to choose\n**UNVERIFIED**. The provided files do not list the available code types or how to choose one.\n\nHow big to print it\n**UNVERIFIED**. The files do not provide a recommended print size.\n\nWhy a code does not scan\n**UNVERIFIED**. The files do not list reasons why a code might fail to scan.\n\nHow to change where a printed code goes\n**UNVERIFIED**. The files do not explain how to change the destination of a printed code.\n\nWhat is counted when someone scans\n**UNVERIFIED**. The files do not state what is tracked when a customer scans the code.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T13:51:00Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-qr-help-pages.md"
  },
  {
   "id": "OW-first-cs-voc",
@@ -1562,7 +1566,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-30T02:47:31+00:00",
-  "updated": "2026-12-31T13:22:21Z",
+  "updated": "2026-12-31T13:51:45Z",
   "last_error": "no model answered"
  },
  {

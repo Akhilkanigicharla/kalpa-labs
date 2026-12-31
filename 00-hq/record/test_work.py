@@ -59,7 +59,7 @@ idx = {"entries": [{k: v for k, v in x.items() if not k.startswith("_")} for x i
 lines, by = P.items(idx)
 ids = {it["changed"]: pid for pid, (kind, it) in by.items() if kind == "entry"}
 fact_id = next(pid for pid, (kind, it) in by.items() if kind == "fact" and it["key"] == "gold.demo.win_rate")
-say = lambda ids_: (lambda m: (json.dumps({"ids": ids_}), "fam-a"))  # noqa: E731
+say = lambda ids_: (lambda m: (json.dumps({"ids": [i.replace("#", "") if i.startswith("#") else i for i in ids_]}), "fam-a"))  # noqa: E731
 yes, no = (lambda m, f: ("yes", "fam-b")), (lambda m, f: ("no", "fam-b"))
 out, how = P.reply("gold bot win rate entha", idx, say([fact_id]), yes)
 assert "Disputed, both shown" in out and "confirmed by fam-b" in how

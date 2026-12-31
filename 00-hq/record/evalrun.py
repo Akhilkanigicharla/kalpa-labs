@@ -12,9 +12,11 @@ import urllib.request
 import pick
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+GM = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 MODELS = [  # (family, key, url, model): the picker is the first that answers; the checker the first of another family
+    ("google", "GEMINI_API_KEY", GM, "gemini-3.8-flash"),
+    ("google", "GEMINI_API_KEY", GM, "gemini-3.6-flash"),
     ("openai-oss", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b"),
-    ("google", "GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-3.8-flash"),
     ("zhipu", "ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.7-flash"),
     ("meta", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "meta-llama/llama-4-scout-17b-16e-instruct"),
 ]

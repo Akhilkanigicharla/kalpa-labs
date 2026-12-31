@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-31T11:20:00Z",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Why was the 6,047 gold profit figure wrong",
+ "changed": "Gold v2.2's simulated profit of $6,047 (given 24 Dec) replaced: -$743 at double costs with broker lot steps",
+ "where": [
+  "07-trading/research/validation/entry-brain-2026-12-24.md",
+  "GitHub run 51720556180"
+ ],
+ "proof": [
+  "gold audit 31 Dec 2026",
+  "GitHub run 51720556180"
+ ],
+ "result": "works",
+ "known": "seen",
+ "checked_by": "the coordinator session (recounted the 44 trades)",
+ "cause": "The 24 Dec table came from a replay error with fixed 10K list sizes; re-run with corrected fills v2.2 makes +$1,982 at double costs with the list's lot sizes, and loses $743 with the broker's lot steps and swap (all simulated)",
+ "id": "20261231T112000Z-claude-c65a"
+}

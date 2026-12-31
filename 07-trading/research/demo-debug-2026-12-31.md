@@ -29,3 +29,27 @@ side or nothing at that time, and is that better, the same or worse (within 50 c
 **4. Each reason as a rule.** On the formula and on today's bot's list, 2013 to 2017, 2018 to 2024 and 2025 to 2026: skip it, and half size instead (his rule is that no trade is skipped, so half
 size is the one that fits). Stops 1.5 and 2 times wider with a smaller lot stand for "stop too tight". Each rule counts as a try for the luck line. **Helps** = more profit for each dollar of worst
 drop in both 2013 to 2017 and 2018 to 2024. Only such a rule is offered for the gold brain.
+
+## Result (run 53022978243, 1 January 2027)
+
+**REAL.** 44 closed trades, 12 won, 32 lost, -$250.36; 23 stopped out, -$402.31.
+
+| Main reason | Losing trades | REAL dollars | Stopped out |
+|---|---|---|---|
+| Gave back a profit | 12 | -196.19 | 9 |
+| Stop too tight | 10 | -162.64 | 10 |
+| Same losing idea again | 3 | -46.56 | 2 |
+| Against the trend | 1 | -29.15 | 1 |
+| News (closed by the bot) | 4 | -28.29 | 0 |
+| Wrong direction | 2 | -28.28 | 1 |
+
+23 of the 32 losers opened outside London and New York hours (-$359.43). None was a late entry. All 12 that gave back a profit opened before his steps went onto the demo (24 December); SIMULATED with his steps the
+same 12 end at -$9.30.
+
+**SIMULATED on the same dates.** The new formula, 0.01 lot each: 14 trades, 2 real wins, 7 tiny wins, 5 losers, -$227.83. Beside the 44 real trades: better for 19, worse for 25. With its own lot rule on $10,000 it opens 1
+of the 14; the smallest lot is too big for the other 13.
+
+**Rules, SIMULATED.** Helps the formula in both periods: half size against the trend (+$1,417, drop $808) and half size outside London and New York hours (+$1,117, drop $551; formula +$1,337, drop $831). Helps today's bot in
+both: half size against the trend, half size after the same idea lost, no stop under $5, stops twice as wide. Today's bot still loses with every one of them (-$3,879 as it is, -$2,114 at best). No help: news, late entry.
+
+**Not in the bot's log:** the input values behind its scores (one trade only), and any score before 10 December. The report lists what it should write down.

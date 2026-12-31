@@ -6,6 +6,7 @@ import { LINES } from "./looks.js";
 import { build } from "./vehicles.js";
 import { drawOverlay } from "./overlay.js";
 import { makePlan, spanFor } from "./plan.js";
+import { FLAT } from "./flat.js";
 import { R, measure, pointAt, soften, toVec, add, norm, cross, dot } from "./geo.js";
 
 const vec = (a) => new T.Vector3(a[0], a[1], a[2]);
@@ -64,10 +65,10 @@ export class TripScene {
       let fwd = f, up = p; if (slope) { fwd = norm(add(f, p, slope)); up = norm(cross(fwd, side)); }
       // small land vehicles lean the road's way, planes bank a little into the turn
       const at = vec(p).multiplyScalar(R + h0 + 0.02), m = new T.Matrix4().makeBasis(vec(fwd), vec(side), vec(up)).scale(new T.Vector3(L, L, L)); m.setPosition(at);
-      h.matrix.copy(m); h.matrixWorldNeedsUpdate = true; this.top.add(h);
+      h.matrix.copy(m); h.matrixWorldNeedsUpdate = true; if (!FLAT[v.mode]) this.top.add(h);
       const sh = i === 0 ? this.shadow : (this.extra ||= [])[i] || (this.extra[i] = this.shadow.clone()), w = v.mode === "plane" ? 1 : 0.62;
-      sh.matrixAutoUpdate = false; sh.matrix.makeBasis(vec(f), vec(side), vec(p)).scale(new T.Vector3(L * 1.35, L * w * (n > 1 ? 0.7 : 1.05), L)); sh.matrix.setPosition(vec(p).multiplyScalar(R + 0.01).addScaledVector(vec(side), -L * 0.05)); this.top.add(sh);
-      if (i === 0) { const q = at.clone().project(this.camera); this.rider = { x: (q.x + 1) / 2 * this.W, y: (1 - q.y) / 2 * this.H, size: b.len * short * v.scale }; const e = this.camera.matrixWorld.elements; this.sun.position.copy(at).add(new T.Vector3(e[4], e[5], e[6]).multiplyScalar(0.6)).add(new T.Vector3(e[0], e[1], e[2]).multiplyScalar(0.55)).addScaledVector(vec(p), 1.1); this.sun.target.position.copy(at); this.sky.position.copy(vec(p)); }
+      sh.matrixAutoUpdate = false; sh.matrix.makeBasis(vec(f), vec(side), vec(p)).scale(new T.Vector3(L * 1.35, L * w * (n > 1 ? 0.7 : 1.05), L)); sh.matrix.setPosition(vec(p).multiplyScalar(R + 0.01).addScaledVector(vec(side), -L * 0.05)); if (!FLAT[v.mode]) this.top.add(sh);
+      if (i === 0) { const q = at.clone().project(this.camera), cam = this.camera.matrixWorld.elements, turn = f[0] * cam[0] + f[1] * cam[1] + f[2] * cam[2]; if (Math.abs(turn) > 0.15) this.face = turn < 0; this.rider = { id: v.mode, left: !!this.face, x: (q.x + 1) / 2 * this.W, y: (1 - q.y) / 2 * this.H, size: b.len * short * v.scale }; const e = this.camera.matrixWorld.elements; this.sun.position.copy(at).add(new T.Vector3(e[4], e[5], e[6]).multiplyScalar(0.6)).add(new T.Vector3(e[0], e[1], e[2]).multiplyScalar(0.55)).addScaledVector(vec(p), 1.1); this.sun.target.position.copy(at); this.sky.position.copy(vec(p)); }
     });
   }
   dispose() { this.globe.dispose(); for (const r of [...this.ribbons, ...(this.far || [])]) if (r) r.dispose(); this.gl.dispose(); }

@@ -25,7 +25,7 @@ export function makePlan(trip, legs, { aspect = 9 / 16 } = {}) {
     push({ kind: "move", leg: i, mode: leg.mode }, legSeconds(leg.line.length) * pace);
     push({ kind: "stay", leg: i }, trip.stops[i + 1].photo ? 2.4 : trip.guess ? 1 : 0.55 * pace);
   });
-  if (trip.recap !== false) push({ kind: "recap" }, trip.guess ? 3.6 + COUNTDOWN : 5);
+  if (trip.recap !== false) push({ kind: "recap" }, trip.guess ? 3.2 + COUNTDOWN : 5);
   const total = t, before = [0];
   legs.forEach((l, i) => before.push(before[i] + (l ? l.km ?? l.line.length : 0)));
   const seen = segs.filter((s) => s.kind === "move");

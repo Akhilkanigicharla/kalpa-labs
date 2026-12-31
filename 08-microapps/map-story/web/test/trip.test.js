@@ -49,9 +49,10 @@ test("the camera never jumps between two frames", () => {
 });
 test("a guessing game keeps its answer for the end", () => {
   const stops = [stop("a", [77, 12]), stop("b", [78, 12])], legs = [leg([77, 12], [78, 12])], plain = makePlan({ stops }, legs), game = makePlan({ stops, guess: true }, legs);
-  const len = (q, kind) => { const g = q.segs.find((x) => x.kind === kind); return g.t1 - g.t0; }; near(len(game, "recap"), 3.6 + COUNTDOWN, 1e-9); assert.ok(len(game, "move") < len(plain, "move")); assert.ok(len(game, "stay") > len(plain, "stay")); assert.ok(plain.at(plain.total - 0.5).labels.length > 0); assert.equal(game.at(game.total - 0.5).labels.length, 0);
+  const len = (q, kind) => { const g = q.segs.find((x) => x.kind === kind); return g.t1 - g.t0; }; near(len(game, "recap"), 3.2 + COUNTDOWN, 1e-9); assert.ok(len(game, "move") < len(plain, "move")); assert.ok(len(game, "stay") > len(plain, "stay")); assert.ok(plain.at(plain.total - 0.5).labels.length > 0); assert.equal(game.at(game.total - 0.5).labels.length, 0);
   assert.equal(M.clean({ guess: true }).guess, true); assert.equal(M.clean({ guess: "yes" }).guess, false);
 });
+test("the map reaches both poles", async () => { const src = await (await import("node:fs/promises")).readFile(new URL("../src/trip/globe.js", import.meta.url), "utf8"); assert.match(src, /y <= 0 \? 90 : y >= n \? -90/); });
 test("a typed distance is the one that gets counted", () => { const p = makePlan({ stops: [stop("a", [77, 12]), stop("b", [78, 12])] }, [{ ...leg([77, 12], [78, 12]), km: 250 }]); near(p.at(p.total).km, 250, 1e-6); });
 
 test("search: accents, other names, and the nearer of two same-named towns", async () => {

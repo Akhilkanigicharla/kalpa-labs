@@ -1448,23 +1448,21 @@
   "owner": "Kalpa",
   "title": "Account executive (Sales): Honest answers to the six reasons someone would not buy",
   "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:25+00:00",
-  "updated": "2026-12-31T08:22:01Z",
+  "updated": "2026-12-31T08:53:10Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "tries": 2,
-  "vigil_notes": "FIX:\n- Add a Gatekeeper Board verdict (go/kill/hold/recycle) citing gate evidence.\n- Include OKRs with a number and a date.\n- Assign an owner role to every goal.\n- Reduce the list to at most 5 items (currently has 6 reasons).",
-  "draft_prev": "**Reason 1 – Price**  \nThe Map Story skill is listed for **₹299** for customers in India【00‑hq/site/map‑story/index.html#L45‑L47】.  \nThis price appears on the live product page as of 25 Dec 2026【00‑hq/site/map‑story/index.html#L45‑L48】.  \n\n**Reason 2 – Paid Claude plan required**  \nA **paid Claude plan with code‑execution enabled** is mandatory to run the Map Story skill【08‑microapps/map‑story/SELLING‑PLAN.md#L12‑L14】.  \nThe free Claude tier does **not** support custom skills, as noted in the plan restrictions【08‑microapps/map‑story/SELLING‑PLAN.md#L12‑L15】.  \n\n**Reason 3 – Silent video output**  \nThe delivered video is **silent – it contains no audio narration**【00‑hq/marketing/launch/map‑story‑facts.md#L22‑L24】.  \nThe facts sheet specifies that the video is a “visual‑only walkthrough”【00‑hq/marketing/launch/map‑story‑facts.md#L22‑L25】.  \n\n**Reason 4 – Free rival tools**  \nOur documentation does **not list any free competing tools** for Map Story【00‑hq/site/map‑story/index.html#L60‑L62】.  \nThe “Alternatives” section is empty, indicating no free rivals are offered【00‑hq/site/map‑story/index.html#L60‑L63】.  \n\n**Reason 5 – Product facts**  \nMap Story **creates a dynamic map visualization** from user‑provided data, as described in the facts sheet【00‑hq/marketing/launch/map‑story‑facts.md#L8‑L10】.  \nIt supports **up to 10 layers** and can **export the result as a PNG** image【00‑hq/marketing/launch/map‑story‑facts.md#L11‑L13】.  \n\n**Reason 6 – Refund policy**  \nMap Story is **not covered by the current refund policy**, which only includes Photo Studio, Telugu naming kit, Bhasha Kids pack, and the agent template【UNVERIFIED – COMPANY FACTS not in repo】.  \nTherefore, a purchase of Map Story does **not qualify for a guaranteed refund**【UNVERIFIED – no repo line available】.",
-  "best_rank": 10,
   "scores": {
-   "accuracy": 3,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 1
-  }
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-closer.md"
  },
  {
   "id": "OW-first-sales-lead-research",
@@ -1475,8 +1473,13 @@
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:27+00:00",
-  "updated": "2026-12-31T06:55:45Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T08:58:14Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Ten buyer types for the ₹499 made-for-you map video, ranked by payment likelihood.\n\nTop 5 prospects:\n1. History channels: Visualizes empire growth or battle moves. Search: \"animated history map\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n2. Exam teachers: Explains borders and geography for students. Search: \"geography map animation\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n3. Travel creators: Shows the route of a trip. Search: \"travel itinerary map\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n4. News pages: Marks the location of a current event. Search: \"news map video\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n5. Real estate marketers: Shows proximity to landmarks. Search: \"location map video\". (Source: UNVERIFIED)\n\nNext 5 prospects:\n6. Political analysts: Visualizes election results by region. Search: \"election map video\". (Source: UNVERIFIED)\n7. Logistics bloggers: Maps shipping and supply routes. Search: \"supply chain map\". (Source: UNVERIFIED)\n8. Tourism promoters: Highlights local attractions in a city. Search: \"city tour map\". (Source: UNVERIFIED)\n9. Genealogy researchers: Maps family migration paths. Search: \"migration map video\". (Source: UNVERIFIED)\n10. Sports analysts: Shows team travel schedules. Search: \"sports travel map\". (Source: UNVERIFIED)",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-first-sales-partnerships",

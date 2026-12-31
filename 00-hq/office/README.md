@@ -12,6 +12,8 @@ It runs on Cloudflare's free plan as its own Worker, `kalpa-office`. It is not p
 
 ## What fills it
 `.github/workflows/office.yml` runs every 2 hours. It builds the numbers from the repo's own files and GitHub's run list, then sends them.
+`facts.py` checks three things each time instead of trusting old lists: Akhil's own steps (sorted in `his_steps.json`; a new `C` step that
+nobody has sorted counts as "now"), the launch readiness board, and which live pay pages take money (first runs of the day only).
 It never deletes a row, and it can't touch Akhil's quest marks or the private targets. Until the page is up it changes nothing.
 
 ## How the brain plays

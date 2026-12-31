@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Sign in</title>
+<style>/*TOKENS*/
+main{min-height:100dvh;display:grid;place-items:center;padding:20px;font:16px/1.5 var(--font-anthropic-sans);color:var(--color-fg)}
+.box{width:min(100%,400px);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:24px;padding:28px 24px;display:grid;gap:14px}
+h1{font:400 30px/1.1 var(--font-anthropic-serif);margin:0}p{margin:0;color:var(--color-fg-muted)}
+button,input{min-height:48px;border-radius:14px;font:600 16px var(--font-anthropic-sans);width:100%}
+button{border:0;background:#1D3A25;color:#F7F1E1;cursor:pointer;transition:transform .12s}button:active{transform:scale(.98)}button[disabled]{opacity:.6;cursor:default}
+button.two{background:transparent;color:var(--color-fg);border:1px solid var(--color-border-line)}
+input{border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);padding:0 14px;letter-spacing:.12em;text-transform:uppercase}label{font-weight:600;font-size:14px}
+:focus-visible{outline:2px solid #2F6A3A;outline-offset:2px}form{display:grid;gap:8px;border-top:1px solid var(--color-border-line);padding-top:14px}#say{min-height:1.5em}#say.bad{color:var(--color-bad)}</style></head>
+<body><main><div class="box"><h1>Welcome back</h1><p>A sign-in link goes to your Telegram. It works once, for 10 minutes.</p>
+<button id="send">Send me a link</button>
+<form id="f"><label for="code">Or type the code from Telegram</label><input id="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD EFGH"><button class="two">Open with the code</button></form>
+<p id="say" role="status"></p></div></main>
+<script>
+const say = (t, bad) => { const e = document.getElementById("say"); e.textContent = t; e.className = bad ? "bad" : ""; };
+const post = (p, b) => fetch(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b || {}) });
+document.getElementById("send").addEventListener("click", async e => { const b = e.currentTarget; b.disabled = true; say("Sending…");
+  try { await post("/send"); say("Look in Telegram. If nothing comes in a minute, use the last link or try again later."); } catch { say("No connection. Try again.", 1); }
+  setTimeout(() => { b.disabled = false; }, 60000); });
+document.getElementById("f").addEventListener("submit", async e => { e.preventDefault(); const code = document.getElementById("code").value; if (code.replace(/[^a-z0-9]/gi, "").length !== 8) return say("The code has 8 letters and numbers.", 1);
+  try { const r = await post("/enter", { code }); if (r.ok) return location.replace("/ceo"); say("That code doesn't work any more. Send yourself a new link.", 1); } catch { say("No connection. Try again.", 1); } });
+</script></body></html>

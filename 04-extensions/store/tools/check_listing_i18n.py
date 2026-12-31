@@ -1,6 +1,6 @@
 """Checks the dated store listings in listing-i18n/<date>/<locale>.md (Chrome Web Store rules read 23 Dec 2026).
 
-- Title: store limit 75 characters (developer.chrome.com/docs/extensions/reference/manifest/name); house limit 45
+- Title: store limit 75 characters (developer.chrome.com/docs/extensions/reference/manifest/name); house limit 45 until 31 Dec 2026; Akhil picked a 58-character name with search words, so 75
   (04-extensions/PLAN.md, enforced for _locales in src/tests/v05.test.ts).
 - Short description: 132 characters (developer.chrome.com/docs/webstore/best-listing and .../manifest/description).
 - Keyword spam: "Unnatural repetition of the same keyword more than 5 times" and at most 5 brands listed
@@ -48,7 +48,7 @@ def check(day: str) -> tuple:
         caps = captions(s["Screenshot captions"])
         bad = [p for p in BANNED if re.search(p, desc + short + title, flags=re.I)]
         urls = [u for u in re.findall(r"https?://\S+", desc) if not ALLOWED_URL.fullmatch(u.rstrip(".,)"))]
-        checks = {"title<=45": len(title) <= 45 and title.startswith("Tab Lifeboat"), "short<=132": len(short) <= 132,
+        checks = {"title<=75": len(title) <= 75 and title.startswith("Tab Lifeboat"), "short<=132": len(short) <= 132,
                   "stem<=5": stem <= 5, "brands<=5": len(brands) <= 5, "5 captions": len(caps) == 5,
                   "no banned words": not bad, "only policy links": not urls}
         fails += [f"{loc}: {k}" for k, ok in checks.items() if not ok]

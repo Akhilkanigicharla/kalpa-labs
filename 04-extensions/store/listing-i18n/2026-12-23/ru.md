@@ -4,7 +4,7 @@ Voice: addresses the reader as «вы», like the extension's own Russian text. 
 
 ## Title
 
-Tab Lifeboat – Сохранить и вернуть вкладки
+Tab Lifeboat – Менеджер сессий: Сохранить и вернуть вкладки
 
 ## Short description
 

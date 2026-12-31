@@ -4,7 +4,7 @@ Voice: addresses the reader as « vous », like the extension's own French text.
 
 ## Title
 
-Tab Lifeboat – Sauvegarde auto des onglets
+Tab Lifeboat – Gestionnaire de sessions: Sauvegarde auto des onglets
 
 ## Short description
 

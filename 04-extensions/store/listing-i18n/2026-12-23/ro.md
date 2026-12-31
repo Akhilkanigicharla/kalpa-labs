@@ -4,7 +4,7 @@ Voice: addresses the reader as „tu”, like the extension's own Romanian text.
 
 ## Title
 
-Tab Lifeboat – Salvează și restaurează filele
+Tab Lifeboat – Manager de sesiuni: Salvează și restaurează filele
 
 ## Short description
 

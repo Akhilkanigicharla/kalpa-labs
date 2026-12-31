@@ -4,7 +4,7 @@ Voice: plain English for readers worldwide. Leads with the problem (tabs lost af
 
 ## Title
 
-Tab Lifeboat – Auto-save & Restore Tabs
+Tab Lifeboat – Session Manager & Tab Saver, Auto-save Tabs
 
 ## Short description
 

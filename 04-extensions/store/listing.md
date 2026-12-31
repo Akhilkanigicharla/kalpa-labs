@@ -6,7 +6,7 @@ Images in this folder come from the real built extension (`npm run test:store` i
 
 ## Name
 
-Tab Lifeboat – Auto-save & Restore Tabs
+Tab Lifeboat – Session Manager & Tab Saver, Auto-save Tabs
 
 (39 characters; the store reads it from `extName` in `src/public/_locales/en/messages.json`. 23 Dec 2026: new title, summary and description for all 13 languages in `listing-i18n/2026-12-23/`, with the research in `research/listing-keywords-2026-12-23.md`; older translations: `listing-i18n/<code>.md`.)
 

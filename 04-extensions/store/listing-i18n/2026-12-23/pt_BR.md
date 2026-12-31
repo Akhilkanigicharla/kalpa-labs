@@ -4,7 +4,7 @@ Voice: addresses the reader as "você", like the extension's own Portuguese text
 
 ## Title
 
-Tab Lifeboat – Salve e recupere suas abas
+Tab Lifeboat – Gerenciador de sessões: Salve e recupere suas abas
 
 ## Short description
 

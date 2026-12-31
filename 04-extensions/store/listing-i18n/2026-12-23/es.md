@@ -4,7 +4,7 @@ Voice: addresses the reader as "tú", like the extension's own Spanish text. Neu
 
 ## Title
 
-Tab Lifeboat – Guarda y recupera pestañas
+Tab Lifeboat – Gestor de sesiones: Guarda y recupera pestañas
 
 ## Short description
 

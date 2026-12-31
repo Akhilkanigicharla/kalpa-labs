@@ -4,7 +4,7 @@ Voice: addresses the reader as "du", like the extension's own German text. Chrom
 
 ## Title
 
-Tab Lifeboat – Tabs automatisch speichern
+Tab Lifeboat – Sitzungsmanager: Tabs automatisch speichern
 
 ## Short description
 

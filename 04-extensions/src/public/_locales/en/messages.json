@@ -1,6 +1,6 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Auto-save & Restore Tabs"
+  "message": "Tab Lifeboat – Session Manager & Tab Saver, Auto-save Tabs"
  },
  "extDesc": {
   "message": "Lost your tabs after a crash or update? Tab Lifeboat saves every window and group every 5 minutes. One-click restore. No account."

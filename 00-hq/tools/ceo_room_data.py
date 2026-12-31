@@ -27,7 +27,7 @@ ROLE = {"Quill": "Writer: pages, posts and guides", "Forge": "Builder: code jobs
         "Guard": "Risk and rules review", "Pixel": "Design and UI review", "BotBhai": "BotBhai product jobs", "Translator": "Telugu and Hindi translation",
         "Oracle": "Market outlook notes (paper only)", "Kits": "Exam kit content", "Scribe": "Meeting and session notes", "Linguist": "Language checks"}
 WORLD = {"hq": "HQ"}  # the office scene keys HQ in capitals; other worlds keep b1..b8
-CAPS = [("GROQ_API_KEY", "Groq", 1000, "1,000 a day per model; goes first"),
+CAPS = [("GROQ_API_KEY", "Groq", 100, "100 a day per model since 14 Dec 2026; goes first"),
         ("OPENROUTER_API_KEY", "OpenRouter", 50, "50 a day across all free models"),
         ("GEMINI_API_KEY", "Google Gemini", None, "free tier, limited per minute"),
         ("CLOUDFLARE_API_TOKEN", "Cloudflare Workers AI", None, "last-resort backup")]

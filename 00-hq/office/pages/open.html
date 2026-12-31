@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Open</title>
+<style>/*TOKENS*/
+main{min-height:100dvh;display:grid;place-items:center;padding:20px;font:16px/1.5 var(--font-anthropic-sans);color:var(--color-fg)}
+.box{width:min(100%,400px);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:24px;padding:28px 24px;display:grid;gap:14px}h1{font:400 30px/1.1 var(--font-anthropic-serif);margin:0}p{margin:0;color:var(--color-fg-muted)}
+button{min-height:48px;border-radius:14px;font:600 16px var(--font-anthropic-sans);width:100%;border:0;background:#1D3A25;color:#F7F1E1;cursor:pointer}button[disabled]{opacity:.6}:focus-visible{outline:2px solid #2F6A3A;outline-offset:2px}</style></head>
+<body><main><div class="box"><h1>One more tap</h1><p id="say" role="status">This keeps you signed in on this device for 30 days.</p><button id="go">Open</button></div></main>
+<script>
+const token = location.hash.slice(1); history.replaceState(null, "", "/open");
+const say = t => { document.getElementById("say").textContent = t; };
+document.getElementById("go").addEventListener("click", async e => { const b = e.currentTarget; b.disabled = true;
+  try { const r = await fetch("/enter", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token }) }); if (r.ok) return location.replace("/ceo"); say("This link has been used or is too old. Ask for a new one."); }
+  catch { say("No connection. Try again."); b.disabled = false; } });
+</script></body></html>

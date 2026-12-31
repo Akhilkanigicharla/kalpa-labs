@@ -1,11 +1,11 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-31T21:58:23Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-31T22:57:34Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 27 (27) | keep |
-| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 26 (26) | keep |
+| 1 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 27 (27) | keep |
+| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 27 (27) | keep |
 | 3 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 26 (26) | keep |
 | 4 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 25 (25) | keep |
@@ -14,7 +14,7 @@ _Updated 2026-12-31T21:58:23Z. Stars from reviewer scores, real outcomes and Sir
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★½ 4.5 | 35 (32) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
 | 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 90 (71) | keep |
-| 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 57 (36) | keep |
+| 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 60 (38) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
 | 13 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
 | 14 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 36 (21) | keep |
@@ -49,7 +49,7 @@ _Updated 2026-12-31T21:58:23Z. Stars from reviewer scores, real outcomes and Sir
 | 43 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 25 (4) | keep |
 | 44 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 25 (4) | keep |
 | 45 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 46 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 28 (4) | keep |
+| 46 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 29 (4) | keep |
 | 47 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 48 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 5 (1) | keep |
 | 49 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |

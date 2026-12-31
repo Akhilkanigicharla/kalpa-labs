@@ -1587,9 +1587,9 @@
   "owner": "Kalpa",
   "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
   "details": "From the open-work list (the brain handed it out). Steps: Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands.; read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md; proof: six ideas a designer can draw without asking; checked by: design-critic; target: marketing; product: Chart Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-30T02:47:36+00:00",
-  "updated": "2026-12-31T22:24:16Z",
+  "updated": "2026-12-31T22:52:37Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1600,11 +1600,9 @@
    "complete": 1,
    "rules": 1
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Every fact is UNVERIFIED (no repo files provided).\n- No repo files provided to verify prices, customers, results, or dates.",
-  "draft_prev": "No repo files were provided for this task.\n\nList 1\n1. Number: 10x **UNVERIFIED**. Shape: Rising comparison columns **UNVERIFIED**. Words: Grow your data story fast.\n2. Number: 5 mins **UNVERIFIED**. Shape: Bar chart race **UNVERIFIED**. Words: Charts that move and engage.\n3. Number: 100% **UNVERIFIED**. Shape: Line chart **UNVERIFIED**. Words: Clear trends in one view.\n\nList 2\n4. Number: 1 click **UNVERIFIED**. Shape: Paper card chart **UNVERIFIED**. Words: Professional charts made easy.\n5. Number: 1,000 **UNVERIFIED**. Shape: Pie chart **UNVERIFIED**. Words: See the whole picture now.\n6. Number: 24 hours **UNVERIFIED**. Shape: Area chart **UNVERIFIED**. Words: Track every single change.\n\nThis draft can be rendered in Telugu, Hindi, Tenglish, or Hinglish.",
-  "best_rank": 4,
-  "last_error": "no model answered"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Every fact is UNVERIFIED (no repo files provided).\n- No repo files provided to verify prices, customers, or dates.\n- Draft contradicts KALPA RULES (no prices on sale, no stock tips, no personal data).\n- Draft contradicts COMPANY FACTS (no customer counts, results, or savings % unless repo proves it).\n- Draft contradicts GATEKEEPER BOARD (no OKR numbers/dates, no owners, no verdicts/go/kill/hold/recycle).",
+  "last_error": "same fix asked twice: the brief or the repo facts are missing"
  },
  {
   "id": "OW-first-eng-backend",
@@ -1613,8 +1611,19 @@
   "owner": "Kalpa",
   "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
   "details": "From the open-work list (the brain handed it out). Steps: Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.; read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py; proof: every case names the function and line; checked by: eng-code-reviewer; target: tech; product: Map Story orders; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-30T02:47:38+00:00"
+  "status": "review",
+  "created": "2026-12-30T02:47:38+00:00",
+  "updated": "2026-12-31T22:56:52Z",
+  "kind": "code",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-eng-backend.md"
  },
  {
   "id": "OW-first-mkt-social-youtube",
@@ -1645,5 +1654,21 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:20+00:00"
+ },
+ {
+  "id": "R-b8-outreach-20270101",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Doot",
+  "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
+  "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "08-microapps/README.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "outreach",
+  "playbook": "sales-offer-lead-gen-strategist"
  }
 ]

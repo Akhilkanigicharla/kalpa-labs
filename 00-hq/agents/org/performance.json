@@ -1,13 +1,13 @@
 {
- "at": "2026-12-31T21:58:23Z",
+ "at": "2026-12-31T22:57:34Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 4.0,
-   "n": 57,
-   "rejected": 20
+   "n": 60,
+   "rejected": 21
   },
   {
    "agent": "Chief of staff",
@@ -406,7 +406,7 @@
    "role": "design-ui",
    "dept": "design",
    "stars": 4.5,
-   "n": 26,
+   "n": 27,
    "rejected": 0
   },
   {
@@ -654,8 +654,8 @@
    "role": "mkt-community",
    "dept": "marketing",
    "stars": 2.5,
-   "n": 28,
-   "rejected": 24
+   "n": 29,
+   "rejected": 25
   },
   {
    "agent": "Campaign strategist",
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-31T21:58:23Z",
+ "updated": "2026-12-31T22:57:34Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 57,
-   "good": 36,
+   "tasks": 60,
+   "good": 38,
    "stars": 4.0,
-   "score": 3.86,
-   "rank_score": 0.5018,
+   "score": 3.84,
+   "rank_score": 0.5068,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1464,11 +1464,11 @@
   "design-ui": {
    "name": "Product and UI designer",
    "dept": "design",
-   "tasks": 26,
-   "good": 26,
+   "tasks": 27,
+   "good": 27,
    "stars": 4.5,
-   "score": 4.56,
-   "rank_score": 0.8713,
+   "score": 4.57,
+   "rank_score": 0.8754,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1836,11 +1836,11 @@
   "mkt-community": {
    "name": "Community manager",
    "dept": "marketing",
-   "tasks": 28,
+   "tasks": 29,
    "good": 4,
    "stars": 2.5,
    "score": 2.74,
-   "rank_score": 0.057,
+   "rank_score": 0.055,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2255,17 +2255,17 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.636,
+ "company_mean": 0.637,
  "dept_mean": {
-  "exec": 0.667,
+  "exec": 0.665,
   "product": 0.398,
   "rnd": 0.523,
   "eng": 0.425,
   "quality": 0.462,
   "security": 0.456,
-  "design": 0.916,
+  "design": 0.917,
   "content": 0.659,
-  "marketing": 0.665,
+  "marketing": 0.664,
   "sales": 0.669,
   "customer": 0.507,
   "finance": 0.452,

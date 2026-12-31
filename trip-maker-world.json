@@ -1,0 +1,14 @@
+{
+ "id": "trip-maker-world",
+ "title": "Trip maker: map data for the whole world",
+ "next": [
+  "run tools/trip builders per region on GitHub machines: roads, places, satellite zoom 7 to 10 (7 to 8 GB)",
+  "choose a free host for the files and set trip-data and trip-sat",
+  "test a trip abroad, one by plane and one by ferry"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:10:56+00:00",
+ "pr": 407,
+ "at": "2026-12-31T09:10:56+00:00"
+}

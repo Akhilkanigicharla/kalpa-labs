@@ -1,11 +1,11 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-31T16:00:02Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-31T16:30:46Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 26 (26) | keep |
-| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
+| 1 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 26 (26) | keep |
+| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 26 (26) | keep |
 | 3 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
 | 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 25 (25) | keep |
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 25 (25) | keep |

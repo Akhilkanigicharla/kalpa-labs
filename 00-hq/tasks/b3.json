@@ -4379,7 +4379,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ibps-rrb-po Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ibps-rrb-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 11 questions, lacks required syllabus line fields, and does not fully conform to the specified JSON schema.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/ibps-rrb-po.json",
    "03-kits/ACCEPTANCE.md",
@@ -4389,19 +4389,20 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T00:32:55Z",
+  "updated": "2026-12-31T00:53:15Z",
   "kind": "long",
-  "model": "gemini-3.6-flash",
-  "vmodel": "glm-4.7-flash",
-  "tries": 2,
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "tries": 3,
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
   },
   "output": "00-hq/knowledge/B3-Q11.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Remove the opening meta-talk about requesting files; submit only the finished question bank.\n- Provide exactly 15 complete questions; Q11 is cut off and only 11 are listed.\n- Fix incorrect answers/explanations: Q3 code should be AQNSGDQ, Q5 answer is A (BQQMF) not C, Q7 is not uniquely determined (A need not be extreme left), Q9 has duplicate options A/C.\n- Cite the source (ibps-rrb-po.json syllabus line) in each explanation and mark claims verified/wrong/unproven; ensure one correct answer per question.\n- Keep the verified syllabus line exactly: \"Reasoning (Preliminary Examination test 1): 40 questions, 40 marks, 25 minutes\"."
  },
  {
   "id": "B3-Q12",
@@ -4410,7 +4411,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original rrb-group-d Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for rrb-group-d (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/rrb-group-d.json",
    "03-kits/ACCEPTANCE.md",
@@ -4420,20 +4421,22 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T00:21:08Z",
+  "updated": "2026-12-31T00:54:42Z",
   "kind": "long",
-  "model": "nvidia/nemotron-3.5-super-vl:free",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 5,
    "usefulness": 2,
    "complete": 1,
    "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Provide the 15 original RRB Group D Section 1 (Paper I) questions as requested, instead of asking for files.\n- Include answer keys for each question.\n- Ensure each question aligns with the syllabus topics listed in `rrb-group-d.json` (e.g., Number System, Ratio & Proportion, Physics, etc.) and cite that file as the source.\n- Add a brief explanation for each answer and reference at least three reliable sources (e.g., official Indian Railways portal, Adda247, Competitive Cracker) as required by the acceptance criteria.\n- Format the output according to the JSON schema used for other exam‑kit question banks (as defined in the mock schema file).",
-  "draft_prev": "I need the exact schema and acceptance criteria before I can write valid JSON. Let me request those files.\n \n**Files I still need to read:**\n- `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` (the target JSON schema)\n- `03-kits/ACCEPTANCE.md` (acceptance criteria)\n- The rest of `03-kits/exam-kits/exams/rrb-group-d.json` topics_detail (exact syllabus lines with line numbers)\n\nCould you share the full contents of the mock schema file and the acceptance criteria file?",
-  "best_rank": 13
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹12,000 is not in the price files or the repo files given\n- price ₹1,800, is not in the price files or the repo files given",
+  "lint_last": [
+   "price ₹12,000 is not in the price files or the repo files given",
+   "price ₹1,800, is not in the price files or the repo files given"
+  ]
  },
  {
   "id": "B3-Q13",

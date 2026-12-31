@@ -46,6 +46,7 @@ export const OWED = [
     todo: "One made-for-you map video is owed within 24 hours of the buyer's brief, with one free change. The buyer writes the brief on their order page. Check that the Map Story orders run made it; if that run is not working, make the video by hand.",
     refund: "The video is no longer owed. If it is not made yet, don't make it." },
 ];
+// In: a sale's item name, like "agentteam-setup-in". Out: its row of OWED (head, todo, refund), or null when nothing is owed by hand.
 export const owed = (item) => OWED.find((o) => o.match.test(String(item || ""))) || null;
 
 // Write a sale down (idempotent: the same payment seen by verify, restore and the webhook is one record), then tell Akhil

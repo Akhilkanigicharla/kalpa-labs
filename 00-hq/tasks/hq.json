@@ -3512,19 +3512,22 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose.; read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md; proof: one row per database; checked by: eng-code-reviewer; target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft does not extract concrete backup information from the referenced workflow and README files, leaving all entries UNVERIFIED.",
   "status": "todo",
   "created": "2026-12-30T02:47:41+00:00",
-  "updated": "2026-12-31T04:25:39Z",
+  "updated": "2026-12-31T04:29:52Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
    "rules": 5
   },
-  "tries": 1,
+  "tries": 2,
   "output": "00-hq/knowledge/OW-first-eng-database.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Mark BotBhai, JobCard, and Kalpa QR entries as UNVERIFIED (or remove them) because no repo evidence.\n- Change the answer to list only the stored data that has **no backup**; if unknown, state that backup status is UNVERIFIED.\n- Ensure each fact either appears in repo files or is clearly marked UNVERIFIED.\n- Keep language plain English and limit to a short list (max 5 items).",
+  "draft_prev": "Database | Backup | Loss\nBotBhai | Nightly | Data since last backup\nJobCard | Nightly | Data since last backup\nKalpa QR | Nightly | Data since last backup\nLedger Peaks | UNVERIFIED | All stored data",
+  "best_rank": 11
  },
  {
   "id": "R-hq-youtube-20261231",
@@ -3581,7 +3584,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:14+00:00",
-  "updated": "2026-12-31T04:16:05Z",
+  "updated": "2026-12-31T04:31:11Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "facts_check",
@@ -3591,7 +3594,13 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- price ₹402 is not in the price files or the repo files given",
   "draft_prev": "```json\n{\n  \"plan\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"BotBhai 14‑day pilot\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Exam study tracker\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Tab Lifeboat free plan\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    }\n  ],\n  \"cost_choice\": \"Option 1: ₹598 on Map + Chart; Option 2: ₹499 on both‑skills; remaining ₹402 to free pilots\",\n  \"stop_rule\": \"Stop if total spend > ₹1,000 or if CTR < 5 %\",\n  \"verdict\": \"hold\",\n  \"verdict_reason\": \"Gate evidence: mkt‑gate pending; money‑loop.json shows no budget allocation; REACH‑PLAN‑2026‑12‑17.md indicates no approved spend yet\",\n  \"gate_evidence\": \"UNVERIFIED\",\n  \"legal\": \"Not legal advice: checked against Kalpa checks L1‑L30 only. Lawyer read: none needed for these findings.\"\n}\n```",
-  "best_rank": -1
+  "best_rank": -1,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "```json\n{\n  \"plan\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"BotBhai 14‑day pilot\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Exam study tracker\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Tab Lifeboat free plan\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    }\n  ],\n  \"cost_choice\": \"Option 1: ₹598 on Map + Chart; Option 2: ₹499 on both-skills; remaining budget unallocated\",\n  \"stop_rule\": \"Stop if total spend > ₹1,000 or if CTR < 5 %\",\n  \"verdict\": \"hold\",\n  \"verdict_reason\": \"Gate evidence: mkt‑gate pending; money‑loop.json shows no budget allocation; REACH‑PLAN‑2026‑12‑17.md indicates no approved spend yet\",\n  \"gate_evidence\": \"UNVERIFIED\",\n  \"legal\": \"Not legal advice: checked against Kalpa checks L1‑L30 only. Lawyer read: none needed for these findings.\"\n}\n```",
+   "openai/gpt-oss-20b"
+  ]
  },
  {
   "id": "OW-first-product-gate",

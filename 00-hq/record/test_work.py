@@ -33,7 +33,7 @@ assert w["cause"].startswith("jobs went out") and "not checked yet" in w["line"]
 assert A.why("why is the home page white", r)["cause"] is None
 # a correction replaces, and the replaced entry no longer answers
 W.add(dict(e, at="2026-12-31T11:00:00Z", cause="no files were attached by code", replaces=es[0]["id"]), r)
-assert A.why("jobs empty files refused", r)["cause"] == "no files were attached by code"
+assert A.why("why did jobs have no files", r)["cause"] == "no files were attached by code"
 # facts: simulated replaced by simulated; real is its own key; disputed shows both
 W.set_fact("gold.v2_2.profit_double_costs", "6047", "USD", "2018-2026 walk-forward", "simulated", "entry-brain-2026-12-24.md", as_of="2026-12-24", root=r)
 W.set_fact("gold.v2_2.profit_double_costs", "-743", "USD", "2018-2026 broker lots", "simulated", "GitHub run 51720556180", "Kw7Z", as_of="2026-12-25", root=r)
@@ -55,7 +55,7 @@ assert W.check(files=["00-hq/agents/x.py"], warn=True, root=r) == 0
 assert W.check(files=["00-hq/agents/x.py"], root=r) == 1
 assert W.check(files=["00-hq/agents/x.py", "00-hq/record/entries/2026-12-31/20261231T100000Z-claude-c65a.json"], root=r) == 0
 W.use({"entries": W.entries(r), "facts": W.all_facts(r)})  # the brain's way: from the index, no files
-assert A.reply("why did the brain's jobs come back empty files refused").startswith("no files were attached")
+assert A.reply("why did jobs have no files").startswith("no files were attached")
 assert A.reply("gold demo win rate").startswith("gold.demo.win_rate: 25%") and A.reply("gold price today") is None
 assert "No root cause" in A.reply("why is the home page white")
 W.use(None)

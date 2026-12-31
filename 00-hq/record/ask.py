@@ -36,12 +36,24 @@ def fact_notes(root=ROOT):
     return out
 
 
-STOP = {"why", "the", "and", "was", "did", "our", "does", "who", "what", "when", "changed", "change", "made", "this", "that", "come", "came", "back", "brain"}
+def stem(w):
+    """A rough stem, so "pricing", "prices" and "price" meet."""
+    for end in ("ing", "es", "ed", "s"):
+        if len(w) > len(end) + 3 and w.endswith(end):
+            return w[: -len(end)]
+    return w
+
+
+def terms_of(words):
+    return [stem(w) for w in re.findall(r"[a-z0-9]{3,}", re.sub(r"(\d),(\d)", r"\1\2", words.lower())) if w not in STOP]
+
+
+STOP = {"have", "has", "had", "get", "got", "not", "any", "how", "many", "much", "for", "with", "from", "about", "are", "is", "was", "were", "added", "merged", "set", "updated", "removed", "used", "why", "the", "and", "was", "did", "our", "does", "who", "what", "when", "changed", "change", "made", "this", "that", "come", "came", "back", "brain"}
 
 
 def who(words, root=ROOT, n=5):
     """Who changed something and when: the newest matching entries, with how the writer is known and the checker."""
-    terms = [w for w in re.findall(r"[a-z0-9]{3,}", words.lower()) if w not in STOP]
+    terms = terms_of(words)
     out = []
     for e in sorted(entries(root), key=lambda e: e["at"], reverse=True):
         text = " ".join(str(e.get(k, "")) for k in ("changed", "where")).lower()
@@ -54,16 +66,16 @@ def who(words, root=ROOT, n=5):
 
 def why(words, root=ROOT):
     """Root causes from the entries that match the words, newest first. None recorded: say so; no guessing."""
-    terms = [w for w in re.findall(r"[a-z0-9]{3,}", words.lower()) if w not in STOP]
+    terms = terms_of(words)
     hits, es = [], [e for e in entries(root) if not e["_replaced"]] + fact_notes(root)
     texts = [re.sub(r"(\d),(\d)", r"\1\2", " ".join(str(e.get(k, "")) for k in ("changed", "asked", "cause", "where")).lower()) for e in es]
     rare = {t: 1 + math.log((len(es) + 1) / (1 + sum(t in x for x in texts))) for t in terms}  # a rare word counts more
     for e, text in zip(es, texts):
         got = [t for t in terms if re.search(rf"\b{t}", text)]
-        need = len(terms) if len(terms) <= 2 else (len(terms) + 1) // 2  # all of a short question's words, half of a long one's
+        need = len(terms) if len(terms) <= 3 else -(-2 * len(terms) // 3)  # all of a short question's words, two thirds of a long one's
         score = sum(rare[t] for t in got) if got and len(got) >= need else 0
         if score:
-            hits.append((score, e["at"], e))
+            hits.append((score, e["at"], dict(e, _matched=got)))
     hits.sort(key=lambda h: (h[0], h[1]), reverse=True)  # best match, then newest
     found = [h[2] for h in hits if h[2].get("cause")][:3]
     if not found:
@@ -71,12 +83,13 @@ def why(words, root=ROOT):
     e = found[0]
     chk = f"checked by {e['checked_by']}" if e.get("checked_by") else "not checked yet"
     return {"cause": e["cause"], "entries": [x["id"] for x in found],
-            "line": f"{e['cause']} (recorded {e['at'][:10]} by {e['who']['kind']} {e['who']['name']}, {e['known']}, {chk})"}
+            "line": f"{e['cause']} (recorded {e['at'][:10]} by {e['who']['kind']} {e['who']['name']}, {e['known']}, {chk}; "
+                    f"matched on: {', '.join(e.get('_matched') or [])})"}
 
 
 def find_facts(words, root=ROOT):
     """Facts whose key, unit or period hold the question's words; real ones first, then simulated, each named as such."""
-    terms = [w for w in re.findall(r"[a-z0-9]{3,}", words.lower()) if w not in STOP]
+    terms = terms_of(words)
     hits = []
     for f in all_facts(root):
         text = " ".join([f["key"].replace(".", " ").replace("_", " "), f.get("unit", ""), f.get("period", "")]).lower()
@@ -98,7 +111,7 @@ def reply(question, root=ROOT):
     q = question.lower().strip()
     if re.match(r"why\b", q):
         return why(question, root)["line"]
-    if re.match(r"(who|when)\b", q) and re.search(r"\b(change|changed|made|did|built|wrote|merged)\b", q):
+    if re.match(r"(who|when)\b", q) and re.search(r"\b(change|changed|made|did|built|wrote|merged|added|set|removed|updated)\b", q):
         return "\n".join(who(question, root))
     found = find_facts(question, root)
     return "\n".join(found) if found else None

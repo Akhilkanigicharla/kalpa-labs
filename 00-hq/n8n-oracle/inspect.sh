@@ -44,6 +44,8 @@ for i, n, a in rows:
         for eid, st, t0, t1 in q(f"SELECT id, status, startedAt, stoppedAt FROM execution_entity WHERE workflowId='{i}' ORDER BY id DESC LIMIT 7"):
             print(f"  {n[:24]} {t0[:16]} to {str(t1)[:16]} {st}")
         bad = q(f"SELECT id FROM execution_entity WHERE workflowId='{i}' AND status != 'success' ORDER BY id DESC LIMIT 1")
+        # also a good run by hand, for its step times
+        bad += q("SELECT id FROM execution_entity WHERE status='success' AND workflowId IN (SELECT id FROM workflow_entity WHERE name LIKE 'By hand%Council%') ORDER BY id DESC LIMIT 1")
         for (eid,) in bad:
             try:
                 print("    steps of the newest bad run: " + " | ".join(steps(eid)))
@@ -81,6 +83,7 @@ JS
 echo "== each address of the task-list host, 6 connections each (one bad address hangs a download now and then)"
 R='const net=require("net"),dns=require("dns");(async()=>{for(const x of await dns.promises.lookup("raw.githubusercontent.com",{all:true})){const o=[];for(let i=0;i<6;i++)o.push(await new Promise(k=>{const t=Date.now(),s=net.connect({host:x.address,port:443,family:x.family});s.setTimeout(8000,()=>{s.destroy();k("HANGS")});s.on("connect",()=>{s.destroy();k(Date.now()-t)});s.on("error",e=>k(e.code))}));console.log("  "+x.address+": "+o.join(" "))}})()'
 docker exec "$C" node -e "$R" 2>&1 | cut -c1-200
+for h in generativelanguage.googleapis.com api.telegram.org; do echo "-- $h"; docker exec "$C" node -e "${R//raw.githubusercontent.com/$h}" 2>&1 | cut -c1-200; done
 echo "  packet size: $(ip -o link | awk '{for(i=1;i<=NF;i++)if($i=="mtu")printf "%s%s ", $2, $(i+1)}')| server has v6: $(ip -6 route show default | wc -l) | in the container: $(docker exec "$C" cat /proc/net/if_inet6 2>/dev/null | grep -vc ' lo$')"
 echo "== space"
 free -m | sed -n 2,3p; df -h / | tail -1 | awk '{print "disk used "$3" of "$2", free "$4}'

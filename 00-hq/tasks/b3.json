@@ -4555,7 +4555,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T01:22:15Z",
+  "updated": "2026-12-31T01:54:37Z",
   "kind": "long",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
@@ -4568,7 +4568,8 @@
   "tries": 2,
   "vigil_notes": "FIX:\n- Q9 has no valid correct answer (100 days after Wednesday is Friday, which is missing; explanation contradicts itself) — fix options/answer and remove the misplaced UNVERIFIED note.\n- Q12 answer (156) contradicts its own math (240−60=180, not listed) — fix the question, options, or answer; remove the misplaced UNVERIFIED note.\n- Q14 explanation is cut off mid-sentence and only 14 questions exist — finish Q14 and add Q15 so there are 15 questions.\n- Syllabus citations not visible in the provided excerpt (e.g., Linear Equations, Semantic Series for calendar) are not marked UNVERIFIED.\n- Explanations do not cite sources, claims are not marked verified/wrong/unproven, and three sources for key claims are missing (Content department rules).",
   "draft_prev": "I can't ship a schema-exact JSON yet. Three inputs are missing and I won't guess them — past rejections were for schema mismatch, generic syllabus lines, and the wrong question count.\n\nWhat I have from `03-kits/exam-kits/exams/ssc-chsl.json`:\n- Tier-I = 4 parts × 25 questions × 50 marks, 60 minutes, −0.50 per wrong answer.\n- English Language and General Intelligence topic lists are visible.\n- Quantitative Aptitude is cut off after \"Averages, In…\" and General Awareness isn't shown.\n\nWhat I still need:\n1. Full content of `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` (the exact schema to match).\n2. The truncated remainder of `03-kits/exam-kits/exams/ssc-chsl.json` — remaining Quantitative Aptitude topics and General Awareness topics, with line numbers.\n3. Full `03-kits/ACCEPTANCE.md`.\n\nSend those and I'll write the 15 original questions with 4 options, step-by-step explanations, and exact syllabus line citations.",
-  "best_rank": 14
+  "best_rank": 14,
+  "last_error": "no model answered"
  },
  {
   "id": "B3-Q17",

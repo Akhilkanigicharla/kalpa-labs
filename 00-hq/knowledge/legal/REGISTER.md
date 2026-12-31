@@ -2,6 +2,15 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-OW-first-legal-compliance · Legal check of OW-first-legal-compliance (b8): Compliance officer (Legal and compliance): 
+_2026-12-31T08:22:40Z · `00-hq/knowledge/L-OW-first-legal-compliance.md`_
+- 1. P0 · L12 · "exact words" · Rule: Every post for the skills must say the paid-Claude-plan requirement. · Fix: Add "Requires a paid Claude plan with code execution turned on."
+- 2. P0 · L12 · "Get the Map Story skill for ₹299" · Rule: Every post for the skills must say the paid-Claude-plan requirement. · Fix: Add "Requires a paid Claude plan with code execution turned on."
+- 3. P0 · L3 · "[Missing 18+ line]" · Rule: Total price and billing terms must be clear. · Fix: Add age and purchase terms.
+- 4. P1 · L4 · "Refunds are processed based on request" · Rule: Conditions and timeline for refunds must be clear; no discretion allowed. · Fix: Change to "Full refund if asked within 7 days of paying and it doesn't work as described."
+- 5. P1 · L7 · "See the skill in action" · Rule: Urgency or demo labels must be true and clear. · Fix: Change label to "Demo: See the skill in action."
+- Lawyer read: NEEDS LAWYER - P0 issues regarding age consent and refund transparency.
+
 ### L-R-b1-objections-20261229 · Legal check of R-b1-objections-20261229 (b1): Weekly: 5 owner objections + short honest re
 _2026-12-30T04:51:53Z · `00-hq/knowledge/L-R-b1-objections-20261229.md`_
 - 1. P0 · L23 · "Costs are per message (utility/marketing) plus GST." · Rule: No GST wording without a GSTIN · Fix: Remove “plus GST”.
@@ -154,9 +163,3 @@ _2026-12-26T02:22:40Z · `00-hq/knowledge/L-W-first-reply-set.md`_
 _2026-12-26T01:55:41Z · `00-hq/knowledge/R-legal-sebi-data-20261226.md`_
 - 1. P1 · L26 · MISSING: contact or grievance officer in privacy section · Rule: Privacy notice must include a contact or grievance officer · Fix: Add a contact method (e.g., "[email] UNVERIFIED") to the privacy section.
 - Lawyer read: NEEDS LAWYER - Bhasha Kids requires verification of parental consent mechanisms and COPPA/FTC compliance before launch.
-
-### L-R-b3-faq-20261223 · Legal check of R-b3-faq-20261223 (b3): Weekly: 5 buyer FAQs for the exam kits with answers
-_2026-12-25T09:44:12Z · `00-hq/knowledge/L-R-b3-faq-20261223.md`_
-- 1. P0 · L4 · MISSING: refund policy · Rule: Conditions and timeline must be clear · Fix: Add "Full refund available if requested within 7 days and the kit does not work as described"
-- 2. P0 · L2 · MISSING: grievance officer details · Rule: Officer name and contact required · Fix: Add "Grievance Officer: [Name], email [grievance@kalpalabs.com]"
-- Lawyer read: NEEDS LAWYER - Grievance officer is a real person

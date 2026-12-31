@@ -1,12 +1,12 @@
 {
  "id": "SITE-SLOP-CALL-MAPROUTE",
- "title": "Site slopcheck red on main: /call/ and /map-story/route/",
+ "title": "Site /call/ and /map-story/route/: slopcheck + engineering red on main",
  "next": [
-  "Kalpa quality 'slopcheck' fails on main since 28 Dec with 6 hits: /call/ (border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font) and /map-story/route/ (nested-cards, overused-font). Fix those two pages by modifying only (keep approved content), then re-run slopcheck."
+  "On main since 28 Dec. slopcheck (6 hits): /call/ border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font; /map-story/route/ nested-cards, overused-font. engineering launch20 (5 fails): /call/ needs terms link, contact link and '© 2026 Kalpa Labs' line; /map-story/route/ needs refunds link and contact link (both: add skip link too). Modify only, keep approved content, no street address or repo link. Re-run Kalpa quality."
  ],
  "waits": "team",
  "status": "open",
- "touched": "2026-12-31T09:28:24+00:00",
+ "touched": "2026-12-31T09:38:01+00:00",
  "world": "hq",
  "at": "2026-12-31T09:28:24+00:00"
 }

@@ -3650,7 +3650,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:28+00:00",
-  "updated": "2026-12-31T11:06:55Z",
+  "updated": "2026-12-31T12:21:57Z",
   "kind": "extract",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3663,7 +3663,13 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- UNVERIFIED parts: Agent template, Kalpa Photo Studio, Tab Lifeboat, SearchMyAIChats, Kalpa QR Pro\n- UNVERIFIED prices: $10-$20, $5-$15/month, $20-$40\n- UNVERIFIED test methods\n- Missing buyer details\n- Missing revenue model",
   "draft_prev": "Owner: Akhil\nVerdict: Hold\nReason: Repo files (00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json) were not provided. Parts and file mappings are UNVERIFIED.\n\nDate: 25 Dec (UNVERIFIED)\n\n1. Creator AI Stack\n- Buyer: Global content creators\n- Parts: Agent template, Kalpa Photo Studio (UNVERIFIED files: 08-microapps/README.md)\n- Price: $10 - $20 (UNVERIFIED)\n- Test: Simple landing page\n\n2. Knowledge Vault\n- Buyer: Global students and researchers\n- Parts: Tab Lifeboat, SearchMyAIChats (UNVERIFIED files: 00-hq/status/money-loop.json)\n- Price: $5 - $15/month (UNVERIFIED)\n- Test: Beta group of 10 users\n\n3. Global Biz Starter\n- Buyer: Micro-entrepreneurs\n- Parts: Kalpa QR Pro, Agent template (UNVERIFIED files: 08-microapps/README.md)\n- Price: $20 - $40 (UNVERIFIED)\n- Test: Cold outreach to 5 shops",
-  "best_rank": 11
+  "best_rank": 11,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Owner: Akhil\nVerdict: Hold\nReason: Repo files (00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json) were not provided. File mappings and test methods are UNVERIFIED.\n\nDate: 25 Dec (UNVERIFIED)\n\n1. Creator AI Stack\nBuyer: Global content creators\nParts: Agent template, Kalpa Photo Studio (File: 08-microapps/README.md UNVERIFIED)\nPrice: $9 + ₹99\nRevenue Model: One-time payment\nTest: Simple landing page (UNVERIFIED)\n\n2. Knowledge Vault\nBuyer: Global students and researchers\nParts: Tab Lifeboat Pro, SearchMyAIChats Pro (File: 00-hq/status/money-loop.json UNVERIFIED)\nPrice: $4/month + $4.99/month\nRevenue Model: Monthly subscription\nTest: Beta group of 10 users (UNVERIFIED)\n\n3. Global Biz Starter\nBuyer: Micro-entrepreneurs\nParts: Kalpa QR Pro, Agent template (File: 08-microapps/README.md UNVERIFIED)\nPrice: $5/30 days + $9\nRevenue Model: Hybrid subscription and one-time payment\nTest: Cold outreach to 5 shops (UNVERIFIED)",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-first-sale-gaps",
@@ -3695,7 +3701,9 @@
   "title": "Deal desk (Sales): One price sheet, checked against every file",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the locked price list with the price in each product file and list every mismatch.; read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md; proof: each mismatch quotes both files; checked by: exec-gatekeeper; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-31T02:47:31+00:00"
+  "created": "2026-12-31T02:47:31+00:00",
+  "updated": "2026-12-31T12:26:42Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-rnd-revenue-modeller",

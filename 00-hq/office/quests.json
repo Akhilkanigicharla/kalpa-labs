@@ -65,7 +65,7 @@
  "b6e": {"who": "sir"},
  "b6f": {"who": "locked"},
  "b6g": {"who": "brain", "top": "done", "order": 6, "proof": {"kind": "pr"}},
- "b6h": {"who": "brain", "top": "ready", "order": 12, "proof": {"kind": "file", "folder": "06-finops/"}},
+ "b6h": {"who": "brain", "top": "ready", "order": 12, "proof": {"kind": "file", "folder": "00-hq/knowledge/"}},
  "b6i": {"who": "locked"},
  "b6j": {"who": "locked"},
  "b7a": {"who": "sir"},

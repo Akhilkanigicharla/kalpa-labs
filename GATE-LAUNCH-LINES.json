@@ -1,0 +1,12 @@
+{
+ "id": "GATE-LAUNCH-LINES",
+ "title": "Standard gate red on main: contact, privacy, terms and copyright lines missing",
+ "next": [
+  "standard-gate (launch-exposure 20) fails on main since 28 Dec: Tab Lifeboat popup/options/feedback pages and 07-trading/dashboard/ml-check.html lack business name, contact link, privacy and terms links, the 2026 Kalpa Labs copyright line, and a consent line by the feedback form. Add one small footer to each page (no street address, no repo link), then re-run standard-gate."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-31T09:16:02+00:00",
+ "world": "b4",
+ "at": "2026-12-31T09:16:02+00:00"
+}

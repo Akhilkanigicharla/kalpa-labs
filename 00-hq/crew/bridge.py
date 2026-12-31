@@ -109,7 +109,7 @@ def _read_bridge(root, sha):
             continue
         if name.startswith("msg-") and obj.get("id"):
             msgs.append(obj)
-        elif name.startswith("ack-") and obj.get("msg_id") and obj.get("by"):
+        elif name.startswith("ack-") and obj.get("msg_id") and obj.get("by") in SENDERS:   # Akhil's own yes is never read from here
             acks.setdefault(obj["msg_id"], []).append(obj)
     msgs.sort(key=lambda m: (str(m.get("at") or ""), str(m.get("id") or "")))
     return msgs, acks
@@ -144,8 +144,8 @@ def send(root, sender, to, kind, body, thread="general", reply_to="", job="", pr
 def ack(root, msg_id, by, note=""):
     if not MSG_ID.fullmatch(msg_id):
         return None, ["invalid msg_id"]
-    if by not in ACTORS:
-        return None, [f"unknown actor '{by}'"]
+    if by not in SENDERS:   # an ack "by akhil" would look like his yes
+        return None, [f"'{by}' can't confirm a message here"]
     rec = {"v": 1, "msg_id": msg_id, "by": by, "at": now().isoformat(timespec="seconds"), "note": note.strip()[:300]}
     if note:
         blob = json.dumps({"note": rec["note"]}, ensure_ascii=False)
@@ -212,6 +212,9 @@ def doctor(root):
                 continue
             if name.startswith("msg-"):
                 issues += [f"{name}: {b}" for b in problems(obj)]
+            elif name.startswith("ack-") and (not isinstance(obj, dict) or obj.get("by") not in SENDERS
+                                              or name != f"ack-{obj.get('msg_id')}-{obj['by']}.json"):
+                issues.append(f"{name}: not written by one of {', '.join(SENDERS)}, ignored")
     st = status(root)
     if st["door"]["state"] == "missing":
         issues.append("door-antigravity.json missing (worker not switched on yet)")
@@ -256,7 +259,7 @@ def main(argv=None):
     pt.add_argument("--json", action="store_true")
     pa = sub.add_parser("ack")
     pa.add_argument("msg_id")
-    pa.add_argument("--by", required=True, choices=ACTORS)
+    pa.add_argument("--by", required=True, choices=SENDERS)
     pa.add_argument("--note", default="")
     pst = sub.add_parser("status")
     pst.add_argument("--json", action="store_true")

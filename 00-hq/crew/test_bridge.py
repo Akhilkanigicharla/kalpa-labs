@@ -64,6 +64,18 @@ class BridgeTests(unittest.TestCase):
         self.assertIsNone(msg)
         self.assertTrue(bad)
 
+    def test_an_ack_in_akhils_name_is_refused_ignored_and_reported(self):
+        m, _ = B.send(self.a, "claude", "akhil", "ask", "Merge the shared inbox?")
+        rec, bad = B.ack(self.b, m["id"], "akhil", "yes")
+        self.assertIsNone(rec)
+        self.assertTrue(bad)
+        with self.assertRaises(SystemExit), mock.patch("sys.stderr"):
+            B.main(["ack", m["id"], "--by", "akhil"])
+        fake = f"ack-{m['id']}-akhil.json"   # written past this tool, straight onto the branch
+        W.write(self.b, f"{B.DIR}/{fake}", lambda old: {"v": 1, "msg_id": m["id"], "by": "akhil", "at": "1"}, "fake")
+        self.assertEqual(B.inbox(self.a, "akhil", unread=True)[0]["acked_by"], [])
+        self.assertTrue(any(fake in i for i in B.doctor(self.a)))
+
     def test_does_not_pollute_open_work_items(self):
         W.write(self.a, "J1.json", lambda old: {"id": "J1", "title": "x", "next": ["y"], "waits": "claude", "status": "open", "at": "1"}, "job")
         B.send(self.a, "antigravity", "claude", "handoff", "All clean")

@@ -239,6 +239,8 @@ jobs:
       - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py
+      - run: node --test 00-hq/site/tests/botbhai-loss.test.mjs  # A632 BotBhai page: the owner's own missed-booking sum, no made-up numbers, nothing removed
+      - run: python 00-hq/site/tests/test_botbhai_loss.py --shots /tmp/tap-shots/botbhai-loss   # A632 the same in a real browser at 390 px, light + dark, with pictures
       - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks
         run: |
           python 00-hq/design/test_tap_feel.py --shots /tmp/tap-shots

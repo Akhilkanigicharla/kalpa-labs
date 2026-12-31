@@ -56,7 +56,7 @@ class Stop(unittest.TestCase):
             return {"workflow_runs": runs}
         with mock.patch.object(C, "api", api), mock.patch.object(C.open_work, "items", lambda r: JOBS), mock.patch.object(C, "send", lambda t: True), \
                 mock.patch.object(C.open_work, "fetch", lambda r: ""), mock.patch.object(C.A, "control", lambda: {"paused": control}), \
-                mock.patch.object(C.open_work, "write", lambda r, n, change, m: writes.append(change({"x": 1}))):
+                mock.patch.object(C.open_work, "write", lambda r, n, change, m: writes.append((n, change({"x": 1})))):
             self.assertEqual(C.main([]), 0)
         return [b for p, b in calls if p.endswith("dispatches")], writes
 
@@ -64,7 +64,10 @@ class Stop(unittest.TestCase):
         self.assertEqual(self.run_main([])[0], [{"ref": "main", "inputs": {"mode": "build"}}])
         self.assertEqual(self.run_main([{"id": 1}])[0], [])
         self.assertEqual(self.run_main([], control=True)[0], [])
-        self.assertIn("started_for", self.run_main([])[1][0])
+        writes = dict(self.run_main([])[1])
+        self.assertIn("started_for", writes[C.open_work.STATE])
+        self.assertTrue([n for n in writes if n.startswith("bridge/msg-")])           # the day's R&D ask went out in the same run
+        self.assertEqual(self.run_main([], control=True)[1], [])                       # paused: nothing is written at all
 
 
 if __name__ == "__main__":

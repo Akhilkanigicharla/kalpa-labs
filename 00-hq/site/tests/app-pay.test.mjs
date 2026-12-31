@@ -31,9 +31,16 @@ function fakeRzp({ order, payment } = {}) {
 
 const noNet = async () => new Response("{}", { status: 503 });   // the payment company is not reachable in these checks
 
-test("catalog: prices Akhil approved on 12 Dec; photo offers on sale (abroad waits for PayPal keys)", () => {
-  assert.equal(product("photo-in").amount, 9900); assert.equal(product("photo-in").currency, "INR"); assert.equal(product("photo-in").on_sale, true);
-  assert.equal(product("photo-intl").amount, 499); assert.equal(product("photo-intl").currency, "USD"); assert.equal(product("photo-intl").on_sale, true); // PayPal, off until its keys exist
+// 24 Dec 2026: the photo offers ship off sale (paused) until /apps/photo/ is on the live site. The checkout itself is still
+// tested with them: SHIPPED keeps the catalog as it ships, then the two offers are switched on for the flow tests below.
+const SHIPPED = { in: { ...product("photo-in") }, intl: { ...product("photo-intl") } };
+for (const id of ["photo-in", "photo-intl"]) product(id).on_sale = true;
+
+test("catalog: prices Akhil approved on 12 Dec; photo offers paused until /apps/photo/ is live (24 Dec)", () => {
+  assert.equal(SHIPPED.in.amount, 9900); assert.equal(SHIPPED.in.currency, "INR"); assert.equal(SHIPPED.in.on_sale, false);
+  assert.equal(SHIPPED.intl.amount, 499); assert.equal(SHIPPED.intl.currency, "USD"); assert.equal(SHIPPED.intl.on_sale, false);
+  for (const p of [SHIPPED.in, SHIPPED.intl]) assert.match(p.paused, /opens soon/);
+  assert.match(SHIPPED.intl.off, /outside India open soon/, "photo-intl keeps its PayPal line for when it is back on sale");
   assert.equal(product("naming-kit").amount, 19900); assert.equal(product("naming-kit").on_sale, false);
   assert.equal(product("kids-pack").amount, 999); assert.equal(product("kids-pack").currency, "USD"); assert.equal(product("kids-pack").on_sale, false);
   assert.equal(product("__proto__"), null); assert.equal(product("nope"), null);
@@ -45,6 +52,16 @@ test("catalog: SearchMyAIChats Pro stays off sale until Akhil says go (₹199/mo
     const p = product(id);
     assert.equal(p.amount, amount); assert.equal(p.currency, currency); assert.equal(p.days, days);
     assert.equal(p.unlocks, "chatvault"); assert.equal(p.on_sale, false, `${id} must stay off sale`);
+  }
+});
+
+test("catalog: Kalpa QR Pro stays off sale with proposal prices until Akhil picks prices and says go", () => {
+  const want = { "qr-pro-month-in": [19900, "INR", 30], "qr-pro-year-in": [149900, "INR", 365], "qr-pro-month-intl": [500, "USD", 30], "qr-pro-year-intl": [3900, "USD", 365] };
+  for (const [id, [amount, currency, days]] of Object.entries(want)) {
+    const p = product(id);
+    assert.equal(p.amount, amount); assert.equal(p.currency, currency); assert.equal(p.days, days);
+    assert.equal(p.unlocks, "qr-pro"); assert.equal(p.on_sale, false, `${id} must stay off sale`);
+    assert.ok(p.off && p.off.length > 10, `${id} says why it is off`);
   }
 });
 
@@ -148,6 +165,22 @@ test("pay page: off-sale item shows why, takes no money, loads no checkout scrip
   assert.match(noKeys, /Payments open soon/);
   assert.doesNotMatch(noKeys, /checkout\.razorpay\.com/);
   assert.equal(payPage("nope", { env, ip: ip() }).status, 404);
+});
+
+test("pay page: a paused offer (Photo Studio, 24 Dec) takes no money and never links to the missing app", async () => {
+  for (const [id, shipped] of [["photo-in", SHIPPED.in], ["photo-intl", SHIPPED.intl]]) {
+    const p = product(id), was = p.on_sale;
+    p.on_sale = shipped.on_sale;
+    try {
+      const html = await payPage(id, { env, nonce: "N", ip: ip() }).text();
+      assert.match(html, /Kalpa Photo Studio opens soon on this site/);
+      assert.doesNotMatch(html, /id="pay"/); assert.doesNotMatch(html, /checkout\.razorpay\.com/); assert.doesNotMatch(html, /id="rpid"/);
+      assert.doesNotMatch(html, /href="\/apps\/photo\/"/, "no link to a page that is not on the site");
+      assert.match(html, /href="\/">[\s\S]*Kalpa Labs home/);
+      const r = await createOrder(post({ item: id, age: "yes" }), { env, fetchImpl: fakeRzp(), ip: ip() });
+      assert.equal(r.status, 409); assert.match((await r.json()).error, /opens soon/);
+    } finally { p.on_sale = was; }
+  }
 });
 
 test("pay page: USD price shows in dollars", async () => {

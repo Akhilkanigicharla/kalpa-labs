@@ -19,7 +19,7 @@ on:
     inputs:
       mode: { description: "auto | check | daily", default: "auto" }
   pull_request:
-    paths: ["00-hq/tools/worlds_health.py", "00-hq/tools/test_worlds_health.py", "00-hq/status/health-checks.json", ".github/workflows/worlds-health.yml"]
+    paths: ["00-hq/tools/worlds_health.py", "00-hq/tools/output_check.py", "00-hq/tools/test_worlds_health.py", "00-hq/status/health-checks.json", ".github/workflows/worlds-health.yml"]
 permissions: { contents: read, actions: write }   # write = start a backup workflow (workflow_dispatch)
 concurrency: { group: worlds-health, cancel-in-progress: false }
 jobs:

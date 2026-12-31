@@ -8,6 +8,7 @@ Runs on a GitHub runner (scorecard.yml), no Claude and no model at all. Every nu
              the last 24 h. Our own test robots (tap sweeps, Lighthouse: headless or emulated browsers, or one browser
              string with 50+ pages in a day) are left out, so the number is "about".
   installs   the public Chrome Web Store page of Tab Lifeboat ("N users").
+  tl         Tab Lifeboat page views and store-button clicks per source, from our cookie-free counter (24 Dec 2026).
   members    Telegram getChatMemberCount for the Kalpa Labs channel and Telugu Deals.
   checkouts  Razorpay orders opened in the last 24 h (checkout_dropoff.mjs output), when a Razorpay key is in GitHub.
   sales      real sales in the last 24 h (sales_ledger.mjs output, the checkout's own records).
@@ -62,15 +63,18 @@ def visits(env, now: datetime) -> dict:
          "filters": [{"field": "UserAgentCategory", "op": "=", "value": "browser"},
                      {"field": "ContentType", "op": "=", "value": "text/html"}]}
     url = NETLIFY.format(site=SITE_ID) + "?" + urllib.parse.urlencode({"from_ts": to_ts - 86_400_000, "to_ts": to_ts})
-    try:
-        raw = HTTP("POST", url, {"data": [{"attributes": {"queries": [q]}}]},
-                   {"Authorization": f"Bearer {tok}", "Content-Type": "text/plain;charset=UTF-8"})  # as Netlify's own MCP sends it
-        items = json.loads(raw)["data"][0]["attributes"]["items"]
-    except urllib.error.HTTPError as e:
-        msg = re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:160] if hasattr(e, "read") else ""
-        return {"ok": False, "why": f"Netlify answered HTTP {e.code}" + (f": {msg}" if msg else "")}
-    except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
-        return {"ok": False, "why": f"Netlify didn't answer ({type(e).__name__})"}
+    body, why, items = {"data": [{"attributes": {"queries": [q]}}]}, [], None
+    for ctype in ("application/json", "text/plain;charset=UTF-8"):  # 23-25 Dec: text/plain alone got HTTP 400 every night
+        try:
+            items = json.loads(HTTP("POST", url, body, {"Authorization": f"Bearer {tok}", "Content-Type": ctype}))["data"][0]["attributes"]["items"]
+            break
+        except urllib.error.HTTPError as e:
+            msg = re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:160] if hasattr(e, "read") else ""
+            why.append(f"HTTP {e.code} as {ctype.split(';')[0]}" + (f": {msg}" if msg else ""))
+        except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
+            return {"ok": False, "why": f"Netlify didn't answer ({type(e).__name__})"}
+    if items is None:
+        return {"ok": False, "why": "Netlify answered " + "; ".join(why)}
     robots = [i for i in items if is_robot(i)]
     real = sum(i.get("count", 0) for i in items if i not in robots)
     return {"ok": True, "pages": real, "test_robots": sum(i.get("count", 0) for i in robots)}
@@ -93,7 +97,7 @@ def installs(now: datetime) -> dict:
         return {"ok": False, "why": f"store page answered HTTP {e.code}"}
     except (urllib.error.URLError, TimeoutError) as e:
         return {"ok": False, "why": f"store page didn't open ({type(e).__name__})"}
-    m = re.search(r"([\d,.]+)\s*(?:&nbsp;|\u00a0)?\s*users?\b", html, re.I)
+    m = users_in(html)
     if not m:
         hint = "a consent page" if "consent." in html else f"{len(html)} bytes without a user count"
         near = [html[max(0, i.start() - 80):i.end() + 20] for i in re.finditer(r"(?<![\w-])[Uu]sers?\b", html)][:6]
@@ -101,6 +105,30 @@ def installs(now: datetime) -> dict:
             print("store page near 'users':", [re.sub(r"\s+", " ", n) for n in near])
         return {"ok": False, "why": f"store page gave {hint}"}
     return {"ok": True, "users": int(re.sub(r"[,.]", "", m.group(1)))}
+
+
+def users_in(html: str):
+    """The "N users" count on a store page. The page splits it across tags or comments ("4<!-- -->users" read as
+    "4users" on 23 Dec 2026), so tags are taken out first; thin and no-break spaces count as spaces."""
+    flat = re.sub(r"<!--.*?-->|<[^>]+>", " ", html, flags=re.S).replace("&nbsp;", " ")
+    return re.search(r"(?<![\w.,])(\d[\d,.]*)[\s\u00a0\u202f]*users?\b", flat, re.I)
+
+
+TL_STATS = "https://kalpalabs.dpdns.org/tab-lifeboat/api/stats?days=1"
+
+
+def tl_visits() -> dict:
+    """Tab Lifeboat page views and Chrome Web Store button clicks from our own cookie-free counter (24 Dec 2026),
+    with the sources that brought them (utm_source or the linking site)."""
+    try:
+        j = json.loads(HTTP("GET", TL_STATS, headers={"User-Agent": "kalpa-scorecard"}))
+    except urllib.error.HTTPError as e:
+        return {"ok": False, "why": f"counter answered HTTP {e.code}"}
+    except (urllib.error.URLError, TimeoutError, ValueError) as e:
+        return {"ok": False, "why": f"counter didn't answer ({type(e).__name__})"}
+    day = (j.get("days") or [{}])[0]
+    src = sorted(((k, v.get("view", 0), v.get("store", 0)) for k, v in (day.get("sources") or {}).items()), key=lambda r: -r[1])
+    return {"ok": True, "views": day.get("view", 0), "store": day.get("store", 0), "sources": [list(r) for r in src[:5]]}
 
 
 def members(env) -> dict:
@@ -170,6 +198,12 @@ def text(card: dict, prev: dict | None) -> str:
     v = card["visits"]
     lines.append("Site visits (pages opened by people, about): " + _num(v, prev.get("visits"), "pages"))
     lines.append("Tab Lifeboat users (Chrome Web Store): " + _num(card["installs"], prev.get("installs"), "users"))
+    t = card.get("tl") or {"ok": False, "why": "not read"}
+    if t.get("ok"):
+        top = ", ".join(f"{n} {v}" for n, v, _ in t["sources"]) or "none yet"
+        lines.append(f"Tab Lifeboat page visits: {t['views']}, store button clicks: {t['store']} (from: {top})")
+    else:
+        lines.append(f"Tab Lifeboat page visits: not read ({t.get('why')})")
     m = card["members"]
     if m.get("ok"):
         pm = ((prev.get("members") or {}).get("channels") or {})
@@ -199,9 +233,9 @@ def build(env, now: datetime, sales_doc=None, dropoff=None, offline=False) -> di
     day = now.astimezone(IST).strftime("%Y-%m-%d")
     if offline:
         skip = {"ok": False, "why": "offline run"}
-        return {"day": day, "visits": skip, "installs": skip, "members": skip,
+        return {"day": day, "visits": skip, "installs": skip, "members": skip, "tl": skip,
                 "checkouts": checkouts(dropoff), "sales": sales(sales_doc, now)}
-    return {"day": day, "visits": visits(env, now), "installs": installs(now), "members": members(env),
+    return {"day": day, "visits": visits(env, now), "installs": installs(now), "members": members(env), "tl": tl_visits(),
             "checkouts": checkouts(dropoff), "sales": sales(sales_doc, now)}
 
 

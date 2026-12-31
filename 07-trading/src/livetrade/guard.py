@@ -18,6 +18,7 @@ Blocked orders never reach the broker. Own money only, not advice.
 """
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, time as dtime, timedelta, timezone
@@ -137,7 +138,7 @@ class LiveGuard:
         if req.side == "buy":
             if self.kill_switch_on():
                 out.append("kill_switch")
-            if req.stop_price is None or req.stop_price >= px:
+            if req.stop_price is None or not math.isfinite(req.stop_price) or req.stop_price <= 0 or req.stop_price >= px:
                 out.append("no_stop")
             held_val = pos.get(req.symbol, 0.0) * px
             if held_val + req.qty * px > cfg.max_position_pct * cfg.capital + 1e-9:
@@ -167,7 +168,7 @@ class LiveGuard:
     def _send(self, d: Decision, now: datetime) -> None:
         self._sent.append(now)
         d.result = self.broker.place_order(d.request)
-        if d.result.status == "filled" and d.request.tag not in EXEMPT_TAGS:
+        if d.result.status != "rejected" and d.request.tag not in EXEMPT_TAGS:
             self.traded.setdefault(now.astimezone(IST).date().isoformat(), set()).add(d.request.symbol)
 
     def flatten(self) -> list[Decision]:

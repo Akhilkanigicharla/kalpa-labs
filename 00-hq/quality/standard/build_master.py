@@ -13,6 +13,7 @@ Sources (each row keeps its source id, so duplicates stay traceable):
   UX   00-hq/design/UX-PATTERNS.md               20 SaaS UX patterns
   SEO  00-hq/design/SEO-CHECKS.md                20 SEO checks
   POL  00-hq/design/DESIGN-POLISH.md             17 design polish checks
+  FRM  00-hq/design/FORM-CHECKS.md               15 form checks (forms that do not lose customers), 24 Dec 2026
   L20  launch-exposure 20 (LAUNCH-20.md)         checked by 00-hq/tools/launch20.py
   ACL  anti-clone 16 (ENGINEERING-CHECKS 144-145 + mapped rows); only its rows with no ENG twin are added
   DOC  00-hq/PROJECT-DOCS.md                      15 project docs
@@ -196,6 +197,10 @@ def build():
     for i, (t, d, ch, how, ap) in enumerate(own, 1):
         items.append({"title": t, "detail": d, "sources": [f"OWN-{i:02d}"], "category": cat_of(t, "content-brand") if i > 3 else "content-brand",
                       "applies_to": ap, "check": ch, "how": how})
+    for c in rows("00-hq/design/FORM-CHECKS.md"):   # last, so the M numbers above stay as they were
+        auto = not c[3].lower().startswith("manual")
+        items.append({"title": f"Form: {c[1]}", "detail": c[2][:240], "sources": [f"FRM-{int(c[0]):02d}"], "category": "ux", "applies_to": UI,
+                      "check": "auto" if auto else "manual", "how": [re.sub(r"`", "", c[3])]})
     for i, it in enumerate(items, 1):
         it["id"] = f"M{i:03d}"
     return items

@@ -1,5 +1,7 @@
 # Night-shift coder queue (A505)
 
+Since 24 Dec 2026 new build work goes to `00-hq/autoship/build-tasks.json` (the free builder tests and merges it). This coder is the spare.
+
 The Claude Code coder on the second Oracle server takes the first open line, works on its own branch and opens a
 DRAFT pull request for Akhil to review. It never merges, deploys, posts or touches `.github/` or secrets.
 It runs twice a day on free OpenRouter models, so keep each task small and specific (one file or one fix).

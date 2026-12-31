@@ -106,6 +106,8 @@ create table if not exists public.usage_minutes (   -- voice minutes for the fre
 create index if not exists job_cards_tech_visited on public.job_cards (technician_id, visited_at desc);
 create index if not exists job_cards_next_service on public.job_cards (technician_id, next_service) where next_service is not null;
 create index if not exists invoices_tech_issued on public.invoices (technician_id, issued_on desc);
+create index if not exists customers_tech_created on public.customers (technician_id, created_at desc);
+create index if not exists amc_contracts_tech_ends on public.amc_contracts (technician_id, ends_on);
 
 -- ---------------------------------------------------------------- invoice numbering
 create or replace function public.fy_of(d date) returns text language sql immutable as $$

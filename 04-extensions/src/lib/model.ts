@@ -15,6 +15,9 @@ export interface Session {
   tags?: string[];
   /** v2.7 review: a window the person closed, saved the moment it closed (lib/closed.ts). Kept apart from the 5-minute snapshots. */
   closed?: true;
+  /** v2.8 restore points (lib/points.ts): why this snapshot was kept apart from the 5-minute ones, and its SHA-256 seal. */
+  point?: "start" | "daily" | "limit" | "now";
+  sum?: string;
 }
 export const COLORS: GroupColor[] = ["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"];
 

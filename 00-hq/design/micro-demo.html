@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kalpa micro-interactions kit (internal demo)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="tap.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="motion-demo.css">
+<link rel="stylesheet" href="micro.css">
+<script src="tap.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="micro.js" defer></script>
+<script src="micro-demo.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Small interactions, built for phones</h1>
+<p class="lede">Internal test page for <code>micro.css</code> + <code>micro.js</code>. Every control works by tap and by keyboard, and stands still under reduced motion.</p>
+
+<section aria-labelledby="h1x"><h2 id="h1x">1. Accordion</h2>
+<details class="kl-i-acc" name="faq"><summary>First question</summary><p>The answer opens under the question.</p></details>
+<details class="kl-i-acc" name="faq"><summary>Second question</summary><p>Opening this one closes the first, because they share a name.</p></details>
+<details class="kl-i-acc" name="faq"><summary>Third question</summary><p>Each summary is a 44 px tap target and works with Enter or Space.</p></details></section>
+
+<section aria-labelledby="h2x"><h2 id="h2x">2. Bell ring</h2>
+<button type="button" class="kl-i-bell" id="bell" data-kl-label="Notifications" aria-label="Notifications: 0 new"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="kl-i-count">0</span></button>
+<button type="button" class="btn" id="bell-add">Send a test notification</button></section>
+
+<section aria-labelledby="h12x"><h2 id="h12x">8 and 12. Toast stack with undo countdown</h2>
+<p>Nothing is deleted until the countdown ends. Undo puts it back.</p>
+<button type="button" class="btn" id="undo-demo">Delete a note</button>
+<p id="undo-log" role="status"></p></section>
+
+<section aria-labelledby="h13x"><h2 id="h13x">13. Slide to confirm</h2>
+<div class="kl-i-slide" data-kl-slide data-kl-done="Order placed"><input type="range" aria-label="Slide to confirm the ₹199 order"><span>Slide to confirm ₹199</span></div>
+<p id="slide-log" role="status"></p></section>
+
+<section aria-labelledby="h18x"><h2 id="h18x">18. Streak flame</h2>
+<div class="kl-i-streak" id="streak" aria-label="4 day streak"><span class="kl-i-flame" aria-hidden="true"></span><b>4</b> day streak</div>
+<ol class="kl-i-days" aria-label="This week"><li data-on aria-label="Mon: studied"></li><li data-on aria-label="Tue: studied"></li><li data-on aria-label="Wed: studied"></li><li data-on aria-label="Thu: studied"></li><li aria-label="Fri: not yet"></li><li aria-label="Sat: not yet"></li><li aria-label="Sun: not yet"></li></ol>
+<button type="button" class="btn" id="streak-up">Finish today's topic</button></section>
+
+<section aria-labelledby="h20x"><h2 id="h20x">20. Swipe to delete</h2>
+<p>Swipe a row left, or tab to its Delete button.</p>
+<ul class="kl-i-list">
+<li class="kl-i-swipe" data-kl-swipe><div class="kl-i-row">Standup notes</div><button type="button" class="kl-i-del">Delete</button></li>
+<li class="kl-i-swipe" data-kl-swipe><div class="kl-i-row">Q3 roadmap</div><button type="button" class="kl-i-del">Delete</button></li>
+<li class="kl-i-swipe" data-kl-swipe><div class="kl-i-row">Invoice 204</div><button type="button" class="kl-i-del">Delete</button></li>
+</ul></section>
+</main>
+</body>
+</html>

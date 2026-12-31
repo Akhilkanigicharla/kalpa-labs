@@ -93,7 +93,7 @@ Both are "worlds" of their own in `agents.yml` (queues `00-hq/tasks/legal.json`,
 - Tests: `python3 00-hq/agents/test_team.py`.
 
 ## A530 · A full specialist company (22 Dec 2026)
-`org/` turns 20 broad roles into **101 specialist roles in 13 departments** (roles.json, built by build_roles.py; chart in
+`org/` turns 20 broad roles into **107 specialist roles in 13 departments** (roles.json, built by build_roles.py; chart in
 ORG-CHART.md). Every role has its own `skills/roles/<id>/SKILL.md`, a free-model route, a checklist and a reviewer from its
 department's gate (maker never checks its own work). The runner reads a task's `role` (or the old agent name: Vidhi, Kavi ...),
 puts the role's skill in the prompt, runs the department gate's checks in code (0 tokens) and adds the gate's checklist to the judge.

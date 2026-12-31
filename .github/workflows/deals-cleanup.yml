@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: deals-poster   # never at the same time as the poster
+  group: deals-cleanup  # own line: a waiting deals-poster run kept cancelling it (24 Dec 2026). It only deletes listed ids, so running beside the poster is safe
   cancel-in-progress: false
 jobs:
   cleanup:

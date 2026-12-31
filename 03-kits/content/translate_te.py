@@ -38,7 +38,7 @@ English part:
 def glossary():
     pairs = []
     for f in sorted((HERE.parent / "engine" / "exams").glob("tgpsc-*.yaml")):
-        d = yaml.safe_load(f.read_text())
+        d = yaml.safe_load(f.read_text(encoding="utf-8"))
         for s in d.get("subjects", []):
             if "Paper IV" in s["name"] or "Telangana" in s["name"]:
                 pairs += [f"  {t['en'][:400]} => {t['te'][:400]}" for t in s["topics"] if isinstance(t, dict) and t.get("te")]
@@ -54,10 +54,10 @@ def main():
     for en in sorted(HERE.glob("*/*.en.md")):
         if a.only and a.only not in en.name:
             continue
-        txt = en.read_text()
+        txt = en.read_text(encoding="utf-8")
         sha = hashlib.sha256(txt.encode()).hexdigest()[:12]
         te = en.with_name(en.name.replace(".en.md", ".te.md"))
-        if te.exists() and f"source_sha: {sha}" in te.read_text():
+        if te.exists() and f"source_sha: {sha}" in te.read_text(encoding="utf-8"):
             print(f"{en.name}: up to date"); continue
         m = re.match(r"---\n(.*?)\n---\n(.*)", txt, re.S)
         meta, body = m.group(1), m.group(2)
@@ -73,7 +73,7 @@ def main():
             time.sleep(6)
         else:
             head = f"---\n{meta}\nlanguage: te\nsource_sha: {sha}\ntranslated_by: {', '.join(sorted(used))} (free)\n---\n"
-            te.write_text(head + "\n".join(out))
+            te.write_text(head + "\n".join(out), encoding="utf-8")
             print(f"wrote {te.relative_to(HERE.parent)}")
 
 

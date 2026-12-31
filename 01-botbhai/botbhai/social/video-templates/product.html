@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{lang}}" data-resolution="portrait">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!-- Kalpa product Reel (A612, 24 Dec 2026): hook, the real screen, what you get. HyperFrames (Apache-2.0), CSS only, no network. -->
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff)}
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-800-normal.woff)}
+@font-face{font-family:NotoTe;src:url(fonts/noto-sans-telugu-telugu-700-normal.woff)}
+:root{--bg:#FCFAF4;--panel:#FFFFFF;--fg:#1E2A1F;--muted:#5A6152;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--line:#D9D3C2}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Baloo,NotoTe,sans-serif}
+.scene{position:absolute;inset:0;padding:140px 90px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+/* s2 fills forwards only: "both" would show it from second 0, on top of the hook */
+.s1{animation:cut 3.8s linear 0s both}.s2{animation:cut 5.6s linear 3.8s forwards}.s3{animation:last .2s linear 9.4s both}
+@keyframes cut{0%,99.9%{opacity:1}100%{opacity:0}}
+@keyframes last{to{opacity:1}}
+@keyframes up{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
+/* the hook is readable from the first frame: that frame is the cover people see before they press play */
+.name{font-size:60px;color:var(--accent);animation:settle .8s cubic-bezier(.22,1,.36,1) 0s both}
+@keyframes settle{from{transform:translateY(60px)}to{transform:none}}
+.hook{font-family:Anton,NotoTe,sans-serif;font-size:{{hook_size}}px;line-height:1.16;margin-top:36px;overflow-wrap:anywhere;animation:settle .8s cubic-bezier(.22,1,.36,1) .1s both}
+/* the line that carries the eye across the cut: it leaves scene 1 on the right and arrives in scene 2 as the edge of the screen */
+.carry{position:absolute;left:90px;bottom:420px;width:990px;height:12px;background:var(--accent);transform-origin:left;animation:run .6s cubic-bezier(.65,0,.35,1) 3.1s both}
+@keyframes run{from{transform:scaleX(0)}to{transform:none}}
+.shot{position:absolute;left:{{shot_x}}px;top:{{shot_y}}px;width:{{shot_w}}px;height:{{shot_h}}px;animation:push 5.6s linear 3.8s both}
+@keyframes push{from{transform:scale(.985)}to{transform:scale(1.015)}}
+.screen{position:absolute;inset:0;border-radius:44px;overflow:hidden;background:var(--panel);box-shadow:0 30px 80px rgba(30,42,31,.22)}
+.screen img{display:block;width:100%}
+.edge{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible}
+.edge rect{fill:none;stroke:var(--accent);stroke-width:12;stroke-dasharray:1;stroke-dashoffset:1;animation:edge .8s cubic-bezier(.65,0,.35,1) 3.8s both}
+@keyframes edge{to{stroke-dashoffset:0}}
+.scan{position:absolute;left:0;right:0;top:0;height:6px;background:var(--accent);box-shadow:0 -60px 80px 40px rgba(47,106,58,.10);animation:scan {{scan_s}}s linear {{scan_at}}s both}
+@keyframes scan{0%{transform:translateY(-10px);opacity:1}97%{opacity:1}100%{transform:translateY({{shot_h}}px);opacity:0}}
+.stack{display:flex;flex-direction:column;gap:32px}
+.card{font-size:{{line_size}}px;line-height:1.2;background:var(--panel);border:4px solid var(--line);border-radius:28px;padding:34px 44px 26px;box-shadow:0 14px 34px rgba(30,42,31,.12);overflow-wrap:anywhere}
+.cta{font-family:Anton,NotoTe,sans-serif;font-size:{{cta_size}}px;line-height:1.12;margin-top:90px;overflow-wrap:anywhere;animation:up .8s cubic-bezier(.22,1,.36,1) 11.6s both}
+.url{align-self:flex-start;margin-top:44px;font-size:{{url_size}}px;line-height:1;background:var(--accent);color:var(--accent-fg);padding:34px 44px 26px;border-radius:28px;white-space:nowrap;animation:up .8s cubic-bezier(.22,1,.36,1) 12s both}
+.by{margin-top:44px;font-size:42px;color:var(--muted);animation:up .8s cubic-bezier(.22,1,.36,1) 12.4s both}
+{{shots_css}}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-no-timeline>
+  <section class="scene s1">
+    <div class="name">{{product}}</div>
+    <div class="hook">{{hook_html}}</div>
+    <div class="carry"></div>
+  </section>
+  <section class="scene s2">
+    <div class="shot">
+      <div class="screen"><img src="screen.png" alt=""><div class="scan"></div></div>
+      <svg class="edge" aria-hidden="true"><rect x="6" y="6" width="{{edge_w}}" height="{{edge_h}}" rx="48" pathLength="1"/></svg>
+      {{focus_html}}
+    </div>
+    {{says_html}}
+  </section>
+  <section class="scene s3">
+    <div class="stack">
+    {{stack_html}}
+    </div>
+    <div class="cta">{{cta}}</div>
+    <div class="url">{{url}}</div>
+    <div class="by">Kalpa Labs</div>
+  </section>
+</div>
+</body>
+</html>

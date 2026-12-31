@@ -66,6 +66,35 @@ def sync_credentials():
     return ids
 
 
+MAIN_ALIVE = "https://api.github.com/repos/Akhilkanigicharla/kalpa-labs/actions/workflows/agents.yml/runs?event=workflow_dispatch&per_page=1"
+STANDBY_MIN = 12
+
+
+def standby(wf):
+    """The Render copy of a daily job (25 Dec 2026, A626). The Oracle copy is the main one, so this one starts 12 minutes later
+    and stops at once when the Oracle server started an agents run in the last 45 minutes (it does so twice an hour).
+    If GitHub can't be asked, the job runs: one note twice is better than none."""
+    wf = json.loads(json.dumps(wf))
+    trig = wf["nodes"][0]
+    rule = trig["parameters"]["rule"]["interval"][0]
+    minute, hour, rest = rule.get("expression", "").split(" ", 2)
+    if not (minute.isdigit() and hour.isdigit()):
+        return wf  # Keep Awake (every 5 minutes) belongs to Render alone
+    t = int(hour) * 60 + int(minute) + STANDBY_MIN
+    rule["expression"] = f"{t % 60} {t // 60 % 24} {rest}"
+    x, y = trig.get("position", [0, 0])
+    ask = {"id": "standby-ask", "name": "Is the Oracle server up?", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [x, y + 200],
+           "parameters": {"url": MAIN_ALIVE, "options": {"timeout": 15000}}, "onError": "continueRegularOutput"}
+    gate = {"id": "standby-gate", "name": "Go on only if it is down", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [x + 200, y + 200],
+            "parameters": {"jsCode": "const r=($input.first().json.workflow_runs||[])[0];\nconst min=r?(Date.now()-Date.parse(r.created_at))/6e4:Infinity;\nreturn min<45?[]:[{json:{standby:true}}];"}}
+    first = wf["connections"][trig["name"]]
+    wf["nodes"][1:1] = [ask, gate]
+    wf["connections"][gate["name"]] = first
+    wf["connections"][trig["name"]] = {"main": [[{"node": ask["name"], "type": "main", "index": 0}]]}
+    wf["connections"][ask["name"]] = {"main": [[{"node": gate["name"], "type": "main", "index": 0}]]}
+    return wf
+
+
 def sync_workflows(cred_ids):
     st, body = api("GET", "/workflows?limit=250")
     if st != 200:
@@ -73,7 +102,7 @@ def sync_workflows(cred_ids):
     have = {w["name"]: w["id"] for w in body.get("data", [])}
     bad = 0
     for path in sorted(glob.glob(os.path.join(HERE, "workflows", "*.json"))):
-        wf = json.load(open(path, encoding="utf-8"))
+        wf = standby(json.load(open(path, encoding="utf-8")))
         need = {ref.get("name") for n in wf["nodes"] for ref in (n.get("credentials") or {}).values()}
         missing = sorted(x for x in need if x not in cred_ids)
         if missing:  # never replace a working workflow with one whose keys are not in n8n yet

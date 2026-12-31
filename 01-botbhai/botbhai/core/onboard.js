@@ -22,6 +22,7 @@
     owner_email: ["Write a working email. Your login link goes there.", "సరైన ఈమెయిల్ రాయండి. మీ లాగిన్ లింక్ అక్కడికే వస్తుంది."],
     open: ["Pick an opening time.", "తెరిచే సమయం ఎంచుకోండి."],
     close: ["Closing time must be after opening time.", "మూసే సమయం తెరిచే సమయం తర్వాత ఉండాలి."],
+    chairs: ["Write how many customers you can serve at the same time (1 to 50).", "ఒకేసారి ఎంతమంది కస్టమర్లకు సేవ చేయగలరో రాయండి (1 నుంచి 50)."],
     weekly_off: ["The salon must be open at least one day a week.", "సలూన్ వారంలో కనీసం ఒక రోజు తెరిచి ఉండాలి."],
     services: ["Add 1 to 60 services, each with a name, price and minutes.", "1 నుంచి 60 సేవలు చేర్చండి, ఒక్కోదానికి పేరు, ధర, నిమిషాలు."],
     service_name: ["Each service needs its own name (2 to 60 letters).", "ఒక్కో సేవకు వేరే పేరు ఉండాలి (2 నుంచి 60 అక్షరాలు)."],
@@ -66,6 +67,8 @@
     if (!open) errors.push(err("open"));
     else if (!close || mins(close) - mins(open) < 60) errors.push(err("close"));
     else { c.open = open; c.close = close; }
+    var chairs = form.chairs === undefined || form.chairs === "" ? 1 : Number(form.chairs); // an older saved form has no answer: one chair can never be double-booked
+    if (!Number.isInteger(chairs) || chairs < 1 || chairs > 50) errors.push(err("chairs")); else c.chairs = chairs;
     var off = Array.isArray(form.weekly_off) ? form.weekly_off : [];
     var offs = off.map(Number).filter(function (d, i, a) { return Number.isInteger(d) && d >= 0 && d <= 6 && a.indexOf(d) === i; }).sort();
     if (offs.length !== off.length || offs.length > 6) errors.push(err("weekly_off")); else c.weekly_off = offs;
@@ -120,6 +123,7 @@
       schedule: { hours: { default: [[c.open, c.close]] }, weekly_off: c.weekly_off.slice(), interval: 30 }
     };
     cfg.steps = ((base && base.steps) || []).map(function (st) { return st.field === "slot" ? Object.assign({}, st, { choices: slotChoices(c) }) : st; });
+    cfg.capacity = c.chairs || 1; // the times shown and the calendar lock use the same number
     if (c.review_link) cfg.review_link = c.review_link;
     return cfg;
   }

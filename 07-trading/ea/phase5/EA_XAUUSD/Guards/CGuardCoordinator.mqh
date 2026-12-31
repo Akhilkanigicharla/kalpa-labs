@@ -26,7 +26,7 @@
 #include "../Core/CStateManager.mqh"
 #include "../Core/CDailyStats.mqh"
 #include "GuardTypes.mqh"
-
+#include "../Execution/CNoLossClose.mqh"   // A583: Akhil's rule, no bot close of a trade in loss
 //--- Forward declarations for guard modules (implemented in later steps)
 //    These will be replaced with actual includes as each step is built.
 //    For Step 2: coordinator compiles with stub guard pointers.
@@ -329,7 +329,7 @@ private:
          ulong t = PositionGetTicket(i);
          if(t == 0) continue;
          if(PositionGetString(POSITION_SYMBOL) != EA_SYMBOL) continue;
-         if(!IsOurMagic(PositionGetInteger(POSITION_MAGIC))) continue;
+         if(!IsOurMagic(PositionGetInteger(POSITION_MAGIC)) || CNoLossClose::Keep(t, reason)) continue;   // A583
          if(!ClosePositionByTicket(t, reason)) ok = false;
       }
       if(!ok) Logger.Error("GUARD_COORD", "CloseOpenPositionSafely: some positions did not close — " + reason);
@@ -366,7 +366,7 @@ private:
          if(ticket == 0) continue;
          if(PositionGetString(POSITION_SYMBOL) != EA_SYMBOL) continue;
          if(!IsOurMagic(PositionGetInteger(POSITION_MAGIC))) continue;   // A327: EA + mix
-
+         if(CNoLossClose::Keep(ticket, reason)) continue;                 // A583: a trade in loss is left to its stop
          if(ClosePositionByTicket(ticket, reason))
             closed++;
          else
@@ -489,7 +489,7 @@ public:
       double eq_raw = eq;                                          // the profit cap below banks on equity
       if(bal > 0.0) eq = MathMin(eq, bal);
       bool terminal = StateManager.IsTerminal();
-      if(eq <= FloorNow())
+      if(!inp_FloorOff && eq <= FloorNow())                              // A588
       {
          if(!terminal)
          {
@@ -627,10 +627,10 @@ public:
             double gap_loss = inp_WeekendGapPct / 100.0 * cur * vol * vpp;
             worst_total += MathMax(r, gap_loss);
             total += r;
-            double pl = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
-            if(pl < 0 && vol > best_loss_vol) { best_loss_vol = vol; gap_loss_tk = t; }
-            if(vol > best_vol)                { best_vol = vol;      gap_vol_tk  = t; }
-            if(r <= 0) continue;
+            double pl = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP); bool keep = CNoLossClose::Keep(t, "friday_cut");   // A583
+            if(pl < 0 && vol > best_loss_vol && !keep) { best_loss_vol = vol; gap_loss_tk = t; }
+            if(vol > best_vol && !keep)       { best_vol = vol;      gap_vol_tk  = t; }
+            if(r <= 0 || keep) continue;
             if(pl < 0 && r > best_loss_risk) { best_loss_risk = r; best_loss_tk = t; }
             if(r > best_risk) { best_risk = r; best_tk = t; }
          }
@@ -755,7 +755,7 @@ public:
       double current_equity = AccountInfoDouble(ACCOUNT_EQUITY);
       // audit 27 Nov: equity 0 = account not loaded (reconnect/re-login); same rule as FastSafetyCheck,
       // else a transient 0 latches FATAL for good
-      if(current_equity > 0.0 && current_equity <= FloorNow())
+      if(!inp_FloorOff && current_equity > 0.0 && current_equity <= FloorNow())
       {
          // Don't even wait for throttle — this is CRITICAL
          GuardEvalResult fatal = GuardFatal(GPRIO_PROP_FIRM, "EQUITY_FAST_CHECK", 0,

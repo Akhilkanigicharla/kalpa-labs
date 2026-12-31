@@ -1,17 +1,15 @@
 {
- "_note": "What the marketing agents post, when (IST), and where. kind is decided per day: a product post only when that product passes the gate (products.json) and the day is a product day (every product_every-th occurrence); otherwise an audience post (useful tip, no product, no prices, no dates). Briefs are data for the writer; facts must not be invented.",
+ "_note": "24x6 revenue-first marketing calendar (updated 27 Dec 2026): promotes EVERY live revenue product (Map Story, Chart Story, Tab Lifeboat Pro, Agent Team, Ledger Peaks, Exam Tracker, Kalpa Labs HQ) across global EU/US and India slots. Every post still waits for Akhil's 1-tap Post approval in Telegram.",
  "slots": [
   {
    "id": "tg-study",
    "days": "daily",
    "time": "08:30",
-   "channels": [
-    "telegram"
-   ],
+   "channels": ["telegram"],
    "world": "b3",
    "lang": "Telugu first, then the same in English",
    "product": "b3-tracker",
-   "product_every": 3,
+   "product_every": 2,
    "topics": [
     "One way to remember what you read today, using recall instead of re-reading",
     "How to plan a 45-minute study block with one short break",
@@ -22,144 +20,142 @@
     "How to revise a topic you studied a week ago in 15 minutes"
    ],
    "source": "kit-notes",
-   "exams": [
-    "tgpsc-group-2",
-    "ssc-cgl",
-    "tgpsc-group-3",
-    "gate-2027-cs"
-   ],
-   "_source_note": "17 Dec 2026: posts are 3 fact-checked kit notes (Telugu then English); topics below are the fallback for a model draft only"
-  },
-  {
-   "id": "tg-evening",
-   "days": "daily",
-   "time": "19:30",
-   "channels": [
-    "telegram"
-   ],
-   "world": "b3",
-   "lang": "Telugu first, then the same in English",
-   "product": "b3-tracker",
-   "product_every": 3,
-   "source": "kit-notes",
-   "exams": [
-    "tgpsc-group-2",
-    "ssc-cgl",
-    "tgpsc-group-3",
-    "gate-2027-cs"
-   ],
-   "topics": [
-    "How to revise today's topic in 10 minutes before sleep"
-   ]
+   "exams": ["tgpsc-group-2", "ssc-cgl", "tgpsc-group-3", "gate-2027-cs"],
+   "_source_note": "Fact-checked kit notes (Telugu then English); promotes the free 28-exam tracker every 2nd day."
   },
   {
    "id": "social-main",
-   "days": "daily",
+   "days": [0, 1, 2, 3, 4, 5],
    "time": "12:30",
-   "channels": [
-    "instagram",
-    "facebook",
-    "threads",
-    "mastodon",
-    "discord"
-   ],
-   "rotate": [
-    "b1",
-    "b3",
-    "b8",
-    "b4",
-    "b6"
-   ],
+   "channels": ["instagram", "facebook", "threads", "mastodon", "discord"],
+   "rotate": ["b8", "b4", "hq", "b6", "b3", "b1"],
    "lang": "English with one Telugu line where the brand uses Telugu",
-   "product_every": 3,
+   "product_every": 1,
    "products": {
-    "b1": "b1-botbhai-pilot",
-    "b3": "b3-tracker",
-    "b8": "b8-kalpa-qr",
+    "b8": "b8-map-story",
     "b4": "b4-tab-lifeboat",
-    "b6": "b6-ai-cost-audit"
+    "hq": "hq-agent-team",
+    "b6": "b6-ledger-peaks",
+    "b3": "b3-tracker",
+    "b1": "b1-botbhai-pilot"
    },
    "topics": {
-    "b1": [
-     "What a salon loses when calls go unanswered during a busy hour",
-     "Three questions every gym enquiry asks, and how to answer them fast",
-     "How a property agent can reply to evening enquiries next morning without losing them"
-    ],
-    "b3": [
-     "A simple daily study routine for working aspirants",
-     "How to keep a study streak when you miss a day",
-     "Recall practice: close the book and write what you remember"
-    ],
     "b8": [
-     "Static vs dynamic QR codes: which one never stops working",
-     "Why a printed QR code can stop working",
-     "What to check before you print a QR code for your shop"
+     "Turn any history or business story into a vintage-map reel in 60 seconds with Map Story",
+     "Why animated map explainers hold 2x retention on Instagram Reels and YouTube Shorts",
+     "Make unlimited map videos yourself ($9 / ₹299) or let us make one for you ($20 / ₹499)"
     ],
     "b4": [
-     "How to keep 40 research tabs safe before a browser update",
-     "Tab groups: one simple way to sort tabs by task",
-     "What to do right after the browser closes all your tabs"
+     "How to keep 40 research tabs safe before a Chrome crash or update with Tab Lifeboat",
+     "One-click Chrome tab & tab-group snapshots — free forever, Pro from $4",
+     "Never lose an entire research window again: automatic local snapshots in Chrome"
+    ],
+    "hq": [
+     "Run your own AI agent team on free models with an independent checker ($9 / ₹299)",
+     "Why a two-model checker stops AI drafts from shipping mistakes",
+     "Start with a ready-made agent team template instead of wiring prompts from scratch"
     ],
     "b6": [
-     "How to see what one AI feature costs per customer",
-     "Three simple guardrails before you launch an AI chatbot",
-     "Why prompt length drives your AI bill"
+     "See what every AI feature costs per customer without uploading a single prompt",
+     "Ledger Peaks: browser-side LLM cost X-ray and governance audit pack ($299 / ₹4,999)",
+     "Three prompt and model routing fixes that cut SaaS AI bills immediately"
+    ],
+    "b3": [
+     "Track all 28 Indian government exams offline with zero sign-up",
+     "Daily active-recall revision plan for TGPSC, UPSC, SSC and GATE aspirants"
+    ],
+    "b1": [
+     "What a salon or gym loses when enquiries go unanswered during peak hours",
+     "Reply to customer bookings in Telugu, Hindi and English in seconds"
+    ]
+   }
+  },
+  {
+   "id": "revenue-global",
+   "days": [0, 1, 2, 3, 4, 5],
+   "time": "15:30",
+   "channels": ["bluesky", "threads", "mastodon", "facebook", "instagram"],
+   "rotate": ["b8", "b4", "b6", "hq"],
+   "lang": "English",
+   "product_every": 1,
+   "products": {
+    "b8": "b8-chart-story",
+    "b4": "b4-tab-lifeboat",
+    "b6": "b6-ledger-peaks",
+    "hq": "hq-site"
+   },
+   "topics": {
+    "b8": [
+     "Turn any CSV into a bar-chart race or self-drawing line chart video with Chart Story ($9)",
+     "Data storytelling for YouTube and Reels without After Effects — Chart Story Pro ($19)"
+    ],
+    "b4": [
+     "Tab Lifeboat Pro ($4/mo or $36 lifetime): crash-proof Chrome tab groups, local-first",
+     "Save and restore 50+ Chrome tabs in one click without cloud lock-in"
+    ],
+    "b6": [
+     "Audit your OpenAI, Anthropic, and Gemini spend locally in your browser with Ledger Peaks",
+     "One-time $299 AI Cost X-Ray & Audit Pack — no SaaS subscription, zero data leaves your browser"
+    ],
+    "hq": [
+     "Kalpa Labs: small, fast software tools you pay for once — global checkout via Dodo Payments",
+     "Map Story, Chart Story, Tab Lifeboat, Agent Team, and Ledger Peaks — live worldwide today"
     ]
    }
   },
   {
    "id": "short-tip",
-   "days": [
-    0,
-    2,
-    4
-   ],
+   "days": [0, 1, 2, 3, 4, 5],
    "time": "19:00",
-   "channels": [
-    "bluesky",
-    "threads",
-    "mastodon"
-   ],
-   "rotate": [
-    "b4",
-    "b6",
-    "b8"
-   ],
+   "channels": ["bluesky", "threads", "mastodon"],
+   "rotate": ["b8", "b4", "b6", "hq"],
    "lang": "English",
-   "product_every": 3,
+   "product_every": 1,
    "products": {
+    "b8": "b8-map-story",
     "b4": "b4-tab-lifeboat",
-    "b6": "b6-ai-cost-audit",
-    "b8": "b8-kalpa-qr"
+    "b6": "b6-ledger-peaks",
+    "hq": "hq-agent-team"
    },
    "topics": {
+    "b8": [
+     "Make vintage-map explainer reels in minutes with Map Story ($9 one-time)",
+     "Need one custom animated map video in 24 hours? Order direct ($20)"
+    ],
     "b4": [
-     "One keyboard habit that saves lost tabs",
-     "Restore a closed window in Chrome in one step"
+     "One Chrome extension that saves every tab group automatically: Tab Lifeboat",
+     "Restore a closed Chrome window in one click — free + Pro lifetime ($36)"
     ],
     "b6": [
-     "A one-line habit that cuts AI API bills",
-     "Log the cost of every AI call from day one"
+     "Drop your AI billing CSV into Ledger Peaks to spot hidden token waste in 30 seconds",
+     "Stop paying 5x too much on LLM calls: run a browser-only AI cost X-ray"
     ],
-    "b8": [
-     "A static QR code has no expiry date",
-     "Test a QR code from 1 metre before printing"
+    "hq": [
+     "Build an autonomous AI agent team on free models with Agent Team Template ($9)",
+     "Ship faster with an independent checker model on every draft"
     ]
    }
+  },
+  {
+   "id": "tg-evening",
+   "days": "daily",
+   "time": "19:30",
+   "channels": ["telegram"],
+   "world": "b3",
+   "lang": "Telugu first, then the same in English",
+   "product": "b3-tracker",
+   "product_every": 2,
+   "source": "kit-notes",
+   "exams": ["tgpsc-group-2", "ssc-cgl", "tgpsc-group-3", "gate-2027-cs"],
+   "topics": ["How to revise today's topic in 10 minutes before sleep"]
   },
   {
    "id": "campaign",
    "days": "daily",
    "time": "19:30",
-   "channels": [
-    "telegram",
-    "instagram",
-    "facebook",
-    "threads",
-    "bluesky"
-   ],
+   "channels": ["telegram", "instagram", "facebook", "threads", "bluesky"],
    "source": "outbox",
-   "_note": "one legal-cleared post a day from the marketing swarm (00-hq/knowledge/marketing/outbox.json)"
+   "_note": "one legal-cleared campaign post a day from the marketing swarm (00-hq/knowledge/marketing/outbox.json)"
   }
  ]
 }

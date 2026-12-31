@@ -77,9 +77,10 @@ function slotToMinutes(slot) {
   const m = String(slot || "").match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i); if (!m) return null;
   let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return h * 60 + +m[2];
 }
-// Appointment time in UTC ms from date_iso (IST calendar date) + slot ("4:00 PM" IST)
-function appointmentUtc(dateIso, slot) {
+// Appointment time in UTC ms from date_iso + slot ("4:00 PM"), both in the salon's time zone (IANA; IST when unset)
+function appointmentUtc(dateIso, slot, tz) {
   const mins = slotToMinutes(slot); if (!dateIso || mins === null) return null;
+  if (tz && tz !== "Asia/Kolkata") return require("./tz.js").toUtc(dateIso, mins, tz);
   const [y, mo, d] = dateIso.split("-").map(Number);
   return Date.UTC(y, mo - 1, d, 0, 0) + (mins - IST_OFFSET_MIN) * 60000;
 }
@@ -89,10 +90,10 @@ function appointmentUtc(dateIso, slot) {
  * outcome = the bookings row status. M10: the review ask and the referral invite go ONLY to visits the owner marked
  * "completed" in the 9 PM close-the-day list; no-shows and unmarked days get nothing (safe default).
  */
-function dueReminders(lead, nowMs, outcome) {
+function dueReminders(lead, nowMs, outcome, tz) {
   const d = lead.details || {}; const sent = d.reminders || {};
   if (lead.status !== "booked" || !d.date_iso) return [];
-  const t = appointmentUtc(d.date_iso, d.slot); if (!t) return [];
+  const t = appointmentUtc(d.date_iso, d.slot, tz); if (!t) return [];
   const h = (t - nowMs) / 3.6e6; const due = [];
   if (h <= 28 && h > 20 && !sent.day_before) due.push("day_before");
   if (h <= 3 && h > 1 && !sent.two_hours) due.push("two_hours");

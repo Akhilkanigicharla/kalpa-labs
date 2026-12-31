@@ -23,7 +23,8 @@ GitHub → Actions → **Kalpa Leads** → Run workflow → choose a world → d
 ## Rules (built into the code and tested)
 - Only organisations' own websites; robots.txt is respected.
 - Never Google Maps, Justdial, Instagram, Facebook, LinkedIn or IndiaMART.
-- Lists stay private: a 7-day Actions download, never committed.
+- Lists stay private: never committed. This repo is public, so the 7-day Actions download is locked with the secret `SALES_KEY` (open it with
+  `SALES_KEY=... bash 00-hq/sales/desk/box.sh open leads.box leads.tgz`); without the secret no list is kept.
 - Nobody is messaged automatically (TRAI and WhatsApp opt-in rules). Akhil decides who to contact.
 
 Tests: `python3 00-hq/leads/test_kalpa_leads.py` (offline, 23 checks).

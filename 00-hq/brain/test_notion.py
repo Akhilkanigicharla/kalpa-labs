@@ -62,11 +62,13 @@ class NotionTests(unittest.TestCase):
         b, n, call, sent = self.notion()
         b._notion = type("N", (), {"index_step": lambda self, path: 3})()
         self.assertEqual(b.notion_sync(), "3 pages read")
-        rows = [json.loads(x) for x in open(os.path.join(b.st.dir, "actions.jsonl"))]
+        with open(os.path.join(b.st.dir, "actions.jsonl")) as f:
+            rows = [json.loads(x) for x in f]
         self.assertIn({"kind": "notion", "read": 3}, [{k: r[k] for k in ("kind", "read") if k in r} for r in rows])
         b._notion = type("N", (), {"index_step": lambda self, path: 0})()
         b.notion_sync()
-        self.assertEqual(sum(1 for x in open(os.path.join(b.st.dir, "actions.jsonl")) if '"notion"' in x), 1)
+        with open(os.path.join(b.st.dir, "actions.jsonl")) as f:
+            self.assertEqual(sum(1 for x in f if '"notion"' in x), 1)
 
     def test_dry_run_sends_no_write(self):
         b, n, call, sent = self.notion(dry=True)

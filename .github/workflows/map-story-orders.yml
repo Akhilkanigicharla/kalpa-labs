@@ -15,7 +15,7 @@
 name: map-story-orders
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"   # every 15 min; GitHub drops some slots, the 24-hour promise has plenty of room
+    - cron: "4,19,34,49 * * * *"   # second clock only: GitHub ran 8 of 188 slots on time (23-25 Dec); the Oracle timer starts it every 15 min (kalpa_timer.py)
   workflow_dispatch:
     inputs:
       self_test:

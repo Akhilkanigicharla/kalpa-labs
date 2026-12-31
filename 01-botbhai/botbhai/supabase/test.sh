@@ -21,4 +21,13 @@ GOT=$(cat /tmp/bb_inv_$$_* | sort | tr '\n' ' '); rm -f /tmp/bb_inv_$$_*
 WANT=$(for i in $(seq 1 40); do printf 'KL/28-29/%03d ' "$i"; done)
 [ "$GOT" = "$WANT" ] || { echo "parallel numbering broken: $GOT"; exit 1; }
 echo "40 parallel invoices: KL/28-29/001…040, no gaps or repeats"
+# 20 customers race for overlapping minutes (10:00–11:00 and 10:30–11:30) on a 3-chair salon: exactly 3 win
+S=$($PSQL -d $DB -tA -c "insert into clients (name, niche) values ('Race Chairs', 'salon') returning id")
+for i in $(seq 1 20); do
+  st=$(( i % 2 ? 600 : 630 ))
+  $PSQL -d $DB -tA -c "select book_interval('$S', '9190000$i', 'C$i', 'Cut', '2029-09-01', '$i', $st, $(( st + 60 )), 3)" > "/tmp/bb_bi_$$_$i" &
+done; wait
+WON=$(cat /tmp/bb_bi_$$_* | grep -c '^t$'); rm -f /tmp/bb_bi_$$_*
+[ "$WON" = "3" ] || { echo "overlapping race: $WON winners, want 3"; exit 1; }
+echo "20 parallel overlapping bookings on 3 chairs: exactly 3 booked"
 echo "BOTBHAI SCHEMA TESTS PASSED"

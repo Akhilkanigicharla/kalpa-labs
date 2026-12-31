@@ -6,6 +6,9 @@ node core/engine.test.js
 node core/poster.test.js
 node core/slots.test.js
 node core/slots.fuzz.test.js
+node core/slots.tz.test.js   # salon hardening 23 Dec 2026: time zones (DST), prep/clean-up buffers
+node core/spelling.test.js   # Romanised Telugu/Hindi spelling on 42 realistic salon messages
+node core/guard.test.js      # person / upset / STOP before any model, 2-miss hand-over, reminder buttons + templates
 node core/regression.test.js
 node core/smartfill.test.js
 node core/slotadvice.test.js
@@ -29,9 +32,12 @@ node core/humanize.test.js
 node core/fallback.test.js
 node core/billing.test.js
 NO_DELAY=1 node core/functions/webhook.test.js
+NO_DELAY=1 node core/functions/small-faults.test.js   # faults found by the 155 code checks: complaint alert, double invoice, paise, erase, swapped prices
+NO_DELAY=1 node core/functions/waprovider.test.js   # provider layer: Meta direct, 360dialog, Twilio (signatures, repeats, 24 h window)
 NO_DELAY=1 node core/functions/flow.test.js
 NO_DELAY=1 node core/functions/agents.test.js
 NO_DELAY=1 node core/functions/hardening.test.js
+NO_DELAY=1 node core/functions/salon.test.js   # salon booking end to end: hand-over + transcript, opt-in, reminders, taps, freed slots, owner numbers
 node tools/load_test.js   # A313: 50 web + 50 WhatsApp customers at once, forged webhooks, same-slot race
 node core/functions/opsalert.test.js
 NO_DELAY=1 node core/functions/paging.test.js

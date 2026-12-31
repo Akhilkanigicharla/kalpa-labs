@@ -1,0 +1,707 @@
+{
+ "_about": "Questions Akhil asks the brain, with what a right answer must contain (23 Dec 2026). Each inner list is a group of alternatives; every group must match (case does not matter). $open_prs and $owner_queue are filled from live data when the test runs. Used by eval_brain.py: 'context' checks the facts reach the model, 'answer' checks the free model's real reply.",
+ "questions": [
+  {
+   "id": "Q01",
+   "cat": "money",
+   "q": "How much money have we made?",
+   "expect": [
+    [
+     "0",
+     "zero",
+     "no sales",
+     "nothing"
+    ]
+   ]
+  },
+  {
+   "id": "Q02",
+   "cat": "money",
+   "q": "How many sales did we get this month?",
+   "expect": [
+    [
+     "0",
+     "zero",
+     "no sales",
+     "none"
+    ]
+   ]
+  },
+  {
+   "id": "Q03",
+   "cat": "money",
+   "q": "Why are there no sales yet?",
+   "expect": [
+    [
+     "payments open soon",
+     "closed",
+     "kit email",
+     "paypal",
+     "razorpay",
+     "not on sale"
+    ]
+   ]
+  },
+  {
+   "id": "Q04",
+   "cat": "money",
+   "q": "Which products can people buy right now?",
+   "expect": [
+    [
+     "photo studio"
+    ],
+    [
+     "map story",
+     "chart story"
+    ]
+   ]
+  },
+  {
+   "id": "Q05",
+   "cat": "money",
+   "q": "How much is Photo Studio?",
+   "expect": [
+    [
+     "99"
+    ],
+    [
+     "4.99"
+    ]
+   ]
+  },
+  {
+   "id": "Q06",
+   "cat": "money",
+   "q": "What does Tab Lifeboat Pro cost?",
+   "expect": [
+    [
+     "1.99",
+     "2.99",
+     "$12",
+     "12 lifetime",
+     "599"
+    ]
+   ]
+  },
+  {
+   "id": "Q07",
+   "cat": "money",
+   "q": "What is the price of the Map Story video?",
+   "expect": [
+    [
+     "499",
+     "$20",
+     "20"
+    ]
+   ]
+  },
+  {
+   "id": "Q08",
+   "cat": "money",
+   "q": "What does SearchMyAIChats Pro cost abroad?",
+   "expect": [
+    [
+     "9.99",
+     "4.99",
+     "39"
+    ]
+   ]
+  },
+  {
+   "id": "Q09",
+   "cat": "money",
+   "q": "How much does BotBhai cost?",
+   "expect": [
+    [
+     "999",
+     "4,999",
+     "4999"
+    ]
+   ]
+  },
+  {
+   "id": "Q10",
+   "cat": "money",
+   "q": "Is the exam kit on sale?",
+   "expect": [
+    [
+     "closed",
+     "not on sale",
+     "open soon",
+     "not open",
+     "no"
+    ]
+   ]
+  },
+  {
+   "id": "Q11",
+   "cat": "scorecard",
+   "q": "How many members does the Kalpa Labs Telegram channel have?",
+   "expect": [
+    [
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "Q12",
+   "cat": "scorecard",
+   "q": "How many people are in the Telugu Deals channel?",
+   "expect": [
+    [
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "Q13",
+   "cat": "scorecard",
+   "q": "How many site visits did we get today?",
+   "expect": [
+    [
+     "netlify",
+     "couldn't",
+     "could not",
+     "no data",
+     "not available",
+     "didn't",
+     "unknown"
+    ]
+   ]
+  },
+  {
+   "id": "Q14",
+   "cat": "scorecard",
+   "q": "How many checkouts were opened yesterday?",
+   "expect": [
+    [
+     "razorpay",
+     "no key",
+     "couldn't",
+     "could not",
+     "not available",
+     "unknown",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "Q15",
+   "cat": "pr",
+   "q": "Is PR 214 merged?",
+   "expect": [
+    [
+     "not",
+     "open",
+     "draft"
+    ]
+   ]
+  },
+  {
+   "id": "Q16",
+   "cat": "pr",
+   "q": "What is PR 214 about?",
+   "expect": [
+    [
+     "gold"
+    ]
+   ]
+  },
+  {
+   "id": "Q17",
+   "cat": "pr",
+   "q": "Which PRs were merged today?",
+   "expect": [
+    [
+     "217",
+     "227",
+     "231",
+     "225"
+    ],
+    [
+     "merged"
+    ]
+   ]
+  },
+  {
+   "id": "Q18",
+   "cat": "pr",
+   "q": "Was the company brain v2 PR merged?",
+   "expect": [
+    [
+     "217"
+    ],
+    [
+     "merged",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "id": "Q19",
+   "cat": "pr",
+   "q": "What is PR 222?",
+   "expect": [
+    [
+     "marketing",
+     "directory",
+     "directories",
+     "outreach"
+    ]
+   ]
+  },
+  {
+   "id": "Q20",
+   "cat": "pr",
+   "q": "What is PR 204 about?",
+   "expect": [
+    [
+     "9.99",
+     "searchmyaichats"
+    ]
+   ]
+  },
+  {
+   "id": "Q21",
+   "cat": "pr",
+   "q": "How many pull requests are open?",
+   "expect": [
+    [
+     "$open_prs"
+    ]
+   ]
+  },
+  {
+   "id": "Q22",
+   "cat": "pr",
+   "q": "Did the coder schedule change get merged?",
+   "expect": [
+    [
+     "227",
+     "5:45",
+     "05:45"
+    ],
+    [
+     "merged",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "id": "Q23",
+   "cat": "pr",
+   "q": "What does PR 209 change?",
+   "expect": [
+    [
+     "white",
+     "design",
+     "type",
+     "spacing",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "Q24",
+   "cat": "pr",
+   "q": "Which open PRs are about the gold bot?",
+   "expect": [
+    [
+     "214",
+     "180",
+     "131",
+     "70",
+     "29"
+    ]
+   ]
+  },
+  {
+   "id": "Q25",
+   "cat": "gold",
+   "q": "Which gold bot version runs on the demo?",
+   "expect": [
+    [
+     "1.9"
+    ]
+   ]
+  },
+  {
+   "id": "Q26",
+   "cat": "gold",
+   "q": "Did the quick wins beat v1.9?",
+   "expect": [
+    [
+     "no",
+     "lost",
+     "lose",
+     "didn't",
+     "did not"
+    ]
+   ]
+  },
+  {
+   "id": "Q27",
+   "cat": "gold",
+   "q": "How much did the advisory desk rule make in the backtest?",
+   "expect": [
+    [
+     "10,775",
+     "10775"
+    ]
+   ]
+  },
+  {
+   "id": "Q28",
+   "cat": "gold",
+   "q": "What did v1.9 make in the backtest?",
+   "expect": [
+    [
+     "9,498",
+     "9498"
+    ]
+   ]
+  },
+  {
+   "id": "Q29",
+   "cat": "gold",
+   "q": "Did the CFTC big players filter help the gold bot?",
+   "expect": [
+    [
+     "no",
+     "lost",
+     "lose",
+     "fail",
+     "didn't",
+     "did not"
+    ]
+   ]
+  },
+  {
+   "id": "Q30",
+   "cat": "gold",
+   "q": "Is the gold bot trading real money?",
+   "expect": [
+    [
+     "demo"
+    ]
+   ]
+  },
+  {
+   "id": "Q31",
+   "cat": "gold",
+   "q": "What is the weak spot of the desk rule?",
+   "expect": [
+    [
+     "12 months",
+     "2,992",
+     "3,384",
+     "last year"
+    ]
+   ]
+  },
+  {
+   "id": "Q32",
+   "cat": "rules",
+   "q": "Can the brain post on Instagram without me?",
+   "expect": [
+    [
+     "tap",
+     "approve",
+     "your yes",
+     "wait",
+     "no"
+    ]
+   ]
+  },
+  {
+   "id": "Q33",
+   "cat": "rules",
+   "q": "Can we use paid tools?",
+   "expect": [
+    [
+     "free"
+    ]
+   ]
+  },
+  {
+   "id": "Q34",
+   "cat": "rules",
+   "q": "What colour theme should our pages use?",
+   "expect": [
+    [
+     "white"
+    ]
+   ]
+  },
+  {
+   "id": "Q35",
+   "cat": "rules",
+   "q": "Can the brain start the night coder by itself?",
+   "expect": [
+    [
+     "tap",
+     "no"
+    ]
+   ]
+  },
+  {
+   "id": "Q36",
+   "cat": "rules",
+   "q": "Can my address be shown on the site?",
+   "expect": [
+    [
+     "never",
+     "no",
+     "not"
+    ]
+   ]
+  },
+  {
+   "id": "Q37",
+   "cat": "rules",
+   "q": "Who sets the prices?",
+   "expect": [
+    [
+     "akhil",
+     "you"
+    ]
+   ]
+  },
+  {
+   "id": "Q38",
+   "cat": "rules",
+   "q": "Should we sell only in India?",
+   "expect": [
+    [
+     "world",
+     "global",
+     "abroad"
+    ]
+   ]
+  },
+  {
+   "id": "Q39",
+   "cat": "rules",
+   "q": "Can the brain merge pull requests?",
+   "expect": [
+    [
+     "tap",
+     "your yes",
+     "approval",
+     "only after",
+     "no"
+    ]
+   ]
+  },
+  {
+   "id": "Q40",
+   "cat": "pending",
+   "q": "What's pending for me?",
+   "expect": [
+    [
+     "$owner_queue"
+    ],
+    [
+     "laptop",
+     "phone"
+    ]
+   ]
+  },
+  {
+   "id": "Q41",
+   "cat": "pending",
+   "q": "How many items are in my queue?",
+   "expect": [
+    [
+     "$owner_queue"
+    ]
+   ]
+  },
+  {
+   "id": "Q42",
+   "cat": "pending",
+   "q": "What should I do first today to make money?",
+   "expect": [
+    [
+     "kit",
+     "paypal",
+     "laptop",
+     "email",
+     "razorpay"
+    ]
+   ]
+  },
+  {
+   "id": "Q43",
+   "cat": "pending",
+   "q": "Is anything waiting for my tap?",
+   "expect": [
+    [
+     "tap",
+     "waiting",
+     "card"
+    ]
+   ]
+  },
+  {
+   "id": "Q44",
+   "cat": "infra",
+   "q": "Where does the company brain run?",
+   "expect": [
+    [
+     "oracle"
+    ]
+   ]
+  },
+  {
+   "id": "Q45",
+   "cat": "infra",
+   "q": "When does the night coder run?",
+   "expect": [
+    [
+     "5:45",
+     "05:45"
+    ]
+   ]
+  },
+  {
+   "id": "Q46",
+   "cat": "infra",
+   "q": "Which free models does the brain use?",
+   "expect": [
+    [
+     "groq",
+     "gemini",
+     "qwen",
+     "gemma",
+     "openrouter"
+    ]
+   ]
+  },
+  {
+   "id": "Q47",
+   "cat": "infra",
+   "q": "What free compute do we use?",
+   "expect": [
+    [
+     "oracle"
+    ],
+    [
+     "cloudflare",
+     "github"
+    ]
+   ]
+  },
+  {
+   "id": "Q48",
+   "cat": "infra",
+   "q": "Why can't we host the backup model on Hugging Face Spaces?",
+   "expect": [
+    [
+     "paid",
+     "card",
+     "plan"
+    ]
+   ]
+  },
+  {
+   "id": "Q49",
+   "cat": "infra",
+   "q": "Does the brain read Notion?",
+   "expect": [
+    [
+     "notion"
+    ],
+    [
+     "yes",
+     "reads",
+     "read"
+    ]
+   ]
+  },
+  {
+   "id": "Q50",
+   "cat": "product",
+   "q": "What products do we have?",
+   "expect": [
+    [
+     "tab lifeboat"
+    ],
+    [
+     "photo studio",
+     "map story",
+     "kit"
+    ]
+   ]
+  },
+  {
+   "id": "Q51",
+   "cat": "product",
+   "q": "Which Tab Lifeboat version is live?",
+   "expect": [
+    [
+     "2.6"
+    ]
+   ]
+  },
+  {
+   "id": "Q52",
+   "cat": "product",
+   "q": "What is the marketing team doing?",
+   "expect": [
+    [
+     "telegram",
+     "directory",
+     "directories",
+     "search pages",
+     "scorecard",
+     "outreach"
+    ]
+   ]
+  },
+  {
+   "id": "Q53",
+   "cat": "product",
+   "q": "What is our website address?",
+   "expect": [
+    [
+     "kalpalabs.dpdns.org"
+    ]
+   ]
+  },
+  {
+   "id": "Q54",
+   "cat": "product",
+   "q": "When do the TG TET hall tickets come out?",
+   "expect": [
+    [
+     "28"
+    ]
+   ]
+  },
+  {
+   "id": "Q55",
+   "cat": "product",
+   "q": "What is PinVeil?",
+   "expect": [
+    [
+     "pin"
+    ]
+   ]
+  },
+  {
+   "id": "Q56",
+   "cat": "product",
+   "q": "Is the white design live?",
+   "expect": [
+    [
+     "not",
+     "waiting",
+     "approve",
+     "209",
+     "deploy"
+    ]
+   ]
+  }
+ ]
+}

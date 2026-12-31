@@ -1,4 +1,10 @@
 {
+ "cl100734": {
+  "en": "Get Flat Rs. 500 Discount Using Tata Neu Credit Cards Now!",
+  "te": "Tata Neu క్రెడిట్",
+  "by": "openai/gpt-oss-120b",
+  "at": "2026-12-30 18:54 UTC"
+ },
  "cl121091": {
   "en": "Adidas Originals Prices: Minimum 71% Off!",
   "te": "Adidas Originals ధరలు: కనీసం 71% తగ్గింపు!",
@@ -40,5 +46,23 @@
   "te": "Boat ఇయర్‌బడ్స్, హెడ్‌ఫోన్స్‌లపై 80% వరకు తగ్గింపు",
   "by": "qwen/qwen3.8-27b",
   "at": "2026-12-17 10:14 UTC"
+ },
+ "cl134534": {
+  "en": "Boat Head Days: Catch Up to 80% Off + Extra 5% On Your Favorite Gear!",
+  "te": "Boat Head Days: మీ ఇష్టమైన గేర్‌పై 80% వరకు తగ్గింపు + అదనంగా 5%",
+  "by": "qwen/qwen3.8-27b",
+  "at": "2026-12-29 11:06 UTC"
+ },
+ "cl134576": {
+  "en": "Westside Fashion Blowout: Save Up to 75% on Clothing and Accessories!",
+  "te": "Westside ఫ్యాషన్ బ్లోఅవుట్: వస్త్రాలు మరియు అక్సెసరీలపై 75% వరకు ఆదా!",
+  "by": "qwen/qwen3.8-27b",
+  "at": "2026-12-30 07:06 UTC"
+ },
+ "cl134602": {
+  "en": "Boat's Holiday Bonanza: Save Up to 80% + Get an Extra 5% Off with Easy Coupon!",
+  "te": "Boat's Holiday Bonanza: 80% వరకు + Easy Couponతో అదనపు 5% తగ్గింపు",
+  "by": "qwen/qwen3.8-27b",
+  "at": "2026-12-30 11:00 UTC"
  }
 }

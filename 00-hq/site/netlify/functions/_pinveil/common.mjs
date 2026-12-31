@@ -9,7 +9,20 @@ export function json(status, obj, extra = {}) {
     status, headers: { ...HEAD, ...(obj === null ? {} : { "content-type": "application/json; charset=utf-8" }), ...extra } });
 }
 // Contract error shape: {"error":{"code","message", ...extra fields such as retry_after_s}}
-export const err = (status, code, message, more = {}) => json(status, { error: { code, message, ...more } });
+// A 429 always says when to come back, in the body (retry_after_s) and in the standard Retry-After header (RFC 9110).
+export function err(status, code, message, more = {}) {
+  if (status !== 429) return json(status, { error: { code, message, ...more } });
+  const wait = Number.isInteger(more.retry_after_s) && more.retry_after_s > 0 ? more.retry_after_s : 60;
+  return json(429, { error: { code, message, ...more, retry_after_s: wait } }, { "retry-after": String(wait) });
+}
+// GET answers the dashboard polls every few seconds: a weak ETag over the body, and 304 with no body when the browser's
+// If-None-Match still matches, so a quiet project costs one tiny reply per poll (RFC 9110 sec. 8.8.3, 13.1.2).
+export function tagged(req, obj) {
+  const body = JSON.stringify(obj), tag = 'W/"' + sha(body).slice(0, 27) + '"';
+  const seen = (req.headers.get("if-none-match") || "").split(",").map((x) => x.trim());
+  if (seen.includes(tag)) return new Response(null, { status: 304, headers: { ...HEAD, etag: tag } });
+  return new Response(body, { status: 200, headers: { ...HEAD, "content-type": "application/json; charset=utf-8", etag: tag } });
+}
 // Throw one of these anywhere in a route; the router turns it into the reply.
 export const fail = (status, code, message, more) => { throw err(status, code, message, more); };
 

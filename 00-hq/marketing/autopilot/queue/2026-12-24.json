@@ -38,7 +38,7 @@
    "text": "పరీక్షల కోసం చదువుతున్నారా? కల్ప కిట్స్ ఉచిత అధ్యయన ట్రాకర్ ఉపయోగించవచ్చు. ఇది తెలుగు, ఇంగ్లీష్ మరియు హిందీలో ఉంది. రాష్ట్రం మరియు కేంద్ర పరీక్షల కోసం ఇది ఉపయోగపడుతుంది.\n\n1. ట్రాకర్ తెరవండి.\n2. మీ పరీక్ష పేరు ఎంచుకోండి.\n3. ఈరోజు చదివిన అంశాన్ని నమోదు చేయండి.\n\nహైదరాబాద్‌లో ఉన్నవారికి ఇది ఉపయోగకరంగా ఉంటుంది.\n\nAre you preparing for exams? You can use the free exam study tracker from Kalpa Kits. It is available in Telugu, English and Hindi. It helps for state and central exams.\n\n1. Open the tracker.\n2. Choose your exam name.\n3. Mark what you studied today.\n\nIt is useful for people in Hyderabad.\n\n#Hyderabad #StudyTracker #Exams\nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
    "problems": [],
-   "status": "waiting",
+   "status": "dropped",
    "tries": 2,
    "results": {},
    "card": 207,
@@ -49,7 +49,41 @@
     "state": "clear",
     "notes": ""
    },
-   "asked_at": "2026-12-22T07:05:45.777675+00:00"
+   "asked_at": "2026-12-22T07:05:45.777675+00:00",
+   "dropped_why": "replaced by a reviewed rewrite 20261224-tg-eveningr",
+   "decided_at": "2026-12-24T11:38:19+00:00"
+  },
+  {
+   "id": "20261224-tg-eveningr",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-24T14:00:00+00:00",
+   "text": "పరీక్ష తేదీ దగ్గర పడుతోంది, సిలబస్ చాలా ఉందా?\nఉచిత కల్ప స్టడీ ట్రాకర్ దాన్ని రోజుకు కొన్ని టాపిక్‌లుగా విభజిస్తుంది.\n1. మీ పరీక్షను ఎంచుకుని, పరీక్ష తేదీ పెట్టండి.\n2. ఇప్పటికే చదివిన టాపిక్‌లు గుర్తించండి.\n3. రోజూ ఆ రోజు చదవాల్సినవి చూపిస్తుంది. చదివాక టిక్ చేయండి.\nసైన్-అప్ అక్కర్లేదు. ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది.\n\nExam date fixed, but the syllabus feels endless?\nThe free Kalpa study tracker breaks it into a few topics a day.\n1. Pick your exam and enter its date.\n2. Mark the topics you have already covered.\n3. Each day it shows what to study today. Tick it off when you finish.\nNo sign-up, and it works offline, in English, Telugu or Hindi.\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [],
+   "status": "expired",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-24T11:38:19+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "clear",
+    "notes": ""
+   },
+   "review": {
+    "by": "Claude",
+    "at": "2026-12-24T11:38:19+00:00",
+    "note": "rewritten for plain, human wording and one clear point; facts checked; Telugu not yet read by a native speaker"
+   }
   }
  ]
 }

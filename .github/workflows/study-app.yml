@@ -1,0 +1,36 @@
+# b3 study app (03-kits/study-app): unit tests (planner, FSRS wrapper, streak, i18n, backup, placement, sync), the build
+# for every exam, then the 390 px phone tests in Chromium (light + dark tap sweep, offline, backup, reset).
+# Read-only: builds into the runner's temp folder, uploads screenshots as an artifact, never deploys anything.
+name: Study app
+on:
+  pull_request:
+    paths: ["03-kits/study-app/**", "03-kits/tracker-app/build.py", "03-kits/engine/**", "03-kits/exam-kits/**", ".github/workflows/study-app.yml"]
+  push:
+    branches: [main]
+    paths: ["03-kits/study-app/**", "03-kits/tracker-app/build.py", "03-kits/engine/**", "03-kits/exam-kits/**", ".github/workflows/study-app.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: study-app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04   # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Logic tests (node, no dependencies)
+        run: node --test 03-kits/study-app/tests/*.test.js
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Build every exam
+        run: python 03-kits/study-app/build.py --out ${{ runner.temp }}/study-dist
+      - name: Phone tests (Playwright, 390 px light + dark)
+        run: python -m pytest -q -rs 03-kits/study-app/tests
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: study-app-shots, path: /tmp/study-shots, retention-days: 7, if-no-files-found: ignore }

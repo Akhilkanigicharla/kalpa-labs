@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(HERE, "tools"))
 
 from chartstory.fmt import fmt, group_indian, nice_step, number, short  # noqa: E402
 from chartstory.scenes import Race, make  # noqa: E402
-from chartstory.story import StoryError, fill, normalise, read_csv  # noqa: E402
+from chartstory.story import StoryError, fill, normalise, num, read_csv  # noqa: E402
 from chartstory.text import shaping_ok  # noqa: E402
 
 RENDER = os.path.join(SKILL, "scripts", "render.py")
@@ -72,6 +72,12 @@ class Numbers(unittest.TestCase):
         self.assertEqual(short(2.5e9), "2.5B")
         self.assertEqual(fmt(1.45e9, {"scale": 1e7, "suffix": " కోట్లు"}), "145 కోట్లు")
         self.assertEqual(fmt(None, {}), "–")
+
+    def test_numbers_as_people_type_them(self):
+        for text, want in (("₹1,200", 1200), ("Rs. 500", 500), ("Rs 1,200", 1200), ("INR 75", 75), ("$1,234.5", 1234.5), ("12,34,567", 1234567), ("1,00,00,000", 1e7),
+                           ("12.5%", 12.5), ("-3,000", -3000), ("2,5", 2.5), ("€ 1.234,5", 1234.5), ("1.234.567", 1234567), ("0,125", 0.125), ("1e6", 1e6),
+                           ("1,2,3", "bad"), ("1,234,56", "bad"), ("five", "bad"), ("5 apples", "bad"), ("", None), (7, 7.0)):
+            self.assertEqual(num(text), want, text)
 
     def test_nice_steps(self):
         for span, want in ((29.3, 10), (1450, 500), (0.9, 0.25), (0, 1)):

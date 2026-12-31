@@ -7985,6 +7985,38 @@
    "rice": 0.0,
    "id": "IDEA0498",
    "at": "2026-12-31T08:59:43Z"
+  },
+  {
+   "title": "Automated Social Distribution Pipeline from Campaign Strategist to X and Instagram",
+   "kind": "process",
+   "why": "Campaign strategist (31/34 good, 4.0 stars) and X manager (10/10 good, 4.0 stars) have high success rates, but Instagram manager has a high failure rate (47/95 good). Creating a structured process to adapt verified campaign briefs directly into X posts and Instagram assets ensures higher quality consistency across channels.",
+   "by": "mkt-gate",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0499",
+   "at": "2026-12-31T10:10:54Z"
+  },
+  {
+   "title": "Community Management Workflow Overhaul and SLA Protocol",
+   "kind": "reliability",
+   "why": "Community manager performance is critically low with only 4 good tasks out of 28 (2.5 stars rating). Establishing standard response templates, triage workflows, and escalation rules will prevent poor user interactions, churn, and damaged brand reputation for Kalpa Labs products.",
+   "by": "mkt-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.5,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0500",
+   "at": "2026-12-31T10:10:54Z"
   }
  ]
 }

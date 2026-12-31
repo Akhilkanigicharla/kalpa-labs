@@ -1632,8 +1632,20 @@
   "owner": "Kalpa",
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
   "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-31T02:47:12+00:00"
+  "status": "review",
+  "created": "2026-12-31T02:47:12+00:00",
+  "updated": "2026-12-31T23:24:09Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-mkt-social-youtube.md"
  },
  {
   "id": "OW-first-product-pm-api",
@@ -1642,8 +1654,20 @@
   "owner": "Kalpa",
   "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
   "details": "From the open-work list (the brain handed it out). Steps: One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.; read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md; proof: a build or drop line with its reason; checked by: product-gate; target: money; product: Chart Story; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-31T02:47:19+00:00"
+  "status": "review",
+  "created": "2026-12-31T02:47:19+00:00",
+  "updated": "2026-12-31T23:26:22Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-product-pm-api.md"
  },
  {
   "id": "OW-first-qa-e2e",

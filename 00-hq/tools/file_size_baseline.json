@@ -36,7 +36,7 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/marketing/autopilot/autopilot.py": {
-  "lines": 1203,
+  "lines": 1197,
   "why": "pre-23-Dec file + PR #291 private-chat guard; split by job in next refactor"
  },
  "00-hq/marketing/autopilot/test_autopilot.py": {

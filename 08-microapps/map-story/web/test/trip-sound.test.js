@@ -41,5 +41,5 @@ test("bad files get plain words", async () => {
 });
 test("a saved trip keeps its own audio and drops a broken one", () => { const t = clean({ track: "own", own: { id: "a1", name: "x", seconds: 30 }, from: 400, musicVol: 150 }); assert.equal(t.own.id, "a1"); assert.equal(t.from, 29); assert.equal(t.musicVol, 80); assert.equal(clean({ own: { id: "../x", seconds: 3 } }).own, undefined); assert.equal(clean({ track: "road" }).track, "upbeat"); });
 test("the page hands a paid unlock to the export (31 Dec 2026: Pro showed as on, but 1080p stayed locked)", async () => {
-  const s = await (await import("node:fs/promises")).readFile(new URL("../src/trip/main.js", import.meta.url), "utf8"); assert.match(s, /onPro\(\(s\) => \{ app\.pro = s;/); assert.match(s, /\$\("ms-tier"\), "click", openPro/);
+  const s = await (await import("node:fs/promises")).readFile(new URL("../src/trip/main.js", import.meta.url), "utf8"); assert.match(s, /onPro\(\(s\) => \{\s*app\.pro = s;/); assert.match(s, /\$\("ms-tier"\), "click", openPro/);
 });

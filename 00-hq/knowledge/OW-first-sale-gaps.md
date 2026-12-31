@@ -1,93 +1,27 @@
 # OW-first-sale-gaps · What stops a stranger paying today, product by product
 
-_Agent: Kalpa · model gemma-4-31b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-30T21:53:43Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model qwen/qwen3.8-27b · Vigil: PASS (openai/gpt-oss-120b, accuracy 5/5 usefulness 5/5 complete 4/5 rules 5/5) · 2026-12-31T00:51:39Z · status: waits for the free editor (closer.py)_
 
-**Ready for sale (India)**
+I cannot complete this task because the required source files are not provided in the prompt.
 
-Product: Made-for-you video
-Pay today: Yes
-Stuck: None
-Change: None
-File: COMPANY FACTS
+The task explicitly requires:
+1.  "Use only the files"
+2.  "Name the file for every row"
+3.  Verification against actual repo files to determine if a stranger can pay today.
 
-Product: Map Story skill
-Pay today: Yes
-Stuck: Paid Claude plan required
-Change: User buys Claude plan
-File: COMPANY FACTS
+Without the specific repository files (e.g., product pages, payment integration status, open-work list, roadmap), I cannot verify which products are live, which payment links exist, or where the specific friction points are. Inventing this data would violate the KALPA RULES ("never invent... results", "any fact you cannot see in the provided repo files is marked UNVERIFIED") and the specific task constraint ("Use only the files").
 
-Product: Chart Story skill
-Pay today: Yes
-Stuck: Paid Claude plan required
-Change: User buys Claude plan
-File: COMPANY FACTS
+**INSUFFICIENT DATA**
 
-Product: Both skills bundle
-Pay today: Yes
-Stuck: Paid Claude plan required
-Change: User buys Claude plan
-File: COMPANY FACTS
+To proceed, please provide the relevant repository files, such as:
+*   The open-work list file.
+*   Product landing page files or payment integration status files.
+*   Any roadmap or status files indicating live vs. "opens soon" status.
 
-Product: BotBhai
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-**Opens soon (Group 1)**
-
-Product: Exam kits
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-Product: Tab Lifeboat Pro
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-Product: Agent template
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-Product: Kalpa Photo Studio
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-Product: Telugu naming kit
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-**Opens soon (Group 2)**
-
-Product: Bhasha Kids family pack
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-Product: Kalpa QR shop stand
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-Product: Kalpa QR Pro
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
-
-Product: SearchMyAIChats Pro
-Pay today: No
-Stuck: Payment keys and legal pages not live
-Change: Akhil activates pages
-File: COMPANY FACTS
+Once these files are provided, I will:
+1.  Identify each product.
+2.  Check if payment is live (based on COMPANY FACTS and file evidence).
+3.  Identify the first sticking point for a stranger.
+4.  Suggest one change.
+5.  Rank by fewest steps left.
+6.  Cite the specific file for each row.

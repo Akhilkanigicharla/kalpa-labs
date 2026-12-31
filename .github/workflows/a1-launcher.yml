@@ -31,16 +31,19 @@ jobs:
       - name: Never the gold-bot server
         run: |
           [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
-          [ "$HOST" != "$GOLD" ] && [ "$HOST" != "129.225.86.248" ] || { echo "::error::that is the gold-bot server; refusing"; exit 1; }
+          if [ "$HOST" = "$GOLD" ] || [ "$HOST" = "129.225.86.248" ]; then echo "::error::that is the gold-bot server; refusing"; exit 1; fi
       - name: SSH key
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
         run: |
           install -d -m 700 ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
-          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null && grep -q "^$HOST " ~/.ssh/known_hosts || { echo "::error::$HOST does not answer on SSH"; exit 1; }
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          if ! grep -q "^$HOST " ~/.ssh/known_hosts; then echo "::error::$HOST does not answer on SSH"; exit 1; fi
       - name: Run
         run: |
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-a1'
           scp "${O[@]}" 00-hq/a1-launcher/{launcher.py,oci_sign.py,install.sh,kalpa-a1.service,kalpa-a1.timer} "$U@$HOST:~/kalpa-a1/"
+          case "$ACTION" in install|try|status|remove) ;; *) echo "::error::unknown action"; exit 1;; esac
+          # shellcheck disable=SC2029  # the action is one of four fixed words, checked above
           ssh "${O[@]}" "$U@$HOST" "cd ~/kalpa-a1 && sudo bash install.sh $ACTION"

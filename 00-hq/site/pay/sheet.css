@@ -15,3 +15,7 @@
 @keyframes kp{to{transform:rotate(360deg)}}
 @media (min-width:560px){.kp-load{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:18px}}
 @media (prefers-reduced-motion:reduce){.kp-spin{animation-duration:3s}}
+
+/* In the app's own page: the code for another device, and prices a lifetime buyer no longer needs. */
+.kp-code{display:grid;justify-items:center;gap:12px}.kp-code:not(:empty){margin:12px 0}.kp-code svg{width:min(240px,70vw);height:auto;border:1px solid #e5e5e1;border-radius:12px}
+.owned{display:none!important}

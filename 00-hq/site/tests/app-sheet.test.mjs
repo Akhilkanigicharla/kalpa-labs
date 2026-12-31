@@ -140,7 +140,7 @@ test("the sheet page: right company for the country, only that company allowed, 
   const get = async (o) => { const r = sheetPage("mapstory-pro", { env: ENV, ip: ip(), ...o }), html = await r.text(); return { r, html, data: JSON.parse(/id="data">(.*?)<\/script>/s.exec(html)[1]), csp: r.headers.get("content-security-policy") }; };
   const india = await get({ country: "IN" }), us = await get({ country: "US" }), de = await get({ country: "DE" });
   assert.deepEqual([india.data.offers[0].via, us.data.offers[0].via, de.data.offers[0].via], ["razorpay", "paypal", "dodo"]);
-  assert.equal(india.data.offers[0].price, "₹999"); assert.equal(us.data.offers[0].price, "$19.00");
+  assert.equal(india.data.offers[0].price, "₹999"); assert.equal(us.data.offers[0].price, "$19");
   assert.match(india.csp, /checkout\.razorpay\.com/); assert.doesNotMatch(india.csp, /paypal/);
   assert.match(us.csp, /paypal\.com/); assert.doesNotMatch(us.csp, /razorpay|unsafe-inline/);
   assert.doesNotMatch(de.csp, /paypal|razorpay/);

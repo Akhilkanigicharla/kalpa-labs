@@ -27,6 +27,7 @@ export async function refreshPro() {
 function paidWith() {
   const u = state.pro ? storedUnlocks(storage).find((x) => x.item === state.item) : null, box = $("d-pro-move");
   show(box, !!u && !!window.KalpaMove);
+  for (const el of $("d-pro").querySelectorAll(".plans, .plans ~ p:not([id])")) el.classList.toggle("owned", !!u && u.item === "mapstory-pro"); // nothing left to buy
   show($("d-pro-id"), !!u);
   if (!u) return;
   text($("d-pro-id"), `Payment ID: ${u.pid}`);

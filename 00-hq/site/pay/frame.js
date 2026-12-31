@@ -159,7 +159,7 @@
     want = m.want; offer = D.offers[m.offer] || D.offers[0]; draw();
     before().then(function (r) {
       if (r && (r.state === "paid" || r.state === "pending")) { settle(r, r.order, 0); return; }
-      show("buy"); ($("pay").hidden ? $("h") : $("ok")).focus();
+      show("buy"); $("h").focus();
     });
   }
   function leave() { if (!finished) tell({ kalpaPay: "close", pending: pending }); }

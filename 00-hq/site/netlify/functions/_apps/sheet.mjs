@@ -17,7 +17,7 @@ export const sheetOf = (group) => (Object.hasOwn(SHEETS, group) && group !== "_n
 // What the frame's script needs to know about one offer.
 function offerData(o, side, { env, country }) {
   const id = o[side], p = product(id), dodo = viaDodo(p, country);
-  return { id, label: o.label, note: o.note, price: price(p), via: dodo ? "dodo" : viaPaypal(p) ? "paypal" : "razorpay", unlocks: p.unlocks, page: `/apps/pay/${id}/`,
+  return { id, label: o.label, note: o.note, price: price(p).replace(/\.00$/, ""), via: dodo ? "dodo" : viaPaypal(p) ? "paypal" : "razorpay", unlocks: p.unlocks, page: `/apps/pay/${id}/`,
     live: p.on_sale && (dodo || liveFor(p, env)), off: offLine(p) };
 }
 
@@ -45,7 +45,7 @@ export function sheetPage(group, { env = process.env, nonce = randomBytes(16).to
 <script src="/pay/orders.js" defer></script><script src="/pay/frame.js" defer></script>
 ${via === "razorpay" ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" async></script>` : ""}</head>
 <body><main class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="h">
-<div class="top"><h1 id="h">${esc(s.title)}</h1><button type="button" id="x" class="x" aria-label="Close without paying"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="top"><h1 id="h" tabindex="-1">${esc(s.title)}</h1><button type="button" id="x" class="x" aria-label="Close without paying"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <section id="buy">
 <p class="price"><b id="price"></b> <span id="label"></span></p><p class="note" id="note"></p>
 <ul>${s.points.map((t) => `<li>${ICON.check}<span>${esc(t)}</span></li>`).join("")}</ul>

@@ -11,14 +11,14 @@ Machine rows come from `python3 00-hq/tools/eng_check.py map-story --md`; the re
 | Timeouts (every HTTP call has timeout=) | PASS |  |
 | Pagination + Limits (every list read has limit=) | PASS | no unbounded list reads |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
-| Real Names (apostrophes, accents, Indian scripts pass) | WARN | model.js |
+| Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
 | Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
 | CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
 | Debug Mode Off in Production | PASS | no hit |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
-| Python safety (UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME) | PASS | no pickle/yaml/torch load of outside data, text files opened with encoding=, time zones on every now() |
+| Python safety (UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME) | WARN | cut.py:6 TEXT-ENCODING; cut.py:14 TEXT-ENCODING; cut.py:93 TEXT-ENCODING; voice.py:6 TEXT-ENCODING (+1 more) |
 
 ## All 147 items (fill: done / not relevant + why / missing + roadmap id)
 
@@ -138,7 +138,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py map-story --md`; the re
 | 112 | Failover | manual |
 | 113 | Graceful Degradation | manual |
 | 114 | Email Normalisation | auto: PASS |
-| 115 | Real Names | auto: WARN |
+| 115 | Real Names | auto: PASS |
 | 116 | Phone Photo Uploads | manual |
 | 117 | Payment After Lost Signal | manual |
 | 118 | Delete Account and Data | manual |

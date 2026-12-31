@@ -36,6 +36,7 @@
       code.replaceChildren();
       if (window.kalpaQr) { var p = window.kalpaQr(url); p.setAttribute("aria-label", "Code that opens Pro on another device"); code.append(p); }
       code.append(copy);
+      code.scrollIntoView({ block: "nearest" });
       make.textContent = "Make a new code";
       say("Point the other phone's camera at the code and press the button it opens. It works once, for 15 minutes.");
       timer = setTimeout(function () { code.replaceChildren(); say("The code has ended. Make a new one when you need it."); }, 15 * 60000);

@@ -2908,5 +2908,21 @@
   "reviewed": "2026-12-31T00:32:55Z",
   "review_note": "free editor (openai/gpt-oss-120b): The draft adds an unverified language toggle, which isn’t confirmed in the provided files.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b1-20261231-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "marketing-content-creator",
+  "title": "BotBhai Salon Outreach Draft",
+  "details": "Draft one social post or outreach message for BotBhai targeting salon owners, as this is the first vertical to secure a 'yes'. The draft should be ready for Akhil's approval to send, focusing on the specific pain points of local shops mentioned in the BotBhai offer docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "from": "ceo-autopilot"
  }
 ]

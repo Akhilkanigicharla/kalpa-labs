@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "money": {
   "today": {},
   "d7": {},
@@ -55,9 +55,9 @@
    "page": "open"
   }
  ],
- "deals_posted_7d": 5,
+ "deals_posted_7d": 6,
  "assigned": [
-  "CEO-b5-20261230-1"
+  "CEO-b1-20261231-1"
  ],
- "model": null
+ "model": "qwen/qwen3.8-27b"
 }

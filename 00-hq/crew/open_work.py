@@ -19,7 +19,7 @@ from review import ADDRESS, SECRET  # noqa: E402
 
 BRANCH = "open-work"
 REF = f"refs/remotes/origin/{BRANCH}"
-WAITS = {"builder": "the free builder", "team": "the free teams", "claude": "Claude", "akhil": "you"}
+WAITS = {"builder": "the free builder", "team": "the free teams", "antigravity": "Google Antigravity", "claude": "Claude", "akhil": "you"}
 PHONE = re.compile(r"\+\d[\d ()-]{8,}\d|(?<!\d)(?:91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d)")   # a run number has 11 digits and passes
 DAY = re.compile(r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
 IST = timezone(timedelta(hours=5, minutes=30))

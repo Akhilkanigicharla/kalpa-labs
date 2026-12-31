@@ -8337,6 +8337,38 @@
    "rice": 0.0,
    "id": "IDEA0520",
    "at": "2026-12-31T21:58:24Z"
+  },
+  {
+   "title": "Launch a 'Campaign Strategy API' for automated marketing plan generation",
+   "kind": "api",
+   "why": "The Campaign Strategist role achieved the highest performance (32/35 good tasks, 4.5 stars), indicating a proven, high-quality internal methodology. Packaging this as a sellable API allows external developers and agencies to access this high-performing logic, creating a new revenue stream that leverages the team's strongest asset.",
+   "by": "mkt-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0521",
+   "at": "2026-12-31T22:28:12Z"
+  },
+  {
+   "title": "Implement a 'Community Health' reliability fix to reduce churn",
+   "kind": "reliability",
+   "why": "The Community Manager role has the lowest rating (2.5 stars) and a poor success rate (4/29 good tasks). This suggests significant friction or negative experiences in user support/engagement, which likely leads to lost sales or churn. Fixing this reliability gap stops the leak in the customer lifecycle.",
+   "by": "mkt-gate",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0522",
+   "at": "2026-12-31T22:28:12Z"
   }
  ]
 }

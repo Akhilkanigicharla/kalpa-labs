@@ -66,7 +66,8 @@ def one_style(x):
 
 @check(129)
 def one_home(x):
-    """The same price written in more than one code file."""
+    """The same price written in more than one code file. Every place is listed: with only the first three, taking the price out of one
+    file brought the next one up as if it were new (31 Dec 2026)."""
     seen = {}
     for f in x.code + [c for c in x.server if c.endswith("catalog.json")]:
         if "/locales/" in f or "i18n" in f:
@@ -74,7 +75,7 @@ def one_home(x):
         for n, ln in enumerate(x.text(f).splitlines(), 1):
             for m in re.finditer(r"(₹\s?\d[\d,]*\d{2}|\$\d+\.\d\d|\$\d{2,}(?![\w{]))", ln):
                 seen.setdefault(m[1].replace(" ", ""), {}).setdefault(f, n)
-    return [[f, n, f"{price} is written in {len(where)} files"] for price, where in seen.items() if len(where) > 1 for f, n in list(where.items())[:3]]
+    return [[f, n, f"{price} is written in {len(where)} files"] for price, where in seen.items() if len(where) > 1 for f, n in where.items()]
 
 
 @check(131)

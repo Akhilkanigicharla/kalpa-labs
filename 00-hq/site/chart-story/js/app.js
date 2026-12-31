@@ -1,6 +1,6 @@
 // Chart Story app: state, undo/redo, autosave, the live preview loop, tabs and keyboard shortcuts.
 // The tabs themselves are in ui-data.js (data in) and ui-panels.js (design, scenes, export).
-import { defaultProject, sanitize, sanitizeModel, timeline } from './project.js';
+import { defaultProject, sanitize, sanitizeModel, timeline, EXAMPLE } from './project.js';
 import { History, autosaver, debounce } from './store.js';
 import { drawFrame } from './draw.js';
 import { checkUnlock } from './unlock.js';
@@ -259,8 +259,7 @@ export async function exampleProject() {
     const p = defaultProject(sanitizeModel(ex));
     p.title = ex.title || ''; p.source = ex.source || '';
     if (ex.unit) p.style.unit = { ...p.style.unit, ...ex.unit };
-    p.scenes[0].caption = 'Thirty years of the world economy';
-    p.scenes[1].caption = 'Watch who climbs and who slips';
+    EXAMPLE.captions.forEach((c, i) => { p.scenes[i].caption = c; });
     return sanitize(p);
   } catch {
     return defaultProject();

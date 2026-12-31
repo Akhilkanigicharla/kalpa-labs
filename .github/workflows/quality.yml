@@ -212,10 +212,12 @@ jobs:
       - run: node --test 00-hq/site/tests/kit-delivery.test.mjs 03-kits/delivery/kit-mailer.test.mjs  # kit webhook: alert/mail failures, duplicates, bad signatures; Apps Script mailer with fake Google services
       - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs 00-hq/site/tests/app-tlb.test.mjs
       - run: node --test 00-hq/site/tests/app-dodo.test.mjs  # EU, EEA and UK buyers through Dodo (seller of record): checkout, confirm, restore, webhook, Dodo faked
+      - run: node --test 00-hq/site/tests/pay-edges.test.mjs  # kits and stand: a storage fault, a second tap and a bad answer from the payment company (A628)
       - run: node --test 00-hq/site/tests/app-owed.test.mjs 00-hq/site/tests/restore-box.test.mjs  # A633: the sale line names hand work that is owed; paste-your-payment-ID box on the return pages
       - run: node --test 00-hq/site/tests/region.test.mjs  # worldwide prices: /api/region + /region.js (rupees in India, dollars elsewhere, EU/UK VAT hold)
       - run: node --test 00-hq/site/tests/pinveil-relay.test.mjs  # PinVeil Phone Veil relay: room/seq/ciphertext checks, replay order, expiry, limits
-      - run: node --test 00-hq/site/tests/mapstory.test.mjs  # b8 Map Story: brief, claim after payment, status link, one free change, skill download
+      - run: node --test 00-hq/site/tests/mapstory.test.mjs 00-hq/site/tests/mapstory-orders.test.mjs  # b8 Map Story: brief, claim after payment, status link, one free change, skill download
+      - run: node --test 00-hq/site/tests/mapstory-data.test.mjs  # b8 Map Story Studio live data proxy: allow-list, cache, timeout, stale answer, rate limit (World Bank faked)
       - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
       - run: node --test 00-hq/site/tests/tl_count.test.mjs  # Tab Lifeboat cookie-free visit counter (24 Dec 2026)
 
@@ -233,6 +235,8 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/notes/ /kits/notes/tg-tet-paper-1/ /kits/notes/tg-tet-paper-2/ /kits/notes/tg-tet-paper-2-social/   # free TG TET notes, 19 Dec 2026
       - run: python 00-hq/site/tests/test_tap_sweep.py /map-story/ /map-story/order/ /map-story/download/   # b8 Map Story sales + after-payment pages
+      - run: python 00-hq/site/tests/test_mapstory_order.py   # b8 Map Story: a paid order walked on a phone, Razorpay and storage faked
+      - run: python 08-microapps/chart-story/test/test_app_browser.py   # b8 Chart Story in Chromium: paste, titles, undo, free export, Pro
       - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/tg-tet-2027/ /kits/tg-tet-2027/te/ /guides/restore-closed-chrome-tabs/   # SEO pages, 23 Dec 2026
       - run: python 00-hq/site/tests/test_seo.py
@@ -422,11 +426,14 @@ jobs:
         run: for a in jyotish photo-studio bhasha-kids; do (cd 02-jobcard/apps/$a && { [ ! -f package-lock.json ] || npm ci --ignore-scripts; } && npm test) || exit 1; done
       - name: b8 Kalpa QR unit tests + Kalpa QR Pro Worker tests (A448; phone tests run in qr-pro.yml on PRs)
         run: cd 08-microapps/qr && npm ci --ignore-scripts && npm test && cd worker && npm test
+      - name: b8 Chart Story web app (numbers, words, drawing, export, the page itself; the site copy matches)
+        run: cd 08-microapps/chart-story && npm ci --ignore-scripts --no-audit --no-fund && npm test && node tools/sync_web.mjs --check
       - name: b8 Map Story skill (renderer, story checks, resume, GIF fallback, zip layout; video tests skip without ffmpeg)
         run: |
           python3 -m venv /tmp/mapstory && /tmp/mapstory/bin/pip install -q pillow==13.0.0
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_map_story.py
           npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
+          /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_orders.py    # paid orders that got stuck, failed or must be deleted
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_service.py   # order worker: fake models + local Blobs server
           /tmp/mapstory/bin/python 08-microapps/chart-story/tests/test_chart_story.py   # b8 Chart Story skill: races, lines, number formats, resume, GIF, zip
       - name: Expo app, tsc + Jest (A36)

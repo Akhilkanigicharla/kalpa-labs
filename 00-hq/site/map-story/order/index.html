@@ -24,6 +24,7 @@
 
 <section id="brief">
 <p class="lead">Step 1 of 2: tell us what the video is about. Step 2: pay. Your brief stays saved in this browser while you pay.</p>
+<p class="small" id="last" hidden><a id="lastlink" href="/map-story/order/">Open your last order</a></p>
 <form id="bf" class="card" novalidate>
   <label for="topic">What is the video about? <span class="hint">For example "How the Godavari reaches the sea" or "Our new shop in Kukatpally".</span></label>
   <input type="text" id="topic" name="topic" maxlength="200" required autocomplete="off">
@@ -45,6 +46,7 @@
   <p class="row"><button class="btn primary" id="save" type="submit">Save brief and go to payment</button></p>
 </form>
 <section id="pay" class="card" hidden>
+  <p id="pmsg" role="alert" class="err"></p>
   <p class="okmsg">Brief saved. Step 2: pay for your video.</p>
   <p class="muted small">₹499 in India (UPI or card, Razorpay) or $20 outside India (Dodo Payments / PayPal). The price shown is the full price: no extra charges at checkout. After paying, tap the button on the payment page to come back here.</p>
   <div class="pick"><a class="btn primary" href="/apps/pay/mapstory-video-in/">Pay ₹499 (India)</a><a class="btn" href="/apps/pay/mapstory-video-intl/">Pay $20 (outside India)</a></div>

@@ -10912,7 +10912,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-hq-book1-part107-launch",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "outreach",
@@ -10927,8 +10927,17 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md"
   ],
-  "updated": "2026-12-31T18:24:33Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T18:59:51Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sales-sdr",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-outreach-r2.md"
  },
  {
   "id": "M-b8-map-story-2026w53-copy",
@@ -10939,7 +10948,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-b8-map-story-2026w53",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Map animations do not have to be expensive or technical.\n2. Two ways to get vintage map videos for your channel.\n3. Do not pay high fees for simple map explainers.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "copy",
@@ -10956,7 +10965,18 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-31T21:26:30Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-copy.md"
  },
  {
   "id": "M-hq-site-2026w53-carousel-r2",
@@ -10967,7 +10987,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "carousel",
@@ -10982,7 +11002,17 @@
    "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-proof.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md"
-  ]
+  ],
+  "updated": "2026-12-31T21:56:10Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-carousel-r2.md"
  },
  {
   "id": "M-hq-site-2026w53-reel-r2",
@@ -10993,7 +11023,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "reel",
@@ -11008,7 +11038,18 @@
    "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-proof.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md"
-  ]
+  ],
+  "updated": "2026-12-31T21:57:33Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-video",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-reel-r2.md"
  },
  {
   "id": "M-hq-site-2026w53-image-r2",
@@ -11019,7 +11060,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "image",
@@ -11034,7 +11075,17 @@
    "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/brands/hq.json"
-  ]
+  ],
+  "updated": "2026-12-31T22:24:36Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-image-r2.md"
  },
  {
   "id": "M-hq-site-2026w53-telugu-r2",
@@ -11059,6 +11110,13 @@
    "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
+  ],
+  "updated": "2026-12-31T22:27:03Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "POST 1 TE | channels: telegram\nప్రతి చిన్న పనికి ఒక పెద్ద యాప్ అవసరం లేదు.\n1. ఈరోజు మీరు పూర్తి చేయాలనుకుంటున్న ఒక చిన్న పనిని ఎంచుకోండి.\n2. ఆ పని కోసం ఒక ఫోకస్డ్ AI టూల్ కోసం Kalpa Labs ఓపెన్ చేయండి.\n3. ప్రపంచంలో ఎక్కడి నుండైనా Map Story, Chart Story, లేదా Tab Lifeboat ప్రయత్నించండి.\nhttps://kalpalabs.dpdns.org/\n\nPOST 2 TE | channels: telegram\nస్టడీ ట్రాకర్లు ఖరీదైనవిగా లేదా కష్టంగా ఉండనక్కర్లేదు.\n1. ఈ వారం మీరు పూర్తి చేయాల్సిన ఎగ్జామ్ టాపిక్స్‌ను లిస్ట్ చేయండి.\n2. Kalpa Labs లో ఉన్న ఉచిత ఎగ్జామ్ స్టడీ ట్రాకర్లను ఓపెన్ చేయండి.\n3. ప్రపంచంలో ఎక్కడి నుండైనా మీ రోజువారీ ప్రోగ్రెస్ ట్రాక్ చేయండి.\nhttps://kalpalabs.dpdns.org/\n\nPOST 3 TE | channels: telegram\nమీ బ్రౌజర్ ట్యాబ్స్‌ను మరింత సమర్థవంతంగా ఆర్గనైజ్ చేయడానికి మూడు మార్గాలు.\n1. ఈ వారం మీరు వాడని ట్యాబ్స్‌ను క్లోజ్ చేయండి.\n2. మీరు చేస్తున్న పనిని బట్టి మిగిలిన ట్యాబ్స్‌ను గ్రూప్ చేయండి.\n3. మీ ట్యాబ్స్‌ను ఆర్గనైజ్డ్ గా ఉంచుకోవడానికి Kalpa Labs లో Tab Lifeboat వాడండి.\nhttps://kalpalabs.dpdns.org/",
+   "gemma-4-31b-it"
   ]
  },
  {
@@ -11162,6 +11220,191 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-telugu-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-hindi-r2.md"
+  ]
+ },
+ {
+  "id": "M-b8-map-story-2026w53-carousel",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Chitra",
+  "playbook": "mkt-carousel",
+  "kind": "mkt_script",
+  "title": "Carousel script: M-b8-map-story-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "campaign": "M-b8-map-story-2026w53",
+  "stage": "carousel",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-map-story-2026w53.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
+  ]
+ },
+ {
+  "id": "M-b8-map-story-2026w53-reel",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Natya",
+  "playbook": "mkt-reel",
+  "kind": "mkt_reel",
+  "title": "Reel script: M-b8-map-story-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "campaign": "M-b8-map-story-2026w53",
+  "stage": "reel",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-map-story-2026w53.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
+  ]
+ },
+ {
+  "id": "M-b8-map-story-2026w53-image",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Rekha",
+  "playbook": "mkt-image",
+  "kind": "mkt_image",
+  "title": "Image prompts: M-b8-map-story-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "campaign": "M-b8-map-story-2026w53",
+  "stage": "image",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-map-story-2026w53.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
+  ]
+ },
+ {
+  "id": "M-b8-map-story-2026w53-telugu",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Bhasha",
+  "playbook": "mkt-bhasha",
+  "kind": "telugu",
+  "title": "Telugu versions of the 3 posts: M-b8-map-story-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "campaign": "M-b8-map-story-2026w53",
+  "stage": "telugu",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-b8-map-story-2026w53-hindi",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Vani",
+  "playbook": "mkt-hindi",
+  "kind": "hindi",
+  "title": "Hindi versions of the 3 posts: M-b8-map-story-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "campaign": "M-b8-map-story-2026w53",
+  "stage": "hindi",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-b8-map-story-2026w53-seo",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "mkt-seo",
+  "kind": "mkt_copy",
+  "title": "SEO help page draft: M-b8-map-story-2026w53",
+  "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "campaign": "M-b8-map-story-2026w53",
+  "stage": "seo",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-map-story-2026w53.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-b8-map-story-2026w53-outreach",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "mkt-outreach",
+  "kind": "mkt_outreach",
+  "title": "Outreach message draft: M-b8-map-story-2026w53",
+  "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2027-01-01T00:00:00Z",
+  "campaign": "M-b8-map-story-2026w53",
+  "stage": "outreach",
+  "round": 1,
+  "product": "b8-map-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-map-story-2026w53.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
+   "00-hq/knowledge/M-b8-map-story-2026w53-proof.md"
   ]
  }
 ]

@@ -40,9 +40,12 @@ jobs:
               echo "BEFORE"; look
               ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-agy'
               scp "${O[@]}" 00-hq/antigravity/{install.sh,agy_worker.py,agy_list.py,agy_hand.py,kalpa-agy.service,kalpa-agy.timer} 00-hq/oracle-coder/kalpa_coder.py "$U@$HOST:~/kalpa-agy/"
+              # shellcheck disable=SC2029  # filled in here on purpose: the step above lets only the fixed mode words through
               ssh "${O[@]}" "$U@$HOST" "sudo bash ~/kalpa-agy/install.sh $([ "$MODE" = install-agy ] && echo agy)"
               echo "AFTER"; look ;;
-            link|status|smoke) ssh "${O[@]}" "$U@$HOST" "sudo systemd-run --quiet --wait --pipe -p MemoryMax=700M -p OOMScoreAdjust=900 -p OOMPolicy=continue -p PrivateTmp=true /usr/local/bin/kalpa-agy $MODE"
+            link|status|smoke)
+              # shellcheck disable=SC2029  # as above
+              ssh "${O[@]}" "$U@$HOST" "sudo systemd-run --quiet --wait --pipe -p MemoryMax=700M -p OOMScoreAdjust=900 -p OOMPolicy=continue -p PrivateTmp=true /usr/local/bin/kalpa-agy $MODE"
               if [ "$MODE" = smoke ]; then ssh "${O[@]}" "$U@$HOST" 'sudo systemctl enable --now kalpa-agy.timer && echo "passed: the timer is on"'; fi ;;
             off) ssh "${O[@]}" "$U@$HOST" 'sudo systemctl disable --now kalpa-agy.timer; sudo systemctl stop kalpa-agy.service' ;;
           esac

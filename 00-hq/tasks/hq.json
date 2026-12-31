@@ -3637,21 +3637,20 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the health checks with the job list and name each unwatched one.; read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md; proof: a list of unwatched jobs by name; checked by: eng-code-reviewer; target: tech; product: Company; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-29T02:47:20+00:00",
-  "updated": "2026-12-31T01:53:43Z",
+  "updated": "2026-12-31T02:22:41Z",
   "kind": "code",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "gemma-4-31b-it",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX: Provide the list of unwatched SRE/DevOps jobs or state that the required files are missing.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Repo files are empty; cannot verify any job names or status.\n- Do not list `agent-runner.yml` or `daily-cleanup.yml` as facts; mark all job names UNVERIFIED or remove.\n- State clearly that no data is available to answer the task.\n- Do not assume file contents that are not provided.\n- Provide a placeholder response indicating missing data rather than guessing.",
   "draft_prev": "Assumes `00-hq/status/health-checks.json` and `00-hq/RUNS-WITHOUT-CLAUDE.md` are the only sources for job and health-check data.\n\nThe files `00-hq/status/health-checks.json` and `00-hq/RUNS-WITHOUT-CLAUDE.md` were not provided in the context. Therefore, I cannot verify which jobs exist or which are watched.\n\nUNVERIFIED: The list of unwatched SRE/DevOps jobs.\nUNVERIFIED: The contents of `00-hq/RUNS-WITHOUT-CLAUDE.md`.\nUNVERIFIED: The contents of `00-hq/status/health-checks.json`.\n\nTo complete this task, the contents of these two files are required. Without them, no job can be named as unwatched.",
-  "best_rank": 14,
-  "last_error": "no model answered"
+  "best_rank": 14
  },
  {
   "id": "OW-first-cs-gate",
@@ -3660,8 +3659,20 @@
   "owner": "Kalpa",
   "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
   "details": "From the open-work list (the brain handed it out). Steps: Written from our refund page and facts, with one good and one bad example each.; read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html; proof: five rules, ten examples; checked by: exec-gatekeeper; target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-30T02:47:34+00:00"
+  "status": "review",
+  "created": "2026-12-30T02:47:34+00:00",
+  "updated": "2026-12-31T02:23:28Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-cs-gate.md"
  },
  {
   "id": "OW-first-eng-database",

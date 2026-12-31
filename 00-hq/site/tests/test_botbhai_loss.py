@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""A632: the BotBhai page's missed-booking sum in a real browser at 390 px, light and dark, with pictures.
+
+Types three numbers like a shop owner, and checks the result, its working, the same number beside the prices, a wrong
+entry, the Telugu button, that nothing runs past the screen edge, that every new control is at least 44 px tall and
+that the page sent nothing anywhere while the numbers were typed.
+
+Run:  python3 00-hq/site/tests/test_botbhai_loss.py [--shots DIR]
+"""
+import functools, http.server, sys, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+SITE = Path(__file__).resolve().parents[1]
+MIN = 44
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(SITE)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+
+
+def run(pg, base, scheme, shots, bad):
+    def check(ok, what):
+        if not ok:
+            bad.append(f"[{scheme}] {what}")
+
+    def shot(sel, name):
+        if not shots:
+            return
+        el = pg.locator(sel)
+        el.evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+        pg.wait_for_timeout(350)
+        el.screenshot(path=str(shots / f"{name}-{scheme}.png"))
+
+    sent = []   # anything the page sends while the owner types
+    pg.goto(base + "/botbhai/", wait_until="load", timeout=60000)
+    pg.wait_for_timeout(1500)
+    pg.on("request", lambda r: sent.append(f"{r.method} {r.url[:80]}") if r.method != "GET" or not r.url.startswith(base) else None)
+
+    check(pg.locator("#lossOut").is_hidden(), "a result shows before any number is typed")
+    check(all(pg.locator(i).input_value() == "" for i in ("#lossMiss", "#lossBook", "#lossWorth")), "a box starts with a number in it")
+    check("Work it out with your own numbers" in pg.locator("#lossBeside").inner_text(), "the prices block does not point to the sum")
+    shot("#cost", "1-sum-empty")
+
+    pg.fill("#lossMiss", "20"); pg.fill("#lossBook", "5")
+    check(pg.locator("#lossOut").is_hidden(), "a result shows with only two numbers")
+    pg.fill("#lossWorth", "800")
+    check(pg.locator("#lossMonth").inner_text() == "₹17,333", "20 missed, 5 booked, ₹800 each should read ₹17,333 a month")
+    check("₹4,000 a week" in pg.locator("#lossHow").inner_text(), "the working is not shown")
+    shot("#cost", "2-sum-filled")
+    beside = pg.locator("#lossBeside").inner_text()
+    check("₹17,333" in beside and "will not win back every one" in beside, "the owner's number is not beside the prices")
+    shot("#founding", "3-prices-beside-your-number")
+
+    pg.fill("#lossBook", "25")
+    check(pg.locator("#lossOut").is_hidden() and pg.locator("#loss-err").is_visible(), "more bookings than missed messages is accepted")
+    shot("#loss", "4-wrong-entry")
+    pg.fill("#lossBook", "5")
+    check(pg.locator("#loss-err").is_hidden() and pg.locator("#lossOut").is_visible(), "the result does not come back after the fix")
+    check(not sent, f"the page sent something while numbers were typed: {sent[:3]}")
+
+    for k in ("q6", "q7", "q8"):
+        s = pg.locator(f'summary[data-lk="{k}"]')
+        s.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+        s.click()
+        check(pg.locator(f'p[data-lk="a{k[1]}"]').is_visible(), f"answer {k} does not open")
+    shot("#faq", "5-plain-answers")
+
+    pg.locator('.lang button[data-lang="te"]').first.evaluate("el=>el.click()")
+    pg.wait_for_timeout(400)
+    check(pg.locator("#ch").inner_text().startswith("మిస్ అయిన"), "the Telugu button leaves the sum in English")
+    check("52 వారాలు" in pg.locator("#lossHow").inner_text(), "the working stays in English under Telugu")
+    shot("#cost", "6-sum-telugu")
+    shot("#faq", "7-plain-answers-telugu")
+    over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
+    check(over <= 1, f"Telugu page runs {over}px past the screen edge")
+    pg.locator('.lang button[data-lang="en"]').first.evaluate("el=>el.click()")
+    pg.wait_for_timeout(400)
+    check(pg.locator("#ch").inner_text() == "What do missed messages cost your shop?", "the English button does not bring English back")
+
+    over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
+    check(over <= 1, f"page runs {over}px past the screen edge")
+    for sel in ("#lossMiss", "#lossBook", "#lossWorth", "#loss a.btn", 'summary[data-lk="q6"]', 'summary[data-lk="q7"]', 'summary[data-lk="q8"]', "#lossBeside a"):
+        bb = pg.locator(sel).bounding_box()
+        check(bb and bb["height"] >= MIN and bb["x"] >= 0 and bb["x"] + bb["width"] <= 391, f"{sel} is {bb and int(bb['height'])}px tall or off the screen")
+    check(pg.evaluate("document.querySelector('#cost').compareDocumentPosition(document.querySelector('#demo'))&4") == 4, "the sum is not before the demo")
+    if shots:   # the whole page as a phone shows it, the sum filled in
+        pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(300)
+        pg.screenshot(path=str(shots / f"0-whole-page-{scheme}.png"), full_page=True)
+
+
+def main():
+    shots = None
+    if "--shots" in sys.argv:
+        shots = Path(sys.argv[sys.argv.index("--shots") + 1]); shots.mkdir(parents=True, exist_ok=True)
+    srv, base = serve()
+    bad = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for scheme in ("light", "dark"):
+            pg = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme, device_scale_factor=2)
+            pg.on("pageerror", lambda ex, s=scheme: bad.append(f"[{s}] js error: {str(ex)[:120]}"))
+            try:
+                run(pg, base, scheme, shots, bad)
+            except Exception as ex:   # a missing part must read as a failure, with whatever pictures were taken kept
+                bad.append(f"[{scheme}] stopped: {str(ex)[:200]}")
+            pg.close()
+        b.close()
+    srv.shutdown()
+    for x in bad:
+        print("FAIL", x)
+    print("PASS botbhai sum at 390 px" if not bad else f"{len(bad)} problem(s)")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

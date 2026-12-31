@@ -1,0 +1,19 @@
+/* A632 · the owner's own missed-booking sum on the BotBhai page. Only tokens the page already has; light and dark. */
+#cost .s-head{margin-bottom:0;align-self:center}
+#cost .two{align-items:start}
+.loss{padding:clamp(20px,4vw,32px);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.loss label{display:grid;gap:8px;font-weight:600;font-size:var(--t-sm,14px);min-width:0}
+.loss input{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid color-mix(in srgb,var(--fg) 22%,var(--rule));background:var(--panel);color:var(--fg);padding:0 16px;font:400 var(--t-base,16px) var(--f-body);font-variant-numeric:tabular-nums;transition:border-color .15s}
+@media (hover:hover){.loss input:hover{border-color:color-mix(in srgb,var(--fg) 40%,var(--rule))}}
+.loss input:focus-visible{border-color:var(--accent);outline-offset:1px}
+.loss input[aria-invalid=true]{border-color:var(--madder)}
+.loss .fine{margin:0;color:var(--muted);font-size:var(--t-sm,14px);line-height:1.45}
+.loss-out{border-top:1px solid var(--rule);padding-top:16px;display:grid;gap:8px}
+.loss-out[hidden]{display:none}
+.loss-big{margin:0;font:400 var(--t-4xl,36px)/1.1 var(--f-display);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+.loss-big span{font:600 var(--t-base,16px) var(--f-body);color:var(--muted)}
+.loss .btn{width:100%;white-space:normal;text-align:center;padding-block:10px}
+.loss-beside{margin:0 0 16px;padding:16px;border:1px solid var(--rule);border-left:4px solid var(--l1);border-radius:var(--r-m);background:var(--panel);font-size:var(--t-base,16px);line-height:1.5;max-width:64ch}
+.loss-beside a{color:var(--accent);font-weight:600;display:inline-block;min-height:44px;line-height:44px}
+.loss-beside b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.loss input{transition:none}}

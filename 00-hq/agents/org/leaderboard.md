@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-31T07:57:19Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-31T08:26:53Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -8,14 +8,14 @@ _Updated 2026-12-31T07:57:19Z. Stars from reviewer scores, real outcomes and Sir
 | 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
 | 3 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
 | 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 25 (25) | keep |
-| 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 23 (23) | keep |
+| 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 24 (24) | keep |
 | 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 25 (24) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 30 (28) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 34 (31) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 9 (9) | keep |
-| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 85 (66) | keep |
-| 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 46 (29) | keep |
-| 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 58 (34) | keep |
+| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 86 (67) | keep |
+| 11 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
+| 12 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 48 (29) | keep |
 | 13 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
 | 14 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 35 (20) | keep |
 | 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 94 (46) | keep |
@@ -50,9 +50,9 @@ _Updated 2026-12-31T07:57:19Z. Stars from reviewer scores, real outcomes and Sir
 | 44 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 28 (4) | keep |
 | 45 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 46 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 24 (3) | keep |
-| 47 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 5 (1) | keep |
-| 48 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
-| 49 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 23 (2) | keep |
+| 47 | Question bank author (`content-qbank`) | Content | ★★★ 3.0 | 24 (3) | keep |
+| 48 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 5 (1) | keep |
+| 49 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 50 | Owner registry keeper (`exec-dri-keeper`) | Executive and PMO | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 51 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 52 | Product manager, APIs (`product-pm-api`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |

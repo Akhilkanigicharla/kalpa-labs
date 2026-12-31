@@ -3043,7 +3043,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-31T00:00:00Z",
   "source_task": "OW-first-legal-compliance",
   "updated": "2026-12-31T08:22:40Z",
@@ -3056,7 +3056,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-OW-first-legal-compliance.md"
+  "output": "00-hq/knowledge/L-OW-first-legal-compliance.md",
+  "reviewed": "2026-12-31T08:26:52Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-OW-first-mkt-social-reddit",

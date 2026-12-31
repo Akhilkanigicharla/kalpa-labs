@@ -7937,6 +7937,38 @@
    "rice": 0.0,
    "id": "IDEA0495",
    "at": "2026-12-31T07:57:20Z"
+  },
+  {
+   "title": "Launch 'Campaign Strategist' White-Label API",
+   "kind": "api",
+   "why": "The Campaign Strategist role has the highest volume (34 tasks) and success rate (31 good, 91%) alongside the Marketing Reviewer. Packaging this high-performing strategy logic into a sellable API leverages existing proven assets to generate recurring revenue without new R&D.",
+   "by": "mkt-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0496",
+   "at": "2026-12-31T08:26:54Z"
+  },
+  {
+   "title": "Fix Community Manager Reliability Gap",
+   "kind": "reliability",
+   "why": "The Community Manager role has the lowest rating (2.5 stars) and poor success rate (4/28 good, 14%). This inconsistency likely causes churn or negative brand perception. Fixing this stops lost sales and improves the professional image of the platform's service layer.",
+   "by": "mkt-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0497",
+   "at": "2026-12-31T08:26:54Z"
   }
  ]
 }

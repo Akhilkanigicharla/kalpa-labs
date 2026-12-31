@@ -1,0 +1,19 @@
+{
+ "id": "QUEST-b3e",
+ "title": "Quest b3e: Exam kits: a week of channel posts and ten picture posts",
+ "next": [
+  "Drafts only, nothing is posted. Seven short channel posts and ten texts for picture posts (title of at most 60 letters, two lines, the free tracker as the next step). Every fact comes from the files. No promise of marks or a job, and no kit offered for sale."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-31T09:17:17+00:00",
+ "world": "b3",
+ "role": "mkt-community",
+ "checker": "mkt-gate",
+ "proof": "17 numbered drafts, each fact in the files",
+ "read": [
+  "03-kits/README.md",
+  "03-kits/ACCEPTANCE.md"
+ ],
+ "at": "2026-12-31T09:17:17+00:00"
+}

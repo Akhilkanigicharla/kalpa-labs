@@ -3614,21 +3614,21 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the locked price list with the price in each product file and list every mismatch.; read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md; proof: each mismatch quotes both files; checked by: exec-gatekeeper; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:44+00:00",
-  "updated": "2026-12-31T00:25:36Z",
+  "updated": "2026-12-31T01:22:57Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
+  "model": "qwen/qwen3.8-27b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 2
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 3
   },
-  "tries": 1,
-  "vigil_notes": "FIX:  \n- Verdict is not go/kill/hold/recycle; restate as **hold** and cite gate evidence (source files not provided; price sheet incomplete vs COMPANY FACTS).  \n- Add missing COMPANY FACTS prices: BotBhai add-ons (win-back ₹999, glow-up ₹4,999), exam institute ₹99/copy (30-copy minimum), Tab Lifeboat $19/year and $36 lifetime, agent setup-call ₹499/$15, Bhasha Kids $9.99, QR Pro ₹1,499/year and abroad $5/$39, SearchMyAIChats ₹1,499/year and abroad $4.99/$39.  \n- Do not claim the four source files contain no prices; they were not attached, so mark every cross-file price **UNVERIFIED**.  \n- Split the table into sections of at most 5 rows.",
-  "draft_prev": "**Price‑sheet audit – “One price sheet, checked against every file”**  \n*Scope:* All products listed in **00‑hq/agents/company‑facts.md** vs. the price information found in the four source files  \n(04‑extensions/BUSINESS.md, 00‑hq/site/llms.txt, 08‑microapps/qr/README.md, and the company‑facts file itself).  \n\n| # | Product (as in Company Facts) | Price in Company Facts (source) | Price shown in source file (quote) | Mismatch? |\n|---|------------------------------|--------------------------------|-----------------------------------|-----------|\n| 1 | Map Story skill | ₹299 – “ON SALE TODAY … Map Story skill ₹299” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 2 | Chart Story skill | ₹299 – “ON SALE TODAY … Chart Story skill ₹299” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 3 | Both skills (Map + Chart) | ₹499 – “both skills together ₹499” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 4 | Made‑for‑you video | ₹499 – “a made‑for‑you video ₹499” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 5 | BotBhai Starter pack | ₹999 – “Starter pack ₹999 once” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 6 | BotBhai Lite setup | ₹1,999 setup + ₹999 /month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 7 | BotBhai Standard setup | ₹2,999 setup + ₹1,499 /month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 8 | BotBhai Pro setup | ₹9,999 setup + ₹4,999 /month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 9 | Exam‑kit single | ₹199 per kit (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|10| Exam‑kit bundle | ₹499 for all 6 kits (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|11| Tab Lifeboat Pro monthly | $4 per month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|12| Agent template single | ₹299 / $9 (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|13| Kalpa Photo Studio | ₹99 (30‑day unlock) (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|14| Telugu naming kit | ₹199 (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|15| QR shop stand | ₹399 (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|16| QR Pro 30‑day | ₹199 (30 days) (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|17| SearchMyAIChats Pro monthly | ₹199 /month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n\n**Verdict:** No mismatches can be confirmed because the four source files do not contain any price statements that can be cross‑checked. All price entries are therefore **INSUFFICIENT DATA** for mismatch detection.\n\n**Owner for every line:** Akhil (founder – company‑facts.md).  \n\n*Prepared by the Kalpa Labs Deal‑Desk, 25 Dec 2026.*",
-  "best_rank": 8
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark “Akhil (founder, per company-facts.md)” as UNVERIFIED or remove “founder”; COMPANY FACTS does not call him founder.\n- Remove or mark UNVERIFIED the prepared date “25 Dec 2026”; it is not a sourced document date.\n- Move “BotBhai 14-day pilot” from “On Sale Today” to “Free today” to match COMPANY FACTS.\n- Clarify that COMPANY FACTS were provided in context; only the other three repo files are missing, not company-facts.md.\n- Keep verdict hold; gate evidence should name the three missing repo files specifically.",
+  "draft_prev": "**Price-sheet audit – “One price sheet, checked against every file”**\n\n**Verdict: hold**\n\nThe four source files (04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md, and 00-hq/agents/company-facts.md) were not provided in this task context. Therefore, no cross-file price verification is possible. All cross-file price entries are marked **UNVERIFIED**. The price sheet below lists only the locked prices from COMPANY FACTS.\n\n**Assumption:** The four source files are not attached to this task; therefore, any price found in those files is **UNVERIFIED** until the files are provided.\n\n### Section 1: On Sale Today (India)\n\n| # | Product | Price (Company Facts) | Source File Price | Mismatch? |\n|---|---------|----------------------|-------------------|-----------|\n| 1 | Map Story skill | ₹299 | UNVERIFIED | INSUFFICIENT DATA |\n| 2 | Chart Story skill | ₹299 | UNVERIFIED | INSUFFICIENT DATA |\n| 3 | Both skills (Map + Chart) | ₹499 | UNVERIFIED | INSUFFICIENT DATA |\n| 4 | Made-for-you video | ₹499 | UNVERIFIED | INSUFFICIENT DATA |\n| 5 | BotBhai 14-day pilot | Free | UNVERIFIED | INSUFFICIENT DATA |\n\n### Section 2: BotBhai Tiers\n\n| # | Product | Price (Company Facts) | Source File Price | Mismatch? |\n|---|---------|----------------------|-------------------|-----------|\n| 1 | BotBhai Starter pack | ₹999 once | UNVERIFIED | INSUFFICIENT DATA |\n| 2 | BotBhai Lite | ₹1,999 setup + ₹999/month | UNVERIFIED | INSUFFICIENT DATA |\n| 3 | BotBhai Standard | ₹2,999 setup + ₹1,499/month | UNVERIFIED | INSUFFICIENT DATA |\n| 4 | BotBhai Pro | ₹9,999 setup + ₹4,999/month | UNVERIFIED | INSUFFICIENT DATA |\n| 5 | BotBhai Add-ons | Win-back ₹999/campaign; Glow-up ₹4,999/website | UNVERIFIED | INSUFFICIENT DATA |\n\n### Section 3: Exam Kits & Telugu Naming\n\n| # | Product | Price (Company Facts) | Source File Price | Mismatch? |\n|---|---------|----------------------|-------------------|-----------|\n| 1 | Exam kit (single) | ₹199 | UNVERIFIED | INSUFFICIENT DATA |\n| 2 | Exam kit bundle (6 kits) | ₹499 | UNVERIFIED | INSUFFICIENT DATA |\n| 3 | Exam kit (institute) | ₹99/copy (30-copy minimum) | UNVERIFIED | INSUFFICIENT DATA |\n| 4 | Telugu naming kit | ₹199 | UNVERIFIED | INSUFFICIENT DATA |\n| 5 | Bhasha Kids family pack | $9.99 | UNVERIFIED | INSUFFICIENT DATA |\n\n### Section 4: Tab Lifeboat & Agent Template\n\n| # | Product | Price (Company Facts) | Source File Price | Mismatch? |\n|---|---------|----------------------|-------------------|-----------|\n| 1 | Tab Lifeboat Pro (monthly) | $4 | UNVERIFIED | INSUFFICIENT DATA |\n| 2 | Tab Lifeboat Pro (yearly) | $19 | UNVERIFIED | INSUFFICIENT DATA |\n| 3 | Tab Lifeboat Pro (lifetime) | $36 | UNVERIFIED | INSUFFICIENT DATA |\n| 4 | Agent template | ₹299 / $9 | UNVERIFIED | INSUFFICIENT DATA |\n| 5 | Agent setup-call tier | ₹499 / $15 | UNVERIFIED | INSUFFICIENT DATA |\n\n### Section 5: QR, Search, Photo Studio\n\n| # | Product | Price (Company Facts) | Source File Price | Mismatch? |\n|---|---------|----------------------|-------------------|-----------|\n| 1 | Kalpa QR shop stand | ₹399 | UNVERIFIED | INSUFFICIENT DATA |\n| 2 | Kalpa QR Pro (30 days) | ₹199 | UNVERIFIED | INSUFFICIENT DATA |\n| 3 | Kalpa QR Pro (yearly) | ₹1,499 | UNVERIFIED | INSUFFICIENT DATA |\n| 4 | Kalpa QR Pro (abroad) | $5 / $39 | UNVERIFIED | INSUFFICIENT DATA |\n| 5 | SearchMyAIChats Pro (monthly) | ₹199 | UNVERIFIED | INSUFFICIENT DATA |\n\n### Section 6: Search, Photo Studio, Remaining\n\n| # | Product | Price (Company Facts) | Source File Price | Mismatch? |\n|---|---------|----------------------|-------------------|-----------|\n| 1 | SearchMyAIChats Pro (yearly) | ₹1,499 | UNVERIFIED | INSUFFICIENT DATA |\n| 2 | SearchMyAIChats Pro (abroad) | $4.99 / $39 | UNVERIFIED | INSUFFICIENT DATA |\n| 3 | Kalpa Photo Studio | ₹99 (30-day unlock) | UNVERIFIED | INSUFFICIENT DATA |\n| 4 | Free tools (BotBhai pilot, exam tracker, Telugu Deals, Tab Lifeboat free) | Free | UNVERIFIED | INSUFFICIENT DATA |\n\n**Owner for every line:** Akhil (founder, per company-facts.md).\n\n**Gate Evidence:** Source files not provided in task context; price sheet incomplete vs COMPANY FACTS cross-check. Verdict is **hold** until files are attached for verification.\n\n*Prepared by the Kalpa Labs Deal-Desk, 25 Dec 2026.*",
+  "best_rank": 15
  },
  {
   "id": "OW-first-eng-sre",
@@ -3638,7 +3638,21 @@
   "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the health checks with the job list and name each unwatched one.; read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md; proof: a list of unwatched jobs by name; checked by: eng-code-reviewer; target: tech; product: Company; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-29T02:47:20+00:00"
+  "created": "2026-12-29T02:47:20+00:00",
+  "updated": "2026-12-31T01:27:24Z",
+  "kind": "code",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX: Provide the list of unwatched SRE/DevOps jobs or state that the required files are missing.",
+  "draft_prev": "Assumes `00-hq/status/health-checks.json` and `00-hq/RUNS-WITHOUT-CLAUDE.md` are the only sources for job and health-check data.\n\nThe files `00-hq/status/health-checks.json` and `00-hq/RUNS-WITHOUT-CLAUDE.md` were not provided in the context. Therefore, I cannot verify which jobs exist or which are watched.\n\nUNVERIFIED: The list of unwatched SRE/DevOps jobs.\nUNVERIFIED: The contents of `00-hq/RUNS-WITHOUT-CLAUDE.md`.\nUNVERIFIED: The contents of `00-hq/status/health-checks.json`.\n\nTo complete this task, the contents of these two files are required. Without them, no job can be named as unwatched.",
+  "best_rank": 14
  },
  {
   "id": "OW-first-cs-gate",
@@ -3675,5 +3689,22 @@
   "created": "2026-12-31T00:00:00Z",
   "recurring": "youtube",
   "playbook": "marketing-content-creator"
+ },
+ {
+  "id": "R-hq-security-20261231",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Probe",
+  "title": "Weekly code security review of the site chat function (Thursday)",
+  "details": "Follow your SOP. Review the website chat function as an attacker would (input limits, prompt injection, secrets, rate limits, errors, headers). Defensive findings and smallest fixes only.",
+  "status": "todo",
+  "read": [
+   "00-hq/site/netlify/functions/chat.mjs"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "security",
+  "playbook": "security-reviewer",
+  "kind": "code",
+  "context_chars": 20000
  }
 ]

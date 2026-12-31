@@ -884,7 +884,7 @@
   "owner": "Ganit",
   "title": "Unit economics and break-even per product (Thursday)",
   "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "03-kits/docs/go-to-market-2026-12-04.md",
    "00-hq/revenue/received.csv",
@@ -895,22 +895,17 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-31T00:55:45Z",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "facts_check",
+  "updated": "2026-12-31T01:28:26Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "@cf/openai/gpt-oss-20b",
   "role": "fin-fpa",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
+   "accuracy": 5,
+   "usefulness": 3,
    "complete": 2,
-   "rules": 2
+   "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
-  "draft_prev": "Per product:\n- Exam Kit (Single): ₹194.30\n- Exam Kit (Bundle): ₹487.22\n- Exam Kit (Institute): ₹96.66\n- Map/Chart Skills (Single/Bundle): ₹291.94 / ₹487.22\n- Made-for-you Video: ₹487.22\n\nMonthly costs: ₹0 (free tier)\n\nMaths:\n- 199 × 0.0236 = 4.70\n- 199 - 4.70 = 194.30\n- 499 × 0.0236 = 11.78\n- 499 - 11.78 = 487.22\n- 99 × 0.0236 = 2.34\n- 99 - 2.34 = 96.66\n- 299 × 0.0236 = 7.06\n- 299 - 7.06 = 291.94\n- 0 / 194.30 = 0\n\nBreak-even:\n- 0 sales per month\n\nMoney received: ₹0\n\nVerdict: RECOMMEND focus on bundles to maximize net per sale\n\nMissing data:\n- Monthly recurring costs (domain/hosting)\n- `received.csv` content\n- Razorpay KYC fee (one-time, unverified)\n\nSources:\n- `03-kits/docs/go-to-market-2026-12-04.md`\n- `COMPANY FACTS`",
-  "best_rank": 8,
-  "lint_last": [
-   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'"
-  ]
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Compute break‑even sales per product (e.g., 2 sales for single kit to recover ₹199 KYC).  \n- Clarify that exam kits are not on sale yet; only Map/Chart skills and the video are.  \n- Mention the Razorpay new‑merchant offer (0% fee for 90 days) and its impact on unit economics.  \n- Add any cost of goods or recurring hosting/domain fees if they exist.  \n- Verify and include the actual Razorpay KYC fee (₹199) once confirmed."
  }
 ]

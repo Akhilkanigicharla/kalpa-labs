@@ -4378,8 +4378,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ibps-rrb-po Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ibps-rrb-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ibps-rrb-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 11 questions, lacks required syllabus line fields, and does not fully conform to the specified JSON schema.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/ibps-rrb-po.json",
    "03-kits/ACCEPTANCE.md",
@@ -4389,7 +4389,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-30T12:21:23Z",
+  "updated": "2026-12-31T00:32:55Z",
   "kind": "long",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -4400,7 +4400,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q11.md"
+  "output": "00-hq/knowledge/B3-Q11.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q12",

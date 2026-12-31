@@ -1349,7 +1349,7 @@
   "owner": "Kalpa",
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
   "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes invented prices and availability details that are not verified in the provided files.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:00+00:00",
   "updated": "2026-12-30T09:51:52Z",
   "kind": "reasoning",
@@ -1363,7 +1363,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-mkt-social-youtube.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-31T00:32:55Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft adds unverified pricing details, which violates the rule against inventing prices.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-legal-compliance",
@@ -1392,10 +1395,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
-  "details": "From the open-work list (the brain handed it out). Steps: One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.; read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md; proof: a build or drop line with its reason; checked by: product-gate; target: money; product: Chart Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.; read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md; proof: a build or drop line with its reason; checked by: product-gate; target: money; product: Chart Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Needs concrete, file‑based cost details for free tiers and verification of limits rather than speculative figures.",
+  "status": "todo",
   "created": "2026-12-27T02:48:06+00:00",
-  "updated": "2026-12-30T14:23:12Z",
+  "updated": "2026-12-31T00:32:55Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1406,7 +1409,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-product-pm-api.md"
+  "output": "00-hq/knowledge/OW-first-product-pm-api.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-qa-e2e",
@@ -1414,10 +1418,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
-  "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Draft includes invented specifics (e.g., price ₹299, “paid‑Claude‑plan”) not verified in the repository files.",
+  "status": "todo",
   "created": "2026-12-27T02:48:12+00:00",
-  "updated": "2026-12-30T18:22:44Z",
+  "updated": "2026-12-31T00:32:55Z",
   "kind": "code",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1427,7 +1431,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-qa-e2e.md"
+  "output": "00-hq/knowledge/OW-first-qa-e2e.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-rnd-experiment",
@@ -1435,10 +1440,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
-  "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents a price (₹299) not verified in the provided files, violating the no‑invented‑prices rule.",
+  "status": "todo",
   "created": "2026-12-27T02:48:18+00:00",
-  "updated": "2026-12-30T20:24:04Z",
+  "updated": "2026-12-31T00:32:55Z",
   "kind": "extract",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1448,7 +1453,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-rnd-experiment.md"
+  "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-product-pm-apps",

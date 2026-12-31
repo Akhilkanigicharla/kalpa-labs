@@ -7489,6 +7489,38 @@
    "rice": 0.0,
    "id": "IDEA0467",
    "at": "2026-12-30T23:56:55Z"
+  },
+  {
+   "title": "Launch 'Campaign Strategist' API for automated marketing plan generation",
+   "kind": "api",
+   "why": "The Campaign Strategist role has the highest task volume (34) with a near-perfect success rate (31 good) and a 4.0 star rating, indicating a highly reliable and valuable capability. Packaging this as a sellable API allows Kalpa Labs to monetize this proven strength directly to other businesses, aligning with the goal of earning more money through a sellable API.",
+   "by": "mkt-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0468",
+   "at": "2026-12-31T00:34:05Z"
+  },
+  {
+   "title": "Implement automated quality control for low-performing social channels",
+   "kind": "process",
+   "why": "The Community Manager role shows a low success rate (4/28 good) and the lowest rating (2.5 stars), while Instagram has a high volume but only 50% success (45/93). Automating a reliability check or fixing the underlying process for these specific channels will stop lost sales and improve professional reliability, addressing the 'fix that stops lost sales' requirement.",
+   "by": "mkt-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0469",
+   "at": "2026-12-31T00:34:05Z"
   }
  ]
 }

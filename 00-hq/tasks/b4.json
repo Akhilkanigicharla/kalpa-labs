@@ -1430,7 +1430,7 @@
   "owner": "Lifeboat",
   "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
   "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "04-extensions/BUSINESS.md",
    "04-extensions/README.md"
@@ -1448,7 +1448,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b4-listing-20261231.md"
+  "output": "00-hq/knowledge/R-b4-listing-20261231.md",
+  "reviewed": "2026-12-31T00:32:55Z",
+  "review_note": "claim problems: free-claim \"free forever\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-security-20261231",

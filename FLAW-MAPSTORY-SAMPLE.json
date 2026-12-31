@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-MAPSTORY-SAMPLE",
+ "title": "Map Story: the opening example must load with no warnings",
+ "next": [
+  "The sample story on the live page opens with 8 'can't find' lines and raw text in braces; 4 of 5 scenes say 'needs a fix'. Owner: the Map Story session (place search). Fix the sample or the place list so the default story has zero items under 'Things to check', and never print a raw object in a message. Test: a browser test opens the page fresh and counts zero warnings; it runs on every change to the studio or the place data."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T14:09:31+00:00",
+ "at": "2026-12-31T14:09:31+00:00"
+}

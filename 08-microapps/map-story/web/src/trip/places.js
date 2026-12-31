@@ -30,7 +30,9 @@ function lift([, lat, lng], near) {
   return 4.5 / (1 + d / 2.5);
 }
 // Rows are [name, lat, lng, country, region, score, local name, matched name?].
-export function rank(rows, q, near) {
+// typed = the words as the buyer wrote them: "Leh" is Leh before it is Léh.
+export function rank(rows, q, near, typed = "") {
+  const raw = typed.trim().toLowerCase();
   const top = new Map(); // one place per spot on the map: the best match wins
   for (const r of rows) {
     const [name, lat, lng, cc, region, score, local, other] = r,
@@ -38,7 +40,8 @@ export function rank(rows, q, near) {
       alias = norm(other || ""),
       m = Math.max(fits(main, q), fits(alias, q), fits(norm(local || ""), q));
     if (!m) continue;
-    const s = m + score * 0.8 + lift(r, near),
+    const same = raw && [name, other].some((n) => n && n.toLowerCase().startsWith(raw)) ? 1 : 0;
+    const s = m + same + score * 0.8 + lift(r, near),
       id = `${lat.toFixed(2)},${lng.toFixed(2)}`,
       byAlias = !main.startsWith(q);
     if (top.has(id) && top.get(id).s >= s) continue;
@@ -73,6 +76,6 @@ export function createSearch(load) {
     const q = norm(text);
     if ([...q].length < 2) return [];
     const rows = [...q.replace(/ /g, "")].length < 3 ? await get("places/top.json") : await get(`places/${bucket(q)}.json`);
-    return rank(rows || [], q, near).slice(0, limit);
+    return rank(rows || [], q, near, String(text)).slice(0, limit);
   };
 }

@@ -64,7 +64,7 @@ def screen(s,t,rec,cache):
             if 0<=v<=1: r=int((8+22*v)*q); d.ellipse((z[1]*q-r,z[2]*q-r,z[1]*q+r,z[2]*q+r),outline=(22,101,58,int(230*(1-v))),width=4)
         P=[(0,0),(0,17),(4,13.4),(6.6,19.4),(9.2,18.2),(6.7,12.4),(12,12)]; d.polygon([(cx+g*1.5,cy+e*1.5) for g,e in P],fill=(255,255,255,255),outline=(10,14,12,255),width=2)
     im.paste(ui,(x,y),mask); d=ImageDraw.Draw(im); a=ease(t/.25); d.text((W/2,TY+(1-a)*10),s['title'],font=ft,fill=tuple(int(BG[i]+(GREEN[i]-BG[i])*a) for i in range(3)),anchor='mm')
-    if s['id'] in('pay','back','restore'): d.text((W/2,y+h+(42 if up else 0)) if up else (W-170,TY),'Shown with a test payment',font=fs,fill=MUTE,anchor='mm' if up else 'rm')
+    if s['id'] in('pay','back','restore'): d.text((W/2,y+h+(42 if up else 0)) if up else (W-170,TY),'Test payment, with a stand-in for PayPal’s button',font=fs,fill=MUTE,anchor='mm' if up else 'rm')
     caption(im,s,t,CAPY,False); return im
 E_LINES=[('Map Story',font('Bold',110 if up else 96),FG),('Trip video maker',font('SemiBold',50 if up else 42),GREEN),('Free: 720p with a small mark',font('SemiBold',40 if up else 34),MUTE),('Pro: $19 once or $5 for 30 days',font('SemiBold',40 if up else 34),MUTE),('India: ₹999 once or ₹249 for 30 days',font('SemiBold',40 if up else 34),MUTE),('kalpalabs.dpdns.org/map-story',font('Bold',46 if up else 42),GREEN)]
 def endcard(s,t):

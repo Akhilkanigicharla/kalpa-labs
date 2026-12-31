@@ -13,10 +13,12 @@ import { compile, sceneAt } from "./story/compile.js";
 import { fromTemplate } from "./story/templates.js";
 import { $, clock, isTyping, on, option, show, text } from "./ui/dom.js";
 import { LAST, app, ls, stage } from "./studio/ctx.js";
-import { bindScene, fillEditor, updateSceneMeta } from "./studio/editor.js";
+import { bindScene, fillEditor, recheck, updateSceneMeta } from "./studio/editor.js";
 import { bindExport, carryOn } from "./studio/export.js";
 import { bindPay, finishPayment } from "./studio/pay.js";
-import { addScene, draw, play, redo, renderIssues, renderTimeline, select, sizeCanvas, tab, undo } from "./studio/preview.js";
+import { addScene, draw, play, redo, renderTimeline, select, sizeCanvas, tab, undo } from "./studio/preview.js";
+import { renderIssues } from "./studio/issues.js";
+import { findPlaces, offers } from "./studio/places.js";
 import { bindPro, openPro, refreshPro } from "./studio/pro.js";
 import { newProject, openProject, saveState } from "./studio/projects.js";
 import { bindDialogs, bindStory, fillStory, openList } from "./studio/story-ui.js";
@@ -51,6 +53,7 @@ async function boot() {
   }
   app.render = createRenderer({ world: app.world, makePath: () => new Path2D(), makeCanvas: (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h }) });
   fillDatalists();
+  bindOffers();
   app.store = await openStore();
   if (app.store.kind === "memory") text($("d-list-where"), "This browser is blocking storage (a private window?), so stories last only until you close the tab. Save a story file to keep it.");
   persist();
@@ -75,6 +78,22 @@ function fillDatalists() {
 }
 
 
+const showFound = () => { renderIssues(); recheck(); };
+// The browser's own list under every place box, with the villages and islands of the big place list added while typing.
+function bindOffers() {
+  const dl = $("ms-places"), base = [...dl.children];
+  let timer = 0, run = 0;
+  on(document, "input", (e) => {
+    const box = e.target, my = ++run;
+    if (!box.getAttribute || box.getAttribute("list") !== "ms-places") return;
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const more = box.value.trim().length > 1 ? await offers(box.value) : [];
+      if (my === run) dl.replaceChildren(...more.map((o) => option(o.value, o.label)), ...base);
+    }, 160);
+  });
+}
+
 // ---------- history: every change comes through here ----------
 function onChange(st, why) {
   app.compiled = compile(st, app.world);
@@ -86,9 +105,11 @@ function onChange(st, why) {
   $("ms-scrub").max = String(Math.max(0.1, total));
   app.t = Math.min(app.t, total);
   text($("ms-total"), `${st.scenes.length} scene${st.scenes.length === 1 ? "" : "s"} · ${clock(total)}`);
+  findPlaces(showFound, why === "load" ? 0 : 600);
   renderTimeline();
-  renderIssues();
-  if (why !== "edit") { fillEditor(); fillStory(); }
+  showFound();
+  if (why === "amend") updateSceneMeta();
+  else if (why !== "edit") { fillEditor(); fillStory(); }
   else { updateSceneMeta(); show($("ms-first"), false); }
   if (why !== "load") app.autosave.schedule({ id: app.id, story: st });
   sizeCanvas();

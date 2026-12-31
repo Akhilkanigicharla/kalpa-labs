@@ -73,3 +73,9 @@ test("pasted lists, map links, points and GPX files", () => {
   assert.deepEqual([M.coords("17.5 S, 149.5 W").lat, M.coords("17.5 S, 149.5 W").lng], [-17.5, -149.5]);
   assert.deepEqual(M.parseGpx('<gpx><trkpt lat="1" lon="2"/><trkpt lon="3" lat="1.5"></trkpt></gpx>'), [[2, 1], [3, 1.5]]); assert.equal(M.parseGpx("<gpx/>"), null);
 });
+
+test("a name typed without an accent is that name first, then the accented one", () => {
+  const rows = [["Léh", 48.29, 20.98, "HU", "Borsod", 5, ""], ["Leh", 34.16, 77.58, "IN", "Ladakh", 4.8, ""]];
+  assert.equal(rank(rows, "leh", null, "Leh")[0].cc, "IN");
+  assert.equal(rank(rows, "leh", null, "Léh")[0].cc, "HU");
+});

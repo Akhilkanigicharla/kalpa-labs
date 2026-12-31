@@ -10,11 +10,11 @@ for s in S:
     p=(np.clip(np.interp(np.arange(0,len(a)*16000/sr)*sr/16000,np.arange(len(a)),a),-1,1)*32000).astype(np.int16).tobytes()
     d=Decoder(samprate=16000,lm=None)
     for x in w:
-        if d.lookup_word(x) is None: d.add_word(x,{'kalpa':'K AA L P AH','mp':'EH M P IY F AO R','k':'K EY','d':'D IY','g':'JH IY','s':'EH S','p':'P IY'}[x],True)
+        if d.lookup_word(x) is None: d.add_word(x,{'kalpa':'K AA L P AH','mp':'EH M P IY F AO R','k':'K EY','d':'D IY','g':'JH IY','s':'EH S','p':'P IY','u':'Y UW','i':'AY','pro':'P R OW','paypal':'P EY P AE L'}[x],True)
     d.set_align_text(' '.join(w)); d.start_utt(); d.process_raw(p,full_utt=True); d.end_utt()
     q=[(x.start_frame/100,x.end_frame/100) for x in d.seg() if x.word[0] not in '<[']; assert len(q)==len(toks),(s['id'],len(q),len(toks))
     ws=[[t,*x] for t,x in zip(toks,q)]
-    for a_,b_ in (('seven twenty P','720p'),('ten eighty P','1080p'),('four K','4K'),('I D','ID'),('G P S','GPS'),('five dollars','$5'),('thirty','30'),('nineteen dollars','$19')):
+    for a_,b_ in (('seven twenty P','720p'),('ten eighty P','1080p'),('four K','4K'),('I D','ID'),('U P I','UPI'),('G P S','GPS'),('five dollars','$5'),('thirty','30'),('nineteen dollars','$19')):
         n=a_.lower().split(); i=0
         while i<=len(ws)-len(n):
             if [x[0].lower().strip('.,') for x in ws[i:i+len(n)]]==n and (a_!='I D' or ws[i+1][0].startswith('D')):

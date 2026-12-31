@@ -1,6 +1,7 @@
 // Story settings, story files and the start and my-stories dialogs.
 
 import { fileName } from "../export/plan.js";
+import { EXAMPLES } from "../story/examples.js";
 import { parseText, storyToText } from "../story/parse-text.js";
 import { LIMITS, clean, toSkill } from "../story/schema.js";
 import { TEMPLATES, fromTemplate } from "../story/templates.js";
@@ -8,6 +9,7 @@ import { $, ago, clear, clone, on, show, text, toast } from "../ui/dom.js";
 import { app, edit, pid, story } from "./ctx.js";
 import { draw, select, sizeCanvas, tab, undo } from "./preview.js";
 import { openPro } from "./pro.js";
+import { placesSettled } from "./places.js";
 import { newProject, openProject } from "./projects.js";
 
 export function fillStory() {
@@ -17,8 +19,14 @@ export function fillStory() {
   for (const r of document.querySelectorAll("input[name=style]")) r.checked = r.value === st.style;
   $("g-lang").value = st.lang; $("g-numfmt").value = st.numfmt; $("g-credit").value = st.credit || "";
 }
+// Did the buyer name this story? If not, its title came from a sample or its first line, and goes with the old words.
+function isOwnTitle(st) {
+  return st.named || !(TEMPLATES.some((t) => t.name === st.title) || st.title === parseText(storyToText(st)).title);
+}
+// A ready story names its own sources; they go with its words.
+const isSampleCredit = (credit) => !!credit && Object.values(EXAMPLES).some((x) => x.credit === credit);
 export function bindStory() {
-  on($("g-title"), "input", (e) => edit((st) => ({ ...st, title: e.target.value }), "title"));
+  on($("g-title"), "input", (e) => edit((st) => ({ ...st, title: e.target.value, named: !!e.target.value.trim() }), "title"));
   on($("g-credit"), "input", (e) => edit((st) => ({ ...st, credit: e.target.value }), "credit"));
   for (const r of document.querySelectorAll("input[name=aspect]")) on(r, "change", () => { edit((st) => ({ ...st, aspect: r.value })); requestAnimationFrame(() => { sizeCanvas(); draw(); }); });
   for (const r of document.querySelectorAll("input[name=style]")) on(r, "change", () => { edit((st) => ({ ...st, style: r.value })); if (r.value === "night" && !app.pro.pro) toast("The night look is part of Pro. Preview it freely; free exports use the old atlas look.", { action: "See Pro", onAction: openPro, ms: 8000 }); });
@@ -33,9 +41,10 @@ export function bindStory() {
   });
   on($("g-text"), "click", () => { $("d-text-box").value = storyToText(story()); text($("d-text-err"), ""); $("d-text").showModal(); });
   on($("d-text-go"), "click", () => {
-    const st = parseText($("d-text-box").value, { title: story().title, lang: story().lang, aspect: story().aspect, isRegion: (n) => !!app.world.region(n) });
+    const st = parseText($("d-text-box").value, { title: isOwnTitle(story()) ? story().title : "", lang: story().lang, aspect: story().aspect, isRegion: (n) => !!app.world.region(n) });
     if (!$("d-text-box").value.trim()) return text($("d-text-err"), "Type at least one line.");
-    edit((cur) => ({ ...cur, scenes: st.scenes }));
+    edit((cur) => ({ ...cur, title: st.title, credit: isSampleCredit(cur.credit) ? "" : cur.credit, scenes: st.scenes }));
+    fillStory();
     $("d-text").close();
     tab("scenes"); select(0);
     toast(`${st.scenes.length} scenes made.`, { action: "Undo", onAction: undo });
@@ -120,8 +129,10 @@ export function bindDialogs() {
     if (!v.trim()) { text($("d-type-err"), "Type at least one line, like: India: In 1930 the British taxed salt."); $("d-type").focus(); return; }
     newProject(parseText(v, { isRegion: (n) => !!app.world.region(n) }));
     $("d-start").close(); $("d-type").value = ""; tab("scenes");
+    placesSettled().then(() => {
     const bad = app.compiled.issues.length;
     toast(bad ? `${story().scenes.length} scenes made. ${bad} place name${bad === 1 ? "" : "s"} to check.` : `${story().scenes.length} scenes made.`);
+    });
   });
   on($("ms-first-new"), "click", () => { show($("ms-first"), false); openStart(); });
   on($("ms-first-x"), "click", () => { show($("ms-first"), false); $("f-view").focus(); });

@@ -49,9 +49,9 @@ button.chip{min-height:44px;cursor:pointer;color:var(--fg)}
 .ib.play[aria-pressed=true] .i-pause{display:block}
 .ib[aria-pressed=false]#ms-loop{opacity:.6}
 .issues{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
-.issues li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:var(--r-s);font-size:14px;background:color-mix(in srgb,var(--warn,#a06400) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--warn,#a06400) 35%,var(--rule))}
+.issues li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:var(--r-s);font-size:14px;background:color-mix(in srgb,var(--warn,#a06400) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--warn,#a06400) 35%,var(--rule))}
 .issues li.bad{background:color-mix(in srgb,var(--bad) 8%,var(--panel));border-color:color-mix(in srgb,var(--bad) 35%,var(--rule))}
-.issues button{flex:none}
+.issues li>span{flex:1 1 200px;min-width:0}.issues button{flex:none}
 
 /* Editor */
 .pane-edit{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow);padding:6px 16px 16px}

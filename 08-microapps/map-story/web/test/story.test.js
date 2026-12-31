@@ -71,6 +71,25 @@ test("compile reports unknown places with a suggestion and keeps going", () => {
   assert.equal(c.scenes[0].pins.length, 0);
 });
 
+test("found places: used by the map, kept with the story while it names them, and turned into points for the skill", () => {
+  const hampi = { n: "Hampi", x: 76.461, y: 15.3358, note: "Karnataka, India" };
+  const s = clean({ places: { hampi, nowhere: { n: "x", x: 1, y: 1 }, bad: { x: 999, y: 0 } }, scenes: [{ duration: 3, view: { fit: ["Hyderabad", "Hampi"] }, pins: [{ place: "Hampi" }], routes: [{ from: "Hyderabad", to: "Hampi" }] }] });
+  assert.deepEqual(Object.keys(s.places), ["hampi"]);
+  const c = compile(s, world());
+  assert.deepEqual(c.issues, []);
+  assert.deepEqual(c.scenes[0].pins[0].pt, [76.461, 15.3358]);
+  const k = toSkill(s).scenes[0];
+  assert.deepEqual([k.pins[0].place, k.pins[0].label, k.routes[0].to, k.view.fit[1]], [[76.461, 15.3358], "Hampi", [76.461, 15.3358], [76.461, 15.3358]]);
+  assert.deepEqual(clean(JSON.parse(JSON.stringify(s))), s);
+  assert.equal(compile(clean({ scenes: [{ duration: 3, view: "Hampi" }] }), world()).issues.length, 1, "another story doesn't inherit it");
+});
+
+test("one line for a missing name, whatever the scene uses it for", () => {
+  const c = compile(parseText("Hyderabad -> Hampi: a\nHampi -> Gokarna: b"), world());
+  assert.deepEqual(c.issues.map((x) => [x.name, x.scenes]), [["Hampi", [0, 1]], ["Gokarna", [1]]]);
+  assert.ok(c.issues.every((x) => !/[{}[\]]/.test(x.msg)));
+});
+
 test("sceneAt walks the timeline and clamps at both ends", () => {
   const c = compile(clean({ scenes: [{ duration: 2 }, { duration: 3 }] }), world());
   assert.equal(sceneAt(c, -1).s.index, 0);

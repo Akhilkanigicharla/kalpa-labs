@@ -19,7 +19,8 @@ export function credits(story) {
     if (s.choropleth && s.choropleth.year) years.add(s.choropleth.year);
   }
   const data = live ? `${DATA_CREDIT}${years.size ? ", " + [...years].sort().join(", ") : ""}` : "";
-  return [story.credit, data].filter(Boolean).join(" · ");
+  const found = Object.keys(story.places || {}).length ? "Places: © OpenStreetMap contributors" : "";
+  return [story.credit, data, found].filter(Boolean).join(" · ");
 }
 
 export function createRenderer({ world, makePath, makeCanvas }) {

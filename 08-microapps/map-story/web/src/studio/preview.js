@@ -1,7 +1,7 @@
-// Preview and timeline: canvas size, drawing, playback, scene list with reorder, issues list, tabs, undo and redo.
+// Preview and timeline: canvas size, drawing, playback, scene list with reorder, tabs, undo and redo.
 
 import { insertScene, moveScene } from "../state/history.js";
-import { newId, warnings } from "../story/schema.js";
+import { newId } from "../story/schema.js";
 import { $, clear, clock, clone, on, show, text, toast } from "../ui/dom.js";
 import { sceneLabel, splitView } from "../ui/view-spec.js";
 import { app, canvas, edit, scene, story } from "./ctx.js";
@@ -67,7 +67,7 @@ export function select(i, { seek = true, focus = false } = {}) {
 export let dragFrom = -1;
 export function renderTimeline() {
   const ol = $("ms-timeline"), had = ol.contains(document.activeElement) ? document.activeElement.className : "";
-  const bad = new Set(app.compiled.issues.map((x) => x.scene));
+  const bad = new Set(app.compiled.issues.flatMap((x) => x.scenes));
   clear(ol);
   story().scenes.forEach((s, i) => {
     const li = clone("t-scene"), pick = li.querySelector(".tl-pick");
@@ -125,27 +125,6 @@ export function addScene() {
   $("f-view").focus();
   $("f-view").select();
 }
-
-export function renderIssues() {
-  const ul = clear($("ms-issues"));
-  const all = [...app.compiled.issues.map((x) => ({ ...x, bad: true })), ...warnings(story())];
-  for (const it of all.slice(0, 8)) {
-    const li = document.createElement("li");
-    if (it.bad) li.className = "bad";
-    const span = document.createElement("span");
-    span.textContent = (it.scene >= 0 ? `Scene ${it.scene + 1}: ` : "") + it.msg;
-    li.appendChild(span);
-    if (it.scene >= 0) {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "btn"; b.textContent = "Fix";
-      b.setAttribute("aria-label", `Go to scene ${it.scene + 1}`);
-      on(b, "click", () => { tab("scenes"); select(it.scene); const f = { view: "f-view", highlight: "f-hl-new", pins: "s-pins", routes: "s-routes", subtitle: "f-sub", duration: "f-dur" }[it.field]; const el = f && $(f); if (el) { if (el.tagName === "DETAILS") { el.open = true; el.querySelector("input,button").focus(); } else el.focus(); } });
-      li.appendChild(b);
-    }
-    ul.appendChild(li);
-  }
-}
-
 
 // ---------- tabs, undo ----------
 export function tab(which) {

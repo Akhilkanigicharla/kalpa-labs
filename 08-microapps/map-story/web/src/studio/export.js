@@ -9,6 +9,7 @@ import { ArrayBufferTarget, Muxer } from "mp4-muxer";
 import { app, edit, story } from "./ctx.js";
 import { play } from "./preview.js";
 import { openPro } from "./pro.js";
+import { placesSettled } from "./places.js";
 import { pay } from "./pay.js";
 import { fillStory } from "./story-ui.js";
 
@@ -18,6 +19,7 @@ export async function openExport(want) {
   if (!app.compiled) return;
   play(false);
   app.autosave.flush();
+  $("x-name").value = story().title;
   const box = clear($("x-q"));
   const opts = qualityOptions(app.pro.pro);
   if (opts.some((o) => o.id === want)) wanted = want;
@@ -38,11 +40,13 @@ export async function openExport(want) {
   }
   const night = story().style === "night" && !app.pro.pro;
   show($("x-night"), night);
+  xs("pick");
+  $("d-export").showModal();
+  $("x-go").disabled = true;
+  await placesSettled(4000);
   const iss = app.compiled.issues.length;
   text($("x-issues"), iss ? `${iss} place name${iss === 1 ? "" : "s"} can't be found and will be left out. Check the list under the preview.` : "");
   show($("x-issues"), !!iss);
-  xs("pick");
-  $("d-export").showModal();
   await planNow();
 }
 const needsPro = (p) => !!p && p.kind !== "none" && p.quality !== "720p" && !app.pro.pro;
@@ -123,6 +127,7 @@ export function finishExport(blob, plan, st, compiled) {
 export function bindExport() {
   on($("ms-export-open"), "click", () => openExport());
   on($("x-go"), "click", runExport);
+  on($("x-name"), "input", (e) => { edit((st) => ({ ...st, title: e.target.value, named: !!e.target.value.trim() }), "title"); fillStory(); });
   on($("x-cancel"), "click", () => app.exporting && app.exporting.abort());
   on($("x-retry"), "click", () => { xs("pick"); planNow(); });
   on($("x-lower"), "click", () => { wanted = "720p"; for (const r of document.querySelectorAll("input[name=quality]")) r.checked = r.value === "720p"; xs("pick"); planNow(); });

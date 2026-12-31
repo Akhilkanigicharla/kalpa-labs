@@ -1,6 +1,8 @@
 // The bundled map (Natural Earth, public domain, India point-of-view borders; built by tools/build.mjs from the skill's
 // world.json) and name lookups. Same matching rules as the skill's geo.py so one story JSON works in both.
 
+import { keyOf } from "../story/names.js";
+
 const WORLD_BOX = [-170, -58, 190, 78];
 
 export function norm(s) {
@@ -27,6 +29,7 @@ export class World {
     this.states = data.states;
     this.lakes = data.lakes || [];
     this.places = data.places || [];
+    this.extra = {}; // places found for the open story: key -> {n, x, y}, set by compile()
     this.regions = new Map();
     this.labels = new Map(); // norm key -> display name, for suggestions
     for (const c of this.countries) {
@@ -76,6 +79,8 @@ export class World {
       return Number.isFinite(lon) && Number.isFinite(lat) && Math.abs(lon) <= 180 && Math.abs(lat) <= 90 ? [lon, lat] : null;
     }
     if (spec && typeof spec === "object") return this.place(spec.lonlat || spec.name);
+    const found = Object.hasOwn(this.extra, keyOf(spec)) ? this.extra[keyOf(spec)] : null;
+    if (found) return [found.x, found.y];
     const p = this.placeIdx.get(norm(spec));
     if (p) return [p.x, p.y];
     const r = this.region(spec);
@@ -105,10 +110,15 @@ export class World {
       }
       return null;
     }
-    const r = this.region(spec);
+    const r = Object.hasOwn(this.extra, keyOf(spec)) ? null : this.region(spec); // a place the buyer chose wins over a region
     if (r) return r.bbox[2] - r.bbox[0] > 300 ? this.datelineBox(r) : [...r.bbox];
     const c = this.place(spec);
     return c ? [c[0] - 4, c[1] - 3, c[0] + 4, c[1] + 3] : null;
+  }
+
+  // Does the map know this name, as a place or a region?
+  knows(name) {
+    return !!(this.place(name) || this.region(name));
   }
 
   // Countries that cross the date line (Russia, USA, Fiji): box of longitudes taken 0..360.

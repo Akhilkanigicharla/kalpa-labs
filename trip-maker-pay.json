@@ -1,11 +1,11 @@
 {
  "id": "trip-maker-pay",
- "title": "Map Story: pay inside the studio",
+ "title": "Map Story: pay inside the maker",
  "next": [
-  "Finish the shared pay sheet on branch map-story/trip-maker (functions _apps/claim, resume, sheet, move; site /pay/*), test it, refilm the demo's paying part"
+  "Finish the 12 reviewer fixes (server and browser parts written, tests to extend), split export-ui.js, then refilm the paying part"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T11:24:15+00:00",
+ "touched": "2026-12-31T11:56:56+00:00",
  "at": "2026-12-31T11:24:15+00:00"
 }

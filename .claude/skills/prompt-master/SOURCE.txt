@@ -1,0 +1,4 @@
+Source: https://github.com/nidhinjs/prompt-master
+Commit: b9f82f6 (read 24 Dec 2026)
+Copied unmodified: SKILL.md, references/, LICENSE. README left out.
+Licence: MIT, (c) 2026 Nidhin Joseph Nelson

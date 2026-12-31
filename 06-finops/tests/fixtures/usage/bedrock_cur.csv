@@ -1,0 +1,5 @@
+bill_payer_account_id,line_item_usage_account_id,line_item_line_item_type,line_item_usage_start_date,line_item_usage_end_date,line_item_product_code,line_item_usage_type,line_item_operation,line_item_usage_amount,pricing_unit,line_item_unblended_rate,line_item_unblended_cost,line_item_currency_code,resource_tags
+111122223333,111122223333,Usage,2026-10-12T00:00:00Z,2026-10-13T00:00:00Z,AmazonBedrock,USE1-Claude3.5Sonnet-input-tokens,InvokeModel,1500,1K tokens,0.003,4.5,USD,"{""user_feature"":""search"",""user_customer"":""acme""}"
+111122223333,111122223333,Usage,2026-10-12T00:00:00Z,2026-10-13T00:00:00Z,AmazonBedrock,USE1-Claude3.5Sonnet-output-tokens,InvokeModel,200,1K tokens,0.015,3.0,USD,"{""user_feature"":""search"",""user_customer"":""acme""}"
+111122223333,111122223333,Usage,2026-10-13T00:00:00Z,2026-10-14T00:00:00Z,AmazonBedrock,USW2-MetaLlama3-1-70B-input-tokens,InvokeModel,800,1K tokens,0.00072,0.576,USD,{}
+111122223333,111122223333,Usage,2026-10-13T00:00:00Z,2026-10-14T00:00:00Z,AmazonS3,USE1-TimedStorage-ByteHrs,StandardStorage,100,GB-Mo,0.023,2.3,USD,{}

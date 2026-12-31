@@ -41,7 +41,7 @@ TAPS = """async () => {
   }
   window.scrollTo(0, 0); return bad;
 }"""
-HERO = {"light": "#1d3a25", "dark": "#17301f"}
+HERO = {"light": "#1d3a25", "dark": "#1d3a25"}  # light only since 23 Dec 2026 (Akhil: no black theme): a dark-mode phone gets the light tokens
 SHOTS = [("landing", "landing.html", None), ("xray", "xray.html", None)] + [
     (f"dashboard-{t}", "dashboard.html", t) for t in ("overview", "customers", "savings", "evidence")]
 

@@ -29,9 +29,9 @@ class Routing(unittest.TestCase):
                 if m[0] == R.OR:
                     self.assertTrue(m[2].endswith(":free"), m[2])  # OpenRouter only on free ids
         self.assertNotIn(R.GQ, {m[0] for m in R.ROUTES["long"]})  # Groq free 8k tokens/min can't take long context
-        # A530 bake-off: Gemma 4 31B (Google, free) writes first where it scored best; OpenRouter's Nemotron stays second for code
+        # A530 bake-off: Gemma 4 31B (Google, free) writes first where it scored best; Groq Qwen3.8 follows (Nemotron 404 fallback last)
         self.assertEqual(R.ROUTES["code"][0][2], "gemma-4-31b-it")
-        self.assertEqual(R.ROUTES["code"][1][0], R.OR)
+        self.assertEqual(R.ROUTES["code"][1][0], R.GQ)
 
     def test_judge_from_another_family(self):
         self.assertEqual(R.family("openai/gpt-oss-120b"), "openai")
@@ -51,7 +51,7 @@ class Routing(unittest.TestCase):
             return {"choices": [{"message": {"content": "ok"}}]}
         env = {"OPENROUTER_API_KEY": "o", "GROQ_API_KEY": "g"}
         self.assertEqual(R.call(R.ROUTES["copy"], [], env, post)[1], "openai/gpt-oss-120b")  # copy stops at 20
-        self.assertEqual(R.call(R.ROUTES["code"], [], env, post)[1], "nvidia/nemotron-3-ultra-550b-a55b:free")
+        self.assertEqual(R.call(R.ROUTES["code"], [], {"OPENROUTER_API_KEY": "o"}, post)[1], "nvidia/nemotron-3-ultra-550b-a55b:free")
         self.assertNotIn("google/gemma-4-31b-it:free", seen)
         R.USAGE.clear()
 
@@ -134,10 +134,13 @@ class CompanyFacts(unittest.TestCase):
     """12 Dec 2026: every agent and every judge reads the locked company facts; nothing priced may be called on sale."""
     def test_real_facts_file_has_the_decisions(self):
         f = R.company_facts()
-        for must in ("NOTHING", "₹999 per campaign", "₹4,999 per website", "$1.99 a week", "$12 lifetime", "₹299 / $9",
+        for must in ("NOTHING", "₹999 per campaign", "₹4,999 per website", "$4 a month", "$36 lifetime", "₹299 / $9",
                      "₹499 / $15", "20-minute call", "7 days", "₹99", "₹399", "$9.99", "all 6 kits"):
             self.assertIn(must, f)
-        self.assertLessEqual(len(f), 3000)  # fits the free models' small context next to the task files
+        raw = open(os.path.join(R.ROOT, R.FACTS_FILE), encoding="utf-8").read()
+        self.assertLessEqual(len(raw), 3300, "company-facts.md is over the 3300 cap; company_facts() would cut it silently. Trim the file.")  # read the RAW file, not the already-capped company_facts() output, so growth past the cap actually fails this test
+        self.assertIn("SEBI", f)  # the "Always" guardrails must survive the cap
+        self.assertLess(raw.find("## Always"), 400, "the Always guardrails must sit at the top of company-facts.md so the cap can never cut them off")
 
     def test_writer_and_judge_both_see_the_facts(self):
         root = tempfile.mkdtemp()

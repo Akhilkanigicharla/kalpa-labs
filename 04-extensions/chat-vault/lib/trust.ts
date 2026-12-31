@@ -22,6 +22,7 @@ const WORDS: Record<string, string> = {
   unlimitedStorage: "store a large vault without Chrome deleting it",
   sidePanel: "show the side panel",
   identity: "sign in to your own Google Drive for backups",
+  history: "list the AI chats you have opened in this browser (titles and links only)",
 };
 /** Plain words for a permission or site pattern. */
 export function explain(p: string): string {

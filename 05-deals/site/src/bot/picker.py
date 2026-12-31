@@ -10,7 +10,7 @@ prices (boat-lifestyle.com/pages/terms-of-use 6.2(b), 10.3). So an offer post st
 date, and says plainly that we did not check item prices.
 
 Rules kept here:
-  * only stores whose Cuelinks access is open/approved (Amazon turns on by itself once approved);
+  * only stores whose Cuelinks access is open/approved (Amazon goes direct since 23 Dec 2026: amazon_direct.py);
   * only Cuelinks tracking links that redirect to that store's own domain (checked hop by hop, no page is read);
   * no titles with a rupee price (a price needs an 'as of' time we can't give), no urgency words, no luxury
     offers starting above max_price, nothing ending today;
@@ -260,8 +260,8 @@ def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, h
     picked = []
     for name, s in cfg["stores"].items():
         domain = s["domain"]
-        if not affiliate.STORES.get(domain, {}).get("telegram") or not affiliate.STORES[domain].get("shorten", True):
-            out(f"PICKER {name}: skipped (Telegram or short tracking links not allowed for this store)")
+        if s.get("direct") or not affiliate.STORES.get(domain, {}).get("telegram") or not affiliate.STORES[domain].get("shorten", True):
+            out(f"PICKER {name}: skipped (not through Cuelinks: direct, or Telegram/short links not allowed)")
             continue
         status = offers.access(int(s["campaign_id"]), key, get)
         if status not in ("open", "approved"):

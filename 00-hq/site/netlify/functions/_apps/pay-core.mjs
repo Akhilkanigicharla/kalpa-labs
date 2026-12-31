@@ -19,8 +19,8 @@
 import { createHmac, timingSafeEqual, randomBytes } from "node:crypto";
 import CATALOG from "./catalog.json" with { type: "json" };
 export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
-import { PID, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
-import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED } from "./paypal.mjs";
+import { PID, paidInFull, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
+import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED, NOT_TAKEN } from "./paypal.mjs";
 import { dodoKeys, dodoProduct, viaDodoCountry, createDodoCheckout, getDodoPayment, dodoState, toPid, fromPid, DODO_PAY_ID } from "./dodo.mjs";
 
 const API = "https://api.razorpay.com/v1";
@@ -39,7 +39,7 @@ export function price(p) {
   const v = p.amount / 100;
   return p.currency === "INR" ? `₹${Number.isInteger(v) ? v : v.toFixed(2)}` : p.currency === "USD" ? `$${v.toFixed(2)}` : `${v.toFixed(2)} ${p.currency}`;
 }
-
+export const offLine = (p) => (!p.on_sale && p.paused) || p.off || "This is not on sale yet."; // paused: app not on the site yet (24 Dec 2026)
 export function keys(env) {
   const id = (env.RAZORPAY_KEY_ID || "").trim(), secret = (env.RAZORPAY_KEY_SECRET || "").trim();
   return /^rzp_(test|live)_[A-Za-z0-9]+$/.test(id) && secret ? { id, secret, mode: id.startsWith("rzp_live_") ? "live" : "test" } : null;
@@ -83,9 +83,7 @@ export function unlockSig(u, key) {
 }
 
 // Catalog item that gives this unlock (several offers can unlock the same thing, e.g. photo-in and photo-intl).
-function byUnlock(unlocks) {
-  return Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
-}
+const byUnlock = (unlocks) => Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
 
 // One JSON line per checkout event, for the Netlify function log: no email, phone or card, only what links a payment to an unlock.
 export function log(evt, f = {}) {
@@ -127,7 +125,7 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   const b = await readJson(req);
   const id = b && String(b.item || ""), p = b && product(id);
   if (!p) return json(400, { error: "Unknown item." });
-  if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
+  if (!p.on_sale) return json(409, { error: offLine(p) });
   if (p.kind === "stand") return json(400, { error: "Order the printed stand on its own page: /apps/stand/" });
   if (viaPaypal(p)) return json(400, { error: "This offer is paid with PayPal." });
   const k = keys(env);
@@ -174,7 +172,7 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
   if (!same(signature(oid, pid, k.secret), sig)) return json(400, { error: `We could not confirm this payment. If money left your account, write to ${SUPPORT} with your payment ID.` });
   const [o, p] = await Promise.all([rzp(`/orders/${oid}`, k, { fetchImpl }), rzp(`/payments/${pid}`, k, { fetchImpl })]);
   const id = o.ok ? String((o.j.notes && o.j.notes.item) || "") : "", item = id && product(id);
-  if (!item || !item.unlocks || !p.ok || p.j.order_id !== oid || p.j.amount !== item.amount || o.j.amount !== item.amount || p.j.currency !== item.currency) {
+  if (!item || !item.unlocks || !p.ok || p.j.order_id !== oid || !paidInFull(p.j, o.j, item)) {
     console.error("razorpay verify mismatch", o.status, p.status);
     log("verify_mismatch", { item: id, pid, status: 502 });
     return json(502, { error: `Your payment reached Razorpay but we could not check it just now. Write to ${SUPPORT} with your payment ID: ${pid}.` });
@@ -191,7 +189,7 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
       error: `This payment's ${item.days} days ended on ${day(r.exp)}. Questions? Write to ${SUPPORT} with your payment ID: ${pid}.` });
   }
   // Written down before the buyer's unlock goes back; the alert to Akhil waits at most 1.5 s and never blocks the sale.
-  await recordSale({ pid, item: id, provider: "razorpay", amount: item.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
+  await recordSale({ pid, item: id, provider: "razorpay", amount: p.j.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
   log("unlock_issued", { item: id, pid, status: 200 });
   return json(200, paidBody(item, pid, r.unlock, "Payment complete"));
 }
@@ -279,7 +277,7 @@ export async function restoreUnlock(req, { env = process.env, fetchImpl = fetch,
     log("restore_failed", { pid, status: p.status || o.status });
     return json(502, { error: `We could not reach Razorpay just now. Please try again in a minute, or write to ${SUPPORT} with your payment ID.` });
   }
-  if (!item || item.unlocks !== want || p.j.amount !== item.amount || o.j.amount !== item.amount || p.j.currency !== item.currency) {
+  if (!item || item.unlocks !== want || !paidInFull(p.j, o.j, item)) {
     log("restore_mismatch", { item: id, pid, status: 409 });
     return json(409, { error: `That payment was not for this app. Questions? Write to ${SUPPORT} with your payment ID.` });
   }
@@ -292,7 +290,7 @@ export async function restoreUnlock(req, { env = process.env, fetchImpl = fetch,
   }
   const r = issue(item, pid, p.j, now, uk);
   if (r.expired) return json(410, { paid: false, payment_id: pid, error: `This payment's ${item.days} days ended on ${day(r.exp)}.` });
-  await recordSale({ pid, item: id, provider: "razorpay", amount: item.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
+  await recordSale({ pid, item: id, provider: "razorpay", amount: p.j.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
   log("unlock_restored", { item: id, pid, status: 200 });
   return json(200, paidBody(item, pid, r.unlock, "Restored"));
 }
@@ -309,7 +307,7 @@ export async function createPaypal(req, { env = process.env, fetchImpl = fetch, 
   const b = await readJson(req);
   const id = b && String(b.item || ""), p = b && product(id);
   if (!p) return json(400, { error: "Unknown item." });
-  if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
+  if (!p.on_sale) return json(409, { error: offLine(p) });
   if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
   // EU, EEA and UK: their VAT is due from the first sale, which only Dodo (seller of record) handles for us.
   if (viaDodoCountry(country)) return json(409, { error: "From the EU, EEA or UK, please pay on this page with Dodo Payments. Reload the page to see it." });
@@ -343,6 +341,7 @@ export async function capturePaypal(req, { env = process.env, fetchImpl = fetch,
   }
   const id = r.custom_id, item = product(id), c = r.capture;
   if (!item || !viaPaypal(item)) return json(409, { error: `That PayPal payment was not for a Kalpa app. Questions? Write to ${SUPPORT}.` });
+  if (!c && r.order_status !== "COMPLETED") return json(409, { error: NOT_TAKEN });
   if (!c || c.status === "PENDING") {
     log("paypal_pending", { item: id, pid: oid, status: c ? c.status : r.order_status });
     return json(202, { paid: false, status: "pending", payment_id: oid,
@@ -388,7 +387,7 @@ export async function createDodo(req, { env = process.env, fetchImpl = fetch, ip
   const b = await readJson(req);
   const id = b && String(b.item || ""), p = b && product(id);
   if (!p) return json(400, { error: "Unknown item." });
-  if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
+  if (!p.on_sale) return json(409, { error: offLine(p) });
   if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
   const k = dodoKeys(env), prod = dodoProduct(env, id);
   if (!k || !prod || !unlockKey(env)) return json(503, { error: "Paying from the EU, EEA or UK opens soon. Nothing was charged." });
@@ -460,12 +459,12 @@ export const ICON = {
   mail: svg('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>'),
   truck: svg('<path d="M3.5 6.5h10v10h-10z"/><path d="M13.5 10h4l3 3.5v3h-7"/><circle cx="7.5" cy="17.5" r="1.75"/><circle cx="17" cy="17.5" r="1.75"/>'),
 };
-const TOKENS_LIGHT = "--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--bad:#B13A2D;--hero:#1D3A25;--hero-fg:#F4EEDC";
+const TOKENS_LIGHT = "--bg:#FAFAF8;--panel:#FFFFFF;--fg:#1E2A1F;--muted:#5A6152;--rule:#E5E5E1;--soft:#F1F1EE;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--bad:#B13A2D;--hero:#1D3A25;--hero-fg:#F4EEDC";
 const TOKENS_DARK = "--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--hero:#17301F;--hero-fg:#F4EEDC";
 // Inline tokens come first and /apps/tokens.css (the same values) after, so either one alone gives the designed page.
 export const CHECKOUT_TOKENS = `<style>
 :root{${TOKENS_LIGHT};--f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--r-s:8px;--r-m:12px;--r-l:18px;--shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent);color-scheme:light}
-@media (prefers-color-scheme: dark){:root{${TOKENS_DARK};color-scheme:dark}}
+@media (prefers-color-scheme: dark) and (max-width: 0px){:root{${TOKENS_DARK};color-scheme:dark}}
 </style>
 <link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>`;
 export const CHECKOUT_CSS = `@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
@@ -536,16 +535,16 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title>${CHECKOUT_TOKENS}<style>${CHECKOUT_CSS}</style></head><body><main><h1>Not found</h1><p class="what">This checkout page does not exist.</p><a class="btn primary" href="/">Kalpa Labs home</a></main></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
-  // dd: a buyer in the EU, EEA or UK (Netlify geolocation) buying a non-rupee offer pays through Dodo, never PayPal.
-  const dd = viaDodo(p, country), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
-  const anyLive = ready(env) || paypalReady(env) || !!dodoKeys(env);
-  const why = !p.on_sale ? `<p id="off"><b>${esc(p.off)}</b></p>`
+  // dd: EU/EEA/UK always use Dodo; other international buyers also use Dodo when PayPal is unset.
+  const dd = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id)), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
+  const gone = !p.on_sale && !!p.paused, anyLive = (ready(env) || paypalReady(env) || !!dodoKeys(env)) && !gone, back = gone ? "/" : p.app;
+  const why = !p.on_sale ? `<p id="off"><b>${esc(offLine(p))}</b></p>`
     : dd ? `<p id="off"><b>Paying from the EU, EEA or UK opens soon.</b> Nothing is charged until then.</p>`
     : pp && p.off ? `<p id="off"><b>${esc(p.off)}</b></p>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`;
   const via = dd ? "Dodo Payments" : pp ? "PayPal" : "Razorpay";
   // What you get: the catalog's own line plus facts the page already promises (length, one payment, restore by payment ID).
-  const ticks = [p.days ? `Works on this phone for ${p.days} days` : "Yours to keep, no end date", "One payment, no subscription",
-    "Bring it back on another phone with your payment ID"].map((t) => `<li>${ICON.check}<span>${t}</span></li>`).join("");
+  const ticks = [p.days ? `Works on this ${p.device || "phone"} for ${p.days} days` : "Yours to keep, no end date", "One payment, no subscription",
+    `Bring it back on another ${p.device || "phone"} with your payment ID`].map((t) => `<li>${ICON.check}<span>${t}</span></li>`).join("");
   // Kalpa design system: tokens (staged at /apps/tokens.css by stage_apps.sh, and inline above), the site's own fonts, tap feedback.
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Pay for ${esc(p.name)} · Kalpa Labs</title>
@@ -554,7 +553,7 @@ ${CHECKOUT_TOKENS}
 <style>
 ${CHECKOUT_CSS}
 </style></head><body>
-<header class="top"><div class="top-in"><a class="back" id="back" href="${esc(p.app)}">${ICON.back}${esc(p.app_name)}</a>${on ? `<span class="sec">${ICON.lock}Secure checkout</span>` : ""}</div></header>
+<header class="top"><div class="top-in"><a class="back" id="back" href="${esc(back)}">${ICON.back}${esc(gone ? "Kalpa Labs home" : p.app_name)}</a>${on ? `<span class="sec">${ICON.lock}Secure checkout</span>` : ""}</div></header>
 <main>
 <div id="buy">
 <section class="card sum" aria-labelledby="itemH">${p.name.includes(p.app_name) ? "" : `<p class="for">${esc(p.app_name)}</p>`}<h1 id="itemH">${esc(p.name)}</h1>
@@ -567,7 +566,7 @@ ${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="wa
 <button id="pay" class="btn primary" type="button" disabled>Pay ${cost} with ${via}</button>
 <p class="why">Tick ${dd ? "both boxes" : "the box"} above to pay.</p>
 <p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${dd ? "Dodo Payments sells this to buyers in the EU, EEA and UK for us and handles the VAT; its page shows the final price, with any VAT, before you pay. We never see your card." : pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
-    : `<div class="notice">${ICON.clock}${why}</div><a class="btn" href="${esc(p.app)}">Back to ${esc(p.app_name)}</a>`}
+    : `<div class="notice">${ICON.clock}${why}</div><a class="btn" href="${esc(back)}">${gone ? "Kalpa Labs home" : `Back to ${esc(p.app_name)}`}</a>`}
 <p id="msg" role="status" aria-live="polite"></p></div>
 <section class="card done" id="done" hidden aria-labelledby="doneH">
 <span class="mark" aria-hidden="true">${ICON.check}</span><h2 id="doneH" tabindex="-1">Payment complete</h2>
@@ -576,7 +575,7 @@ ${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="wa
 <ul class="ticks"><li>${ICON.mail}<span>Receipt: ${via} emails it to you.</span></li>
 <li>${ICON.restore}<span>Your payment ID: <b id="donePid"></b>. Keep it: it brings the unlock back on another phone or browser.</span></li>
 <li>${ICON.check}<span>Added ${esc(p.app_name)} to your iPhone Home Screen? Open it there and use "Paid already? Restore" with this payment ID.</span></li></ul>
-<a class="btn primary" id="next" href="${esc(p.app)}">${esc(p.next || `Open ${p.app_name}`)}</a></section>
+<a class="btn primary" id="next" href="${esc(back)}">${esc(p.next || `Open ${p.app_name}`)}</a></section>
 ${anyLive ? `<details class="restore" id="rs"><summary>${ICON.restore}Paid already? Restore it here${ICON.down}</summary>
 <p>For a new phone, another browser, cleared data, or a page that closed after paying.</p>
 <label for="rpid">Payment ID (starts with pay_ in the Razorpay email, or pp_ or dd_, shown after a PayPal or Dodo payment)</label>
@@ -593,9 +592,9 @@ function say(el,t,cls){el.className=cls||"";el.textContent=t}
 function wait(el){el.className="";var k=document.createElement("span");k.className="skel";k.setAttribute("aria-hidden","true");var w=document.createElement("span");w.className="mute";w.textContent=" Working…";el.replaceChildren(k,w)}
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function fmt(ms){try{return new Date(ms).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch(e){return new Date(ms).toISOString().slice(0,10)}}
-function success(v,fresh){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}
+function success(v,fresh){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}${p.extension ? `try{chrome.runtime.sendMessage(${JSON.stringify(p.extension)},{type:"app-unlock",unlock:v.unlock},function(){void chrome.runtime.lastError})}catch(e){}` : ""}
  document.getElementById("buy").hidden=true;var rs=document.getElementById("rs");if(rs)rs.hidden=true;document.getElementById("back").hidden=true;
- document.getElementById("doneWhat").textContent=v.unlock.exp?"Unlocked in this browser until "+fmt(v.unlock.exp)+".":"Unlocked in this browser.";
+ document.getElementById("doneWhat").textContent=(v.unlock.exp?${JSON.stringify("Unlocked " + (p.where || "in this browser") + " until ")}+fmt(v.unlock.exp)+".":${JSON.stringify("Unlocked " + (p.where || "in this browser") + ".")})+${JSON.stringify(p.done_note ? " " + p.done_note : "")};
  document.getElementById("donePid").textContent=v.payment_id;var d=document.getElementById("done");d.hidden=false;document.getElementById("doneH").focus();
  var M=window.KlMotion;if(fresh&&M){M.count(document.getElementById("doneAmt"),${p.amount / 100},{prefix:${JSON.stringify(p.currency === "INR" ? "₹" : p.currency === "USD" ? "$" : "")},suffix:${JSON.stringify(p.currency === "INR" || p.currency === "USD" ? "" : " " + p.currency)},decimals:${p.currency === "INR" && p.amount % 100 === 0 ? 0 : 2}});M.confetti(d.querySelector(".mark")||d)}}
 ${on && pp ? `age.addEventListener("change",function(){pay.disabled=!age.checked||busy});

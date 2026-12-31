@@ -1,0 +1,30 @@
+{
+ "lines": [
+  {
+   "start": 0,
+   "end": 3,
+   "text": "Price up 20%, | then down 20%."
+  },
+  {
+   "start": 3,
+   "end": 8,
+   "text": "Back to the | same price? | Most of us | say yes."
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "100 becomes 120, | then 96."
+  },
+  {
+   "start": 12,
+   "end": 15,
+   "text": "That's 4% less, | not zero."
+  }
+ ],
+ "label": "AI-generated video",
+ "end_card": [
+  "+20% then -20% = -4%",
+  "Save it for your next mock"
+ ],
+ "end_seconds": 3
+}

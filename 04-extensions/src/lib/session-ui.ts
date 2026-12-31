@@ -20,6 +20,8 @@ export interface ListOpts {
   deleted: (row: Row) => void;
   /** extra buttons for the toolbar (the settings page adds "Edit tabs") */
   extra?: (row: Row) => HTMLButtonElement[];
+  /** v2.9: how many saved sessions to draw before "Show all {n} sessions" (the popup sets 12; unset draws all) */
+  limit?: number;
   /** how many tabs to draw before "Show all" */
   pageSize?: number;
   /** v0.5 usage insights (opt-in, see lib/telemetry.ts): which page the list is on, and the sender */
@@ -52,10 +54,12 @@ export function favicon(url: string, size = 16): HTMLElement {
   const host = hostOf(url);
   const tile = el("span", "fav fav-letter", (host[0] ?? "•").toUpperCase()); tile.setAttribute("aria-hidden", "true");
   if (import.meta.env.BROWSER === "firefox" || !restorable(url)) return tile;
-  const img = el("img", "fav"); img.alt = ""; img.width = size; img.height = size; img.decoding = "async"; img.loading = "lazy";
+  // v2.9: the letter shows until the icon arrives, so a slow or off-screen icon never leaves an empty box
+  const img = el("img", "fav fav-img"); img.alt = ""; img.width = size; img.height = size; img.decoding = "async";
   img.src = `${(browser.runtime.getURL as (p: string) => string)("/_favicon/")}?pageUrl=${encodeURIComponent(url)}&size=${size * 2}`;
-  img.onerror = () => img.replaceWith(tile);
-  return img;
+  img.onerror = () => img.remove();
+  tile.classList.add("fav-under"); tile.append(img);
+  return tile;
 }
 
 const KIND: Record<string, string> = { auto: "Auto", import: "Imported" };
@@ -64,6 +68,7 @@ const GROUP_COLOR: Record<string, string> = { grey: "#5f6368", blue: "#1a73e8", 
 /** Rows the person opened stay open when the list redraws (after Star, Rename, Undo…). */
 const openIds = new Set<string>();
 let showOlder = false;
+let allKept = false;
 
 /** v0.5.1: saved and imported sessions first; automatic snapshots folded under the newest one, so a day of 5-minute
  *  snapshots doesn't bury what the person saved on purpose. */
@@ -71,7 +76,13 @@ export function renderSessions(ul: HTMLElement, rows: Row[], o: ListOpts, empty 
   ul.replaceChildren(); ul.removeAttribute("aria-busy");
   if (!rows.length) { const li = el("li", "empty", empty); ul.append(li); return; }
   const kept = rows.filter((r) => r.kind !== "auto"), autos = rows.filter((r) => r.kind === "auto");
-  for (const r of kept) ul.append(sessionRow(r, o));
+  const cut = o.limit && !allKept && kept.length > o.limit ? o.limit : kept.length;
+  for (const r of kept.slice(0, cut)) ul.append(sessionRow(r, o));
+  if (cut < kept.length) {
+    const li = el("li", "more-row"); const b = button(`Show all ${kept.length} sessions`, "link more");
+    b.onclick = () => { allKept = true; renderSessions(ul, rows, o, empty); };
+    li.append(b); ul.append(li);
+  }
   if (!autos.length) return;
   const head = el("li", "group-label", autos.length === 1 ? "Automatic snapshot" : `Automatic snapshots · newest of ${n(autos.length)}`);
   ul.append(head, sessionRow(autos[0]!, o));
@@ -140,7 +151,10 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
   // v2.7: share the whole session as one link (WhatsApp, Telegram, email, QR…); each tab group also has its own Share
   const share = button("Share", "share-open", `Share ${r.name}`);
   share.onclick = () => { if (body.querySelector(".share-panel")) return; void openSharePanel({ name: r.name, groups: groupsOf(s) }, { send: o.send, track: o.track, anchor: bar, onClose: () => share.focus() }); };
-  const noteBtn = button(r.note || r.tags?.length ? "Edit note" : "Add note", "", `Note and tags: ${r.name}`);
+  // the spoken name is the visible text ("Edit note"), and the session name is read after it (axe label-content-name-mismatch)
+  const noteBtn = button(r.note || r.tags?.length ? "Edit note" : "Add note");
+  if (!name.id) name.id = `sess-name-${String(r.id).replace(/[^\w-]/g, "")}`;
+  noteBtn.setAttribute("aria-describedby", name.id);
   noteBtn.onclick = () => noteEditor(r, o, body, bar, status, noteBtn);
   const ren = button("Rename", "", `Rename ${r.name}`);
   ren.onclick = () => rename(r, o, name, status, ren);
@@ -164,8 +178,10 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
         if (t.groupKey && t.groupKey !== lastGroup) {
           const gr = w.groups.find((x) => x.key === t.groupKey);
           if (gr) {
-            const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; h.append(dot, gr.title ? el("span", "grp-title", gr.title) : document.createTextNode("Unnamed group"));
-            const sg = button("Share group", "link grp-share", `Share the group ${gr.title || "Unnamed group"}`);
+            const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; const gt = gr.title ? el("span", "grp-title", gr.title) : el("span", "", "Unnamed group"); h.append(dot, gt);
+            // spoken name = visible text ("Share group"), group name read after it (axe label-content-name-mismatch)
+            gt.id = `grp-${String(r.id)}-${wi}-${String(gr.key)}`.replace(/[^\w-]/g, "");
+            const sg = button("Share group", "link grp-share"); sg.setAttribute("aria-describedby", gt.id);
             const only = { wi, key: gr.key };
             sg.onclick = () => {
               if (h.nextElementSibling?.classList.contains("share-li")) return;

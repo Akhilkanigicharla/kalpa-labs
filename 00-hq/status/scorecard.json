@@ -1,0 +1,335 @@
+{
+ "days": [
+  {
+   "day": "2026-12-23",
+   "visits": {
+    "ok": false,
+    "why": "Netlify didn't answer (HTTPError)"
+   },
+   "installs": {
+    "ok": false,
+    "why": "store page shows no user count"
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  },
+  {
+   "day": "2026-12-24",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400"
+   },
+   "installs": {
+    "ok": false,
+    "why": "store page gave 702368 bytes without a user count"
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400"
+   },
+   "installs": {
+    "ok": true,
+    "users": 4
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 1,
+    "store": 0,
+    "sources": [
+     [
+      "direct",
+      1,
+      0
+     ]
+    ]
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  },
+  {
+   "day": "2026-12-26",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": true,
+    "users": 5
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 18,
+    "store": 0,
+    "sources": [
+     [
+      "google.com",
+      10,
+      0
+     ],
+     [
+      "direct",
+      7,
+      0
+     ],
+     [
+      "akhilkanigicharla.github.io",
+      1,
+      0
+     ]
+    ]
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  },
+  {
+   "day": "2026-12-27",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": true,
+    "users": 4
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 1,
+    "store": 0,
+    "sources": [
+     [
+      "direct",
+      1,
+      0
+     ]
+    ]
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  },
+  {
+   "day": "2026-12-28",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": true,
+    "users": 4
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 11,
+    "store": 0,
+    "sources": [
+     [
+      "direct",
+      11,
+      0
+     ]
+    ]
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  },
+  {
+   "day": "2026-12-29",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": true,
+    "users": 4
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 0,
+    "store": 0,
+    "sources": []
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  },
+  {
+   "day": "2026-12-30",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": false,
+    "why": "store page gave 701837 bytes without a user count"
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 2,
+    "store": 0,
+    "sources": [
+     [
+      "direct",
+      2,
+      0
+     ]
+    ]
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  },
+  {
+   "day": "2026-12-31",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": false,
+    "why": "store page gave 701782 bytes without a user count"
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 1,
+    "store": 0,
+    "sources": [
+     [
+      "direct",
+      1,
+      0
+     ]
+    ]
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  }
+ ]
+}

@@ -12,7 +12,9 @@ async function uploadHandle(file) {
   return up.h;
 }
 (async () => {
-  for (const [key, t] of Object.entries(templates)) {
+  // Each language variant (te / hi under the same name; Tenglish / Hinglish under their own name in "en") is its own template.
+  const all = Object.entries(templates).flatMap(([k, t]) => [[k, t], ...Object.entries(t.variants || {}).map(([l, v]) => [`${k}.${l}`, Object.assign({}, t, v, { variants: undefined })])]);
+  for (const [key, t] of all) {
     const example = t.params.map((p) => ({ name: "Priya", business: "Glow Studio", service: "Hair spa", date: "Tue, 13 Oct", slot: "4:00 PM", address: "Jubilee Hills", area: "Kollur", bhk: "3 BHK", plan: "Annual plan", review_link: "https://g.page/r/example", exam: "SSC CGL", question: "If 20% of x is 50, x = ? A) 100 B) 200 C) 250 D) 500", summary: "12 leads, ₹180 per lead" }[p] || "example"));
     const components = [{ type: "BODY", text: t.body, ...(example.length ? { example: { body_text: [example] } } : {}) }];
     if (t.card && process.env.META_APP_ID) {

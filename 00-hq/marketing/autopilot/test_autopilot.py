@@ -471,6 +471,14 @@ class Leads(Base):
         for pii in ("Ravi", "98480", "Kukatpally"):
             self.assertNotIn(pii, saved)
 
+    def test_sales_desk_taps_are_saved_for_the_desk_and_strangers_ignored(self):
+        for i, who in enumerate((int(BOSS), 42)):
+            self.fake.updates.append({"update_id": 10 + i, "callback_query": {"id": f"s{i}", "from": {"id": who},
+                                      "data": "sd:y:0123456789", "message": {"message_id": 5, "chat": {"id": who}}}})
+        ap.poll()
+        taps = json.loads(ap.STATE.read_text()).get("sales_taps", [])
+        self.assertEqual([(t["tap"], t["action"], t["lead"]) for t in taps], [("s0", "y", "0123456789")])
+
     def test_phone_rules(self):
         self.assertEqual(ap.phone_e164("+91 98480-12345"), "919848012345")
         self.assertIsNone(ap.phone_e164("12345"))
@@ -620,7 +628,7 @@ class Outbox(Base):
         self.pass_product("b4-tab-lifeboat")
         made = ap.plan(2, ask=lambda m: TIP)
         self.assertEqual(len(made), 1)
-        self.assertIn("https://kalpalabs.dpdns.org/x/", made[0]["text"])
+        self.assertIn(json.loads(ap.PRODUCTS.read_text())["products"]["b4-tab-lifeboat"]["link"], made[0]["text"])
         self.assertNotIn("LINK_HERE", made[0]["text"])
         self.assertEqual(made[0]["problems"], [], "the filled-in link passes the product-link lint")
 
@@ -710,7 +718,7 @@ LONG_TIP = ("Re-reading feels like work but fades fast.\n"
 
 
 class OneTapEverywhere(Base):
-    """A529: one approved post, each channel gets the text its limits allow, new free channels Mastodon and Discord."""
+    """A544: one approved post, each channel gets the text its limits allow, new free channels Mastodon and Discord."""
 
     def slot(self, chans):
         ap.save(ap.CALENDAR, {"slots": [{"id": "social-main", "days": "daily", "time": "12:30", "channels": chans,

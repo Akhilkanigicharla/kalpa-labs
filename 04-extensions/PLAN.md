@@ -121,6 +121,10 @@ Release a Firefox build (WXT builds it; listing on AMO is free) to roughly doubl
 
 ## 5. Build plan (each quest ≤ 60 min of CEO time)
 
+**v2.8 Pro rebuild (23 Dec 2026):** restore points (start, tab limit, daily for Pro) with a SHA-256 seal and test
+restore, locked backup file, Someday card, security guard test. Research and what was skipped (scroll restore,
+Workona importer): [research/tab-lifeboat-pro-research-2026-12-23.md](research/tab-lifeboat-pro-research-2026-12-23.md).
+
 Stack from a6, all ADOPT picks: `wxt@0.21.4` (vanilla TS), WXT `storage`, `playwright@1.64.0`, `chrome-webstore-upload-cli@4.0.2`, and Dodo licence endpoints. The SDK `dodopayments@2.54.2` is used server-side only, if ever. **Permissions:** `tabs`, `tabGroups`, `storage`, `unlimitedStorage`, `alarms`. Pro asks for `downloads` / `identity` as **optional permissions** only when the user turns on backups. Never request `<all_urls>`.
 
 ### Week 1
@@ -221,6 +225,7 @@ A({ id:"b4.money",    name:"Payout Reconciler", unit:"b4", team:"finance", missi
 
 ## 9. Sources
 
+- v2.8 Pro rebuild research (papers + audit, 23 Dec 2026): `04-extensions/research/tab-lifeboat-pro-research-2026-12-23.md`
 - Research a6: `04-extensions/research/a6-extensions.md` (WXT, Dodo licence keys, Playwright, chrome-webstore-upload-cli; Stripe/ExtensionPay blocked)
 - [Dodo Payments pricing](https://dodopayments.com/pricing) · [Dodo payout structure](https://docs.dodopayments.com/features/payouts/payout-structure) · [Dodo FAQ](https://docs.dodopayments.com/miscellaneous/faq) · [Dodo licence keys](https://docs.dodopayments.com/features/license-keys)
 - [OneTab reviews (CWS)](https://chromewebstore.google.com/detail/onetab/chphlpgkkbolifaimnlloiipkdnihall/reviews) · [OneTab on ExtScope](https://extscope.org/extension/chphlpgkkbolifaimnlloiipkdnihall) · [OneTab troubleshooting](https://www.one-tab.com/troubleshooting) · [OneTab help (encrypted sync)](https://www.one-tab.com/help) · [Chrome Help: recover OneTab data](https://support.google.com/chrome/thread/49020169)

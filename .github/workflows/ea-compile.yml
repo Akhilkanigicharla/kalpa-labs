@@ -3,7 +3,7 @@
 name: EA compile
 on:
   push:
-    branches: [main]
+    branches: [main, research/topdown-brain]
     paths:
       - "07-trading/ea/phase5/EA_XAUUSD/**"
       - ".github/workflows/ea-compile.yml"

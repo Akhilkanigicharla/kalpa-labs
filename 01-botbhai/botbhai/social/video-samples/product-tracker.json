@@ -1,0 +1,39 @@
+{
+ "_about": "Free study tracker. Facts: 03-kits/docs/tracker-release-2026-12-05.md (offline, revision after 1, 3, 7 and 21 days) and the live app page (free, no sign-up). The screen is the app's own test screenshot. Not public until Akhil's tap.",
+ "lang": "en",
+ "product": "Kalpa study tracker",
+ "hook": "What should I study today?",
+ "key": "today",
+ "screen": "03-kits/tracker-app/screens/today-light.png",
+ "crop_y": 0,
+ "targets": [
+  {
+   "x": 32,
+   "y": 144,
+   "w": 716,
+   "h": 176,
+   "label": "Counts the days for you"
+  },
+  {
+   "x": 54,
+   "y": 564,
+   "w": 672,
+   "h": 108,
+   "label": "25-minute study timer"
+  },
+  {
+   "x": 32,
+   "y": 912,
+   "w": 716,
+   "h": 234,
+   "label": "Today's topics, picked"
+  }
+ ],
+ "lines": [
+  "Free, with no sign-up",
+  "Works without internet",
+  "Revision on days 1, 3, 7, 21"
+ ],
+ "cta": "Start free today",
+ "url": "kalpalabs.dpdns.org/kits/app"
+}

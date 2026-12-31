@@ -328,7 +328,7 @@ const SND=(function(){
  function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
  size(); addEventListener('resize',size);
  let COLS=[]; function cols(){const cs=getComputedStyle(document.documentElement);COLS=['--tl1','--tl2','--tl3','--tl4','--tl5','--gold'].map(v=>cs.getPropertyValue(v).trim()||'#5E9E4C');}
- cols(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cols);
+ cols(); matchMedia('(prefers-color-scheme: dark) and (max-width: 0px)').addEventListener('change',cols);
  const small=W<700, KEEP=small?12:22; const L=[];
  function leaf(x,y,vx,vy,keep){L.push({x,y,vx,vy,r:Math.random()*6.28,vr:(Math.random()-.5)*4,f:Math.random()*6.28,fs:2+Math.random()*4,s:(small?.8:1)*(7+Math.random()*7),c:COLS[(Math.random()*(Math.random()<.12?6:5))|0],keep,ph:Math.random()*6.28});}
  // the opening gust: leaves sweep in from the left and the top

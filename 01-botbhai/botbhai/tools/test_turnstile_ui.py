@@ -29,7 +29,7 @@ with sync_playwright() as p:
         pg.route("https://challenges.cloudflare.com/**", lambda r: r.fulfill(status=200, content_type="text/javascript", body=FAKE_TS))
         pg.goto(url); pg.fill("#text", "Kavya"); pg.press("#text", "Enter")
         pg.wait_for_selector(".ts .fake-ts", timeout=8000)
-        assert f"({scheme})" in pg.inner_text(".fake-ts"), "widget theme follows the page"
+        assert "(light)" in pg.inner_text(".fake-ts"), "widget is light like the page (light only since 23 Dec 2026, Akhil: no black theme)"
         assert pg.evaluate("document.documentElement.scrollWidth <= 390"), "no sideways scroll with the check showing"
         pg.screenshot(path=str(shots / f"chat-turnstile-{scheme}-390.png"))
         pg.click(".fake-ts"); pg.wait_for_selector(".b.in >> text=Booked!", timeout=8000)

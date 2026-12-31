@@ -15,7 +15,7 @@ The repo is public, so its Actions artifacts can be downloaded by anyone with re
 ## Secrets Akhil adds (repo → Settings → Secrets and variables → Actions)
 1. `BOTBHAI_DB_URL`, `JOBCARD_DB_URL`: Supabase dashboard → Connect → **Session pooler** string (port 5432, user `postgres.<project-ref>`). Not the direct one: that is IPv6 unless you buy the IPv4 add-on, and GitHub's runners are IPv4 (Supabase docs, fetched 21 Nov 2026 + Supabase KB "IPv4 and IPv6 compatibility"). Not the transaction pooler (6543): the snapshot needs one session.
 2. `BACKUP_AGE_RECIPIENT` and `BACKUP_AGE_KEY`: a key pair made in a Codespace or Cloud Shell with `age-keygen` (public line `age1…` → recipient; the whole `AGE-SECRET-KEY-…` line → key). Keep a copy of the private key offline too: lose it and every backup is lost.
-Until these exist the workflow skips with a yellow warning (no red runs).
+Until these exist the workflow skips with a yellow warning (no red runs). No copy is saved while it skips, so `worlds-health` checks the saved copies themselves (last 30 hours, both databases) and lists "database backup: no copy saved" in the morning note until the first real one.
 
 ## Real restore into a new Supabase project (disaster day)
 1. Download the artifact, `age -d -i key.txt db-….tar.age | tar -x`.

@@ -1,0 +1,63 @@
+# A563 R&D advisory desk in SHADOW mode: every hour Sunday night to Friday, it reviews each trade the v1.9 demo bot took
+# (and counts the ones it skipped), gives take / size down / skip / quick-profit advice from what was known at entry,
+# and scores whether the advice would have helped. READ-ONLY on the server: it copies the EA's log lines and never
+# touches MT5 or the account. Nothing is sent to the bot. Output: a run artifact and the job summary (not committed).
+# Schedules run from the default branch once this file is merged; stops by itself after 31 Jan 2027.
+name: gold-advisor-shadow
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 * * * 1-5"
+    - cron: "40 22,23 * * 0"
+  push:
+    branches: [research/topdown-brain]
+    paths: ["07-trading/research/advisor.py", ".github/workflows/gold-advisor-shadow.yml"]
+permissions: { contents: read }
+concurrency: { group: gold-advisor-shadow, cancel-in-progress: true }
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Only 22 Dec 2026 to 31 Jan 2027
+        id: window
+        run: |
+          d=$(date -u +%Y%m%d)
+          if [ "$d" -ge 20261222 ] && [ "$d" -le 20270131 ]; then echo "run=1" >> "$GITHUB_OUTPUT"; else echo "outside the window, nothing to do"; fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.run == '1'
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.run == '1'
+        with: { python-version: "3.12" }
+      - name: Install
+        if: steps.window.outputs.run == '1'
+        run: pip install -q numpy==2.5.4 pandas==3.0.6 scikit-learn==1.9.1 lightgbm==4.7.0 yfinance==1.7.0
+      - name: Copy the EA log lines (read-only)
+        if: steps.window.outputs.run == '1'
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'F="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files"; sudo -n awk "/2026.12.10 23:51:21/{f=1} f" "$F/EA_XAUUSD_log.txt"' > /tmp/demo.log
+          rm -f ~/.ssh/k
+          wc -l /tmp/demo.log
+      - name: COMEX gold hours (2 years) and 5-minute bars (60 days) from Yahoo
+        if: steps.window.outputs.run == '1'
+        run: |
+          python - <<'PY'
+          import yfinance as yf
+          for per, iv, f in (("730d", "1h", "/tmp/gc_1h.csv"), ("60d", "5m", "/tmp/gc_5m.csv")):
+              g = yf.download("GC=F", period=per, interval=iv, progress=False, auto_adjust=False)
+              g.columns = [c[0] if isinstance(c, tuple) else c for c in g.columns]; g.to_csv(f); print(iv, len(g), g.index.max())
+          PY
+      - name: Advisory desk (shadow)
+        if: steps.window.outputs.run == '1'
+        working-directory: 07-trading
+        run: |
+          set -o pipefail
+          python3 research/advisor.py /tmp/demo.log /tmp/gc_1h.csv /tmp/gc_5m.csv /tmp/desk 2>&1 | tee /tmp/desk.log
+          cat /tmp/desk/advisor.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.window.outputs.run == '1'
+        with: { name: "advisor-${{ github.run_id }}", path: /tmp/desk/, retention-days: 30 }

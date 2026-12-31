@@ -22,6 +22,8 @@
 - Ensemble brain (competition-winner methods) 40.6% green days, drop $2,341, but $6,259.
 - Every ML brain that skips or sizes trades (A513-A518) earned less than v1.8. Gold Reaper rebuild (KalpaGRStyle)
   matches its live weeks but loses 2016-2024 after costs.
+- 23 Dec, A552: the reel's 4H/1H/15M/5M top-down check as ML-brain inputs and filters (draft PR 214,
+  `research/topdown-brain-2026-12-23.md`): nothing beats v1.9; the 4H EMA50 switch is the one to re-check with 2027 data.
 - Inventory of all 66 resources Akhil shared: `gold-resources-inventory-2026-12-22.md`.
 - Competition winners' methods: `competition-winners-2026-12-22.md`.
 

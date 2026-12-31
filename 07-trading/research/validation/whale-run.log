@@ -1,0 +1,23 @@
+event file missing: payrolls by rule only
+COT 1072 2006-06-17 23:00:00 2026-12-20 23:00:00 GLD False
+ACCOUNT v1.9 | 2017 to Dec 2026 (out of sample) {'trades': 11712, 'trades_per_day': 4.52, 'win': 0.249, 'usd': 13923.0, 'pf': 1.18, 'pf_stress': 1.12, 'usd_stress': 9498.0, 'max_dd': 2987.0, 'max_dd_pct': 25.1}
+ACCOUNT v1.9 | 2017-2020 {'trades': 4841, 'trades_per_day': 4.64, 'win': 0.259, 'usd': 4333.0, 'pf': 1.14, 'pf_stress': 1.06, 'usd_stress': 1918.0, 'max_dd': 2987.0, 'max_dd_pct': 25.1}
+ACCOUNT v1.9 | 2021-2024 {'trades': 5328, 'trades_per_day': 5.11, 'win': 0.236, 'usd': 5030.0, 'pf': 1.16, 'pf_stress': 1.1, 'usd_stress': 3358.0, 'max_dd': 2090.0, 'max_dd_pct': 19.6}
+ACCOUNT v1.9 | 2025 to Dec 2026 {'trades': 1543, 'trades_per_day': 3.06, 'win': 0.264, 'usd': 4560.0, 'pf': 1.32, 'pf_stress': 1.29, 'usd_stress': 4223.0, 'max_dd': 2468.0, 'max_dd_pct': 21.2}
+ACCOUNT v1.9 | last 12 months {'trades': 458, 'trades_per_day': 1.77, 'win': 0.279, 'usd': 3483.0, 'pf': 1.59, 'pf_stress': 1.57, 'usd_stress': 3384.0, 'max_dd': 1633.0, 'max_dd_pct': 12.4}
+YEARS v1.9 {2016: 885.0, 2017: 1627.0, 2018: -2223.0, 2019: 929.0, 2020: 4000.0, 2021: -644.0, 2022: 1832.0, 2023: 2096.0, 2024: 1746.0, 2025: 1298.0, 2026: 3262.0}
+ACCOUNT W1 crowding | 2017 to Dec 2026 (out of sample) {'trades': 10127, 'trades_per_day': 3.91, 'win': 0.245, 'usd': 11291.0, 'pf': 1.17, 'pf_stress': 1.11, 'usd_stress': 7413.0, 'max_dd': 2837.0, 'max_dd_pct': 23.6}
+ACCOUNT W1 crowding | 2017-2020 {'trades': 4457, 'trades_per_day': 4.27, 'win': 0.261, 'usd': 4674.0, 'pf': 1.17, 'pf_stress': 1.09, 'usd_stress': 2472.0, 'max_dd': 2837.0, 'max_dd_pct': 23.6}
+ACCOUNT W1 crowding | 2021-2024 {'trades': 4261, 'trades_per_day': 4.09, 'win': 0.227, 'usd': 3009.0, 'pf': 1.12, 'pf_stress': 1.06, 'usd_stress': 1638.0, 'max_dd': 2090.0, 'max_dd_pct': 19.6}
+ACCOUNT W1 crowding | 2025 to Dec 2026 {'trades': 1409, 'trades_per_day': 2.81, 'win': 0.248, 'usd': 3608.0, 'pf': 1.26, 'pf_stress': 1.23, 'usd_stress': 3303.0, 'max_dd': 2468.0, 'max_dd_pct': 23.1}
+ACCOUNT W1 crowding | last 12 months {'trades': 458, 'trades_per_day': 1.77, 'win': 0.279, 'usd': 3483.0, 'pf': 1.59, 'pf_stress': 1.57, 'usd_stress': 3384.0, 'max_dd': 1633.0, 'max_dd_pct': 12.4}
+YEARS W1 crowding {2016: 885.0, 2017: 1723.0, 2018: -2073.0, 2019: 1023.0, 2020: 4000.0, 2021: -644.0, 2022: 887.0, 2023: 2475.0, 2024: 291.0, 2025: 346.0, 2026: 3262.0}
+RULE W1 crowding {"skipped": 1601, "skipped_avg_r_double_cost": 0.1782, "more_profit": false, "drop_not_bigger": true, "blocks_better": 1, "random_at_least_real": 15, "wins": false}
+ACCOUNT W2 follow the funds | 2017 to Dec 2026 (out of sample) {'trades': 8555, 'trades_per_day': 3.32, 'win': 0.253, 'usd': 9576.0, 'pf': 1.17, 'pf_stress': 1.11, 'usd_stress': 6373.0, 'max_dd': 2480.0, 'max_dd_pct': 17.1}
+ACCOUNT W2 follow the funds | 2017-2020 {'trades': 3572, 'trades_per_day': 3.43, 'win': 0.263, 'usd': 3150.0, 'pf': 1.15, 'pf_stress': 1.06, 'usd_stress': 1402.0, 'max_dd': 1568.0, 'max_dd_pct': 15.0}
+ACCOUNT W2 follow the funds | 2021-2024 {'trades': 3753, 'trades_per_day': 3.6, 'win': 0.243, 'usd': 2792.0, 'pf': 1.13, 'pf_stress': 1.07, 'usd_stress': 1607.0, 'max_dd': 2262.0, 'max_dd_pct': 22.5}
+ACCOUNT W2 follow the funds | 2025 to Dec 2026 {'trades': 1230, 'trades_per_day': 2.49, 'win': 0.251, 'usd': 3633.0, 'pf': 1.32, 'pf_stress': 1.29, 'usd_stress': 3364.0, 'max_dd': 2480.0, 'max_dd_pct': 22.9}
+ACCOUNT W2 follow the funds | last 12 months {'trades': 384, 'trades_per_day': 1.55, 'win': 0.268, 'usd': 3280.0, 'pf': 1.66, 'pf_stress': 1.63, 'usd_stress': 3197.0, 'max_dd': 2002.0, 'max_dd_pct': 15.2}
+YEARS W2 follow the funds {2016: 885.0, 2017: -152.0, 2018: -612.0, 2019: 1381.0, 2020: 2533.0, 2021: -885.0, 2022: -295.0, 2023: 1466.0, 2024: 2505.0, 2025: 574.0, 2026: 3060.0}
+RULE W2 follow the funds {"skipped": 3447, "skipped_avg_r_double_cost": 0.1375, "more_profit": false, "drop_not_bigger": true, "blocks_better": 0, "random_at_least_real": 15, "wins": false}
+VERDICT {'winners': []}

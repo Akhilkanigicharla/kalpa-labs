@@ -33,6 +33,9 @@ VERSIONS["v1.8"] = dict(VERSIONS["v1.7"], start=pd.Timestamp("2026-12-22 10:20:0
 #    on the demo since 22 Dec 11:52 server (3:22 PM IST, deploy run 51021677093). The replay list has no ATR column, so the
 #    yardstick is v1.8's list; the skip removes few trades (v1.9 replay 4.52 vs 4.65 trades a day).
 VERSIONS["v1.9"] = dict(VERSIONS["v1.8"], start=pd.Timestamp("2026-12-22 11:52:00"), since="22 Dec 3:22 PM IST")
+#--- A562: v2.0 = v1.9 + the advisory desk rule (forecast skip / half size), on the demo since 23 Dec 13:38 server (5:08 PM IST,
+#    deploy run 51318347688). The replay list has no forecast column, so the yardstick stays v1.9's list.
+VERSIONS["v2.0"] = dict(VERSIONS["v1.9"], start=pd.Timestamp("2026-12-23 13:38:00"), since="23 Dec 5:08 PM IST")
 TS = r"(?P<t>\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2})"
 PAT = {
     "open": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) (?P<side>BUY|SELL) (?:market|limit [\d.]+) lot=(?P<lot>[\d.]+).* ok=1"),

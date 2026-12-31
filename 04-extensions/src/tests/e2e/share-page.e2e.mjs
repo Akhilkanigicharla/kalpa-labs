@@ -14,9 +14,11 @@ const out = path.resolve(import.meta.dirname, "../../../design/screens"); fs.mkd
 const ORIGIN = "https://kalpalabs.dpdns.org";
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
 // extId: an unpacked test build gets its own id, so the page's store id is swapped for it (test plumbing only)
+const hits = [];
 const serve = async (ctx, extId) => {
   await ctx.route(`${ORIGIN}/**`, (r) => {
     const p = decodeURIComponent(new URL(r.request().url()).pathname).replace(/\/$/, "/index.html");
+    if (p.startsWith("/tab-lifeboat/api/hit")) { hits.push(r.request().postData() || ""); return r.fulfill({ status: 204 }); }  // visit counter (24 Dec 2026)
     const f = path.join(site, p);
     if (!f.startsWith(site) || !fs.existsSync(f)) return r.fulfill({ status: 404, body: "not here" });
     let body = fs.readFileSync(f);
@@ -61,6 +63,7 @@ try {
     const same2 = (await pg.evaluate(leftEnglish(l))).filter(([id, txt]) => l !== "en" && txt === EN[id] && D[id] !== EN[id]);
     check(same2.length === 0, `no English left${same2.length ? `: ${same2.map((x) => x[0]).join(", ")}` : ""}`);
     check((await pg.textContent("#after b")).trim() === (D.useInvite || EN.useInvite), "the bold button name matches the button");
+    await pg.waitForTimeout(100); check(hits.some((h) => /"e":"view","p":"invite"/.test(h)), "the invite visit was counted (page name only)");
     check(await pg.evaluate(() => document.documentElement.scrollWidth <= 390), "no sideways scroll at 390 px");
     await pg.screenshot({ path: path.join(out, `invite-${l}.png`), fullPage: true });
     if (l === "ru" || l === "en") {
@@ -76,6 +79,7 @@ try {
 console.log("share page → Tab Lifeboat");
 const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "lifeboat-share-")), { headless: true, channel: "chromium",
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"], viewport: { width: 390, height: 844 } });
+await ctx.addInitScript(() => { try { localStorage.setItem("tlb-group", "all"); } catch { /* storage off */ } });   // settings groups (25 Dec): tests reach every section at once
 try {
   let [sw] = ctx.serviceWorkers(); sw ??= await ctx.waitForEvent("serviceworker");
   await serve(ctx, new URL(sw.url()).host); await ctx.route("https://example.*/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>x</title>ok" }));
@@ -94,7 +98,13 @@ try {
     const before = ctx.pages().length; await pv.click("#open");
     for (let i = 0; i < 40 && ctx.pages().length < before + 4; i++) await pv.waitForTimeout(150);
     check(ctx.pages().length >= before + 4, `Open all opened the 4 tabs (${ctx.pages().length - before} new)`);
-    const groups = await sw.evaluate(() => chrome.tabGroups.query({}).then((g) => g.map((x) => `${x.title}:${x.color}`).sort()));
+    // the groups get their names a moment after the tabs open, so wait for them (up to 6 s) rather than read once
+    let groups = [];
+    for (let i = 0; i < 40; i++) {
+      groups = await sw.evaluate(() => chrome.tabGroups.query({}).then((g) => g.map((x) => `${x.title}:${x.color}`).sort()));
+      if (groups.includes("Flights:blue") && groups.includes("Things to do:orange")) break;
+      await pv.waitForTimeout(150);
+    }
     check(groups.includes("Flights:blue") && groups.includes("Things to do:orange"), `groups kept their names and colours: ${groups.join(", ")}`);
   }
 } finally { await ctx.close(); }

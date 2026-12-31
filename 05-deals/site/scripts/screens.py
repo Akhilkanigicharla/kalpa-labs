@@ -18,7 +18,7 @@ CHECK = """() => {
   return { scrollW: document.documentElement.scrollWidth, vw, bad: bad.slice(0, 6), te,
            hero: getComputedStyle(document.documentElement).getPropertyValue('--hero').trim().toLowerCase() };
 }"""
-HERO = {"light": "#1d3a25", "dark": "#17301f"}
+HERO = {"light": "#1d3a25", "dark": "#1d3a25"}  # light only since 23 Dec 2026 (Akhil: no black theme)
 
 
 def main():

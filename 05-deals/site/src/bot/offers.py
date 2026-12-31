@@ -60,6 +60,7 @@ def access(campaign_id: int, key: str, get=campaigns.get) -> str:
 
 def probe(stores: dict, key: str, day: date, out=print, get=campaigns.get) -> int:
     bad = 0
+    stores = {n: s for n, s in stores.items() if "campaign_id" in s}  # Amazon goes direct (picker.amazon_direct), not Cuelinks
     for name, s in stores.items():
         cid = int(s["campaign_id"])
         out(f"\n{name} (campaign {cid}): access {access(cid, key, get)}")

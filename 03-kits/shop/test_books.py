@@ -24,7 +24,7 @@ def build(tmp, tag=""):
 
 def test_data_is_valid_and_not_live():
     assert B.validate() == []
-    assert B.CFG["live"] is False and B.CFG["affiliate_tag"] == ""   # Akhil's go + his own Associates id come first
+    assert B.CFG["live"] is False and B.CFG["affiliate_tag"] == "kalpalabs21-21"   # Akhil's go + ASIN check come first
 
 
 def test_every_shop_kit_has_a_book_list():
@@ -70,7 +70,7 @@ def test_kit_link_only_when_live(tmp_path):
     p = tmp_path / "books.json"; p.write_text(json.dumps(c), encoding="utf-8")
     want = "https://kalpalabs.dpdns.org/kits/books/tgpsc-group2/"
     assert B.kit_link("tgpsc-group-2", c) == want and K.books_link("tgpsc-group-2", p) == want
-    assert K.books_link("upsc-cse", p).endswith("/books/upsc-cse-2027/") and K.books_link("ap-tet", p) is None
+    assert K.books_link("upsc-cse", p).endswith("/books/upsc-cse-2027/") and K.books_link("ap-tet", p).endswith("/books/ap-tet/") and K.books_link("nonexistent-exam", p) is None
 
 
 def test_live_link_lands_in_the_kit_resources_sheet(tmp_path, monkeypatch):
@@ -110,6 +110,9 @@ def test_tap_sweep_390_light_and_dark(tmp_path):
                     # the shared site skin lives at /v2/ on the HQ site, not in dist (22 Dec 2026): serve it from 00-hq/site/v2
                     v2 = pathlib.Path(__file__).resolve().parents[2] / "00-hq" / "site" / "v2"
                     pg.route("**/v2/*", lambda r: r.fulfill(path=str(v2 / r.request.url.rsplit("/", 1)[1])))
+                    # and the Kalpa UI type system at /kui/ (UI pass 23 Dec 2026)
+                    kui = v2.parent / "kui"
+                    pg.route("**/kui/*", lambda r: r.fulfill(path=str(kui / r.request.url.rsplit("/", 1)[1])))
                     pg.goto(url + path.removesuffix("index.html"), wait_until="load")
                     bad += [f"[{scheme}] {path}: {x}" for x in TAP.sweep(pg) + errs]
                     if pg.evaluate("document.documentElement.scrollWidth") > 390: bad.append(f"[{scheme}] {path}: wider than 390px")

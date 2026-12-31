@@ -16,8 +16,10 @@ import os
 
 try:
     from . import features as F
+    from . import hooks_and_lint as HL
 except ImportError:  # run as a script
     import features as F  # type: ignore
+    import hooks_and_lint as HL  # type: ignore
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 MODELS = os.path.join(ROOT, "00-hq", "knowledge", "marketing", "ml")
@@ -68,11 +70,14 @@ def first_line(text: str) -> str:
 
 
 def score_post(text: str, channels=(), root: str | None = None) -> float:
-    """0 when the post is over a channel's limit; else the post model on the whole post, or the hook model on its opening line."""
+    """0 when the post is over a channel's limit; else the post model (or hook model) minus AI-slop penalties."""
     if any(len(text or "") > LIMITS.get(c, 10_000) for c in channels):
         return 0.0
     m = active("post", root)
-    return score(text if m.get("name") == "post_model" else first_line(text), m)
+    base = score(text if m.get("name") == "post_model" else first_line(text), m)
+    lint = HL.lint_caption(text or "")
+    slop = sum(1 for i in lint["issues"] if i.startswith(("ai_slop_phrase", "too_many_hashtags")))
+    return round(max(0.05, base * (0.5 ** slop)), 6) if slop else base
 
 
 def rank_hooks(hooks: list[str], root: str | None = None) -> list[tuple[float, str]]:

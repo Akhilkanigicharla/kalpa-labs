@@ -10,6 +10,53 @@ is given), a second source where one exists, "unverified" where not. The reel (T
 12 GB RAM, 200 GB, 10 TB, 2 databases") was checked on 22 Dec (A526, `reels-2026-12-22-telegram-oracle-ruflo.md`): its numbers
 match Oracle's own page below.
 
+## 0. Re-check on 23 Dec 2026 (A600): what changed, and how the brain's jobs are spread
+
+Akhil, 23 Dec 2026: "what are the other ways we can provide free compute to company so that company can run under brain and
+also set up brain properly". Every row below was read on the provider's own page on 23 Dec 2026 and cross-checked with two
+outside sources (dates in brackets); "unverified" where only one was found. Models in detail: `free-resources-2026-12.md`
+(PR 186). Rule unchanged: recurring, no card (or Oracle's card that Always Free never charges), business use allowed.
+
+### Hosts
+| Option | Free limit today | Catch | Fits | Verdict |
+|---|---|---|---|---|
+| Oracle Always Free | A1 2 OCPU + 12 GB (halved 15 Jun 2026); 2 × E2.1.Micro 1 GB | A1 often "out of capacity" (C109 failed); idle reclaim after 7 days under 20%; Pay As You Go upgrade keeps Always Free free and opens capacity, but puts the card on usage billing (Akhil's choice) | the always-on brain process | **USE** (docs.oracle.com resourceref; InfoQ 3 Jul; terminalbytes 26 Jun) |
+| Cloudflare Workers + D1 | 100k requests/day, 10 ms CPU (waiting on fetch/D1 not counted), 50 subrequests, **5 cron triggers, none in use**; D1 5M reads + 100k writes/day, 5 GB | 10 ms CPU rules out heavy parsing | heartbeat, watchdog, off-box state, webhook front | **USE, built today** (developers.cloudflare.com limits + pricing; activepieces 10 Nov; snapdeploy Sep) |
+| GitHub Actions (public repo) | unlimited standard runners, 6 h a job, 20 at once | terms (27 Aug 2026): not "part of a serverless application" or work "unrelated to the production, testing, deployment, or publication of the software project"; schedules run late (2-8 h seen); off after 60 days idle | builds, tests, deploys, the brain's knowledge-base build, backtests | **USE for software jobs only** (docs.github.com terms + limits; dev.to Nov; TheVerdict 1 Dec) |
+| GitHub Codespaces | 120 core-h + 15 GB a month | development and testing only | none for the brain | NO |
+| Supabase | 2 projects, 500 MB Postgres, 500k Edge Function calls | paused after 7 days without activity | optional shared Postgres, kept awake by a daily call | MAYBE, not needed yet (supabase.com/pricing; dev.to; runhooks) |
+| Netlify | 300 credits/month, never charged; scheduled + background functions included | the whole site pauses at 0 credits, and deploys use credits | nothing new: the shop's credits matter more | NO for the brain (docs.netlify.com 22 Dec; netlify.com/pricing; snapdeploy) |
+| Google Cloud e2-micro / Cloud Run | 1 e2-micro; 2M Cloud Run requests | billing account required; external IPv4 about $3.65/month (one source) | none | NO |
+| Hugging Face Spaces | CPU Basic free | new Gradio/Docker Spaces need PRO; only static Spaces free; ZeroGPU 5 min/day | none for the brain | NO (HF docs; HF forum 23 Oct; snapdeploy) |
+| Render | 750 h, sleeps after 15 min; cron jobs not free | "not for production" | router only (unchanged) | NO for the brain |
+| Fly.io | new Free plan (23 Nov 2026) $5/month | **card required**, moves to pay-as-you-go above $5 | none | NO (fly.io changelog; srvrlss 24 Nov; snapdeploy 3 Dec) |
+| Northflank | 2 services + 2 cron jobs, always on | card required | none under the rule | NO |
+| Koyeb, Railway, PythonAnywhere, Alwaysdata, Back4app | sleep, no cron, no scheduled tasks for new accounts, or commercial use banned | | none | NO |
+| Val Town / Deno Deploy | read-only since 10 Dec, shuts **10 Jan 2027** / shuts about Apr 2027 | | nothing to build there | NO |
+| cron-job.org | unlimited jobs, every minute, no card | 30 s timeout | outside pinger if GitHub cron is late | MAYBE (freetier.co only: unverified) |
+
+### Models (changes since 22 Dec, details in PR 186)
+| Pool | Today | Use |
+|---|---|---|
+| **Gemini API: Gemma 4** | 30/min, **14,400/day**, the largest free pool anywhere; trains on prompts outside EEA/UK | agent drafts (no customer data) |
+| Gemini Flash / Flash-Lite | 20/day / 500/day | brain answers, routing |
+| Groq | 100/day per model (3 chat models), 8K tokens/min; no training | brain plan and checks |
+| Cloudflare Workers AI | 10,000 neurons/day; Kimi, GLM-5.x, DeepSeek V4 moved to paid on 14 Dec | overflow, embeddings |
+| Z.ai GLM Flash | free, about 1,000/day (unverified) | fallback (PR 186) |
+| OpenRouter :free | 50/day in total | last hosted fallback |
+| **Now paid or gone:** Mistral (free keys get 402), Hugging Face inference ($0 for free accounts since about 15 Oct), Cerebras (card for a 30-day $5), SambaNova (new accounts told to buy credits), Ollama Cloud, Chutes, GitHub Models | | removed from plans |
+| Kaggle 30 GPU h/week | terms say non-commercial (one source) | not used until read in full |
+
+### The spread (pick)
+| Brain job | Main | Fallback |
+|---|---|---|
+| Always-on brain (heal, plan, chat) | Oracle n8n box today; Oracle A1 once created | brain-watch alerts Akhil within about 45 min; `beat.py restore` moves its state to any new box |
+| Heartbeat, quiet-brain alert, off-box state | **Cloudflare Worker `kalpa-brain-watch` + D1 `kalpa-brain`** (PR for A600) | Telegram Serverless front (PR 178) |
+| Knowledge base, tests, deploys, backtests | GitHub Actions (software jobs, within the terms) | the A1 when created |
+| Planning and checking calls | Groq → Gemini → Workers AI → Z.ai → OpenRouter (PR 217 routes) | local Qwen3-4B on the A1 |
+| Agent drafts | Gemma 4 on the Gemini key (14,400/day) | Workers AI, Z.ai, local model |
+| Backups | D1 state copy (now); repo `brain-kb` branch (PR 217) | Oracle Object Storage 20 GB (unused) |
+
 ## 1. Oracle Always Free: what Kalpa uses and what is left
 Oracle's page (docs.oracle.com/en-us/iaas/Content/FreeTier/resourceref.htm), second sources infoq.com and linuxiac.com
 (A1 halved in 2026). Oracle asked for a card at sign-up (already done in 2026; Always Free itself charges nothing).

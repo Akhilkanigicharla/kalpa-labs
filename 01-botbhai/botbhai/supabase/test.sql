@@ -270,3 +270,38 @@ do $$ declare c uuid; begin
   delete from clients where id = c;
 end $$;
 select 'schema checks passed';
+-- Salon booking hardening: book_interval blocks overlapping minutes (capacity peak + one stylist), consents, reminder_log
+do $$
+declare c uuid; ok boolean;
+begin
+  insert into clients (name, niche) values ('Interval Salon', 'salon') returning id into c;
+  -- 1 chair: a 10:00–12:00 keratin blocks an 11:00 cut, not a 12:00 one
+  if not book_interval(c, '91981110001', 'Asha', 'Keratin', '2029-08-01', '10:00 AM', 600, 720, 1) then raise exception 'keratin refused'; end if;
+  if book_interval(c, '91981110002', 'Ravi', 'Haircut', '2029-08-01', '11:00 AM', 660, 690, 1) then raise exception 'overlap on one chair accepted'; end if;
+  if not book_interval(c, '91981110002', 'Ravi', 'Haircut', '2029-08-01', '12:00 PM', 720, 750, 1) then raise exception 'back-to-back refused'; end if;
+  if not book_interval(c, '91981110002', 'Ravi', 'Haircut', '2029-08-01', '12:00 PM', 720, 750, 1) then raise exception 'repeat answer refused'; end if;
+  -- 2 chairs: 10:00–11:00 and 11:00–12:00 leave room for 10:30–11:30 (peak 2 only with the new one); a third at 10:30 is refused
+  if not book_interval(c, '91981110003', 'A', 'Cut', '2029-08-02', '10:00 AM', 600, 660, 2) then raise exception 'p1'; end if;
+  if not book_interval(c, '91981110004', 'B', 'Cut', '2029-08-02', '11:00 AM', 660, 720, 2) then raise exception 'p2'; end if;
+  if not book_interval(c, '91981110005', 'C', 'Cut', '2029-08-02', '10:30 AM', 630, 690, 2) then raise exception 'peak treated as count'; end if;
+  if book_interval(c, '91981110006', 'D', 'Cut', '2029-08-02', '10:45 AM', 645, 675, 2) then raise exception 'third chair at 10:45'; end if;
+  -- one stylist can't take two at once even with free chairs; another stylist can
+  if not book_interval(c, '91981110007', 'E', 'Cut', '2029-08-03', '4:00 PM', 960, 1000, 5, 'Ravi') then raise exception 's1'; end if;
+  if book_interval(c, '91981110008', 'F', 'Cut', '2029-08-03', '4:30 PM', 990, 1020, 5, 'Ravi') then raise exception 'stylist double-booked'; end if;
+  if not book_interval(c, '91981110008', 'F', 'Cut', '2029-08-03', '4:30 PM', 990, 1020, 5, 'Sita') then raise exception 'other stylist refused'; end if;
+  -- reschedule moves the old booking out of the way (its minutes are free again)
+  if not book_interval(c, '91981110001', 'Asha', 'Keratin', '2029-08-01', '1:00 PM', 780, 900, 1, null, 'whatsapp', '2029-08-01', '10:00 AM') then raise exception 'reschedule refused'; end if;
+  select status = 'rescheduled' into ok from bookings where client_id = c and contact = '91981110001' and slot = '10:00 AM'; if not ok then raise exception 'old booking not moved'; end if;
+  if not book_interval(c, '91981110009', 'G', 'Cut', '2029-08-01', '10:30 AM', 630, 660, 1) then raise exception 'freed minutes not for sale'; end if;
+  if book_interval(c, '9198', 'X', 'Cut', '2029-08-04', '9:00 AM', 700, 600, 1) then raise exception 'end before start accepted'; end if;
+  -- consents + reminder_log constraints
+  insert into consents (client_id, contact, kind, status, wording, source) values (c, '91981110001', 'reminders', 'granted', 'We will send 2 reminders. Reply STOP.', 'whatsapp_booking');
+  begin insert into consents (client_id, contact, kind, status, wording, source) values (c, '9', 'spam', 'granted', 'x', 'y'); raise exception 'bad consent kind accepted';
+  exception when check_violation then null; end;
+  insert into reminder_log (client_id, contact, kind, date_iso, slot, ref, wamid) values (c, '91981110001', 'day_before', '2029-08-01', '1:00 PM', 'a1b2c3d4', 'wamid.R1');
+  begin insert into reminder_log (client_id, contact, kind, date_iso, slot, ref) values (c, '9', 'day_before', '2029-08-01', '1:00 PM', 'NOT-HEX!'); raise exception 'bad ref accepted';
+  exception when check_violation then null; end;
+  if has_function_privilege('anon', 'book_interval(uuid,text,text,text,date,text,integer,integer,integer,text,text,date,text)', 'execute') then
+    raise exception 'browser roles can execute book_interval'; end if;
+end $$;
+select 'salon booking checks passed';

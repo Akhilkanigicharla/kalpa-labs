@@ -1,0 +1,107 @@
+# A558 quick-win layer beside v1.9 and A559 big-player positioning (CFTC COT, GLD) as v1.9 filters.
+# Research only: no secrets, no server, no orders. One data job, then the two studies run side by side
+# (matrix) from the same cached minute file. Each commits its report and log to this branch.
+name: Gold quick wins and big-player positioning
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/topdown-brain]
+    paths:
+      - 07-trading/research/quickwin_layer.py
+permissions:
+  contents: write
+concurrency: { group: quickwin-whale, cancel-in-progress: false }
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: 07-trading } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: m1
+        with: { path: /tmp/oanda_m1.parquet, key: oanda-m1-2009-2026-12-v1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas pyarrow
+      - if: steps.m1.outputs.cache-hit != 'true'
+        name: Download OANDA XAU_USD 1-minute months 2009-01 to 2026-12
+        run: |
+          python - <<'PY'
+          import calendar, io, urllib.request, pandas as pd
+          base = "https://huggingface.co/datasets/bunqi/OANDA_XAUUSD_Gold/resolve/main/1/"
+          parts = []
+          for y in range(2009, 2027):
+              for mth in range(1, 13):
+                  last = calendar.monthrange(y, mth)[1]
+                  f = f"OANDA_XAUUSD_Gold_1_{y}-{mth:02d}-01_to_{y}-{mth:02d}-{last:02d}.parquet"
+                  try:
+                      d = pd.read_parquet(io.BytesIO(urllib.request.urlopen(base + f, timeout=60).read()))
+                      parts.append(d)
+                  except Exception as x:
+                      print("missing", f, x)
+          d = pd.concat(parts)
+          t = pd.to_datetime(d["time"], unit="s", utc=True)
+          out = pd.DataFrame(dict(time_utc=t, open=d.open.astype(float), high=d.high.astype(float), low=d.low.astype(float), close=d.close.astype(float)))
+          out = out.drop_duplicates("time_utc").sort_values("time_utc")
+          out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
+          PY
+      - name: CFTC disaggregated futures history and GLD holdings (free, public)
+        run: |
+          mkdir -p /tmp/cot && cd /tmp/cot
+          for f in fut_disagg_txt_hist_2006_2016 fut_disagg_txt_2017 fut_disagg_txt_2018 fut_disagg_txt_2019 fut_disagg_txt_2020 fut_disagg_txt_2021 fut_disagg_txt_2022 fut_disagg_txt_2023 fut_disagg_txt_2024 fut_disagg_txt_2025 fut_disagg_txt_2026; do
+            if curl -fsSL --retry 3 -o "$f.zip" "https://www.cftc.gov/files/dea/history/$f.zip"; then unzip -o -q "$f.zip" -d "$f"; else echo "missing $f"; fi
+          done
+          python3 - <<'PY'
+          import glob, pandas as pd
+          parts = [pd.read_csv(p, low_memory=False) for p in glob.glob("/tmp/cot/*/*.txt")]
+          d = pd.concat(parts, ignore_index=True)
+          d.to_csv("/tmp/cot/COT.csv", index=False); print("COT rows", len(d))
+          PY
+          if curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/cot/GLD.csv "https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv"; then wc -l /tmp/cot/GLD.csv; else echo "GLD history not downloadable"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inputs
+          path: |
+            /tmp/oanda_m1.parquet
+            /tmp/cot/COT.csv
+            /tmp/cot/GLD.csv
+          if-no-files-found: warn
+          retention-days: 3
+  study:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: quickwin
+            cmd: python3 -u research/quickwin_layer.py /tmp/in/oanda_m1.parquet /tmp/out
+            files: quickwin-layer-2026-12-23.json quickwin-layer-account-trades.csv
+          - name: whale
+            cmd: python3 -u research/whale_positioning.py /tmp/in/oanda_m1.parquet /tmp/in/cot/COT.csv "$(test -s /tmp/in/cot/GLD.csv && echo /tmp/in/cot/GLD.csv || echo -)" /tmp/out
+            files: whale-positioning-2026-12-23.json whale-positioning-account-trades.csv
+    defaults: { run: { working-directory: 07-trading } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: inputs, path: /tmp/in }
+      - run: ls -R /tmp/in
+      - run: set -o pipefail; mkdir -p /tmp/out && ${{ matrix.cmd }} 2>&1 | tee /tmp/out/${{ matrix.name }}-run.log
+      - name: Commit the report and log to this branch
+        if: always()
+        run: |
+          for f in ${{ matrix.files }}; do
+            if [ -f "/tmp/out/$f" ]; then cp "/tmp/out/$f" reports/; git add -f "reports/$f"; fi
+          done
+          if [ -f /tmp/out/${{ matrix.name }}-run.log ]; then cp /tmp/out/${{ matrix.name }}-run.log research/validation/; git add -f research/validation/${{ matrix.name }}-run.log; fi
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "b7: A558/A559 ${{ matrix.name }} results (workflow run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            sleep $((i * 7))
+          done; exit 1

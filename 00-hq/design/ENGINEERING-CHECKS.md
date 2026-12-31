@@ -215,3 +215,7 @@ Payments cases 10, 11 (a refund ends the unlock) · block button → 146 + 96 ·
 switch that turns a feature off → 147 (row 55 Feature Flags stays for gradual roll-outs) · log of everything you changed →
 102 · "only my account, checked on the server" → 5, 6, 96 + hacker test 1 · "never show passwords or full card numbers" →
 146 + 99. Note: `00-hq/research/reel-admin-page-12-2026-12-23.md`.
+
+### Checked 24 Dec 2026: Akhil's reel "15 reasons your form is losing leads" (Mindset Affiliates, Facebook)
+It has its own standard, `FORM-CHECKS.md` (15 rows, `00-hq/tools/form_check.py`). It also corrects how rows 7, 9 and 122 are
+met: a hidden bot trap must not carry a name browsers fill in, and a filled trap must never drop a real person in silence.

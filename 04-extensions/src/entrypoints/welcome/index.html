@@ -26,7 +26,7 @@
           <li><b>Pin the button.</b> Click the puzzle piece next to the address bar, then the pin beside Tab Lifeboat. <span class="hint">Or press <kbd>Alt+Shift+Y</kbd> to save all tabs from anywhere.</span></li>
           <li><b>Bring your old tabs.</b> Import from OneTab, Session Buddy, Toby, Arc, a bookmarks file or a list of links. Nothing is lost if the import fails.
             <div class="row"><button id="go-import" type="button" class="primary">Import tabs</button></div></li>
-          <li><b>Keep a copy outside the browser.</b> Download a backup file now and then, or back up to your own Google Drive with Pro.
+          <li><b>Keep a copy outside the browser.</b> <span id="drive-copy">Download a backup file now and then, or back up to your own Google Drive with Pro.</span>
             <div class="row"><button id="go-backup" type="button" class="ghost">Backups and settings</button></div></li>
         </ol>
       </section>
@@ -56,7 +56,7 @@
         <h2 id="h-pro">14 days of Pro, free</h2>
         <p id="pro-text">Every feature is open for 14 days: Google Drive backup, sync between your computers, up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.</p>
       </section>
-      <p class="hint privacy">Private by design: your tabs never leave this computer unless you turn on Google Drive backup (then they go only to your own Drive) or share a link yourself.</p>
+      <p id="privacy" class="hint privacy">Private by design: your tabs never leave this computer unless you turn on Google Drive backup (then they go only to your own Drive) or share a link yourself.</p>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

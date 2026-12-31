@@ -12,7 +12,7 @@ keeps its required sections.
 | 2 | ARCHITECTURE.md | map of the stack and data stores | `00-hq/design/architecture.md` + `00-hq/quality/ENGINEERING-CHECKLIST.md` "Hosting map" |
 | 3 | DECISIONS.md | why a choice was made, not only what | `00-hq/DECISIONS.md` (new) + dated entries in `00-hq/log/` |
 | 4 | FLOW.md | how user data moves across APIs, logins and state | `00-hq/FLOW.md` (new) |
-| 5 | CLAUDE.md / AGENTS.md | stack conventions and AI instructions | root `CLAUDE.md` (8 sections: Project, Commands, Structure, Style, Rules, Workflow, Gotchas, Done means) + one per world |
+| 5 | CLAUDE.md / AGENTS.md | stack conventions and AI instructions | root `CLAUDE.md` (8 sections: Project, Commands, Structure, Style, Rules, Workflow, Gotchas, Done means) + one per world; root `AGENTS.md` gives non-Claude agents the same rules (23 Dec 2026) |
 | 6 | HANDOVER.md | living context so a fresh session picks up at once | `00-hq/HANDOFF.md` + each world's HANDOFF-*.md + the day's log |
 | 7 | CHECKLIST.md | hard checks before a change is approved | `00-hq/design/ENGINEERING-CHECKS.md` (123) + `00-hq/design/UX-PATTERNS.md` (20) + `00-hq/design/SEO-CHECKS.md` (20) + `00-hq/design/DESIGN-POLISH.md` (17); per world design/eng-check.md |
 | 8 | BUGS.md | running ledger of regressions, bad AI output and fixes | `00-hq/BUGS.md` (new) + `00-hq/log/incidents/` + lessons (`python3 00-hq/agents/factory.py recall`) |

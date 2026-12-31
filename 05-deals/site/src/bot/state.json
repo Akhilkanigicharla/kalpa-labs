@@ -64,8 +64,88 @@
    "slot": "2026-12-18 21:30",
    "at": "2026-12-18T22:39:00+05:30",
    "offer_id": 133951
+  },
+  {
+   "id": "amz-todays-deals-20261223",
+   "url": "https://www.amazon.in/deals?tag=kalpalabs21-21",
+   "kind": "offer",
+   "slot": "2026-12-23 17:30",
+   "at": "2026-12-23T18:20:00+05:30"
+  },
+  {
+   "id": "cl131241-20261223",
+   "url": "https://linksredirect.com/?cid=342231&source=api&url=https%3A%2F%2Fwww.tatacliq.com%2Fsearch%2F%3FsearchCategory%3Dall%26text%3Dadidas",
+   "kind": "offer",
+   "slot": "2026-12-23 20:00",
+   "at": "2026-12-23T20:08:00+05:30",
+   "offer_id": 131241
+  },
+  {
+   "id": "cl134027-20261227",
+   "url": "https://kalpalabs.dpdns.org/go/E8g3",
+   "kind": "offer",
+   "slot": "2026-12-27 17:30",
+   "at": "2026-12-27T18:53:00+05:30",
+   "store": "boAt",
+   "title": "Boat ఇయర్‌బడ్స్, హెడ్‌ఫోన్స్‌లపై 80% వరకు తగ్గింపు",
+   "offer_id": 134027
+  },
+  {
+   "id": "cl133951-20261227",
+   "url": "https://kalpalabs.dpdns.org/go/E8gU",
+   "kind": "offer",
+   "slot": "2026-12-27 20:00",
+   "at": "2026-12-27T20:05:00+05:30",
+   "store": "boAt",
+   "title": "Boat హాలిడే బ్లోఅవుట్: 80% వరకు తగ్గింపు + అదనపు 5% డిస్కౌంట్ కోడ్!",
+   "offer_id": 133951
+  },
+  {
+   "id": "cl134534-20261229",
+   "url": "https://kalpalabs.dpdns.org/go/FvI8",
+   "kind": "offer",
+   "slot": "2026-12-29 17:30",
+   "at": "2026-12-29T17:35:00+05:30",
+   "store": "boAt",
+   "title": "Boat Head Days: మీ ఇష్టమైన గేర్‌పై 80% వరకు తగ్గింపు + అదనంగా 5%",
+   "offer_id": 134534
+  },
+  {
+   "id": "cl134602-20261230",
+   "url": "https://kalpalabs.dpdns.org/go/Fxrp",
+   "kind": "offer",
+   "slot": "2026-12-30 17:30",
+   "at": "2026-12-30T17:36:00+05:30",
+   "store": "boAt",
+   "title": "Boat's Holiday Bonanza: 80% వరకు + Easy Couponతో అదనపు 5% తగ్గింపు",
+   "offer_id": 134602
+  },
+  {
+   "id": "amz-todays-deals-20261230",
+   "url": "https://www.amazon.in/deals?tag=kalpalabs21-21",
+   "kind": "offer",
+   "slot": "2026-12-30 20:00",
+   "at": "2026-12-30T20:05:00+05:30",
+   "store": "Amazon",
+   "title": "అమెజాన్ నేటి డీల్స్ పేజీ"
+  },
+  {
+   "id": "cl134576-20261230",
+   "url": "https://linksredirect.com/?cid=342231&source=api&url=https%3A%2F%2Fwww.tatacliq.com%2Fsearch%3Ftext%3DWestside%2520EOSS%3Arelevance%3Alist%3AlistId_ea7187fa896a4359bebbdb6b6ec5897b",
+   "kind": "offer",
+   "slot": "2026-12-30 21:30",
+   "at": "2026-12-30T21:35:00+05:30",
+   "store": "Tata CLiQ",
+   "title": "Westside ఫ్యాషన్ బ్లోఅవుట్: వస్త్రాలు మరియు అక్సెసరీలపై 75% వరకు ఆదా!",
+   "offer_id": 134576
   }
  ],
  "dead": [],
- "tips": []
+ "tips": [
+  {
+   "id": "sale-wait-a-day",
+   "week": "2026-W52",
+   "at": "2026-12-27T10:35:00+05:30"
+  }
+ ]
 }

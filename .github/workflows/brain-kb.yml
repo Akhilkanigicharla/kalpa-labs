@@ -1,0 +1,65 @@
+# Company brain knowledge base (23 Dec 2026, Akhil: "teach the brain everything we build so far and line to line next
+# onwards"). Every night and after every merge that changes docs, tasks or prices: 00-hq/brain/kb_build.py turns the repo's
+# docs, standards, decisions, open tasks, shop prices, every merged pull request and open issue, the docs map's links and
+# (when the Razorpay key is a secret) checkout drop-off counts into one searchable SQLite file (each
+# piece keeps its source and date), and puts it, gzipped, on the `brain-kb` branch (one commit, replaced each time, so the
+# branch never grows). The brain on Oracle checks that branch every 3 hours and downloads only a changed file. No Claude.
+name: brain-kb
+on:
+  schedule:
+    - cron: "40 21 * * *"   # 03:10 IST, before the brain's 09:40 plan
+  push:
+    branches: [main]
+    paths: ["**/*.md", "00-hq/tasks/**", "00-hq/site/netlify/functions/_apps/catalog.json", "00-hq/brain/kb_build.py",
+            "00-hq/brain/emb.py", "00-hq/tools/docs_map.py",
+            ".github/workflows/brain-kb.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: brain-kb
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write, pull-requests: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # full history: each piece's date is its file's last commit
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Meaning search package (word vectors from minishlab/potion-retrieval-32M, MIT; emb.py)
+        run: pip install -q model2vec==0.13.0
+      - name: Checkout drop-off counts (PR 212; read-only Razorpay GET, counts per item only; skipped without the key)
+        env:
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+        run: |
+          [ -n "$RAZORPAY_KEY_ID" ] || { echo "no Razorpay key in GitHub secrets; drop-off counts skipped"; exit 0; }
+          node 00-hq/tools/checkout_dropoff.mjs --days 30 > "$RUNNER_TEMP/dropoff.json" || true
+      - name: Build the knowledge base
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 00-hq/brain/kb_build.py "$RUNNER_TEMP/kb.sqlite" --vectors --gzip --dropoff "$RUNNER_TEMP/dropoff.json" | tee "$RUNNER_TEMP/kb-meta.json"
+          python3 - "$RUNNER_TEMP/kb.sqlite" <<'EOF'
+          import sqlite3, sys
+          db = sqlite3.connect(sys.argv[1])
+          n = db.execute("SELECT count(*) FROM kb").fetchone()[0]
+          kinds = dict(db.execute("SELECT kind, count(*) FROM kb GROUP BY kind").fetchall())
+          print("pieces:", n, kinds)
+          sys.exit(0 if n >= 500 and kinds.get("owner-queue") and kinds.get("owner") else 1)
+          EOF
+          ls -la "$RUNNER_TEMP"/kb.sqlite*
+      - name: Put it on the brain-kb branch (one commit, replaced each time)
+        env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
+        run: |
+          d="$RUNNER_TEMP/kb-branch"; mkdir -p "$d"; cd "$d"
+          cp "$RUNNER_TEMP/kb.sqlite.gz" "$RUNNER_TEMP/kb-meta.json" .
+          printf '# brain-kb\nData branch: the company brain knowledge base, rebuilt by .github/workflows/brain-kb.yml. Do not edit or merge.\n' > README.md
+          git init -q -b brain-kb
+          git -c user.name="kalpa-brain-kb" -c user.email="kalpa-brain-kb@users.noreply.github.com" add -A
+          git -c user.name="kalpa-brain-kb" -c user.email="kalpa-brain-kb@users.noreply.github.com" commit -q -m "knowledge base $(date -u +%FT%TZ) from ${GITHUB_SHA::8} [skip ci]"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" brain-kb
+          cat kb-meta.json >> "$GITHUB_STEP_SUMMARY"

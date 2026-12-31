@@ -28,10 +28,10 @@ import os
 import pathlib
 import re
 import sys
-import urllib.error
-import urllib.parse
+import urllib.error, urllib.parse  # noqa: E401
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from links import tagged  # per-channel source tags on our own links (links.py)
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -221,7 +221,7 @@ def facts_allowed() -> list[str]:
 def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[str]:
     """Problems that stop a draft before Akhil ever sees it. Empty list = OK to show."""
     sys.path.insert(0, str(ROOT / "00-hq" / "marketing"))
-    import pipeline  # noqa: PLC0415  the same 10-point brand rubric as the marketing department
+    import notes_links, pipeline  # noqa: PLC0415, E401  the 10-point brand rubric; our free notes pages
     t = (text or "").strip()
     probs = []
     if not t:
@@ -248,7 +248,7 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
             if m and not any(m.group(0) in a for a in allowed):
                 probs.append(f"unchecked fact or claim '{m.group(0)}' (audience posts carry no prices, dates or numbers)")
         for url in re.findall(r"https?://\S+", t):
-            if link is None or url.rstrip(".,)") != link:
+            if not notes_links.ok(url, link):  # the slot link, or a free notes page we checked (notes_links.py)
                 probs.append(f"audience post links somewhere else: {url}")
     probs += quality(t, limit)
     return probs
@@ -450,7 +450,7 @@ def picture(item: dict, cfg: dict) -> str | None:
 
 def limit_for(chans: list[str]) -> int:
     """The length the writer aims at. Long-form channels (Telegram, Facebook, Instagram, Discord) set it; short channels
-    (Bluesky, Threads, Mastodon) get a cut version of the same approved text from formats.fit() (A529, 22 Dec 2026)."""
+    (Bluesky, Threads, Mastodon) get a cut version of the same approved text from formats.fit() (A544, 22 Dec 2026)."""
     maxes = [channels()[c]["max"] for c in chans]
     long = [m for m in maxes if m >= LONG_FORM]
     return min(long) if long else min(maxes)
@@ -518,7 +518,7 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
                     continue
                 cfg = brand_cfg(post.get("world") or "hq")
                 limit = limit_for(fit)
-                link = products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None
+                link = tagged(products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None, (fit or [""])[0], post.get("campaign", ""))
                 text = post["text"].replace("LINK_HERE", link) if link else post["text"]  # launch posts written before go-live
                 probs = lint(text, post.get("kind", "audience"), limit, link, cfg)
                 item = {"id": iid, "slot": slot["id"], "world": post.get("world"), "kind": post.get("kind", "audience"),
@@ -668,7 +668,7 @@ def serverless_updates() -> tuple[list[dict], list[str]]:
 
 
 def ceo() -> str:
-    return os.environ.get("CEO_CHAT_ID", "")
+    return "" if (chat := os.environ.get("CEO_CHAT_ID", "")).startswith(("-", "@")) else chat  # private chat, never a channel
 
 
 def buttons(kind: str, key: str, label_yes="✅ Post") -> dict:
@@ -722,7 +722,7 @@ def ask_cards() -> int:
         it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat())
         byday.setdefault(it["id"][:8], 0)
         byday[it["id"][:8]] += 1
-        touched[qf] = q
+        save(qf, q)  # save at once, so a later network error can't leave a sent card marked draft
         sent += 1
     for day, n in byday.items():
         when = datetime.strptime(day, "%Y%m%d").strftime("%a %d %b")
@@ -778,11 +778,15 @@ def poll(st: dict | None = None) -> dict:
                 done["ignored"] += 1
                 continue
             parts = (cq.get("data") or "").split(":", 2)
-            if parts[0] not in ("ap", "ch", "ld"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
+            if parts[0] not in ("ap", "ch", "ld", "sd", "ms"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
                 done["ignored"] += 1
                 continue
-            note = "Done"
-            if len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
+            note, stay = "Done", []
+            if len(parts) == 3 and parts[0] in ("sd", "ms"):  # sales desk (sales/desk/taps.py) or money scout (money-scout/ms_taps.py) cards
+                sys.path.insert(0, str(ROOT / "00-hq" / ("sales/desk" if parts[0] == "sd" else "money-scout"))); taps = __import__("taps" if parts[0] == "sd" else "ms_taps"); note, stay = taps.record(parts[1], parts[2]), taps.left(cq["data"]) if parts[0] == "sd" else []
+                if parts[0] == "sd" and parts[1] in "ynrwl":
+                    st.setdefault("sales_taps", []).append({"tap": cq["id"], "action": parts[1], "lead": parts[2][:16], "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}); del st["sales_taps"][:-300]
+            elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
                 done[key] += ids
@@ -806,7 +810,7 @@ def poll(st: dict | None = None) -> dict:
                 m = cq.get("message") or {}
                 if m.get("message_id"):
                     tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
-                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]]})
+                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]] + stay})
             except RuntimeError as e:  # an old card can't be edited; the decision is already saved
                 print(f"card update skipped: {e}")
         elif "my_chat_member" in u:
@@ -931,7 +935,7 @@ def post_youtube(item, st, env):
 
 
 def post_mastodon(item, st, env):
-    """Mastodon (A529): free, no app review; a token with write:statuses from the brand account's own server."""
+    """Mastodon (A544): free, no app review; a token with write:statuses from the brand account's own server."""
     base = env["MASTODON_BASE_URL"].rstrip("/")
     if not re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}", base):
         raise RuntimeError("MASTODON_BASE_URL must be the server's https address, e.g. https://mastodon.social")
@@ -941,7 +945,7 @@ def post_mastodon(item, st, env):
 
 
 def post_discord(item, st, env):
-    """Discord (A529): the Kalpa Labs server's announcement channel webhook. Mentions are switched off so a post can never
+    """Discord (A544): the Kalpa Labs server's announcement channel webhook. Mentions are switched off so a post can never
     ping @everyone or anyone else."""
     url = env["DISCORD_WEBHOOK_URL"]
     if not re.fullmatch(r"https://(?:discord|discordapp)\.com/api/webhooks/\d+/[\w-]+", url):
@@ -1006,11 +1010,9 @@ def publish(env=None) -> dict:
 
 
 # ---------------------------------------------------------------- sales follow-up: website sign-ups
-REPLY = {  # WhatsApp template body, as submitted to Meta (utility). {{1}} = first name, {{2}} = what they asked about
-    "template": "kalpa_signup_reply",
-    "body": "Hi {{1}}, thank you for your request to Kalpa Labs about {{2}}. We have noted it and will message you here "
-            "as soon as it is ready for you. Reply STOP if you don't want messages from us.",
-}
+REPLY = {"template": "kalpa_signup_reply",  # WhatsApp template as submitted to Meta: {{1}} first name, {{2}} their topic
+         "body": "Hi {{1}}, thank you for your request to Kalpa Labs about {{2}}. We have noted it and will message you here "
+                 "as soon as it is ready for you. Reply STOP if you don't want messages from us."}
 INTEREST = {"salon": "BotBhai for your business", "kits": "exam and money kits", "other": "your request"}
 
 
@@ -1206,8 +1208,6 @@ def unhook(env=None) -> str:
     tg("deleteWebhook", tok, drop_pending_updates=False)
     after = tg("getWebhookInfo", tok) or {}
     return "removed the old n8n Cloud webhook" if not (after.get("url") if isinstance(after, dict) else "") else "removal did not stick"
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook", "bio"])
@@ -1218,7 +1218,9 @@ def main(argv=None) -> int:
         ask = (lambda msgs: "Close the book and write down three things you remember from today's topic. "
                             "Then check what you missed. This recall habit beats re-reading.") if a.offline else None
         made = plan(a.days, ask)
-        print(json.dumps({"made": len(made), "card_ready": sum(1 for m in made if m["status"] == "draft"),
+        import render_reel  # noqa: PLC0415
+        reels = [] if a.offline else render_reel.render_missing_reels(ROOT, MEDIA)
+        print(json.dumps({"made": len(made), "reels": reels, "card_ready": sum(1 for m in made if m["status"] == "draft"),
                           "held": [f"{m['id']}: {m['problems'][:2]}" for m in made if m["problems"]]}, ensure_ascii=False))
     elif a.cmd == "unhook":
         print(unhook())

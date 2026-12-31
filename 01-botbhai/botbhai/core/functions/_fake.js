@@ -2,7 +2,7 @@
 module.exports = function installFake(seed) {
   Object.assign(process.env, { WA_VERIFY_TOKEN: "verify", WA_ACCESS_TOKEN: "x", WA_APP_SECRET: "appsecret", SUPABASE_URL: "https://fake.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "k",
     TURNSTILE_SECRET_KEY: "ts-secret", TURNSTILE_SITE_KEY: "1x00000000000000000000AA" });
-  const store = Object.assign({ clients: [], vault: [], sessions: [], leads: [], messages: [], ad_stats: [], members: [], jobs: [], bookings: [], processed: [], invoices: [], invoice_counters: [], wa_charges: [], bot_errors: [], audit_log: [], push_subs: [], agent_keys: [], client_activity: [] }, seed);
+  const store = Object.assign({ clients: [], vault: [], consents: [], reminder_log: [], sessions: [], leads: [], messages: [], ad_stats: [], members: [], jobs: [], bookings: [], processed: [], invoices: [], invoice_counters: [], wa_charges: [], bot_errors: [], audit_log: [], push_subs: [], agent_keys: [], client_activity: [] }, seed);
   const graph = { sent: [], calls: [], responses: {}, turnstile: [] };
   const usedTokens = new Set();
   global.fetch = async (url, opts = {}) => {
@@ -36,6 +36,20 @@ module.exports = function installFake(seed) {
       if (taken >= Math.max(p.p_capacity, 1)) return ok(false);
       if (p.p_replaces_date) store.bookings.filter((b) => b.client_id === p.p_client && b.contact === p.p_contact && b.date_iso === p.p_replaces_date && b.slot === p.p_replaces_slot && b.status === "confirmed").forEach((b) => { b.status = "rescheduled"; });
       store.bookings.push({ id: "bk" + (store.bookings.length + 1), client_id: p.p_client, contact: p.p_contact, name: p.p_name, service: p.p_service, date_iso: p.p_date, slot: p.p_slot, status: "confirmed", source: p.p_source });
+      return ok(true);
+    }
+    if (u.pathname.endsWith("/rpc/book_interval")) { // same logic as the SQL function (real Postgres: supabase/test.sh)
+      const p = JSON.parse(opts.body); const day = (b) => b.client_id === p.p_client && b.date_iso === p.p_date && b.status === "confirmed";
+      if (!(p.p_end > p.p_start)) return ok(false);
+      if (store.bookings.some((b) => day(b) && b.contact === p.p_contact && b.slot === p.p_slot)) return ok(true);
+      const mine = (b) => p.p_replaces_date === p.p_date && p.p_replaces_slot === b.slot && b.contact === p.p_contact;
+      const ov = store.bookings.filter((b) => day(b) && !mine(b) && (b.start_min == null ? b.slot === p.p_slot : b.start_min < p.p_end && p.p_start < b.end_min))
+        .map((b) => ({ s: b.start_min == null ? p.p_start : b.start_min, e: b.end_min == null ? p.p_end : b.end_min, staff: b.staff }));
+      if (p.p_staff && ov.some((o) => o.staff === p.p_staff)) return ok(false);
+      const peak = Math.max(0, ...[p.p_start, ...ov.map((o) => Math.max(o.s, p.p_start))].map((t) => ov.filter((o) => o.s <= t && t < o.e).length));
+      if (peak >= Math.max(p.p_capacity, 1)) return ok(false);
+      if (p.p_replaces_date) store.bookings.filter((b) => b.client_id === p.p_client && b.contact === p.p_contact && b.date_iso === p.p_replaces_date && b.slot === p.p_replaces_slot && b.status === "confirmed").forEach((b) => { b.status = "rescheduled"; });
+      store.bookings.push({ id: "bk" + (store.bookings.length + 1), client_id: p.p_client, contact: p.p_contact, name: p.p_name, service: p.p_service, date_iso: p.p_date, slot: p.p_slot, status: "confirmed", source: p.p_source, start_min: p.p_start, end_min: p.p_end, staff: p.p_staff });
       return ok(true);
     }
     if (u.pathname.endsWith("/rpc/create_invoice")) { // same logic as the SQL function (numbering tested on real Postgres in supabase/test.sh)

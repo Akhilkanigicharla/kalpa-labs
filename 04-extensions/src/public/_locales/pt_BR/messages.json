@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Autosalvar abas e grupos"
+  "message": "Tab Lifeboat – Salve e recupere suas abas"
  },
  "extDesc": {
-  "message": "Salva todas as abas e grupos sozinho a cada 5 minutos. Restaure com um clique após uma falha. Compartilhe por link ou QR. Sem conta."
+  "message": "Perdeu as abas depois de uma falha ou atualização? O Tab Lifeboat salva janelas e grupos a cada 5 minutos. Restaure com um clique."
  }
 }

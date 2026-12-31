@@ -53,5 +53,24 @@ for r in recipes:
         hits = [1 for dp, _, fs in os.walk(os.path.join(ROOT, "00-hq/vendor/agency-agents")) if r["playbook"] + ".md" in fs]
         hits += [1] if os.path.isfile(os.path.join(ROOT, "00-hq/agents/sops", r["playbook"] + ".md")) else []  # A479 role SOPs
         assert hits, r["playbook"]
+# A613: a recipe that names a role hands it to the task, and the role is real
+import sys as _s; _s.path.insert(0, os.path.join(ROOT, "00-hq/agents/org"))
+import org  # noqa: E402
+for r in recipes:
+    if r.get("role"):
+        role = org.roles()[r["role"]]
+        assert r["owner"] in role["aliases"] and r["kind"] == role["kind"], r["key"]
+Rrole = [{"key": "k", "world": "b1", "owner": "Atithi", "role": "design-first-visitor", "days": "daily", "title": "t", "details": "d"}]
+q, added, _ = feeder.feed("b1", MON, setup([]), Rrole)
+assert q[-1]["role"] == "design-first-visitor"
 assert {r["world"] for r in recipes} == set(WORLD_DIR), "every world gets recurring work"
+# 24 Dec 2026: a job a Claude session left for a team is added once, to that team only
+jobs = [{"id": "J1", "title": "Check the listing", "next": ["read it", "list what is wrong"], "waits": "team", "world": "b4", "at": "2026-12-24T10:00:00+00:00"},
+        {"id": "J2", "title": "Build", "next": ["x"], "waits": "claude", "world": "b4", "at": "2026-12-24T10:00:00+00:00"}]
+q = []
+assert feeder.from_open_work(q, "b4", jobs) == ["W-J1"] and feeder.from_open_work(q, "b4", jobs) == [] and feeder.from_open_work(q, "b1", jobs) == []
+assert q[0]["details"] == "read it list what is wrong" and q[0]["status"] == "todo"
+q = []
+feeder.from_open_work(q, "b4", [{**jobs[0], "id": "J3", "role": "cs-kb-writer", "checker": "content-fact-checker", "proof": "a draft that passes"}])
+assert (q[0]["role"], q[0]["checker"], q[0]["proof"]) == ("cs-kb-writer", "content-fact-checker", "a draft that passes")
 print("feeder: all tests passed")

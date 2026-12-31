@@ -25,6 +25,7 @@ NETLIFY = {
     "Bhasha Kids": ("02-jobcard/apps/bhasha-kids/netlify.toml", "02-jobcard/apps/bhasha-kids", True),
 }
 HEADERS_FILES = {"Calculators (b5)": ("05-deals/site/public/_headers", "05-deals/site/dist", False)}
+CAMERA_OK = {"Photo Studio", "/apps/photo/index.html", "/apps/photo/"}   # live camera guide (25 Dec 2026), on its own page
 BOTBHAI_FRAMED = {"/", "/index.html"}                      # chat page opened by widget.js on client sites
 BOTBHAI_OWNER = ["inbox", "dashboard", "billing", "admin", "onboard"]   # owner screens: never framed
 
@@ -124,9 +125,8 @@ class Common:
         self.assertEqual(h.get("x-content-type-options"), "nosniff", name)
         self.assertEqual(referrer(h.get("referrer-policy")), ref, name)
         pp = permissions(h.get("permissions-policy", ""))
-        self.assertEqual(pp.get("camera"), "()", f"{name}: no page needs the camera API (photo-studio uses a file picker)")
-        self.assertEqual(pp.get("geolocation"), "()", name)
-        self.assertEqual(pp.get("microphone"), "(self)" if mic else "()", name)
+        self.assertEqual(pp.get("camera"), "(self)" if name in CAMERA_OK else "()", f"{name}: camera only for Photo Studio's guide")
+        self.assertEqual((pp.get("geolocation"), pp.get("microphone")), ("()", "(self)" if mic else "()"), name)
 
     def assert_csp(self, name, value, framed=False):
         c = csp(value)

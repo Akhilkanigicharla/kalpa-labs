@@ -6,13 +6,13 @@ Images in this folder come from the real built extension (`npm run test:store` i
 
 ## Name
 
-Tab Lifeboat – Auto-save Tabs & Tab Groups
+Tab Lifeboat – Auto-save & Restore Tabs
 
-(42 characters; the store reads it from `extName` in `src/public/_locales/en/messages.json`. Translations: `listing-i18n/<code>.md`.)
+(39 characters; the store reads it from `extName` in `src/public/_locales/en/messages.json`. 23 Dec 2026: new title, summary and description for all 13 languages in `listing-i18n/2026-12-23/`, with the research in `research/listing-keywords-2026-12-23.md`; older translations: `listing-i18n/<code>.md`.)
 
 ## Short description
 
-Auto-saves every tab and tab group every 5 minutes. One-click restore after a crash. Share tabs by link or QR. No account needed.
+Lost your tabs after a crash or update? Tab Lifeboat saves every window and group every 5 minutes. One-click restore. No account.
 
 ## Description
 

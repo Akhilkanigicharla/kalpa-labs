@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Telugu deals channel poster (b5, roadmap A58). Python standard library only.
 
-Reads deals.json (filled by the team by hand, never scraped) and tips.json,
-picks 3-5 deals a day into fixed IST slots, writes the Telugu post from a
-template and posts it to the Telegram channel. Reuses post.py's Disclosure
-Gate (ASCI #ad in the first 2 lines, price "as of" + "may change", no loan /
-insurance / MF / broker words or links).
+Reads deals.json (filled by the team by hand, never scraped) and tips.json, picks 3-5 deals a day into fixed IST
+slots, writes the Telugu post from a template and posts it to the Telegram channel. Reuses post.py's Disclosure
+Gate (ASCI #ad in the first 2 lines, price "as of" + "may change", no loan / insurance / MF / broker words or
+links).
 
 Added here:
-  * RBI credit-card rules (PLAN.md §3b): EarnKaro/BankKaro links only, joining
-    fee + annual fee + eligibility + issuer terms link + disclaimer on every
-    card post, "free" only for lifetime-free cards, max 1 card post a day.
+  * RBI credit-card rules (PLAN.md §3b): EarnKaro/BankKaro links only, joining fee + annual fee + eligibility +
+    issuer terms link + disclaimer on every card post, "free" only for lifetime-free cards, max 1 card post a day.
   * "No-cost EMI" wording is refused everywhere.
   * UTM tags on links (short links are left alone so redirects keep working).
   * Duplicate guard: state.json keeps posted ids/URLs; an id never repeats, a
@@ -43,9 +41,10 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import affiliate
+import amazon_direct
 import picker
 import post
-import verdict
+import quality_gate, verdict  # noqa: E401  quality_gate: the deal rule of 24 Dec 2026
 
 HERE = Path(__file__).resolve().parent
 IST = post.IST
@@ -193,7 +192,7 @@ def _common_checks(deal_id: str, message: str) -> None:
 
 def build(d: dict, now: datetime) -> str:
     """Telugu post for one deal, through post.py's Disclosure Gate. Raises GateError."""
-    did, kind = d["id"], d["kind"]
+    did, kind = quality_gate.require(d, now)  # one real product, price checked within the hour, proof, end date
     title = str(d.get("title_te", "")).strip()
     if not title:
         raise post.GateError(f"{did}: title_te (Telugu title) is missing")
@@ -250,7 +249,7 @@ def build(d: dict, now: datetime) -> str:
                      price_as_of=post.parse_ist(d["price_as_of"]) if kind == "product" and d.get("price_as_of") else None)
     message = post.compose(deal)
     if kind == "product":
-        fee_block = verdict.lines(d, now.date())
+        fee_block = quality_gate.verdict_lines(d, now.date())  # + second store's price and the end date
     if affiliate.is_amazon(link):  # Amazon Associates: tagged link + the exact s.10 statement next to it
         fee_block = [*fee_block, affiliate.AMAZON_DISCLOSURE]
     if fee_block:
@@ -262,8 +261,9 @@ def build(d: dict, now: datetime) -> str:
 
 
 def _offer_lines(d: dict, now: datetime) -> list[str]:
-    """A store's own sale or coupon (picker.py). No item price is stated, so no 'as of' line; the end date and an
-    honest note take the verdict's place."""
+    """A store's own sale or coupon (picker.py; Amazon's own pages: amazon_direct.py). No item price, no 'as of' line."""
+    if d.get("source") == amazon_direct.KIND_SOURCE:  # Akhil's own Associates tag, 23 Dec 2026
+        return amazon_direct.post_lines(d, post.GateError)
     did = d["id"]
     if d.get("source") != "cuelinks-offers":
         raise post.GateError(f"{did}: offers come only from the Cuelinks offers feed (source 'cuelinks-offers')")
@@ -323,7 +323,7 @@ def _fresh_for(d: dict, now: datetime) -> bool:
 
 def _eligible(d: dict, state: dict, now: datetime, live: bool, taken: set) -> bool:
     day = now.date()
-    if d["id"] in taken or (live and d.get("sample")):
+    if d["id"] in taken or (live and d.get("sample")) or quality_gate.repeat(d, state, now):  # 7-day repeat rule
         return False
     if d["id"] in {x["id"] for x in state["dead"]}:
         return False
@@ -391,8 +391,8 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
                     result["dead"].append(d["id"])
                     out(f"DEAD LINK {d['id']}: skipped, next deal takes the {hhmm} slot")
                     continue
-                if status != "ok":
-                    out(f"NOTE {d['id']}: link could not be checked ({status}); posting anyway")
+                if status != "ok" and quality_gate.ENFORCE:  # the deal rule: post only a link we saw working
+                    refused.add(d["id"]); result["refused"].append(d["id"]); out(f"HELD {d['id']}: link not seen working ({status})"); continue  # noqa: E702
             taken.add(d["id"])
             if send is None:
                 result["dry_run"].append(d["id"])
@@ -405,7 +405,7 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
                     out(f"SEND FAILED {d['id']} @ {slot}: {e}")
                     return result
                 state["posted"].append({"id": d["id"], "url": normalise(d["link"]), "kind": d["kind"],
-                                        "slot": slot, "at": now.isoformat(),
+                                        "slot": slot, "at": now.isoformat(), "store": d.get("store"), "title": d.get("title_te"),
                                         **({"offer_id": d["offer_id"]} if d.get("offer_id") is not None else {})})
                 result["posted"].append({"id": d["id"], "kind": d["kind"], "slot": slot, "message": message})
             break
@@ -498,7 +498,7 @@ def main(argv: list[str] | None = None) -> int:
         validate_deals(deals)
         deals = affiliate.fill_links(deals, os.environ)  # product_page -> affiliate link (needs CUELINKS_API_KEY)
         pick_day = date.fromisoformat(a.day) if a.day else (post.parse_ist(a.now) if a.now else datetime.now(IST)).date()
-        auto = picker.auto_deals(pick_day, os.environ)  # store offers from the Cuelinks feed; [] without the key
+        auto = picker.auto_deals(pick_day, os.environ) + amazon_direct.pick(pick_day, os.environ)  # Cuelinks offers + Amazon
         deals += auto
         auto_ids = {d["id"] for d in auto}
         state = load_state(a.state)

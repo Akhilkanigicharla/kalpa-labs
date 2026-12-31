@@ -80,7 +80,7 @@ def jsonld(setup, cfg, page_url, service=None, area=None):
 
 # Kalpa "Kalpavruksha" design system (00-hq/design/tokens.css), trimmed to what a client site needs. Light + dark.
 # The WhatsApp button is hero canopy green with a fruit-gold ring: AA contrast in both themes (test_seo.py checks it).
-LIGHT = {"bg": "#f2eee3", "panel": "#fcfaf4", "fg": "#1e2a1f", "muted": "#5a6152", "rule": "#dcd5c3", "accent": "#2f6a3a",
+LIGHT = {"bg": "#fafaf8", "panel": "#ffffff", "fg": "#1e2a1f", "muted": "#5a6152", "rule": "#e5e5e1", "accent": "#2f6a3a",
          "hero": "#1d3a25", "hero-fg": "#f4eedc", "gold": "#c38e12", "madder": "#8a4a28"}
 DARK = {"bg": "#0f1912", "panel": "#16231a", "fg": "#ece7d8", "muted": "#a8b39b", "rule": "#2a3a2d", "accent": "#8fcb8c",
         "hero": "#17301f", "hero-fg": "#f4eedc", "gold": "#e8b64a", "madder": "#d98b5f"}
@@ -89,7 +89,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 def _vars(d): return ";".join(f"--{k}:{v}" for k, v in d.items())
 CSS = (":root{" + _vars(LIGHT) + ";--f-display:'Rozha One','Noto Serif',Georgia,serif;--f-body:'Anek Latin','Anek Telugu',system-ui,-apple-system,'Segoe UI',sans-serif;"
        "--temple:radial-gradient(circle at 7px 5px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 10px,linear-gradient(135deg,transparent 0 50%,var(--madder) 50%) 0 0/7px 10px}"
-       "@media (prefers-color-scheme:dark){:root{" + _vars(DARK) + ";color-scheme:dark}}"
+       "@media (prefers-color-scheme:dark) and (max-width:0px){:root{" + _vars(DARK) + ";color-scheme:dark}}"
        "*{box-sizing:border-box}body{margin:0;font:17px/1.6 var(--f-body);color:var(--fg);background-color:var(--bg);"
        "background-image:radial-gradient(color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1.4px);background-size:18px 18px}"
        "body::before{content:'';display:block;height:10px;background:var(--temple)}"
@@ -113,7 +113,7 @@ def page(setup, cfg, title, desc, body, url, service=None, area=None):
     wa = html.escape(f"https://wa.me/{cfg['whatsapp']}?text=" + urllib.parse.quote(("Hi, I'd like to book " + (service or "")).strip()))
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">
-<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:site_name" content="{html.escape(cfg['business'])}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_image(cfg)}"><meta property="og:image:alt" content="{html.escape(cfg['business'])}"><meta name="twitter:card" content="summary_large_image">
 {FONTS}<style>{CSS}</style>{ld}</head><body><main>{body}</main><a class="wa" href="{wa}">Book on WhatsApp</a></body></html>"""
 

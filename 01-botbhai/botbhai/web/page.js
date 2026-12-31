@@ -103,7 +103,7 @@ function loadTurnstile() {
 async function humanCheck(sitekey, text, shown) {
   const m = $("#msgs"); m.querySelectorAll(".ts").forEach((x) => x.remove());
   const box = document.createElement("div"); box.className = "ts"; m.appendChild(box); m.scrollTop = m.scrollHeight;
-  const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark) and (max-width: 0px)").matches ? "dark" : "light")) === "dark";
   try {
     (await loadTurnstile()).render(box, { sitekey, action: "booking", theme: dark ? "dark" : "light", size: "flexible",
       callback: (token) => { box.remove(); send(text, shown, token); } }); // resend the same message: the server replays the same booking
@@ -117,7 +117,7 @@ async function send(text, shown, turnstile, silent) {
   if (LIVE_CLIENT) {
     try {
       const r = await fetch("/.netlify/functions/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ client: LIVE_CLIENT, visitor, text, source: speak ? "voice" : "web", turnstile, lang: lang.slice(0, 2) }) });
-      const j = await r.json(); replies = j.replies || []; check = j.check && j.check.sitekey ? j.check : null;
+      const j = await r.json(); replies = j.replies || [{ text: r.status === 429 ? "That's a lot of messages 🙏 Please wait a minute and try again." : "Something went wrong. Please try again in a moment." }]; check = j.check && j.check.sitekey ? j.check : null;
     } catch (e) { replies = [{ text: "Connection problem. Please try again in a moment." }]; }
   } else {
     const out = B.createBot(niche).handle(state, text, { contact: "demo visitor", source: speak ? "voice" : "web", lang: lang.slice(0, 2) });

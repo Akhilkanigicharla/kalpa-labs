@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Autosalva schede e gruppi"
+  "message": "Tab Lifeboat – Salva e ripristina le schede"
  },
  "extDesc": {
-  "message": "Salva da solo schede e gruppi ogni 5 minuti. Ripristino con un clic dopo un crash. Condividi via link o QR. Senza account."
+  "message": "Schede perse dopo un crash o un aggiornamento? Tab Lifeboat salva finestre e gruppi ogni 5 minuti e li riapre con un clic."
  }
 }

@@ -52,8 +52,7 @@ SOFTWARE.
 
 ## Fonts
 
-Bundled from the @fontsource packages, all under the SIL Open Font License 1.1:
+Bundled from the Kalpa UI type system (00-hq/design/kui, files from the @fontsource packages), under the SIL Open Font License 1.1:
 
-- Fraunces (Undercase Type)
-- Figtree (Erik Kennedy)
-- Geist Mono (Vercel)
+- IBM Plex Sans (IBM Corp.)
+- IBM Plex Mono (IBM Corp.)

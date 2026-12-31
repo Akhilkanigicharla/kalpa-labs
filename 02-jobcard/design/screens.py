@@ -29,7 +29,7 @@ CHECK = r"""() => {
     empty: [...document.querySelectorAll('[data-jc]')].filter((n) => n.offsetParent !== null && (!n.textContent.trim() || /undefined|NaN|null/.test(n.textContent))).map((n) => n.dataset.jc),
     hero: getComputedStyle(document.documentElement).getPropertyValue('--hero').trim().toLowerCase() };
 }"""
-HERO = {"light": "#1d3a25", "dark": "#17301f"}
+HERO = {"light": "#1d3a25", "dark": "#1d3a25"}  # light only since 23 Dec 2026 (Akhil: no black theme)
 SHOTS = [("record", "app.html", None), ("card", "app.html", "card"), ("bill", "app.html", "bill"), ("remind", "app.html", "remind")]
 
 

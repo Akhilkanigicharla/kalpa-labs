@@ -4,6 +4,7 @@ import json, os, sys, tempfile
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worlds_health as wh
+import output_check as oc_mod
 
 NOW = datetime(2026, 12, 18, 3, 0, tzinfo=timezone.utc)
 iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -212,15 +213,51 @@ check("last_backup" in json.load(open(sf4))["_fails"]["build:night-shift coder"]
 wh.main(["--mode", "check", "--state", sf4, "--dry-run", "--now", iso(NOW)])
 check(json.load(open(sf4))["_fails"] == {}, "without the fake the check passes and the count resets")
 
+# output: a job that runs green but produces nothing (23 Dec 2026 deals stall: last post 18 Dec, every run green)
+od = tempfile.mkdtemp()
+os.makedirs(os.path.join(od, "x"))
+oc = {"file": "x/state.json", "list": "posted", "field": "at", "max_hours": 30}
+def write_state(rows):
+    json.dump({"posted": rows}, open(os.path.join(od, "x", "state.json"), "w"))
+write_state([{"at": "2026-12-14T10:42:00+05:30"}, {"at": (NOW - timedelta(hours=5)).isoformat()}])
+check(oc_mod.check_output(oc, NOW, od) is None, "a post 5 h ago is healthy (newest wins, not the last row)")
+write_state([{"at": "2026-12-18T22:39:00+05:30"}])
+p = oc_mod.check_output(oc, datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc), od)
+check(p and "h ago" in p and "produced nothing" in p, f"5 quiet days are caught: {p}")
+write_state([])
+check(oc_mod.check_output(oc, NOW, od) == "nothing recorded yet", "empty record is named")
+check(oc_mod.check_output({**oc, "file": "../etc/passwd"}, NOW, od) == "file is outside the repo", "no reading outside the repo")
+check(oc_mod.check_output({**oc, "file": "x/missing.json"}, NOW, od) == "could not read its record", "missing file is named")
+write_state([{"at": "2026-12-23T10:00:00"}])  # no zone: read as IST, like the poster writes
+check(oc_mod.check_output(oc, datetime(2026, 12, 23, 5, 0, tzinfo=timezone.utc), od) is None, "naive time read as IST")
+
+# saved copies: the nightly database backup ran green from 9 to 24 Dec 2026 while its secrets were missing and it saved nothing
+bk = {"type": "output", "label": "database backup", "artifacts": ["db-botbhai", "db-jobcard"], "max_hours": 30}
+fresh = {"created_at": "2026-12-17T20:41:00Z", "expired": False}
+NB = datetime(2026, 12, 18, 6, 0, tzinfo=timezone.utc)
+check(oc_mod.check_output(bk, NB, artifacts=lambda n: [fresh]) is None, "a copy saved last night for each database is healthy")
+p = oc_mod.check_output(bk, NB, artifacts=lambda n: [fresh] if n == "db-jobcard" else [])
+check(p == "no copy saved for db-botbhai", f"a green run that saved nothing is named: {p}")
+p = oc_mod.check_output(bk, NB, artifacts=lambda n: [{**fresh, "created_at": "2026-12-14T20:41:00Z"}])
+check(p and "db-botbhai" in p and "81 h ago" in p, f"an old copy is flagged: {p}")
+check("db-botbhai" in (oc_mod.check_output(bk, NB, artifacts=lambda n: [{**fresh, "expired": True}]) or ""), "an expired copy does not count")
+check(oc_mod.check_output(bk, NB, artifacts=lambda n: None) == "could not read the list of saved copies", "an unreadable list is never called healthy")
+
 # the real config is valid: every check has a known type, a label and a level
 real = json.load(open(os.path.join(wh.ROOT, "00-hq", "status", "health-checks.json"), encoding="utf-8"))
 ids = [w["id"] for w in real["worlds"]]
 check(len(ids) == len(set(ids)), "world ids unique")
 for w in real["worlds"]:
     for c in w["checks"]:
-        check(c["type"] in ("url", "workflow", "timer", "provider", "extra") and c.get("label") and c.get("level") in ("down", "warn", "info"), f"check ok {w['id']} {c.get('label')}")
+        check(c["type"] in ("url", "workflow", "timer", "provider", "extra", "output") and c.get("label") and c.get("level") in ("down", "warn", "info"), f"check ok {w['id']} {c.get('label')}")
         if c["type"] in ("workflow", "timer"):
             check(os.path.exists(os.path.join(wh.ROOT, ".github", "workflows", c["file"])), f"workflow exists {c['file']}")
+        if c["type"] == "output" and c.get("artifacts"):
+            wf = open(os.path.join(wh.ROOT, ".github", "workflows", "db-backup.yml"), encoding="utf-8").read()
+            check("name: db-${{ matrix.world }}" in wf and all(n[3:] in wf for n in c["artifacts"]), "backup check names match what db-backup.yml saves")
+        elif c["type"] == "output":
+            check(os.path.exists(os.path.join(wh.ROOT, c["file"])) and c.get("list") and c.get("field") and c.get("max_hours"),
+                  f"output record exists {c['file']}")
         if c["type"] == "provider":
             check(c["provider"] in wh.PROVIDERS, f"provider known {c['provider']}")
         if c.get("backup"):

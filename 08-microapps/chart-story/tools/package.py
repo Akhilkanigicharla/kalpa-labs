@@ -13,7 +13,7 @@ SKIP = {"__pycache__", ".DS_Store"}
 
 
 def version():
-    with open(os.path.join(SKILL, "scripts", "chartstory", "__init__.py")) as fh:
+    with open(os.path.join(SKILL, "scripts", "chartstory", "__init__.py"), encoding="utf-8") as fh:
         src = fh.read()
     return re.search(r'VERSION = "([^"]+)"', src).group(1)
 

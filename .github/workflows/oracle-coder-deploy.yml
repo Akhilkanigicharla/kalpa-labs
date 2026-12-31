@@ -9,6 +9,7 @@ on:
     inputs:
       mode: { description: "install | smoke | run | pushcheck", default: "smoke" }
       host: { description: "Second Oracle server IP (empty = variable N8N_ORACLE_HOST, else 129.159.237.246)", default: "" }
+      engine: { description: "keep | claude | dsh (DeepSeek Harness, see dsh_engine.py)", default: "keep" }
   push:
     branches: [main]
     paths: ["00-hq/oracle-coder/**", ".github/workflows/oracle-coder-deploy.yml"]
@@ -23,15 +24,17 @@ jobs:
       GOLD: ${{ vars.ORACLE_HOST }}
       U: ${{ vars.ORACLE_USER || 'ubuntu' }}
       MODE: ${{ inputs.mode || 'install' }}
+      ENGINE: ${{ inputs.engine || 'keep' }}
     steps:
       - uses: actions/checkout@v4
       - name: Tests
-        run: python3 00-hq/oracle-coder/test_kalpa_coder.py && bash -n 00-hq/oracle-coder/install.sh
+        run: python3 00-hq/oracle-coder/test_kalpa_coder.py && python3 00-hq/oracle-coder/test_dsh_engine.py && bash -n 00-hq/oracle-coder/install.sh
       - name: Never the gold-bot server
         run: |
           [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
           [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server (ORACLE_HOST); refusing"; exit 1; }
           case "$MODE" in install|smoke|run|pushcheck) ;; *) echo "::error::mode must be install, smoke, run or pushcheck"; exit 1;; esac
+          case "$ENGINE" in keep|claude|dsh) ;; *) echo "::error::engine must be keep, claude or dsh"; exit 1;; esac
       - name: SSH key
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
         run: |
@@ -47,7 +50,12 @@ jobs:
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-coder'
-          scp "${O[@]}" 00-hq/oracle-coder/{install.sh,kalpa_coder.py,kalpa-coder.service,kalpa-coder.timer} "$U@$HOST:~/kalpa-coder/"
+          scp "${O[@]}" 00-hq/oracle-coder/{install.sh,kalpa_coder.py,dsh_engine.py,kalpa-coder.service,kalpa-coder.timer} "$U@$HOST:~/kalpa-coder/"
+          # engine choice goes in before install.sh, which installs dsh (and Node.js 24) only for CODER_ENGINE=dsh
+          if [ "$ENGINE" != keep ]; then
+            { [ "$ENGINE" = dsh ] && echo CODER_ENGINE=dsh; true; } |
+              ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; mkdir -p /etc/kalpa; touch /etc/kalpa/coder.env; sed -i /^CODER_ENGINE=/d /etc/kalpa/coder.env; cat >> /etc/kalpa/coder.env"'
+          fi
           ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-coder/install.sh'
           # keys: one root-only file, rewritten each deploy; CODER_* lines already on the server are kept
           { [ -n "$OR" ] && printf 'OPENROUTER_API_KEY=%s\n' "$OR"; [ -n "$TG" ] && printf 'TELEGRAM_BOT_TOKEN=%s\n' "$TG"; true; } |

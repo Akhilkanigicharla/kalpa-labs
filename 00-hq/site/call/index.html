@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call Kalpa AI — Live Inbound Audio Agent | Kalpa Labs</title>
+  <meta name="description" content="Call Kalpa Labs' 5-language AI audio concierge. Ask any enquiry, learn how our products work, and get email guides routed via Kalpa Brain." />
+  <link rel="canonical" href="https://kalpalabs.dpdns.org/call/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:site_name" content="Kalpa Labs" />
+  <meta property="og:title" content="Call Kalpa AI — Live Inbound Audio Agent" />
+  <meta property="og:description" content="Live 5-language AI audio concierge for all Kalpa Labs products — enquiry, guided walkthrough, and Brain-managed follow-up." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kalpalabs.dpdns.org/call/" />
+  <meta property="og:image" content="https://kalpalabs.dpdns.org/og.png" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Call Kalpa AI","url":"https://kalpalabs.dpdns.org/call/","description":"Inbound AI audio concierge and customer guide for all Kalpa Labs products, routed through the Kalpa Company Brain."}</script>
+  <link rel="stylesheet" href="/call/call.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Kalpa Labs</a>
+    <a class="back" href="/">All products</a>
+  </header>
+  <main class="wrap">
+    <section class="card hero" aria-labelledby="h-call">
+      <p class="eyebrow">Kalpa Labs AI Concierge · Powered by Company Brain</p>
+      <h1 id="h-call">Call Kalpa AI live</h1>
+      <p class="sub">Speak in English, తెలుగు, हिन्दी, Tenglish, or Hinglish. Ask any enquiry — our AI teaches you how each Kalpa Labs product works and routes your follow-up through the Kalpa Brain.</p>
+
+      <div class="row">
+        <label class="field">
+          <span>Language</span>
+          <select id="lang">
+            <option value="">Auto-detect (5 languages)</option>
+            <option value="en">English</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te-latn">Tenglish</option>
+            <option value="hi-latn">Hinglish</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Product / Enquiry topic</span>
+          <select id="biz">
+            <option value="kalpa">All Kalpa Labs Products</option>
+            <option value="map-story">Map Story &amp; Chart Story Reels</option>
+            <option value="kits">Exam Kits &amp; Free Study Tracker</option>
+            <option value="botbhai">BotBhai Business Automation</option>
+            <option value="tab-lifeboat">Tab Lifeboat Pro Extension</option>
+            <option value="ledger-peaks">Ledger Peaks AI FinOps</option>
+            <option value="agent-team">Agent Team Template Pack</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="dialer">
+        <div class="orb" id="orb" aria-live="polite">
+          <span id="status">Ready to call</span>
+          <strong id="timer">00:00</strong>
+        </div>
+        <div class="controls">
+          <button type="button" class="btn btn-call" id="btnCall">Start Audio Call</button>
+          <button type="button" class="btn btn-talk" id="btnTalk" hidden>Tap to Speak</button>
+          <button type="button" class="btn btn-end" id="btnEnd" hidden>End Call</button>
+        </div>
+      </div>
+
+      <div class="log" id="log" aria-label="Call transcript"></div>
+
+      <form class="typebar" id="typeForm">
+        <label class="sr-only" for="typeIn">Type instead of speaking</label>
+        <input id="typeIn" type="text" maxlength="500" placeholder="Or type your question during the call..." />
+        <button type="submit" class="btn btn-send">Send</button>
+      </form>
+    </section>
+
+    <section class="card lead-card" aria-labelledby="h-lead">
+      <p class="eyebrow">Routed via Kalpa Company Brain</p>
+      <h2 id="h-lead">Get your personalized guide &amp; callback</h2>
+      <p class="sub">Our Company Brain logs your enquiry, sends your product guide by email, and schedules a callback with Akhil within 1 working day (IST).</p>
+      <form id="leadForm" novalidate>
+        <div class="row">
+          <label class="field">
+            <span>Your name</span>
+            <input id="lName" type="text" required maxlength="80" autocomplete="name" placeholder="e.g. Ravi Kumar" />
+          </label>
+          <label class="field">
+            <span>Email (for guide &amp; links)</span>
+            <input id="lEmail" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com" />
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <span>Phone / WhatsApp</span>
+            <input id="lPhone" type="tel" required maxlength="16" autocomplete="tel" placeholder="+91 98765 43210" />
+          </label>
+          <label class="field">
+            <span>Best time to call (IST)</span>
+            <input id="lTime" type="text" maxlength="60" placeholder="e.g. Today 6 PM IST" />
+          </label>
+        </div>
+        <label class="field">
+          <span>What would you like help with?</span>
+          <input id="lNeed" type="text" required maxlength="240" placeholder="e.g. How to use Map Story or set up BotBhai" />
+        </label>
+        <label class="check">
+          <input id="lConsent" type="checkbox" required />
+          <span>Yes, it is OK for Kalpa Labs to email, call, or WhatsApp me about this enquiry.</span>
+        </label>
+        <button type="submit" class="btn btn-call" id="btnLead">Send Enquiry to Kalpa Brain</button>
+        <p class="msg" id="leadMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>Kalpa Labs · Hyderabad, India · AI audio concierge managed by Kalpa Brain (you are speaking with an AI). <a href="/privacy.html">Privacy</a></p>
+  </footer>
+  <script src="/call/call.js" defer></script>
+</body>
+</html>

@@ -1,53 +1,12 @@
 #!/usr/bin/env python3
 """Offline tests for the company brain: no network, fake GitHub / Telegram / model answers. Run: python3 00-hq/brain/test_brain.py"""
-import json, os, re, sys, tempfile, unittest
+import json, os, re, sys, unittest
 from datetime import timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brain as B  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WF = os.path.join(ROOT, ".github", "workflows")
-OWNER = "1905524851"
-
-
-def ago(**kw):
-    return B.iso(B.now_utc() - timedelta(**kw))
-
-
-class Fake:
-    """Records every HTTP call; answers from a table of (method, url regex) -> (status, body)."""
-    def __init__(self, table=None):
-        self.table, self.calls = list(table or []), []
-
-    def __call__(self, method, url, headers=None, body=None, timeout=30, tries=3, raw=False):
-        self.calls.append((method, url, body))
-        for m, rx, ans in self.table:
-            if m == method and re.search(rx, url):
-                return ans(body) if callable(ans) else ans
-        return 404, {"error": "not faked"}
-
-
-def make(table=None, env=None, tg=None, dry=False, models_call=None):
-    cfg = B.load_config()
-    cfg["owner_id"] = OWNER
-    st = B.State(tempfile.mkdtemp())
-    gh_call = Fake(table)
-    pol = B.Policy(cfg, st, dry=dry)
-    gh = B.GitHub(cfg, "t", pol, call=gh_call)
-    env = {"TELEGRAM_BOT_TOKEN": "x", "CEO_CHAT_ID": OWNER, **(env or {})}
-    models = B.Models(cfg, env, st, call=models_call or Fake())
-    tg = tg or Fake([("POST", r"/sendMessage$", (200, {"ok": True, "result": {"message_id": 1}})),
-                     ("POST", r"/(answerCallbackQuery|editMessageText)$", (200, {"ok": True, "result": True}))])
-    return B.Brain(cfg, env, st, gh, models, tg_call=tg), gh_call, tg
-
-
-def run(rid, wf, conclusion="failure", status="completed", attempt=1, created=None, updated=None):
-    return {"id": rid, "path": f".github/workflows/{wf}", "conclusion": conclusion, "status": status, "run_attempt": attempt,
-            "created_at": created or ago(minutes=30), "updated_at": updated or ago(minutes=20)}
-
-
-R = re.escape("Akhilkanigicharla/kalpa-labs")
+from testkit import OWNER, ROOT, WF, Fake, ago, card, green_pr, make, run  # noqa: E402,F401
 
 
 class PolicyTests(unittest.TestCase):
@@ -190,6 +149,25 @@ class HealTests(unittest.TestCase):
         b.heal()
         self.assertFalse(any(c[0] == "POST" for c in call.calls))
 
+    def test_red_twice_in_a_row_is_flagged_not_rerun(self):
+        # 23 Dec 2026 on the live server: kit-links was red since 21 Dec (a site that refuses GitHub runners);
+        # a re-run only failed again. Two reds in a row are a real fault: flag it for Akhil, no re-run.
+        prev = {"workflow_runs": [run(20, "kit-links.yml", created=ago(days=2), updated=ago(days=2))]}
+        t = self.table([run(21, "kit-links.yml")]) + [("GET", r"/workflows/kit-links\.yml/runs\?.*status=completed", (200, prev))]
+        b, call, _ = make(t)
+        b.heal()
+        self.assertFalse(any(c[0] == "POST" for c in call.calls))
+        self.assertIn("last two runs", b.st.d["needs_akhil"]["kit-links.yml"]["why"])
+        # the plan will not start it again either
+        p = b.validate_plan({"top": [], "run": [{"workflow": "kit-links.yml"}, {"workflow": "smoke.yml"}]}, [], {})
+        self.assertEqual([r["workflow"] for r in p["run"]], ["smoke.yml"])
+
+    def test_one_red_after_green_is_rerun(self):
+        prev = {"workflow_runs": [run(30, "smoke.yml", conclusion="success")]}
+        t = self.table([run(31, "smoke.yml")]) + [("GET", r"/workflows/smoke\.yml/runs\?", (200, prev))]
+        b, _, _ = make(t)
+        self.assertEqual(b.heal(), ["re-ran smoke.yml"])
+
     def test_green_clears_flag(self):
         b, _, _ = make(self.table([run(6, "smoke.yml", conclusion="success")]))
         b.st.d["needs_akhil"]["smoke.yml"] = {"why": "x"}
@@ -208,7 +186,7 @@ class ModelTests(unittest.TestCase):
         text, model = b.models.ask([{"role": "user", "content": "hi"}])
         self.assertEqual((text, model), ('{"top": []}', "local"))
         cool = b.st.d["llm"]["cool"]["openai/gpt-oss-120b"]
-        self.assertGreater(B.parse_ts(cool) - B.now_utc(), timedelta(hours=20))  # a daily 429 cools for the day
+        self.assertLess(abs(B.parse_ts(cool) - (B.now_utc() + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)), timedelta(minutes=3))  # until 00:00 UTC
 
     def test_none_when_no_keys_or_cap(self):
         b, _, _ = make()
@@ -256,16 +234,14 @@ class ApprovalTests(unittest.TestCase):
     SHA = "c" * 40
 
     def table(self, head):
-        return [("GET", r"/pulls/7$", (200, {"state": "open", "head": {"sha": head}, "mergeable": True, "mergeable_state": "clean"})),
-                ("GET", r"/check-runs", (200, {"check_runs": [{"name": "q", "status": "completed", "conclusion": "success"}]})),
-                ("PUT", r"/pulls/7/merge$", (200, {"merged": True}))]
+        return green_pr(7, head)  # one of our own, all-green pull requests (merge_card.py checks whose it is)
 
     def tap(self, b, aid, yes=True, who=OWNER):
         b.on_tap({"id": "q", "from": {"id": int(who)}, "data": f"bk:{'y' if yes else 'n'}:{aid}", "message": {"message_id": 3, "text": "card"}})
 
     def test_yes_merges_pinned_commit(self):
         b, call, _ = make(self.table(self.SHA))
-        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?")
+        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?"); card(b, aid, self.SHA)  # noqa: E702
         self.tap(b, aid)
         put = [c for c in call.calls if c[0] == "PUT"]
         self.assertEqual(put[0][2]["sha"], self.SHA)
@@ -320,13 +296,19 @@ class ConfigTests(unittest.TestCase):
         self.assertFalse(auto & set(self.cfg["never_touch"]))
         self.assertFalse(set(self.cfg["gated_dispatch"]) & set(self.cfg["never_touch"]))
 
-    def test_model_chain(self):
-        keys = {m["key"] for m in self.cfg["llm"]["chain"]}
-        self.assertTrue({"GROQ_API_KEY", "GEMINI_API_KEY", "KL_LOCAL_URL"} <= keys)
-        self.assertTrue(self.cfg["llm"]["chain"][-1].get("local"))
-        for m in self.cfg["llm"]["chain"]:
+    def test_model_routes(self):
+        llm = self.cfg["llm"]
+        self.assertEqual(set(llm["routes"]), {"plan", "check", "ask", "rewrite"})
+        for job, ids in llm["routes"].items():
+            self.assertTrue(set(ids) <= set(llm["models"]), job)
+            self.assertEqual(ids[-1], "local", f"{job} must end on the local model (no quota)")
+            keys = {llm["models"][i]["key"] for i in ids}
+            self.assertGreaterEqual(len(keys), 4, f"{job} must spread over 4+ providers")
+        self.assertEqual(llm["routes"]["ask"][0], "gemini-flash")  # longest free context reads the sources
+        for m in llm["models"].values():
             self.assertTrue(m["url"].startswith("https://") or m.get("local"))
             self.assertNotRegex(m["model"].lower(), r"claude|anthropic")
+            self.assertTrue(m.get("family"))
 
 
 class MiscTests(unittest.TestCase):
@@ -409,14 +391,13 @@ class ServerlessTests(unittest.TestCase):
                 return 502, {"error": "down"}
             return 200, {"ok": True, "result": {"result": {"inbox": inbox, "sent": len(body["args"]["outbox"])}, "log": []}}
         tg = Fake([("POST", r"cloud\.telegram\.org/app12/manage/run", run)])
-        gh = [("GET", r"/pulls/7$", (200, {"state": "open", "head": {"sha": self.SHA}, "mergeable": True})),
-              ("GET", r"/check-runs", (200, {"check_runs": []})), ("PUT", r"/pulls/7/merge$", (200, {}))]
+        gh = green_pr(7, self.SHA)
         b, call, _ = make(gh, env={"TGCLOUD_TOKEN": "app12:secret", "TELEGRAM_BOT_TOKEN": ""}, tg=tg)
         return b, call, seen
 
     def test_tap_through_the_front(self):
         b, call, seen = self.front([])
-        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?")
+        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?"); card(b, aid, self.SHA)  # noqa: E702
         self.assertEqual(b.out_queue[0]["buttons"][0]["callback_data"], f"bk:y:{aid}")  # card goes out with buttons
         b.sync()
         self.assertEqual(seen[0]["args"]["outbox"][0]["text"], "Merge PR 7?")
@@ -424,7 +405,7 @@ class ServerlessTests(unittest.TestCase):
         self.assertIn("handlers/callback_query", seen[0]["sources"])
         b2, call2, seen2 = self.front([{"key": "in:00000000000009", "type": "tap", "data": f"bk:y:{aid}"},
                                        {"key": "in:00000000000010", "type": "cmd", "text": "/brainpause"}])
-        b2.st.d["approvals"] = b.st.d["approvals"]
+        b2.st.d["approvals"] = b.st.d["approvals"]; card(b2, aid, self.SHA)  # noqa: E702
         b2.sync()
         self.assertTrue(any(c[0] == "PUT" for c in call2.calls))  # merged on his Yes
         self.assertTrue(b2.st.paused)
@@ -473,6 +454,9 @@ class SharedBotTests(unittest.TestCase):
         self.assertEqual(len(tg.calls), n + 1)
 
 
+
+from test_models import MultiModelTests  # noqa: E402,F401  (brain v2 tests live in their own files; one command runs all)
+from test_knowledge import KnowledgeTests, NotionTests  # noqa: E402,F401
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

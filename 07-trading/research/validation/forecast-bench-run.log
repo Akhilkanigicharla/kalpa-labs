@@ -1,0 +1,58 @@
+DATA 2009-01-01 18:00:00 2026-12-11 18:00:00 hours 108881 origins 1634
+/home/runner/work/kalpa-labs/kalpa-labs/07-trading/research/forecast_bench.py:78: RuntimeWarning: Mean of empty slice
+  mae_vs_random_walk=round(mae / mae_rw, 4) if mae_rw > 0 else None, usd_per_oz_after_costs=round(float(pnl.mean()), 4),
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+SCORE {"model": "random walk (no change)", "horizon_h": 1, "n": 0, "hit": NaN, "hit_lo95": NaN, "hit_hi95": NaN, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": NaN, "t_stat": null, "passes": false}
+SCORE {"model": "random walk (no change)", "horizon_h": 4, "n": 0, "hit": NaN, "hit_lo95": NaN, "hit_hi95": NaN, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": NaN, "t_stat": null, "passes": false}
+SCORE {"model": "random walk (no change)", "horizon_h": 24, "n": 0, "hit": NaN, "hit_lo95": NaN, "hit_hi95": NaN, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": NaN, "t_stat": null, "passes": false}
+SCORE {"model": "momentum (same as last 24 h)", "horizon_h": 1, "n": 1634, "hit": 0.4945, "hit_lo95": 0.4702, "hit_hi95": 0.5187, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": -0.0588, "t_stat": -0.15, "passes": false}
+SCORE {"model": "momentum (same as last 24 h)", "horizon_h": 4, "n": 1634, "hit": 0.4841, "hit_lo95": 0.4599, "hit_hi95": 0.5083, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": -0.2598, "t_stat": -0.32, "passes": false}
+SCORE {"model": "momentum (same as last 24 h)", "horizon_h": 24, "n": 1634, "hit": 0.4676, "hit_lo95": 0.4434, "hit_hi95": 0.4918, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": -0.5181, "t_stat": -0.25, "passes": false}
+SCORE {"model": "always up", "horizon_h": 1, "n": 1634, "hit": 0.4963, "hit_lo95": 0.4721, "hit_hi95": 0.5206, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": -0.8412, "t_stat": -2.14, "passes": false}
+SCORE {"model": "always up", "horizon_h": 4, "n": 1634, "hit": 0.4908, "hit_lo95": 0.4666, "hit_hi95": 0.5151, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": -0.5717, "t_stat": -0.71, "passes": false}
+SCORE {"model": "always up", "horizon_h": 24, "n": 1634, "hit": 0.5012, "hit_lo95": 0.477, "hit_hi95": 0.5255, "mae_vs_random_walk": 1.0, "usd_per_oz_after_costs": -1.5398, "t_stat": -0.74, "passes": false}
+TIME m_baselines 0
+SCORE {"model": "LightGBM (monthly walk-forward)", "horizon_h": 1, "n": 1634, "hit": 0.4761, "hit_lo95": 0.4519, "hit_hi95": 0.5003, "mae_vs_random_walk": 1.0089, "usd_per_oz_after_costs": -0.9468, "t_stat": -2.4, "passes": false}
+SCORE {"model": "LightGBM (monthly walk-forward)", "horizon_h": 4, "n": 1634, "hit": 0.4976, "hit_lo95": 0.4733, "hit_hi95": 0.5218, "mae_vs_random_walk": 1.0059, "usd_per_oz_after_costs": -0.0763, "t_stat": -0.09, "passes": false}
+SCORE {"model": "LightGBM (monthly walk-forward)", "horizon_h": 24, "n": 1634, "hit": 0.5067, "hit_lo95": 0.4825, "hit_hi95": 0.531, "mae_vs_random_walk": 1.0185, "usd_per_oz_after_costs": -2.5744, "t_stat": -1.24, "passes": false}
+TIME m_lightgbm 49
+/home/runner/work/kalpa-labs/kalpa-labs/07-trading/research/forecast_bench.py:132: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print("lstm epoch", ep, float(loss), flush=True)
+lstm epoch 0 10.52159595489502
+lstm epoch 1 7.688249111175537
+lstm epoch 2 8.687042236328125
+lstm epoch 3 7.411294937133789
+SCORE {"model": "LSTM (small, trained to Oct 2025)", "horizon_h": 1, "n": 1634, "hit": 0.5275, "hit_lo95": 0.5033, "hit_hi95": 0.5517, "mae_vs_random_walk": 1.0001, "usd_per_oz_after_costs": -0.2044, "t_stat": -0.52, "passes": false}
+SCORE {"model": "LSTM (small, trained to Oct 2025)", "horizon_h": 4, "n": 1634, "hit": 0.4957, "hit_lo95": 0.4715, "hit_hi95": 0.52, "mae_vs_random_walk": 1.0003, "usd_per_oz_after_costs": -0.1322, "t_stat": -0.16, "passes": false}
+SCORE {"model": "LSTM (small, trained to Oct 2025)", "horizon_h": 24, "n": 1634, "hit": 0.5012, "hit_lo95": 0.477, "hit_hi95": 0.5255, "mae_vs_random_walk": 1.001, "usd_per_oz_after_costs": -1.5398, "t_stat": -0.74, "passes": false}
+TIME m_lstm 8
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/143 [00:00<?, ?it/s]Loading weights: 100%|██████████| 143/143 [00:00<00:00, 4406.20it/s]
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 4621.55it/s]
+SCORE {"model": "Chronos-Bolt-small", "horizon_h": 1, "n": 1634, "hit": 0.5043, "hit_lo95": 0.48, "hit_hi95": 0.5285, "mae_vs_random_walk": 1.1087, "usd_per_oz_after_costs": -0.7643, "t_stat": -1.94, "passes": false}
+SCORE {"model": "Chronos-Bolt-small", "horizon_h": 4, "n": 1634, "hit": 0.5073, "hit_lo95": 0.4831, "hit_hi95": 0.5316, "mae_vs_random_walk": 1.0581, "usd_per_oz_after_costs": -0.6334, "t_stat": -0.78, "passes": false}
+SCORE {"model": "Chronos-Bolt-small", "horizon_h": 24, "n": 1634, "hit": 0.4957, "hit_lo95": 0.4715, "hit_hi95": 0.52, "mae_vs_random_walk": 1.0708, "usd_per_oz_after_costs": -1.6432, "t_stat": -0.79, "passes": false}
+SCORE {"model": "Chronos-2", "horizon_h": 1, "n": 1634, "hit": 0.4902, "hit_lo95": 0.466, "hit_hi95": 0.5144, "mae_vs_random_walk": 1.0381, "usd_per_oz_after_costs": -0.7094, "t_stat": -1.8, "passes": false}
+SCORE {"model": "Chronos-2", "horizon_h": 4, "n": 1634, "hit": 0.4859, "hit_lo95": 0.4617, "hit_hi95": 0.5102, "mae_vs_random_walk": 1.0171, "usd_per_oz_after_costs": -1.4809, "t_stat": -1.83, "passes": false}
+SCORE {"model": "Chronos-2", "horizon_h": 24, "n": 1634, "hit": 0.4578, "hit_lo95": 0.4336, "hit_hi95": 0.4819, "mae_vs_random_walk": 1.0533, "usd_per_oz_after_costs": -8.8828, "t_stat": -4.29, "passes": false}
+TIME m_chronos 114
+SCORE {"model": "TimesFM 2.5 200M", "horizon_h": 1, "n": 1634, "hit": 0.4994, "hit_lo95": 0.4751, "hit_hi95": 0.5236, "mae_vs_random_walk": 1.0196, "usd_per_oz_after_costs": -0.795, "t_stat": -2.02, "passes": false}
+SCORE {"model": "TimesFM 2.5 200M", "horizon_h": 4, "n": 1634, "hit": 0.5067, "hit_lo95": 0.4825, "hit_hi95": 0.531, "mae_vs_random_walk": 1.0185, "usd_per_oz_after_costs": 0.4015, "t_stat": 0.5, "passes": false}
+SCORE {"model": "TimesFM 2.5 200M", "horizon_h": 24, "n": 1634, "hit": 0.4957, "hit_lo95": 0.4715, "hit_hi95": 0.52, "mae_vs_random_walk": 1.0368, "usd_per_oz_after_costs": -1.2864, "t_stat": -0.62, "passes": false}
+TIME m_timesfm 431
+kronos 0 817 17
+kronos 100 817 1683
+kronos 200 817 3348
+kronos 300 817 5015
+kronos 400 817 6680
+kronos 500 817 8346
+kronos 600 817 10012
+kronos 700 817 11689
+kronos 800 817 13360
+SCORE {"model": "Kronos-small (every 8th hour)", "horizon_h": 1, "n": 817, "hit": 0.5251, "hit_lo95": 0.4908, "hit_hi95": 0.5593, "mae_vs_random_walk": 1.4023, "usd_per_oz_after_costs": 0.1169, "t_stat": 0.21, "passes": false}
+SCORE {"model": "Kronos-small (every 8th hour)", "horizon_h": 4, "n": 817, "hit": 0.4957, "hit_lo95": 0.4614, "hit_hi95": 0.53, "mae_vs_random_walk": 1.3678, "usd_per_oz_after_costs": -0.9523, "t_stat": -0.75, "passes": false}
+SCORE {"model": "Kronos-small (every 8th hour)", "horizon_h": 24, "n": 817, "hit": 0.5031, "hit_lo95": 0.4688, "hit_hi95": 0.5373, "mae_vs_random_walk": 1.9595, "usd_per_oz_after_costs": -0.8142, "t_stat": -0.27, "passes": false}
+TIME m_kronos 13627
+BEST {"model": "LSTM (small, trained to Oct 2025)", "horizon_h": 1, "n": 1634, "hit": 0.5275, "hit_lo95": 0.5033, "hit_hi95": 0.5517, "mae_vs_random_walk": 1.0001, "usd_per_oz_after_costs": -0.2044, "t_stat": -0.52, "passes": false} ANY_PASSES False

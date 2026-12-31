@@ -1,0 +1,3978 @@
+{
+ "inputs": [
+  "hour_sin",
+  "hour_cos",
+  "dow",
+  "atr_h1_pct",
+  "atr_d1_pct",
+  "vol_ratio",
+  "trend20",
+  "dist20",
+  "mom4h",
+  "mom24h",
+  "dayrange_atr",
+  "stop_atr",
+  "ema_d1_side",
+  "pdir",
+  "td_h4_bos",
+  "td_h4_ema",
+  "td_liq_room",
+  "td_liq_risk",
+  "td_sweep",
+  "td_m15_fvg",
+  "td_m15_pos",
+  "td_m5_bos",
+  "td_m5_engulf",
+  "td_score",
+  "of_delta60",
+  "of_up60",
+  "of_twap",
+  "of_poc",
+  "fvg_block",
+  "fvg_with",
+  "ema9_side",
+  "ema9_slope",
+  "ema9_m5_side",
+  "ema9_m5_slope",
+  "ema21_m5_side",
+  "ema21_m5_slope",
+  "ema50_m5_side",
+  "ema50_m5_slope",
+  "ema9_m15_side",
+  "ema9_m15_slope",
+  "ema21_m15_side",
+  "ema21_m15_slope",
+  "ema50_m15_side",
+  "ema50_m15_slope",
+  "ema9_h1_side",
+  "ema9_h1_slope",
+  "ema21_h1_side",
+  "ema21_h1_slope",
+  "ema50_h1_side",
+  "ema50_h1_slope",
+  "ema9_h4_side",
+  "ema9_h4_slope",
+  "ema21_h4_side",
+  "ema21_h4_slope",
+  "ema50_h4_side",
+  "ema50_h4_slope",
+  "ema_align",
+  "vol_rank250",
+  "hmm_hivol",
+  "sess_asia",
+  "sess_london",
+  "sess_overlap",
+  "sess_ny_late",
+  "mac_dxy_ret5",
+  "mac_dxy_ret20",
+  "mac_ry_chg5",
+  "mac_ry_lvl",
+  "mac_us10_chg5",
+  "mac_vix",
+  "mac_vix_chg5",
+  "cot_mm_net_share",
+  "cot_pct3y",
+  "cot_chg13",
+  "cal_h_to_next",
+  "cal_h_since",
+  "asia_pos",
+  "asia_break",
+  "lon_orb",
+  "week_open_dist",
+  "month_open_dist",
+  "round10_ahead",
+  "round50_ahead",
+  "h_to_pm_fix",
+  "moy_sin",
+  "moy_cos",
+  "mem_setup_r20",
+  "mem_setup_win20",
+  "mem_setup_sess_r20",
+  "mem_acct_r10"
+ ],
+ "n_trades": 13239,
+ "bots": {
+  "v2.0": {
+   "real": {
+    "trades": 10680,
+    "profit": 9779.0,
+    "per_year": 985.0,
+    "win": 0.245,
+    "max_dd": 4032.0,
+    "green_days": 0.3809,
+    "worst_day": -191.0,
+    "trades_per_day": 4.12,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10680,
+    "profit": 10775.0,
+    "per_year": 1085.0,
+    "win": 0.246,
+    "max_dd": 3864.0,
+    "green_days": 0.3851,
+    "worst_day": -188.0,
+    "trades_per_day": 4.12,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 361,
+    "profit": 2966.0,
+    "per_year": 2976.0,
+    "win": 0.291,
+    "max_dd": 1625.0,
+    "green_days": 0.3775,
+    "worst_day": -148.0,
+    "trades_per_day": 1.38,
+    "nights_held_avg": 0.89
+   },
+   "blocks_real": {
+    "2017-2019": -1554.0,
+    "2020-2022": 3760.0,
+    "2023-2026": 7573.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1769.0,
+    "year_profit_p50": 784.0,
+    "year_profit_p95": 3842.0,
+    "chance_losing_year": 0.319,
+    "worst_drop_p50": 1226.0,
+    "worst_drop_p95": 2492.0,
+    "chance_drop_over_2000": 0.138
+   },
+   "avg_size": 0.018
+  },
+  "logit filter": {
+   "real": {
+    "trades": 8360,
+    "profit": 8388.0,
+    "per_year": 846.0,
+    "win": 0.285,
+    "max_dd": 3577.0,
+    "green_days": 0.3954,
+    "worst_day": -174.0,
+    "trades_per_day": 3.23,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 8360,
+    "profit": 9196.0,
+    "per_year": 928.0,
+    "win": 0.286,
+    "max_dd": 3445.0,
+    "green_days": 0.3983,
+    "worst_day": -171.0,
+    "trades_per_day": 3.23,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 301,
+    "profit": 867.0,
+    "per_year": 873.0,
+    "win": 0.336,
+    "max_dd": 1296.0,
+    "green_days": 0.4043,
+    "worst_day": -135.0,
+    "trades_per_day": 1.15,
+    "nights_held_avg": 0.76
+   },
+   "blocks_real": {
+    "2017-2019": -1224.0,
+    "2020-2022": 3526.0,
+    "2023-2026": 6086.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1504.0,
+    "year_profit_p50": 741.0,
+    "year_profit_p95": 3373.0,
+    "chance_losing_year": 0.302,
+    "worst_drop_p50": 1021.0,
+    "worst_drop_p95": 2125.0,
+    "chance_drop_over_2000": 0.07
+   },
+   "avg_size": 0.019,
+   "dsr": 0.925,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "logit kelly": {
+   "real": {
+    "trades": 4685,
+    "profit": 3949.0,
+    "per_year": 398.0,
+    "win": 0.361,
+    "max_dd": 3271.0,
+    "green_days": 0.422,
+    "worst_day": -192.0,
+    "trades_per_day": 1.81,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 4685,
+    "profit": 4550.0,
+    "per_year": 459.0,
+    "win": 0.363,
+    "max_dd": 3103.0,
+    "green_days": 0.4258,
+    "worst_day": -194.0,
+    "trades_per_day": 1.81,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 184,
+    "profit": 859.0,
+    "per_year": 864.0,
+    "win": 0.446,
+    "max_dd": 882.0,
+    "green_days": 0.4553,
+    "worst_day": -115.0,
+    "trades_per_day": 0.7,
+    "nights_held_avg": 0.98
+   },
+   "blocks_real": {
+    "2017-2019": -1508.0,
+    "2020-2022": 947.0,
+    "2023-2026": 4511.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1295.0,
+    "year_profit_p50": 355.0,
+    "year_profit_p95": 2085.0,
+    "chance_losing_year": 0.358,
+    "worst_drop_p50": 838.0,
+    "worst_drop_p95": 1752.0,
+    "chance_drop_over_2000": 0.022
+   },
+   "avg_size": 0.024,
+   "dsr": 0.725,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm filter": {
+   "real": {
+    "trades": 8494,
+    "profit": 9566.0,
+    "per_year": 964.0,
+    "win": 0.287,
+    "max_dd": 3375.0,
+    "green_days": 0.3969,
+    "worst_day": -187.0,
+    "trades_per_day": 3.28,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 8494,
+    "profit": 10372.0,
+    "per_year": 1045.0,
+    "win": 0.288,
+    "max_dd": 3201.0,
+    "green_days": 0.4012,
+    "worst_day": -184.0,
+    "trades_per_day": 3.28,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 324,
+    "profit": 2396.0,
+    "per_year": 2404.0,
+    "win": 0.315,
+    "max_dd": 1460.0,
+    "green_days": 0.3931,
+    "worst_day": -148.0,
+    "trades_per_day": 1.24,
+    "nights_held_avg": 0.87
+   },
+   "blocks_real": {
+    "2017-2019": -808.0,
+    "2020-2022": 3513.0,
+    "2023-2026": 6861.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1410.0,
+    "year_profit_p50": 792.0,
+    "year_profit_p95": 3301.0,
+    "chance_losing_year": 0.284,
+    "worst_drop_p50": 1008.0,
+    "worst_drop_p95": 2072.0,
+    "chance_drop_over_2000": 0.061
+   },
+   "avg_size": 0.019,
+   "dsr": 0.96,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm tail_boost": {
+   "real": {
+    "trades": 10402,
+    "profit": 9486.0,
+    "per_year": 955.0,
+    "win": 0.253,
+    "max_dd": 4073.0,
+    "green_days": 0.3892,
+    "worst_day": -205.0,
+    "trades_per_day": 4.01,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 10402,
+    "profit": 10513.0,
+    "per_year": 1058.0,
+    "win": 0.253,
+    "max_dd": 3908.0,
+    "green_days": 0.3943,
+    "worst_day": -202.0,
+    "trades_per_day": 4.01,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 389,
+    "profit": 2510.0,
+    "per_year": 2519.0,
+    "win": 0.324,
+    "max_dd": 1726.0,
+    "green_days": 0.3949,
+    "worst_day": -200.0,
+    "trades_per_day": 1.49,
+    "nights_held_avg": 1.01
+   },
+   "blocks_real": {
+    "2017-2019": -1233.0,
+    "2020-2022": 3631.0,
+    "2023-2026": 7088.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1825.0,
+    "year_profit_p50": 805.0,
+    "year_profit_p95": 3862.0,
+    "chance_losing_year": 0.32,
+    "worst_drop_p50": 1263.0,
+    "worst_drop_p95": 2583.0,
+    "chance_drop_over_2000": 0.153
+   },
+   "avg_size": 0.019,
+   "dsr": 0.892,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm tail x vol": {
+   "real": {
+    "trades": 9757,
+    "profit": 10654.0,
+    "per_year": 1078.0,
+    "win": 0.253,
+    "max_dd": 4671.0,
+    "green_days": 0.3855,
+    "worst_day": -208.0,
+    "trades_per_day": 3.78,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9757,
+    "profit": 11764.0,
+    "per_year": 1190.0,
+    "win": 0.253,
+    "max_dd": 4480.0,
+    "green_days": 0.3904,
+    "worst_day": -205.0,
+    "trades_per_day": 3.78,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 139,
+    "profit": 1100.0,
+    "per_year": 1104.0,
+    "win": 0.41,
+    "max_dd": 418.0,
+    "green_days": 0.4337,
+    "worst_day": -87.0,
+    "trades_per_day": 0.53,
+    "nights_held_avg": 0.81
+   },
+   "blocks_real": {
+    "2017-2019": -502.0,
+    "2020-2022": 3807.0,
+    "2023-2026": 7350.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1730.0,
+    "year_profit_p50": 868.0,
+    "year_profit_p95": 4285.0,
+    "chance_losing_year": 0.303,
+    "worst_drop_p50": 1188.0,
+    "worst_drop_p95": 2516.0,
+    "chance_drop_over_2000": 0.134
+   },
+   "avg_size": 0.021,
+   "dsr": 0.947,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "lgbm kelly": {
+   "real": {
+    "trades": 4521,
+    "profit": 6569.0,
+    "per_year": 663.0,
+    "win": 0.369,
+    "max_dd": 2004.0,
+    "green_days": 0.4246,
+    "worst_day": -201.0,
+    "trades_per_day": 1.75,
+    "nights_held_avg": 1.2
+   },
+   "double": {
+    "trades": 4521,
+    "profit": 7133.0,
+    "per_year": 720.0,
+    "win": 0.371,
+    "max_dd": 1946.0,
+    "green_days": 0.4285,
+    "worst_day": -202.0,
+    "trades_per_day": 1.75,
+    "nights_held_avg": 1.2
+   },
+   "last12_real": {
+    "trades": 255,
+    "profit": 821.0,
+    "per_year": 826.0,
+    "win": 0.404,
+    "max_dd": 927.0,
+    "green_days": 0.411,
+    "worst_day": -119.0,
+    "trades_per_day": 0.98,
+    "nights_held_avg": 1.04
+   },
+   "blocks_real": {
+    "2017-2019": 664.0,
+    "2020-2022": 408.0,
+    "2023-2026": 5496.0
+   },
+   "mc_real": {
+    "year_profit_p5": -920.0,
+    "year_profit_p50": 635.0,
+    "year_profit_p95": 2275.0,
+    "chance_losing_year": 0.251,
+    "worst_drop_p50": 700.0,
+    "worst_drop_p95": 1456.0,
+    "chance_drop_over_2000": 0.005
+   },
+   "avg_size": 0.022,
+   "dsr": 0.948,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm kelly x vol": {
+   "real": {
+    "trades": 4221,
+    "profit": 7200.0,
+    "per_year": 728.0,
+    "win": 0.367,
+    "max_dd": 2297.0,
+    "green_days": 0.4263,
+    "worst_day": -226.0,
+    "trades_per_day": 1.64,
+    "nights_held_avg": 1.2
+   },
+   "double": {
+    "trades": 4221,
+    "profit": 7843.0,
+    "per_year": 793.0,
+    "win": 0.37,
+    "max_dd": 2238.0,
+    "green_days": 0.4298,
+    "worst_day": -227.0,
+    "trades_per_day": 1.64,
+    "nights_held_avg": 1.2
+   },
+   "last12_real": {
+    "trades": 109,
+    "profit": 610.0,
+    "per_year": 612.0,
+    "win": 0.431,
+    "max_dd": 381.0,
+    "green_days": 0.4133,
+    "worst_day": -97.0,
+    "trades_per_day": 0.42,
+    "nights_held_avg": 1.17
+   },
+   "blocks_real": {
+    "2017-2019": 1334.0,
+    "2020-2022": 438.0,
+    "2023-2026": 5428.0
+   },
+   "mc_real": {
+    "year_profit_p5": -939.0,
+    "year_profit_p50": 595.0,
+    "year_profit_p95": 2575.0,
+    "chance_losing_year": 0.271,
+    "worst_drop_p50": 700.0,
+    "worst_drop_p95": 1480.0,
+    "chance_drop_over_2000": 0.006
+   },
+   "avg_size": 0.026,
+   "dsr": 0.964,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "catboost filter": {
+   "real": {
+    "trades": 8553,
+    "profit": 8011.0,
+    "per_year": 807.0,
+    "win": 0.285,
+    "max_dd": 3411.0,
+    "green_days": 0.3943,
+    "worst_day": -191.0,
+    "trades_per_day": 3.3,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 8553,
+    "profit": 8816.0,
+    "per_year": 888.0,
+    "win": 0.285,
+    "max_dd": 3237.0,
+    "green_days": 0.3981,
+    "worst_day": -188.0,
+    "trades_per_day": 3.3,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 306,
+    "profit": 2039.0,
+    "per_year": 2046.0,
+    "win": 0.324,
+    "max_dd": 1425.0,
+    "green_days": 0.3889,
+    "worst_day": -135.0,
+    "trades_per_day": 1.17,
+    "nights_held_avg": 0.88
+   },
+   "blocks_real": {
+    "2017-2019": -838.0,
+    "2020-2022": 2507.0,
+    "2023-2026": 6342.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1536.0,
+    "year_profit_p50": 620.0,
+    "year_profit_p95": 3144.0,
+    "chance_losing_year": 0.327,
+    "worst_drop_p50": 1044.0,
+    "worst_drop_p95": 2172.0,
+    "chance_drop_over_2000": 0.074
+   },
+   "avg_size": 0.019,
+   "dsr": 0.902,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "catboost kelly": {
+   "real": {
+    "trades": 4809,
+    "profit": 5485.0,
+    "per_year": 553.0,
+    "win": 0.366,
+    "max_dd": 3143.0,
+    "green_days": 0.4181,
+    "worst_day": -204.0,
+    "trades_per_day": 1.86,
+    "nights_held_avg": 1.17
+   },
+   "double": {
+    "trades": 4809,
+    "profit": 6125.0,
+    "per_year": 618.0,
+    "win": 0.368,
+    "max_dd": 3008.0,
+    "green_days": 0.4202,
+    "worst_day": -202.0,
+    "trades_per_day": 1.86,
+    "nights_held_avg": 1.17
+   },
+   "last12_real": {
+    "trades": 263,
+    "profit": 1376.0,
+    "per_year": 1384.0,
+    "win": 0.392,
+    "max_dd": 1061.0,
+    "green_days": 0.3974,
+    "worst_day": -119.0,
+    "trades_per_day": 1.01,
+    "nights_held_avg": 1.06
+   },
+   "blocks_real": {
+    "2017-2019": 191.0,
+    "2020-2022": 94.0,
+    "2023-2026": 5200.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1228.0,
+    "year_profit_p50": 493.0,
+    "year_profit_p95": 2336.0,
+    "chance_losing_year": 0.312,
+    "worst_drop_p50": 847.0,
+    "worst_drop_p95": 1777.0,
+    "chance_drop_over_2000": 0.026
+   },
+   "avg_size": 0.025,
+   "dsr": 0.852,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb filter": {
+   "real": {
+    "trades": 8476,
+    "profit": 9369.0,
+    "per_year": 944.0,
+    "win": 0.288,
+    "max_dd": 3453.0,
+    "green_days": 0.3957,
+    "worst_day": -187.0,
+    "trades_per_day": 3.27,
+    "nights_held_avg": 1.16
+   },
+   "double": {
+    "trades": 8476,
+    "profit": 10171.0,
+    "per_year": 1025.0,
+    "win": 0.289,
+    "max_dd": 3282.0,
+    "green_days": 0.3995,
+    "worst_day": -184.0,
+    "trades_per_day": 3.27,
+    "nights_held_avg": 1.16
+   },
+   "last12_real": {
+    "trades": 315,
+    "profit": 2483.0,
+    "per_year": 2491.0,
+    "win": 0.324,
+    "max_dd": 1408.0,
+    "green_days": 0.4,
+    "worst_day": -135.0,
+    "trades_per_day": 1.21,
+    "nights_held_avg": 0.89
+   },
+   "blocks_real": {
+    "2017-2019": -750.0,
+    "2020-2022": 3044.0,
+    "2023-2026": 7075.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1469.0,
+    "year_profit_p50": 762.0,
+    "year_profit_p95": 3308.0,
+    "chance_losing_year": 0.288,
+    "worst_drop_p50": 1024.0,
+    "worst_drop_p95": 2115.0,
+    "chance_drop_over_2000": 0.07
+   },
+   "avg_size": 0.019,
+   "dsr": 0.956,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb filter10": {
+   "real": {
+    "trades": 9585,
+    "profit": 9715.0,
+    "per_year": 979.0,
+    "win": 0.265,
+    "max_dd": 3790.0,
+    "green_days": 0.3904,
+    "worst_day": -191.0,
+    "trades_per_day": 3.7,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9585,
+    "profit": 10626.0,
+    "per_year": 1070.0,
+    "win": 0.265,
+    "max_dd": 3631.0,
+    "green_days": 0.3951,
+    "worst_day": -188.0,
+    "trades_per_day": 3.7,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 349,
+    "profit": 2498.0,
+    "per_year": 2507.0,
+    "win": 0.298,
+    "max_dd": 1618.0,
+    "green_days": 0.3851,
+    "worst_day": -148.0,
+    "trades_per_day": 1.34,
+    "nights_held_avg": 0.85
+   },
+   "blocks_real": {
+    "2017-2019": -1031.0,
+    "2020-2022": 3842.0,
+    "2023-2026": 6904.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1640.0,
+    "year_profit_p50": 777.0,
+    "year_profit_p95": 3626.0,
+    "chance_losing_year": 0.303,
+    "worst_drop_p50": 1136.0,
+    "worst_drop_p95": 2332.0,
+    "chance_drop_over_2000": 0.105
+   },
+   "avg_size": 0.019,
+   "dsr": 0.935,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "xgb soft_cap": {
+   "real": {
+    "trades": 10632,
+    "profit": 9915.0,
+    "per_year": 998.0,
+    "win": 0.247,
+    "max_dd": 4128.0,
+    "green_days": 0.388,
+    "worst_day": -191.0,
+    "trades_per_day": 4.1,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10632,
+    "profit": 10934.0,
+    "per_year": 1101.0,
+    "win": 0.248,
+    "max_dd": 3971.0,
+    "green_days": 0.3922,
+    "worst_day": -189.0,
+    "trades_per_day": 4.1,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 371,
+    "profit": 3304.0,
+    "per_year": 3316.0,
+    "win": 0.323,
+    "max_dd": 1273.0,
+    "green_days": 0.4211,
+    "worst_day": -164.0,
+    "trades_per_day": 1.42,
+    "nights_held_avg": 0.99
+   },
+   "blocks_real": {
+    "2017-2019": -1360.0,
+    "2020-2022": 3657.0,
+    "2023-2026": 7618.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1769.0,
+    "year_profit_p50": 850.0,
+    "year_profit_p95": 3928.0,
+    "chance_losing_year": 0.31,
+    "worst_drop_p50": 1238.0,
+    "worst_drop_p95": 2523.0,
+    "chance_drop_over_2000": 0.14
+   },
+   "avg_size": 0.019,
+   "dsr": 0.912,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "xgb soft_cap_tight": {
+   "real": {
+    "trades": 10593,
+    "profit": 9719.0,
+    "per_year": 979.0,
+    "win": 0.246,
+    "max_dd": 4018.0,
+    "green_days": 0.384,
+    "worst_day": -191.0,
+    "trades_per_day": 4.09,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10593,
+    "profit": 10693.0,
+    "per_year": 1077.0,
+    "win": 0.247,
+    "max_dd": 3873.0,
+    "green_days": 0.3877,
+    "worst_day": -188.0,
+    "trades_per_day": 4.09,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 353,
+    "profit": 3151.0,
+    "per_year": 3162.0,
+    "win": 0.309,
+    "max_dd": 1262.0,
+    "green_days": 0.3919,
+    "worst_day": -148.0,
+    "trades_per_day": 1.35,
+    "nights_held_avg": 0.95
+   },
+   "blocks_real": {
+    "2017-2019": -1376.0,
+    "2020-2022": 3526.0,
+    "2023-2026": 7569.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1741.0,
+    "year_profit_p50": 795.0,
+    "year_profit_p95": 3714.0,
+    "chance_losing_year": 0.311,
+    "worst_drop_p50": 1215.0,
+    "worst_drop_p95": 2473.0,
+    "chance_drop_over_2000": 0.131
+   },
+   "avg_size": 0.018,
+   "dsr": 0.919,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb soft_cap_mid": {
+   "real": {
+    "trades": 10390,
+    "profit": 9672.0,
+    "per_year": 974.0,
+    "win": 0.251,
+    "max_dd": 3987.0,
+    "green_days": 0.3868,
+    "worst_day": -189.0,
+    "trades_per_day": 4.01,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10390,
+    "profit": 10646.0,
+    "per_year": 1072.0,
+    "win": 0.252,
+    "max_dd": 3838.0,
+    "green_days": 0.3906,
+    "worst_day": -189.0,
+    "trades_per_day": 4.01,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 367,
+    "profit": 2821.0,
+    "per_year": 2831.0,
+    "win": 0.322,
+    "max_dd": 1251.0,
+    "green_days": 0.4079,
+    "worst_day": -152.0,
+    "trades_per_day": 1.41,
+    "nights_held_avg": 0.92
+   },
+   "blocks_real": {
+    "2017-2019": -1222.0,
+    "2020-2022": 3309.0,
+    "2023-2026": 7585.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1700.0,
+    "year_profit_p50": 782.0,
+    "year_profit_p95": 3658.0,
+    "chance_losing_year": 0.312,
+    "worst_drop_p50": 1205.0,
+    "worst_drop_p95": 2456.0,
+    "chance_drop_over_2000": 0.129
+   },
+   "avg_size": 0.019,
+   "dsr": 0.918,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "xgb soft_cap_win": {
+   "real": {
+    "trades": 10522,
+    "profit": 9208.0,
+    "per_year": 927.0,
+    "win": 0.249,
+    "max_dd": 4029.0,
+    "green_days": 0.3886,
+    "worst_day": -191.0,
+    "trades_per_day": 4.06,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10522,
+    "profit": 10201.0,
+    "per_year": 1027.0,
+    "win": 0.249,
+    "max_dd": 3874.0,
+    "green_days": 0.3923,
+    "worst_day": -189.0,
+    "trades_per_day": 4.06,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 366,
+    "profit": 2785.0,
+    "per_year": 2795.0,
+    "win": 0.325,
+    "max_dd": 1262.0,
+    "green_days": 0.4172,
+    "worst_day": -152.0,
+    "trades_per_day": 1.4,
+    "nights_held_avg": 0.95
+   },
+   "blocks_real": {
+    "2017-2019": -1295.0,
+    "2020-2022": 3205.0,
+    "2023-2026": 7298.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1740.0,
+    "year_profit_p50": 788.0,
+    "year_profit_p95": 3687.0,
+    "chance_losing_year": 0.317,
+    "worst_drop_p50": 1220.0,
+    "worst_drop_p95": 2474.0,
+    "chance_drop_over_2000": 0.133
+   },
+   "avg_size": 0.019,
+   "dsr": 0.895,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb filter_boost": {
+   "real": {
+    "trades": 8537,
+    "profit": 9647.0,
+    "per_year": 971.0,
+    "win": 0.289,
+    "max_dd": 3584.0,
+    "green_days": 0.4001,
+    "worst_day": -189.0,
+    "trades_per_day": 3.29,
+    "nights_held_avg": 1.16
+   },
+   "double": {
+    "trades": 8537,
+    "profit": 10517.0,
+    "per_year": 1059.0,
+    "win": 0.29,
+    "max_dd": 3441.0,
+    "green_days": 0.4053,
+    "worst_day": -189.0,
+    "trades_per_day": 3.29,
+    "nights_held_avg": 1.16
+   },
+   "last12_real": {
+    "trades": 344,
+    "profit": 2823.0,
+    "per_year": 2832.0,
+    "win": 0.343,
+    "max_dd": 1116.0,
+    "green_days": 0.4238,
+    "worst_day": -135.0,
+    "trades_per_day": 1.32,
+    "nights_held_avg": 0.98
+   },
+   "blocks_real": {
+    "2017-2019": -705.0,
+    "2020-2022": 3100.0,
+    "2023-2026": 7252.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1518.0,
+    "year_profit_p50": 840.0,
+    "year_profit_p95": 3509.0,
+    "chance_losing_year": 0.29,
+    "worst_drop_p50": 1078.0,
+    "worst_drop_p95": 2211.0,
+    "chance_drop_over_2000": 0.085
+   },
+   "avg_size": 0.02,
+   "dsr": 0.947,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb filter15_boost": {
+   "real": {
+    "trades": 9112,
+    "profit": 10158.0,
+    "per_year": 1023.0,
+    "win": 0.277,
+    "max_dd": 3784.0,
+    "green_days": 0.3988,
+    "worst_day": -189.0,
+    "trades_per_day": 3.51,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9112,
+    "profit": 11075.0,
+    "per_year": 1115.0,
+    "win": 0.277,
+    "max_dd": 3639.0,
+    "green_days": 0.4035,
+    "worst_day": -189.0,
+    "trades_per_day": 3.51,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 366,
+    "profit": 2785.0,
+    "per_year": 2795.0,
+    "win": 0.325,
+    "max_dd": 1262.0,
+    "green_days": 0.4172,
+    "worst_day": -152.0,
+    "trades_per_day": 1.4,
+    "nights_held_avg": 0.95
+   },
+   "blocks_real": {
+    "2017-2019": -779.0,
+    "2020-2022": 3503.0,
+    "2023-2026": 7434.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1565.0,
+    "year_profit_p50": 893.0,
+    "year_profit_p95": 3706.0,
+    "chance_losing_year": 0.284,
+    "worst_drop_p50": 1120.0,
+    "worst_drop_p95": 2291.0,
+    "chance_drop_over_2000": 0.101
+   },
+   "avg_size": 0.02,
+   "dsr": 0.949,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb filter15_boost20": {
+   "real": {
+    "trades": 9124,
+    "profit": 9891.0,
+    "per_year": 996.0,
+    "win": 0.277,
+    "max_dd": 3821.0,
+    "green_days": 0.4,
+    "worst_day": -212.0,
+    "trades_per_day": 3.52,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9124,
+    "profit": 10832.0,
+    "per_year": 1090.0,
+    "win": 0.278,
+    "max_dd": 3669.0,
+    "green_days": 0.4047,
+    "worst_day": -209.0,
+    "trades_per_day": 3.52,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 378,
+    "profit": 2570.0,
+    "per_year": 2579.0,
+    "win": 0.328,
+    "max_dd": 1330.0,
+    "green_days": 0.4079,
+    "worst_day": -152.0,
+    "trades_per_day": 1.45,
+    "nights_held_avg": 0.95
+   },
+   "blocks_real": {
+    "2017-2019": -765.0,
+    "2020-2022": 3466.0,
+    "2023-2026": 7191.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1620.0,
+    "year_profit_p50": 878.0,
+    "year_profit_p95": 3698.0,
+    "chance_losing_year": 0.293,
+    "worst_drop_p50": 1152.0,
+    "worst_drop_p95": 2369.0,
+    "chance_drop_over_2000": 0.111
+   },
+   "avg_size": 0.02,
+   "dsr": 0.935,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb filter10_boost": {
+   "real": {
+    "trades": 9645,
+    "profit": 10003.0,
+    "per_year": 1007.0,
+    "win": 0.266,
+    "max_dd": 4003.0,
+    "green_days": 0.3939,
+    "worst_day": -191.0,
+    "trades_per_day": 3.72,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9645,
+    "profit": 10982.0,
+    "per_year": 1106.0,
+    "win": 0.266,
+    "max_dd": 3853.0,
+    "green_days": 0.4,
+    "worst_day": -189.0,
+    "trades_per_day": 3.72,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 378,
+    "profit": 2838.0,
+    "per_year": 2848.0,
+    "win": 0.317,
+    "max_dd": 1309.0,
+    "green_days": 0.4118,
+    "worst_day": -164.0,
+    "trades_per_day": 1.45,
+    "nights_held_avg": 0.94
+   },
+   "blocks_real": {
+    "2017-2019": -986.0,
+    "2020-2022": 3898.0,
+    "2023-2026": 7092.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1685.0,
+    "year_profit_p50": 855.0,
+    "year_profit_p95": 3829.0,
+    "chance_losing_year": 0.304,
+    "worst_drop_p50": 1182.0,
+    "worst_drop_p95": 2439.0,
+    "chance_drop_over_2000": 0.123
+   },
+   "avg_size": 0.02,
+   "dsr": 0.927,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "xgb q50": {
+   "real": {
+    "trades": 5338,
+    "profit": 6720.0,
+    "per_year": 678.0,
+    "win": 0.358,
+    "max_dd": 2239.0,
+    "green_days": 0.4213,
+    "worst_day": -165.0,
+    "trades_per_day": 2.06,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 5338,
+    "profit": 7298.0,
+    "per_year": 736.0,
+    "win": 0.36,
+    "max_dd": 2125.0,
+    "green_days": 0.425,
+    "worst_day": -166.0,
+    "trades_per_day": 2.06,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 205,
+    "profit": 1175.0,
+    "per_year": 1182.0,
+    "win": 0.429,
+    "max_dd": 1013.0,
+    "green_days": 0.4186,
+    "worst_day": -119.0,
+    "trades_per_day": 0.79,
+    "nights_held_avg": 0.91
+   },
+   "blocks_real": {
+    "2017-2019": 34.0,
+    "2020-2022": 829.0,
+    "2023-2026": 5858.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1028.0,
+    "year_profit_p50": 617.0,
+    "year_profit_p95": 2508.0,
+    "chance_losing_year": 0.278,
+    "worst_drop_p50": 738.0,
+    "worst_drop_p95": 1550.0,
+    "chance_drop_over_2000": 0.008
+   },
+   "avg_size": 0.021,
+   "dsr": 0.948,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb q75": {
+   "real": {
+    "trades": 2720,
+    "profit": 2428.0,
+    "per_year": 245.0,
+    "win": 0.406,
+    "max_dd": 1619.0,
+    "green_days": 0.4493,
+    "worst_day": -135.0,
+    "trades_per_day": 1.05,
+    "nights_held_avg": 1.21
+   },
+   "double": {
+    "trades": 2720,
+    "profit": 2788.0,
+    "per_year": 281.0,
+    "win": 0.408,
+    "max_dd": 1576.0,
+    "green_days": 0.4519,
+    "worst_day": -137.0,
+    "trades_per_day": 1.05,
+    "nights_held_avg": 1.21
+   },
+   "last12_real": {
+    "trades": 138,
+    "profit": -18.0,
+    "per_year": -18.0,
+    "win": 0.428,
+    "max_dd": 710.0,
+    "green_days": 0.4608,
+    "worst_day": -115.0,
+    "trades_per_day": 0.53,
+    "nights_held_avg": 0.92
+   },
+   "blocks_real": {
+    "2017-2019": 527.0,
+    "2020-2022": 397.0,
+    "2023-2026": 1504.0
+   },
+   "mc_real": {
+    "year_profit_p5": -804.0,
+    "year_profit_p50": 210.0,
+    "year_profit_p95": 1289.0,
+    "chance_losing_year": 0.368,
+    "worst_drop_p50": 537.0,
+    "worst_drop_p95": 1141.0,
+    "chance_drop_over_2000": 0.0
+   },
+   "avg_size": 0.023,
+   "dsr": 0.673,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb tail_boost": {
+   "real": {
+    "trades": 10415,
+    "profit": 9154.0,
+    "per_year": 922.0,
+    "win": 0.252,
+    "max_dd": 4109.0,
+    "green_days": 0.3907,
+    "worst_day": -212.0,
+    "trades_per_day": 4.02,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10415,
+    "profit": 10184.0,
+    "per_year": 1025.0,
+    "win": 0.252,
+    "max_dd": 3944.0,
+    "green_days": 0.3949,
+    "worst_day": -209.0,
+    "trades_per_day": 4.02,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 385,
+    "profit": 2299.0,
+    "per_year": 2307.0,
+    "win": 0.325,
+    "max_dd": 1503.0,
+    "green_days": 0.4,
+    "worst_day": -194.0,
+    "trades_per_day": 1.48,
+    "nights_held_avg": 0.98
+   },
+   "blocks_real": {
+    "2017-2019": -1123.0,
+    "2020-2022": 3216.0,
+    "2023-2026": 7061.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1838.0,
+    "year_profit_p50": 777.0,
+    "year_profit_p95": 3775.0,
+    "chance_losing_year": 0.322,
+    "worst_drop_p50": 1257.0,
+    "worst_drop_p95": 2583.0,
+    "chance_drop_over_2000": 0.152
+   },
+   "avg_size": 0.019,
+   "dsr": 0.88,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb tail x vol": {
+   "real": {
+    "trades": 9766,
+    "profit": 10720.0,
+    "per_year": 1084.0,
+    "win": 0.252,
+    "max_dd": 4729.0,
+    "green_days": 0.3847,
+    "worst_day": -212.0,
+    "trades_per_day": 3.78,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 9766,
+    "profit": 11836.0,
+    "per_year": 1197.0,
+    "win": 0.253,
+    "max_dd": 4537.0,
+    "green_days": 0.3882,
+    "worst_day": -209.0,
+    "trades_per_day": 3.78,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 137,
+    "profit": 1053.0,
+    "per_year": 1057.0,
+    "win": 0.401,
+    "max_dd": 434.0,
+    "green_days": 0.4286,
+    "worst_day": -87.0,
+    "trades_per_day": 0.52,
+    "nights_held_avg": 0.8
+   },
+   "blocks_real": {
+    "2017-2019": -454.0,
+    "2020-2022": 3493.0,
+    "2023-2026": 7681.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1716.0,
+    "year_profit_p50": 882.0,
+    "year_profit_p95": 4221.0,
+    "chance_losing_year": 0.3,
+    "worst_drop_p50": 1189.0,
+    "worst_drop_p95": 2530.0,
+    "chance_drop_over_2000": 0.136
+   },
+   "avg_size": 0.021,
+   "dsr": 0.948,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "xgb kelly": {
+   "real": {
+    "trades": 4866,
+    "profit": 5496.0,
+    "per_year": 554.0,
+    "win": 0.364,
+    "max_dd": 3530.0,
+    "green_days": 0.415,
+    "worst_day": -201.0,
+    "trades_per_day": 1.88,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 4866,
+    "profit": 6086.0,
+    "per_year": 614.0,
+    "win": 0.366,
+    "max_dd": 3218.0,
+    "green_days": 0.4193,
+    "worst_day": -202.0,
+    "trades_per_day": 1.88,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 267,
+    "profit": 1754.0,
+    "per_year": 1765.0,
+    "win": 0.412,
+    "max_dd": 1127.0,
+    "green_days": 0.3961,
+    "worst_day": -119.0,
+    "trades_per_day": 1.03,
+    "nights_held_avg": 1.0
+   },
+   "blocks_real": {
+    "2017-2019": -319.0,
+    "2020-2022": -290.0,
+    "2023-2026": 6105.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1210.0,
+    "year_profit_p50": 521.0,
+    "year_profit_p95": 2312.0,
+    "chance_losing_year": 0.307,
+    "worst_drop_p50": 832.0,
+    "worst_drop_p95": 1746.0,
+    "chance_drop_over_2000": 0.024
+   },
+   "avg_size": 0.024,
+   "dsr": 0.848,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_top45 filter": {
+   "real": {
+    "trades": 8571,
+    "profit": 8610.0,
+    "per_year": 867.0,
+    "win": 0.285,
+    "max_dd": 3501.0,
+    "green_days": 0.3955,
+    "worst_day": -182.0,
+    "trades_per_day": 3.31,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 8571,
+    "profit": 9421.0,
+    "per_year": 949.0,
+    "win": 0.285,
+    "max_dd": 3328.0,
+    "green_days": 0.3993,
+    "worst_day": -179.0,
+    "trades_per_day": 3.31,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 321,
+    "profit": 2399.0,
+    "per_year": 2408.0,
+    "win": 0.318,
+    "max_dd": 1468.0,
+    "green_days": 0.3931,
+    "worst_day": -135.0,
+    "trades_per_day": 1.23,
+    "nights_held_avg": 0.87
+   },
+   "blocks_real": {
+    "2017-2019": -890.0,
+    "2020-2022": 3080.0,
+    "2023-2026": 6420.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1503.0,
+    "year_profit_p50": 701.0,
+    "year_profit_p95": 3241.0,
+    "chance_losing_year": 0.31,
+    "worst_drop_p50": 1040.0,
+    "worst_drop_p95": 2130.0,
+    "chance_drop_over_2000": 0.071
+   },
+   "avg_size": 0.019,
+   "dsr": 0.93,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_top45 tail_boost": {
+   "real": {
+    "trades": 10442,
+    "profit": 8501.0,
+    "per_year": 856.0,
+    "win": 0.251,
+    "max_dd": 4055.0,
+    "green_days": 0.3906,
+    "worst_day": -205.0,
+    "trades_per_day": 4.03,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10442,
+    "profit": 9515.0,
+    "per_year": 958.0,
+    "win": 0.251,
+    "max_dd": 3895.0,
+    "green_days": 0.3948,
+    "worst_day": -202.0,
+    "trades_per_day": 4.03,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 392,
+    "profit": 2577.0,
+    "per_year": 2586.0,
+    "win": 0.319,
+    "max_dd": 1641.0,
+    "green_days": 0.3962,
+    "worst_day": -200.0,
+    "trades_per_day": 1.5,
+    "nights_held_avg": 0.97
+   },
+   "blocks_real": {
+    "2017-2019": -1396.0,
+    "2020-2022": 3058.0,
+    "2023-2026": 6840.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1870.0,
+    "year_profit_p50": 725.0,
+    "year_profit_p95": 3651.0,
+    "chance_losing_year": 0.331,
+    "worst_drop_p50": 1276.0,
+    "worst_drop_p95": 2626.0,
+    "chance_drop_over_2000": 0.159
+   },
+   "avg_size": 0.019,
+   "dsr": 0.85,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_top45 tail x vol": {
+   "real": {
+    "trades": 9783,
+    "profit": 9837.0,
+    "per_year": 995.0,
+    "win": 0.252,
+    "max_dd": 4746.0,
+    "green_days": 0.3845,
+    "worst_day": -208.0,
+    "trades_per_day": 3.79,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 9783,
+    "profit": 10942.0,
+    "per_year": 1107.0,
+    "win": 0.252,
+    "max_dd": 4560.0,
+    "green_days": 0.3904,
+    "worst_day": -207.0,
+    "trades_per_day": 3.79,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 139,
+    "profit": 1037.0,
+    "per_year": 1040.0,
+    "win": 0.403,
+    "max_dd": 418.0,
+    "green_days": 0.4286,
+    "worst_day": -87.0,
+    "trades_per_day": 0.53,
+    "nights_held_avg": 0.8
+   },
+   "blocks_real": {
+    "2017-2019": -882.0,
+    "2020-2022": 3415.0,
+    "2023-2026": 7304.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1759.0,
+    "year_profit_p50": 807.0,
+    "year_profit_p95": 4084.0,
+    "chance_losing_year": 0.314,
+    "worst_drop_p50": 1196.0,
+    "worst_drop_p95": 2553.0,
+    "chance_drop_over_2000": 0.139
+   },
+   "avg_size": 0.021,
+   "dsr": 0.925,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_top45 kelly": {
+   "real": {
+    "trades": 4545,
+    "profit": 5950.0,
+    "per_year": 600.0,
+    "win": 0.369,
+    "max_dd": 2098.0,
+    "green_days": 0.4315,
+    "worst_day": -201.0,
+    "trades_per_day": 1.76,
+    "nights_held_avg": 1.19
+   },
+   "double": {
+    "trades": 4545,
+    "profit": 6500.0,
+    "per_year": 656.0,
+    "win": 0.371,
+    "max_dd": 2044.0,
+    "green_days": 0.4353,
+    "worst_day": -202.0,
+    "trades_per_day": 1.76,
+    "nights_held_avg": 1.19
+   },
+   "last12_real": {
+    "trades": 262,
+    "profit": 566.0,
+    "per_year": 570.0,
+    "win": 0.397,
+    "max_dd": 982.0,
+    "green_days": 0.4122,
+    "worst_day": -119.0,
+    "trades_per_day": 1.01,
+    "nights_held_avg": 0.98
+   },
+   "blocks_real": {
+    "2017-2019": 357.0,
+    "2020-2022": 596.0,
+    "2023-2026": 4997.0
+   },
+   "mc_real": {
+    "year_profit_p5": -952.0,
+    "year_profit_p50": 579.0,
+    "year_profit_p95": 2114.0,
+    "chance_losing_year": 0.266,
+    "worst_drop_p50": 714.0,
+    "worst_drop_p95": 1465.0,
+    "chance_drop_over_2000": 0.006
+   },
+   "avg_size": 0.023,
+   "dsr": 0.925,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_decay filter": {
+   "real": {
+    "trades": 8565,
+    "profit": 8598.0,
+    "per_year": 866.0,
+    "win": 0.285,
+    "max_dd": 3450.0,
+    "green_days": 0.3952,
+    "worst_day": -187.0,
+    "trades_per_day": 3.31,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 8565,
+    "profit": 9391.0,
+    "per_year": 946.0,
+    "win": 0.286,
+    "max_dd": 3278.0,
+    "green_days": 0.3986,
+    "worst_day": -184.0,
+    "trades_per_day": 3.31,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 323,
+    "profit": 2706.0,
+    "per_year": 2715.0,
+    "win": 0.322,
+    "max_dd": 1457.0,
+    "green_days": 0.4,
+    "worst_day": -137.0,
+    "trades_per_day": 1.24,
+    "nights_held_avg": 0.92
+   },
+   "blocks_real": {
+    "2017-2019": -900.0,
+    "2020-2022": 2428.0,
+    "2023-2026": 7071.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1479.0,
+    "year_profit_p50": 701.0,
+    "year_profit_p95": 3222.0,
+    "chance_losing_year": 0.307,
+    "worst_drop_p50": 1032.0,
+    "worst_drop_p95": 2114.0,
+    "chance_drop_over_2000": 0.069
+   },
+   "avg_size": 0.019,
+   "dsr": 0.93,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_decay tail_boost": {
+   "real": {
+    "trades": 10424,
+    "profit": 8726.0,
+    "per_year": 879.0,
+    "win": 0.252,
+    "max_dd": 4013.0,
+    "green_days": 0.3902,
+    "worst_day": -205.0,
+    "trades_per_day": 4.02,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10424,
+    "profit": 9747.0,
+    "per_year": 982.0,
+    "win": 0.252,
+    "max_dd": 3850.0,
+    "green_days": 0.3953,
+    "worst_day": -202.0,
+    "trades_per_day": 4.02,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 402,
+    "profit": 2434.0,
+    "per_year": 2443.0,
+    "win": 0.321,
+    "max_dd": 1446.0,
+    "green_days": 0.3951,
+    "worst_day": -190.0,
+    "trades_per_day": 1.54,
+    "nights_held_avg": 1.01
+   },
+   "blocks_real": {
+    "2017-2019": -1202.0,
+    "2020-2022": 2788.0,
+    "2023-2026": 7140.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1838.0,
+    "year_profit_p50": 710.0,
+    "year_profit_p95": 3624.0,
+    "chance_losing_year": 0.329,
+    "worst_drop_p50": 1269.0,
+    "worst_drop_p95": 2585.0,
+    "chance_drop_over_2000": 0.161
+   },
+   "avg_size": 0.019,
+   "dsr": 0.866,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_decay tail x vol": {
+   "real": {
+    "trades": 9768,
+    "profit": 9932.0,
+    "per_year": 1005.0,
+    "win": 0.252,
+    "max_dd": 4694.0,
+    "green_days": 0.3866,
+    "worst_day": -208.0,
+    "trades_per_day": 3.78,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 9768,
+    "profit": 11045.0,
+    "per_year": 1117.0,
+    "win": 0.252,
+    "max_dd": 4502.0,
+    "green_days": 0.392,
+    "worst_day": -207.0,
+    "trades_per_day": 3.78,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 135,
+    "profit": 911.0,
+    "per_year": 914.0,
+    "win": 0.4,
+    "max_dd": 434.0,
+    "green_days": 0.4321,
+    "worst_day": -87.0,
+    "trades_per_day": 0.52,
+    "nights_held_avg": 0.79
+   },
+   "blocks_real": {
+    "2017-2019": -639.0,
+    "2020-2022": 3081.0,
+    "2023-2026": 7490.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1760.0,
+    "year_profit_p50": 806.0,
+    "year_profit_p95": 4087.0,
+    "chance_losing_year": 0.31,
+    "worst_drop_p50": 1190.0,
+    "worst_drop_p95": 2529.0,
+    "chance_drop_over_2000": 0.136
+   },
+   "avg_size": 0.021,
+   "dsr": 0.929,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_decay kelly": {
+   "real": {
+    "trades": 4504,
+    "profit": 5255.0,
+    "per_year": 530.0,
+    "win": 0.365,
+    "max_dd": 2167.0,
+    "green_days": 0.4259,
+    "worst_day": -186.0,
+    "trades_per_day": 1.74,
+    "nights_held_avg": 1.19
+   },
+   "double": {
+    "trades": 4504,
+    "profit": 5792.0,
+    "per_year": 584.0,
+    "win": 0.367,
+    "max_dd": 2040.0,
+    "green_days": 0.4309,
+    "worst_day": -179.0,
+    "trades_per_day": 1.74,
+    "nights_held_avg": 1.19
+   },
+   "last12_real": {
+    "trades": 254,
+    "profit": 478.0,
+    "per_year": 481.0,
+    "win": 0.394,
+    "max_dd": 1109.0,
+    "green_days": 0.4097,
+    "worst_day": -119.0,
+    "trades_per_day": 0.98,
+    "nights_held_avg": 0.96
+   },
+   "blocks_real": {
+    "2017-2019": -15.0,
+    "2020-2022": 450.0,
+    "2023-2026": 4819.0
+   },
+   "mc_real": {
+    "year_profit_p5": -958.0,
+    "year_profit_p50": 496.0,
+    "year_profit_p95": 2031.0,
+    "chance_losing_year": 0.285,
+    "worst_drop_p50": 701.0,
+    "worst_drop_p95": 1477.0,
+    "chance_drop_over_2000": 0.006
+   },
+   "avg_size": 0.023,
+   "dsr": 0.887,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble filter": {
+   "real": {
+    "trades": 8621,
+    "profit": 8729.0,
+    "per_year": 879.0,
+    "win": 0.285,
+    "max_dd": 3483.0,
+    "green_days": 0.3953,
+    "worst_day": -187.0,
+    "trades_per_day": 3.33,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 8621,
+    "profit": 9556.0,
+    "per_year": 963.0,
+    "win": 0.285,
+    "max_dd": 3336.0,
+    "green_days": 0.4001,
+    "worst_day": -184.0,
+    "trades_per_day": 3.33,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 316,
+    "profit": 1958.0,
+    "per_year": 1965.0,
+    "win": 0.32,
+    "max_dd": 1449.0,
+    "green_days": 0.3916,
+    "worst_day": -135.0,
+    "trades_per_day": 1.21,
+    "nights_held_avg": 0.86
+   },
+   "blocks_real": {
+    "2017-2019": -1042.0,
+    "2020-2022": 3040.0,
+    "2023-2026": 6731.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1524.0,
+    "year_profit_p50": 681.0,
+    "year_profit_p95": 3295.0,
+    "chance_losing_year": 0.312,
+    "worst_drop_p50": 1050.0,
+    "worst_drop_p95": 2170.0,
+    "chance_drop_over_2000": 0.076
+   },
+   "avg_size": 0.019,
+   "dsr": 0.931,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble filter10": {
+   "real": {
+    "trades": 9720,
+    "profit": 9677.0,
+    "per_year": 975.0,
+    "win": 0.261,
+    "max_dd": 3916.0,
+    "green_days": 0.3885,
+    "worst_day": -191.0,
+    "trades_per_day": 3.75,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 9720,
+    "profit": 10601.0,
+    "per_year": 1068.0,
+    "win": 0.262,
+    "max_dd": 3730.0,
+    "green_days": 0.3932,
+    "worst_day": -188.0,
+    "trades_per_day": 3.75,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 345,
+    "profit": 2374.0,
+    "per_year": 2382.0,
+    "win": 0.299,
+    "max_dd": 1603.0,
+    "green_days": 0.3904,
+    "worst_day": -148.0,
+    "trades_per_day": 1.32,
+    "nights_held_avg": 0.84
+   },
+   "blocks_real": {
+    "2017-2019": -1269.0,
+    "2020-2022": 4310.0,
+    "2023-2026": 6637.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1695.0,
+    "year_profit_p50": 767.0,
+    "year_profit_p95": 3636.0,
+    "chance_losing_year": 0.311,
+    "worst_drop_p50": 1153.0,
+    "worst_drop_p95": 2374.0,
+    "chance_drop_over_2000": 0.112
+   },
+   "avg_size": 0.019,
+   "dsr": 0.926,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "ensemble soft_cap": {
+   "real": {
+    "trades": 10636,
+    "profit": 9528.0,
+    "per_year": 959.0,
+    "win": 0.247,
+    "max_dd": 4184.0,
+    "green_days": 0.3854,
+    "worst_day": -194.0,
+    "trades_per_day": 4.1,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10636,
+    "profit": 10560.0,
+    "per_year": 1063.0,
+    "win": 0.247,
+    "max_dd": 4024.0,
+    "green_days": 0.391,
+    "worst_day": -194.0,
+    "trades_per_day": 4.1,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 368,
+    "profit": 2905.0,
+    "per_year": 2915.0,
+    "win": 0.312,
+    "max_dd": 1522.0,
+    "green_days": 0.4145,
+    "worst_day": -190.0,
+    "trades_per_day": 1.41,
+    "nights_held_avg": 0.99
+   },
+   "blocks_real": {
+    "2017-2019": -1509.0,
+    "2020-2022": 3674.0,
+    "2023-2026": 7363.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1801.0,
+    "year_profit_p50": 818.0,
+    "year_profit_p95": 3915.0,
+    "chance_losing_year": 0.322,
+    "worst_drop_p50": 1261.0,
+    "worst_drop_p95": 2565.0,
+    "chance_drop_over_2000": 0.15
+   },
+   "avg_size": 0.019,
+   "dsr": 0.894,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble soft_cap_tight": {
+   "real": {
+    "trades": 10599,
+    "profit": 9421.0,
+    "per_year": 949.0,
+    "win": 0.246,
+    "max_dd": 4053.0,
+    "green_days": 0.384,
+    "worst_day": -210.0,
+    "trades_per_day": 4.09,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10599,
+    "profit": 10405.0,
+    "per_year": 1048.0,
+    "win": 0.247,
+    "max_dd": 3907.0,
+    "green_days": 0.3882,
+    "worst_day": -210.0,
+    "trades_per_day": 4.09,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 354,
+    "profit": 2801.0,
+    "per_year": 2810.0,
+    "win": 0.299,
+    "max_dd": 1461.0,
+    "green_days": 0.3919,
+    "worst_day": -210.0,
+    "trades_per_day": 1.36,
+    "nights_held_avg": 0.93
+   },
+   "blocks_real": {
+    "2017-2019": -1514.0,
+    "2020-2022": 3519.0,
+    "2023-2026": 7416.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1763.0,
+    "year_profit_p50": 773.0,
+    "year_profit_p95": 3716.0,
+    "chance_losing_year": 0.32,
+    "worst_drop_p50": 1225.0,
+    "worst_drop_p95": 2514.0,
+    "chance_drop_over_2000": 0.137
+   },
+   "avg_size": 0.018,
+   "dsr": 0.904,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble soft_cap_mid": {
+   "real": {
+    "trades": 10394,
+    "profit": 9408.0,
+    "per_year": 948.0,
+    "win": 0.251,
+    "max_dd": 4013.0,
+    "green_days": 0.3853,
+    "worst_day": -194.0,
+    "trades_per_day": 4.01,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 10394,
+    "profit": 10405.0,
+    "per_year": 1048.0,
+    "win": 0.251,
+    "max_dd": 3859.0,
+    "green_days": 0.39,
+    "worst_day": -194.0,
+    "trades_per_day": 4.01,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 364,
+    "profit": 2434.0,
+    "per_year": 2442.0,
+    "win": 0.31,
+    "max_dd": 1488.0,
+    "green_days": 0.3987,
+    "worst_day": -190.0,
+    "trades_per_day": 1.39,
+    "nights_held_avg": 0.91
+   },
+   "blocks_real": {
+    "2017-2019": -1397.0,
+    "2020-2022": 3482.0,
+    "2023-2026": 7323.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1737.0,
+    "year_profit_p50": 754.0,
+    "year_profit_p95": 3714.0,
+    "chance_losing_year": 0.323,
+    "worst_drop_p50": 1222.0,
+    "worst_drop_p95": 2500.0,
+    "chance_drop_over_2000": 0.137
+   },
+   "avg_size": 0.019,
+   "dsr": 0.901,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble soft_cap_win": {
+   "real": {
+    "trades": 10521,
+    "profit": 8898.0,
+    "per_year": 896.0,
+    "win": 0.249,
+    "max_dd": 4119.0,
+    "green_days": 0.3856,
+    "worst_day": -194.0,
+    "trades_per_day": 4.06,
+    "nights_held_avg": 1.13
+   },
+   "double": {
+    "trades": 10521,
+    "profit": 9914.0,
+    "per_year": 998.0,
+    "win": 0.249,
+    "max_dd": 3960.0,
+    "green_days": 0.3908,
+    "worst_day": -194.0,
+    "trades_per_day": 4.06,
+    "nights_held_avg": 1.13
+   },
+   "last12_real": {
+    "trades": 364,
+    "profit": 2375.0,
+    "per_year": 2383.0,
+    "win": 0.313,
+    "max_dd": 1522.0,
+    "green_days": 0.4106,
+    "worst_day": -190.0,
+    "trades_per_day": 1.39,
+    "nights_held_avg": 0.94
+   },
+   "blocks_real": {
+    "2017-2019": -1478.0,
+    "2020-2022": 3361.0,
+    "2023-2026": 7015.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1808.0,
+    "year_profit_p50": 748.0,
+    "year_profit_p95": 3765.0,
+    "chance_losing_year": 0.333,
+    "worst_drop_p50": 1244.0,
+    "worst_drop_p95": 2545.0,
+    "chance_drop_over_2000": 0.146
+   },
+   "avg_size": 0.019,
+   "dsr": 0.872,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble filter_boost": {
+   "real": {
+    "trades": 8674,
+    "profit": 8768.0,
+    "per_year": 883.0,
+    "win": 0.285,
+    "max_dd": 3714.0,
+    "green_days": 0.3986,
+    "worst_day": -194.0,
+    "trades_per_day": 3.35,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 8674,
+    "profit": 9662.0,
+    "per_year": 973.0,
+    "win": 0.286,
+    "max_dd": 3565.0,
+    "green_days": 0.4047,
+    "worst_day": -194.0,
+    "trades_per_day": 3.35,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 342,
+    "profit": 2049.0,
+    "per_year": 2056.0,
+    "win": 0.33,
+    "max_dd": 1422.0,
+    "green_days": 0.4094,
+    "worst_day": -187.0,
+    "trades_per_day": 1.31,
+    "nights_held_avg": 0.98
+   },
+   "blocks_real": {
+    "2017-2019": -1032.0,
+    "2020-2022": 3127.0,
+    "2023-2026": 6673.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1615.0,
+    "year_profit_p50": 741.0,
+    "year_profit_p95": 3463.0,
+    "chance_losing_year": 0.313,
+    "worst_drop_p50": 1120.0,
+    "worst_drop_p95": 2293.0,
+    "chance_drop_over_2000": 0.098
+   },
+   "avg_size": 0.02,
+   "dsr": 0.909,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble filter15_boost": {
+   "real": {
+    "trades": 9255,
+    "profit": 9365.0,
+    "per_year": 943.0,
+    "win": 0.273,
+    "max_dd": 3921.0,
+    "green_days": 0.3935,
+    "worst_day": -194.0,
+    "trades_per_day": 3.57,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9255,
+    "profit": 10320.0,
+    "per_year": 1039.0,
+    "win": 0.274,
+    "max_dd": 3769.0,
+    "green_days": 0.4001,
+    "worst_day": -194.0,
+    "trades_per_day": 3.57,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 364,
+    "profit": 2375.0,
+    "per_year": 2383.0,
+    "win": 0.313,
+    "max_dd": 1522.0,
+    "green_days": 0.4106,
+    "worst_day": -190.0,
+    "trades_per_day": 1.39,
+    "nights_held_avg": 0.94
+   },
+   "blocks_real": {
+    "2017-2019": -1219.0,
+    "2020-2022": 3569.0,
+    "2023-2026": 7015.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1678.0,
+    "year_profit_p50": 806.0,
+    "year_profit_p95": 3693.0,
+    "chance_losing_year": 0.312,
+    "worst_drop_p50": 1167.0,
+    "worst_drop_p95": 2406.0,
+    "chance_drop_over_2000": 0.117
+   },
+   "avg_size": 0.02,
+   "dsr": 0.914,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble filter15_boost20": {
+   "real": {
+    "trades": 9271,
+    "profit": 8950.0,
+    "per_year": 901.0,
+    "win": 0.273,
+    "max_dd": 3999.0,
+    "green_days": 0.3957,
+    "worst_day": -216.0,
+    "trades_per_day": 3.58,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9271,
+    "profit": 9927.0,
+    "per_year": 999.0,
+    "win": 0.274,
+    "max_dd": 3840.0,
+    "green_days": 0.4008,
+    "worst_day": -212.0,
+    "trades_per_day": 3.58,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 376,
+    "profit": 2017.0,
+    "per_year": 2024.0,
+    "win": 0.311,
+    "max_dd": 1722.0,
+    "green_days": 0.4013,
+    "worst_day": -190.0,
+    "trades_per_day": 1.44,
+    "nights_held_avg": 0.94
+   },
+   "blocks_real": {
+    "2017-2019": -1210.0,
+    "2020-2022": 3545.0,
+    "2023-2026": 6615.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1750.0,
+    "year_profit_p50": 763.0,
+    "year_profit_p95": 3655.0,
+    "chance_losing_year": 0.325,
+    "worst_drop_p50": 1206.0,
+    "worst_drop_p95": 2489.0,
+    "chance_drop_over_2000": 0.133
+   },
+   "avg_size": 0.02,
+   "dsr": 0.889,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble filter10_boost": {
+   "real": {
+    "trades": 9770,
+    "profit": 9748.0,
+    "per_year": 981.0,
+    "win": 0.262,
+    "max_dd": 4114.0,
+    "green_days": 0.3898,
+    "worst_day": -194.0,
+    "trades_per_day": 3.77,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 9770,
+    "profit": 10740.0,
+    "per_year": 1081.0,
+    "win": 0.263,
+    "max_dd": 3960.0,
+    "green_days": 0.3963,
+    "worst_day": -194.0,
+    "trades_per_day": 3.77,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 369,
+    "profit": 2487.0,
+    "per_year": 2495.0,
+    "win": 0.312,
+    "max_dd": 1537.0,
+    "green_days": 0.4106,
+    "worst_day": -190.0,
+    "trades_per_day": 1.41,
+    "nights_held_avg": 0.95
+   },
+   "blocks_real": {
+    "2017-2019": -1260.0,
+    "2020-2022": 4397.0,
+    "2023-2026": 6611.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1773.0,
+    "year_profit_p50": 826.0,
+    "year_profit_p95": 3859.0,
+    "chance_losing_year": 0.318,
+    "worst_drop_p50": 1212.0,
+    "worst_drop_p95": 2510.0,
+    "chance_drop_over_2000": 0.135
+   },
+   "avg_size": 0.02,
+   "dsr": 0.909,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "ensemble q50": {
+   "real": {
+    "trades": 5411,
+    "profit": 6403.0,
+    "per_year": 646.0,
+    "win": 0.356,
+    "max_dd": 2474.0,
+    "green_days": 0.4169,
+    "worst_day": -159.0,
+    "trades_per_day": 2.09,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 5411,
+    "profit": 7002.0,
+    "per_year": 706.0,
+    "win": 0.358,
+    "max_dd": 2349.0,
+    "green_days": 0.42,
+    "worst_day": -160.0,
+    "trades_per_day": 2.09,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 205,
+    "profit": 1136.0,
+    "per_year": 1144.0,
+    "win": 0.424,
+    "max_dd": 1034.0,
+    "green_days": 0.4186,
+    "worst_day": -119.0,
+    "trades_per_day": 0.79,
+    "nights_held_avg": 0.91
+   },
+   "blocks_real": {
+    "2017-2019": -318.0,
+    "2020-2022": 1135.0,
+    "2023-2026": 5587.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1067.0,
+    "year_profit_p50": 603.0,
+    "year_profit_p95": 2410.0,
+    "chance_losing_year": 0.284,
+    "worst_drop_p50": 761.0,
+    "worst_drop_p95": 1595.0,
+    "chance_drop_over_2000": 0.012
+   },
+   "avg_size": 0.021,
+   "dsr": 0.935,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble q75": {
+   "real": {
+    "trades": 2635,
+    "profit": 2268.0,
+    "per_year": 229.0,
+    "win": 0.412,
+    "max_dd": 2114.0,
+    "green_days": 0.4464,
+    "worst_day": -138.0,
+    "trades_per_day": 1.02,
+    "nights_held_avg": 1.25
+   },
+   "double": {
+    "trades": 2635,
+    "profit": 2631.0,
+    "per_year": 265.0,
+    "win": 0.414,
+    "max_dd": 2070.0,
+    "green_days": 0.4504,
+    "worst_day": -140.0,
+    "trades_per_day": 1.02,
+    "nights_held_avg": 1.25
+   },
+   "last12_real": {
+    "trades": 133,
+    "profit": 112.0,
+    "per_year": 112.0,
+    "win": 0.444,
+    "max_dd": 668.0,
+    "green_days": 0.48,
+    "worst_day": -115.0,
+    "trades_per_day": 0.51,
+    "nights_held_avg": 0.96
+   },
+   "blocks_real": {
+    "2017-2019": 374.0,
+    "2020-2022": 116.0,
+    "2023-2026": 1778.0
+   },
+   "mc_real": {
+    "year_profit_p5": -854.0,
+    "year_profit_p50": 200.0,
+    "year_profit_p95": 1312.0,
+    "chance_losing_year": 0.38,
+    "worst_drop_p50": 551.0,
+    "worst_drop_p95": 1167.0,
+    "chance_drop_over_2000": 0.0
+   },
+   "avg_size": 0.023,
+   "dsr": 0.641,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble tail_boost": {
+   "real": {
+    "trades": 10425,
+    "profit": 8530.0,
+    "per_year": 859.0,
+    "win": 0.251,
+    "max_dd": 4221.0,
+    "green_days": 0.3894,
+    "worst_day": -216.0,
+    "trades_per_day": 4.02,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 10425,
+    "profit": 9583.0,
+    "per_year": 965.0,
+    "win": 0.251,
+    "max_dd": 4051.0,
+    "green_days": 0.3945,
+    "worst_day": -212.0,
+    "trades_per_day": 4.02,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 383,
+    "profit": 1727.0,
+    "per_year": 1733.0,
+    "win": 0.308,
+    "max_dd": 1915.0,
+    "green_days": 0.3935,
+    "worst_day": -200.0,
+    "trades_per_day": 1.47,
+    "nights_held_avg": 0.96
+   },
+   "blocks_real": {
+    "2017-2019": -1383.0,
+    "2020-2022": 3332.0,
+    "2023-2026": 6581.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1933.0,
+    "year_profit_p50": 728.0,
+    "year_profit_p95": 3797.0,
+    "chance_losing_year": 0.343,
+    "worst_drop_p50": 1301.0,
+    "worst_drop_p95": 2654.0,
+    "chance_drop_over_2000": 0.173
+   },
+   "avg_size": 0.019,
+   "dsr": 0.839,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble tail x vol": {
+   "real": {
+    "trades": 9766,
+    "profit": 10690.0,
+    "per_year": 1081.0,
+    "win": 0.252,
+    "max_dd": 4819.0,
+    "green_days": 0.3845,
+    "worst_day": -216.0,
+    "trades_per_day": 3.78,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9766,
+    "profit": 11831.0,
+    "per_year": 1197.0,
+    "win": 0.253,
+    "max_dd": 4620.0,
+    "green_days": 0.3894,
+    "worst_day": -213.0,
+    "trades_per_day": 3.78,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 137,
+    "profit": 1084.0,
+    "per_year": 1087.0,
+    "win": 0.409,
+    "max_dd": 434.0,
+    "green_days": 0.4458,
+    "worst_day": -87.0,
+    "trades_per_day": 0.52,
+    "nights_held_avg": 0.83
+   },
+   "blocks_real": {
+    "2017-2019": -782.0,
+    "2020-2022": 3502.0,
+    "2023-2026": 7970.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1768.0,
+    "year_profit_p50": 877.0,
+    "year_profit_p95": 4312.0,
+    "chance_losing_year": 0.307,
+    "worst_drop_p50": 1213.0,
+    "worst_drop_p95": 2563.0,
+    "chance_drop_over_2000": 0.145
+   },
+   "avg_size": 0.022,
+   "dsr": 0.943,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "ensemble kelly": {
+   "real": {
+    "trades": 4871,
+    "profit": 6035.0,
+    "per_year": 609.0,
+    "win": 0.366,
+    "max_dd": 2876.0,
+    "green_days": 0.4219,
+    "worst_day": -201.0,
+    "trades_per_day": 1.88,
+    "nights_held_avg": 1.16
+   },
+   "double": {
+    "trades": 4871,
+    "profit": 6651.0,
+    "per_year": 671.0,
+    "win": 0.368,
+    "max_dd": 2744.0,
+    "green_days": 0.424,
+    "worst_day": -202.0,
+    "trades_per_day": 1.88,
+    "nights_held_avg": 1.16
+   },
+   "last12_real": {
+    "trades": 273,
+    "profit": 1974.0,
+    "per_year": 1986.0,
+    "win": 0.407,
+    "max_dd": 957.0,
+    "green_days": 0.3987,
+    "worst_day": -118.0,
+    "trades_per_day": 1.05,
+    "nights_held_avg": 1.05
+   },
+   "blocks_real": {
+    "2017-2019": -495.0,
+    "2020-2022": 198.0,
+    "2023-2026": 6331.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1196.0,
+    "year_profit_p50": 572.0,
+    "year_profit_p95": 2439.0,
+    "chance_losing_year": 0.302,
+    "worst_drop_p50": 834.0,
+    "worst_drop_p95": 1755.0,
+    "chance_drop_over_2000": 0.025
+   },
+   "avg_size": 0.024,
+   "dsr": 0.893,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble kelly x vol": {
+   "real": {
+    "trades": 4547,
+    "profit": 6044.0,
+    "per_year": 611.0,
+    "win": 0.365,
+    "max_dd": 3507.0,
+    "green_days": 0.4256,
+    "worst_day": -226.0,
+    "trades_per_day": 1.76,
+    "nights_held_avg": 1.16
+   },
+   "double": {
+    "trades": 4547,
+    "profit": 6730.0,
+    "per_year": 681.0,
+    "win": 0.367,
+    "max_dd": 3341.0,
+    "green_days": 0.4273,
+    "worst_day": -227.0,
+    "trades_per_day": 1.76,
+    "nights_held_avg": 1.16
+   },
+   "last12_real": {
+    "trades": 124,
+    "profit": 1412.0,
+    "per_year": 1417.0,
+    "win": 0.468,
+    "max_dd": 381.0,
+    "green_days": 0.4419,
+    "worst_day": -97.0,
+    "trades_per_day": 0.47,
+    "nights_held_avg": 1.18
+   },
+   "blocks_real": {
+    "2017-2019": 140.0,
+    "2020-2022": 303.0,
+    "2023-2026": 5601.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1203.0,
+    "year_profit_p50": 519.0,
+    "year_profit_p95": 2563.0,
+    "chance_losing_year": 0.312,
+    "worst_drop_p50": 819.0,
+    "worst_drop_p95": 1759.0,
+    "chance_drop_over_2000": 0.024
+   },
+   "avg_size": 0.028,
+   "dsr": 0.898,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "vol target (no ML)": {
+   "real": {
+    "trades": 9916,
+    "profit": 10177.0,
+    "per_year": 1029.0,
+    "win": 0.246,
+    "max_dd": 4770.0,
+    "green_days": 0.3798,
+    "worst_day": -208.0,
+    "trades_per_day": 3.84,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 9916,
+    "profit": 11303.0,
+    "per_year": 1143.0,
+    "win": 0.247,
+    "max_dd": 4591.0,
+    "green_days": 0.3833,
+    "worst_day": -207.0,
+    "trades_per_day": 3.84,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 101,
+    "profit": 321.0,
+    "per_year": 324.0,
+    "win": 0.347,
+    "max_dd": 375.0,
+    "green_days": 0.3692,
+    "worst_day": -68.0,
+    "trades_per_day": 0.39,
+    "nights_held_avg": 0.7
+   },
+   "blocks_real": {
+    "2017-2019": -887.0,
+    "2020-2022": 4203.0,
+    "2023-2026": 6861.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1784.0,
+    "year_profit_p50": 783.0,
+    "year_profit_p95": 4286.0,
+    "chance_losing_year": 0.317,
+    "worst_drop_p50": 1193.0,
+    "worst_drop_p95": 2459.0,
+    "chance_drop_over_2000": 0.132
+   },
+   "avg_size": 0.021,
+   "dsr": 0.926,
+   "pass": false,
+   "blocks_better": 2
+  },
+  "mistake rules: skip (no ML)": {
+   "real": {
+    "trades": 247,
+    "profit": 993.0,
+    "per_year": 106.0,
+    "win": 0.279,
+    "max_dd": 578.0,
+    "green_days": 0.3363,
+    "worst_day": -117.0,
+    "trades_per_day": 0.1,
+    "nights_held_avg": 1.53
+   },
+   "double": {
+    "trades": 247,
+    "profit": 1035.0,
+    "per_year": 110.0,
+    "win": 0.279,
+    "max_dd": 579.0,
+    "green_days": 0.3363,
+    "worst_day": -116.0,
+    "trades_per_day": 0.1,
+    "nights_held_avg": 1.53
+   },
+   "last12_real": {
+    "trades": 58,
+    "profit": -496.0,
+    "per_year": -505.0,
+    "win": 0.138,
+    "max_dd": 578.0,
+    "green_days": 0.2258,
+    "worst_day": -117.0,
+    "trades_per_day": 0.22,
+    "nights_held_avg": 0.4
+   },
+   "blocks_real": {
+    "2017-2019": -32.0,
+    "2020-2022": 0.0,
+    "2023-2026": 1025.0
+   },
+   "mc_real": {
+    "year_profit_p5": -272.0,
+    "year_profit_p50": 9.0,
+    "year_profit_p95": 665.0,
+    "chance_losing_year": 0.423,
+    "worst_drop_p50": 97.0,
+    "worst_drop_p95": 336.0,
+    "chance_drop_over_2000": 0.0
+   },
+   "avg_size": 0.016,
+   "dsr": 0.668,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "mistake rules: half size (no ML)": {
+   "real": {
+    "trades": 8552,
+    "profit": 5146.0,
+    "per_year": 519.0,
+    "win": 0.254,
+    "max_dd": 1881.0,
+    "green_days": 0.3748,
+    "worst_day": -133.0,
+    "trades_per_day": 3.3,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 8552,
+    "profit": 5725.0,
+    "per_year": 577.0,
+    "win": 0.254,
+    "max_dd": 1775.0,
+    "green_days": 0.3764,
+    "worst_day": -132.0,
+    "trades_per_day": 3.3,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 92,
+    "profit": -536.0,
+    "per_year": -539.0,
+    "win": 0.207,
+    "max_dd": 572.0,
+    "green_days": 0.2727,
+    "worst_day": -117.0,
+    "trades_per_day": 0.35,
+    "nights_held_avg": 0.47
+   },
+   "blocks_real": {
+    "2017-2019": -904.0,
+    "2020-2022": 1892.0,
+    "2023-2026": 4158.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1003.0,
+    "year_profit_p50": 403.0,
+    "year_profit_p95": 2360.0,
+    "chance_losing_year": 0.341,
+    "worst_drop_p50": 684.0,
+    "worst_drop_p95": 1377.0,
+    "chance_drop_over_2000": 0.002
+   },
+   "avg_size": 0.012,
+   "dsr": 0.854,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_er filter": {
+   "real": {
+    "trades": 8318,
+    "profit": 8144.0,
+    "per_year": 820.0,
+    "win": 0.265,
+    "max_dd": 3291.0,
+    "green_days": 0.3828,
+    "worst_day": -191.0,
+    "trades_per_day": 3.21,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 8318,
+    "profit": 8954.0,
+    "per_year": 902.0,
+    "win": 0.266,
+    "max_dd": 3132.0,
+    "green_days": 0.3867,
+    "worst_day": -188.0,
+    "trades_per_day": 3.21,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 332,
+    "profit": 2345.0,
+    "per_year": 2353.0,
+    "win": 0.301,
+    "max_dd": 1597.0,
+    "green_days": 0.4085,
+    "worst_day": -148.0,
+    "trades_per_day": 1.27,
+    "nights_held_avg": 0.83
+   },
+   "blocks_real": {
+    "2017-2019": -1190.0,
+    "2020-2022": 2961.0,
+    "2023-2026": 6373.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1501.0,
+    "year_profit_p50": 635.0,
+    "year_profit_p95": 3085.0,
+    "chance_losing_year": 0.314,
+    "worst_drop_p50": 1021.0,
+    "worst_drop_p95": 2136.0,
+    "chance_drop_over_2000": 0.068
+   },
+   "avg_size": 0.019,
+   "dsr": 0.913,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_er size": {
+   "real": {
+    "trades": 3820,
+    "profit": 1517.0,
+    "per_year": 153.0,
+    "win": 0.273,
+    "max_dd": 3210.0,
+    "green_days": 0.3656,
+    "worst_day": -216.0,
+    "trades_per_day": 1.48,
+    "nights_held_avg": 1.11
+   },
+   "double": {
+    "trades": 3820,
+    "profit": 1957.0,
+    "per_year": 197.0,
+    "win": 0.273,
+    "max_dd": 3059.0,
+    "green_days": 0.3702,
+    "worst_day": -217.0,
+    "trades_per_day": 1.48,
+    "nights_held_avg": 1.11
+   },
+   "last12_real": {
+    "trades": 242,
+    "profit": 432.0,
+    "per_year": 434.0,
+    "win": 0.285,
+    "max_dd": 1364.0,
+    "green_days": 0.386,
+    "worst_day": -148.0,
+    "trades_per_day": 0.93,
+    "nights_held_avg": 0.76
+   },
+   "blocks_real": {
+    "2017-2019": -1443.0,
+    "2020-2022": -414.0,
+    "2023-2026": 3375.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1429.0,
+    "year_profit_p50": 41.0,
+    "year_profit_p95": 1785.0,
+    "chance_losing_year": 0.483,
+    "worst_drop_p50": 849.0,
+    "worst_drop_p95": 1811.0,
+    "chance_drop_over_2000": 0.03
+   },
+   "avg_size": 0.025,
+   "dsr": 0.353,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_wt filter": {
+   "real": {
+    "trades": 8360,
+    "profit": 7962.0,
+    "per_year": 802.0,
+    "win": 0.278,
+    "max_dd": 3419.0,
+    "green_days": 0.3897,
+    "worst_day": -185.0,
+    "trades_per_day": 3.23,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 8360,
+    "profit": 8758.0,
+    "per_year": 882.0,
+    "win": 0.279,
+    "max_dd": 3239.0,
+    "green_days": 0.3945,
+    "worst_day": -182.0,
+    "trades_per_day": 3.23,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 323,
+    "profit": 2388.0,
+    "per_year": 2396.0,
+    "win": 0.313,
+    "max_dd": 1500.0,
+    "green_days": 0.4,
+    "worst_day": -148.0,
+    "trades_per_day": 1.24,
+    "nights_held_avg": 0.86
+   },
+   "blocks_real": {
+    "2017-2019": -1281.0,
+    "2020-2022": 2468.0,
+    "2023-2026": 6775.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1548.0,
+    "year_profit_p50": 631.0,
+    "year_profit_p95": 3149.0,
+    "chance_losing_year": 0.326,
+    "worst_drop_p50": 1033.0,
+    "worst_drop_p95": 2160.0,
+    "chance_drop_over_2000": 0.071
+   },
+   "avg_size": 0.019,
+   "dsr": 0.903,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "lgbm_wt size": {
+   "real": {
+    "trades": 4634,
+    "profit": 3859.0,
+    "per_year": 389.0,
+    "win": 0.327,
+    "max_dd": 2635.0,
+    "green_days": 0.4173,
+    "worst_day": -226.0,
+    "trades_per_day": 1.79,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 4634,
+    "profit": 4443.0,
+    "per_year": 447.0,
+    "win": 0.328,
+    "max_dd": 2504.0,
+    "green_days": 0.4203,
+    "worst_day": -226.0,
+    "trades_per_day": 1.79,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 424,
+    "profit": 1083.0,
+    "per_year": 1087.0,
+    "win": 0.33,
+    "max_dd": 1355.0,
+    "green_days": 0.4012,
+    "worst_day": -226.0,
+    "trades_per_day": 1.62,
+    "nights_held_avg": 0.94
+   },
+   "blocks_real": {
+    "2017-2019": 265.0,
+    "2020-2022": -317.0,
+    "2023-2026": 3911.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1305.0,
+    "year_profit_p50": 377.0,
+    "year_profit_p95": 2188.0,
+    "chance_losing_year": 0.355,
+    "worst_drop_p50": 863.0,
+    "worst_drop_p95": 1831.0,
+    "chance_drop_over_2000": 0.033
+   },
+   "avg_size": 0.024,
+   "dsr": 0.668,
+   "pass": false,
+   "blocks_better": 1
+  }
+ },
+ "auc_oos": {
+  "logit": 0.677,
+  "lgbm": 0.689,
+  "catboost": 0.691,
+  "xgb": 0.696,
+  "lgbm_top45": 0.688,
+  "lgbm_decay": 0.688,
+  "ensemble": 0.697
+ },
+ "dsr_v2.0": 0.912,
+ "importance_top20": {
+  "stop_atr": 0.124,
+  "mac_vix_chg5": 0.0349,
+  "mem_acct_r10": 0.0344,
+  "mac_dxy_ret20": 0.0336,
+  "dist20": 0.0301,
+  "mac_us10_chg5": 0.0294,
+  "week_open_dist": 0.0277,
+  "mac_ry_chg5": 0.0269,
+  "of_poc": 0.0267,
+  "mac_dxy_ret5": 0.0267,
+  "mac_vix": 0.0252,
+  "of_delta60": 0.0237,
+  "ema21_m5_slope": 0.023,
+  "vol_ratio": 0.0229,
+  "cot_chg13": 0.0226,
+  "cot_mm_net_share": 0.0221,
+  "mac_ry_lvl": 0.0216,
+  "mem_setup_sess_r20": 0.0215,
+  "mem_setup_win20": 0.0208,
+  "atr_d1_pct": 0.0203
+ },
+ "importance_stability_spearman": 0.954,
+ "mistakes": [
+  {
+   "lens": "volatility",
+   "value": "wild",
+   "trades": 4772,
+   "r_sum": -122.7,
+   "r_avg": -0.026,
+   "win": 0.232,
+   "usd": null
+  },
+  {
+   "lens": "side",
+   "value": "sell",
+   "trades": 4923,
+   "r_sum": -38.8,
+   "r_avg": -0.008,
+   "win": 0.236,
+   "usd": null
+  },
+  {
+   "lens": "session",
+   "value": "overlap",
+   "trades": 3709,
+   "r_sum": -13.4,
+   "r_avg": -0.004,
+   "win": 0.272,
+   "usd": null
+  },
+  {
+   "lens": "news",
+   "value": "under 2h after news",
+   "trades": 1,
+   "r_sum": 0.3,
+   "r_avg": 0.259,
+   "win": 1.0,
+   "usd": null
+  },
+  {
+   "lens": "news",
+   "value": "under 2h before news",
+   "trades": 1,
+   "r_sum": 0.6,
+   "r_avg": 0.596,
+   "win": 1.0,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "Volume profile H1",
+   "trades": 690,
+   "r_sum": 11.7,
+   "r_avg": 0.017,
+   "win": 0.435,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "Order block strong",
+   "trades": 157,
+   "r_sum": 15.9,
+   "r_avg": 0.101,
+   "win": 0.414,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "News drift",
+   "trades": 95,
+   "r_sum": 24.2,
+   "r_avg": 0.255,
+   "win": 0.432,
+   "usd": null
+  },
+  {
+   "lens": "H1 FVG in the way",
+   "value": "yes",
+   "trades": 2401,
+   "r_sum": 46.4,
+   "r_avg": 0.019,
+   "win": 0.28,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "Donchian H4",
+   "trades": 180,
+   "r_sum": 46.9,
+   "r_avg": 0.261,
+   "win": 0.367,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "MSNR fresh_v long H12",
+   "trades": 327,
+   "r_sum": 65.2,
+   "r_avg": 0.199,
+   "win": 0.425,
+   "usd": null
+  },
+  {
+   "lens": "Asian range",
+   "value": "broken against trade",
+   "trades": 2501,
+   "r_sum": 85.9,
+   "r_avg": 0.034,
+   "win": 0.161,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "Williams breakout",
+   "trades": 1243,
+   "r_sum": 90.3,
+   "r_avg": 0.073,
+   "win": 0.508,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "Donchian M30",
+   "trades": 2271,
+   "r_sum": 96.3,
+   "r_avg": 0.042,
+   "win": 0.295,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "Donchian H1",
+   "trades": 1171,
+   "r_sum": 104.1,
+   "r_avg": 0.089,
+   "win": 0.297,
+   "usd": null
+  },
+  {
+   "lens": "session",
+   "value": "london",
+   "trades": 3734,
+   "r_sum": 115.3,
+   "r_avg": 0.031,
+   "win": 0.227,
+   "usd": null
+  },
+  {
+   "lens": "Asian range",
+   "value": "broken with trade",
+   "trades": 4717,
+   "r_sum": 154.3,
+   "r_avg": 0.033,
+   "win": 0.34,
+   "usd": null
+  },
+  {
+   "lens": "session",
+   "value": "ny_late",
+   "trades": 1846,
+   "r_sum": 236.7,
+   "r_avg": 0.128,
+   "win": 0.256,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "Pullback M15",
+   "trades": 2135,
+   "r_sum": 276.4,
+   "r_avg": 0.129,
+   "win": 0.145,
+   "usd": null
+  },
+  {
+   "lens": "4H structure",
+   "value": "against trade",
+   "trades": 1723,
+   "r_sum": 283.1,
+   "r_avg": 0.164,
+   "win": 0.359,
+   "usd": null
+  },
+  {
+   "lens": "EMA 9/21/50 on 4 timeframes",
+   "value": "mostly with",
+   "trades": 6328,
+   "r_sum": 314.0,
+   "r_avg": 0.05,
+   "win": 0.335,
+   "usd": null
+  },
+  {
+   "lens": "EMA 9/21/50 on 4 timeframes",
+   "value": "mostly against",
+   "trades": 3248,
+   "r_sum": 356.4,
+   "r_avg": 0.11,
+   "win": 0.155,
+   "usd": null
+  },
+  {
+   "lens": "setup",
+   "value": "Pullback M5",
+   "trades": 3650,
+   "r_sum": 377.7,
+   "r_avg": 0.103,
+   "win": 0.098,
+   "usd": null
+  },
+  {
+   "lens": "volatility",
+   "value": "normal",
+   "trades": 3411,
+   "r_sum": 386.3,
+   "r_avg": 0.113,
+   "win": 0.251,
+   "usd": null
+  },
+  {
+   "lens": "EMA 9/21/50 on 4 timeframes",
+   "value": "mixed",
+   "trades": 2343,
+   "r_sum": 438.3,
+   "r_avg": 0.187,
+   "win": 0.132,
+   "usd": null
+  },
+  {
+   "lens": "session",
+   "value": "asia",
+   "trades": 2630,
+   "r_sum": 770.1,
+   "r_avg": 0.293,
+   "win": 0.227,
+   "usd": null
+  },
+  {
+   "lens": "4H structure",
+   "value": "with trade",
+   "trades": 10196,
+   "r_sum": 825.6,
+   "r_avg": 0.081,
+   "win": 0.226,
+   "usd": null
+  },
+  {
+   "lens": "volatility",
+   "value": "calm",
+   "trades": 3736,
+   "r_sum": 845.0,
+   "r_avg": 0.226,
+   "win": 0.259,
+   "usd": null
+  },
+  {
+   "lens": "Asian range",
+   "value": "inside",
+   "trades": 4701,
+   "r_sum": 868.4,
+   "r_avg": 0.185,
+   "win": 0.196,
+   "usd": null
+  },
+  {
+   "lens": "H1 FVG in the way",
+   "value": "no",
+   "trades": 9518,
+   "r_sum": 1062.2,
+   "r_avg": 0.112,
+   "win": 0.237,
+   "usd": null
+  },
+  {
+   "lens": "news",
+   "value": "no news near",
+   "trades": 11917,
+   "r_sum": 1107.8,
+   "r_avg": 0.093,
+   "win": 0.246,
+   "usd": null
+  },
+  {
+   "lens": "side",
+   "value": "buy",
+   "trades": 6996,
+   "r_sum": 1147.5,
+   "r_avg": 0.164,
+   "win": 0.252,
+   "usd": null
+  }
+ ],
+ "mistake_rules_by_quarter": {
+  "2017-01-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: asia",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: with trade"
+  ],
+  "2017-04-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade"
+  ],
+  "2017-07-01": [
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade"
+  ],
+  "2017-10-01": [
+   "setup: Pullback M5",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade",
+   "4H structure: against trade"
+  ],
+  "2018-01-01": [
+   "setup: Donchian H1",
+   "setup: Pullback M5",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2018-04-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2018-07-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: asia",
+   "session: ny_late",
+   "session: overlap",
+   "side: buy",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2018-10-01": [
+   "setup: Donchian H1",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: asia",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: buy",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2019-01-01": [
+   "setup: Donchian H1",
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: asia",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: buy",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2019-04-01": [
+   "setup: Donchian H1",
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: asia",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: buy",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2019-07-01": [
+   "setup: Donchian H1",
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: asia",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: buy",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2019-10-01": [
+   "setup: Donchian H1",
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: asia",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: buy",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2020-01-01": [
+   "setup: Donchian H1",
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: asia",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: buy",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2020-04-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2020-07-01": [
+   "setup: Donchian H1",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2020-10-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2021-01-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2021-04-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: inside",
+   "4H structure: against trade",
+   "4H structure: with trade"
+  ],
+  "2021-07-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: inside",
+   "4H structure: with trade"
+  ],
+  "2021-10-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: london",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: inside",
+   "4H structure: with trade"
+  ],
+  "2022-01-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: london",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: calm",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mixed",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: inside",
+   "4H structure: with trade"
+  ],
+  "2022-04-01": [
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "4H structure: with trade"
+  ],
+  "2022-07-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: ny_late",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "4H structure: with trade"
+  ],
+  "2022-10-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "4H structure: with trade"
+  ],
+  "2023-01-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "4H structure: with trade"
+  ],
+  "2023-04-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "4H structure: with trade"
+  ],
+  "2023-07-01": [
+   "setup: Donchian H1",
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "4H structure: with trade"
+  ],
+  "2023-10-01": [
+   "setup: Donchian H1",
+   "setup: Donchian M30",
+   "setup: Pullback M15",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "news: no news near",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: no",
+   "H1 FVG in the way: yes",
+   "Asian range: broken against trade",
+   "Asian range: broken with trade",
+   "4H structure: with trade"
+  ],
+  "2024-01-01": [
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "H1 FVG in the way: yes"
+  ],
+  "2024-04-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "EMA 9/21/50 on 4 timeframes: mostly against",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade"
+  ],
+  "2024-07-01": [
+   "setup: Donchian M30",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade"
+  ],
+  "2024-10-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "EMA 9/21/50 on 4 timeframes: mostly with",
+   "H1 FVG in the way: yes",
+   "Asian range: broken with trade",
+   "4H structure: with trade"
+  ],
+  "2025-01-01": [
+   "setup: Donchian M30",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "H1 FVG in the way: yes"
+  ],
+  "2025-04-01": [
+   "setup: Donchian M30",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "H1 FVG in the way: yes"
+  ],
+  "2025-07-01": [
+   "setup: Donchian M30",
+   "setup: Pullback M5",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "H1 FVG in the way: yes"
+  ],
+  "2025-10-01": [
+   "setup: Donchian M30",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "H1 FVG in the way: yes"
+  ],
+  "2026-01-01": [
+   "setup: Donchian M30",
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "H1 FVG in the way: yes"
+  ],
+  "2026-04-01": [
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "H1 FVG in the way: yes"
+  ],
+  "2026-07-01": [
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "H1 FVG in the way: yes"
+  ],
+  "2026-10-01": [
+   "session: overlap",
+   "side: sell",
+   "volatility: wild",
+   "H1 FVG in the way: yes"
+  ]
+ }
+}

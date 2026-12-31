@@ -1,4 +1,4 @@
-# One-click posting to every platform, for free (research 22 Dec 2026, A529)
+# One-click posting to every platform, for free (research 22 Dec 2026, A544)
 
 Akhil, 22 Dec 2026: *"how will you get more social accounts real customer if you dont have social media present so prepare a
 tool or search for whole gitlab and huggingface for tool where with one click post content in all the platforms for free"*.
@@ -47,8 +47,8 @@ gitlab.com API project search, Hugging Face Hub Spaces search. Star counts come 
 | Threads | Yes | Yes (role on the app) | 250 posts/24 h, 500 chars, max 5 links, 60-day token | ✅ built, needs keys |
 | Bluesky | Yes | Yes, app password | 300 graphemes, 3,000 bytes | ✅ built, needs keys |
 | YouTube Shorts | Yes | Yes; unverified projects may upload public since 2 Nov 2026 | 100 uploads/day; app in "Testing" loses its key every 7 days | ✅ built, needs keys + video |
-| Mastodon | Yes | Yes, token with write:statuses | 500 chars on mastodon.social; 300 calls/5 min | ✅ **new** (A529) |
-| Discord | Yes | Yes, webhook on our own server | 2,000 chars | ✅ **new** (A529) |
+| Mastodon | Yes | Yes, token with write:statuses | 500 chars on mastodon.social; 300 calls/5 min | ✅ **new** (A544) |
+| Discord | Yes | Yes, webhook on our own server | 2,000 chars | ✅ **new** (A544) |
 | X | **No**: $0.015/post, $0.20 with a link, prepaid credits, card; free tier ended Feb 2026 | paid | — | ❌ off (Akhil wants free only) |
 | LinkedIn company page | Yes | **No**: Community Management API review, registered organisations, screencast | — | ❌ drafts only |
 | LinkedIn personal profile | Yes, "Share on LinkedIn" self-serve | Yes, but needs a Company Page to create the app and a new login every 60 days | 150 calls/day | ❌ Akhil's personal account, never used by agents |
@@ -80,7 +80,7 @@ Measured against Akhil's rules (free only, runs without Claude tokens, nothing o
 3. **No server to keep alive**: GitHub Actions runs it; the Oracle VM keeps its room for n8n and the gold bot.
 4. **No AGPL code** enters anything we might sell.
 
-Built in A529 (draft PR): Mastodon and Discord posters, per-platform cuts (`formats.py`) so one approved post fits every
+Built in A544 (draft PR): Mastodon and Discord posters, per-platform cuts (`formats.py`) so one approved post fits every
 channel, the cuts shown on the approval card, and the new secrets in `promo-autopilot.yml`. 71 offline tests.
 
 If Akhil later wants a calendar dashboard on Oracle: BrightBean Studio (Postgres only, ~200 MB) fits; Postiz does not fit

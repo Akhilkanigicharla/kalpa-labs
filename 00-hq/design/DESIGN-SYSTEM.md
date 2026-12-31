@@ -22,6 +22,12 @@ The source of truth is [tokens.css](tokens.css). Light and dark themes are both 
 | `--ok --warn --bad` | | | State only, never decoration |
 
 ## Type
+**Web pages since 23 Dec 2026 (Akhil: "you made shitty job with ui and fonts"): one system, `00-hq/design/kui/kalpa-ui.css`,
+loaded last on every public page of every world.** IBM Plex Sans (headings and text), IBM Plex Mono (codes), Noto Sans Telugu / Devanagari
+(Indian scripts), one fluid size scale (`--t-xs` to `--t-4xl`), weights 400/500/600/650, a 4 px spacing grid and one neutral
+ground; each world keeps only its one accent colour. Research, numbers and sources: `kui/README.md`. CI: `kui/test_kui.py`.
+The table below is the older set, still used inside apps (Kingdom, CEO room, extension popup) until they are moved.
+
 | Role | Face | Rule |
 |---|---|---|
 | Display | **Rozha One** (400 only) | Headings and big numbers. Never bold, never below 17 px |

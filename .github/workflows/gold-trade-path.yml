@@ -1,0 +1,43 @@
+# A495: read-only look at how far the demo trades of 14-17 Dec moved toward their targets, on Yahoo GC=F 1-minute bars
+# (COMEX futures; the futures-spot gap is removed by matching the entry minute). No secrets, no server, no orders.
+name: Gold trade path check
+on:
+  workflow_dispatch:
+  push:
+    branches: [gold-quick-exits]
+    paths: [".github/workflows/gold-trade-path.yml"]
+permissions:
+  contents: read
+jobs:
+  path:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas==3.0.6 yfinance==1.7.0
+      - run: |
+          python - <<'PY'
+          import datetime as dt, pandas as pd, yfinance as yf
+          end = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=1)
+          d = yf.download("GC=F", start=(end - dt.timedelta(days=7)).strftime("%Y-%m-%d"), end=end.strftime("%Y-%m-%d"), interval="1m", progress=False, auto_adjust=False)
+          d.columns = [c[0] if isinstance(c, tuple) else c for c in d.columns]
+          d.index = pd.DatetimeIndex(d.index).tz_convert("UTC").tz_localize(None)
+          print("bars", len(d), d.index.min(), d.index.max())
+          trades = [("2026-12-14 11:00", "2026-12-15 11:00", -1, 3680.58, 3721.25, 3616.83, "VP H1 sell 0.01"),
+                    ("2026-12-16 09:00", "2026-12-17 09:00", -1, 3665.76, 3696.25, 3609.78, "VP H1 sell 0.01"),
+                    ("2026-12-17 02:35", "2026-12-17 02:49", -1, 3678.15, 3684.87, 3677.38, "EMT M5 sell 0.04")]
+          for a, b, s, en, sl, tp, nm in trades:
+              seg = d[(d.index >= a) & (d.index < b)]
+              if not len(seg):
+                  print(nm, a, "no bars"); continue
+              off = float(seg.Open.iloc[0]) - en
+              lo, hi = float(seg.Low.min()) - off, float(seg.High.max()) - off
+              best = lo if s < 0 else hi; when = seg.Low.idxmin() if s < 0 else seg.High.idxmax()
+              worst = hi if s < 0 else lo
+              risk = abs(en - sl)
+              print(f"{nm} in {a} UTC entry {en} sl {sl} tp {tp} (tp {s*(tp-en)/risk:.2f}R) | best {best:.2f} at {when} UTC = {s*(best-en)/risk:.2f}R, "
+                    f"{abs(best-tp):.2f} short of tp | worst {worst:.2f} = {s*(worst-en)/risk:.2f}R | last {float(seg.Close.iloc[-1])-off:.2f} | futures gap {off:.2f}")
+              h = seg.resample("2h").agg({"Low": "min", "High": "max", "Close": "last"}).dropna() - off
+              print(h.round(2).to_string())
+          PY

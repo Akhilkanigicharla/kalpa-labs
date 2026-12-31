@@ -15,13 +15,10 @@ TOKENS = ROOT / "00-hq/design/tokens.css"
 OUT = ROOT / "00-hq/site/botbhai/add-ons"
 BASE = "https://kalpalabs.dpdns.org"
 HUB = "/botbhai/add-ons/"
-SLUGS = ("starter-pack", "win-back", "annual-plan", "website-glow-up")
+SLUGS = ("starter-pack", "win-back", "annual-plan", "website-glow-up"); OFFERED = ("starter", "lite", "standard")   # OFFERED: plans the BotBhai page sells
 ASK = "Ask us for the price"
-LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56c5-2.5 11-3.5 18-3.5s13 1 18 3.5" fill="none" stroke="var(--bark)" stroke-width="2.5" stroke-linecap="round"/>'
-        '<path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="var(--bark)"/>'
-        '<g fill="var(--accent)"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g>'
-        '<g fill="var(--leaf)"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g>'
-        '<g fill="var(--gold)"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg>')
+# Kalpa Labs mark (the one on the home page), same on every Kalpa page header (UI pass 23 Dec 2026)
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 TICK = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
         'stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>')
 CHEV = ('<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" '
@@ -60,22 +57,21 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 .bar{background:var(--panel);border-bottom:1px solid var(--rule)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.brand{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font:400 20px var(--f-display)}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font:400 var(--t-xl,20px) var(--f-display)}
 .brand svg{width:30px;height:30px;flex:none}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:var(--t-sm,14px);text-decoration:none}
 .back::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
 .head{padding:32px 0 8px}
 h1{font:400 clamp(32px,8vw,40px)/1.15 var(--f-display);margin:0 0 12px}
-.lead{font-size:18px;line-height:1.5;color:var(--muted);margin:0 0 4px;max-width:44ch}
-.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:16px;color:var(--muted)}
+.lead{font-size:var(--t-lg,18px);line-height:1.5;color:var(--muted);margin:0 0 4px;max-width:44ch}
+.te{font-family:"Anek Telugu",var(--f-body);display:block;font-size:var(--t-base,16px);color:var(--muted)}
 main{padding-bottom:48px}
-h2{font:400 24px/1.2 var(--f-display);margin:40px 0 12px}
-h3{font-size:18px;line-height:1.3;margin:0}
+h2{font:400 var(--t-2xl,24px)/1.2 var(--f-display);margin:40px 0 12px}
+h3{font-size:var(--t-lg,18px);line-height:1.3;margin:0}
 p{margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:20px;margin:20px 0;box-shadow:var(--shadow)}
-.price{font:400 40px/1.1 var(--f-display);font-variant-numeric:tabular-nums;margin:0 0 4px}
-.price.ask{font:600 20px/1.3 var(--f-body)}
-.note{font-size:14px;color:var(--muted)}
+.price{font:650 var(--t-4xl,36px)/1.05 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:0 0 4px}
+.price.ask{font:600 var(--t-xl,20px)/1.3 var(--f-body)}.note{font-size:var(--t-sm,14px);color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-weight:600;text-decoration:none;margin-top:16px;text-align:center;white-space:nowrap;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.btn:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
 .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;font-weight:600;text-decoration:none}
@@ -83,36 +79,39 @@ p{margin:0 0 8px}
 @media (hover:hover){.more:hover,.back:hover{text-decoration:underline;text-underline-offset:4px}}
 /* hub: each add-on is one tappable row (the whole card is the link), not a card with a button inside */
 .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:20px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);color:var(--fg);text-decoration:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+.item{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 16px;padding:20px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);color:var(--fg);text-decoration:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.item:hover{border-color:var(--accent)}.item:hover h3{color:var(--accent)}}
-.item p{grid-column:1;margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.item h3{grid-column:1/-1}.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:var(--t-base,16px);line-height:1.5}
 .item .amt{grid-column:1;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.4}
-.item .amt small{font-weight:400;color:var(--muted);font-size:14px}
-.item .chev{grid-column:2;grid-row:1/span 3;width:20px;height:20px;color:var(--muted)}
+.item .amt small{font-weight:400;color:var(--muted);font-size:var(--t-sm,14px)}
+/* UI pass 23 Dec 2026: the row says what a tap does ("Details") next to the price, instead of a lone chevron */
+.item .chev{width:18px;height:18px}.item .go{grid-column:2;display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:var(--t-sm,14px);color:var(--accent);line-height:1.4}
 ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 ul.ticks li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
 ul.ticks svg{width:20px;height:20px;margin-top:2px;color:var(--accent)}
 ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
-ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);font-weight:600;font-size:var(--t-sm,14px);font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:var(--t-sm,14px)}
 th,td{border-top:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
-th{font-weight:600;font-size:14px;color:var(--muted)}
+th{font-weight:600;font-size:var(--t-sm,14px);color:var(--muted)}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 details{border-bottom:1px solid var(--rule)}
 details:first-of-type{border-top:1px solid var(--rule)}
 summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;font-weight:600;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 24px/1 var(--f-display);color:var(--accent);transition:transform .15s cubic-bezier(.2,.8,.2,1)}
+summary::after{content:"+";font:400 var(--t-2xl,24px)/1 var(--f-display);color:var(--accent);transition:transform .15s cubic-bezier(.2,.8,.2,1)}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0;padding:0 0 16px;color:var(--muted)}
 .end{margin-top:40px}
+.end h3{margin:0 0 8px}.end .btn{margin-top:16px}
 .after{margin-top:16px}
 footer{border-top:1px solid var(--rule);background:var(--panel);padding:24px 0 calc(80px + env(safe-area-inset-bottom))}
 footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
 footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--fg);text-decoration:none}
-footer .note{margin:4px 0}
+footer .note{margin:8px 0 0;max-width:65ch}.nw{white-space:nowrap}
+.head .te{margin-top:12px;padding-left:12px;border-left:2px solid var(--rule);line-height:1.6}
 footer .note a{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.btn,.item,summary::after{transition:none}}
 """
@@ -121,8 +120,7 @@ footer .note a{white-space:nowrap}
 def load():
     p = json.loads(PRICES.read_text())
     tiers = {t["id"]: t for t in p["tiers"]}
-    a = p["addons"]
-    return p, tiers, a
+    return p, tiers, p["addons"]
 
 
 def offers(p, tiers, a):
@@ -130,9 +128,10 @@ def offers(p, tiers, a):
     starter = tiers[a["starter_pack"]["tier"]]
     wb, gl, an = a["win_back"], a["website_glow_up"], a["annual_plan"]
     pay, get = an["pay_months"], an["get_months"]
-    annual_rows = [(tiers[t]["name"], tiers[t]["monthly"] * get, tiers[t]["monthly"] * pay, tiers[t]["monthly"] * (get - pay))
-                   for t in an["tiers"]]
-    included = " and ".join(tiers[t]["name"] for t in wb["included_in"])
+    shown = [t for t in an["tiers"] if t in OFFERED]   # 24 Dec 2026: prices.json also holds Pro, which no public page sells
+    annual_rows = [(tiers[t]["name"], tiers[t]["monthly"] * get, tiers[t]["monthly"] * pay, tiers[t]["monthly"] * (get - pay)) for t in shown]
+    say = lambda ts, w: (lambda n: ", ".join(n[:-1]) + f" {w} " + n[-1] if len(n) > 1 else n[0])([tiers[t]["name"] for t in ts])
+    plans, either, included = say(shown, "and"), say(shown, "or"), say(inc := [t for t in wb["included_in"] if t in OFFERED], "and") + (" plans" if len(inc) > 1 else " plan")
 
     def price(item, amount, unit):
         return (rupees(amount), unit) if item.get("approved") else (None, unit)
@@ -179,23 +178,23 @@ def offers(p, tiers, a):
                    "After 7 days we count replies and bookings and share the result."],
             faq=[("Will customers who never signed up get the message?", "No. We only use customers who gave you their number, and WhatsApp itself only delivers broadcasts to people who saved your number. Every message tells people how to stop getting offers."),
                  ("How many people can it reach?", "WhatsApp allows up to 256 people in each broadcast list, and you can make several lists. WhatsApp may also limit how many broadcasts some accounts send in a month, so we plan the lists around that."),
-                 ("I'm on a BotBhai plan. Do I pay extra?", f"No. Opt-in win-back offers are already part of the {included} plans.")]),
+                 ("I'm on a BotBhai plan. Do I pay extra?", f"No. Opt-in win-back offers are already part of the {included}.")]),
         "annual-plan": dict(
             name="Annual plan", h1="BotBhai annual plan: pay 10 months, get 12",
             title="BotBhai annual plan: pay for 10 months, get 12",
-            desc=f"Pay for a BotBhai plan once a year and get {get - pay} months free. Yearly prices for Lite, Standard and Pro, after your free 14-day pilot.",
+            desc=f"Pay for a BotBhai plan once a year and get {get - pay} months free. Yearly prices for {plans}, after your free 14-day pilot.",
             lead=f"Prefer one payment a year? Pay for {pay} months and get {get}. No reminders, no monthly bills.",
             te=f"{pay} నెలలు చెల్లించండి, {get} నెలలు వాడండి.",
             price=(f"{get - pay} months free", "on any monthly plan, paid yearly") if an.get("approved") else (None, "paid yearly"),
-            card=f"Pay for {pay} months, use BotBhai for {get}. For Lite, Standard and Pro.",
+            card=f"Pay for {pay} months, use BotBhai for {get}. For {plans}.",
             table=annual_rows,
             gets=["The same plan and features as paying monthly.",
                   "One payment a year instead of twelve.",
                   "The one-time setup fee stays the same, split 50% on signing and 50% at go-live."],
             needs=["Your free 14-day pilot first. You choose a yearly plan only after you have seen BotBhai work for your business."],
-            steps=["Try BotBhai free for 14 days.", "Pick Lite, Standard or Pro.", "Choose yearly billing and pay once for the year."],
+            steps=["Try BotBhai free for 14 days.", f"Pick {either}.", "Choose yearly billing and pay once for the year."],
             faq=[("Can I start on monthly and switch to yearly later?", "Yes. Tell us before your next monthly bill and we start the yearly plan from then."),
-                 ("Is there a lock-in on monthly plans?", "No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year.")]),
+                 ("Is there a lock-in on monthly plans?", "No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year."), ("Can I get money back if I stop a yearly plan early?", "Yes, in full, if you ask within 7 days of paying. After 7 days there is no refund, and BotBhai keeps working until the end of the year you paid for. If the service doesn't work as agreed, your rights under the law stay the same.")]),
         "website-glow-up": dict(
             name="Website glow-up", h1="Website glow-up for your business",
             title="Website glow-up: your old site, rebuilt fast for phones",
@@ -241,12 +240,12 @@ def page(path, title, desc, h1, te, lead, body, ld):
 <meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="Kalpa Labs"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{style}</style>
-<link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css"></head><body>
+<link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap"><a class="brand" href="/">{LOGO}Kalpa Labs</a>{back}</div></header>
 <main id="main" class="wrap">
@@ -256,7 +255,8 @@ def page(path, title, desc, h1, te, lead, body, ld):
 </main>
 <footer><div class="wrap"><ul aria-label="Footer"><li><a href="/">Kalpa Labs home</a></li><li><a href="{HUB}">All add-ons</a></li><li><a href="/privacy">Privacy notice</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/cookies">Cookies</a></li></ul>
 <p class="note">Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. We use your number only to reply to your request.</p>
-<p class="note">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>
+<p class="note">BotBhai is for salons, gyms and real estate agents.</p>
+<p class="note">© 2026 Kalpa Labs, Hyderabad · <span class="nw">Udyam UDYAM-TS-02-0382711</span></p></div></footer>
 </body></html>
 """
 
@@ -264,7 +264,7 @@ def page(path, title, desc, h1, te, lead, body, ld):
 def price_block(o):
     amount, unit = o["price"]
     if amount is None:
-        return f'<p class="price ask">{ASK}</p><p class="note">{esc(unit.capitalize())}. Akhil replies on WhatsApp with the price.</p>'
+        return f'<p class="price ask">{ASK}</p><p class="note">{esc(unit.capitalize())}. Ask us in the form and Akhil replies with the price.</p>'
     return f'<p class="price">{esc(amount)}</p><p class="note">{esc(unit.capitalize())}. The price shown is the full price: no extra charges.</p>'
 
 
@@ -321,12 +321,12 @@ def offer_page(slug, o):
 
 def hub_page(os_):
     # pro pass 18 Dec 2026: each add-on is one tappable row (the whole row is the link, with a chevron)
-    rows = "".join(f'<li><a class="item" href="{HUB}{s}/"><h3>{esc(o["name"])}</h3><p>{esc(o["card"])}</p>{price_line(o)}{CHEV}</a></li>'
+    rows = "".join(f'<li><a class="item" href="{HUB}{s}/"><h3>{esc(o["name"])}</h3><p>{esc(o["card"])}</p>{price_line(o)}<span class="go">Details{CHEV}</span></a></li>'
                    for s, o in os_.items())
-    body = (f'<h2>Add-ons</h2><ul class="list">{rows}</ul>'
+    body = (f'<h2>Pick an add-on</h2><ul class="list">{rows}</ul>'
             '<p class="note after">These help on their own or next to a BotBhai plan. Every BotBhai plan starts with a free '
             '14-day pilot, and nothing is billed before you say yes. The price shown is the full price: no extra charges.</p>'
-            '<div class="card end"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p>'
+            '<div class="card end"><h3>Not sure which one?</h3><p class="note">Tell us about your business in the form. Akhil replies personally.</p>'
             '<a class="btn" href="/botbhai/#signup">Ask Akhil</a></div>')
     ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i, "url": f"{BASE}{HUB}{s}/", "name": o["name"]} for i, (s, o) in enumerate(os_.items(), 1)]}]}

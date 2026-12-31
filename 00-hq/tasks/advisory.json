@@ -614,5 +614,298 @@
   "lint_last": [
    "maths: division by zero in \"\n0 / 0 = 0\""
   ]
+ },
+ {
+  "id": "R-advisory-unit-economics-20261224",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Ganit",
+  "title": "Unit economics and break-even per product (Thursday)",
+  "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
+  "status": "rejected",
+  "read": [
+   "03-kits/docs/go-to-market-2026-12-04.md",
+   "00-hq/revenue/received.csv",
+   "00-hq/revenue/README.md"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "recurring": "unit-economics",
+  "playbook": "unit-economics",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-24T02:54:44Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "maths: \" 970 − 70.092 = 2\" is wrong; 970 − 70.092 = 899.91",
+   "maths: \"970 × 2% = 59.40\" is wrong; 2% of 970 = 19.4",
+   "maths: \" 970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4",
+   "maths: \" 970 x 2% = 59.40\" is wrong; 2% of 970 = 19.4",
+   "maths: \"970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- maths: \" 970 − 70.092 = 2\" is wrong; 970 − 70.092 = 899.91\n- maths: \"970 × 2% = 59.40\" is wrong; 2% of 970 = 19.4\n- maths: \" 970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4\n- maths: \" 970 x 2% = 59.40\" is wrong; 2% of 970 = 19.4\n- maths: \"970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4"
+ },
+ {
+  "id": "D-C87",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C87: b1 · (Akhil, decide, 2 min) New vertical? A commission-free direct ordering site",
+  "details": "Akhil's open decision C87 is the first file (ROADMAP.md line 698). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L698-L698",
+   "07-trading/research/videos-2026-11-14.md",
+   "01-botbhai/research/deep-scan-v2-growth.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-24T00:00:00Z",
+  "source_task": "C87",
+  "updated": "2026-12-23T22:25:59Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C87.md"
+ },
+ {
+  "id": "D-C85",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C85: b3 · (10 min, phone) Read the Telugu lines on the kit pages (03-kits/shop/dist/t",
+  "details": "Akhil's open decision C85 is the first file (ROADMAP.md line 693). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L693-L693",
+   "03-kits/shop/dist/tgpsc-group2/index.html",
+   "03-kits/shop/shop.json",
+   "03-kits/research/study-methods-japan-china-2026-12-05.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-24T00:00:00Z",
+  "source_task": "C85",
+  "updated": "2026-12-24T18:21:19Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C85.md"
+ },
+ {
+  "id": "R-advisory-rivals-kits-20261225",
+  "world": "advisory",
+  "priority": "P2",
+  "owner": "Spardha",
+  "title": "Competitor read-out: exam kits (Friday)",
+  "details": "Follow your SOP for the exam kits. Date every fact with its file's date; data older than 60 days is a gap.",
+  "status": "review",
+  "read": [
+   "03-kits/research/a151-exam-market.md",
+   "03-kits/docs/go-to-market-2026-12-04.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "rivals-kits",
+  "playbook": "competitor-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-24T19:53:05Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-rivals-kits-20261225.md"
+ },
+ {
+  "id": "D-C66",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C66: HQ · (Laptop, 10 min, after the SEO update A190 is live.) Google Search Console ",
+  "details": "Akhil's open decision C66 is the first file (ROADMAP.md line 566). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L566-L566",
+   "00-hq/research/model-map-2026-12-24.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "C66",
+  "updated": "2026-12-24T19:21:03Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C66.md"
+ },
+ {
+  "id": "D-C05",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C05: b1 · b1f: pick 15 salons from the cluster sheet (A08) (15 min) · 29 Oct: on hold",
+  "details": "Akhil's open decision C05 is the first file (ROADMAP.md line 607). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L607-L607",
+   "01-botbhai/research/salon-booking-research-2026-12-23.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "C05",
+  "updated": "2026-12-24T19:50:55Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C05.md"
+ },
+ {
+  "id": "R-advisory-promotion-20261226",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Prachar",
+  "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
+  "details": "Follow your SOP. Rank channels by the numbers in the files, not by hope; flag any step that breaks Kalpa rules.",
+  "status": "review",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/SOFT-LAUNCH.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "created": "2026-12-26T00:00:00Z",
+  "recurring": "promotion",
+  "playbook": "growth-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-25T20:56:54Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-growth-analyst",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-promotion-20261226.md"
+ },
+ {
+  "id": "R-advisory-pricing-20261228",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mudra",
+  "title": "Weekly pricing review against recorded rival prices (Monday)",
+  "details": "Follow your SOP. Prices are in COMPANY FACTS; rival prices only from the research files given.",
+  "status": "rejected",
+  "read": [
+   "04-extensions/research/v2-pricing-2026-12-12.md",
+   "00-hq/research/competitors-2026-11-11.md",
+   "01-botbhai/docs/sales/prices.json"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "pricing",
+  "playbook": "pricing-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-28T01:26:13Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "gate",
+  "role": "product-pricing",
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0"
+ },
+ {
+  "id": "R-advisory-rivals-lifeboat-20261229",
+  "world": "advisory",
+  "priority": "P2",
+  "owner": "Spardha",
+  "title": "Competitor read-out: Tab Lifeboat (Tuesday)",
+  "details": "Follow your SOP for Tab Lifeboat. Date every fact with its file's date; data older than 60 days is a gap.",
+  "status": "review",
+  "read": [
+   "04-extensions/research/v2-competitors-2026-12-12.md",
+   "04-extensions/research/competitor-teardown-2026-12-04.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "rivals-lifeboat",
+  "playbook": "competitor-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-29T00:54:52Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-rivals-lifeboat-20261229.md"
+ },
+ {
+  "id": "R-advisory-unit-economics-20261231",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Ganit",
+  "title": "Unit economics and break-even per product (Thursday)",
+  "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
+  "status": "rejected",
+  "read": [
+   "03-kits/docs/go-to-market-2026-12-04.md",
+   "00-hq/revenue/received.csv",
+   "00-hq/revenue/README.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "unit-economics",
+  "playbook": "unit-economics",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-31T01:28:26Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "fin-fpa",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Compute break‑even sales per product (e.g., 2 sales for single kit to recover ₹199 KYC).  \n- Clarify that exam kits are not on sale yet; only Map/Chart skills and the video are.  \n- Mention the Razorpay new‑merchant offer (0% fee for 90 days) and its impact on unit economics.  \n- Add any cost of goods or recurring hosting/domain fees if they exist.  \n- Verify and include the actual Razorpay KYC fee (₹199) once confirmed."
  }
 ]

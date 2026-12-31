@@ -1,0 +1,572 @@
+{
+ "note": "The 12 products and the site (25 Dec 2026), in the order of UI 155: closest to a first sale first. src = what a customer gets, server = our own server code (a path that ends in - or a name matches every file that starts with it), key = files that take money, unlock or keep customer data. traits decide which checks apply. sells: checkout = through the shared checkout on the site, whose code is scored once under 'site'.",
+ "products": [
+  {
+   "id": "mapstory",
+   "name": "Map Story",
+   "branch": "rebuild/map-story-2026-12-23",
+   "pr": 259,
+   "src": [
+    "00-hq/site/map-story",
+    "08-microapps/map-story/web/src",
+    "08-microapps/map-story/skill"
+   ],
+   "server": [
+    "00-hq/site/netlify/functions/_mapstory",
+    "00-hq/site/netlify/functions/ms-",
+    "08-microapps/map-story/service"
+   ],
+   "tests": [
+    "08-microapps/map-story/web/test",
+    "08-microapps/map-story/tests",
+    "00-hq/site/tests/mapstory",
+    "00-hq/site/tests/ms-"
+   ],
+   "conf": [
+    "00-hq/site/netlify.toml"
+   ],
+   "pkg": [
+    "08-microapps/map-story/web/package.json"
+   ],
+   "home": "08-microapps/map-story",
+   "key": [
+    "00-hq/site/netlify/functions/_mapstory/core.mjs",
+    "08-microapps/map-story/web/src/licence",
+    "08-microapps/map-story/web/src/state"
+   ],
+   "traits": [
+    "server",
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "files",
+    "ai",
+    "calls",
+    "personal",
+    "store",
+    "form",
+    "photo"
+   ],
+   "sells": "checkout"
+  },
+  {
+   "id": "chartstory",
+   "name": "Chart Story",
+   "branch": "rebuild/chart-story-2026-12-23",
+   "pr": 260,
+   "src": [
+    "08-microapps/chart-story/web",
+    "08-microapps/chart-story/skill"
+   ],
+   "server": [
+    "00-hq/site/netlify/functions/_chartdata",
+    "00-hq/site/netlify/functions/cs-"
+   ],
+   "tests": [
+    "08-microapps/chart-story/test",
+    "08-microapps/chart-story/tests"
+   ],
+   "conf": [
+    "00-hq/site/netlify.toml"
+   ],
+   "pkg": [
+    "08-microapps/chart-story/package.json"
+   ],
+   "home": "08-microapps/chart-story",
+   "key": [
+    "08-microapps/chart-story/web/js/unlock.js",
+    "08-microapps/chart-story/web/js/store.js",
+    "08-microapps/chart-story/web/js/validate.js"
+   ],
+   "traits": [
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "calls",
+    "server"
+   ],
+   "sells": "checkout"
+  },
+  {
+   "id": "tablifeboat",
+   "name": "Tab Lifeboat",
+   "branch": "main",
+   "src": [
+    "04-extensions/src/entrypoints",
+    "04-extensions/src/lib"
+   ],
+   "server": [
+    "00-hq/site/netlify/functions/_tlb",
+    "00-hq/site/netlify/functions/tlb-",
+    "00-hq/site/netlify/functions/tl-"
+   ],
+   "tests": [
+    "04-extensions/src/tests",
+    "00-hq/site/tests/tlb",
+    "00-hq/site/tests/tl_count"
+   ],
+   "conf": [],
+   "pkg": [
+    "04-extensions/src/package.json"
+   ],
+   "home": "04-extensions/src",
+   "key": [
+    "00-hq/site/netlify/functions/_tlb/core.mjs",
+    "04-extensions/src/lib/licence.ts",
+    "04-extensions/src/lib/apppay.ts",
+    "04-extensions/src/lib/pay.ts",
+    "04-extensions/src/lib/store.ts",
+    "04-extensions/src/lib/backup.ts",
+    "04-extensions/src/lib/vault.ts"
+   ],
+   "traits": [
+    "server",
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "calls",
+    "personal",
+    "store",
+    "form",
+    "installs"
+   ],
+   "ext": true,
+   "sells": "own"
+  },
+  {
+   "id": "botbhai",
+   "name": "BotBhai",
+   "branch": "main",
+   "src": [
+    "01-botbhai/botbhai/web"
+   ],
+   "server": [
+    "01-botbhai/botbhai/core",
+    "01-botbhai/botbhai/setups",
+    "01-botbhai/botbhai/voice",
+    "01-botbhai/botbhai/webhook-door"
+   ],
+   "tests": [
+    "01-botbhai/botbhai/core",
+    "01-botbhai/botbhai/qa",
+    "01-botbhai/botbhai/tools",
+    "01-botbhai/botbhai/web/widget.test.js",
+    "01-botbhai/botbhai/webhook-door",
+    "01-botbhai/botbhai/voice"
+   ],
+   "conf": [
+    "01-botbhai/botbhai/netlify.toml"
+   ],
+   "sql": [
+    "01-botbhai/botbhai/supabase"
+   ],
+   "pkg": [],
+   "home": "01-botbhai/botbhai",
+   "key": [
+    "01-botbhai/botbhai/core/billing.js",
+    "01-botbhai/botbhai/core/slots.js",
+    "01-botbhai/botbhai/core/functions/billing.js",
+    "01-botbhai/botbhai/core/functions/_lib.js",
+    "01-botbhai/botbhai/core/functions/admin.js"
+   ],
+   "traits": [
+    "server",
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "files",
+    "ai",
+    "calls",
+    "personal",
+    "store",
+    "form",
+    "login",
+    "db",
+    "longrun"
+   ],
+   "sells": "manual"
+  },
+  {
+   "id": "tracker",
+   "name": "Study tracker",
+   "branch": "main",
+   "src": [
+    "03-kits/tracker-app/web",
+    "03-kits/tracker-app/build.py"
+   ],
+   "server": [],
+   "tests": [
+    "03-kits/tracker-app/tests"
+   ],
+   "conf": [
+    "03-kits/tracker-app/web/_headers"
+   ],
+   "pkg": [],
+   "home": "03-kits/tracker-app",
+   "key": [
+    "03-kits/tracker-app/web/core.js"
+   ],
+   "traits": [
+    "ui",
+    "input",
+    "saves"
+   ]
+  },
+  {
+   "id": "site",
+   "name": "Kalpa Labs site and checkout",
+   "branch": "main",
+   "src": [
+    "00-hq/site/index.html",
+    "00-hq/site/app.js",
+    "00-hq/site/site.js",
+    "00-hq/site/region.js",
+    "00-hq/site/apps",
+    "00-hq/site/reviews"
+   ],
+   "server": [
+    "00-hq/site/netlify/functions/_apps",
+    "00-hq/site/netlify/functions/_kits",
+    "00-hq/site/netlify/functions/_forms",
+    "00-hq/site/netlify/functions/_region",
+    "00-hq/site/netlify/functions/_reviews",
+    "00-hq/site/netlify/functions/app-",
+    "00-hq/site/netlify/functions/kit-",
+    "00-hq/site/netlify/functions/chat",
+    "00-hq/site/netlify/functions/region",
+    "00-hq/site/netlify/functions/review",
+    "00-hq/site/netlify/functions/submission"
+   ],
+   "tests": [
+    "00-hq/site/tests/"
+   ],
+   "conf": [
+    "00-hq/site/netlify.toml"
+   ],
+   "pkg": [
+    "00-hq/site/package.json"
+   ],
+   "home": "00-hq/site",
+   "key": [
+    "00-hq/site/netlify/functions/_apps/pay-core.mjs",
+    "00-hq/site/netlify/functions/_apps/webhook.mjs",
+    "00-hq/site/netlify/functions/_apps/paypal.mjs",
+    "00-hq/site/netlify/functions/_apps/dodo.mjs",
+    "00-hq/site/netlify/functions/_apps/stand.mjs",
+    "00-hq/site/netlify/functions/_kits/pay-core.mjs",
+    "00-hq/site/netlify/functions/_kits/webhook.mjs",
+    "00-hq/site/netlify/functions/_kits/deliver.mjs"
+   ],
+   "traits": [
+    "server",
+    "ui",
+    "input",
+    "act",
+    "pay",
+    "files",
+    "ai",
+    "calls",
+    "personal",
+    "store",
+    "form"
+   ],
+   "sells": "own"
+  },
+  {
+   "id": "photo",
+   "name": "Photo Studio",
+   "branch": "photo/studio-pro",
+   "pr": 316,
+   "src": [
+    "02-jobcard/apps/photo-studio"
+   ],
+   "server": [],
+   "tests": [
+    "02-jobcard/apps/photo-studio/test"
+   ],
+   "conf": [
+    "02-jobcard/apps/photo-studio/netlify.toml"
+   ],
+   "pkg": [
+    "02-jobcard/apps/photo-studio/package.json"
+   ],
+   "home": "02-jobcard/apps/photo-studio",
+   "key": [
+    "02-jobcard/apps/photo-studio/unlock.mjs",
+    "02-jobcard/apps/photo-studio/core.mjs"
+   ],
+   "traits": [
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "photo",
+    "calls"
+   ],
+   "sells": "checkout"
+  },
+  {
+   "id": "qr",
+   "name": "Kalpa QR",
+   "branch": "qr/designed-codes",
+   "pr": 312,
+   "src": [
+    "08-microapps/qr"
+   ],
+   "server": [
+    "08-microapps/qr/worker/src"
+   ],
+   "tests": [
+    "08-microapps/qr/test",
+    "08-microapps/qr/worker/test"
+   ],
+   "conf": [
+    "08-microapps/qr/netlify.toml"
+   ],
+   "sql": [
+    "08-microapps/qr/worker"
+   ],
+   "pkg": [
+    "08-microapps/qr/package.json",
+    "08-microapps/qr/worker/package.json"
+   ],
+   "home": "08-microapps/qr",
+   "key": [
+    "08-microapps/qr/worker/src/codes.js",
+    "08-microapps/qr/worker/src/auth.js",
+    "08-microapps/qr/worker/src/limits.js",
+    "08-microapps/qr/worker/src/admin.js"
+   ],
+   "traits": [
+    "server",
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "files",
+    "calls",
+    "personal",
+    "store",
+    "login",
+    "db"
+   ],
+   "sells": "checkout"
+  },
+  {
+   "id": "chats",
+   "name": "SearchMyAIChats",
+   "branch": "rebuild/searchmyaichats-v2",
+   "pr": 247,
+   "src": [
+    "04-extensions/chat-vault/entrypoints",
+    "04-extensions/chat-vault/lib"
+   ],
+   "server": [],
+   "tests": [
+    "04-extensions/chat-vault/tests"
+   ],
+   "conf": [],
+   "pkg": [
+    "04-extensions/chat-vault/package.json"
+   ],
+   "home": "04-extensions/chat-vault",
+   "key": [
+    "04-extensions/chat-vault/lib/pro.ts",
+    "04-extensions/chat-vault/lib/access.ts",
+    "04-extensions/chat-vault/lib/db.ts",
+    "04-extensions/chat-vault/lib/crypto.ts",
+    "04-extensions/chat-vault/lib/drive.ts"
+   ],
+   "traits": [
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "calls",
+    "personal",
+    "store",
+    "installs"
+   ],
+   "ext": true,
+   "sells": "checkout"
+  },
+  {
+   "id": "pinveil",
+   "name": "PinVeil",
+   "branch": "rebuild/pinveil-2026-12-23",
+   "pr": 263,
+   "src": [
+    "08-microapps/pinveil"
+   ],
+   "server": [
+    "00-hq/site/netlify/functions/_pinveil",
+    "00-hq/site/netlify/functions/pv-"
+   ],
+   "tests": [
+    "08-microapps/pinveil/test",
+    "08-microapps/pinveil/packages",
+    "00-hq/site/tests/pinveil"
+   ],
+   "conf": [
+    "08-microapps/pinveil/netlify.toml"
+   ],
+   "pkg": [
+    "08-microapps/pinveil/package.json"
+   ],
+   "home": "08-microapps/pinveil",
+   "key": [
+    "00-hq/site/netlify/functions/_pinveil/pin.mjs",
+    "00-hq/site/netlify/functions/_pinveil/v2.mjs",
+    "00-hq/site/netlify/functions/_pinveil/billing.mjs",
+    "00-hq/site/netlify/functions/_pinveil/webhooks.mjs",
+    "00-hq/site/netlify/functions/_pinveil/projects.mjs",
+    "00-hq/site/netlify/functions/_pinveil/dash-session.mjs"
+   ],
+   "traits": [
+    "server",
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "calls",
+    "personal",
+    "store",
+    "login",
+    "installs"
+   ],
+   "sells": "checkout"
+  },
+  {
+   "id": "ledger",
+   "name": "Ledger Peaks",
+   "branch": "rebuild/ledger-peaks-2026-12-23",
+   "pr": 261,
+   "src": [
+    "06-finops/app",
+    "06-finops/design",
+    "06-finops/site"
+   ],
+   "server": [
+    "06-finops/src",
+    "06-finops/consulting",
+    "06-finops/site/functions",
+    "00-hq/site/netlify/functions/lp-",
+    "00-hq/site/netlify/functions/_ledgerpeaks"
+   ],
+   "tests": [
+    "06-finops/tests",
+    "06-finops/consulting/tests",
+    "06-finops/src/api/ingest.test.js"
+   ],
+   "conf": [
+    "06-finops/site/netlify.toml",
+    "00-hq/site/netlify.toml"
+   ],
+   "sql": [
+    "06-finops/src/db"
+   ],
+   "pkg": [],
+   "home": "06-finops",
+   "key": [
+    "06-finops/app/js/pack.js",
+    "06-finops/app/js/price.js",
+    "06-finops/src/api",
+    "06-finops/src/price"
+   ],
+   "traits": [
+    "server",
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "files",
+    "calls",
+    "personal",
+    "store",
+    "login",
+    "db"
+   ],
+   "sells": "checkout"
+  },
+  {
+   "id": "jyotish",
+   "name": "Kalpa Jyotish",
+   "branch": "main",
+   "src": [
+    "02-jobcard/apps/jyotish"
+   ],
+   "server": [],
+   "tests": [
+    "02-jobcard/apps/jyotish/test"
+   ],
+   "conf": [
+    "02-jobcard/apps/jyotish/netlify.toml"
+   ],
+   "pkg": [
+    "02-jobcard/apps/jyotish/package.json"
+   ],
+   "home": "02-jobcard/apps/jyotish",
+   "key": [
+    "02-jobcard/apps/jyotish/src/kit.js",
+    "02-jobcard/apps/jyotish/src/core.js"
+   ],
+   "traits": [
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "personal",
+    "calls"
+   ],
+   "sells": "checkout"
+  },
+  {
+   "id": "kids",
+   "name": "Bhasha Kids",
+   "branch": "apps/kids-pack-2212",
+   "pr": 156,
+   "src": [
+    "02-jobcard/apps/bhasha-kids"
+   ],
+   "server": [],
+   "tests": [
+    "02-jobcard/apps/bhasha-kids/test"
+   ],
+   "conf": [
+    "02-jobcard/apps/bhasha-kids/netlify.toml"
+   ],
+   "pkg": [
+    "02-jobcard/apps/bhasha-kids/package.json"
+   ],
+   "home": "02-jobcard/apps/bhasha-kids",
+   "key": [
+    "02-jobcard/apps/bhasha-kids/src/pack.js",
+    "02-jobcard/apps/bhasha-kids/src/progress.js",
+    "02-jobcard/apps/bhasha-kids/src/storage.js"
+   ],
+   "traits": [
+    "ui",
+    "input",
+    "act",
+    "saves",
+    "pay",
+    "calls"
+   ],
+   "sells": "checkout"
+  }
+ ]
+}

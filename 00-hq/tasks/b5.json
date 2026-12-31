@@ -888,14 +888,28 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "post",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T06:24:34Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261225.md",
+  "reviewed": "2026-12-28T06:28:07Z",
+  "review_note": "claim problems: free-claim \"free tool\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-security-20261225",
@@ -933,7 +947,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Telugu Deals: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b5. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -952,7 +966,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-seo-20261225.md"
+  "output": "00-hq/knowledge/R-b5-seo-20261225.md",
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "CEO-b5-20261225-1",
@@ -992,14 +1009,27 @@
   "owner": "Kavi",
   "title": "Book 8 of 22: Colouring book. Publish 24 Jan 2027, only after Akhil's yes",
   "details": "Adult colouring book, raw material: 5 themes that are original and not a known character or place, 40 page ideas for the strongest one, each in one line (main shape, what fills the space, how busy from 1 to 5), so that no two pages feel alike. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 17 Jan, buyer check 20 Jan, shown to Akhil 22 Jan.",
-  "status": "todo",
+  "status": "done",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-25T11:21:12Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T20:22:39Z",
+  "kind": "long",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-book-08-colouring.md",
+  "reviewed": "2026-12-26T00:29:03Z",
+  "review_note": "free editor accepted (nvidia/nemotron-3.5-super-vl:free): The draft is useful as-is: it gives five original themes, 40 distinct one-line page ideas with busy ratings, uses only the task’s dates, marks unknowns as UNKNOWN, and repeatedly states publication waits for Akhil’s yes.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-book-13-recipes",
@@ -1007,13 +1037,30 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Book 13 of 22: Lighter-meals recipe book. Publish 14 Feb 2027, only after Akhil's yes",
-  "details": "Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.",
-  "status": "todo",
+  "details": "Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It lists only 25 of the 60 required dishes and includes swaps for variety, protein, acidity, richness and sweetener instead of only vegetarian, vegan and common-allergy swaps.",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-26T08:31:17Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "gate",
+  "tries": 3,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-book-13-recipes.md",
+  "editor_fix": 1,
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ],
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0"
  },
  {
   "id": "W-book-17-study-habits",
@@ -1022,12 +1069,27 @@
   "owner": "Kavi",
   "title": "Book 17 of 22: Study habits book. Publish 28 Feb 2027, only after Akhil's yes",
   "details": "Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.",
-  "status": "todo",
+  "status": "done",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-26T08:22:17Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-book-17-study-habits.md",
+  "reviewed": "2026-12-26T08:27:25Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides raw material only, cites a real source, marks unknown studies, and follows all content rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-book-19-icons",
@@ -1036,12 +1098,27 @@
   "owner": "Kavi",
   "title": "Book 19 of 22: Learn-to-draw icons book. Publish 7 Mar 2027, only after Akhil's yes",
   "details": "Learn-to-draw simple icons book, raw material: 300 everyday objects in 12 groups that can be drawn with 5 simple strokes or fewer, each with the first three shapes to draw. No logos, brands or characters. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "todo",
+  "status": "done",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-26T08:32:38Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-book-19-icons.md",
+  "reviewed": "2026-12-26T08:37:50Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft follows all rules, uses UNKNOWN for unsourced data, and contains no invented prices, customers, or brand names.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-book-20-layouts",
@@ -1050,12 +1127,27 @@
   "owner": "Kavi",
   "title": "Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only after Akhil's yes",
   "details": "Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "todo",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-27T00:51:07Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gate",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 5
+  },
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ]
  },
  {
   "id": "W-book-21-prompts",
@@ -1064,11 +1156,390 @@
   "owner": "Kavi",
   "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
   "details": "AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
-  "status": "todo",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-27T08:23:11Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "gate",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 3
+  },
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ]
+ },
+ {
+  "id": "R-b5-post-20261226",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "rejected",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-26T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T07:53:16Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261226.md",
+  "reviewed": "2026-12-28T08:28:02Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261228)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-book-08-colouring",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 8 of 22: Colouring book. Publish 24 Jan 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: Adult colouring book, raw material: 5 themes that are original and not a known character or place, 40 page ideas for the strongest one, each in one line (main shape, what fills the space, how busy from 1 to 5), so that no two pages feel alike.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 17 Jan, buyer check 20 Jan, shown to Akhil 22 Jan.\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-20b): The draft incorrectly uses UNVERIFIED instead of UNKNOWN for all unverified items and includes unverified dates and figures.",
+  "status": "done",
+  "created": "2026-12-26T02:47:19+00:00",
+  "updated": "2026-12-27T23:52:53Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/OW-book-08-colouring.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft follows the task, uses UNKNOWN for unverified items, and contains no invented prices, customers, results, or external dates.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-book-17-study-habits",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 17 of 22: Study habits book. Publish 28 Feb 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): Each chapter contains only 5 headings instead of the required 6.",
+  "status": "done",
+  "created": "2026-12-26T02:47:26+00:00",
+  "updated": "2026-12-28T05:52:51Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/OW-book-17-study-habits.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-28T07:27:59Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft correctly provides six headings per chapter with all required components and adheres to all constraints.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-book-13-recipes",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 13 of 22: Lighter-meals recipe book. Publish 14 Feb 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Health statements lack required official source citations, violating the task’s source‑naming rule.",
+  "status": "rejected",
+  "created": "2026-12-26T02:47:29+00:00",
+  "updated": "2026-12-28T02:22:52Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-book-13-recipes.md",
+  "editor_fix": 1,
+  "tries": 1,
+  "reviewed": "2026-12-28T04:54:24Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains unverified health statements and dates, violating the source‑naming rule.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-book-21-prompts",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
+  "status": "done",
+  "created": "2026-12-26T02:47:31+00:00",
+  "updated": "2026-12-28T03:21:52Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/OW-book-21-prompts.md",
+  "reviewed": "2026-12-28T04:54:24Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides a clear, internally focused plan with sample content and proper caveats, containing no invented data or unsafe information.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-book-19-icons",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 19 of 22: Learn-to-draw icons book. Publish 7 Mar 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: Learn-to-draw simple icons book, raw material: 300 everyday objects in 12 groups that can be drawn with 5 simple strokes or fewer, each with the first three shapes to draw. No logos, brands or characters.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
+  "status": "done",
+  "created": "2026-12-26T02:47:35+00:00",
+  "updated": "2026-12-28T05:54:18Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-book-19-icons.md",
+  "reviewed": "2026-12-28T07:27:59Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft follows all instructions, including marking unsourced info as UNKNOWN and providing a plan instead of the finished book.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b5-post-20261228",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "rejected",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T08:22:42Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261228.md",
+  "reviewed": "2026-12-28T18:56:54Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261229)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b5-20261228-1",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "marketing-growth-hacker",
+  "title": "Why no sale yet: Telugu deals channel (affiliate)",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "done",
+  "read": [
+   "05-deals/README.md",
+   "00-hq/MONEY-LOOP.md"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-28T06:21:34Z",
+  "kind": "indic",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b5-20261228-1.md",
+  "reviewed": "2026-12-28T07:56:31Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft is grounded in the cited files, correctly uses UNVERIFIED for additions, and follows all formatting and quantity constraints.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b5-post-20261229",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "done",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T18:53:40Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261229.md",
+  "reviewed": "2026-12-29T00:29:09Z",
+  "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-book-20-layouts",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
+  "status": "done",
+  "created": "2026-12-29T02:47:07+00:00",
+  "updated": "2026-12-29T03:20:59Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-book-20-layouts.md",
+  "reviewed": "2026-12-29T03:29:18Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately reflects missing data, marks all unknowns, and follows all guidelines without inventing facts.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b5-post-20261230",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "rejected",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-30T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-29T21:51:18Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261230.md",
+  "reviewed": "2026-12-29T21:54:55Z",
+  "review_note": "claim problems: free-claim \"Free tool\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b5-20261230-1",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "marketing-growth-hacker",
+  "title": "Why no sale yet: Telugu deals channel (affiliate)",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "done",
+  "read": [
+   "05-deals/README.md",
+   "00-hq/MONEY-LOOP.md"
+  ],
+  "created": "2026-12-30T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-30T04:51:08Z",
+  "kind": "indic",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b5-20261230-1.md",
+  "reviewed": "2026-12-30T05:27:40Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft is grounded in the files, follows all constraints, and correctly identifies friction points with suggested improvements.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b5-post-20261231",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "review",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-30T20:51:43Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261231.md"
  }
 ]

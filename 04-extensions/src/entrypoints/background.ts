@@ -77,7 +77,7 @@ async function refreshLicence(now = Date.now()) {
   const lic = parseLicence(licence)?.payload ?? null;
   if (!refreshDue(lic, num(licCheckAt), now)) return;
   await browser.storage.local.set({ licCheckAt: now });
-  const r = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: licence }), credentials: "omit", cache: "no-store" })
+  const r = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: licence }), signal: AbortSignal.timeout(15000), credentials: "omit", cache: "no-store" })
     .then((x) => (x.ok ? x.json() : null)).catch(() => null)) as { state?: string; key?: unknown } | null;
   if (!r || !lic) return;
   if (r.state === "revoked") { await browser.storage.local.remove("licence"); await browser.storage.local.set({ licenceRevokedAt: now }); licCache = null; return; }
@@ -874,7 +874,7 @@ export default defineBackground(() => {
         case "licence-set": {   // the buyer pastes the key from their receipt; only a key that verifies is stored
           let key = (msg.text ?? "").replace(/\s+/g, "");
           if (!key.startsWith("TLB1.") && LICENCE_PUB && DODO_KEY.test(key)) {   // v2.6: the key Dodo emailed: swap it for ours
-            const x = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dodoKey: key }), credentials: "omit", cache: "no-store" })
+            const x = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dodoKey: key }), signal: AbortSignal.timeout(15000), credentials: "omit", cache: "no-store" })
               .then((y) => (y.ok ? y.json() : null)).catch(() => null)) as { state?: string; key?: unknown } | null;
             if (!x) return { ok: false, error: "offline", message: "Couldn't check that key right now. Check your connection and try again." };
             if (x.state === "refunded") return { ok: false, error: "refunded", message: "This purchase was refunded, so Pro is off on this computer. Everything you saved stays." };
@@ -1146,7 +1146,7 @@ export default defineBackground(() => {
         }
         case "drive-disconnect": {
           await browser.storage.local.set({ driveOn: false });
-          try { const t = await driveDeps.token(false); await driveDeps.dropToken(t); await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { method: "POST" }); } catch { /* already signed out */ }
+          try { const t = await driveDeps.token(false); await driveDeps.dropToken(t); await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { signal: AbortSignal.timeout(8000), method: "POST" }); } catch { /* already signed out */ }
           await browser.permissions.remove({ permissions: ["identity"] }).catch(() => false);
           return { ok: true };
         }

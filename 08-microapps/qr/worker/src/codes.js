@@ -4,8 +4,11 @@ import { HttpError } from "./http.js";
 import { newId, newSlug } from "./ids.js";
 import { cleanLabel, cleanSlug, cleanTarget } from "./validate.js";
 import { isPro } from "./auth.js";
+import { forNew, parse } from "./designs.js";
 
-const COLS = "id, slug, target, label, created_at, updated_at, disabled, disabled_reason, interstitial, check_until";
+const COLS = "id, slug, target, label, created_at, updated_at, disabled, disabled_reason, interstitial, check_until, design";
+// design is kept as JSON text and sent as an object (or null)
+const out = (r) => (r ? { ...r, design: parse(r.design) } : r);
 export const CHECK_MS = 7 * 86_400_000;
 export const BULK_MAX = 500;
 export const EXPORT_MAX = 10_000;
@@ -29,7 +32,7 @@ export async function list(db, acct, { limit = 50, before = "" } = {}) {
     : db.prepare(`SELECT ${COLS} FROM codes WHERE account_id = ?1 ORDER BY created_at DESC, id DESC LIMIT ?2`).bind(acct.id, n + 1);
   const rows = (await page.all()).results || [];
   const more = rows.length > n;
-  const items = rows.slice(0, n);
+  const items = rows.slice(0, n).map(out);
   const last = items[items.length - 1];
   return { items, next: more && last ? `${last.created_at}|${last.id}` : null };
 }
@@ -37,7 +40,7 @@ export async function list(db, acct, { limit = 50, before = "" } = {}) {
 // Every code of one account in one query (CSV export). D1 on the free plan allows only a few dozen queries per request.
 export async function everything(db, acct, max = EXPORT_MAX) {
   const r = await db.prepare(`SELECT ${COLS} FROM codes WHERE account_id = ?1 ORDER BY created_at DESC, id DESC LIMIT ?2`).bind(acct.id, max).all();
-  return r.results || [];
+  return (r.results || []).map(out);
 }
 
 const taken = async (db, slug) =>
@@ -67,13 +70,14 @@ export async function create(db, env, acct, body, now = Date.now()) {
   } else slug = await freeSlug(db);
   const id = newId("qr");
   const inter = body.interstitial ? 1 : 0;
+  const design = await forNew(db, acct, body.design, now);
   // The free limit is checked again inside the insert, so two creates at the same moment can't both slip past it.
   const cap = pro ? Number.MAX_SAFE_INTEGER : freeCodes(env);
-  const r = await db.prepare("INSERT INTO codes (id, slug, account_id, target, label, created_at, updated_at, interstitial) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?6, ?7 WHERE (SELECT COUNT(*) FROM codes WHERE account_id = ?3) < ?8")
-    .bind(id, slug, acct.id, target, label, now, inter, cap).run();
+  const r = await db.prepare("INSERT INTO codes (id, slug, account_id, target, label, created_at, updated_at, interstitial, design) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?6, ?7, ?9 WHERE (SELECT COUNT(*) FROM codes WHERE account_id = ?3) < ?8")
+    .bind(id, slug, acct.id, target, label, now, inter, cap, design).run();
   if (!r.meta?.changes) throw new HttpError(402, "free_limit", `The free plan has ${freeCodes(env)} dynamic codes. Your codes keep working; Pro adds more.`);
   await note(db, id, "created", target, now);
-  return { id, slug, target, label, created_at: now, updated_at: now, disabled: 0, disabled_reason: "", interstitial: inter, check_until: 0 };
+  return { id, slug, target, label, created_at: now, updated_at: now, disabled: 0, disabled_reason: "", interstitial: inter, check_until: 0, design: parse(design) };
 }
 
 export async function own(db, acct, id) {
@@ -100,7 +104,7 @@ export async function update(db, env, acct, id, body, now = Date.now()) {
     .bind(next.target, next.label, next.interstitial, next.check_until, now, row.id).run();
   if (moved) await note(db, row.id, "repointed", `${row.target} -> ${next.target}`, now);
   if (next.label !== row.label) await note(db, row.id, "relabelled", next.label, now);
-  return { ...next, updated_at: now };
+  return out({ ...next, updated_at: now });
 }
 
 // Deleting removes the code, its scans and its history (which held the old links). The short name is retired for good,
@@ -132,15 +136,16 @@ export async function bulk(db, env, acct, body, now = Date.now()) {
     } catch (e) { if (e instanceof HttpError) failed.push({ row: i + 1, error: e.message }); else throw e; }
   });
   if (!good.length) return { created: [], failed };
-  const ins = "INSERT INTO codes (id, slug, account_id, target, label, created_at, updated_at) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?6 WHERE NOT EXISTS (SELECT 1 FROM retired WHERE slug = ?2) ON CONFLICT(slug) DO NOTHING";
-  const out = await db.batch(good.flatMap((c) => [
-    db.prepare(ins).bind(c.id, c.slug, acct.id, c.target, c.label, now),
+  const design = await forNew(db, acct, body.design, now);   // one design for the whole upload: the one sent, else the owner's own
+  const ins = "INSERT INTO codes (id, slug, account_id, target, label, created_at, updated_at, design) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?6, ?7 WHERE NOT EXISTS (SELECT 1 FROM retired WHERE slug = ?2) ON CONFLICT(slug) DO NOTHING";
+  const res = await db.batch(good.flatMap((c) => [
+    db.prepare(ins).bind(c.id, c.slug, acct.id, c.target, c.label, now, design),
     db.prepare("INSERT INTO events (code_id, at, kind, detail) SELECT ?1, ?2, 'created', ?3 WHERE EXISTS (SELECT 1 FROM codes WHERE id = ?1)").bind(c.id, now, c.target.slice(0, 2048)),
   ]));
   const created = [];
   good.forEach((c, i) => {
-    const base = { id: c.id, slug: c.slug, target: c.target, label: c.label, created_at: now, updated_at: now, disabled: 0, disabled_reason: "", interstitial: 0, check_until: 0 };
-    if (out[i * 2]?.meta?.changes) created.push(base);
+    const base = { id: c.id, slug: c.slug, target: c.target, label: c.label, created_at: now, updated_at: now, disabled: 0, disabled_reason: "", interstitial: 0, check_until: 0, design: parse(design) };
+    if (res[i * 2]?.meta?.changes) created.push(base);
     else failed.push({ row: c.row, error: "Couldn't make a short link for this row just now. Please try it again." });
   });
   failed.sort((a, b) => a.row - b.row);

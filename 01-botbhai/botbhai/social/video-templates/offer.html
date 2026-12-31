@@ -15,13 +15,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .s1{animation:show 4s linear 0s both}.s2{animation:show 4s linear 4s both}.s3{animation:show 4s linear 8s both}
 @keyframes show{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}
 @keyframes up{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .biz{font-size:{{biz_size}}px;color:var(--l1);overflow-wrap:anywhere;animation:up .7s ease-out .2s both}
 .head{font-family:Anton,NotoTe,sans-serif;font-size:{{head_size}}px;line-height:1.05;overflow-wrap:anywhere;animation:up .8s ease-out .6s both}
-.bar{height:16px;width:60%;background:var(--accent);transform-origin:left;animation:grow .9s ease-out 1.2s both}
-.line{font-size:{{line_size}}px;line-height:1.2;background:var(--panel);border-left:16px solid var(--accent);padding:28px 36px;border-radius:12px;overflow-wrap:anywhere}
-.l0{animation:up .6s ease-out 4.3s both}.l1{animation:up .6s ease-out 4.8s both}.l2{animation:up .6s ease-out 5.3s both}
-.price{align-self:flex-start;font-family:Anton,NotoTe,sans-serif;font-size:110px;background:var(--gold);color:var(--fg);padding:10px 48px;border-radius:24px;animation:up .6s ease-out 6s both}
+.bar{position:relative;height:40px;width:70%}.bar .mark{left:0;top:0;bottom:auto;width:100%;height:100%}
+.card{font-size:{{line_size}}px;line-height:1.2;background:var(--panel);border-left:16px solid var(--accent);padding:28px 36px;border-radius:12px;overflow-wrap:anywhere}
+{{shots_css}}
+.price{align-self:flex-start;font-family:Anton,NotoTe,sans-serif;font-size:110px;background:var(--gold);color:var(--fg);padding:10px 48px;border-radius:24px;animation:up .6s ease-out 6.1s both}
 .cta{font-family:Anton,NotoTe,sans-serif;font-size:{{cta_size}}px;line-height:1.05;overflow-wrap:anywhere;animation:up .7s ease-out 8.2s both}
 .wa{font-size:84px;background:var(--accent);color:var(--accent-fg);padding:24px 44px;border-radius:24px;align-self:flex-start;animation:up .7s ease-out 8.8s both}
 .nw{white-space:nowrap}
@@ -33,7 +32,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
   <section class="scene s1">
     <div class="biz">{{business}}</div>
     <div class="head">{{headline}}</div>
-    <div class="bar"></div>
+    <div class="bar">{{marker}}</div>
   </section>
   <section class="scene s2">
     {{lines_html}}

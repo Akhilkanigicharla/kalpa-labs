@@ -28,3 +28,8 @@ Route `review` in `00-hq/agents/runner.py` (best free model for this kind first,
 - `00-hq/research/reel-anti-clone-2026-12-22.md`
 - `.claude/skills/security-audit/SKILL.md`
 - Company structure source: KPMG ITGC (see `00-hq/research/company-org-2026-12-22.md`)
+
+## Free stack & open-source toolkit
+- Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
+- Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
+- Domain tools: `00-hq/tools/redos/redos_check.mjs`, `00-hq/vendor/agent-skills` (`security-and-hardening`), Semgrep/gitleaks checks.

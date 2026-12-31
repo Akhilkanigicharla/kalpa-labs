@@ -101,7 +101,7 @@ test('edit tools follow the rule: crop only when specs.json says edits "none"', 
 });
 
 test('checks never block: a failed check renames the button "Save anyway", and both save buttons stay enabled', () => {
-  assert.match(app, /\$\('savePhoto'\)\.textContent = sum\.ok \? 'Save photo \(JPG\)' : 'Save anyway \(JPG\)';/);
+  assert.match(app, /textContent: sum\.ok \? 'Save photo \(JPG\)' : 'Save anyway \(JPG\)'/); // inside the Saved swap span (motion kit, 25 Dec 2026)
   assert.doesNotMatch(app, /savePhoto'\)\.disabled = (?!saving|\$)/);
   assert.match(html, /id="checkSum"[^>]*role="status"/);
 });

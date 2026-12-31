@@ -96,7 +96,7 @@ function twilioToMeta(f) {
     messaging_product: "whatsapp", metadata: { display_phone_number: to, phone_number_id: to },
     contacts: [{ profile: { name: f.ProfileName || "" }, wa_id: from }], messages: [msg] } }] }] };
 }
-function parseJson(event) { try { const j = JSON.parse(rawBody(event).toString("utf8") || "{}"); return j && typeof j === "object" ? j : {}; } catch (e) { return {}; } }
+function parseJson(event) { const j = JSON.parse(rawBody(event).toString("utf8") || "{}"); return j && typeof j === "object" ? j : {}; }
 // Returns the Meta-shaped body for any provider. For Twilio the business number (digits only) stands in for
 // phone_number_id, so the client row's phone_number_id holds that number.
 function inbound(event, env = process.env) {

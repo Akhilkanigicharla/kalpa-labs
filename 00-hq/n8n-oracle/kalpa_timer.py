@@ -13,7 +13,8 @@ Each run, by UTC time:
     job-alerts.yml at :45 of odd hours 01-15 (07:15-21:15 IST, 03-kits/job-alerts); since 23 Dec 2026 deals-poster.yml 5 minutes
     after each deals slot (09:05, 12:35, 17:35, 20:05, 21:35 IST, plus the Sunday 10:35 IST money tip): GitHub's own cron
     started it 1.5 to 5 hours late and the poster only posts within 2 hours of a slot, so the channel went quiet; since 24 Dec 2026
-    night-report.yml at 02:45 (08:15 IST, what got finished overnight). Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
+    night-report.yml at 02:45 (08:15 IST, what got finished overnight) and money-scout.yml at :15 and :45 (00-hq/money-scout);
+    since 25 Dec 2026 map-story-orders.yml every 15 minutes (paid video orders). Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
     /etc/kalpa/gh_token; without it only the ping runs.
 Settings: /etc/kalpa/timer.env (N8N_PING_URL=...). Standard library only; prints status codes, never the token.
 Run: python3 kalpa_timer.py [--now 2026-12-11T01:50:00Z] [--dry-run]
@@ -54,6 +55,10 @@ def due(t):
         out.append("live-rooms.yml")
     if (t.hour, t.minute) == (16, 30) and t.weekday() < 5:
         out.append("gold-demo-daily.yml")
+    # Gold forecast (A593, 25 Dec 2026): GitHub's own cron ran it about 4 times a day on 24 and 25 Dec, and the gold demo
+    # ignores a forecast older than 150 minutes. Every hour the gold market is open: Sunday 22:05 to Friday 21:05 UTC.
+    if t.minute == 5 and ((t.weekday() < 4) or (t.weekday() == 4 and t.hour <= 21) or (t.weekday() == 6 and t.hour >= 22)):
+        out.append("gold-forecast-feed.yml")
     if (t.hour, t.minute) == (6, 35) and t.day % 2 == 0:
         out.append("facts-audit.yml")
     if (t.hour, t.minute) == (3, 40):  # 09:10 IST: daily CEO job (money note + tasks), after the 08:35 worlds note
@@ -66,6 +71,8 @@ def due(t):
         out.append("autoship-deploy.yml")
     if t.minute == 45 and t.hour % 2 == 1 and 1 <= t.hour <= 15:  # 07:15-21:15 IST every 2 h: TG/AP job alerts (A525)
         out.append("job-alerts.yml")
+    if t.minute in (15, 45):  # money scout every 30 min (A583, 24 Dec 2026)
+        out.append("money-scout.yml")
     if (t.hour, t.minute) in DEALS_TICKS or ((t.hour, t.minute) == (5, 5) and t.weekday() == 6):
         out.append("deals-poster.yml")  # b5 Telugu deals: slots in 05-deals/site/src/bot/channel.py SLOTS + 5 min
     # marketing autopilot (25 Dec 2026): GitHub's own cron ran 4 of ~36 slots on 24 Dec, so cards went out late and
@@ -74,6 +81,24 @@ def due(t):
         out.append("promo-autopilot.yml?action=plan")
     elif t.minute in (0, 30) and 1 <= t.hour <= 17:
         out.append("promo-autopilot.yml?action=cycle")
+    # Map Story orders (25 Dec 2026): paid briefs become videos. GitHub's own cron started it 8 times on time out of 188
+    # slots in 48 h (last run 01:54 UTC on 25 Dec), so a buyer could wait hours. Every 15 minutes at :05, :20, :35, :50,
+    # real orders (self_test=false); its GitHub cron stays as a second clock (one run at a time, no order drawn twice).
+    if t.minute % 15 == 5:
+        out.append("map-story-orders.yml?self_test=false")
+    # 25 Dec 2026: GitHub's own cron dropped most slots of these in the brain's job check (research desk 1 of 3 on time,
+    # Notion sync late). Same times as their old crons, rounded to this 5-minute tick; this timer is now their only clock
+    # (oracle-backup.yml starts a slot it missed), so they never run twice. Neither sends a message. Exam alerts and the
+    # sales desk stay on GitHub's clock: a started run of either is a test or sends counts, so moving them needs their
+    # own change first. Gold and trading jobs stay on GitHub until the gold threads agree.
+    if t.weekday() < 5 and (t.hour, t.minute) in ((4, 45), (7, 45), (11, 15), (14, 45)):
+        out.append("research-desk.yml")
+    if t.hour % 4 == 0 and t.minute == 20:
+        out.append("notion-sync.yml")
+    # once, 26 Dec 2026 05:35 IST: the skill-distill before/after run (PR 238's branch), first minutes after the 05:30 IST
+    # free-model reset, 2 tries per version and 2 skill versions (what PR 328's GitHub timer was for, without a merge)
+    if (t.year, t.month, t.day, t.hour, t.minute) == (2026, 12, 26, 0, 5):
+        out.append("agent-distill.yml@research/reel-skill-distill-2026-12-23?max_iter=2&trials=2")
     return out
 
 
@@ -115,8 +140,9 @@ def run(t, env, token, call=http):
         if not token:
             done.append(f"skip {job} (no GitHub token)")
             continue
-        wf, _, arg = job.partition("?")  # "file.yml?key=value" passes one workflow_dispatch input
-        body = {"ref": "main", **({"inputs": dict([arg.split("=", 1)])} if arg else {})}
+        wf, _, arg = job.partition("?")  # "file.yml@branch?key=value&key2=value2": branch (default main) and inputs
+        wf, _, ref = wf.partition("@")
+        body = {"ref": ref or "main", **({"inputs": dict(kv.split("=", 1) for kv in arg.split("&"))} if arg else {})}
         st = call("POST", f"https://api.github.com/repos/{REPO}/actions/workflows/{wf}/dispatches",
                   {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, json.dumps(body).encode())
         done.append(f"{job} {st}")

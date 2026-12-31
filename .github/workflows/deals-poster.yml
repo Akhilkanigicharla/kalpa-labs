@@ -31,8 +31,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: python -m unittest -v test_quality_gate.py   # the deal rule of 24 Dec 2026, switched on
       - run: python -m unittest -v test_post.py test_channel.py test_verdict.py test_affiliate.py test_picker.py test_amazon_direct.py
+        env: { DEALS_RULE: "off" }   # these cover the older layers (disclosure, cards, offers); the live run keeps the rule on
       - name: Dry run of the sample Sunday
+        env: { DEALS_RULE: "off" }   # the October samples carry day-old prices on purpose
         run: python channel.py --day 2026-10-25
   post:
     if: github.event_name != 'push'

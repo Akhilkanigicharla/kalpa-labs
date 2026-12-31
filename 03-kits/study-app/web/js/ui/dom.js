@@ -55,6 +55,6 @@ export function choice(name, options, value, onpick) {
 export function bar(pct, label) {
   const p = Math.max(0, Math.min(100, Math.round(pct)));
   const fill = h('i');
-  fill.style.width = p + '%';   // CSSOM, not a style attribute: the CSP allows no inline styles
+  fill.style.transform = `translateX(${p - 100}%)`;   // CSSOM, not a style attribute: the CSP allows no inline styles
   return h('div', { class: 'bar', role: 'img', 'aria-label': label + ': ' + p + '%' }, fill);
 }

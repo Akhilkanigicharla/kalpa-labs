@@ -12,17 +12,22 @@
     "telegram"
    ],
    "due": "2026-12-27T03:00:00+00:00",
-   "text": "హైదరాబాద్‌లో పరీక్షల కోసం చదువు ట్రాకర్ కావాలా?  \nమీ రోజువారీ చదువు ప్లాన్‌ను ఉచితంగా నమోదు చేయండి.  \nట్రాకర్‌లో మీ పురోగతిని రోజువారీగా చూడండి.  \nతెలుగు, ఇంగ్లీష్ లేదా హిందీ భాషలో ఉపయోగించవచ్చు.  \nఇప్పుడు ప్రయత్నించండి:  \n\nLooking for a free study tracker in Hyderabad?  \nLog your daily study plan at no cost.  \nWatch your progress in the tracker each day.  \nSwitch between Telugu, English and Hindi as needed.  \nTry it now:  \n\n#Hyderabad #StudyTracker #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "మీ పరీక్షల కోసం సులభమైన ట్రాకర్ కావాలా?  \n1. యాప్‌ను డౌన్‌లోడ్ చేయండి.  \n2. మీ రోజువారీ చదవడాన్ని నమోదు చేయండి.  \n3. యాప్‌లో మీ పురోగతిని చూడండి.  \nKalpa Kits ఉచితంగా, తెలుగు, ఇంగ్లీష్, హిందీలో అందిస్తుంది.  \n\nNeed a simple tracker for your exams?  \n1. Download the app.  \n2. Log your daily study time.  \n3. View your progress in the app.  \nKalpa Kits offers this free tracker in Telugu, English, and Hindi.  \n\n#Hyderabad #StudyTracker #Free  \nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
-   "problems": [
-    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
-    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
-   ],
-   "status": "rejected_by_lint",
-   "tries": 1,
+   "problems": [],
+   "status": "expired",
+   "tries": 3,
    "results": {},
-   "card": null,
-   "made_at": "2026-12-25T08:11:38.475417+00:00"
+   "card": 416,
+   "made_at": "2026-12-25T23:22:28.743415+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-25T23:24:01.143306+00:00"
   },
   {
    "id": "20261227-tg-evening",
@@ -36,17 +41,17 @@
     "telegram"
    ],
    "due": "2026-12-27T14:00:00+00:00",
-   "text": "హైదరాబాద్‌లో చదువు ట్రాకింగ్‌లో ఇబ్బంది పడుతున్నారు.  \nమీ subjects జోడించండి.  \nరోజుకు లక్ష్యాలు సెట్ చేయండి.  \nమీ పురోగతిని ఒక చూపులో చూడండి.  \nఏ ఖర్చు లేదు, రిజిస్ట్రేషన్ అవసరం లేదు.  \n\nStruggling to keep track of your study plan in Hyderabad?  \nAdd your subjects.  \nSet daily goals.  \nView your progress at a glance.  \nIt’s free and needs no sign‑up.  \n\n#Hyderabad #StudyTracker #ExamPrep  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "విద్యార్థులు, మీ అధ్యయన షెడ్యూల్‌ను సులభంగా ట్రాక్ చేయలేకపోతున్నారు.  \nమీ అధ్యయన లక్ష్యాలను సెట్ చేయండి.  \nరోజువారీ లక్ష్యాలను చేర్చండి.  \nపురోగతిని తనిఖీ చేయండి.  \nఇది ఉచితంగా అందుబాటులో ఉంది.  \nఇది తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \nఇది తెలుగు రాష్ట్ర, కేంద్ర పరీక్షల కోసం రూపొందించబడింది.  \nKalpa Kits మీకు ఈ ఉచిత ట్రాకర్‌ను అందిస్తుంది.  \nహైదరాబాద్ విద్యార్థులకు.  \n\nStudents, track your study schedule easily.  \nSet your study goals.  \nAdd daily targets.  \nCheck your progress.  \nIt is available for free.  \nIt is available in Telugu, English, and Hindi.  \nIt is designed for Telugu state and central exams.  \nKalpa Kits brings you this free tracker.  \nFor Hyderabad students.  \n\n#KalpaLabs #StudyTracker #Hyderabad  \nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
    "problems": [
     "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
     "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
    ],
-   "status": "rejected_by_lint",
-   "tries": 1,
+   "status": "dropped",
+   "tries": 4,
    "results": {},
    "card": null,
-   "made_at": "2026-12-25T08:12:16.054271+00:00"
+   "made_at": "2026-12-26T00:31:55.756576+00:00"
   }
  ]
 }

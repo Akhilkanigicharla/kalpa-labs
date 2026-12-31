@@ -65,6 +65,14 @@ def test_checksums():
     assert R.verhoeff_ok("726018159082") and not R.verhoeff_ok("551819093786")
     assert R.luhn_ok("4111111111111111") and not R.luhn_ok("1234567812345678")
     assert R.gstin_ok("36ABCPK1234F1Z6") and not R.gstin_ok("36ABCPK1234F1Z5")
+    assert R.gstin_ok("36abcpk1234f1z6")
+    for bad_state in ("00ABCPK1234F1Z6", "39ABCPK1234F1Z6", "99ABCPK1234F1Z6", "XXABCPK1234F1Z6"):
+        assert not R.gstin_ok(bad_state), bad_state
+
+
+def test_lowercase_pan_ifsc_gstin_detected():
+    found = sorted(f.norm for f in R.find("pan abcpk1234f ifsc hdfc0001234 gst 36abcpk1234f1z6"))
+    assert found == ["36ABCPK1234F1Z6", "ABCPK1234F", "HDFC0001234"]
 
 
 def test_bad_checksums_not_reported():

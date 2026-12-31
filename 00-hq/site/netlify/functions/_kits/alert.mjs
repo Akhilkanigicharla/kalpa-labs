@@ -21,6 +21,7 @@ const why = (status, body, token) => `http_${status}${body && body.description ?
 
 export async function tellAkhil(text, { env = process.env, fetchImpl = fetch, timeoutMs = 5000 } = {}) {
   const raw = String(env.OPS_ALERT_BOT_TOKEN || "").trim(), chat = String(env.OPS_ALERT_CHAT_ID || "").trim();
+  if (/^[-@]/.test(chat)) return { sent: false, reason: "not a private chat" }; // never a group or channel
   if (!raw || !chat) return { sent: false, reason: "off" };
   const token = cleanToken(raw);
   if (!token) return { sent: false, reason: "token_malformed", detail: "OPS_ALERT_BOT_TOKEN is not in BotFather's 123456:ABC… shape" };

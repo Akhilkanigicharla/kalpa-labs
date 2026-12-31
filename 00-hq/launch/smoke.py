@@ -82,8 +82,10 @@ def check_tap(t, ctx):
         r = ctx["run"]([sys.executable, TAP, t["url"]], capture_output=True, text=True, timeout=300)
     except subprocess.TimeoutExpired:
         return False, "tap sweep timed out"
-    last = (r.stdout.strip().splitlines() or ["no output"])[-1][:160]
-    return r.returncode == 0, last
+    lines = r.stdout.strip().splitlines() or ["no output"]
+    fails = [l for l in lines if l.startswith("FAIL ")]
+    detail = "; ".join(fails[:2])[:160] if fails else lines[-1][:160]
+    return r.returncode == 0, detail
 
 
 CHECKS = {"page": check_page, "headers": check_headers, "chat": check_chat, "tap": check_tap}

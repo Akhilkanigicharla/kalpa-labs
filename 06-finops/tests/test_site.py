@@ -1,8 +1,10 @@
-"""A192: the built Ledger Peaks site passes the 20 SEO checks and keeps a strict CSP (no inline scripts)."""
-import importlib.util, re, subprocess, sys
+"""Ledger Peaks app as the company site serves it (06-finops/site/build.py -> _dist): SEO 20, strict CSP, no inline code,
+honest wording, Kalpa page rules (support email, no street address, no code-repository link, legal links, tap + motion)."""
+import importlib.util, json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+APP = ROOT / "06-finops/app"
 
 
 def _build():
@@ -12,70 +14,85 @@ def _build():
     return mod.build(), mod.SITE
 
 
+DIST, SITE = _build()
+PAGE = (DIST / "ledger-peaks/index.html").read_text()
+JS = {p.name: p.read_text() for p in (APP / "js").glob("*.js")}
+
+
 def test_site_passes_seo_checks():
-    dist, site = _build()
-    r = subprocess.run([sys.executable, str(ROOT / "00-hq/site/tests/test_seo.py"), str(dist), site], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(ROOT / "00-hq/site/tests/test_seo.py"), str(DIST), SITE], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-2000:]
 
 
-def test_no_inline_scripts_and_headers_set():
-    dist, _ = _build()
-    for page in dist.glob("*.html"):
-        assert not re.search(r"<script>(?!\s*$)", page.read_text()), f"inline script left in {page.name}"
-        assert "../../" not in page.read_text(), f"repo-relative path left in {page.name}"
-        assert " onclick=" not in page.read_text(), f"inline handler left in {page.name}"
-    h = (dist / "_headers").read_text()
-    for k in ("Strict-Transport-Security", "Content-Security-Policy", "Permissions-Policy", "frame-ancestors 'none'", "X-Content-Type-Options"):
-        assert k in h
-    assert "Disallow: /api/" in (dist / "robots.txt").read_text()
+def test_no_inline_script_style_or_handlers():
+    scripts = re.findall(r"<script(?![^>]*\bsrc=)([^>]*)>", PAGE)
+    assert all('type="application/ld+json"' in s for s in scripts), "only JSON-LD may be inline"
+    assert not re.search(r"\sstyle=", PAGE), "no style attributes (the /ledger-peaks/ CSP has no 'unsafe-inline')"
+    assert not re.search(r"\son[a-z]+=", PAGE), "no inline event handlers"
+    assert "<style" not in PAGE
 
 
-# ---- audit 17 Dec 2026 fixes ----
-def _contrast(a, b):
-    def lum(h):
-        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-        c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
-        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-    hi, lo = sorted((lum(a), lum(b)), reverse=True)
-    return (hi + 0.05) / (lo + 0.05)
+def test_csp_headers_for_the_app():
+    h = (DIST / "_headers").read_text()
+    csp = re.search(r"Content-Security-Policy: (.*)", h).group(1)
+    for d in ("script-src 'self'", "style-src 'self'", "worker-src 'self'", "connect-src 'self'", "frame-ancestors 'none'", "object-src 'none'"):
+        assert d in csp, d
+    assert "unsafe" not in csp
+    toml = (ROOT / "00-hq/site/netlify.toml").read_text()
+    assert 'for = "/ledger-peaks/*"' in toml, "the company site sends the same strict policy under /ledger-peaks/"
+    block = toml.split('for = "/ledger-peaks/*"', 1)[1].split("[[headers]]", 1)[0]
+    assert "worker-src 'self'" in block and "style-src 'self';" in block
 
 
-def test_sample_card_label_is_readable_in_light_and_dark():
-    landing = (ROOT / "06-finops/design/landing.html").read_text()
-    assert ".hero .peek .eyebrow{color:var(--muted)}" in landing, "the light sample card inside the dark hero needs --muted"
-    tokens = (ROOT / "00-hq/design/tokens.css").read_text()
-    blocks = re.findall(r"--panel:(#[0-9A-Fa-f]{6});[^}]*?--muted:(#[0-9A-Fa-f]{6})|--muted:(#[0-9A-Fa-f]{6});[^}]*?--panel:(#[0-9A-Fa-f]{6})", tokens)
-    pairs = [(m[0], m[1]) if m[0] else (m[3], m[2]) for m in blocks]
-    assert len(pairs) >= 2, "light and dark token blocks"
-    for panel, muted in pairs:
-        assert _contrast(panel, muted) >= 4.5, (panel, muted, _contrast(panel, muted))
+def test_every_local_asset_exists():
+    for ref in re.findall(r'(?:src|href)="(/[^"#?]*)"', PAGE):
+        if ref in ("/",) or ref.startswith("/apps/pay/"):
+            continue
+        p = DIST / ref.lstrip("/")
+        assert p.exists() or p.with_suffix(".html").exists() or (p / "index.html").exists(), ref
+    for f in ("tap.js", "motion.js", "region.js", "ledger-peaks/js/main.js", "ledger-peaks/js/worker.js", "ledger-peaks/data/prices.json", "ledger-peaks/data/sample.csv", "ledger-peaks/og.png"):
+        assert (DIST / f).exists(), f
+    assert '<script src="/tap.js" defer></script>' in PAGE and '<script src="/motion.js" defer></script>' in PAGE
 
 
-def test_sample_page_has_a_real_h1_and_a_way_forward():
-    dist, _ = _build()
-    t = (dist / "sample-x-ray.html").read_text()
-    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t, flags=re.S).group(1).strip()
-    assert h1 == "Chaiwala AI (sample)", h1
-    assert 'href="/#xray"' in t and "Get my free X-ray" in t
-    assert "mailto:" in t
-    assert 'href="/#xray"' not in (ROOT / "06-finops/design/xray.html").read_text(), "client reports keep their own note"
+def test_no_untrusted_html_sinks_in_app_code():
+    for name, src in JS.items():
+        assert not re.search(r"\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write|\beval\(|new Function\(", src), name
+        assert "setAttribute(\"style\"" not in src and "setAttribute('style'" not in src, name
 
 
-def test_monthly_plans_are_marked_coming_soon_everywhere():
-    landing = (ROOT / "06-finops/design/landing.html").read_text()
-    cards = re.findall(r'<div class="card price[^"]*">(.*?)</div>', landing, flags=re.S)
-    monthly = [c for c in cards if "a month" in c]
-    assert len(monthly) == 2 and all("coming soon" in c and "not on sale yet" in c for c in monthly), monthly
-    dist, _ = _build()
-    llms = (dist / "llms.txt").read_text()
-    assert "coming soon" in llms and "not on sale yet" in llms and "not live yet" not in llms
+def test_honest_wording_on_the_page():
+    text = re.sub(r"<[^>]+>", " ", PAGE)
+    assert not re.search(r"\bcompliant\b|\bcertified\b|\bguarantee[ds]?\b", text, re.I)
+    assert "not a certification" in text.lower()
+    assert not re.search(r"save (up to )?\d+ ?%", text, re.I), "no savings % that was not computed from the buyer's rows"
 
 
-def test_fonts_are_cached_and_the_form_api_has_a_function():
-    dist, _ = _build()
-    h = (dist / "_headers").read_text()
-    assert re.search(r"/vendor/fonts/\*\n  Cache-Control: public, max-age=31536000, immutable", h)
-    fn = (ROOT / "06-finops/site/functions/xray-intake.mjs").read_text()
-    assert "path: '/api/xray-intake'" in fn and "XRAY_INTAKE_ON" in fn
-    toml = (ROOT / "06-finops/site/netlify.toml").read_text()
-    assert 'publish = "_dist"' in toml and 'directory = "functions"' in toml
+def test_kalpa_page_rules():
+    assert "hustlerlobo29@gmail.com" in PAGE
+    for link in ('href="/privacy"', 'href="/terms"', 'href="/refunds"'):
+        assert link in PAGE
+    assert not re.search(r"github\.com|gitlab\.com|bitbucket\.org", PAGE + "".join(JS.values()), re.I), "never link the code repository"
+    assert not re.search(r"\b\d{1,4}[-/ ]?\d*,? ?(road|street|nagar|colony|lane)\b", PAGE, re.I), "no street address"
+    assert 'lang="en"' in PAGE and 'name="viewport"' in PAGE
+
+
+def test_prices_on_the_page_match_the_catalog():
+    cat = json.loads((ROOT / "00-hq/site/netlify/functions/_apps/catalog.json").read_text())["items"]
+    assert cat["ledgerpeaks-in"]["amount"] == 499900 and cat["ledgerpeaks-intl"]["amount"] == 29900
+    assert "₹4,999" in PAGE and "$299" in PAGE
+    assert 'href="/apps/pay/ledgerpeaks-in/"' in PAGE and 'href="/apps/pay/ledgerpeaks-intl/"' in PAGE
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', PAGE, re.S).group(1))
+    offers = {(o["price"], o["priceCurrency"]) for g in ld["@graph"] for o in g.get("offers", [])}
+    assert {("4999", "INR"), ("299", "USD"), ("0", "USD")} <= offers
+
+
+def test_sitemap_and_llms_list_the_app():
+    assert f"{SITE}/ledger-peaks/" in (DIST / "sitemap.xml").read_text()
+    assert "Ledger Peaks" in (DIST / "llms.txt").read_text()
+
+
+def test_bundled_files_stay_small_for_phones():
+    assert (APP / "data/prices.json").stat().st_size < 400_000
+    assert (APP / "data/sample.csv").stat().st_size < 300_000
+    assert sum(p.stat().st_size for p in (APP / "js").glob("*.js")) < 200_000

@@ -51,12 +51,18 @@
     "kit-factcheck.yml": "free fact check of the exam kit content",
     "research-desk.yml": "daily paper research fact sheet",
     "marketing-ml.yml": "marketing team's small ML agents (drafts only; posts still wait for Akhil's tap)",
-    "kalpa-leads.yml": "lead finder for all worlds (public business data only, no messages sent)"
+    "kalpa-leads.yml": "lead finder for all worlds (public business data only, no messages sent)",
+    "brain-eyes-hands.yml": "A627: open our public product pages at phone width once a day and report any UI or broken-page faults",
+    "oracle-backup.yml": "catch up any missed Oracle timer slots safely",
+    "kaggle-tpu.yml": "dispatch free Kaggle TPU/GPU compute (20 hr/wk TPU, 30 hr/wk GPU) for Gold ML brain training and heavy media workloads",
+    "gold-quant-daily.yml": "refresh the b7 Gold/Nifty quantitative ML brain signals and walk-forward metrics",
+    "gold-ml-feed.yml": "refresh the b7 Gold ML probability feed for trading decisions"
   },
   "gated_dispatch": {
     "autoship-deploy.yml": "deploy the checked site changes to the live website",
     "n8n-oracle-deploy.yml": "update n8n and the on-time timer on the Oracle server",
-    "oracle-coder-deploy.yml": "update the night-shift coder on the Oracle server"
+    "oracle-coder-deploy.yml": "update the night-shift coder on the Oracle server",
+    "brain-undo.yml": "25 Dec 2026 (Akhil's yes without Claude): when main is red after a change merged on his Yes, the brain asks him; on his Yes this puts a revert of exactly that merge commit on main (merge_card.py). Never automatic."
   },
   "never_touch": [
     "deals-poster.yml",
@@ -73,10 +79,11 @@
     "map-story-orders.yml",
     "db-backup.yml",
     "llm-router.yml",
-    "cf-timer-deploy.yml"
+    "cf-timer-deploy.yml",
+    "brain-ready.yml"
   ],
   "limits": {
-    "writes_per_day": 30,
+    "writes_per_day": 120,
     "llm_calls_per_day": 400,
     "asks_per_day": 100,
     "plans_per_day": 3,
@@ -269,8 +276,6 @@
         "done"
       ],
       "id": "[a-z0-9][a-z0-9-]{1,60}",
-      "title": "(?!.*\\d{9})[^@\\n]{1,200}",
-      "next": "(?!.*\\d{9})[^@\\n]{1,200}",
       "waits": [
         "builder",
         "team",
@@ -293,6 +298,10 @@
         "advisory"
       ],
       "proof": "(PR \\d+ merged|file [\\w./-]+ \\(judges passed it\\))"
+    },
+    "brain-undo.yml": {
+      "pr": "\\d{1,6}",
+      "sha": "[0-9a-f]{40}"
     }
   },
   "agents": {
@@ -377,6 +386,29 @@
       "apps": "you took it off sale (your word, 24 Dec)",
       "pinveil": "on hold (your word)",
       "tab-lifeboat": "no buy page yet; your prices are $4, $19 and $36; version 2.7.1 is on the store, 2.9 waits for your look"
+    }
+  },
+  "record": {
+    "deploys": {
+      "brain.yml": "brain server install or status",
+      "n8n-oracle-deploy.yml": "n8n server and timer",
+      "gold-bot-deploy.yml": "gold bot demo",
+      "autoship-deploy.yml": "free builder",
+      "oracle-coder-deploy.yml": "coder server",
+      "cf-timer-deploy.yml": "Cloudflare timer",
+      "qr-deploy.yml": "QR site"
+    },
+    "tests": {
+      "gold-demo-daily.yml": "real (demo account, no real money)",
+      "paper-trade.yml": "simulated (paper)",
+      "gold-quant-daily.yml": "simulated",
+      "gold-advisor-shadow.yml": "simulated (shadow, no trades)",
+      "backtest.yml": "simulated (backtest)",
+      "quant-brain-replay.yml": "simulated (replay)",
+      "quant-brain-robust.yml": "simulated",
+      "quant-ml.yml": "simulated",
+      "agent-eval.yml": "test (agents)",
+      "smoke.yml": "test (live pages)"
     }
   }
 }

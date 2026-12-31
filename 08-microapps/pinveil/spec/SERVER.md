@@ -147,5 +147,6 @@ option generators are called offline in one test. `.github/workflows/pinveil.yml
 
 ## Not done here
 
-Deploy (needs the owner's "go" and `PINVEIL_SECRET` set), the dashboard pages and SDK calling these routes, events
-export (Pro), a scheduled cleanup function, paid plans (billing is off).
+Deploy (needs the owner's "go" and `PINVEIL_SECRET` set), events export (Pro), a scheduled cleanup function. Paid plans
+(24 Dec 2026): the Kalpa app checkout sells them, `billing.mjs` redeems the signed unlock; offers stay off until Akhil's go.
+Owner admin (`admin.mjs`, `PINVEIL_ADMIN_TOKEN`), account deletion and backups: spec/API.md and spec/PRODUCT.md.

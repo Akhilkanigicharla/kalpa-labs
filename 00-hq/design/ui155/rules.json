@@ -1,0 +1,1500 @@
+{
+ "name": "Kalpa UI standard",
+ "said": "Akhil, 25 Dec 2026: \"Use 155 rule as standard as build every product including kalpalabs and work again\"",
+ "wins": [
+  "White pages with the trees and animations stay (23 Dec 2026)",
+  "Nothing he has called good is removed; add or improve only (24 Dec 2026)"
+ ],
+ "rules": [
+  {
+   "n": 1,
+   "list": "AI look",
+   "id": "side-tab",
+   "title": "Coloured bar on one side of a box",
+   "rule": "No thick coloured edge down one side of a rounded card; use a full border, a tint or an icon.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 2,
+   "list": "AI look",
+   "id": "border-accent-on-rounded",
+   "title": "Accent stripe on a rounded card",
+   "rule": "No one-sided accent border bent round a rounded corner.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 3,
+   "list": "AI look",
+   "id": "overused-font",
+   "title": "The font every AI page uses",
+   "rule": "Text is in the Kalpa font (IBM Plex Sans), never Inter, Roboto, Geist and the like.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 4,
+   "list": "AI look",
+   "id": "flat-type-hierarchy",
+   "title": "Text sizes too alike",
+   "rule": "Headings are clearly bigger than body text, in steps a reader can see.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 5,
+   "list": "AI look",
+   "id": "gradient-text",
+   "title": "Gradient-filled words",
+   "rule": "Words are one solid colour.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 6,
+   "list": "AI look",
+   "id": "ai-color-palette",
+   "title": "Purple-to-blue \"AI\" colours",
+   "rule": "No violet or cyan glow palette; each product keeps its own Kalpa accent.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 7,
+   "list": "AI look",
+   "id": "cream-palette",
+   "title": "Beige page",
+   "rule": "Pages are white (his rule), not cream or parchment.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 8,
+   "list": "AI look",
+   "id": "nested-cards",
+   "title": "Card inside a card",
+   "rule": "A box never sits in another box; group with space or a line.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 9,
+   "list": "AI look",
+   "id": "monotonous-spacing",
+   "title": "Same gap everywhere",
+   "rule": "Small gaps inside a group, bigger gaps between groups.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 10,
+   "list": "AI look",
+   "id": "bounce-easing",
+   "title": "Bouncy movement",
+   "rule": "Movement slows to a stop; nothing bounces like rubber.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 11,
+   "list": "AI look",
+   "id": "pulsing-dot",
+   "title": "Pulsing \"live\" dot",
+   "rule": "No blinking status dot for decoration.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 12,
+   "list": "AI look",
+   "id": "blinking-cursor",
+   "title": "Fake typing cursor",
+   "rule": "No blinking text cursor outside a real text field.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 13,
+   "list": "AI look",
+   "id": "shape-assembled-illustration",
+   "title": "Picture made of plain shapes",
+   "rule": "No big drawing stuck together from circles and boxes; use a drawn picture or a real screen.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 14,
+   "list": "AI look",
+   "id": "dark-glow",
+   "title": "Glow on dark",
+   "rule": "No coloured glow around dark cards.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 15,
+   "list": "AI look",
+   "id": "radial-halo",
+   "title": "Halo behind things",
+   "rule": "No soft round halo behind a heading or picture.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 16,
+   "list": "AI look",
+   "id": "radial-spotlight-glow",
+   "title": "Spotlight glow",
+   "rule": "No spotlight gradient behind the first screen.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 17,
+   "list": "AI look",
+   "id": "marquee",
+   "title": "Endless scrolling strip",
+   "rule": "No text or logos that scroll by themselves.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 18,
+   "list": "AI look",
+   "id": "icon-tile-stack",
+   "title": "Icon in a rounded tile above every heading",
+   "rule": "Not every card opens with the same little icon tile.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 19,
+   "list": "AI look",
+   "id": "italic-serif-display",
+   "title": "Italic serif headline",
+   "rule": "Headlines are not in an italic serif for effect.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 20,
+   "list": "AI look",
+   "id": "hero-eyebrow-chip",
+   "title": "Little pill above the headline",
+   "rule": "No small pill label sitting on top of the main headline.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 21,
+   "list": "AI look",
+   "id": "kicker-above-heading",
+   "title": "Tiny capitals above headings",
+   "rule": "No small spaced-out capitals above section headings.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 22,
+   "list": "AI look",
+   "id": "numbered-section-labels",
+   "title": "01, 02, 03 labels",
+   "rule": "Sections are not numbered for decoration; numbers are for real steps.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 23,
+   "list": "AI look",
+   "id": "em-dash-overuse",
+   "title": "Too many long dashes",
+   "rule": "Plain sentences, almost no long dashes.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 24,
+   "list": "AI look",
+   "id": "marketing-buzzword",
+   "title": "Empty sales words",
+   "rule": "No \"seamless\", \"supercharge\", \"world-class\"; say what it does.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 25,
+   "list": "AI look",
+   "id": "aphoristic-cadence",
+   "title": "Slogan-style sentences",
+   "rule": "No strings of \"Not this. That.\" lines.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 26,
+   "list": "AI look",
+   "id": "oversized-h1",
+   "title": "Headline too big",
+   "rule": "The headline leaves room for the text and the button on the first phone screen.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 27,
+   "list": "AI look",
+   "id": "extreme-negative-tracking",
+   "title": "Letters squeezed together",
+   "rule": "Headline letters are never squeezed until they touch.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 28,
+   "list": "AI look",
+   "id": "gpt-thin-border-wide-shadow",
+   "title": "Hairline border plus wide soft shadow",
+   "rule": "A card has a border or a shadow, not the two together in a row of cards.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 29,
+   "list": "AI look",
+   "id": "repeating-stripes-gradient",
+   "title": "Striped background",
+   "rule": "No diagonal stripe patterns as decoration.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 30,
+   "list": "AI look",
+   "id": "codex-grid-background",
+   "title": "Graph-paper background",
+   "rule": "No faint grid lines behind the page.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 31,
+   "list": "AI look",
+   "id": "theater-slop-phrase",
+   "title": "Dramatic filler lines",
+   "rule": "No theatrical lines such as \"the future is here\".",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 32,
+   "list": "AI look",
+   "id": "hard-offset-shadow",
+   "title": "Hard block shadow",
+   "rule": "No solid offset shadow behind boxes.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 33,
+   "list": "AI look",
+   "id": "organic-clip-path",
+   "title": "Blob-shaped cuts",
+   "rule": "No pictures or sections cut into blobs.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 34,
+   "list": "AI look",
+   "id": "broken-image",
+   "title": "Broken picture",
+   "rule": "Every picture loads.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 35,
+   "list": "AI look",
+   "id": "buried-raster",
+   "title": "Picture hidden under something",
+   "rule": "A picture is not covered by a layer that hides it.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 36,
+   "list": "AI look",
+   "id": "clipped-overflow-container",
+   "title": "Badge or menu cut off",
+   "rule": "Nothing that sticks out of a box gets cut off by it.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 37,
+   "list": "AI look",
+   "id": "content-hidden-at-rest",
+   "title": "Text invisible until something happens",
+   "rule": "All text can be read without scrolling effects or hover.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 38,
+   "list": "AI look",
+   "id": "body-text-viewport-edge",
+   "title": "Text touching the screen edge",
+   "rule": "Text keeps at least 16 px from the edge of the phone.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 39,
+   "list": "AI look",
+   "id": "cramped-padding",
+   "title": "Text squeezed in its box",
+   "rule": "Text has clear room inside its box or button.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 40,
+   "list": "AI look",
+   "id": "edge-flush-cards",
+   "title": "Cards stuck to the edge of a side-scroller",
+   "rule": "A sideways list starts in line with the page, not flush to the edge.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 41,
+   "list": "AI look",
+   "id": "first-viewport-column-overflow",
+   "title": "One column much longer than the other",
+   "rule": "The two halves of the first screen end near the same height.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 42,
+   "list": "AI look",
+   "id": "gray-on-color",
+   "title": "Grey text on a coloured box",
+   "rule": "On a tint, text is a dark shade of that colour, not grey.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 43,
+   "list": "AI look",
+   "id": "heading-rhythm",
+   "title": "Heading floats between two parts",
+   "rule": "A heading sits closer to its own text than to the part above.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 44,
+   "list": "AI look",
+   "id": "justified-text",
+   "title": "Text stretched to both edges",
+   "rule": "Text is left-aligned with a ragged right edge.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 45,
+   "list": "AI look",
+   "id": "line-length",
+   "title": "Lines too long",
+   "rule": "About 45 to 80 letters a line on a big screen.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 46,
+   "list": "AI look",
+   "id": "low-contrast",
+   "title": "Text too faint",
+   "rule": "Text stands out from its background (4.5 to 1, or 3 to 1 for big text).",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 47,
+   "list": "AI look",
+   "id": "skipped-heading",
+   "title": "Heading level missing",
+   "rule": "Headings go in order: 1, 2, 3.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 48,
+   "list": "AI look",
+   "id": "straggler",
+   "title": "One word alone on the last line",
+   "rule": "A paragraph does not end with one lonely word.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 49,
+   "list": "AI look",
+   "id": "unbalanced-heading",
+   "title": "Heading ends with one word",
+   "rule": "A heading on two lines is split evenly.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 50,
+   "list": "AI look",
+   "id": "text-occlusion",
+   "title": "Text under another layer",
+   "rule": "No text is covered by a sticky bar, badge or picture.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 51,
+   "list": "AI look",
+   "id": "text-overflow",
+   "title": "Text cut off or spilling out",
+   "rule": "Text fits its box; long names wrap.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 52,
+   "list": "AI look",
+   "id": "tight-leading",
+   "title": "Lines too close",
+   "rule": "Body lines have room between them (about 1.5).",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 53,
+   "list": "AI look",
+   "id": "tiny-text",
+   "title": "Text too small",
+   "rule": "Reading text is 16 px, nothing under 12 px.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 54,
+   "list": "AI look",
+   "id": "undersized-ui-text",
+   "title": "Labels too small",
+   "rule": "Buttons, tabs and labels are at least 13 px.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 55,
+   "list": "AI look",
+   "id": "wide-tracking",
+   "title": "Letters spread apart",
+   "rule": "Reading text has normal letter spacing.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 56,
+   "list": "AI look",
+   "id": "all-caps-body",
+   "title": "Sentences in capitals",
+   "rule": "Whole sentences are never in capitals.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 57,
+   "list": "AI look",
+   "id": "repeated-container-text",
+   "title": "Same words again and again in a card",
+   "rule": "A card says a thing once.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 58,
+   "list": "AI look",
+   "id": "hover-layout-shift",
+   "title": "Page jumps on hover",
+   "rule": "Pointing at something never moves its neighbours.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 59,
+   "list": "AI look",
+   "id": "script-error",
+   "title": "Page error",
+   "rule": "The page opens with no script error.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 60,
+   "list": "AI look",
+   "id": "design-system-font",
+   "title": "A font from outside our system",
+   "rule": "Only the Kalpa fonts are on the page.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 61,
+   "list": "AI look",
+   "id": "design-system-font-size",
+   "title": "A text size from outside our scale",
+   "rule": "Only the Kalpa text sizes are used.",
+   "check": "test",
+   "how": "slopcheck"
+  },
+  {
+   "n": 62,
+   "list": "AI look",
+   "id": "design-system-color",
+   "title": "A colour from outside our system",
+   "rule": "Colours come from the Kalpa tokens and the product's one accent.",
+   "check": "test",
+   "how": "phone probe"
+  },
+  {
+   "n": 63,
+   "list": "AI look",
+   "id": "design-system-radius",
+   "title": "Too many corner styles",
+   "rule": "At most four corner sizes on a page.",
+   "check": "test",
+   "how": "phone probe"
+  },
+  {
+   "n": 64,
+   "list": "App patterns",
+   "id": "ux-1",
+   "title": "Optimistic UI updates",
+   "rule": "A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "check": "eye",
+   "how": "phone picture",
+   "when": "A C"
+  },
+  {
+   "n": 65,
+   "list": "App patterns",
+   "id": "ux-2",
+   "title": "Skeleton loaders",
+   "rule": "Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "A P C"
+  },
+  {
+   "n": 66,
+   "list": "App patterns",
+   "id": "ux-3",
+   "title": "Command palette",
+   "rule": "Ctrl/⌘+K to jump to any page or action. Not for phone-first screens: mark ➖ there.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "A (desktop)"
+  },
+  {
+   "n": 67,
+   "list": "App patterns",
+   "id": "ux-4",
+   "title": "Persistent navigation",
+   "rule": "Same nav on every screen: sidebar on desktop, bottom bar on phone (thumb reach, 44 px targets).",
+   "check": "test",
+   "how": "phone probe",
+   "when": "A"
+  },
+  {
+   "n": 68,
+   "list": "App patterns",
+   "id": "ux-5",
+   "title": "Loading and empty states",
+   "rule": "Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "check": "eye",
+   "how": "phone picture",
+   "when": "all"
+  },
+  {
+   "n": 69,
+   "list": "App patterns",
+   "id": "ux-6",
+   "title": "Autosave",
+   "rule": "Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "A F"
+  },
+  {
+   "n": 70,
+   "list": "App patterns",
+   "id": "ux-7",
+   "title": "Debouncing",
+   "rule": "Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "A F C"
+  },
+  {
+   "n": 71,
+   "list": "App patterns",
+   "id": "ux-8",
+   "title": "Throttling",
+   "rule": "Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "A C"
+  },
+  {
+   "n": 72,
+   "list": "App patterns",
+   "id": "ux-9",
+   "title": "Smart form validation",
+   "rule": "Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "F"
+  },
+  {
+   "n": 73,
+   "list": "App patterns",
+   "id": "ux-10",
+   "title": "Bulk actions",
+   "rule": "Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "check": "eye",
+   "how": "phone picture",
+   "when": "A"
+  },
+  {
+   "n": 74,
+   "list": "App patterns",
+   "id": "ux-11",
+   "title": "Reusable data table",
+   "rule": "One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "check": "eye",
+   "how": "phone picture",
+   "when": "A"
+  },
+  {
+   "n": 75,
+   "list": "App patterns",
+   "id": "ux-12",
+   "title": "Advanced filtering",
+   "rule": "Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "check": "eye",
+   "how": "phone picture",
+   "when": "A"
+  },
+  {
+   "n": 76,
+   "list": "App patterns",
+   "id": "ux-13",
+   "title": "Keyboard shortcuts",
+   "rule": "Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "A (desktop)"
+  },
+  {
+   "n": 77,
+   "list": "App patterns",
+   "id": "ux-14",
+   "title": "Tier-based UI indicators",
+   "rule": "Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "check": "eye",
+   "how": "phone picture",
+   "when": "A"
+  },
+  {
+   "n": 78,
+   "list": "App patterns",
+   "id": "ux-15",
+   "title": "Onboarding data capture",
+   "rule": "Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "check": "eye",
+   "how": "phone picture",
+   "when": "A F"
+  },
+  {
+   "n": 79,
+   "list": "App patterns",
+   "id": "ux-16",
+   "title": "Referral and affiliate pages",
+   "rule": "Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "check": "eye",
+   "how": "phone picture",
+   "when": "P A"
+  },
+  {
+   "n": 80,
+   "list": "App patterns",
+   "id": "ux-17",
+   "title": "Custom 404 page",
+   "rule": "Branded 404 with a way home and to chat; same for the extension's error page.",
+   "check": "test",
+   "how": "phone probe",
+   "when": "P"
+  },
+  {
+   "n": 81,
+   "list": "App patterns",
+   "id": "ux-18",
+   "title": "Mobile-optimised layout",
+   "rule": "Works at 390 px light + dark: no sideways scroll, nothing covered, 16 px inputs (no zoom), safe areas. Tested by `test_tap_sweep.py`.",
+   "check": "test",
+   "how": "phone probe",
+   "when": "all"
+  },
+  {
+   "n": 82,
+   "list": "App patterns",
+   "id": "ux-19",
+   "title": "Destructive action protection",
+   "rule": "Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "A F"
+  },
+  {
+   "n": 83,
+   "list": "App patterns",
+   "id": "ux-20",
+   "title": "Graceful error recovery",
+   "rule": "Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "check": "eye",
+   "how": "code sign",
+   "when": "all"
+  },
+  {
+   "n": 84,
+   "list": "Polish",
+   "id": "polish-1",
+   "title": "Fewer alignment lines",
+   "rule": "every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "check": "eye",
+   "how": "phone picture"
+  },
+  {
+   "n": 85,
+   "list": "Polish",
+   "id": "polish-2",
+   "title": "Meta tags + preview image",
+   "rule": "every public page has a title, description and a 1200 x 630 `og:image`, so a WhatsApp share shows a card, not a bare link",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 86,
+   "list": "Polish",
+   "id": "polish-3",
+   "title": "24 fps or more",
+   "rule": "motion uses CSS transitions or `requestAnimationFrame`; nothing animates by `setInterval` slower than 24 frames a second; `prefers-reduced-motion` turns it off",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 87,
+   "list": "Polish",
+   "id": "polish-4",
+   "title": "All shades the same hue",
+   "rule": "a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "check": "eye",
+   "how": "phone picture"
+  },
+  {
+   "n": 88,
+   "list": "Polish",
+   "id": "polish-5",
+   "title": "Buttons on one line",
+   "rule": "a button label never wraps to two lines at 390 px; shorten the words instead of shrinking the text",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 89,
+   "list": "Polish",
+   "id": "polish-6",
+   "title": "Eased gradients",
+   "rule": "gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "check": "eye",
+   "how": "phone picture"
+  },
+  {
+   "n": 90,
+   "list": "Polish",
+   "id": "polish-7",
+   "title": "Slashed zeros in code",
+   "rule": "`code`, `pre`, `kbd` text sets `font-variant-numeric: slashed-zero` so 0 and O never mix in IDs and codes (not on prices)",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 91,
+   "list": "Polish",
+   "id": "polish-8",
+   "title": "Fade overlaps as a group",
+   "rule": "when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "check": "eye",
+   "how": "phone picture"
+  },
+  {
+   "n": 92,
+   "list": "Polish",
+   "id": "polish-9",
+   "title": "Highlights stick out",
+   "rule": "one accent per screen, on the action that matters most; everything else stays quiet",
+   "check": "eye",
+   "how": "phone picture"
+  },
+  {
+   "n": 93,
+   "list": "Polish",
+   "id": "polish-10",
+   "title": "Use the design system",
+   "rule": "tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "check": "eye",
+   "how": "phone picture"
+  },
+  {
+   "n": 94,
+   "list": "Polish",
+   "id": "polish-11",
+   "title": "Keep the focus ring",
+   "rule": "never remove the focus outline without a `:focus-visible` ring in its place; keyboard and switch users must see where they are",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 95,
+   "list": "Polish",
+   "id": "polish-12",
+   "title": "Nothing scrolls sideways",
+   "rule": "the page never scrolls left-right at 390 px; wide tables and drawings scroll inside their own box; no `width: 100vw`",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 96,
+   "list": "Polish",
+   "id": "polish-13",
+   "title": "No thin small text",
+   "rule": "weights 100-300 only at 14 px and above; small text stays 400+",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 97,
+   "list": "Polish",
+   "id": "polish-14",
+   "title": "Urgency in words",
+   "rule": "a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "check": "eye",
+   "how": "phone picture"
+  },
+  {
+   "n": 98,
+   "list": "Polish",
+   "id": "polish-15",
+   "title": "Full screens in svh",
+   "rule": "full-height screens use `100svh` (or `dvh`) after the `100vh` fallback, so phone address bars don't hide the bottom button",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 99,
+   "list": "Polish",
+   "id": "polish-16",
+   "title": "Tint shadows on colour",
+   "rule": "a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "check": "eye",
+   "how": "phone picture"
+  },
+  {
+   "n": 100,
+   "list": "Polish",
+   "id": "polish-17",
+   "title": "Hang the quote marks",
+   "rule": "pull quotes use `hanging-punctuation: first` (with a small negative `text-indent` fallback) so every line of text starts on one edge",
+   "check": "test",
+   "how": "polishcheck or phone probe"
+  },
+  {
+   "n": 101,
+   "list": "Transitions",
+   "id": "motion-1",
+   "title": "3D tilt",
+   "rule": "Use `data-kl-tilt` for product cards on a sales page (kit covers, Tab Lifeboat). Skip it on: phones (auto off), long lists.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "product cards on a sales page (kit covers, Tab Lifeboat)"
+  },
+  {
+   "n": 102,
+   "list": "Transitions",
+   "id": "motion-2",
+   "title": "Number pop-in",
+   "rule": "Use `data-kl-count=\"1250\"` or `KlMotion.count()` for savings, scores, kit counts, dashboard totals. Skip it on: money a customer must read exactly mid-change (show final at once).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "savings, scores, kit counts, dashboard totals"
+  },
+  {
+   "n": 103,
+   "list": "Transitions",
+   "id": "motion-3",
+   "title": "Text state swap",
+   "rule": "Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "Copy → Copied, Pay → Paid, Save → Saved"
+  },
+  {
+   "n": 104,
+   "list": "Transitions",
+   "id": "motion-4",
+   "title": "Confetti burst",
+   "rule": "Use `KlMotion.confetti(el)` for payment done, quest complete, kit unlocked. Skip it on: anything routine; never twice in a minute.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "payment done, quest complete, kit unlocked"
+  },
+  {
+   "n": 105,
+   "list": "Transitions",
+   "id": "motion-5",
+   "title": "Plus reveal",
+   "rule": "Use `.kl-m-plus` + `data-kl-plus` for a floating \"+\" with 2-4 quick actions in apps. Skip it on: public pages (a plain button row is clearer).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "a floating \"+\" with 2-4 quick actions in apps"
+  },
+  {
+   "n": 106,
+   "list": "Transitions",
+   "id": "motion-6",
+   "title": "Icon swap",
+   "rule": "Use `.kl-m-icon-swap` in an `aria-pressed` button for mute, show/hide password, play/pause, theme toggle. Skip it on: icons that change meaning without a label.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "mute, show/hide password, play/pause, theme toggle"
+  },
+  {
+   "n": 107,
+   "list": "Transitions",
+   "id": "motion-7",
+   "title": "Success check",
+   "rule": "Use `svg.kl-m-check` + `KlMotion.check()` for form sent, order saved, link copied. Skip it on: errors (use 10).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "form sent, order saved, link copied"
+  },
+  {
+   "n": 108,
+   "list": "Transitions",
+   "id": "motion-8",
+   "title": "Avatar group hover",
+   "rule": "Use `.kl-m-avatars` (+ `data-kl-open` for tap) for team pages, \"who's on this job\" in BotBhai/JobCard. Skip it on: single avatars.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "team pages, \"who's on this job\" in BotBhai/JobCard"
+  },
+  {
+   "n": 109,
+   "list": "Transitions",
+   "id": "motion-9",
+   "title": "Card stack hover",
+   "rule": "Use `.kl-m-stack` (+ `data-kl-open`) for plan tiers, saved notes, deal bundles. Skip it on: content people must read side by side.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "plan tiers, saved notes, deal bundles"
+  },
+  {
+   "n": 110,
+   "list": "Transitions",
+   "id": "motion-10",
+   "title": "Error state shake",
+   "rule": "Use `KlMotion.shake(field)` for a bad email, an empty required field, a wrong coupon code. Skip it on: as the only error sign.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "a bad email, an empty required field, a wrong coupon code"
+  },
+  {
+   "n": 111,
+   "list": "Transitions",
+   "id": "motion-11",
+   "title": "Input clear with dissolve",
+   "rule": "Use `data-kl-clear=\"#id\"` or `KlMotion.clear()` for search boxes, chat input, QR text box. Skip it on: password fields.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "search boxes, chat input, QR text box"
+  },
+  {
+   "n": 112,
+   "list": "Transitions",
+   "id": "motion-12",
+   "title": "Skeleton loader and reveal",
+   "rule": "Use `.kl-m-skel` + `KlMotion.reveal(box)` for any list or card that loads (UX-PATTERNS #2). Skip it on: content already in the HTML.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "any list or card that loads (UX-PATTERNS #2)"
+  },
+  {
+   "n": 113,
+   "list": "Transitions",
+   "id": "motion-13",
+   "title": "Text reveal",
+   "rule": "Use `data-kl-reveal` on one heading for the hero line, once per page. Skip it on: body text, more than one per view.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "the hero line, once per page"
+  },
+  {
+   "n": 114,
+   "list": "Transitions",
+   "id": "motion-14",
+   "title": "Shimmer text",
+   "rule": "Use `.kl-m-shimmer-text` for \"Thinking…\" in BotBhai chat, \"Saving…\". Skip it on: finished text (it must stop).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "\"Thinking…\" in BotBhai chat, \"Saving…\""
+  },
+  {
+   "n": 115,
+   "list": "Transitions",
+   "id": "motion-15",
+   "title": "Organic shimmer",
+   "rule": "Use `.kl-m-skel.kl-m-organic` for image and photo placeholders (Photo Studio, Map Story). Skip it on: text rows (use 12).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "image and photo placeholders (Photo Studio, Map Story)"
+  },
+  {
+   "n": 116,
+   "list": "Transitions",
+   "id": "motion-16",
+   "title": "Dropdown menu morph",
+   "rule": "Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "sort/filter menus, language picker"
+  },
+  {
+   "n": 117,
+   "list": "Transitions",
+   "id": "motion-17",
+   "title": "Toast open/close",
+   "rule": "Use `KlMotion.toast('Saved')` for short confirmations that need no action. Skip it on: errors that need a fix (show them next to the field).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "short confirmations that need no action"
+  },
+  {
+   "n": 118,
+   "list": "Transitions",
+   "id": "motion-18",
+   "title": "Like button",
+   "rule": "Use `.kl-m-like` + `data-kl-like` for save a deal, favourite a kit note. Skip it on: anything that costs money.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "save a deal, favourite a kit note"
+  },
+  {
+   "n": 119,
+   "list": "Transitions",
+   "id": "motion-19",
+   "title": "Learn more hover",
+   "rule": "Use `a.kl-m-more` for \"Learn more\" / \"See plans\" links. Skip it on: buttons (they already press in via tap.js).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "\"Learn more\" / \"See plans\" links"
+  },
+  {
+   "n": 120,
+   "list": "Transitions",
+   "id": "motion-20",
+   "title": "Checkbox check",
+   "rule": "Use `.kl-m-box` (native input + SVG tick), `.kl-m-checkbox` row for consent boxes, notify-me, to-do lists. Skip it on: the legal-consent box keeps its full text label next to it.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "consent boxes, notify-me, to-do lists"
+  },
+  {
+   "n": 121,
+   "list": "Micro-interactions",
+   "id": "micro-1",
+   "title": "Accordion",
+   "rule": "Use `details.kl-i-acc` (same `name` = one open at a time) for FAQs on kit, add-on and app sales pages.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "FAQs on kit, add-on and app sales pages",
+   "kit": "kit"
+  },
+  {
+   "n": 122,
+   "list": "Micro-interactions",
+   "id": "micro-2",
+   "title": "Bell ring",
+   "rule": "Use `.kl-i-bell` + `KlMicro.ring(el, count)` for owner alerts in BotBhai inbox, CEO Room.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "owner alerts in BotBhai inbox, CEO Room",
+   "kit": "kit"
+  },
+  {
+   "n": 123,
+   "list": "Micro-interactions",
+   "id": "micro-3",
+   "title": "Liquid tabs",
+   "rule": "Use the home page product tabs (`ptab-*`) already slide; no new code for product switchers.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "product switchers",
+   "kit": "existing"
+  },
+  {
+   "n": 124,
+   "list": "Micro-interactions",
+   "id": "micro-4",
+   "title": "Dynamic island",
+   "rule": "A web page keeps the plain way instead: a phone-OS pattern; on the web a toast (8) does the job.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "none of our pages",
+   "kit": "not relevant"
+  },
+  {
+   "n": 125,
+   "list": "Micro-interactions",
+   "id": "micro-5",
+   "title": "Velocity slider",
+   "rule": "A web page keeps the plain way instead: no product sets a value by fling; a plain range input is clearer.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "none of our pages",
+   "kit": "not relevant"
+  },
+  {
+   "n": 126,
+   "list": "Micro-interactions",
+   "id": "micro-6",
+   "title": "Voice record",
+   "rule": "To build before it is needed: no Kalpa product takes voice yet; build when BotBhai voice notes are planned.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "BotBhai voice notes",
+   "kit": "later"
+  },
+  {
+   "n": 127,
+   "list": "Micro-interactions",
+   "id": "micro-7",
+   "title": "Reaction pick",
+   "rule": "Use motion kit row 18 (like button) covers what we need for saving a deal or a note.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "saving a deal or a note",
+   "kit": "existing"
+  },
+  {
+   "n": 128,
+   "list": "Micro-interactions",
+   "id": "micro-8",
+   "title": "Toast stack",
+   "rule": "Use `KlMicro.undo()` stacks up to 3; plain toasts are motion kit row 17 for confirmations.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "confirmations",
+   "kit": "kit"
+  },
+  {
+   "n": 129,
+   "list": "Micro-interactions",
+   "id": "micro-9",
+   "title": "Pull to refresh",
+   "rule": "A web page keeps the plain way instead: browsers already do it; we never hijack the page scroll.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "none of our pages",
+   "kit": "not relevant"
+  },
+  {
+   "n": 130,
+   "list": "Micro-interactions",
+   "id": "micro-10",
+   "title": "Drag to reorder",
+   "rule": "To build before it is needed: needs a keyboard way (move up/down buttons) first.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "ordering topics in the kit planner",
+   "kit": "later"
+  },
+  {
+   "n": 131,
+   "list": "Micro-interactions",
+   "id": "micro-11",
+   "title": "Pattern unlock",
+   "rule": "Never used for a sign-in: a weak lock; Kalpa sign-ins follow the engineering checks (auth rows).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "none of our pages",
+   "kit": "never"
+  },
+  {
+   "n": 132,
+   "list": "Micro-interactions",
+   "id": "micro-12",
+   "title": "Undo countdown",
+   "rule": "Use `KlMicro.undo(msg, {commit, undo, ms})` for deleting notes, tabs, rows, cancelling a schedule.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "deleting notes, tabs, rows, cancelling a schedule",
+   "kit": "kit"
+  },
+  {
+   "n": 133,
+   "list": "Micro-interactions",
+   "id": "micro-13",
+   "title": "Slide to confirm",
+   "rule": "Use `.kl-i-slide[data-kl-slide]` around an `input[type=range]`; fires `kl:confirm` once for confirming a paid order before the payment window opens.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "confirming a paid order before the payment window opens",
+   "kit": "kit"
+  },
+  {
+   "n": 134,
+   "list": "Micro-interactions",
+   "id": "micro-14",
+   "title": "Typing bubble",
+   "rule": "Use BotBhai chat dots + motion kit row 14 (\"Thinking…\") for chat replies.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "chat replies",
+   "kit": "existing"
+  },
+  {
+   "n": 135,
+   "list": "Micro-interactions",
+   "id": "micro-15",
+   "title": "Tilt card",
+   "rule": "Use motion kit row 1 (`data-kl-tilt`) for product cards.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "product cards",
+   "kit": "existing"
+  },
+  {
+   "n": 136,
+   "list": "Micro-interactions",
+   "id": "micro-16",
+   "title": "Long-press menu",
+   "rule": "A web page keeps the plain way instead: hidden gestures are hard to find; use a visible menu (motion kit row 16).",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "none of our pages",
+   "kit": "not relevant"
+  },
+  {
+   "n": 137,
+   "list": "Micro-interactions",
+   "id": "micro-17",
+   "title": "Battery charge",
+   "rule": "Use progress bars in the kit tracker and CEO Room; a native `<progress>` is enough for syllabus progress.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "syllabus progress",
+   "kit": "existing"
+  },
+  {
+   "n": 138,
+   "list": "Micro-interactions",
+   "id": "micro-18",
+   "title": "Streak flame",
+   "rule": "Use `.kl-i-streak` + `.kl-i-days` + `KlMicro.streak(el, n)` for exam kit planner study streak.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "exam kit planner study streak",
+   "kit": "kit"
+  },
+  {
+   "n": 139,
+   "list": "Micro-interactions",
+   "id": "micro-19",
+   "title": "Command palette",
+   "rule": "To build before it is needed: useful only in owner tools (CEO Room); not on customer pages.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "CEO Room search",
+   "kit": "later"
+  },
+  {
+   "n": 140,
+   "list": "Micro-interactions",
+   "id": "micro-20",
+   "title": "Swipe to delete",
+   "rule": "Use `li.kl-i-swipe[data-kl-swipe]` + `.kl-i-row` + `button.kl-i-del`; fires `kl:delete` for phone lists: saved tabs, notes, inbox rows.",
+   "check": "eye",
+   "how": "kit hook + phone picture",
+   "when": "phone lists: saved tabs, notes, inbox rows",
+   "kit": "kit"
+  },
+  {
+   "n": 141,
+   "list": "Forms",
+   "id": "form-1",
+   "title": "Too many fields",
+   "rule": "ask only what the reply or the order needs; at most 5 required fields, or a written reason on the register. Fewer is not always better: in one Unbounce test, cutting 9 fields to 6 lost 14% of sign-ups, so cut the ones nobody needs, not the ones people like to answer",
+   "check": "test",
+   "how": "form_check",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 142,
+   "list": "Forms",
+   "id": "form-2",
+   "title": "Phone number required",
+   "rule": "optional, unless the reply or the delivery needs it, and then the page says what it is for. Numbers from outside India work too",
+   "check": "test",
+   "how": "form_check",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 143,
+   "list": "Forms",
+   "id": "form-3",
+   "title": "No thank-you",
+   "rule": "after sending, say their name if we have it, that we have it, and what happens next. Give a time only if we keep it",
+   "check": "eye",
+   "how": "manual + the form's own test",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 144,
+   "list": "Forms",
+   "id": "form-4",
+   "title": "No instant follow-up",
+   "rule": "Akhil gets a line on Telegram the moment a request lands; the aim is a reply within the hour",
+   "check": "test",
+   "how": "`submission-created.mjs` + its test",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 145,
+   "list": "Forms",
+   "id": "form-5",
+   "title": "Spam filter eating real people",
+   "rule": "the hidden bot trap has a name and label no browser fills in by itself (never company, website, url, phone), tells password managers to skip it, and a filled trap says \"press once more\". It never fails in silence or pretends it worked. Once a week someone looks in the Netlify spam list",
+   "check": "test",
+   "how": "form_check + the form's own test",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 146,
+   "list": "Forms",
+   "id": "form-6",
+   "title": "Captcha nobody can solve",
+   "rule": "no puzzles. Hidden trap, rate limit, minimum fill time, or an invisible check",
+   "check": "test",
+   "how": "form_check",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 147,
+   "list": "Forms",
+   "id": "form-7",
+   "title": "Tiny fields on mobile",
+   "rule": "text in fields 16 px or more (iPhones zoom in below that), fields and buttons 44 px or more tall",
+   "check": "test",
+   "how": "`test_tap_sweep.py`, `ui_audit.py`",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 148,
+   "list": "Forms",
+   "id": "form-8",
+   "title": "Errors that erase what they typed",
+   "rule": "keep every word on any error, show the message beside the field, move to the first problem; every field has a label",
+   "check": "test",
+   "how": "form_check + the form's own test",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 149,
+   "list": "Forms",
+   "id": "form-9",
+   "title": "A button that just says Submit",
+   "rule": "the button says what they get or what it does: \"Get a reply on WhatsApp\", \"Save brief and go to payment\"",
+   "check": "test",
+   "how": "form_check",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 150,
+   "list": "Forms",
+   "id": "form-10",
+   "title": "No reason to fill it in",
+   "rule": "one line above the form says what they get and who answers",
+   "check": "eye",
+   "how": "manual",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 151,
+   "list": "Forms",
+   "id": "form-11",
+   "title": "An inbox nobody checks",
+   "rule": "every form has a named place its entries land and a person or alert that reads it",
+   "check": "test",
+   "how": "form_check register",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 152,
+   "list": "Forms",
+   "id": "form-12",
+   "title": "No text back",
+   "rule": "a message to the customer only on the channel they agreed to. No automatic SMS in India: TRAI needs a registered sender and template, so we use WhatsApp or email",
+   "check": "eye",
+   "how": "manual",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 153,
+   "list": "Forms",
+   "id": "form-13",
+   "title": "Hidden below the fold",
+   "rule": "the first screen has a button that jumps to the form; the form itself can sit lower",
+   "check": "eye",
+   "how": "manual",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 154,
+   "list": "Forms",
+   "id": "form-14",
+   "title": "No privacy note",
+   "rule": "a privacy link next to the form, and one line on what the details are used for",
+   "check": "test",
+   "how": "form_check, `launch20.py` row 6",
+   "when": "a page with a form a customer sends"
+  },
+  {
+   "n": 155,
+   "list": "Forms",
+   "id": "form-15",
+   "title": "Nobody has tested it since launch",
+   "rule": "a test fills the form in like a customer on every change, and one real entry is sent after every deploy",
+   "check": "test",
+   "how": "form_check register",
+   "when": "a page with a form a customer sends"
+  }
+ ]
+}

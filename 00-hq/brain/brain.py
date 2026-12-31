@@ -39,7 +39,7 @@ from datetime import timedelta
 
 from knowledge import Knowledge
 from agent_cards import card_text; from company import Company; from models import Models  # noqa: E702
-from talk import Talk; import jobs_watch; import record  # noqa: E702
+from talk import Talk; import jobs_watch; import record; import merge_card  # noqa: E702
 from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
                   redact)
@@ -130,7 +130,9 @@ class Policy:
             rf"^/repos/{r}/actions/runs(\?.*)?$", rf"^/repos/{r}/actions/runs/\d+(/jobs)?(\?.*)?$",
             rf"^/repos/{r}/actions/workflows/[\w.-]+/runs(\?.*)?$", rf"^/repos/{r}/pulls(\?.*)?$", rf"^/repos/{r}/pulls/\d+$",
             rf"^/repos/{r}/commits/[0-9a-f]{{40}}/(check-runs|status)(\?.*)?$", rf"^/repos/{r}/contents(/[\w./-]+)?(\?ref=[\w./-]+)?$",
-            rf"^/repos/{r}/actions/jobs/\d+/logs$", rf"^/repos/{r}/actions/workflows(\?per_page=\d+)?$")]
+            rf"^/repos/{r}/actions/jobs/\d+/logs$", rf"^/repos/{r}/actions/workflows(\?per_page=\d+)?$",
+            rf"^/repos/{r}/pulls/\d+/files(\?per_page=\d+&page=\d+)?$",
+            rf"^/repos/{r}/commits/[0-9a-f]{{40}}$")]
         self.writes = {
             "rerun": ("POST", re.compile(rf"^/repos/{r}/actions/runs/(\d+)/rerun-failed-jobs$")),
             "cancel": ("POST", re.compile(rf"^/repos/{r}/actions/runs/(\d+)/cancel$")),
@@ -591,20 +593,10 @@ class Brain(Talk, Company):
                 p["_merge"] = {"ok": False, "why": f"not read ({type(e).__name__})"}
 
     def offer_merges(self, prs):
-        for p in prs:
-            m = p.get("_merge") or {}
-            if p.get("draft") or not m.get("ok"):
-                continue
-            key = f"merge:{p['number']}:{m['sha'][:12]}"
-            if key in self.st.d["offered"] or key in self.st.d["skipped"]:
-                continue
-            self.ask_approval("merge", p["number"], m["sha"],
-                              f"Merge PR {p['number']}?\n{clean_line(p['title'], 200)}\nChecks: {m['checks']} green, merges cleanly.\n"
-                              "Merging puts this change on main. Nothing else happens.")
-            self.st.d["offered"][key] = iso(now_utc())
+        return merge_card.offer(self, prs)  # plain-words card, never payments/prices/keys/accounts/trading
 
     def ask_approval(self, kind, target, sha, text):
-        aid = f"{kind[:1]}{target}-{int(time.time()) % 100000}"
+        aid = f"{kind[:1]}{target}-{int(time.time()) % 100000}-{len(self.st.d['approvals'])}"  # never two cards on one id
         hours = self.cfg["limits"]["approval_hours"]
         self.st.d["approvals"][aid] = {"kind": kind, "target": target, "sha": sha, "status": "waiting",
                                        "created": iso(now_utc()), "expires": iso(now_utc() + timedelta(hours=hours))}
@@ -627,6 +619,7 @@ class Brain(Talk, Company):
             except Exception:
                 pass
         self.offer_merges(prs)
+        merge_card.undo_check(self)
         self.agent_check(snap)
         b = self.blockers(snap, prs, runs_latest)
         self.st.d["blockers"] = b[:15]
@@ -833,19 +826,16 @@ class Brain(Talk, Company):
         """Runs an approved card. Re-checks the world first: a merge goes ahead only if the PR is still at the commit he saw."""
         try:
             if a["kind"] == "merge":
-                full = self.gh.pull(a["target"])
-                if full.get("state") != "open" or full["head"]["sha"] != a["sha"]:
+                why = merge_card.still_same(self, a)  # same commit, title, words and files; ours; every check green
+                if why:
                     a["status"] = "stale"
-                    return "The PR changed since this card, so nothing was merged. A new card comes if it is ready."
-                red, waiting, _ = self.gh.checks(a["sha"])
-                if red or waiting:
-                    a["status"] = "stale"
-                    return "Its checks are no longer all green, so nothing was merged."
+                    return why[0].upper() + why[1:] + "."
                 st, out = self.gh.merge(a["target"], a["sha"], a)
                 a["status"] = "done" if st == 200 else "failed"
+                merge_card.merged(self, a["target"], a["sha"], out) if st == 200 else None
                 return f"Merged PR {a['target']}." if st == 200 else f"GitHub refused the merge (HTTP {st}); nothing changed."
             if a["kind"] == "dispatch":
-                st, _ = self.gh.dispatch(a["target"], approval=a)
+                st, _ = self.gh.dispatch(a["target"], approval=a, inputs=a.get("inputs"))
                 a["status"] = "done" if st in (200, 204) else "failed"
                 return f"Started {a['target']}." if st in (200, 204) else f"GitHub refused it (HTTP {st})."
         except PolicyError as e:

@@ -44,8 +44,9 @@
 
 /* 8 Avatar group spreads on hover/focus/touch */
 .kl-m-avatars{display:inline-flex;padding-inline-start:12px}
-.kl-m-avatars>*{margin-inline-start:-12px;border:2px solid var(--bg);border-radius:50%;transition:margin var(--kl-m-mid) var(--kl-m-ease),transform var(--kl-m-mid) var(--kl-m-ease)}
-.kl-m-avatars:is(:hover,:focus-within,.is-open)>*{margin-inline-start:-4px}
+.kl-m-avatars>*{margin-inline-start:-12px;border:2px solid var(--bg);border-radius:50%;transition:translate var(--kl-m-mid) var(--kl-m-ease),transform var(--kl-m-mid) var(--kl-m-ease)}
+.kl-m-avatars:is(:hover,:focus-within,.is-open)>*{translate:var(--kl-m-go,0)}
+.kl-m-avatars>:nth-child(2){--kl-m-go:8px}.kl-m-avatars>:nth-child(3){--kl-m-go:16px}.kl-m-avatars>:nth-child(n+4){--kl-m-go:24px}
 .kl-m-avatars>:is(:hover,:focus-visible){transform:translateY(-3px)}
 
 /* 9 Card stack fans out on hover/focus/touch */

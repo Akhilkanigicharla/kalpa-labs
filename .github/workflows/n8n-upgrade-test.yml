@@ -1,0 +1,82 @@
+# A626: tries an n8n update on a throwaway machine before the real servers get it. No secret, no message to anyone.
+name: n8n-upgrade-test
+on:
+  pull_request:
+    paths: ["00-hq/n8n-oracle/**", "00-hq/n8n-selfhost/**", ".github/workflows/n8n-upgrade-test.yml", ".github/workflows/n8n-oracle-deploy.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "n8n-upgrade-test-${{ github.ref }}", cancel-in-progress: true }
+env: { OLD: 2.46.4, GEMINI_API_KEY: made-up, TELEGRAM_BOT_TOKEN: "1:made-up" }
+jobs:
+  oracle-copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 00-hq/n8n-oracle/test_load_jobs.py && python3 00-hq/tools/test_daily_brief.py
+      - name: The server as it is today
+        working-directory: 00-hq/n8n-oracle
+        run: |
+          printf 'N8N_ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 32)" > .env
+          N8N_TAG=$OLD docker compose -p kalpa-n8n up -d
+          timeout 180 sh -c 'until curl -fsS -o /dev/null http://127.0.0.1:5678/healthz/readiness; do sleep 3; done'
+      - name: Update with the real script
+        working-directory: 00-hq/n8n-oracle
+        run: |
+          RUN_ONCE="ceo daily" python3 load_jobs.py /tmp/jobs   # made-up key: every step must work up to the Telegram one
+          python3 - <<'PY'
+          # one extra job that needs no key: today's evening update without its Telegram step
+          import json
+          jobs = json.load(open("/tmp/jobs/workflows.json"))
+          t = json.loads(json.dumps(next(j for j in jobs if "CEO" in j["name"])))
+          t.update(id="ktestrun00000001", name="TEST evening update, no message")
+          t["nodes"] = [n for n in t["nodes"] if "telegram" not in n["type"]]
+          t["connections"].pop("Build update")
+          t["nodes"][0]["parameters"]["rule"]["interval"][0]["expression"] = "* * * * *"   # n8n's own clock must start it
+          json.dump(jobs + [t], open("/tmp/jobs/workflows.json", "w"))
+          open("/tmp/jobs/ids", "a").write(t["id"] + "\n")
+          PY
+          set -o pipefail; sudo JOBS=/tmp/jobs bash update.sh 2>&1 | tee /tmp/log
+          grep -A3 "one real run" /tmp/log | grep "steps run: 7 | last step: Send to Akhil"
+          sleep 100; sudo bash inspect.sh | tee /tmp/after
+          grep -q 'image=docker.io/n8nio/n8n:2.50' /tmp/after
+          grep -q 'Morning Councils (all worlds) | on' /tmp/after && grep -q 'CEO Daily Update (Telegram) | on' /tmp/after
+          grep -q 'By hand: Kalpa CEO Daily Update (Telegram) | off' /tmp/after
+          grep -q 'TEST evening update, no message | on | last runs: success' /tmp/after
+          test ! -e /tmp/jobs   # keys are wiped
+      - name: A broken update goes back by itself and loses nothing
+        working-directory: 00-hq/n8n-oracle
+        run: |
+          mkdir -p /tmp/bad && echo '[{broken' > /tmp/bad/workflows.json && echo '[]' > /tmp/bad/credentials.json && echo x > /tmp/bad/ids
+          if sudo JOBS=/tmp/bad bash update.sh; then echo "it should have failed"; exit 1; fi
+          sudo bash inspect.sh | tee /tmp/back
+          grep -q 'state=running health' /tmp/back && diff <(grep -oE '.* \| on' /tmp/after) <(grep -oE '.* \| on' /tmp/back)
+          sudo ls /var/backups/kalpa-n8n
+  render-copy:   # same small limits as Render free: 512 MB, a tenth of a processor is too slow for a test so half
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      pg:
+        image: postgres:17-alpine
+        env: { POSTGRES_PASSWORD: throwaway }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Old version, then new version on the same database, in 512 MB
+        run: |
+          NEW=$(grep -oE 'N8N_TAG:-[0-9.]+' 00-hq/n8n-oracle/docker-compose.yml | cut -d- -f2)
+          KEY=$(openssl rand -hex 32)
+          for v in "$OLD" "$NEW"; do
+            docker rm -f n8n >/dev/null 2>&1 || true
+            docker run -d --name n8n --network host --memory 512m --memory-swap 512m --cpus 0.5 \
+              -e DB_TYPE=postgresdb -e DB_POSTGRESDB_HOST=127.0.0.1 -e DB_POSTGRESDB_DATABASE=postgres -e DB_POSTGRESDB_USER=postgres -e DB_POSTGRESDB_PASSWORD=throwaway -e DB_POSTGRESDB_SCHEMA=public \
+              -e N8N_ENCRYPTION_KEY="$KEY" -e NODE_OPTIONS=--max-old-space-size=300 -e N8N_RUNNERS_MAX_OLD_SPACE_SIZE=96 -e N8N_RUNNERS_MAX_CONCURRENCY=2 -e N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=15 \
+              -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_TEMPLATES_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false "docker.io/n8nio/n8n:$v"
+            t0=$SECONDS; timeout 400 sh -c 'until curl -fsS -o /dev/null http://127.0.0.1:5678/healthz/readiness; do sleep 3; done' || { docker logs --tail 30 n8n; exit 1; }
+            echo "$v ready after $((SECONDS-t0)) s"; sleep 60
+            docker stats --no-stream --format "$v uses {{.MemUsage}}" n8n
+            docker inspect -f "$v killed for memory: {{.State.OOMKilled}}, state {{.State.Status}}" n8n | tee /tmp/s
+            echo "$v highest: $(( $(docker exec n8n cat /sys/fs/cgroup/memory.peak 2>/dev/null || echo 0) / 1048576 )) MB of 512"
+            grep -q 'memory: false, state running' /tmp/s
+          done

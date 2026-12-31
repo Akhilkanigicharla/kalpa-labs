@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Route Movie: Destination A to B Animation | Kalpa Labs</title>
+  <meta name="description" content="Create animated Point A to Point B travel route videos in your browser. Pick Origin and Destination, choose Plane, Car, Train, or Ship." />
+  <link rel="canonical" href="https://kalpalabs.dpdns.org/map-story/route/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:site_name" content="Kalpa Labs" />
+  <meta property="og:title" content="Route Movie: Destination A to B Travel Animation" />
+  <meta property="og:description" content="Animate any journey from Point A to Point B with plane, car, train, or ship icons and live distance counter." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kalpalabs.dpdns.org/map-story/route/" />
+  <meta property="og:image" content="https://kalpalabs.dpdns.org/map-story/media/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kalpa Route Movie","url":"https://kalpalabs.dpdns.org/map-story/route/","applicationCategory":"MultimediaApplication","description":"Browser-based Destination A to B animated travel route video maker."}</script>
+  <link rel="stylesheet" href="/map-story/route/route.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Kalpa Labs</a>
+    <nav class="nav"><a href="/map-story/">Map Story</a><a href="/map-story/#chart">Chart Story</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="card">
+      <p class="eyebrow">Map Story · Destination-to-Destination Route Animator</p>
+      <h1>Route Movie: Point A → Point B</h1>
+      <p class="sub">Pick any two cities, choose Plane, Car, Train, or Ship, watch the animated journey move from origin to destination, and record your reel right in the browser.</p>
+
+      <div class="grid">
+        <div class="stage-wrap">
+          <canvas id="rcanvas" width="540" height="960" role="img" aria-label="Animated route preview"></canvas>
+          <div class="controls">
+            <button type="button" class="btn primary" id="rPlay">Play Animation</button>
+            <button type="button" class="btn" id="rRecord">Record &amp; Download Video</button>
+          </div>
+          <p class="status" id="rStatus" role="status" aria-live="polite">Ready — pick cities and tap Play</p>
+        </div>
+
+        <form class="form" id="rForm" novalidate>
+          <label class="field">
+            <span>From (Origin A)</span>
+            <select id="rFrom"></select>
+          </label>
+          <label class="field">
+            <span>To (Destination B)</span>
+            <select id="rTo"></select>
+          </label>
+          <label class="field">
+            <span>Travel mode</span>
+            <select id="rMode">
+              <option value="plane">✈️ Flight (Curved Arc)</option>
+              <option value="car">🚗 Road Trip</option>
+              <option value="train">🚂 Train Journey</option>
+              <option value="ship">🚢 Sea Route</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Duration (seconds)</span>
+            <input id="rDur" type="number" min="4" max="20" value="8" />
+          </label>
+          <label class="field">
+            <span>Title / Subtitle</span>
+            <input id="rTitle" type="text" maxlength="60" value="Hyderabad to Goa" />
+          </label>
+          <label class="field">
+            <span>Theme</span>
+            <select id="rTheme">
+              <option value="atlas">Vintage Atlas (Light)</option>
+              <option value="night">Night Flight (Dark)</option>
+            </select>
+          </label>
+          <div class="cta-box">
+            <p><strong>Need 4K / custom voiceover?</strong></p>
+            <a class="btn primary" href="/map-story/order/">Order custom route video (₹499 / $20)</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>© 2026 Kalpa Labs · Hyderabad, India · Videos render 100% locally in your browser. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+  </footer>
+  <script src="/map-story/route/route.js" defer></script>
+</body>
+</html>

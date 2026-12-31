@@ -1,17 +1,129 @@
 {
- "_note": "Promotion gate (Akhil, 13 Dec 2026: no promotion of products that are not production grade). A product is promoted only when grade is 'pass', checked_at is within max_age_days, evidence is filled and link is set. The production-grade check writes grade/checked_at/evidence here; nothing else may set 'pass'. Everything else gets only no-product 'audience' posts (tips, no offer, no link to the product). 'facts_files': repo files with checked facts about a product; the marketing swarm reads them with its campaign card. 'prelaunch': true (Akhil, 19 Dec 2026: 'Brief them'): the swarm writes one launch campaign ahead and legal checks it; its posts wait in the outbox and the queue skips them until the product passes, and the queue writes the live link in place of LINK_HERE.",
+ "_note": "Promotion gate (Akhil, 13 Dec 2026: no promotion of products that are not production grade). A product is promoted only when grade is 'pass', checked_at is within max_age_days, evidence is filled and link is set. Updated 27 Dec 2026 after live deploy 6b30f1e7 + global Dodo Payments activation.",
  "max_age_days": 30,
- "focus": ["b4-tab-lifeboat"],
- "_focus_note": "Akhil, 23 Dec 2026: \"first focus on tablife ... show me real traffic\" and \"i want whole marketing to work on it\". While a product is in focus, the swarm starts campaigns only for it (tips campaigns wait) and its stages go first in the queue. Remove the id to end focus.",
+ "focus": [],
+ "_focus_note": "Akhil, 27 Dec 2026: promote ALL live revenue products aggressively 24x6 across all channels (focus cleared so every passed product runs full campaigns).",
  "products": {
-  "hq-site": {"world": "hq", "name": "Kalpa Labs website", "link": "https://kalpalabs.dpdns.org/", "pitch": "Small tools for exam aspirants and small businesses in Hyderabad, in Telugu and English.", "grade": "fail", "checked_at": "2026-12-18T15:30:00+00:00", "evidence": "Check 18 Dec 2026 (live deploy of 17 Dec, 500 px phone): chat answers, pilot form checks name/number/consent, 404 and privacy work, support email in footer. Blocked: the 18 Dec redesign (PR 119) is not live yet, so the live pages are the old look; chat showed raw '*' list marks (fixed in code, not live). Passes after the next site deploy and a re-check."},
-  "b3-tracker": {"world": "b3", "name": "Free exam study tracker", "link": "https://kalpalabs.dpdns.org/kits/app/", "pitch": "A free study tracker for Telugu state and central exams, in Telugu, English and Hindi.", "grade": "pass", "checked_at": "2026-12-18T15:30:00+00:00", "evidence": "Check 18 Dec 2026 on the live site at phone size: picked TGPSC Group 2, 4-step start (language, exam date rejects a past date, studied-already, daily load), today's 2 topics, tick + Undo, streak, More tab with help email hustlerlobo29@gmail.com, backup file, 'Clear all my progress' asks first. Free, no sign-up, works offline; no payment or legal sign-off needed. smoke.yml green 18 Dec 13:20 UTC. Link is the tracker itself, not the paid kit shop.", "facts_files": ["03-kits/docs/tracker-release-2026-12-05.md"]},
-  "b3-kits": {"world": "b3", "name": "Kalpa exam kits", "link": null, "pitch": "Exam kits with a study plan, tracker and revision method for one exam.", "grade": "fail", "checked_at": "2026-12-18T15:30:00+00:00", "evidence": "Check 18 Dec 2026: kit pages load and show prices, but Buy is off ('Payment page opens soon'). Blocked by: KIT_SALES off until the live ₹199 test buy is redone; automatic kit email needs KIT_LINKS and the mail script secrets; no terms, refund or shipping page live (legal sign-off, draft PR 52); the free Telegram mini-kit channel is not open."},
-  "b1-botbhai-pilot": {"world": "b1", "name": "BotBhai free 14-day pilot", "link": "https://kalpalabs.dpdns.org/#signup", "pitch": "A booking and enquiry assistant for salons, gyms and real estate offices that replies in Telugu and English.", "grade": "fail", "checked_at": "2026-12-18T15:30:00+00:00", "evidence": "Check 18 Dec 2026: the pilot form and chat work, but a pilot business cannot get a working bot yet. Blocked by: Groq and Supabase keys and Turnstile keys for the BotBhai service, the WhatsApp number (Meta approval), and the pilot papers' legal sign-off. The old demo at kalpa-botbhai.netlify.app still says 'Replies on WhatsApp' with October sample data."},
-  "b4-tab-lifeboat": {"world": "b4", "name": "Tab Lifeboat", "link": "https://kalpalabs.dpdns.org/tab-lifeboat/", "pitch": "A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them.", "grade": "pass", "checked_at": "2026-12-24T09:05:27+00:00", "evidence": "Check 24 Dec 2026: live on the Chrome Web Store (2.6.0, updated 18 Dec; 2.7.1 in Google review). Its page kalpalabs.dpdns.org/tab-lifeboat loads with the install button, the support email and no raw template text (read live 23 Dec). Both 18 Dec blockers are fixed. standard_gate.py: site 0 FAIL / 0 launch20 warnings, extension 0 FAIL. Visits and store clicks are counted per source from 24 Dec.", "facts_files": ["04-extensions/store/listing.md"]},
-  "b6-ai-cost-audit": {"world": "b6", "name": "AI cost and guardrails consulting", "link": null, "pitch": "An audit of what your AI features cost per customer, with guardrails set up.", "grade": "fail", "checked_at": "2026-12-18T15:30:00+00:00", "evidence": "Check 18 Dec 2026: not live anywhere. Blocked by: the intake form needs a host and Supabase keys; the report is made by hand; no privacy notice or terms for uploaded files."},
-  "b8-kalpa-qr": {"world": "b8", "name": "Kalpa QR", "link": null, "pitch": "Free static QR codes, including UPI, that never expire.", "grade": "fail", "checked_at": "2026-12-18T15:30:00+00:00", "evidence": "Check 18 Dec 2026: code and tests pass, but the app is not deployed anywhere (no live link). Blocked by: a host and Akhil's go to put it live."},
-  "b8-map-story": {"world": "b8", "name": "Map Story", "link": null, "pitch": "Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: a skill for Claude, or a video we make for you.", "grade": "unchecked", "prelaunch": true, "evidence": "Not live: PR 139 open (19 Dec 2026); launch waits on the policy pages (PR 52) and Akhil's yes. Launch posts are written and legal-checked ahead and wait for the check to pass.", "facts_files": ["00-hq/marketing/launch/map-story-facts.md"]},
-  "b8-pinveil": {"world": "b8", "name": "PinVeil", "link": null, "pitch": "A PIN pad that cameras and AI can't read, for kiosks and shared screens.", "grade": "unchecked", "prelaunch": true, "evidence": "Not live: v0.1 merged in PR 138 (19 Dec 2026), no domain, no payments, prices not approved. Launch posts are written and legal-checked ahead and wait for the check to pass.", "facts_files": ["00-hq/marketing/launch/pinveil-facts.md"]}
+  "hq-site": {
+   "world": "hq",
+   "name": "Kalpa Labs website",
+   "link": "https://kalpalabs.dpdns.org/",
+   "pitch": "Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers.",
+   "grade": "pass",
+   "checked_at": "2026-12-27T11:56:09+00:00",
+   "evidence": "Live deploy 6b30f1e7 (27 Dec 2026, run 52104586737): live smoke PASS (200 HTML, 6 security headers, live chat, 390 px light+dark tap sweep), eng_check 109 pass / 0 fail, 18/18 polish 9/9 clean, SEO PASS, global Dodo Payments + Razorpay live."
+  },
+  "b8-map-story": {
+   "world": "b8",
+   "name": "Map Story & Studio Pro",
+   "link": "https://kalpalabs.dpdns.org/map-story/",
+   "pitch": "Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499).",
+   "grade": "pass",
+   "checked_at": "2026-12-27T11:56:09+00:00",
+   "evidence": "Live on kalpalabs.dpdns.org/map-story/ in deploy 6b30f1e7 (27 Dec 2026): Razorpay (India) and global Dodo Payments (outside India) enabled and on_sale=true; 70/70 checkout tests pass; legal pages live.",
+   "facts_files": ["00-hq/marketing/launch/map-story-facts.md"]
+  },
+  "b8-chart-story": {
+   "world": "b8",
+   "name": "Chart Story & Pro",
+   "link": "https://kalpalabs.dpdns.org/chart-story/",
+   "pitch": "Turn any CSV or numbers into animated bar-chart races and self-drawing line chart videos for reels and YouTube ($9 / ₹299 skill, $19 / ₹999 Pro).",
+   "grade": "pass",
+   "checked_at": "2026-12-27T11:56:09+00:00",
+   "evidence": "Live on kalpalabs.dpdns.org/chart-story/ in deploy 6b30f1e7 (27 Dec 2026): Razorpay + global Dodo Payments on_sale=true; chartstory.test.mjs pass; 9/9 polish clean."
+  },
+  "b4-tab-lifeboat": {
+   "world": "b4",
+   "name": "Tab Lifeboat & Pro",
+   "link": "https://kalpalabs.dpdns.org/tab-lifeboat/",
+   "pitch": "Chrome extension that saves every tab and tab group with automatic crash-proof snapshots. Free forever, with Pro ($4/mo, $19/yr, $36 lifetime) via Dodo Payments or Razorpay.",
+   "grade": "pass",
+   "checked_at": "2026-12-27T11:56:09+00:00",
+   "evidence": "Live on Chrome Web Store and kalpalabs.dpdns.org/tab-lifeboat/ in deploy 6b30f1e7 (27 Dec 2026): Pro offers enabled (on_sale=true) for Dodo global and Razorpay India; app-tlb.test.mjs pass.",
+   "facts_files": ["04-extensions/store/listing.md"]
+  },
+  "hq-agent-team": {
+   "world": "hq",
+   "name": "Agent Team Template",
+   "link": "https://kalpalabs.dpdns.org/agent-team/",
+   "pitch": "A ready-to-run AI agent team template on free models with an independent checker and human approval gate ($9 / ₹299 template, $15 / ₹499 with setup call).",
+   "grade": "pass",
+   "checked_at": "2026-12-27T11:56:09+00:00",
+   "evidence": "Live on kalpalabs.dpdns.org/agent-team/ in deploy 6b30f1e7 (27 Dec 2026): Dodo global + Razorpay India on_sale=true; agentteam.test.mjs pass; SEO & polish clean."
+  },
+  "b6-ledger-peaks": {
+   "world": "b6",
+   "name": "Ledger Peaks AI Cost X-Ray",
+   "link": "https://kalpalabs.dpdns.org/ledger-peaks/",
+   "pitch": "Browser-side AI API cost X-ray and governance audit pack ($299 / ₹4,999): find runaway LLM spend per feature and customer with zero prompt upload.",
+   "grade": "pass",
+   "checked_at": "2026-12-27T11:56:09+00:00",
+   "evidence": "Live on kalpalabs.dpdns.org/ledger-peaks/ in deploy 6b30f1e7 (27 Dec 2026): Dodo global + Razorpay India on_sale=true; ledgerpeaks.test.mjs pass; 9/9 polish clean."
+  },
+  "b3-tracker": {
+   "world": "b3",
+   "name": "Free exam study tracker",
+   "link": "https://kalpalabs.dpdns.org/kits/app/",
+   "pitch": "A free offline study tracker for 28 Indian state and central exams (UPSC, SSC, TGPSC, GATE, Banking, RRB) in Telugu, English and Hindi.",
+   "grade": "pass",
+   "checked_at": "2026-12-27T11:56:09+00:00",
+   "evidence": "Live on kalpalabs.dpdns.org/kits/app/ in deploy 6b30f1e7 (27 Dec 2026): live smoke PASS (page, headers, tap); 28 kits checked; free with no sign-up.",
+   "facts_files": ["03-kits/docs/tracker-release-2026-12-05.md"]
+  },
+  "hq-book1-part107": {
+   "world": "hq",
+   "name": "FAA Part 107 Remote Pilot Study Guide 2027",
+   "link": null,
+   "pitch": "Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback).",
+   "grade": "unchecked",
+   "prelaunch": true,
+   "evidence": "Submitted to Amazon KDP (A17D7N8JN708SZ, eBook + 6x9 paperback, 26-27 Dec 2026); waiting 24-72h KDP review for live Amazon URL. Prelaunch campaign drafted ahead."
+  },
+  "b3-kits": {
+   "world": "b3",
+   "name": "Kalpa exam kits",
+   "link": null,
+   "pitch": "Exam kits with a study plan, tracker and revision method for one exam.",
+   "grade": "fail",
+   "checked_at": "2026-12-18T15:30:00+00:00",
+   "evidence": "Waiting on KIT_SALES=on and KIT_LINKS secrets."
+  },
+  "b1-botbhai-pilot": {
+   "world": "b1",
+   "name": "BotBhai free 14-day pilot",
+   "link": "https://kalpalabs.dpdns.org/#signup",
+   "pitch": "A booking and enquiry assistant for salons, gyms and real estate offices that replies in Telugu, Hindi and English.",
+   "grade": "fail",
+   "checked_at": "2026-12-18T15:30:00+00:00",
+   "evidence": "Waiting on Meta WhatsApp number approval and pilot service keys."
+  },
+  "b6-ai-cost-audit": {
+   "world": "b6",
+   "name": "AI cost and guardrails consulting",
+   "link": null,
+   "pitch": "An audit of what your AI features cost per customer, with guardrails set up.",
+   "grade": "fail",
+   "checked_at": "2026-12-18T15:30:00+00:00",
+   "evidence": "Superseded by live self-serve b6-ledger-peaks."
+  },
+  "b8-kalpa-qr": {
+   "world": "b8",
+   "name": "Kalpa QR",
+   "link": null,
+   "pitch": "Free static QR codes, including UPI, that never expire.",
+   "grade": "fail",
+   "checked_at": "2026-12-18T15:30:00+00:00",
+   "evidence": "Waiting on dedicated host deploy."
+  },
+  "b8-pinveil": {
+   "world": "b8",
+   "name": "PinVeil",
+   "link": null,
+   "pitch": "A PIN pad that cameras and AI can't read, for kiosks and shared screens.",
+   "grade": "unchecked",
+   "prelaunch": true,
+   "evidence": "Prelaunch campaign waiting on dedicated host.",
+   "facts_files": ["00-hq/marketing/launch/pinveil-facts.md"]
+  }
  }
 }

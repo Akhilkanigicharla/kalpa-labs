@@ -33,7 +33,7 @@ def feed(world, day, root=ROOT, recipes=None):
                 # A491: "read_optional" = files that may not exist yet (e.g. draft legal pages before their PR merges)
                 "read": r.get("read", []) + [p for p in r.get("read_optional", []) if os.path.exists(os.path.join(root, p.split("#L")[0]))],
                 "created": f"{day:%Y-%m-%d}T00:00:00Z", "recurring": r["key"]}
-        for f in ("playbook", "kind", "context_chars", "min_items"):  # A479: kind picks the model route
+        for f in ("role", "playbook", "kind", "context_chars", "min_items"):  # A479: kind picks the model route
             if r.get(f):
                 task[f] = r[f]
         queue.append(task)
@@ -59,7 +59,7 @@ def open_jobs():
     sys.path.insert(0, os.path.join(ROOT, "00-hq", "crew"))
     try:
         import open_work
-        return open_work.items(ROOT)
+        return [j for j in open_work.items(ROOT) if open_work.started(j)]
     except (Exception, SystemExit) as e:  # the list is a help, never a reason to stop the team's daily work
         print("open work list not read:", str(e)[:120])
         return []

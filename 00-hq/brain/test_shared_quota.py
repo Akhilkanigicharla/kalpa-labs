@@ -125,6 +125,13 @@ class InTheBrain(unittest.TestCase):
             for name in ("@cf/zai-org/glm-4.7-flash", "@cf/openai/gpt-oss-120b", "local"):
                 self.assertEqual(cool.get(name), "2026-12-26T00:01:00Z", name)  # 05:31 IST, not 24 hours later
 
+    def test_a_model_on_this_machine_spends_no_cloudflare_day(self):  # CI's llama-server; the server's slot is Workers AI
+        cfg = json.load(open("config.json"))
+        on_box = models.Models(cfg, {"KL_LOCAL_URL": "http://127.0.0.1:8088"}, {}, call=lambda *a, **k: None)
+        backup = models.Models(cfg, {"KL_LOCAL_URL": "https://brain-watch.example.workers.dev"}, {}, call=lambda *a, **k: None)
+        self.assertEqual(S.bills(on_box.models["local"]), "KL_LOCAL_URL")
+        self.assertEqual(S.bills(backup.models["local"]), "CLOUDFLARE_API_TOKEN")
+
     def test_next_reset_on_each_clock(self):
         self.assertEqual(models.next_reset({}, NOW), 19 * 60 + 1)                      # 00:00 UTC
         self.assertEqual(models.next_reset({"resets": "pacific"}, NOW), 3 * 60 + 1)     # 08:00 UTC = midnight Pacific

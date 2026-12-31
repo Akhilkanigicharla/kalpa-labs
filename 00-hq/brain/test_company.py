@@ -75,6 +75,20 @@ class CompanyTests(unittest.TestCase):
         self.assertEqual(out["finished"], 1)
         self.assertTrue(any("handed kit-faq" in a["what"] for a in b.st.d["activity"]))
 
+    def test_start_and_due_dates(self):
+        old = JOBS["kit-faq"]
+        try:
+            JOBS["kit-faq"] = {**old, "start": "2099-01-01"}
+            b, call, _ = make(table())
+            b.run_work()
+            self.assertNotIn({"cmd": "team", "id": "kit-faq"}, self.dispatched(call))  # not before its day
+            JOBS["kit-faq"] = {**old, "start": "2026-01-01", "due": "2026-01-02"}
+            b, call, _ = make(table())
+            self.assertIn("LATE (was due 2026-01-02): Write the kit FAQ", b.run_work()[3])
+            self.assertIn({"cmd": "team", "id": "kit-faq"}, self.dispatched(call))
+        finally:
+            JOBS["kit-faq"] = old
+
     def test_team_output_is_the_proof_and_two_failures_stop(self):
         b, call, _ = make(table("review"))
         b.company()
@@ -89,14 +103,19 @@ class CompanyTests(unittest.TestCase):
 
     def test_task_from_telegram_and_the_policy(self):
         b, call, tg = make(table())
-        b.add_task("write a post about the TG TET hub")
+        words = "write a post about the TG TET hub; call 98 765 43210"
+        b.add_task(words)
         ins = self.dispatched(call)[-1]
-        self.assertEqual((ins["cmd"], ins["waits"], ins["world"]), ("add", "team", "marketing"))
-        self.assertIn("marketing team has it", tg.calls[-1][2]["text"])
-        b.add_task("call 9876543210 about the stall")  # a phone number never reaches the public list
-        self.assertEqual(len(self.dispatched(call)), 1)
-        with self.assertRaises(B_PolicyError()):
-            b.gh.dispatch("brain-task.yml", inputs={"cmd": "add", "id": "x1", "title": "mail me at a@b.co"})
+        self.assertEqual(set(ins), {"cmd", "id", "waits"})  # his words never reach the public run, even refused ones
+        self.assertRegex(ins["id"], r"^akhil-\d{4}-\d{6}$")
+        self.assertNotIn("TET", json.dumps(self.dispatched(call)))
+        self.assertEqual(b.st.d["private_jobs"][ins["id"]]["words"], words)
+        self.assertIn("marketing team", tg.calls[-1][2]["text"])
+        b.add_task("list")
+        self.assertIn("TG TET hub", tg.calls[-1][2]["text"])
+        for bad in ({"title": "anything"}, {"next": "anything"}):
+            with self.assertRaises(B_PolicyError()):
+                b.gh.dispatch("brain-task.yml", inputs={"cmd": "add", "id": "akhil-1225-180000", **bad})
 
     def test_his_decisions_and_a_tenfold_jump(self):
         b, _, tg = make(table())

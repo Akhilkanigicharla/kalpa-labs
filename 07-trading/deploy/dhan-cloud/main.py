@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -39,11 +40,19 @@ LEGS = [   # (label, trial variable, runner args) mirrored from paper-trade.yml
 
 
 def fetch(url: str) -> bytes | None:
+    status, data = fetch_status(url)
+    return data if status == 200 else None
+
+
+def fetch_status(url: str) -> tuple[int, bytes | None]:
+    """Return (http_status, body). Network errors/timeouts return (0, None) so KILL checks fail closed."""
     try:
         with urllib.request.urlopen(url, timeout=20) as r:
-            return r.read() if r.status == 200 else None
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, None
     except Exception:
-        return None
+        return 0, None
 
 
 def prepare(env: dict) -> list[str]:
@@ -67,9 +76,11 @@ def prepare(env: dict) -> list[str]:
         problems.append("could not read the trials registry from GitHub (no frozen config, no trade)")
     else:
         REGISTRY.write_bytes(reg)
-    kill = fetch(f"{RAW}/track-A/flags/KILL")
-    if kill is not None:
-        (FLAGS / "KILL").write_text(kill.decode("utf-8", "replace") or "kill\n", encoding="utf-8")
+    kill_status, kill = fetch_status(f"{RAW}/track-A/flags/KILL")
+    if kill_status == 200:
+        (FLAGS / "KILL").write_text((kill or b"").decode("utf-8", "replace") or "kill\n", encoding="utf-8")
+    elif kill_status != 404:
+        problems.append(f"could not verify the phone kill switch from GitHub (status {kill_status}; refusing to trade)")
     for leg, path in (("track-A", "paper-A.json"), ("track-A-gold", "paper-A-gold.json")):
         data = fetch(f"{RAW}/{leg}/state-A.json")
         if data is None:

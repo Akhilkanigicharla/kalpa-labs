@@ -36,6 +36,33 @@
   [headers.values]
     Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
 
+# Photo Studio's live camera guide (25 Dec 2026) opens the phone camera on its own page: camera=(self) for /apps/photo/ only.
+# The video stays on the device (MediaPipe runs in the page); nothing is recorded or sent. Same rule order as above.
+[[headers]]
+  for = "/apps/photo/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
+# Inbound AI Audio Calling Agent at /call/ (27 Dec 2026): microphone=(self) only on /call/, strict zero-inline CSP.
+[[headers]]
+  for = "/call/*"
+  [headers.values]
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+# Map Story Studio under /map-story/ (rebuild 24 Dec 2026). Its pages carry no inline script, style or style="" attribute, so
+# they get a second, stricter CSP on top of /* (both are enforced): scripts and styles from this site only, fetches only to this
+# site (/map-story/api/data proxies the World Bank, /apps/api/* checks Pro), no frames, no plugins. Videos are made in the page
+# and saved through a download link, so no blob: media source is needed.
+[[headers]]
+  for = "/map-story/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/map-story/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
 # PinVeil under /pinveil/ (pen test 22 Dec 2026, PENTEST-2026-12-22.md F11). Its pages carry no inline script, style or
 # style="" attribute, so they get a second, stricter CSP on top of /*: both policies are enforced, so 'unsafe-inline' for
 # styles and form-action 'self' from /* no longer apply here. The owner dashboard and the phone page are never cached or indexed.
@@ -43,6 +70,26 @@
   for = "/pinveil/*"
   [headers.values]
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+
+# Agent Team Template under /agent-team/ (24 Dec 2026). Like PinVeil: no inline script, style or style="" attribute, so a
+# second, stricter CSP is enforced on top of /*. The after-payment download page is never cached.
+[[headers]]
+  for = "/agent-team/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/agent-team/download/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+# Ledger Peaks under /ledger-peaks/ (b6 rebuild, 24 Dec 2026). The X-ray reads the buyer's usage files in a module Web Worker
+# on their device, so the page gets a second, stricter CSP on top of /*: no inline script or style (its pages carry none),
+# the worker only from this site, and network only to this site (the price table and the paid-pack check). Both policies apply.
+[[headers]]
+  for = "/ledger-peaks/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
 
 [[headers]]
   for = "/pinveil/dashboard/*"
@@ -150,6 +197,12 @@
   to = "https://clnk.in/:code"
   status = 302
   force = true
+# Chart Story (24 Dec 2026): an unknown address under /chart-story/ gets the app's own 404 (back to the app; the saved
+# video is on the device). Not forced, so the app's real files are always served first.
+[[redirects]]
+  from = "/chart-story/*"
+  to = "/chart-story/404.html"
+  status = 404
 [[redirects]]
   from = "/tests/*"
   to = "/404.html"

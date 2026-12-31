@@ -19,6 +19,8 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 DARK_BELOW, WIDE_OVER, FEW_WORDS = 50, 4, 40
 SAYS_WRONG = re.compile(r"\b(yes\b[^.]{0,60}\berror|shows? an? error|looks? broken|is broken|not found|404|blank page|failed to load|cannot be reached)", re.I)
+# "does not show any error or look broken" says the page is fine: such phrases are taken out before the search above
+NOT_WRONG = re.compile(r"\b(no|not|never|without|isn't|doesn't|don't|aren't)\b[^.!?]{0,50}?\b(errors?|broken(ness)?|breaks?)\b([^.!?]{0,20}\b(or|nor)\b[^.!?]{0,20}\b(errors?|broken(ness)?|breaks?)\b)?", re.I)
 
 
 def clean(text, limit=160) -> str:
@@ -76,7 +78,7 @@ def faults_for(job: dict, hands: dict, eyes: dict) -> tuple[list, dict]:
         got = [clean(x, 90) for x in hands.get(key) or [] if isinstance(x, str)]
         if got:
             add(f"{label}{'s' if len(got) > 1 else ''} ({len(got)}): " + "; ".join(got[:3]))
-    if eyes and eyes.get("status") == "done" and SAYS_WRONG.search(facts["look"]) and not re.search(r"\bno (visible )?errors?\b", facts["look"], re.I):
+    if eyes and eyes.get("status") == "done" and SAYS_WRONG.search(NOT_WRONG.sub(" ", facts["look"])):
         add(f"the free model's look says something is wrong: \"{facts['look'][:140]}\" (check before fixing)", sure=False)
     return out, facts
 

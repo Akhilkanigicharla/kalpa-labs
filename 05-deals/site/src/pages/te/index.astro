@@ -6,7 +6,7 @@ const lang = "te";
 const site = Astro.site!.toString();
 const ld = [{ "@context": "https://schema.org", "@graph": [
   { "@type": "Organization", "@id": `${site}#org`, name: "Kalpa Labs", url: site, logo: new URL("/favicon.svg", site).toString() },
-  { "@type": "WebSite", name: lang === "en" ? "Money calculators" : "డబ్బు కాలిక్యులేటర్లు", url: new URL(lang === "en" ? "/" : "/te/", site).toString(), inLanguage: lang === "en" ? "en-IN" : "te", publisher: { "@id": `${site}#org` } },
+  { "@type": "WebSite", name: "Kalpa Labs", alternateName: lang === "en" ? "Money calculators" : "డబ్బు కాలిక్యులేటర్లు", url: new URL(lang === "en" ? "/" : "/te/", site).toString(), inLanguage: lang === "en" ? "en-IN" : "te", publisher: { "@id": `${site}#org` } },
 ] }];
 ---
 <Base title="ఉచిత డబ్బు కాలిక్యులేటర్లు: పన్ను 2026-27, GST, SIP, EMI" description="ఆదాయపు పన్ను (కొత్త vs పాత, 2026-27), చేతికి జీతం, GST, గ్రాట్యుటీ, SIP, EMI, FD, RD, PPF, HRA కాలిక్యులేటర్లు తెలుగులో." lang={lang} path="/te/" jsonld={ld}>

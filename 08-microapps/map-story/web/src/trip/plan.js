@@ -7,6 +7,7 @@ export const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
 const cruise = (x) => { const e = 0.16; x = clamp(x, 0, 1); const v = 1 / (1 - e); // speeds up, holds, slows down
   return x < e ? v * x * x / (2 * e) : x > 1 - e ? 1 - v * (1 - x) ** 2 / (2 * e) : v * (x - e / 2); };
 
+export const COUNTDOWN = 3; // seconds of "3, 2, 1" before a guessing game shows its answer
 export const PACE = Object.freeze({ calm: 1.35, normal: 1, quick: 0.68 });
 const legSeconds = (d) => clamp(1.7 + 0.88 * Math.log2(1 + d / 60), 1.9, 8.5);
 export const spanFor = (d, way) => (way === "air" || way === "sea" ? clamp(d * 0.85, 120, 9500) : clamp(d * 0.6, 42, 2600)); // km across the short side
@@ -14,16 +15,16 @@ const pitchFor = (span) => 50 - 38 * smooth((Math.log10(span) - 2.2) / 1.6);
 
 // trip: {title, stops[], pace, intro, recap}; legs[i] joins stop i to i+1: {line, way, mode} or null for a jump to a new trip.
 export function makePlan(trip, legs, { aspect = 9 / 16 } = {}) {
-  const pace = PACE[trip.pace] || 1, segs = [];
+  const pace = (PACE[trip.pace] || 1) * (trip.guess ? 0.58 : 1), segs = []; // a game moves faster, but stops longer to let a clue be read
   let t = 0;
   const push = (s, d) => { segs.push({ ...s, t0: t, t1: t + d }); t += d; };
   if (trip.intro !== false) push({ kind: "intro" }, 2.1);
   legs.forEach((leg, i) => {
     if (!leg) return push({ kind: "jump", leg: i }, 1.15 * Math.max(0.8, pace));
     push({ kind: "move", leg: i, mode: leg.mode }, legSeconds(leg.line.length) * pace);
-    push({ kind: "stay", leg: i }, trip.stops[i + 1].photo ? 2.4 : 0.55 * pace);
+    push({ kind: "stay", leg: i }, trip.stops[i + 1].photo ? 2.4 : trip.guess ? 1.1 : 0.55 * pace);
   });
-  if (trip.recap !== false) push({ kind: "recap" }, 5);
+  if (trip.recap !== false) push({ kind: "recap" }, trip.guess ? 3.4 + COUNTDOWN : 5);
   const total = t, before = [0];
   legs.forEach((l, i) => before.push(before[i] + (l ? l.km ?? l.line.length : 0)));
   const seen = segs.filter((s) => s.kind === "move");
@@ -36,6 +37,8 @@ export function makePlan(trip, legs, { aspect = 9 / 16 } = {}) {
       const first = toVec(trip.stops[0].lng, trip.stops[0].lat), l = legs.find(Boolean), span = l ? spanFor(l.line.length, l.way) : 200;
       return shot(first, Math.exp(Math.log(Math.max(whole.span, span * 3)) * (1 - smooth(p)) + Math.log(span) * smooth(p)), 0);
     }
+    // a guess about a trip round the world ends on a turning globe, so the whole line is seen while people think
+    if (s.kind === "recap" && trip.guess && whole.span > 11000) return { v: toVec(trip.stops[trip.stops.length - 1].lng + 300 * p, 12), span: whole.span, pitch: 8, bearing: 0 };
     if (s.kind === "recap") return { v: whole.v, span: whole.span, pitch: Math.min(14, pitchFor(whole.span)), bearing: -5 + 10 * p };
     const leg = legs[s.leg];
     if (s.kind === "jump") {
@@ -74,11 +77,11 @@ export function makePlan(trip, legs, { aspect = 9 / 16 } = {}) {
   }
   const prevSame = (i) => i > 0 && legs[i - 1] && legs[i] && legs[i - 1].mode === legs[i].mode;
   function labelAt(i, time, st) {
-    if (st.kind === "recap") return smooth((st.sec - 0.7 - Math.min(0.9, i * 0.07)) / 0.4);
-    let o = 0;
+    if (st.kind === "recap") return trip.guess ? 0 : smooth((st.sec - 0.7 - Math.min(0.9, i * 0.07)) / 0.4);
+    let o = 0; const [early, late] = trip.guess ? [0.94, 0.12] : [0.62, 0.45]; // a clue waits until the traveller is there
     for (const m of seen) {
-      if (m.leg === i) o = Math.max(o, Math.min(smooth((time - m.t0 + 0.9) / 0.35), 1 - smooth((time - m.t0 - (m.t1 - m.t0) * 0.45) / 0.45)));
-      if (m.leg + 1 === i) { const next = segs.find((x) => x.t0 >= m.t1 && x.kind !== "stay"), end = next ? next.t0 + (next.kind === "move" ? 0 : 0.5) : total; o = Math.max(o, Math.min(smooth((time - (m.t0 + (m.t1 - m.t0) * 0.62)) / 0.35), 1 - smooth((time - end) / 0.4))); }
+      if (m.leg === i) o = Math.max(o, Math.min(smooth((time - m.t0 + 0.9) / 0.35), 1 - smooth((time - m.t0 - (m.t1 - m.t0) * late) / 0.45)));
+      if (m.leg + 1 === i) { const next = segs.find((x) => x.t0 >= m.t1 && x.kind !== "stay"), end = next ? next.t0 + (next.kind === "move" ? 0 : 0.5) : total; o = Math.max(o, Math.min(smooth((time - (m.t0 + (m.t1 - m.t0) * early)) / 0.35), 1 - smooth((time - end) / 0.4))); }
     }
     if (st.kind === "intro" && i === 0) o = Math.max(o, smooth((st.p - 0.8) / 0.18));
     return o;

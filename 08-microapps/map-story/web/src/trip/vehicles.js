@@ -141,8 +141,43 @@ function boat(color) {
   g.add(slab([[-0.28, 0.23], [0.04, 0.23], [-0.01, 0.3], [-0.28, 0.3]], 0.15, 0xf7f9fc, { bevel: 0.012 }), box(0.05, 0.05, 0.12, -0.2, 0, 0.35, color));
   return g;
 }
+function ship() { // old sailing ship: wooden hull, three masts, sails leaning so they read from above
+  const g = new T.Group(), wood = 0x7a4a28, deck = 0xd2a56b, sail = 0xfbf5e6;
+  g.add(slab([[-0.46, 0.02], [0.34, 0.02], [0.5, 0.16], [-0.5, 0.16]], 0.2, wood, { bevel: 0.05, kind: "matt" }), box(0.84, 0.19, 0.02, -0.03, 0, 0.17, deck, "matt"), box(0.2, 0.24, 0.09, -0.39, 0, 0.2, wood, "matt"));
+  g.add(tube([[0.42, 0, 0.17], [0.55, 0, 0.22], [0.66, 0, 0.27]], 0.012, wood, "matt"));
+  for (const [x, w, h] of [[0.26, 0.42, 0.26], [-0.02, 0.54, 0.32], [-0.29, 0.4, 0.24]]) {
+    g.add(tube([[x, 0, 0.15], [x, 0, 0.45], [x, 0, 0.28 + h * 1.5]], 0.013, wood, "matt"));
+    for (const [z, k] of [[0.3, 1], [0.3 + h * 0.78, 0.7]]) { const s = box(0.022, w * k, h * 0.74, x + 0.035, 0, z + 0.02, sail, "matt"); s.rotation.y = -0.75; g.add(s); }
+  }
+  g.add(box(0.1, 0.008, 0.05, -0.34, 0, 0.67, 0xd0392b, "matt")); return g;
+}
+function liner() { // steamship of the 1880s: dark hull, white deck house, two masts and a tall funnel
+  const g = new T.Group(), black = 0x23272e, cream = 0xf6f1e4, red = 0xb5392c, wood = 0x8a5a34;
+  g.add(slab([[-0.45, 0.02], [0.42, 0.02], [0.52, 0.15], [-0.52, 0.15]], 0.15, black, { bevel: 0.045, kind: "matt" }), box(0.9, 0.16, 0.02, -0.01, 0, 0.165, 0xd9b98a, "matt"), box(0.86, 0.236, 0.022, 0, 0, 0.035, red, "matt"));
+  g.add(slab([[-0.27, 0.17], [0.2, 0.17], [0.18, 0.25], [-0.27, 0.25]], 0.15, cream, { bevel: 0.012 }), box(0.12, 0.17, 0.06, 0.13, 0, 0.28, cream));
+  const f = lathe([[0, 0.05], [0.2, 0.048], [0.201, 0.052], [0.26, 0.052]], red), t = lathe([[0, 0.053], [0.05, 0.053]], black); f.rotation.y = t.rotation.y = -Math.PI / 2; f.position.set(-0.05, 0, 0.24); t.position.set(-0.05, 0, 0.49); g.add(f, t);
+  for (const x of [0.32, -0.36]) g.add(tube([[x, 0, 0.16], [x - 0.01, 0, 0.4], [x - 0.02, 0, 0.62]], 0.011, wood, "matt"), box(0.012, 0.2, 0.012, x - 0.013, 0, 0.5, wood, "matt")); return g;
+}
+function steam(color, engine) { // steam train: engine with boiler and chimney, then short coaches with a gap between them
+  const g = new T.Group(), black = 0x24282e;
+  if (engine) {
+    const b = lathe([[-0.24, 0.02], [-0.24, 0.1], [0.4, 0.1], [0.42, 0.02]], black); b.position.z = 0.24; g.add(b, box(0.86, 0.22, 0.05, 0, 0, 0.11, color, "matt"), box(0.24, 0.26, 0.28, -0.3, 0, 0.26, color), box(0.3, 0.3, 0.03, -0.3, 0, 0.415, 0xf1e6cf, "matt"));
+    const c = lathe([[0, 0.035], [0.13, 0.035], [0.15, 0.06], [0.18, 0.06]], black); c.rotation.y = -Math.PI / 2; c.position.set(0.3, 0, 0.32); g.add(c, box(0.03, 0.08, 0.08, 0.44, 0, 0.24, 0xfff3c4, "light")); wheels(g, [-0.28, -0.05, 0.18], 0.12, 0.09, 0.03); wheels(g, [0.36], 0.1, 0.055, 0.03);
+  } else {
+    g.add(slab([[-0.41, 0.09], [0.41, 0.09], [0.41, 0.3], [-0.41, 0.3]], 0.25, color, { bevel: 0.015 }), box(0.87, 0.2, 0.05, 0, 0, 0.32, 0xf1e6cf, "matt"), box(0.96, 0.04, 0.03, 0, 0, 0.09, black, "matt")); wheels(g, [-0.3, 0.3], 0.1, 0.055, 0.03);
+    for (let i = 0; i < 5; i++) for (const y of [0.129, -0.129]) g.add(box(0.08, 0.008, 0.08, -0.3 + i * 0.15, y, 0.225, 0xffe9a8, "light"));
+  }
+  return g;
+}
+function cart(color) { // horse and cart
+  const g = new T.Group(), horse = 0x8a5a34, dark = 0x3a2418;
+  g.add(slab([[0.1, 0.24], [0.4, 0.24], [0.42, 0.38], [0.1, 0.38]], 0.13, horse, { bevel: 0.04, kind: "matt" }), tube([[0.38, 0, 0.34], [0.44, 0, 0.46], [0.47, 0, 0.54]], 0.045, horse, "matt"), tube([[0.45, 0, 0.55], [0.51, 0, 0.53], [0.58, 0, 0.48]], 0.036, horse, "matt"), tube([[0.36, 0, 0.42], [0.41, 0, 0.52], [0.44, 0, 0.59]], 0.022, dark, "matt"), tube([[0.09, 0, 0.36], [0.05, 0, 0.28], [0.05, 0, 0.18]], 0.02, dark, "matt"));
+  for (const x of [0.15, 0.37]) for (const y of [0.05, -0.05]) g.add(tube([[x, y, 0.26], [x + 0.01, y, 0.13], [x, y, 0.01]], 0.02, horse, "matt"));
+  g.add(slab([[-0.5, 0.2], [0, 0.2], [0.03, 0.34], [-0.53, 0.34]], 0.3, color, { bevel: 0.015, kind: "matt" }), box(0.42, 0.24, 0.1, -0.25, 0, 0.38, 0xd9b98a, "matt")); for (const y of [0.1, -0.1]) g.add(tube([[-0.02, y, 0.24], [0.14, y, 0.27], [0.3, y, 0.27]], 0.012, dark, "matt"));
+  wheels(g, [-0.26], 0.2, 0.16, 0.035); return g;
+}
 
-const MAKE = { car, suv, camper, bus, motorbike, auto, bicycle, walk: walker, train: coach, plane, boat };
+const MAKE = { car, suv, camper, bus, motorbike, auto, bicycle, walk: walker, train: coach, plane, boat, ship, liner, steam, cart };
 export { VEHICLES };
 export function build(id, color) {
   const v = VEHICLES[id] || VEHICLES.car, n = v.parts || 1, out = [];

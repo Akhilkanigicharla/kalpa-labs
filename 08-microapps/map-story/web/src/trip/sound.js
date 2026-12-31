@@ -6,7 +6,7 @@ export const TRACKS = Object.freeze({
   upbeat: { label: "Upbeat", file: "upbeat", end: 130.4 }, relaxed: { label: "Relaxed", file: "relaxed", end: 181 }, cinematic: { label: "Cinematic", file: "cinematic", end: 81.3 },
   own: { label: "Your own audio" }, none: { label: "No music" },
 });
-export const TRIP_SOUND = Object.freeze({ car: "s-car", suv: "s-car", camper: "s-car", bus: "s-bus", motorbike: "s-bike", auto: "s-bike", bicycle: "s-bicycle", walk: "s-walk", train: "s-train", plane: "s-plane", boat: "s-boat" });
+export const TRIP_SOUND = Object.freeze({ car: "s-car", suv: "s-car", camper: "s-car", bus: "s-bus", motorbike: "s-bike", auto: "s-bike", bicycle: "s-bicycle", walk: "s-walk", train: "s-train", plane: "s-plane", boat: "s-boat", ship: "s-boat", liner: "s-boat", steam: "s-train", cart: "s-walk" });
 const JOIN = 1.2, TAIL = 2.1, MUSIC_RMS = 0.14; // seconds, seconds, about -17 dB
 
 // Which part of a track plays when: [{from, at, dur}], each piece overlapping the next by JOIN so a repeat has no gap.

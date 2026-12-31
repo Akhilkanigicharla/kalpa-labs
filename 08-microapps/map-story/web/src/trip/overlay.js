@@ -1,5 +1,5 @@
 // Words over the map: stop names with flag and country, arrival ring, running distance, opening title, closing card, map credit.
-import { smooth } from "./plan.js";
+import { COUNTDOWN, smooth } from "./plan.js";
 
 const FONT = '"IBM Plex Sans","Noto Sans Telugu","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
 export const CREDIT = "Map: ESA WorldCover 2021, Copernicus Sentinel · Roads: © OpenStreetMap contributors";
@@ -30,7 +30,7 @@ export function drawOverlay(x, { trip, plan, st, W, H, project, rider, seat = ne
     const s = trip.stops[i], id = `${s.name}|${s.lng.toFixed(2)}`;
     if (named.has(id)) continue; named.add(id);
     const p = project(s); if (!p.seen || p.x < -200 * u || p.x > W + 200 * u) continue;
-    const small = st.kind === "recap" ? 0.62 : 1, size = fitFont(x, s.name, 750, 46 * u * small, W * 0.62), w = x.measureText(s.name).width, sub = trip.flags !== false && s.cc && small === 1, fw = 34 * u, cn = countries(s.cc);
+    const small = st.kind === "recap" ? 0.62 : 1, size = fitFont(x, s.name, 750, (trip.guess ? 60 : 46) * u * small, W * (trip.guess ? 0.8 : 0.62)), w = x.measureText(s.name).width, sub = trip.flags !== false && s.cc && small === 1, fw = 34 * u, cn = countries(s.cc);
     const bw = Math.max(w, 0) + 44 * u * small, bh = (sub ? size + 42 * u : size + 20 * u * small);
     const spot = place(seat, i, { p, bw, bh, u: u * small, W, H, taken: taken.concat(guards.filter((q) => q.i !== i && q.name !== s.name).map((q) => q.box)), time: st.time, tight: st.kind === "recap" });
     if (!spot) continue;
@@ -63,24 +63,40 @@ function place(seat, i, { p, bw, bh, u, W, H, taken, time, tight }) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function dot(x, p, u) { x.fillStyle = "rgba(6,12,24,.85)"; x.beginPath(); x.ellipse(p.x, p.y, 13 * u, 13 * u, 0, 0, 7); x.fill(); x.fillStyle = "#fff"; x.beginPath(); x.ellipse(p.x, p.y, 8.5 * u, 8.5 * u, 0, 0, 7); x.fill(); }
 function shade(x, u) { x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 18 * u; x.shadowOffsetY = 2 * u; }
+const lift = (trip, W, H, u) => (trip.guess && H > W ? 170 * u : 0); // keeps the words clear of the caption that phone apps draw over the bottom
+// In a guessing game the next clue stays secret, so the line under the counter only asks the question.
 function counter(x, { trip, st, W, H, u }) {
-  const legOnly = trip.counter === "leg", big = (legOnly ? "+" : "") + distance(legOnly ? st.legKm : st.km, trip.unit), un = trip.unit === "mi" ? "mi" : "km", y = H - 250 * u;
+  const legOnly = trip.counter === "leg", big = (legOnly ? "+" : "") + distance(legOnly ? st.legKm : st.km, trip.unit), un = trip.unit === "mi" ? "mi" : "km", y = H - 250 * u - lift(trip, W, H, u);
   x.save(); x.globalAlpha = st.leg === 0 && st.kind === "move" ? smooth(st.sec / 0.5) : 1; shade(x, u); x.fillStyle = "#fff"; x.textAlign = "left";
   x.font = `800 ${104 * u}px ${FONT}`; x.fontVariantNumeric = "tabular-nums"; const w = x.measureText(big).width; x.font = `700 ${44 * u}px ${FONT}`; const w2 = x.measureText(un).width, l = W / 2 - (w + w2 + 14 * u) / 2;
   x.fillText(un, l + w + 14 * u, y); x.font = `800 ${104 * u}px ${FONT}`; x.fillText(big, l, y);
-  if (st.kind !== "jump") { const a = trip.stops[st.leg], b = trip.stops[st.leg + 1], text = `${a.name}  →  ${b.name}`; fitFont(x, text, 600, 32 * u, W * 0.84); x.textAlign = "center"; x.fillStyle = "rgba(255,255,255,.88)"; x.fillText(text, W / 2, y + 56 * u); }
+  if (st.kind !== "jump") { const a = trip.stops[st.leg], b = trip.stops[st.leg + 1], text = trip.guess ? ask(trip) : `${a.name}  →  ${b.name}`; fitFont(x, text, 600, 32 * u, W * 0.84); x.textAlign = "center"; x.fillStyle = "rgba(255,255,255,.88)"; x.fillText(text, W / 2, y + 56 * u); }
   x.restore();
 }
-function lines(x, text, max) { const out = []; let cur = ""; for (const w of text.split(/\s+/)) { const n = cur ? `${cur} ${w}` : w; if (x.measureText(n).width > max && cur) { out.push(cur); cur = w; } else cur = n; } out.push(cur); return out.slice(0, 3); }
+function lines(x, text, max) { const out = []; let cur = ""; for (const w of text.split(/[ \n\t]+/)) { const n = cur ? `${cur} ${w}` : w; if (x.measureText(n).width > max && cur) { out.push(cur); cur = w; } else cur = n; } out.push(cur); return out.slice(0, 3); }
 function title(x, { trip, st, W, H, u }) {
-  const o = Math.min(smooth(st.sec / 0.35), smooth(st.left / 0.4)); x.save(); x.globalAlpha = o; shade(x, u); x.textAlign = "center"; x.fillStyle = "#fff"; x.font = `800 ${96 * u}px ${FONT}`;
+  const o = Math.min(trip.guess ? 1 : smooth(st.sec / 0.35), smooth(st.left / 0.4)); x.save(); x.globalAlpha = o; shade(x, u); x.textAlign = "center"; x.fillStyle = "#fff"; x.font = `800 ${96 * u}px ${FONT}`;
   const l = lines(x, trip.title, W * 0.84), y = H * 0.23 - (l.length - 1) * 52 * u - (1 - smooth(st.sec / 0.5)) * -24 * u; l.forEach((s, i) => { fitFont(x, s, 800, 96 * u, W * 0.88); x.fillText(s, W / 2, y + i * 106 * u); });
-  if (trip.subtitle) { fitFont(x, trip.subtitle, 600, 40 * u, W * 0.84); x.fillStyle = "rgba(255,255,255,.9)"; x.fillText(trip.subtitle, W / 2, y + l.length * 106 * u - 24 * u); } x.restore();
+  if (trip.subtitle) { fitFont(x, trip.subtitle, trip.guess ? 700 : 600, (trip.guess ? 60 : 40) * u, W * 0.84); x.fillStyle = "rgba(255,255,255,.9)"; x.fillText(trip.subtitle, W / 2, y + l.length * 106 * u - (trip.guess ? 6 : 24) * u); } x.restore();
+}
+const ask = (trip) => trip.subtitle || "Can you guess this trip?";
+// Guessing game: the question and 3, 2, 1 over the whole route, then the answer.
+function countdown(x, { trip, st, W, H, u }) {
+  const left = COUNTDOWN - st.sec, n = Math.ceil(left), p = n - left, y = H - 300 * u - lift(trip, W, H, u); x.save(); shade(x, u); x.textAlign = "center"; x.fillStyle = "#fff"; x.globalAlpha = smooth(st.sec / 0.25);
+  fitFont(x, ask(trip), 800, 64 * u, W * 0.88); x.fillText(ask(trip), W / 2, y - 190 * u);
+  x.lineWidth = 12 * u; x.lineCap = "round"; x.strokeStyle = "rgba(255,255,255,.28)"; x.beginPath(); x.arc(W / 2, y - 40 * u, 96 * u, 0, 2 * Math.PI); x.stroke(); x.strokeStyle = "#fff"; x.beginPath(); x.arc(W / 2, y - 40 * u, 96 * u, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.max(0.001, 1 - p)); x.stroke();
+  x.font = `800 ${Math.round((104 + 26 * (1 - smooth(p / 0.25))) * u)}px ${FONT}`; x.fillText(String(n), W / 2, y - 3 * u); x.restore();
 }
 function recap(x, { trip, plan, st, W, H, u }) {
-  const o = smooth((st.sec - 0.9) / 0.5), k = smooth((st.sec - 0.9) / 1.3), un = trip.unit === "mi" ? "miles" : "km"; if (o <= 0) return;
+  if (trip.guess) { const g = x.createLinearGradient(0, H * 0.5, 0, H * 0.72); g.addColorStop(0, "rgba(4,10,20,0)"); g.addColorStop(1, "rgba(4,10,20,.72)"); x.save(); x.globalAlpha = smooth(st.sec / 0.4); x.fillStyle = g; x.fillRect(0, H * 0.5, W, H * 0.5); x.restore(); }
+  if (trip.guess && st.sec < COUNTDOWN) return countdown(x, { trip, st, W, H, u });
+  const sec = trip.guess ? st.sec - COUNTDOWN + 0.8 : st.sec, o = smooth((sec - 0.9) / (trip.guess ? 0.2 : 0.5)), k = smooth((sec - 0.9) / 1.3), un = trip.unit === "mi" ? "miles" : "km"; if (o <= 0) return;
   const cc = new Set(trip.stops.map((s) => s.cc).filter(Boolean)).size, stats = [[distance(plan.km * k, trip.unit), un], [String(Math.round(plan.places * k)), plan.places === 1 ? "place" : "places"]]; if (cc > 1) stats.push([String(Math.round(cc * k)), "countries"]);
-  x.save(); x.globalAlpha = o; shade(x, u); x.textAlign = "center"; x.fillStyle = "#fff"; const y = H - 330 * u, name = trip.endTitle || trip.title || "My trip"; fitFont(x, name, 800, 78 * u, W * 0.88); x.fillText(name, W / 2, y);
+  x.save(); x.globalAlpha = o; shade(x, u); x.textAlign = "center"; x.fillStyle = "#fff"; const y = H - 330 * u - lift(trip, W, H, u), name = trip.endTitle || trip.title || "My trip"; 
+  if (trip.guess) { // the answer lands big: the name first, and what follows its first comma on a smaller line
+    const [big, ...more] = name.split(", "), small = more.join(", "), pop = 1 + 0.3 * (1 - smooth((sec - 0.9) / 0.35)); x.save(); x.translate(W / 2, y - (small ? 92 * u : 0)); x.scale(pop, pop); fitFont(x, big, 800, 132 * u, W * 0.9); x.fillText(big, 0, 0); x.restore();
+    if (small) { fitFont(x, small, 700, 52 * u, W * 0.88); x.fillText(small, W / 2, y - 8 * u); }
+  } else { fitFont(x, name, 800, 78 * u, W * 0.88); x.fillText(name, W / 2, y); }
   const cw = Math.min(W * 0.3, 300 * u); stats.forEach(([a, b], i) => { const cx = W / 2 + (i - (stats.length - 1) / 2) * cw; fitFont(x, a, 800, 66 * u, cw * 0.92); x.fillStyle = "#fff"; x.fillText(a, cx, y + 92 * u); x.font = `600 ${30 * u}px ${FONT}`; x.fillStyle = "rgba(255,255,255,.82)"; x.fillText(b, cx, y + 132 * u); }); x.restore();
 }
 function photo(x, { trip, st, W, H, u, photos }) {

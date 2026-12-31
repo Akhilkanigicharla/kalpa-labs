@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { arc, km, measure, pointAt, soften, toLngLat } from "../src/trip/geo.js";
 import { NoRoute, createRouter, decode } from "../src/trip/route.js";
-import { makePlan } from "../src/trip/plan.js";
+import { COUNTDOWN, makePlan } from "../src/trip/plan.js";
 import { bucket, createSearch, norm, rank } from "../src/trip/places.js";
 import * as M from "../src/trip/model.js";
 
@@ -46,6 +46,11 @@ test("every moment of the film has a sane camera, and the counter never runs bac
 test("the camera never jumps between two frames", () => {
   const p = makePlan({ stops: [stop("a", [77, 12]), stop("b", [77.6, 12.4]), stop("c", [80, 13])] }, [leg([77, 12], [77.6, 12.4]), leg([77.6, 12.4], [80, 13])]);
   for (let t = 0, a = p.at(0).cam; t < p.total; t += 1 / 30) { const b = p.at(t).cam; assert.ok(Math.acos(Math.min(1, a.v[0] * b.v[0] + a.v[1] * b.v[1] + a.v[2] * b.v[2])) * 6371 < b.span * 0.12); a = b; }
+});
+test("a guessing game keeps its answer for the end", () => {
+  const stops = [stop("a", [77, 12]), stop("b", [78, 12])], legs = [leg([77, 12], [78, 12])], plain = makePlan({ stops }, legs), game = makePlan({ stops, guess: true }, legs);
+  const len = (q, kind) => { const g = q.segs.find((x) => x.kind === kind); return g.t1 - g.t0; }; near(len(game, "recap"), 3.4 + COUNTDOWN, 1e-9); assert.ok(len(game, "move") < len(plain, "move")); assert.ok(len(game, "stay") > len(plain, "stay")); assert.ok(plain.at(plain.total - 0.5).labels.length > 0); assert.equal(game.at(game.total - 0.5).labels.length, 0);
+  assert.equal(M.clean({ guess: true }).guess, true); assert.equal(M.clean({ guess: "yes" }).guess, false);
 });
 test("a typed distance is the one that gets counted", () => { const p = makePlan({ stops: [stop("a", [77, 12]), stop("b", [78, 12])] }, [{ ...leg([77, 12], [78, 12]), km: 250 }]); near(p.at(p.total).km, 250, 1e-6); });
 

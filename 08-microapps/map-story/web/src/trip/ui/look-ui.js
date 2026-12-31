@@ -27,10 +27,10 @@ export function buildLook() {
     }
   }
   for (const k of ["title", "subtitle", "endTitle"]) on($(`w-${k}`), "input", (e) => edit((t) => ({ ...t, [k]: e.target.value }), `w-${k}`));
-  for (const k of ["flags", "intro", "recap", "chimes"]) on($(`c-${k}`), "change", (e) => edit((t) => ({ ...t, [k]: e.target.checked })));
+  for (const k of ["flags", "intro", "recap", "guess", "chimes"]) on($(`c-${k}`), "change", (e) => edit((t) => ({ ...t, [k]: e.target.checked })));
 }
 export function fillLook() {
   const t = trip(); for (const name of Object.keys(GROUPS)) for (const r of document.getElementsByName(`g-${name}`)) r.checked = r.value === t[name];
-  for (const k of ["title", "subtitle", "endTitle"]) { const e = $(`w-${k}`); if (document.activeElement !== e) e.value = t[k]; } for (const k of ["flags", "intro", "recap", "chimes"]) $(`c-${k}`).checked = t[k];
+  for (const k of ["title", "subtitle", "endTitle"]) { const e = $(`w-${k}`); if (document.activeElement !== e) e.value = t[k]; } for (const k of ["flags", "intro", "recap", "guess", "chimes"]) $(`c-${k}`).checked = t[k];
   fillSound();
 }

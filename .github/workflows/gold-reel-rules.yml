@@ -1,0 +1,48 @@
+# A640 (Akhil, 31 Dec 2026): tests the rules of his trading reels on public gold prices. Research only: no server, no orders, no keys.
+name: gold-reel-rules
+on:
+  workflow_dispatch:
+  push:
+    branches: [gold-reel-rules]
+    paths: ["07-trading/research/reels_dec31.py"]
+permissions: { contents: read }
+concurrency: { group: gold-reel-rules, cancel-in-progress: true }
+defaults: { run: { working-directory: 07-trading } }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy==2.5.4 pandas==3.0.6 pyarrow==26.0.0 numba==0.68.1
+      - uses: actions/cache/restore@v4
+        with: { path: /tmp/gold/m1.parquet, key: learn-m1-v1-none, restore-keys: learn-m1-v1- }
+      - run: mkdir -p /tmp/gold && python3 -m learn.prices /tmp/gold/m1.parquet
+      - name: Hourly silver (public dataset) and CBOE's gold volatility index (FRED)
+        run: |
+          python3 - <<'PY'
+          import calendar, concurrent.futures as cf, pathlib, time, urllib.request
+          p = pathlib.Path("/tmp/silver"); p.mkdir(exist_ok=True)
+          def get(j):
+              f = f"OANDA_XAGUSD_Silver_60_{j[0]}-{j[1]:02d}-01_to_{j[0]}-{j[1]:02d}-{calendar.monthrange(*j)[1]:02d}.parquet"
+              for i in range(4):
+                  try:
+                      (p / f).write_bytes(urllib.request.urlopen("https://huggingface.co/datasets/bunqi/OANDA_XAGUSD_Silver/resolve/main/60/" + f, timeout=60).read()); return 1
+                  except Exception as x:
+                      if "404" in str(x): return 0
+                      time.sleep(5 * (i + 1))
+              return 0
+          with cf.ThreadPoolExecutor(6) as e:
+              print("silver months", sum(e.map(get, [(y, m) for y in range(2009, 2027) for m in range(1, 13)])))
+          for i in range(5):
+              try:
+                  pathlib.Path("/tmp/gvz.csv").write_bytes(urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=GVZCLS", timeout=90).read()); break
+              except Exception as x:
+                  print(x); time.sleep(30 * (i + 1))
+          print(open("/tmp/gvz.csv").read()[:60])
+          PY
+      - run: python3 -u research/reels_dec31.py /tmp/gold/m1.parquet /tmp/silver /tmp/gvz.csv /tmp/out
+      - uses: actions/upload-artifact@v4
+        with: { name: gold-reel-rules, path: /tmp/out, retention-days: 30 }

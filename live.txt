@@ -1,0 +1,3 @@
+200 https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
+200 https://kalpalabs.dpdns.org/tab-lifeboat/
+200 https://kalpalabs.dpdns.org/

@@ -90,7 +90,7 @@ test('paste is read as they type and shows in the grid', async () => {
   assert.equal($('#source').value, '', "the example's World Bank credit does not stay under the customer's own numbers");
   assert.deepEqual([$('#unit-prefix').value, $('#unit-suffix').value], ['', ''], 'nor its $ and bn');
   assert.match($('#issues').textContent, /1 empty cell \(1 between two numbers\)/);
-  assert.equal($('#title').value, '2021 to 2023', "nor its title: the years stand in until the customer types one");
+  assert.equal($('#title').value, '2021 - 2023', "nor its title: the years stand in until the customer types one");
   assert.ok(!/world economy|climbs/.test($$('#scenes textarea').map((x) => x.value).join(' ')), 'nor its subtitles');
 });
 

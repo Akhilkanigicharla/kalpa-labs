@@ -19,10 +19,10 @@ function book(order) {
 }
 const down = { async get() { throw new Error("down"); }, async getWithMetadata() { throw new Error("down"); } };
 const order = (more) => ({ brief: { lang: "en", aspect: "9:16", topic: "Rivers" }, state: "queued", at: NOW - HOUR, revisions: 0, ...more });
-const status = async (store, now = NOW) => { const r = await orderStatus(new Request("https://kalpa.test/map-story/api/status" + query), { env, store, ip: visitor(), now }); return { code: r.status, ...await r.json() }; };
-const video = async (store) => (await videoFile(new Request("https://kalpa.test/map-story/api/video" + query), { env, store, ip: visitor() })).status;
-const change = (store) => askChange(new Request("https://kalpa.test/map-story/api/revise", { method: "POST", headers: { "content-type": "application/json" },
-  body: JSON.stringify({ p: PID, k: new URLSearchParams(query).get("k"), change: "Use 1,465 km please" }) }), { env, store, ip: visitor(), now: NOW });
+const status = async (store, now = NOW, salesStore = null) => { const r = await orderStatus(new Request("https://kalpa.test/map-story/api/status" + query), { env, store, ip: visitor(), now, salesStore }); return { code: r.status, ...await r.json() }; };
+const video = async (store, salesStore = null) => (await videoFile(new Request("https://kalpa.test/map-story/api/video" + query), { env, store, ip: visitor(), salesStore })).status;
+const change = (store, salesStore = null) => askChange(new Request("https://kalpa.test/map-story/api/revise", { method: "POST", headers: { "content-type": "application/json" },
+  body: JSON.stringify({ p: PID, k: new URLSearchParams(query).get("k"), change: "Use 1,465 km please" }) }), { env, store, ip: visitor(), now: NOW, salesStore });
 
 test("storage down: the buyer hears 'try again', never 'no order found'", async () => {
   const s = await status(down);
@@ -57,4 +57,20 @@ test("a delivered video stays downloadable while its change is made or could not
   for (const state of ["ready", "revise", "rendering", "needs_help"]) assert.equal(await video(book(order({ state, video_key: "video:x" }))), 200, state);
   assert.equal(await video(book(order({ state: "expired", video_key: "video:x" }))), 404);
   assert.equal(await video(book(order({ state: "rendering" }))), 404, "nothing delivered yet");
+});
+
+test("money that went back closes the order, whatever state the worker left it in", async () => {
+  const sales = { async get(key) { return key === `sale:${PID}` ? JSON.stringify({ state: "refunded" }) : null; } };
+  for (const state of ["queued", "ready", "needs_help"]) {
+    const store = book(order({ state, video_key: "video:x" })), s = await status(store, NOW, sales);
+    assert.deepEqual([s.state, s.video, s.late, s.changes_left], ["refunded", false, false, 0]);
+    assert.equal(await video(store, sales), 404);
+    const c = await change(store, sales);
+    assert.equal(c.status, 409); assert.match((await c.json()).error, /went back to you/);
+  }
+});
+
+test("a change asked before the first video says where the video is, not that the change is used", async () => {
+  const c = await change(book(order({ state: "drafting" })));
+  assert.equal(c.status, 409); assert.doesNotMatch((await c.json()).error, /is used/);
 });

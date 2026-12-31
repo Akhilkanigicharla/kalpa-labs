@@ -9,7 +9,7 @@ import { fetchLive, ourCredit, sheetFromUrl, PRESETS, RX } from './live.js';
 import { parseNumber, fmt } from './fmt.js';
 import { $, $$, h, clear, toast, saveBlob } from './dom.js';
 import { debounce } from './store.js';
-import { withData } from './project.js';
+import { withData, editData } from './project.js';
 
 const SHEET_KEY = 'cs-sheet';
 let busy = null;   // AbortController of the load in flight
@@ -124,7 +124,7 @@ export function mountData(app) {
     m.periods.push(/^\d{4}$/.test(last || '') ? String(Number(last) + 1) : `Period ${m.periods.length + 1}`);
     m.values = m.values.map((r) => [...r, null]);
     if (!m.names.length) { m.names = ['Name 1']; m.values = [m.periods.map(() => null)]; }
-    app.commit({ ...app.p, data: m });
+    app.commit(editData(app.p, m));
     col0 = Math.max(0, m.periods.length - pageSize()); renderGrid(app);
   });
   $('#csv-out').addEventListener('click', () => saveBlob(new Blob([toCsv(app.p.data)], { type: 'text/csv' }), 'chart-story-data.csv'));
@@ -133,7 +133,7 @@ export function mountData(app) {
     if (!m.names.length) return;
     if (m.periods.length > LIMITS.names || m.names.length > LIMITS.periods) return toast('Too many columns to swap. Remove some first.', { kind: 'warn' });
     const t = { names: [...m.periods], periods: [...m.names], values: m.periods.map((_, j) => m.names.map((_, i) => m.values[i][j])), notes: [], valueLabel: m.valueLabel };
-    app.commit({ ...app.p, data: t });
+    app.commit(editData(app.p, t));
     toast('Swapped names and periods.', { action: 'Undo', onAction: app.undo });
   });
 
@@ -209,7 +209,7 @@ function renderIssues(app) {
     box.append(h('div', { class: `issue ${it.level}` },
       h('p', {}, h('strong', {}, it.level === 'error' ? 'Fix this: ' : 'Check: '), it.text),
       it.fixes.length ? h('div', { class: 'row' }, it.fixes.map((f) => h('button', { type: 'button', class: 'btn sm', onclick: () => {
-        app.commit({ ...app.p, data: applyFix(app.p.data, f.id) });
+        app.commit(editData(app.p, applyFix(app.p.data, f.id)));
         toast(`Done: ${f.label}.`, { action: 'Undo', onAction: app.undo });
       } }, f.label))) : null));
   }
@@ -245,7 +245,7 @@ function renderGrid(app) {
 
   const head = h('tr', {}, h('th', { scope: 'col', class: 'nm' }, 'Name'),
     cols.map(([p, j]) => h('th', { scope: 'col' }, h('input', { class: 'cell head', value: p, 'aria-label': `Period ${j + 1} label`, maxlength: 24,
-      onchange: (e) => { const d = cloneModel(app.p.data); d.periods[j] = cleanLabel(e.target.value, 24) || p; app.commit({ ...app.p, data: d }); } }))),
+      onchange: (e) => { const d = cloneModel(app.p.data); d.periods[j] = cleanLabel(e.target.value, 24) || p; app.commit(editData(app.p, d)); } }))),
     h('th', { scope: 'col', class: 'act' }, h('span', { class: 'sr' }, 'Remove')));
   const body = m.names.map((name, i) => h('tr', {},
     h('th', { scope: 'row', class: 'nm' }, h('input', { class: 'cell name', value: name, 'data-name': i, 'aria-label': `Name in row ${i + 1}`, maxlength: LIMITS.label,

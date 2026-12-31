@@ -1,7 +1,7 @@
 """The paid video orders in Blobs: which ones to work on next, and what must be deleted. The worker (worker.py) does the work.
 
 Order states: queued -> drafting -> rendering -> ready -> revise (one free change) -> ... ; needs_help = a person finishes it by
-hand; expired = deleted 30 days after delivery, as the order page and the privacy notice promise."""
+hand; expired = deleted 30 days after delivery, as the order page and the privacy notice promise; refunded = the money went back."""
 from datetime import datetime, timedelta, timezone
 
 UNPAID_HOURS = 48
@@ -49,6 +49,19 @@ def queue(blobs, now=None):
     return [(k, o, e) for _, k, o, e in items]
 
 
+def close(blobs, key, order, etag, state, now):
+    """The order is over ("expired" or "refunded"): its video, brief and script go, the bare record stays."""
+    if order.get("video_key"):
+        blobs.delete(order["video_key"])
+    return blobs.set(key, {"state": state, "at": order.get("at"), "ready_at": order.get("ready_at"), "closed_at": iso(now),
+                           "revisions": order.get("revisions", 0), "item": order.get("item")}, etag)
+
+
+def money_back(blobs, key):
+    """True when the payment was refunded or lost in a dispute (00-hq/site/netlify/functions/_apps/sales.mjs)."""
+    return blobs.sale_state(key.split(":", 1)[1]) in ("refunded", "disputed")
+
+
 def cleanup(blobs, now=None, log=print):
     """Keep only what we need: the promise on the order page and in the privacy line."""
     now = now or datetime.now(timezone.utc)
@@ -64,12 +77,9 @@ def cleanup(blobs, now=None, log=print):
         if not o or o.get("state") not in ("ready", "needs_help"):   # needs_help: its change failed after a delivered video
             continue
         t = stamp(o.get("expires_at"))
-        if t and t <= now:
-            if o.get("video_key"):
-                blobs.delete(o["video_key"])
-            slim = {"state": "expired", "at": o.get("at"), "ready_at": o.get("ready_at"), "expired_at": iso(now),
-                    "revisions": o.get("revisions", 0), "item": o.get("item")}
-            blobs.set(key, slim, etag)
+        over = "expired" if t and t <= now else "refunded" if not t and money_back(blobs, key) else None
+        if over:
+            close(blobs, key, o, etag, over, now)
             gone += 1
     log(f"cleanup: {gone} item(s) removed")
     return gone

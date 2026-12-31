@@ -5,7 +5,7 @@ import Papa from '../web/vendor/papaparse.min.js';
 import { fmt, number, short, groupIndian, parseNumber, niceStep, ticks } from '../web/js/fmt.js';
 import { parseText, fromRows, toCsv, cleanLabel, LIMITS } from '../web/js/data.js';
 import { check, applyFix, fillBetween, carry } from '../web/js/validate.js';
-import { withData, periodTitle, EXAMPLE, defaultProject } from '../web/js/project.js';
+import { withData, editData, periodTitle, EXAMPLE, defaultProject } from '../web/js/project.js';
 import { valuesAt, ranks, raceFrame, lineFrame, columnsFrame, posAt, summary, K } from '../web/js/interp.js';
 
 test('Indian and Western number formats', () => {
@@ -134,14 +134,19 @@ test("new numbers never go out under the example's words; what the customer type
   const start = { ...defaultProject(gdp), title: EXAMPLE.title };
   EXAMPLE.captions.forEach((c, i) => { start.scenes[i].caption = c; });
   const own = withData(start, team);
-  assert.equal(own.title, '2021 to 2023');
+  assert.equal(own.title, '2021 - 2023');
   assert.deepEqual(own.scenes.map((s) => s.caption), ['', '', '']);
   assert.equal(start.scenes[0].caption, EXAMPLE.captions[0], 'undo still has the old words');
-  assert.equal(withData(own, gdp).title, '2000 to 2024', 'the years follow the numbers until a title is typed');
+  assert.equal(withData(own, gdp).title, '2000 - 2024', 'the years follow the numbers until a title is typed');
   assert.equal(withData(start, team, { title: 'Population' }).title, 'Population');
-  assert.equal(withData({ ...own, title: 'Population' }, gdp, { ours: ['Population'] }).title, '2000 to 2024');
+  assert.equal(withData({ ...own, title: 'Population' }, gdp, { ours: ['Population'] }).title, '2000 - 2024');
   const typed = { ...own, title: 'Team points', scenes: own.scenes.map((s) => ({ ...s, caption: 'Asha leads' })) };
   assert.equal(withData(typed, gdp).title, 'Team points');
   assert.equal(withData(typed, gdp).scenes[1].caption, 'Asha leads');
+  const grown = editData(own, { ...own.data, periods: [...own.data.periods, '2024'] });
+  assert.equal(grown.title, '2021 - 2024', 'a period added in the grid moves the years too');
+  assert.equal(withData(grown, gdp).title, '2000 - 2024', 'and the next file still replaces them');
+  assert.equal(editData(typed, gdp).title, 'Team points');
+  assert.equal(withData({ ...own, scenes: [{ ...own.scenes[1], period: 1 }] }, gdp).scenes[0].period, undefined, 'a year chosen in the old numbers');
   assert.equal(periodTitle({ periods: ['2024'] }), '2024'); assert.equal(periodTitle({ periods: [] }), '');
 });

@@ -15,7 +15,7 @@
 // videos 30 days after delivery (privacy notice).
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { checkUnlock, unlockKey, limited, PAGE_LIMIT, SUPPORT } from "../_apps/pay-core.mjs";
-import { PID } from "../_apps/sales.mjs";
+import { PID, isEnded } from "../_apps/sales.mjs";
 
 export const MAX_BODY = 4000;
 export const LANGS = { en: "English", te: "Telugu", hi: "Hindi" };
@@ -61,12 +61,15 @@ export function statusKey(pid, env = process.env) {
 export const statusUrl = (pid, env) => `/map-story/order/?p=${encodeURIComponent(pid)}&k=${statusKey(pid, env)}`;
 
 // Ask the app checkout whether this unlock is real, unrefunded and for the right thing (same checks as /apps/api/unlock).
-export async function unlockOk(unlock, want, { env, store, ip, fetchImpl }) {
-  if (!unlock || typeof unlock !== "object") return false;
+// null when it is; otherwise the answer to send: 402 with `words`, or "try again" when the check itself could not be made,
+// so a paid buyer never hears "no payment found" because the checkout was busy.
+export async function unlockRefusal(unlock, want, words, { env, store, ip, fetchImpl }) {
+  if (!unlock || typeof unlock !== "object") return json(402, { error: words });
   const r = await checkUnlock(new Request("https://local/apps/api/unlock", { method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ unlock }) }), { env, store, ip, fetchImpl });
+  if (r.status === 429 || r.status >= 500) return json(r.status, { error: "We can't check payments just now. Your payment is safe; please try again in a minute." });
   const j = await r.json().catch(() => ({}));
-  return j.ok === true && (Array.isArray(want) ? want.includes(j.item) : j.item === want);
+  return j.ok === true && want.includes(j.item) ? null : json(402, { error: words });
 }
 
 // {v, etag} of a stored record, v null when there is none. A storage fault is written to the log and thrown: a paid buyer must
@@ -75,6 +78,11 @@ async function getJson(store, key) {
   if (!store) throw new Error("no store");
   try { const r = await store.getWithMetadata(key, { type: "json" }); return { v: (r && r.data) || null, etag: r && r.etag }; }
   catch (e) { console.error(JSON.stringify({ at: "map-story", event: "storage_down", kind: key.split(":")[0], error: String(e && e.name) })); throw e; }
+}
+// An order as the buyer may see it: money that went back (a refund, a lost dispute) closes it, whatever the worker wrote.
+async function openOrder(store, pid, salesStore) {
+  const r = await getJson(store, `order:${pid}`);
+  return r.v && await isEnded(pid, salesStore) ? { ...r, v: { ...r.v, state: "refunded" } } : r;
 }
 const storageDown = () => json(503, { error: "We can't open our order book just now. Your payment and your order are safe; please try again in a minute." });
 
@@ -120,19 +128,19 @@ export async function claimBrief(req, { env = process.env, store, ip, fetchImpl 
   if (b === BIG) return tooBig();
   if (!b || !BRIEF_ID.test(String(b.brief || ""))) return json(400, { error: "Your brief was not found on this phone. Please fill it again." });
   if (!store || !statusKey("x", env)) return json(503, { error: `Orders are not open yet. Please write to ${SUPPORT}.` });
-  if (!(await unlockOk(b.unlock, "mapstory-video", { env, store: salesStore, ip, fetchImpl }))) return json(402, { error: "We could not find a paid video order on this phone. Use 'Paid already?' with your payment ID." });
+  const no = await unlockRefusal(b.unlock, ["mapstory-video"], "We could not find a paid video order on this phone. Use 'Paid already?' with your payment ID.", { env, store: salesStore, ip, fetchImpl });
+  if (no) return no;
   const pid = b.unlock.pid;
   let have, br;
   try { have = (await getJson(store, `order:${pid}`)).v; br = have ? null : (await getJson(store, `brief:${b.brief}`)).v; } catch { return storageDown(); }
-  if (have) {
-    if (have.brief_id !== b.brief) return json(409, { error: "This payment already has a video brief. For a second video, please order again." });
-    return json(200, { ok: true, status: statusUrl(pid, env) });
-  }
+  const answer = (o) => (o.brief_id === b.brief ? json(200, { ok: true, status: statusUrl(pid, env) })
+    : json(409, { error: "This payment already has a video brief. For a second video, please order again.", status: statusUrl(pid, env) }));
+  if (have) return answer(have);
   if (!br || br.state !== "unpaid") return json(404, { error: "That brief has expired or was already used. Please fill it again." });
   const order = { brief_id: b.brief, brief: br.brief, state: "queued", at: now, revisions: 0, item: b.unlock.item };
   try {
     const r = await store.setJSON(`order:${pid}`, order, { onlyIfNew: true });
-    if (r && r.modified === false) return json(409, { error: "This payment already has a video brief." });
+    if (r && r.modified === false) return answer((await getJson(store, `order:${pid}`)).v || {}); // two tabs at once: the other one was first
     await store.setJSON(`brief:${b.brief}`, { ...br, state: "paid", pid });
   } catch { return json(503, { error: "We could not save your order just now. Please try again in a minute; your payment is safe." }); }
   return json(200, { ok: true, status: statusUrl(pid, env) });
@@ -144,7 +152,8 @@ export async function linkAgain(req, { env = process.env, store, ip, fetchImpl =
   if (limited(ip, now, "ms-link", 20)) return json(429, { error: "Too many tries. Please wait a minute." });
   const b = await readJson(req);
   if (b === BIG) return tooBig();
-  if (!b || !(await unlockOk(b.unlock, "mapstory-video", { env, store: salesStore, ip, fetchImpl }))) return json(402, { error: "That payment could not be checked." });
+  const no = await unlockRefusal(b && b.unlock, ["mapstory-video"], "We could not find a paid video order for that payment.", { env, store: salesStore, ip, fetchImpl });
+  if (no) return no;
   let have;
   try { have = (await getJson(store, `order:${b.unlock.pid}`)).v; } catch { return storageDown(); }
   return have ? json(200, { ok: true, status: statusUrl(b.unlock.pid, env) }) : json(200, { ok: true, status: null });
@@ -164,7 +173,7 @@ const WORDS = {
   ready: "Your video is ready.",
   revise: "Making your change.",
   needs_help: `Something went wrong on our side. We will finish it by hand or refund you; you can also write to ${SUPPORT}.`,
-  refunded: "This order was refunded.",
+  refunded: "The money for this order went back to you, so the order is closed.",
   expired: "This video was deleted 30 days after delivery, as promised. Write to us if you need it again.",
 };
 
@@ -177,12 +186,12 @@ const isLate = (o, now) => ["queued", "drafting", "rendering"].includes(o.state)
 const lines = (list, most, chars) => (Array.isArray(list) ? list.slice(0, most).map((s) => clean(s, chars)) : []);
 
 // GET /map-story/api/status
-export async function orderStatus(req, { env = process.env, store, ip, now = Date.now() } = {}) {
+export async function orderStatus(req, { env = process.env, store, ip, now = Date.now(), salesStore = null } = {}) {
   if (limited(ip, now, "ms-status", PAGE_LIMIT)) return json(429, { error: "Too many checks. Please wait a minute." });
   const pid = authed(new URL(req.url), env);
   if (!pid) return json(404, { error: "That order link is not complete. Use 'Paid already?' with your payment ID." });
   let o;
-  try { o = (await getJson(store, `order:${pid}`)).v; } catch { return storageDown(); }
+  try { o = (await openOrder(store, pid, salesStore)).v; } catch { return storageDown(); }
   if (!o) return json(404, { error: "No order found for this link." });
   const brief = o.brief || {}; // an expired order keeps no brief
   const late = isLate(o, now);
@@ -196,12 +205,12 @@ export async function orderStatus(req, { env = process.env, store, ip, now = Dat
 }
 
 // GET /map-story/api/video
-export async function videoFile(req, { env = process.env, store, ip, now = Date.now() } = {}) {
+export async function videoFile(req, { env = process.env, store, ip, now = Date.now(), salesStore = null } = {}) {
   if (limited(ip, now, "ms-video", 30)) return new Response("Too many downloads. Please wait a minute.", { status: 429 });
   const pid = authed(new URL(req.url), env);
   if (!pid || !store) return new Response("Not found", { status: 404 });
   let o;
-  try { o = (await getJson(store, `order:${pid}`)).v; } catch { return new Response("Please try again in a minute", { status: 503 }); }
+  try { o = (await openOrder(store, pid, salesStore)).v; } catch { return new Response("Please try again in a minute", { status: 503 }); }
   if (!o || !canDownload(o)) return new Response("Not ready yet", { status: 404 });
   let blob = null;
   try { blob = await store.get(o.video_key, { type: "stream" }); } catch { blob = null; }
@@ -211,7 +220,7 @@ export async function videoFile(req, { env = process.env, store, ip, now = Date.
 }
 
 // POST /map-story/api/revise
-export async function askChange(req, { env = process.env, store, ip, now = Date.now() } = {}) {
+export async function askChange(req, { env = process.env, store, ip, now = Date.now(), salesStore = null } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, now, "ms-revise", 10)) return json(429, { error: "Too many tries. Please wait a minute." });
   const b = await readJson(req);
@@ -224,11 +233,12 @@ export async function askChange(req, { env = process.env, store, ip, now = Date.
   const change = clean(b.change, 600);
   if (change.length < 5) return json(400, { error: "Please say what to change." });
   let o, etag;
-  try { ({ v: o, etag } = await getJson(store, `order:${pid}`)); } catch { return storageDown(); }
+  try { ({ v: o, etag } = await openOrder(store, pid, salesStore)); } catch { return storageDown(); }
   if (!o) return json(404, { error: "No order found for this link." });
-  if (o.state !== "ready" || (o.revisions || 0) >= 1) return json(409, { error: `Your free change is used. For more changes, write to ${SUPPORT}.` });
+  if ((o.revisions || 0) >= 1) return json(409, { error: `Your free change is used. For more changes, write to ${SUPPORT}.` });
+  if (o.state !== "ready") return json(409, { error: WORDS[o.state] || WORDS.queued });
   try { // only if nobody else changed the order since we read it: two phones can't both use the one free change
-    const r = await store.setJSON(`order:${pid}`, { ...o, state: "revise", change, revisions: (o.revisions || 0) + 1, change_at: now }, etag ? { onlyIfMatch: etag } : {});
+    const r = await store.setJSON(`order:${pid}`, { ...o, state: "revise", change, attempts: 0, revisions: (o.revisions || 0) + 1, change_at: now }, etag ? { onlyIfMatch: etag } : {});
     if (r && r.modified === false) return json(409, { error: "This order was changed just now on another phone. Please reload the page." });
   } catch { return json(503, { error: "We could not save that just now. Please try again." }); }
   return json(200, { ok: true });
@@ -250,9 +260,8 @@ export async function skillFile(req, { env = process.env, store, ip, fetchImpl =
   const which = b && Object.hasOwn(b, "skill") ? b.skill : "map";
   const sk = typeof which === "string" && Object.hasOwn(SKILLS, which) ? SKILLS[which] : null;
   if (!sk) return json(400, { error: "Choose which skill to download." });
-  if (!b || !(await unlockOk(b.unlock, sk.unlocks, { env, store: salesStore, ip, fetchImpl }))) {
-    return json(402, { error: `We could not find a paid ${sk.name} skill on this phone. Use 'Paid already?' with your payment ID.` });
-  }
+  const no = await unlockRefusal(b && b.unlock, sk.unlocks, `We could not find a paid ${sk.name} skill on this phone. Use 'Paid already?' with your payment ID.`, { env, store: salesStore, ip, fetchImpl });
+  if (no) return no;
   let zip = null, meta = null;
   try { const r = store && await store.getWithMetadata(sk.key, { type: "arrayBuffer" }); zip = r && r.data; meta = r && r.metadata; } catch { zip = null; }
   if (!zip) return json(503, { error: `The download is being prepared. Please try again in an hour or write to ${SUPPORT}.` });

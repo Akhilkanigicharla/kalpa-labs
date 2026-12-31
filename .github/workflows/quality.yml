@@ -234,6 +234,8 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/notes/ /kits/notes/tg-tet-paper-1/ /kits/notes/tg-tet-paper-2/ /kits/notes/tg-tet-paper-2-social/   # free TG TET notes, 19 Dec 2026
       - run: python 00-hq/site/tests/test_tap_sweep.py /map-story/ /map-story/order/ /map-story/download/   # b8 Map Story sales + after-payment pages
+      - run: python 00-hq/site/tests/test_mapstory_order.py   # b8 Map Story: a paid order walked on a phone, Razorpay and storage faked
+      - run: python 08-microapps/chart-story/test/test_app_browser.py   # b8 Chart Story in Chromium: paste, titles, undo, free export, Pro
       - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/tg-tet-2027/ /kits/tg-tet-2027/te/ /guides/restore-closed-chrome-tabs/   # SEO pages, 23 Dec 2026
       - run: python 00-hq/site/tests/test_seo.py

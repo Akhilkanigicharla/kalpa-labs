@@ -38,7 +38,7 @@ GOOD = {"title": "The Godavari", "scenes": [
 
 class FakeBlobs:
     def __init__(self, items=None):
-        self.d, self.n, self.files, self.calls = {}, 0, {}, []
+        self.d, self.n, self.files, self.calls, self.sales = {}, 0, {}, [], {}
         for k, v in (items or {}).items():
             self._put(k, v)
 
@@ -67,6 +67,9 @@ class FakeBlobs:
     def meta(self, key):
         f = self.files.get(key)
         return {"name": f[1], "sha256": __import__("hashlib").sha256(f[0]).hexdigest()} if f else None
+
+    def sale_state(self, pid):
+        return self.sales.get(pid)
 
     def delete(self, key):
         self.calls.append(("del", key))

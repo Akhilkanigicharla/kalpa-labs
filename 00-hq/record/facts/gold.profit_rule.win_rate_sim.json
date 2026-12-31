@@ -1,0 +1,19 @@
+{
+ "key": "gold.profit_rule.win_rate_sim",
+ "kind": "simulated",
+ "unit": "% real wins (63.0% counting wins of about $0.90)",
+ "period": "2018-2026 re-run with corrected fills",
+ "history": [
+  {
+   "value": "20.5",
+   "unit": "% real wins (63.0% counting wins of about $0.90)",
+   "period": "2018-2026 re-run with corrected fills",
+   "as_of": "2026-12-31",
+   "source": "gold audit 31 Dec 2026",
+   "checked_by": "the coordinator session (recounted the 44 trades)",
+   "note": "the 62% given on 24 Dec counted trades closed about $0.90 ahead; do not use it",
+   "status": "current"
+  }
+ ],
+ "label": "Gold profit rule (stop to entry at half the risk), simulated win rate"
+}

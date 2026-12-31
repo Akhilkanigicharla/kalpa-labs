@@ -179,15 +179,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      HOST: ${{ inputs.host || vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
-      OLD: ${{ vars.N8N_ORACLE_HOST }}
-      GOLD: ${{ vars.ORACLE_HOST }}
       U: ${{ vars.ORACLE_USER || 'ubuntu' }}
       ACTION: ${{ inputs.action || 'install' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Never the gold-bot server
+      - name: Never the gold-bot server (31 Dec 2026, the addresses are masked from here on in this public log)
+        env:
+          H: ${{ inputs.host || vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
+          O: ${{ vars.N8N_ORACLE_HOST }}
+          G: ${{ vars.ORACLE_HOST }}
         run: |
+          for v in "$H" "$O" "$G"; do [ -n "$v" ] && echo "::add-mask::$v"; done
+          { echo "HOST=$H"; echo "OLD=$O"; echo "GOLD=$G"; } >> "$GITHUB_ENV"
+          HOST="$H"; GOLD="$G"
           [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
           [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server (ORACLE_HOST); refusing"; exit 1; }
           [[ "$ACTION" =~ ^(install|local-model|status|restart|stop|eval)$ ]] || { echo "::error::unknown action $ACTION"; exit 1; }

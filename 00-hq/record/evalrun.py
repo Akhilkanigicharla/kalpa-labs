@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 
 import pick
@@ -21,12 +22,20 @@ CALLS = {"ok": 0, "failed": 0}
 
 
 def post(key, url, model, messages):
-    body = {"model": model, "messages": messages, "temperature": 0, "max_tokens": 300}
+    body = {"model": model, "messages": messages, "temperature": 0, "max_tokens": 800}
     if "z.ai" in url:
-        body["thinking"] = {"type": "disabled"}
-    req = urllib.request.Request(url, json.dumps(body).encode(), {"Authorization": f"Bearer {os.environ[key]}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)["choices"][0]["message"]["content"] or ""
+        body["thinking"] = {"type": "disabled"}  # with thinking on it spends the answer on it
+    if "generativelanguage" in url:
+        body["reasoning_effort"] = "low"  # Gemini thinks inside max_tokens; a 300 limit left the pick empty
+    hdr = {"Authorization": f"Bearer {os.environ[key]}", "Content-Type": "application/json", "User-Agent": "kalpa-record-eval"}  # Groq refuses urllib's own name (403)
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), hdr), timeout=60) as r:
+                return json.load(r)["choices"][0]["message"]["content"] or ""
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 2:
+                raise
+            time.sleep(20)  # a free per-minute limit: wait once
 
 
 def call(messages, not_family=None):
@@ -43,8 +52,13 @@ def call(messages, not_family=None):
     return None, None
 
 
+LAST = {}
+
+
 def ask(messages):
-    return call(messages)
+    text, fam = call(messages)
+    LAST["pick"] = (text or "")[:160].replace("\n", " ")
+    return text, fam
 
 
 def check(messages, picker):
@@ -68,8 +82,8 @@ def main(which):
                 missed += none
                 wrong += (not ok and not none)
             right += ok
-            print(f"[{'RIGHT' if ok else 'MISSED' if none else 'WRONG'}] {item['q']}\n  -> {ans[:400]}\n  ({how})", flush=True)
-            time.sleep(2)
+            print(f"[{'RIGHT' if ok else 'MISSED' if none else 'WRONG'}] {item['q']}\n  -> {ans[:400]}\n  ({how}; picker said: {LAST.get('pick')})", flush=True)
+            time.sleep(6)  # stay under the free per-minute limits
         print(f"SUMMARY {s}: right {right} of {len(qs[s])}, wrong {wrong}, missed {missed}; model calls {CALLS}")
 
 

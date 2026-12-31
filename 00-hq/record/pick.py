@@ -57,7 +57,7 @@ def items(idx):
         eid = f"e{i}"
         by[eid] = ("entry", e)
         kind = "" if not e.get("cause") else (" | purpose of a change" if e["cause"].startswith("From the PR's own text") else " | cause of a problem")
-        lines.append(f"{eid} | {e.get('when', e['at'])[:10]} | {A.writer_name(e)} | {e['changed'][:100]}{kind}")
+        lines.append(f"{eid} | {e.get('when', e['at'])[:10]} | {A.writer_name(e)} | {e['changed'][:80]}{kind}")
     return lines, by
 
 

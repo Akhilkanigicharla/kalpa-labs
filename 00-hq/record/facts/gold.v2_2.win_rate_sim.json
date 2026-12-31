@@ -1,8 +1,8 @@
 {
  "key": "gold.v2_2.win_rate_sim",
  "kind": "simulated",
- "unit": "% of trades won",
- "period": "2018-2026 walk-forward, v1.8 entries with v2.2 exits",
+ "unit": "% real wins (43.6% counting trades closed cents past entry)",
+ "period": "2018-2026 re-run with corrected fills",
  "history": [
   {
    "value": "39.4",
@@ -12,6 +12,17 @@
    "source": "07-trading/research/validation/entry-brain-2026-12-24.md (GitHub run 51590582211)",
    "checked_by": null,
    "note": "simulated, not demo results",
+   "status": "replaced",
+   "replaced_by": "2026-12-31"
+  },
+  {
+   "value": "35.8",
+   "unit": "% real wins (43.6% counting trades closed cents past entry)",
+   "period": "2018-2026 re-run with corrected fills",
+   "as_of": "2026-12-31",
+   "source": "gold audit 31 Dec 2026 (re-run with corrected fills)",
+   "checked_by": "the coordinator session (recounted the 44 trades)",
+   "note": "the old 39.4% (and 40%) counted a trade closed a few cents past entry as a win; do not use it",
    "status": "current"
   }
  ],

@@ -1,0 +1,19 @@
+{
+ "key": "gold.demo.win_rate_real",
+ "kind": "real",
+ "unit": "% of trades won (12 of 44)",
+ "period": "real demo, 30 Nov-31 Dec 2026",
+ "history": [
+  {
+   "value": "27",
+   "unit": "% of trades won (12 of 44)",
+   "period": "real demo, 30 Nov-31 Dec 2026",
+   "as_of": "2026-12-31",
+   "source": "gold audit 31 Dec 2026 (broker deal lines and the bot's log; the trade list stays private)",
+   "checked_by": "the coordinator session (recounted the 44 trades)",
+   "note": "about 1 trade in 4 wins; leaving out four tiny quick wins it is 8 of 40 (20%)",
+   "status": "current"
+  }
+ ],
+ "label": "Gold bot, real demo win rate"
+}

@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-OW-first-exec-chief-of-staff · Legal check of OW-first-exec-chief-of-staff (hq): Chief of staff (Executive and PMO): One 
+_2026-12-31T13:22:59Z · `00-hq/knowledge/L-OW-first-exec-chief-of-staff.md`_
+- 1. P0 · L24 · "Payment keys and the Terms, Refund, and Shipping pages are not live" · Rule: 6 Razorpay pages must be live and consistent · Fix: Deploy the required legal pages before launching paid items.
+- 2. P1 · L4 · MISSING: Refund conditions for paid skills/videos · Rule: Refund conditions and timeline must be clear · Fix: Define and link refund terms for these items.
+- 3. P1 · L5 · MISSING: Delivery method for paid skills/videos · Rule: How and when the digital item arrives must be stated · Fix: Define and link delivery terms for these items.
+- Lawyer read: NEEDS LAWYER - The draft tracks the status of legal contracts (Terms, Refund, and Shipping pages).
+
 ### L-OW-first-mkt-email · Legal check of OW-first-mkt-email (b8): Email and lifecycle marketer (Marketing): The thre
 _2026-12-31T10:02:23Z · `00-hq/knowledge/L-OW-first-mkt-email.md`_
 - 1. P0 · L1 · MISSING: legal name, city, and email in the footer. · Rule: Website footer only (never posts): legal name, city, email. · Fix: Add "Kalpa Labs, Hyderabad, [email]" to the footer of each email.
@@ -150,7 +157,3 @@ _2026-12-26T06:53:55Z · `00-hq/knowledge/L-R-b8-seo-20261224.md`_
 - 2. P0 · L1 · "Phone: [UNVERIFIED]" · Rule: No phone anywhere · Fix: Remove phone line.
 - 3. P0 · L1 · "Email: [UNVERIFIED]" · Rule: Website footer must have email · Fix: Provide actual email address.
 - Lawyer read: NEEDS LAWYER - Grievance officer and identity details are required for compliance.
-
-### L-R-b1-post-20261225 · Legal check of R-b1-post-20261225 (b1): One social post draft for BotBhai (gyms, salons or
-_2026-12-26T06:24:39Z · `00-hq/knowledge/L-R-b1-post-20261225.md`_
-- 1. P0 · L7 · "Free 14-day pilot opens soon" · Rule: Urgency claims must be true and dated. · Fix: Add a specific date (e.g., "opens 1 Jan 2027") or remove "opens soon" if no date is set.

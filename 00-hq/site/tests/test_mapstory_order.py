@@ -56,6 +56,7 @@ class Buyer:
 
     def pay(self, say="pay"):
         p = self.page
+        p.wait_for_url("**/apps/pay/**")
         p.evaluate("s => { window.say = s }", say)
         if not p.is_checked("#age"):
             p.check("#age")

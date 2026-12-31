@@ -33,6 +33,23 @@ def concentration(t: pd.DataFrame) -> dict:
                 held_under_1_day=[int((days < 1).sum()), round(float(u[days < 1].sum()))], median_hours=round(float(np.median(days) * 24), 1) if len(t) else 0.0)
 
 
+def parts(t, res, a, s, o, h, l, risk, lot, spread, slip) -> tuple[dict, np.ndarray]:
+    """Where the re-walk leaves the list, and a fair figure. manage2 closes a trade that reaches its own exit minute at
+    that minute's OPEN, so a target hit inside that minute is paid too little. fair = the walk, except that an own exit
+    keeps the list's exit price when that price lies inside the exit minute's range (slippage still taken off).
+    -> ({group: [trades, walk - list $, fair - list $]}, fair R per trade)."""
+    rw = np.array([z[0] for z in res]); xb = np.array([z[1] for z in res], dtype=np.int64); kind = np.array([z[3] for z in res])
+    rl = t.r.values; sp = np.where(s > 0, 0.0, spread); d = o[a] - (t.entry.values - spread + sp)
+    ex = t.entry.values + s * rl * risk                                   # the list's own exit price
+    inside = (ex >= l[xb] - d + sp - 0.02) & (ex <= h[xb] - d + sp + 0.02)
+    keep = (kind == 0) & inside & (rl > rw); fair = rw.copy(); fair[keep] = rl[keep] - slip[xb[keep]] / risk[keep]
+    usd = lambda r: r * risk * lot * 100.0; ls = rl <= -0.9; ws = kind == 1
+    g = {"stopped in both": ls & ws, "stopped in the walk only": ws & ~ls, "stopped in the list only": ls & ~ws, "own exit in both": ~ls & ~ws}
+    out = {n: [int(k.sum()), round(float((usd(rw) - usd(rl))[k].sum())), round(float((usd(fair) - usd(rl))[k].sum()))] for n, k in g.items()}
+    out["own exits kept at the list's price"] = [int(keep.sum()), round(float((usd(fair) - usd(rw))[keep].sum()))]
+    return out, fair
+
+
 def main(path: str) -> int:
     import exit_brain as EB, exits_v23 as X, live_gates as L, no_loss_close as NLC
     m = L.load(path); o, h, l = m.open.values, m.high.values, m.low.values; idx = m.index
@@ -53,6 +70,12 @@ def main(path: str) -> int:
             far = np.abs(r - t.r.values) > 0.25
             print("WALK differs from the list by more than 0.25R on", int(far.sum()), "of", len(t), "trades | list $", round(float(t.usd.sum())), "| walked $", round(float(usd.sum())),
                   "| by setup:", {n: [int(far[(t.name == n).values].sum()), round(float((usd - t.usd.values)[(t.name == n).values].sum()))] for n in sorted(t.name.unique())}, flush=True)
+            pr, fair = parts(t, res, a, s, o, h, l, risk, lot, X.SPREAD, slip); fusd = fair * risk * lot * 100.0
+            print("WALKPARTS [trades, walk - list $, fair - list $] |", pr, "| fair total $", round(float(fusd.sum())), flush=True)
+            print("WALKPARTS stopped in the walk only, by setup:", {n: int(((np.array([z[3] for z in res]) == 1) & (t.r.values > -0.9) & (t.name == n).values).sum()) for n in sorted(t.name.unique())}, flush=True)
+            for span, lo, hi in SPANS + (("2016-2026", "2016", "2027"),):
+                k = ((t.t_in >= lo) & (t.t_in < hi)).values
+                print("WINS list's own exits, fair re-walk |", span, "|", split(fusd[k], fair[k], lot[k]), flush=True)
         for span, lo, hi in SPANS:
             k = ((t.t_in >= lo) & (t.t_in < hi)).values
             print("WINS", label, "|", span, "|", split(usd[k], r[k], lot[k]), flush=True)

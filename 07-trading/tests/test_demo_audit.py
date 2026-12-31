@@ -118,3 +118,15 @@ def test_day_gaps_runs_through_each_days_fills():
     assert list(ys) == [4.0, 11.0, 20.0] and len(xs) == 3
     at = lambda t: float(np.interp(pd.DatetimeIndex([t]).as_unit("ns").asi8.astype(float), xs, ys)[0])
     assert at("2026-12-14 12:00") == 11.0 and 11.0 < at("2026-12-15 12:00") < 20.0 and at("2026-12-30 00:00") == 20.0
+
+
+def test_parts_keeps_a_target_hit_inside_the_exit_minute():
+    # one buy: entry 100, stop 90, the list says +2R (target 120 hit inside minute 3); the walk closed it at that minute's open 112
+    t = pd.DataFrame(dict(entry=[100.0], r=[2.0]))
+    o = np.array([99.8, 105.0, 110.0, 112.0]); h = np.array([101.0, 106.0, 111.0, 121.0]); l = np.array([99.5, 104.0, 109.0, 111.5])
+    res = [(1.2, 3, 2.1, 0, 0.0)]; slip = np.zeros(4)
+    pr, fair = M.parts(t, res, np.array([0]), np.array([1]), o, h, l, np.array([10.0]), np.array([0.01]), 0.20, slip)
+    assert fair[0] == 2.0 and pr["own exit in both"] == [1, -8, 0] and pr["own exits kept at the list's price"] == [1, 8]
+    res = [(-1.0, 2, 0.5, 1, 0.0)]                                     # the walk met the stop first: stays as walked
+    pr, fair = M.parts(t, res, np.array([0]), np.array([1]), o, h, l, np.array([10.0]), np.array([0.01]), 0.20, slip)
+    assert fair[0] == -1.0 and pr["stopped in the walk only"] == [1, -30, -30]

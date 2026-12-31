@@ -1,18 +1,12 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemma-4-31b-it": 24,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 15,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 25
+  "GEMINI_API_KEY|gemma-4-31b-it": 28,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 2,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 2
  },
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "google_date": "2026-12-30",
  "spent": [],
  "spent_models": {},
- "tokens": {
-  "GROQ_API_KEY|qwen/qwen3.8-27b": [
-   5707,
-   281,
-   0
-  ]
- }
+ "tokens": {}
 }

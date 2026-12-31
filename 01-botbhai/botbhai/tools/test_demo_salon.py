@@ -59,7 +59,7 @@ with sync_playwright() as p:
     assert "Booking confirm aipoyindi" in pg.inner_text("#msgs")
     # typed code stays text; an upset line reaches a person
     say(pg, "<img src=x onerror=alert(1)> worst service, cheated me")
-    assert pg.locator("#msgs img").count() == 0 and "really sorry" in pg.inner_text("#msgs")
+    assert pg.locator("#msgs img").count() == 0 and "nijanga sorry" in pg.inner_text("#msgs")  # the chat is in Tenglish by now, so is the apology
     pg.click("#tab-owner"); assert "Handed to a person" in pg.inner_text("#needs") and "sounds upset" in pg.inner_text("#alerts")
     pg.screenshot(path=str(shots / "4-needs-a-person.png"), full_page=True)
     # keyboard only: the skip link, the box, Enter sends

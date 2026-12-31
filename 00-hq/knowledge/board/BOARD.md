@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-29T07:21 | marketing | blocked | M-b4-tab-lifeboat-2026w52 | hq | legal still found P0/P1 after a rewrite; needs a human |
 | 2026-12-29T08:52 | marketing | request | M-tips-b8-2026w52-pack-r3-retry | legal | legal review again: the first review failed its own checks |
 | 2026-12-29T08:52 | marketing | handoff | M-hq-book1-part107-launch-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-29T09:22 | marketing | handoff | M-hq-site-2026w53-competitor | Pratidwandi | Janata -> Pratidwandi |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-31T08:53 | marketing | handoff | M-b8-map-story-2026w53-hooks | Ankush | Scout -> Ankush |
 | 2026-12-31T10:04 | marketing | handoff | M-hq-site-2026w53-copy-r2 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-31T11:27 | marketing | handoff | M-b8-map-story-2026w53-copy | Kavi | Ankush -> Kavi |
+| 2026-12-31T12:37 | autopilot | blocked | 20270101-tg-study | marketing | legal review blocked: 1. P0 · L25 · "ఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్" · Rule: Check "free" claims against COMPANY FACTS and prohibited offers · Fix: <one line of replacement text> |

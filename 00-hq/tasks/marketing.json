@@ -10674,8 +10674,13 @@
    "00-hq/marketing/skills/human-content.md"
   ],
   "lint_fix": true,
-  "updated": "2026-12-31T11:33:42Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T13:53:10Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "POST 1 | channels: telegram\nYou do not need a complex app for every small task.\n1. Pick one small task you want to finish today.\n2. Open Kalpa Labs to find a focused AI tool for that job.\n3. Try Map Story, Chart Story, or Tab Lifeboat from anywhere in the world.\nhttps://kalpalabs.dpdns.org/\n\nPOST 2 | channels: telegram\nStudy trackers do not have to be expensive or complicated.\n1. List the exam topics you need to cover this week.\n2. Open the free exam study trackers on Kalpa Labs.\n3. Track your daily progress from anywhere in the world.\nhttps://kalpalabs.dpdns.org/\n\nPOST 3 | channels: telegram\nThree ways to organize your browser tabs more efficiently.\n1. Close any tab you have not used this week.\n2. Group your remaining tabs by the task you are doing.\n3. Use Tab Lifeboat on Kalpa Labs to keep your tabs organized.\nhttps://kalpalabs.dpdns.org/",
+   "gemini-4-hydrogen"
+  ]
  },
  {
   "id": "M-hq-book1-part107-launch-carousel-r2",
@@ -10701,6 +10706,13 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
+  ],
+  "updated": "2026-12-31T13:53:55Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "SLIDE 1: Stop guessing on airspace and Remote ID rules. | ALT: Text on a plain background about drone airspace rules.\nSLIDE 2: 1. Use the FAA Part 107 Remote Pilot Study Guide 2027 to clear complex rules. | ALT: Text explaining the study guide's purpose.\nSLIDE 3: 2. Review airspace sections and weather reports to understand flight paths. | ALT: Text about airspace and weather reports.\nSLIDE 4: 3. Study METARs and worked calculations for better exam preparation. | ALT: Text mentioning METARs and calculations.\nSLIDE 5: 4. Test your knowledge with a full 60-question practice exam. | ALT: Text about the practice exam.\nSLIDE 6: Meet the FAA Part 107 Remote Pilot Study Guide 2027 at LINK_HERE. | ALT: Call to action with a link placeholder.\n\nCAPTION: Check out the FAA Part 107 Remote Pilot Study Guide 2027.",
+   "gemma-4-31b-it"
   ]
  },
  {

@@ -8177,6 +8177,54 @@
    "rice": 0.0,
    "id": "IDEA0510",
    "at": "2026-12-31T17:26:37Z"
+  },
+  {
+   "title": "Launch 'GEO-Ready' Exam Kit Add-on",
+   "kind": "kit",
+   "why": "The AI search (GEO) specialist has 0 tasks, indicating a gap in optimizing content for AI answers. Since Kalpa sells exam kits, creating a specific 'AI-Optimized' version or add-on that ensures the kit's content is structured for GEO (Generative Engine Optimization) addresses this zero-activity area and differentiates the product in a new channel.",
+   "by": "mkt-gate",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0511",
+   "at": "2026-12-31T19:10:45Z"
+  },
+  {
+   "title": "Automate Community Engagement via BotBhai",
+   "kind": "service",
+   "why": "The Community manager has the lowest rating (2.5 stars) with only 4 out of 28 tasks rated good, suggesting manual management is failing or inefficient. Kalpa already builds BotBhai chatbots; deploying a bot for community support (Discord/Telegram) would improve reliability and reduce the burden on the low-performing human role, turning a weakness into a product demo.",
+   "by": "mkt-gate",
+   "reach": 10000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0512",
+   "at": "2026-12-31T19:10:45Z"
+  },
+  {
+   "title": "Campaign Blueprint API",
+   "kind": "api",
+   "why": "The Campaign Strategist role shows a high success rate (31 good out of 34 tasks, 4.0★). Packaging these proven campaign templates (ads, email flows, social sequences) into an API lets developers and marketers instantly launch high‑performing campaigns, positioning Kalpa as a professional, revenue‑generating service.",
+   "by": "mkt-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0513",
+   "at": "2026-12-31T19:57:53Z"
   }
  ]
 }

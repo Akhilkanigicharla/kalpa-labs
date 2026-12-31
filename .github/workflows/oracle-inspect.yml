@@ -29,10 +29,16 @@ jobs:
           [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
-          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed"
-          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; F="$M/MQL5/Files"
-          echo "== A597 now UTC"; date -u
-          echo "== A597 EA trade and start lines since 24 Dec (server time)"; sudo -n awk '/2026\.12\.24 /{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -aE "EA BOOT|INITIALIZATION COMPLETE|FATAL|INIT_FAILED|Configuration validated|market lot=|limit lot=|closed pnl=|profit lock|NO_LOSS_CLOSE|final brain:|filled|trades a day|MIN_TRADES|skipped: .* mix trades today" | sed -E "s/account=[0-9]+/account=(hidden)/g" | cut -c1-260
-          echo "== A597 terminal deals and loads 24-31 Dec"; for K in 20261224 20261225 20261226 20261228 20261229 20261230 20261231; do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K.log" 2>/dev/null | tr -d "\r" | grep -aE "deal #|order #|failed |set file|expert .* (loaded|removed)|initializing of" | sed -E "s/'[0-9]{5,}'/'(acct)'/g" | sed "s/^/$K /" | cut -c1-230; done
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
+          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; F="$M/MQL5/Files"; L="$F/EA_XAUUSD_log.txt"
+          mask() { sed -E "s/'[0-9]{5,}'/'(acct)'/g; s/account=[0-9]{5,}/account=(hidden)/g; s/login=[0-9]+/login=(hidden)/g"; }
+          echo "== A598 now UTC"; date -u
+          echo "== A598 PART1 EA lines since 31 Dec 12:00 server (10:00 UTC), no heartbeats"; sudo -n awk '/2026\.12\.31 1[2-9]:|2026\.12\.31 2[0-3]:/{f=1} f' "$L" | grep -avE "Heartbeat OK" | mask | cut -c1-400
+          echo "== A598 PART1 terminal journal 31 Dec: deals, orders, modifies"; sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/20261231.log" 2>/dev/null | tr -d "\r" | grep -aE "deal #|order #|modify|failed|stop loss|take profit|sl |position" | mask | cut -c1-260
+          echo "== A598 PART2 EA decision lines since 11 Dec 00:00 server (MIX, ML, brain, desk, news, session, entries, exits)"; sudo -n awk '/2026\.12\.11 /{f=1} f' "$L" | grep -aE "\[MIX|\[NEWS|\[SESSION|\[ML|\[BRAIN|\[DESK|\[FORECAST|\[ENTRY|\[TRADE|\[GUARD|closed pnl|market lot|limit lot|profit lock|NEWS_DERISK|NO_LOSS" | grep -avE "Heartbeat OK" | mask | cut -c1-400
+          echo "== A598 files the EA writes (names, sizes, last write)"; sudo -n ls -la --time-style=+%F_%T "$F" | cut -c1-200
+          echo "== A598 PART2 final brain per-trade log"; sudo -n cat "$F/kalpa_brain_log.csv" 2>/dev/null | mask | cut -c1-2000
           REMOTE
-          rm -f ~/.ssh/k
+          rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; head -c 300000 /tmp/inspect.txt | grep -n 'A598 PART1' -A400 | head -400
+      - uses: actions/upload-artifact@v4
+        with: { name: "oracle-inspect-${{ github.run_id }}", path: /tmp/inspect.txt, retention-days: 30 }

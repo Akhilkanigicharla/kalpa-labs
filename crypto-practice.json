@@ -6,9 +6,9 @@
   "Keep pull request 307 a draft and send no daily Telegram line",
   "The practice run on the gold bot server carries on by itself with pretend money; change it only when Akhil asks"
  ],
- "waits": "akhil",
+ "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T09:27:55+00:00",
+ "touched": "2026-12-31T09:28:27+00:00",
  "world": "b7",
  "pr": 307,
  "at": "2026-12-25T06:45:04+00:00"

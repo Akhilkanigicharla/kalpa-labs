@@ -1460,7 +1460,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "04-extensions/design/eng-check.md",
    "04-extensions/README.md"
@@ -1480,6 +1480,9 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b4-security-20261231.md"
+  "output": "00-hq/knowledge/R-b4-security-20261231.md",
+  "reviewed": "2026-12-31T01:32:38Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft includes a row for CSP that is not present in the engineering check file, violating the instruction to list only rows from the provided check.",
+  "closed_by": "closer (free models)"
  }
 ]

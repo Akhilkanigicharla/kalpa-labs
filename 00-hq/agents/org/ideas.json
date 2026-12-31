@@ -7553,6 +7553,38 @@
    "rice": 0.0,
    "id": "IDEA0471",
    "at": "2026-12-31T00:59:18Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' API for LMS Integration",
+   "kind": "api",
+   "why": "The Campaign Strategist (31/34 good tasks) and Marketing Reviewer (23/23 good tasks) have demonstrated high execution reliability, indicating the core product (exam kits) is validated. Converting this into a sellable API allows B2B sales to LMS providers, leveraging the existing 'exam kits' asset without new development risk.",
+   "by": "mkt-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0472",
+   "at": "2026-12-31T01:32:47Z"
+  },
+  {
+   "title": "Automated Instagram-to-Email Funnel for BotBhai Leads",
+   "kind": "process",
+   "why": "Instagram Manager has the highest volume (93 tasks, 45 good), showing strong top-of-funnel engagement. However, Email/Lifecycle has only 1 task (0 good), indicating a broken or missing conversion path. Connecting the proven Instagram traffic to an automated email capture for BotBhai chatbots fixes the lost sales gap.",
+   "by": "mkt-gate",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0473",
+   "at": "2026-12-31T01:32:47Z"
   }
  ]
 }

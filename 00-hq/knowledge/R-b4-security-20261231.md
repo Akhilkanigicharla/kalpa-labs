@@ -1,0 +1,21 @@
+# R-b4-security-20261231 · Weekly security + engineering review of 04-extensions (from its eng-check)
+
+_Agent: Guard · model @cf/openai/gpt-oss-120b · Vigil: PASS (qwen/qwen3.8-27b, accuracy 4/5 usefulness 4/5 complete 4/5 rules 5/5) · 2026-12-31T01:21:49Z · status: waits for the free editor (closer.py)_
+
+**Weekly Security + Engineering Review – 04‑extensions**  
+*(Only items that are missing, vague, or not demonstrably covered by a test are listed. All other PASS entries from the engineering‑check are left untouched.)*  
+
+| # (as in eng‑check) | Risk (one‑line) | Severity | Exact fix (code / config) | Test that proves the fix | Verdict (reason – eng‑check.md evidence) |
+|---------------------|-----------------|----------|---------------------------|--------------------------|-------------------------------------------|
+| **4** | Secrets‑Management is auto‑PASS – no automated scan, so a future secret could be exposed. | **High** | Add a CI step that runs a secret‑scanner (e.g. **detect‑secrets**) on the whole repo and fails on any match. Commit a config file **`.detect‑secrets.yml`** (UNVERIFIED) and add a script entry in **`package.json`** (UNVERIFIED). | CI run of `npm run secret‑scan` exits 0 on clean code; a failing scan aborts the build and the “secret‑scan” badge shows PASS. | **hold** – eng‑check.md lists “Secrets Management (no keys in browser code) | PASS” but provides no test evidence. |
+| **2** | Rate‑Limiting is marked *done* but no unit‑test proves the exponential back‑off works for 429/5xx responses. | **Medium** | Add a Jest test **`tests/unit/drive‑backoff.test.ts`** (UNVERIFIED) that mocks `fetch` to return a series of 429/5xx responses followed by a 200 and asserts the retry count and delays follow the algorithm in **`src/lib/drive.ts`** (verified in eng‑check). | The Jest test passes only when the back‑off timing matches the spec; CI runs the test on every PR. | **hold** – eng‑check.md shows “Rate Limiting | done: Drive calls back off on 429/5xx (lib/drive.ts)” but does not cite a test. |
+| **9** | Timeouts are claimed PASS, yet there is no test that every `fetch()` includes an `AbortSignal.timeout`. | **Medium** | Add a lint rule / unit test **`tests/unit/fetch‑timeout.test.ts`** (UNVERIFIED) that scans all source files for `fetch(` and asserts a `signal:` property is passed and is created via `AbortSignal.timeout(<ms>)`. | Test fails if any `fetch` call lacks the timeout signal; CI must pass the test. | **hold** – eng‑check.md notes “Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS” but gives no test evidence. |
+| **14** | Cookies, logs, redirects are marked PASS but no test verifies that cookies are set with **HttpOnly**, **Secure**, and **SameSite** flags. | **High** | Add a Jest test **`tests/unit/cookie‑flags.test.ts`** (UNVERIFIED) that creates a cookie via the extension’s cookie‑handling code and asserts the `httpOnly`, `secure`, and `sameSite` attributes are true/`Strict`. | Test passes only when the cookie attributes are correctly set; CI must run it on every PR. | **hold** – eng‑check.md lists “Cookies, logs, redirects (COOKIE‑FLAGS, LOG‑SECRET, OPEN‑REDIRECT) | PASS” without test proof. |
+| **N/A** | No Content‑Security‑Policy (CSP) is defined – but CSP is a **server‑side** header; the extension runs entirely in the browser, so CSP does not apply. | **Low** | Mark the finding as **“not relevant”** and add a comment in **`manifest.json`** (verified file) noting that CSP is handled by the host page, not the extension. | No test needed – the comment in the manifest demonstrates awareness of the context. | **hold** – eng‑check.md does not mention CSP; the risk is not applicable to a client‑side extension. |
+
+### How to act
+1. **Prioritise** the rows marked **High** (Secrets‑Management, Cookies flags) and **Medium** (Rate‑Limiting, Timeouts).  
+2. Implement the UNVERIFIED fixes and add the corresponding tests; once they pass in CI, update the engineering‑check status from “vague” to “verified”.  
+3. Re‑run the engineering‑check after the fixes; the table should then reflect concrete “PASS” entries with test evidence.  
+
+*All statements above are derived from the current `04‑extensions/design/eng‑check.md`. Anything not present in that file is explicitly marked **UNVERIFIED**.*

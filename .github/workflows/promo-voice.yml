@@ -1,5 +1,5 @@
 # Voice-over for the promo videos on a free runner: Kokoro-82M speaks, whisperX listens back and times each word.
-# Chatterbox (MIT) says the same lines and UTMOS22 (MIT) guesses which sounds more natural. All allow commercial use.
+# Chatterbox (MIT) was tried on 25 Dec 2026 and scored lower than Kokoro, so it is not used. All allow commercial use.
 # The sound job fetches Mixkit music and effects; its raw files leave the runner encrypted, as the licence asks.
 # Audio lands on the branch shots/promo-voice for the video build.
 name: Promo voice
@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: Tools
@@ -28,18 +29,15 @@ jobs:
           /tmp/say/bin/pip -q install kokoro==0.9.4 soundfile
           python -m venv /tmp/hear && /tmp/hear/bin/pip -q install torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
           /tmp/hear/bin/pip -q install whisperx==3.8.6
-          python -m venv /tmp/cb && /tmp/cb/bin/pip -q install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          /tmp/cb/bin/pip -q install chatterbox-tts==0.1.7 soundfile "setuptools<81" || echo "chatterbox did not install"
       - name: Speak, then listen back
         run: |
           set -e
           cd 00-hq/marketing/promo
-          for s in *.script.json; do
+          todo=$(git diff --name-only --relative HEAD~1 -- '*.script.json' || true); [ -n "$todo" ] || todo=$(ls *.script.json)  # only the scripts this push changed
+          for s in $todo; do
             out="$RUNNER_TEMP/voice/${s%.script.json}"
             /tmp/say/bin/python voice_kokoro.py "$s" "$out" af_heart am_michael bf_emma
-            /tmp/cb/bin/python voice_chatterbox.py "$s" "$out" || echo "chatterbox failed on $s"
             /tmp/hear/bin/python voice_check.py "$s" "$out"
-            /tmp/hear/bin/python voice_rank.py "$out" || echo "ranking failed"
           done
       - name: Hand the audio to the video build
         run: |
@@ -48,6 +46,7 @@ jobs:
           git add -A && git commit -q -m "promo voice $GITHUB_RUN_ID"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" shots/promo-voice
   sound:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[sound]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:

@@ -4,8 +4,7 @@
   {
    "id": "mapstory",
    "name": "Map Story",
-   "branch": "rebuild/map-story-2026-12-23",
-   "pr": 259,
+   "branch": "main",
    "src": [
     "00-hq/site/map-story",
     "08-microapps/map-story/web/src",
@@ -54,8 +53,7 @@
   {
    "id": "chartstory",
    "name": "Chart Story",
-   "branch": "rebuild/chart-story-2026-12-23",
-   "pr": 260,
+   "branch": "main",
    "src": [
     "08-microapps/chart-story/web",
     "08-microapps/chart-story/skill"
@@ -283,8 +281,7 @@
   {
    "id": "photo",
    "name": "Photo Studio",
-   "branch": "photo/studio-pro",
-   "pr": 316,
+   "branch": "main",
    "src": [
     "02-jobcard/apps/photo-studio"
    ],
@@ -317,8 +314,7 @@
   {
    "id": "qr",
    "name": "Kalpa QR",
-   "branch": "qr/designed-codes",
-   "pr": 312,
+   "branch": "main",
    "src": [
     "08-microapps/qr"
    ],
@@ -404,8 +400,7 @@
   {
    "id": "pinveil",
    "name": "PinVeil",
-   "branch": "rebuild/pinveil-2026-12-23",
-   "pr": 263,
+   "branch": "main",
    "src": [
     "08-microapps/pinveil"
    ],
@@ -451,8 +446,7 @@
   {
    "id": "ledger",
    "name": "Ledger Peaks",
-   "branch": "rebuild/ledger-peaks-2026-12-23",
-   "pr": 261,
+   "branch": "main",
    "src": [
     "06-finops/app",
     "06-finops/design",

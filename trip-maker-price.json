@@ -1,0 +1,12 @@
+{
+ "id": "trip-maker-price",
+ "title": "Trip maker: price and going on sale",
+ "next": [
+  "Akhil picks the price after seeing the maker and the demo"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-31T09:11:35+00:00",
+ "pr": 407,
+ "at": "2026-12-31T09:11:35+00:00"
+}

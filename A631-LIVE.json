@@ -2,14 +2,12 @@
  "id": "A631-LIVE",
  "title": "Private office page: put it up (pull request 402)",
  "next": [
-  "Merge pull request 402",
-  "Do step 1 of 00-hq/office/README.md, so the page and the brain can talk",
-  "Run the office workflow on main with action deploy: the address arrives in his private chat",
-  "Then a Claude session imports the game's history and the targets, which are kept outside this repo"
+  "Say yes to merge pull request 402 and put the page up. No key or setting is needed from you",
+  "Then the office workflow runs on main with action deploy, and the address arrives in your private chat"
  ],
  "waits": "akhil",
  "status": "open",
- "touched": "2026-12-31T09:17:17+00:00",
+ "touched": "2026-12-31T09:28:04+00:00",
  "pr": 402,
  "at": "2026-12-31T09:17:17+00:00"
 }

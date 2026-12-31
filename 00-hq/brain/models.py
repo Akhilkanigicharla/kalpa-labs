@@ -15,6 +15,7 @@ except Exception:  # noqa: BLE001  (no tz database: Pacific standard time)
     PACIFIC = timezone(timedelta(hours=-8))
 
 EMPTY_COOL_MIN = 3
+NEAR = 3   # a quick question races the route's best with the fastest of the next three, never with the weak end of the route
 
 
 def provider_day(m, now=None):
@@ -116,9 +117,10 @@ class Models:
         if not lat:
             return ids
         rest = ids[1:]
-        if not any(self.models[mid]["model"] in lat for mid in rest):
+        near = rest[:NEAR]   # the first good answer wins the race, so a small fast model far down the route must not be in it
+        if not any(self.models[mid]["model"] in lat for mid in near):
             return ids
-        fast = min(rest, key=lambda mid: (0 if self.models[mid]["model"] in lat else 1, lat.get(self.models[mid]["model"], 0.0)))
+        fast = min(near, key=lambda mid: (0 if self.models[mid]["model"] in lat else 1, lat.get(self.models[mid]["model"], 0.0)))
         return [ids[0], fast, *[mid for mid in rest if mid != fast]]
 
     def ready(self, mid):

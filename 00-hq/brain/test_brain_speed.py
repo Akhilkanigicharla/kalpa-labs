@@ -72,6 +72,16 @@ class BrainSpeedTests(unittest.TestCase):
         ordered = b.models._sort_quick(["gemini-flash", "glm-zai", "flash-lite", "gemma31", "gptoss-groq", "qwen-groq"])
         self.assertEqual(ordered, ["gemini-flash", "gemma31", "glm-zai", "flash-lite", "gptoss-groq", "qwen-groq"])
 
+    def test_the_fastest_model_far_down_the_route_never_joins_the_race(self):
+        """The first good answer wins, so an 8B model that is always fastest would answer most of Akhil's questions."""
+        b, _, _ = make(env={"GEMINI_API_KEY": "m"}, models_call=Fake([("POST", r".", (500, {}))]))
+        route = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"), encoding="utf-8"))["llm"]["routes"]["ask"]
+        lat = b.models._day()["lat"]
+        for i, mid in enumerate(route):
+            lat[b.models.models[mid]["model"]] = 5000.0 - 100 * i          # the further down, the faster
+        self.assertEqual(b.models._sort_quick(route)[:2], [route[0], route[3]])
+        self.assertEqual(sorted(b.models._sort_quick(route)), sorted(route))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

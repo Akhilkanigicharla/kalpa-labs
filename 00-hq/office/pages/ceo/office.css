@@ -19,3 +19,6 @@
  .kx-scene .kx-council-glow{animation:kx-glow 2.6s ease-in-out infinite}
  @keyframes kx-glow{0%,100%{opacity:.55}50%{opacity:1}}
 }
+/* 31 Dec 2026: the two page buttons keep their distance from the screen's edge, and no menu name is cut on a phone */
+.of-top{padding:10px 16px 6px!important}
+@media (max-width:760px){.kx-tab{flex:1 1 auto;padding:.3rem .15rem;letter-spacing:-.01em}}

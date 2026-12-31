@@ -29,6 +29,8 @@ def ask(url, key, body=None):
             return e.code, json.load(e)
         except ValueError:
             return e.code, {}
+    except OSError:
+        return 0, {}
 
 
 def team_tasks(root=ROOT):

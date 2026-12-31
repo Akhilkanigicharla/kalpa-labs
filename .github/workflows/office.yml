@@ -39,9 +39,8 @@ jobs:
           O="$RUNNER_TEMP/office"; bash 00-hq/tools/ceo_room_refresh.sh "$O"
           node 00-hq/tools/registry_json.js > "$O/registry.json"
           python3 00-hq/office/tests/sample_seed.py "$O" > "$RUNNER_TEMP/seed.json"
-          mkdir -p "$RUNNER_TEMP/pw" && npm i --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.56.0 >/dev/null
-          npx --prefix "$RUNNER_TEMP/pw" playwright install --with-deps chromium >/dev/null
-          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node --no-warnings 00-hq/office/tests/look.cjs "$RUNNER_TEMP/seed.json" "$RUNNER_TEMP/pictures"
+          mkdir -p "$RUNNER_TEMP/pw" && npm i --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright-core@1.56.0 >/dev/null   # the runner already has Chrome
+          CHROME=$(command -v google-chrome) NODE_PATH="$RUNNER_TEMP/pw/node_modules" node --no-warnings 00-hq/office/tests/look.cjs "$RUNNER_TEMP/seed.json" "$RUNNER_TEMP/pictures"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: office-pictures, path: "${{ runner.temp }}/pictures", retention-days: 7, if-no-files-found: ignore }
@@ -54,16 +53,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
-      - name: Put the page up (a new door address and brain key when none are saved; never printed)
+      - name: Put the page up (a new door address each time; never printed)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || secrets.CEO_CHAT_ID }}
-          SAVED_KEY: ${{ secrets.OFFICE_BRAIN_KEY }}
         run: |
           DOOR=$(openssl rand -hex 16); echo "::add-mask::$DOOR"; export DOOR
-          BRAIN_KEY=${SAVED_KEY:-$(openssl rand -hex 32)}; echo "::add-mask::$BRAIN_KEY"; export BRAIN_KEY
+          BRAIN_KEY=$(printf 'kalpa-office brain' | openssl dgst -sha256 -hmac "$TELEGRAM_BOT_TOKEN" | sed 's/.* //'); echo "::add-mask::$BRAIN_KEY"; export BRAIN_KEY   # made from the bot's key, so nobody has to save a new one
           python3 00-hq/office/deploy.py
   refresh:
     if: github.event_name != 'pull_request' && inputs.action != 'deploy'
@@ -85,5 +83,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 00-hq/office/refresh.py "$RUNNER_TEMP/office"
       - name: The brain's turn in the Kingdom (claims only finished work, with proof)
-        env: { OFFICE_BRAIN_KEY: "${{ secrets.OFFICE_BRAIN_KEY }}", GITHUB_TOKEN: "${{ github.token }}" }
-        run: python3 00-hq/office/play.py
+        env: { TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}", GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          OFFICE_BRAIN_KEY=; [ -z "$TELEGRAM_BOT_TOKEN" ] || OFFICE_BRAIN_KEY=$(printf 'kalpa-office brain' | openssl dgst -sha256 -hmac "$TELEGRAM_BOT_TOKEN" | sed 's/.* //'); echo "::add-mask::${OFFICE_BRAIN_KEY:-none}"
+          OFFICE_BRAIN_KEY=$OFFICE_BRAIN_KEY python3 00-hq/office/play.py

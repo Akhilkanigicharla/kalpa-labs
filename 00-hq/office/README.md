@@ -33,7 +33,7 @@ the open work list as `QUEST-<id>`, for the free teams or the free builder.
 A quest that needs Akhil turns to "looks finished" and waits for his tap. The brain is refused on quests marked `sir`, `locked` or `parked`.
 
 ## Putting it up, after Akhil's go
-1. Merge, then add a long random value as the GitHub secret `OFFICE_BRAIN_KEY`. The page and the brain's turn both read it.
+1. Merge. No new secret is needed: the brain's key is made from the bot's own key in each run. If the bot's key changes, deploy again.
 2. Run the `office` workflow on main with action `deploy`. The door address arrives on Telegram.
 3. Import the game's history and the private targets into the `office_docs` and `office_datasets` tables. The rows are kept outside this repo.
 4. Run `office` again with action `refresh`, then open both pages on a phone and a computer.

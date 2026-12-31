@@ -1,11 +1,11 @@
 // Signs in like Akhil, opens every tab on a phone and a computer, fails on any script error, blocked script or sideways scroll. Pictures go to OUT.
 //   node 00-hq/office/tests/look.cjs seed.json OUT     (D3=/path/d3.min.js when the network can't reach the font and chart hosts)
-const { chromium } = require("playwright"), fs = require("fs"), assert = require("assert");
+const { chromium } = require("playwright-core"), fs = require("fs"), assert = require("assert");
 (async () => {
   const [seed, out] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
   const { serve, KEYS } = await import("./local.mjs"); let said = "";
   const { server } = await serve(8791, JSON.parse(fs.readFileSync(seed, "utf8")), t => { said = t; }), at = "http://localhost:8791";
-  const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}); let bad = 0;
+  const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ["--no-sandbox"] } : {}); let bad = 0;
   for (const [name, width, height, touch] of [["phone", 390, 844, true], ["computer", 1360, 900, false]]) {
     const ctx = await b.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, colorScheme: "light" }), p = await ctx.newPage(), errors = [];
     if (process.env.D3) await ctx.route("https://cdn.jsdelivr.net/**", r => r.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: fs.readFileSync(process.env.D3) }));

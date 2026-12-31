@@ -1,27 +1,25 @@
 # OW-first-cs-gate · Customer reviewer (Customer): Five rules every customer reply must pass
 
-_Agent: Kalpa · model qwen/qwen3.8-27b · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-31T02:23:28Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemma-4-26b-a4b-it · Vigil: PASS (openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-31T03:25:29Z · status: waits for the free editor (closer.py)_
 
-**Five Rules for Customer Replies**
+Customer reply rules—five standards for every response.
 
-1. **State the price only if it is live.**
-   *Good:* "The Map Story skill is ₹299. Pay in India via Razorpay."
-   *Bad:* "The BotBhai Starter pack is ₹999. Buy now." (BotBhai is not on sale; payment keys are not live.)
+1. Refund accuracy—only if the product fails to work as described within 7 days.
+* Good: "Since the Bhasha Kids pack didn't work as described, we'll process your full refund within 7 days."
+* Bad: "We'll refund your Photo Studio purchase for any reason."
 
-2. **Mandate the paid Claude plan for skills.**
-   *Good:* "Chart Story needs a paid Claude plan with code execution turned on."
-   *Bad:* "Chart Story works on the free Claude plan." (Custom skills are not on the free plan.)
+2. Claude requirement—Map/Chart Story needs a paid plan.
+* Good: "Note: Map Story and Chart Story require a paid Claude plan with code execution."
+* Bad: "You can use the free Claude plan for Map Story."
 
-3. **Use exact refund windows.**
-   *Good:* "Photo Studio offers a full refund within 7 days if it doesn’t work as described."
-   *Bad:* "Exam kits have a 48-hour refund for any reason." (No refund policy is stated for exam kits in the facts.)
+3. Sales status—only Map/Chart/Video are live; others "opens soon".
+* Good: "For the agent template, it opens soon."
+* Bad: "Buy the agent template for ₹299 now."
 
-4. **Mark non-live items as "opens soon."**
-   *Good:* "Tab Lifeboat Pro opens soon. Join the early list."
-   *Bad:* "Order Tab Lifeboat Pro now for $4 a month." (Not on sale yet; never say "buy now" for non-live items.)
+4. Geography—"Pay in India" for locals; "opens soon" for others.
+* Good: "For customers outside India, this opens soon."
+* Bad: "Click here to buy Map Story from the US."
 
-5. **No WhatsApp Business API claims.**
-   *Good:* "Use the website chat or Telegram for support."
-   *Bad:* "Message us on WhatsApp Business for instant replies." (The WhatsApp number is parked; no Business API claim allowed.)
-
-**Source:** `00-hq/agents/company-facts.md`
+5. WhatsApp truth—no API claims.
+* Good: "We use Telegram and website chat—no WhatsApp Business API here."
+* Bad: "Our WhatsApp Business API is ready for you."

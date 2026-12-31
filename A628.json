@@ -1,15 +1,11 @@
 {
  "id": "A628",
- "title": "155 engineering checks: fixes written, paused by Akhil until the weekly limit resets",
+ "title": "155 engineering checks: fixes written and in testing",
  "next": [
-  "Open the Map Story pull request onto rebuild/map-story-2026-12-23 (written, app built)",
-  "When 324 is on main: push once and re-run the tests of 334, 338, 339, 342, 341, 344",
-  "Make the new score from all 13 readings",
-  "Ask Akhil once for 341, 342, 344 and Map Story"
+  "Merge order once Akhil says yes: pull requests 410, 404, 401. Then the home page's product count, which is his choice."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T08:35:56+00:00",
- "pr": 341,
+ "touched": "2026-12-31T09:53:58+00:00",
  "at": "2026-12-25T07:09:50+00:00"
 }

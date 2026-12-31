@@ -3177,7 +3177,7 @@
   "role": "legal-contracts",
   "checker": "legal-compliance",
   "proof": "each finding quotes the line it is about",
-  "updated": "2026-12-31T22:24:21Z",
+  "updated": "2026-12-31T22:55:42Z",
   "kind": "legal",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",

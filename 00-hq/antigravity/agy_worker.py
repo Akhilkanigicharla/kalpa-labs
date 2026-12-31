@@ -8,7 +8,7 @@ Runs as root from kalpa-agy.timer on a server that isn't the gold bot's. Three u
   kalpacheck  runs the finished code's tests. Can read neither the token nor the Antigravity sign-in.
 Only the job's own files come back, and they pass the free builder's rules (policy.json) and tests. The sign-in stays inside `agy`:
 nothing here reads, copies or prints it. Usage: kalpa-agy signin | settings | status | smoke | run. Standard library only."""
-import base64, datetime as dt, fcntl, json, os, re, shutil, subprocess, sys
+import base64, datetime as dt, fcntl, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "oracle-coder")]   # install.sh puts kalpa_coder.py beside this file
@@ -39,7 +39,11 @@ def agy_env():
 
 
 def agy(args, cwd=None, timeout=120):
-    return subprocess.run([*AS, *agy_env(), AGY, *args], cwd=cwd or HOME, capture_output=True, text=True, timeout=timeout)
+    """Into files, not pipes: something `agy` leaves running in the background would hold a pipe open, and we would wait for it."""
+    with tempfile.TemporaryFile("w+") as out, tempfile.TemporaryFile("w+") as err:
+        code = subprocess.run([*AS, *agy_env(), AGY, *args], cwd=cwd or HOME, stdin=subprocess.DEVNULL, stdout=out, stderr=err, timeout=timeout).returncode
+        out.seek(0), err.seek(0)
+        return subprocess.CompletedProcess(args, code, out.read(), err.read())
 
 
 def command(text, minutes=MINUTES):

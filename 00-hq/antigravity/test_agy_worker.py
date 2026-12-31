@@ -21,6 +21,8 @@ elif a[0] == "usage": print(json.dumps({"command": {"data": {"groups": [{"name":
 elif a[0] == "-p":
     for f, text in plan.get("write", {}).items():
         os.makedirs(os.path.dirname(f) or ".", exist_ok=True); open(f, "w").write(text)
+    if plan.get("leaves"):
+        import subprocess; subprocess.Popen(["sleep", "20"], start_new_session=True)
     if plan.get("link"): os.symlink(*plan["link"])
     if plan.get("error"): print(json.dumps({"status": "ERROR", "error": plan["error"]})); sys.exit(1)
     print(json.dumps({"status": "SUCCESS", "response": plan.get("says", "Changed words.py. Ran the test.")}))
@@ -209,6 +211,12 @@ class Worker(unittest.TestCase):
         self.assertEqual((self.hub.job()["tries"], self.hub.job()["last"], len(self.calls())), (1, "failed: cut off in the middle", before))
         with open(f"{self.d}/s/state.json") as f:
             self.assertEqual(json.load(f)["runs"], 3)
+
+    def test_something_left_running_does_not_hold_the_worker(self):
+        start = W.now()
+        self.run_it(write=CODE, leaves=True)
+        self.assertLess((W.now() - start).total_seconds(), 15)
+        self.assertEqual(len(self.hub.prs), 1)
 
     def test_paused_or_a_name_that_does_not_fit_takes_nothing(self):
         self.hub.files["other.json"] = self.hub.files.pop("J1.json")

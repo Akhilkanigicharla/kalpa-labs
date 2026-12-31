@@ -363,7 +363,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 .skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:12px;font-weight:600;text-decoration:none}.skip:focus{top:8px}.form-ok{display:block;margin:8px 0 0}html:root{--kl-m-spring:cubic-bezier(.2,.8,.2,1)}</style>
 <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
-<link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
+<link rel="stylesheet" href="/botbhai/loss.css"><link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
 <body class="en">
 <a class="skip" href="#top">Skip to content</a>
 <header class="top">
@@ -428,6 +428,28 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
  </div>
 </div>
 
+<!-- A632: the owner's own sum comes before the demo. Only the numbers they type; nothing is sent or saved. -->
+<section class="s" id="cost" aria-labelledby="ch" style="padding-bottom:0">
+ <div class="wrap two">
+  <div class="s-head">
+   <h2 id="ch" data-lk="c_h">What do missed messages cost your shop?</h2>
+   <p data-lk="c_p">Type your own three numbers. We add no averages and no guesses.</p>
+  </div>
+  <div class="card loss" id="loss" role="group" aria-labelledby="ch">
+   <label for="lossMiss"><span data-lk="c_l1">Messages or calls you miss in a week</span><input id="lossMiss" type="text" inputmode="numeric" autocomplete="off" maxlength="7" aria-describedby="loss-err"></label>
+   <label for="lossBook"><span data-lk="c_l2">How many of those would have booked</span><input id="lossBook" type="text" inputmode="numeric" autocomplete="off" maxlength="7" aria-describedby="loss-err"></label>
+   <label for="lossWorth"><span data-lk="c_l3">What one booking is worth to you, in ₹</span><input id="lossWorth" type="text" inputmode="numeric" autocomplete="off" maxlength="10" aria-describedby="loss-err"></label>
+   <span class="field-err" id="loss-err" role="alert" hidden></span>
+   <div class="loss-out" id="lossOut" aria-live="polite" hidden>
+    <p class="loss-big"><b id="lossMonth"></b> <span data-lk="c_m">a month, by your own numbers</span></p>
+    <p class="fine" id="lossHow"></p>
+   </div>
+   <p class="fine" data-lk="c_note">Nothing you type here is sent to us or saved.</p>
+   <a class="btn btn-gold" href="#demo" data-lk="c_cta">Now talk to the AI yourself</a>
+  </div>
+ </div>
+</section>
+
 <section class="s demo" id="demo" aria-labelledby="dh">
  <div class="wrap">
   <div>
@@ -469,7 +491,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
   <div class="steps"><div class="vine" aria-hidden="true"><i></i></div>
    <div class="step"><div class="n">1</div><h3 data-i="s1h">Customer messages</h3><p data-i="s1p">On the website chat and Telegram we set up for you in the pilot (WhatsApp next), in Telugu, Hindi, English, or a mix. "Repu" is understood as tomorrow.</p></div>
    <div class="step"><div class="n">2</div><h3 data-i="s2h">BotBhai answers</h3><p data-i="s2p">Prices, timings and free slots from your own business details. It never makes up a price; anything unsure goes to your staff.</p></div>
-   <div class="step"><div class="n">3</div><h3 data-i="s3h">You stay in control</h3><p data-i="s3p">Booking confirmed, reminders 24 h and 2 h before, and a daily list for the owner. Take over any chat with one tap.</p></div>
+   <div class="step"><div class="n">3</div><h3 data-i="s3h">You stay in control</h3><p data-i="s3p">Booking confirmed. On WhatsApp: reminders 24 h and 2 h before, a daily list for the owner, and replies from your inbox. Take over any chat with one tap.</p></div>
   </div>
  </div>
 </section>
@@ -477,6 +499,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <section class="s" id="founding" style="padding-top:0">
  <div class="wrap"><div class="s-head"><h2 data-i="pr_h">Simple prices</h2><p data-i="pr_p">Every plan starts with a free 14-day pilot.</p></div></div>
+ <div class="wrap"><p class="loss-beside" id="lossBeside">Not sure what missed messages cost you? <a href="#cost">Work it out with your own numbers</a></p></div>
  <div class="wrap two">
   <div class="card offer" style="--c:var(--l1)">
    <h3 data-i="f_h">Standard plan</h3>
@@ -534,6 +557,9 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
   <details><summary data-i="q3">Do I need a computer or a new phone number?</summary><p data-i="a3">No computer, no new number. During the pilot we set it up with you on your website chat and Telegram, and on WhatsApp as soon as Meta approves your number.</p></details>
   <details><summary data-i="q4">Is my customers' data safe?</summary><p data-i="a4">We act only on your instructions, keep it in a database we run for your business, and delete it when you ask. Messages go only to customers who opted in.</p></details>
   <details><summary data-i="q5">You are new. Why should I trust you?</summary><p data-i="a5">Every business starts with a free 14-day pilot, so you see the results before you pay anything. You can stop any time, and your data is deleted on request.</p></details>
+  <details><summary data-lk="q6">Will it replace my staff?</summary><p data-lk="a6">No. BotBhai answers the first message and books the slot. A customer can ask for a person at any time, messages it could not answer are shown to your staff, and your staff can pause BotBhai on any chat with one tap.</p></details>
+  <details><summary data-lk="q7">Where is my customers' data kept, and for how long?</summary><p data-lk="a7">In a hosted database that no web page can read. Chat messages are kept for 180 days, and bookings while you are our client. When you stop, we send you an export if you ask and delete the rest within 30 days. We never sell it.</p></details>
+  <details><summary data-lk="q8">What happens when it breaks?</summary><p data-lk="a8">Bookings and prices come from fixed rules and your own details, so they do not depend on the AI. The AI only helps with messages the rules don't understand, and a backup AI takes over if the main one fails. If both fail, your customer still gets the normal menu and can ask for a person at any time. You then get an alert, and BotBhai pauses for that chat.</p></details>
  </div>
 </section>
 
@@ -557,6 +583,6 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 </footer>
 <div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
 
-<link rel="stylesheet" href="/motion.css"><script src="/motion.js" defer></script><script src="/app.js?v=d76a2d4f" defer></script>
+<link rel="stylesheet" href="/motion.css"><script src="/motion.js" defer></script><script src="/app.js?v=787360b5" defer></script><script src="/botbhai/loss.js" defer></script>
 </body>
 </html>

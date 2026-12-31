@@ -130,15 +130,18 @@ def test(out):
     books = {"Demo setup (v2.6b: his rule + lot sizer)": (core, zero, ds, False), "His rule alone, normal lots": (core, zero, one, True), "Final brain, lots 0.5x to 1.5x": (core, pick, size[False], True),
              "Final brain, lots up to 3x": (core, pick, size[True], True), "Final brain up to 3x + 3 extra setups": (every, pick, size[True], True), "Final brain 1.5x + 3 extra setups": (every, pick, size[False], True),
              "v2.7 as installed: up to 3x + 3 extra setups, his steps on every trade": (every, zero, size[True], True),
-             "v2.8 weights, 10 a day, his steps on every trade": (every, zero, size[True], True)}
+             "v2.8 weights, 10 a day, his steps on every trade": (every, zero, size[True], True),
+             "v2.7 weights, 15 a day, his steps on every trade": (every, zero, size[True], True),
+             "v2.8 weights, 15 a day (v2.9 on the demo), his steps on every trade": (every, zero, size[True], True)}   # A596
     res = {}; t28 = t.assign(w=t.name.map(W28).fillna(t.w))
 
-    def run(q, pk, sz, km, double=True, v28=False):
+    def run(q, pk, sz, km, double=True, v28=False, day15=False):
         Q.PER_SETUP, Q.SETUP_LOSSES = (4, 3) if v28 else (2, 2)
+        Q.MAX_DAY = 15 if day15 else 10                                                 # A596: at most 15 a day
         ix = np.flatnonzero(q & (yr >= 2017)); g = lambda c: np.where(pk[ix] == 1, z[f"W_{c}"][ix], z[f"A_{c}"][ix])  # noqa: E731
         return Q.account((t28 if v28 else t).iloc[ix].reset_index(drop=True), g("r"), g("end"), g("safe"), sz[ix], km, double), g("peak")
     for nm, b in books.items():
-        v28 = nm.startswith("v2.8"); acc, pk = run(*b, v28=v28); one_cost, pk1 = run(*b, double=False, v28=v28); res[nm] = {k: J.row(*v, *s) for k, v, s in (("2017-2024 double costs", (acc, pk), J.SEL), ("2025-2026 double costs", (acc, pk), J.WEAK), ("2017-2024 normal costs", (one_cost, pk1), J.SEL), ("2025-2026 normal costs", (one_cost, pk1), J.WEAK))}
+        v28, d15 = nm.startswith("v2.8"), "15 a day" in nm; acc, pk = run(*b, v28=v28, day15=d15); one_cost, pk1 = run(*b, double=False, v28=v28, day15=d15); res[nm] = {k: J.row(*v, *s) for k, v, s in (("2017-2024 double costs", (acc, pk), J.SEL), ("2025-2026 double costs", (acc, pk), J.WEAK), ("2017-2024 normal costs", (one_cost, pk1), J.SEL), ("2025-2026 normal costs", (one_cost, pk1), J.WEAK))}
         d = acc[acc.why == ""]; res[nm]["busiest_day"] = int(d.groupby(d.t_in.dt.normalize()).size().max())
         for k, v in res[nm].items():
             say(f"ROW {nm} | {k}", v)

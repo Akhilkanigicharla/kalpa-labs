@@ -89,6 +89,9 @@
   ],
   "Doot": [
    "Write the exact requested number of distinct pieces, strictly verifying every channel, language, price, and claim against COMPANY FACTS without inventing any unsupported data."
+  ],
+  "Setu": [
+   "Only flag errors that are explicitly present in the source; do not add notes for non‑existent words or status changes."
   ]
  },
  "experiments": [
@@ -6606,7 +6609,7 @@
   {
    "id": "AR059",
    "agent": "Setu",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Only flag errors that are explicitly present in the source; do not add notes for non‑existent words or status changes."
@@ -6702,7 +6705,12 @@
      false
     ]
    },
-   "started": "2026-12-29T00:31:50Z"
+   "started": "2026-12-29T00:31:50Z",
+   "decided": "2026-12-31T08:59:40Z",
+   "result": {
+    "rate": 1.0,
+    "n": 5
+   }
   },
   {
    "id": "AR060",
@@ -8405,6 +8413,15 @@
    "line": "Mandatory check: Have a native Telugu speaker verify the wording for naturalness in all drafted posts before finalizing.",
    "baseline_rate": 0.9,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-31T08:59:40Z",
+   "event": "kept",
+   "id": "AR059",
+   "agent": "Setu",
+   "rate": 1.0,
+   "n": 5,
+   "baseline": 0.9
   }
  ],
  "floor_since": {}

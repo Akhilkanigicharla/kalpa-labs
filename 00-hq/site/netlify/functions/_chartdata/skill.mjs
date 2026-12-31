@@ -12,7 +12,8 @@ export async function skillZip(req, { env = process.env, store, ip, fetchImpl = 
   if (limited(ip, now, "cs-skill", 20)) return json(429, { error: "Too many downloads. Please wait a minute." });
   const b = await readJson(req);
   if (b === BIG) return json(413, { error: "That request is too large." });
-  const no = await unlockRefusal(b && b.unlock, PRO, "We could not find Chart Story Pro on this browser. Use Restore with your payment ID.", { env, store: salesStore, ip, fetchImpl });
+  const no = await unlockRefusal(b && b.unlock, PRO,
+    "We could not find Chart Story Pro on this browser. Use Restore with your payment ID.", { env, store: salesStore, ip, fetchImpl });
   if (no) return no;
   let zip = null;
   try { const r = store && await store.get("chart:zip", { type: "arrayBuffer" }); zip = r || null; } catch { zip = null; }

@@ -49,8 +49,9 @@ def queue(blobs, now=None):
     return [(k, o, e) for _, k, o, e in items]
 
 
-def close(blobs, key, order, etag, state, now):
+def close(blobs, row, state, now):
     """The order is over ("expired" or "refunded"): its video, brief and script go, the bare record stays."""
+    key, order, etag = row
     if order.get("video_key"):
         blobs.delete(order["video_key"])
     return blobs.set(key, {"state": state, "at": order.get("at"), "ready_at": order.get("ready_at"), "closed_at": iso(now),
@@ -79,7 +80,7 @@ def cleanup(blobs, now=None, log=print):
         t = stamp(o.get("expires_at"))
         over = "expired" if t and t <= now else "refunded" if not t and money_back(blobs, key) else None
         if over:
-            close(blobs, key, o, etag, over, now)
+            close(blobs, (key, o, etag), over, now)
             gone += 1
     log(f"cleanup: {gone} item(s) removed")
     return gone

@@ -355,9 +355,8 @@ def notify(text, env, post=http_post):
         return False
 
 
-def hand_over(order, tag, tries, why, env, post, now):
+def hand_over(order, why, now):
     """This order goes to a person. After a delivered video the change is still owed, so its brief is kept 30 more days."""
-    notify(f"Map Story: {tag} needs a person after {tries} tries ({why[:120]}). Finish it by hand or refund.", env, post)
     keep = {"expires_at": iso(now + timedelta(days=KEEP_DAYS))} if order.get("ready_at") else {}
     return {**order, "state": "needs_help", "last_error": why, **keep}
 
@@ -368,14 +367,19 @@ def process(key, order, etag, blobs, env, world, post=http_post, now=None, log=p
     pid = key.split(":", 1)[1]
     tag = f"order …{pid[-6:]}"
     start_state = order.get("state")
+
+    def tell(n, why):
+        notify(f"Map Story: {tag} needs a person after {n} tries ({why[:120]}). Finish it by hand or refund.", env, post)
     done_tries = int(order.get("attempts") or 0)
     if money_back(blobs, key):
-        close(blobs, key, order, etag, "refunded", now)
+        close(blobs, (key, order, etag), "refunded", now)
         log(f"  {tag}: the money went back, not drawn")
         return "refunded"
     if done_tries >= MAX_ATTEMPTS:   # its last run was stopped before it could say so: never start it for ever
-        if not blobs.set(key, hand_over(order, tag, done_tries, order.get("last_error") or "the run was stopped", env, post, now), etag):
+        why = order.get("last_error") or "the run was stopped"
+        if not blobs.set(key, hand_over(order, why, now), etag):
             return "skipped"
+        tell(done_tries, why)
         return "needs_help"
     tries = done_tries + 1
     cur = {**order, "state": "drafting", "attempts": tries, "worker_at": iso(now)}
@@ -407,7 +411,8 @@ def process(key, order, etag, blobs, env, world, post=http_post, now=None, log=p
         why = f"{type(e).__name__}: {e}"[:300] if isinstance(e, Retry) else type(e).__name__
         back = {**cur, "state": start_state, "last_error": why}
         if tries >= MAX_ATTEMPTS:
-            back = hand_over(back, tag, tries, why, env, post, now)
+            back = hand_over(back, why, now)
+            tell(tries, why)
         blobs.set(key, back)
         log(f"  {tag}: try {tries} failed ({why[:160]}) -> {back['state']}")
         return back["state"]

@@ -136,8 +136,9 @@ export const periodTitle = (m) => [...new Set([m.periods[0], m.periods[m.periods
 // p with new numbers m. A title we wrote (the example's, a ready-made table's in `ours`, or the years) becomes `title`.
 export function withData(p, m, { title = periodTitle(m), ours = [] } = {}) {
   const wrote = !p.title || [EXAMPLE.title, periodTitle(p.data), ...ours].includes(p.title);
+  // A scene's chosen year (`period`) was a place in the old numbers, so it goes with them.
   return { ...p, data: m, title: wrote ? title : p.title,
-    scenes: p.scenes.map(({ period, ...s }) => (EXAMPLE.captions.includes(s.caption) ? { ...s, caption: '' } : s)) }; // a scene's chosen year was a place in the old numbers
+    scenes: p.scenes.map(({ period, ...s }) => (EXAMPLE.captions.includes(s.caption) ? { ...s, caption: '' } : s)) };
 }
 
 // p after an edit in the grid: a title made of the years follows them, everything else stays.

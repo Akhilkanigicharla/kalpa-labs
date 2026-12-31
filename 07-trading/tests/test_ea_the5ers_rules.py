@@ -73,7 +73,7 @@ def test_3_4_no_round_up_lot_caps_spread():
     assert "<= 1.5 * dollar_risk" in ps and "GetSpreadPips()" in ps
     m = src("Execution/CMixEngine.mqh")
     assert "inp_MixMaxLot         = 0.10" in m and "inp_MinStopUsd        = 1.50" in m
-    lot = body(m, "double Lot(int i", 2000)
+    lot = body(m, "double Lot(int i", 2300)   # A596: the daily maximum check made Lot() a little longer
     assert "MathMin(lot, inp_MixMaxLot)" in lot and "dist + spread" in lot and "inp_MinStopUsd" in lot
 
 

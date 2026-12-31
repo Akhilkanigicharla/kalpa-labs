@@ -1,14 +1,14 @@
 {
  "id": "A632",
- "title": "BotBhai page: missed-booking sum, plain answers and the true on-WhatsApp line (pull requests 413 and 414, his yes to merge is given)",
+ "title": "BotBhai page: missed-booking sum, plain answers and the true on-WhatsApp line: merged 1 Jan (pull requests 413 and 414), not live",
  "next": [
-  "Hold until main's checks are green (410 for the call and Route Movie pages, 407's owner for the leak scan alarm, gate also names Tab Lifeboat extension and trading dashboard pages)",
-  "Then bring 413 up to date with main, see its checks green, mark it ready and merge it; point 414 at main, bring it up to date, see checks green, merge it",
-  "No site deploy: both go live with the January site update, on Akhil's own yes then; add both to what waits for that update and report the two merge commits"
+  "needs a site deploy: goes live with the January site update, on Akhil's own yes then (merge commits f67fb13 and 3660bc4)",
+  "After that deploy: open the live BotBhai page on a phone, type 20, 5 and 800 into the sum and see 17,333; read the third how-it-works line says On WhatsApp",
+  "Draft 430 (Meta answer, message fees, demo salon line) is separate and waits for Akhil to see it and decide two promises"
  ],
- "waits": "claude",
+ "waits": "akhil",
  "status": "open",
- "touched": "2026-12-31T11:55:46+00:00",
+ "touched": "2026-12-31T19:05:15+00:00",
  "pr": 413,
  "at": "2026-12-31T09:50:11+00:00"
 }

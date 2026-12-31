@@ -2,10 +2,10 @@
  "id": "setup-savers",
  "title": "Best setup and token savers for Claude, Antigravity and the brain",
  "next": [
-  "Akhil says yes to the five tests; then run them on GitHub's machines, one table, winners as draft pull requests"
+  "Five-model run (tests 2 and 3): set KL_SETUP_MODELS empty in setup-savers-test.yml on branch agents/setup-savers-test, merge main, push once just after 1:30 PM IST on 1 Jan; then one results table. PR 427 (repeat brake) stays off; reader for 227 live unread drafts comes first; swarm.rewrite leaves 160 replaced rounds in review"
  ],
- "waits": "akhil",
+ "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T11:11:29+00:00",
+ "touched": "2026-12-31T14:07:14+00:00",
  "at": "2026-12-31T11:11:29+00:00"
 }

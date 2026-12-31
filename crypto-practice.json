@@ -1,14 +1,14 @@
 {
  "id": "crypto-practice",
- "title": "Crypto practice bot beside the gold bot (pretend money)",
+ "title": "Crypto practice bot beside the gold bot (pretend money): not merging",
  "next": [
-  "Merge pull request 307 only on Akhil's yes, after its checks are green",
-  "After the merge, check the 9 AM IST Telegram line arrives the next day",
-  "Outside review of 07-trading/crypto before any step beyond practice"
+  "Akhil said no to merging on 31 Dec 2026. Do not merge pull request 307 and do not ask him again",
+  "Keep pull request 307 a draft and send no daily Telegram line",
+  "The practice run on the gold bot server carries on by itself with pretend money; change it only when Akhil asks"
  ],
  "waits": "akhil",
  "status": "open",
- "touched": "2026-12-25T06:45:04+00:00",
+ "touched": "2026-12-31T09:27:55+00:00",
  "world": "b7",
  "pr": 307,
  "at": "2026-12-25T06:45:04+00:00"

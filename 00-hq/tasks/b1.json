@@ -2917,14 +2917,23 @@
   "playbook": "marketing-content-creator",
   "title": "BotBhai Salon Outreach Draft",
   "details": "Draft one social post or outreach message for BotBhai targeting salon owners, as this is the first vertical to secure a 'yes'. The draft should be ready for Akhil's approval to send, focusing on the specific pain points of local shops mentioned in the BotBhai offer docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/PLAN.md"
   ],
   "created": "2026-12-31T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-31T03:54:37Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T04:13:47Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20261231-1.md"
  }
 ]

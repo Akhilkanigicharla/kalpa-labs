@@ -2945,7 +2945,7 @@
   "owner": "Niti",
   "title": "Terms, refund and delivery pages vs company facts (Thursday)",
   "details": "Follow your SOP. Compare every price, refund window and delivery promise on these pages with COMPANY FACTS, then check them against L1-L30. If no page follows the checklist, the pages are not built yet: list terms, refunds and shipping under Missing pages and stop.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "00-hq/site/terms.html",
@@ -2957,20 +2957,21 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 34000,
-  "updated": "2026-12-31T00:28:52Z",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Add finding: only Map Story skill, Chart Story skill, both skills together and made-for-you video are on sale today; exam kits, Photo Studio, naming kit, Bhasha Kids, QR stand, agent template, Tab Lifeboat Pro and SearchMyAIChats are not on sale — the terms table must not imply they can be bought (write “opens soon”).\n- Correct severity: L5 delivery is P1 per checklist, not P0; keep “within 24 hours” marked UNVERIFIED against COMPANY FACTS.\n- Add finding: buyers outside India — all paid items are “opens soon”; terms page shows $ prices and PayPal/Dodo checkout, align with COMPANY FACTS.\n- Refund fix: 7-day refund applies only to Photo Studio, naming kit, Bhasha Kids and agent template, and only if it doesn’t work as described (per COMPANY FACTS).\n- Do not block on L1 missing street address; COMPANY FACTS says note it once as NEEDS LAWYER, never send a draft back for it.",
-  "draft_prev": "Scope: 00-hq/site/terms.html, 00-hq/site/refunds.html · Missing pages: 00-hq/site/shipping.html\n\n| Item | Page says | COMPANY FACTS |\n| :--- | :--- | :--- |\n| Exam kits | ₹199 / ₹499; delivery within 24 hours | ₹199 / ₹499; delivery UNVERIFIED |\n| Photo Studio | ₹99 / $4.99 | ₹99; refund 7 days |\n| Tab Lifeboat Pro | $4 / $19 / $36 | Not on sale; never say it can be bought |\n| Map Story video | ₹499 / $15; delivery within 24 hours | ₹499; delivery UNVERIFIED |\n| Refund window | Links to policy | 7 days for 4 specific products |\n| Contact | hustlerlobo29@gmail.com / aakhiil51458@gmail.com | Match |\n\nFindings (max 10, P0 first):\n1. P0 · L3 · COMPANY FACTS · \"Tab Lifeboat Pro\" (in table) · Rule: Not on sale yet; never say Pro can be bought. · Fix: Remove Tab Lifeboat Pro from the “What we sell” table.\n2. P0 · L24 · MISSING: shipping and delivery policy page · Rule: 6 pages live and consistent. · Fix: Build 00-hq/site/shipping.html.\n3. P0 · L5 · \"within 24 hours\" · Rule: How and when the digital item arrives. · Fix: Remove “within 24 hours” for exam kits and videos as it is UNVERIFIED.\n4. P0 · L4 · \"refund and cancellation policy\" · Rule: Conditions and timeline; no “discretion”. · Fix: Explicitly state the 7‑day refund window for Photo Studio, naming kit, Bhasha Kids, and agent template.\n\nNot legal advice: checked against Kalpa checks L1‑L30 only.  \nLawyer read: NEEDS LAWYER – L1 (no street address per Akhil’s decision) | L24 (missing shipping page)",
-  "best_rank": 11,
+  "updated": "2026-12-31T00:54:45Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "facts_check",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 22: the quoted words \"Buyers outside India pay in US dollars through Pay\" are not in the file reviewed; copy them exactly or drop the finding",
   "role": "legal-privacy",
   "scores": {
    "accuracy": 3,
    "usefulness": 2,
    "complete": 2,
    "rules": 4
-  }
+  },
+  "lint_last": [
+   "line 22: the quoted words \"Buyers outside India pay in US dollars through Pay\" are not in the file reviewed; copy them exactly or drop the finding"
+  ]
  },
  {
   "id": "R-legal-claims-botbhai-20261231",
@@ -2990,20 +2991,17 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-31T00:32:24Z",
+  "updated": "2026-12-31T00:58:44Z",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 7: the quoted words \"*BotBhai works on WhatsApp*\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 11: the quoted words \"*Limited‑time win‑back offer – opens soon*\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 23: the quoted words \"*Details*\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 27: the quoted words \"*Refunds – full refund if asked within 7 days*\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 35: the quoted words \"*Ask Akhil*\" are not in the file reviewed; copy them exactly or drop the finding"
+   "line 13: the quoted words \"*Details*\" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 21: the quoted words \"*Ask Akhil*\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 7: the quoted words \"*BotBhai works on WhatsApp*\" are not in the file reviewed; copy them exactly or drop the finding\n- line 11: the quoted words \"*Limited‑time win‑back offer – opens soon*\" are not in the file reviewed; copy them exactly or drop the finding\n- line 23: the quoted words \"*Details*\" are not in the file reviewed; copy them exactly or drop the finding\n- line 27: the quoted words \"*Refunds – full refund if asked within 7 days*\" are not in the file reviewed; copy them exactly or drop the finding\n- line 35: the quoted words \"*Ask Akhil*\" are not in the file reviewed; copy them exactly or drop the finding",
-  "draft_prev": "We need the content of win-back page to check.\nPlease provide the content of `00-hq/site/botbhai/add-ons/win-back/index.html`.\n**Scope:** `00-hq/site/botbhai/add-ons/win-back/index.html` · Add‑on page for BotBhai “Win‑back campaign”\n\n**Findings (max 10, P0 first):**\n\n1. **P0 · L29 · “*BotBhai works on WhatsApp*”**  \n   *Rule:* L29 – Messaging claim must not imply a WhatsApp Business API when the number is parked.  \n   *Fix:* Replace with “BotBhai can be accessed via WhatsApp *once you provide your own number*” or remove the claim entirely.\n\n2. **P0 · L7 · “*Limited‑time win‑back offer – opens soon*”**  \n   *Rule:* L7 – Urgency wording must be true and dated. “Opens soon” lacks a specific date.  \n   *Fix:* Add a concrete date, e.g., “Opens 15 Jan 2027”, or change to a non‑urgent statement.\n\n3. **P0 · L3 · “₹4,999 one time, per website”** (on the “Website glow‑up” card within the same page)  \n   *Rule:* L3 – Total price must be a single final price with clear billing interval. The phrase “one time, per website” is ambiguous about any future charges.  \n   *Fix:* State clearly “One‑time payment of ₹4,999 per website. No recurring fees.”\n\n4. **P0 · L8 · “Pay for 10 months, use BotBhai for 12”** (Annual plan description)  \n   *Rule:* L8 – Subscription auto‑renewal must be shown at the renewal price and cancellation must be easy. The text does not disclose renewal price or cancellation steps.  \n   *Fix:* Add “The plan renews automatically at ₹ X per month after 12 months. Cancel anytime in your account settings.”\n\n5. **P0 · L6 · “*Details*” button that directly adds the add‑on to the cart** (implicit pre‑tick)  \n   *Rule:* L6 – No pre‑ticked consent or add‑on activation. Clicking the card immediately adds the item to the checkout without a separate confirmation.  \n   *Fix:* Require an explicit “Add to cart” step after the user reviews the add‑on details.\n\n6. **P0 · L4 · “*Refunds – full refund if asked within 7 days*”** (note at page bottom)  \n   *Rule:* L4 – Refund policy must state conditions **and** a clear timeline. The note says “full refund if asked within 7 days” but does not specify that the request must be *after purchase* and *before use*.  \n   *Fix:* Clarify: “Full refund available if requested within 7 days of purchase **and** before the add‑on is activated.”\n\n7. **P0 · L5 · “Every BotBhai plan starts with a free 14-day pilot, and nothing is billed before you say yes”** (footer note)  \n   *Rule:* L5 – Delivery must explain how the digital item is delivered/installed. The note does not explain how the pilot is provisioned.  \n   *Fix:* Add: “The pilot is delivered via email with a setup link; you will receive access within 24 hours of sign‑up.”\n\n8. **P0 · L12 · “*Ask Akhil*” button linking to a generic sign‑up form**  \n   *Rule:* L12 – Disguised ads must be labelled. The button appears as a sales prompt but is not marked as an advertisement.  \n   *Fix:* Label the button with “*Sponsored – Akhil’s personal reply*” or move it to a neutral “Contact us” section.\n\n9. **P0 · L23 · “₹4,999 one time, per website”** (Website glow‑up) – includes no GST wording.  \n   *Rule:* L23 – GST text must not appear without a GSTIN. The page does **not** show GST, which is correct per COMPANY FACTS (no GSTIN). No fix needed, but note that any future addition of “incl. GST” would require a GSTIN.\n\n10. **P0 · L27 · “We use your number only to reply to your request”** (footer)  \n    *Rule:* L27 – Marketing and WhatsApp opt‑in must be separate. The statement implies the number may be used for marketing, but no explicit opt‑in is shown.  \n    *Fix:* Add a clear opt‑in checkbox: “I agree to receive marketing messages via WhatsApp” (unchecked by default).\n\n**Claims backed by the files:** None – all the above statements are either missing from COMPANY FACTS or contradict it (e.g., WhatsApp claim, urgency, refund timeline).\n\n**Not legal advice:** checked against Kalpa checks L1‑L30 only.  \n\n**Lawyer read:** NEEDS LAWYER – Refund wording, GST implications, and any future subscription‑price changes should be reviewed by counsel.",
-  "best_rank": -5
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 13: the quoted words \"*Details*\" are not in the file reviewed; copy them exactly or drop the finding\n- line 21: the quoted words \"*Ask Akhil*\" are not in the file reviewed; copy them exactly or drop the finding",
+  "draft_prev": "**Scope:** `00-hq/site/botbhai/add-ons/index.html` · Add‑on overview page for BotBhai (Starter pack, Win‑back, Annual plan, Website glow‑up)\n\n**Findings (max 10, P0 first):**\n\n1. **P0 · L3 · “₹4,999 one time, per website”**  \n   *Rule:* L3 – Total price must be a single final price with a clear billing interval.  \n   *Fix:* State “One‑time payment of ₹4,999 per website. No recurring fees.”\n\n2. **P0 · L8 · “Pay for 10 months, use BotBhai for 12”**  \n   *Rule:* L8 – Subscription auto‑renewal must be shown at the renewal price and cancellation must be easy. The text does not disclose renewal price or cancellation steps.  \n   *Fix:* Add “The plan renews automatically at ₹ X per month after 12 months. Cancel anytime in your account settings.”\n\n3. **P0 · L6 · “*Details*” button that directly adds the add‑on to the cart**  \n   *Rule:* L6 – No pre‑ticked consent or add‑on activation. Clicking the card should not add the item without a separate confirmation.  \n   *Fix:* Require an explicit “Add to cart” step after the user reviews the add‑on details.\n\n4. **P0 · L7 · “Every BotBhai plan starts with a free 14-day pilot, and nothing is billed before you say yes”**  \n   *Rule:* L5 – Delivery must explain how and when the digital item arrives. The note does not describe delivery.  \n   *Fix:* Add: “The pilot is delivered via email with a setup link; you will receive access within 24 hours of sign‑up.”\n\n5. **P0 · L12 · “*Ask Akhil*” button linking to a generic sign‑up form**  \n   *Rule:* L11 – Disguised ads must be labelled. The button appears as a sales prompt but is not marked as an advertisement.  \n   *Fix:* Label the button “*Contact Akhil*” or move it to a neutral “Contact us” section without promotional styling.\n\n6. **P0 · L23 · “₹4,999 one time, per website” (Website glow‑up) – no GST wording**  \n   *Rule:* L23 – GST text must not appear without a GSTIN. The page correctly omits GST wording.  \n   *Fix:* No change needed now; ensure any future “incl. GST” addition is accompanied by a valid GSTIN.\n\n7. **P0 · L27 · “We use your number only to reply to your request”**  \n   *Rule:* L27 – Marketing and WhatsApp opt‑in must be separate. The statement implies the number may be used for marketing without an explicit opt‑in.  \n   *Fix:* Add a clear opt‑in checkbox: “I agree to receive marketing messages via WhatsApp” (unchecked by default).\n\n**Claims backed by the files:** None – all highlighted statements are either missing from COMPANY FACTS or contradict it (e.g., WhatsApp claim, urgency, refund timeline).\n\n**Not legal advice:** checked against Kalpa checks L1‑L30 only.  \n\n**Lawyer read:** NEEDS LAWYER – Refund wording, GST implications, and any future subscription‑price changes should be reviewed by counsel.",
+  "best_rank": -2
  },
  {
   "id": "L-M-b3-tracker-2026w52-pack-r3",

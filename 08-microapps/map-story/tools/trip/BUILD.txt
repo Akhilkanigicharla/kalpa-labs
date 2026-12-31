@@ -1,1 +1,1 @@
-run 1: whole world, Overture 2026-12-16.0, ESA WorldCover S2 2021
+run 2: whole world, Overture 2026-12-16.0, ESA WorldCover S2 2021, glaciers filled with snow

@@ -57,10 +57,16 @@ def tone(s):
     l=(c@np.array([.3,.59,.11],np.float32))[...,None]; c=l+(c-l)*1.38
     c*=np.array([1.0,.985,.95],np.float32)
     return np.clip(c*.93,0,1)*255
+SNOW=np.array([232,236,238],np.float32)
 def ocean(e): return np.stack([np.interp(e,D,C[:,i]) for i in range(3)],-1).astype(np.float32)
 def tile(z,x,y):
-    s=surf(z,x,y); e=elev_for(z,x,y); has=s[...,:3].sum(-1)>0
-    o=ocean(cv2.GaussianBlur(e,(0,0),6)); land=tone(s)
+    s=surf(z,x,y); e=elev_for(z,x,y); has=s[...,:3].sum(-1)>0; land=tone(s)
+    ice=~has&(e>60)                                     # bright glaciers and ice caps have no reading: fill from the snow around them, not with sea
+    if ice.any():
+        ice=(cv2.dilate(ice.astype(np.uint8),np.ones((5,5),np.uint8))>0)&(e>60); has=has&~ice   # the edge pixels are mixed with zero and come out black
+        k=cv2.GaussianBlur(has.astype(np.float32),(0,0),9)[...,None]; near=cv2.GaussianBlur(land*has[...,None],(0,0),9)/np.maximum(k,1e-4); near=near+(SNOW-near)*.75
+        land=np.where(ice[...,None],SNOW+(near-SNOW)*np.clip(k*2,0,1),land); has=has|ice
+    o=ocean(cv2.GaussianBlur(e,(0,0),6))
     nd=(s[...,1]-s[...,3])/(s[...,1]+s[...,3]+1); w=ss(.0,.25,nd)*ss(14,2,e)     # open water near sea level
     vi=(s[...,3]-s[...,0])/(s[...,3]+s[...,0]+1); junk=ss(-1.5,-5,e)*ss(.34,.18,vi)*ss(3200,2200,s[...,0]); w=np.maximum(w,junk)  # leftover cloud over deep sea
     # the pictures stop a few km offshore: fade them out before that edge so no box shows in the sea

@@ -1,0 +1,11 @@
+{
+ "id": "BB-REMIND",
+ "title": "BotBhai: reminders for Telegram and website customers",
+ "next": [
+  "core/functions/reminders.js sends only where a WhatsApp number is set and skips web contacts. Add Telegram sending with tests; for website chats without a phone, change the words 'We'll remind you 2 hours before'"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:38:58+00:00",
+ "at": "2026-12-31T09:38:58+00:00"
+}

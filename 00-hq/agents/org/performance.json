@@ -1,12 +1,12 @@
 {
- "at": "2026-12-31T13:27:15Z",
+ "at": "2026-12-31T13:54:36Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 4.0,
-   "n": 56,
+   "n": 57,
    "rejected": 20
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-31T13:27:15Z",
+ "updated": "2026-12-31T13:54:36Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 56,
-   "good": 35,
+   "tasks": 57,
+   "good": 36,
    "stars": 4.0,
-   "score": 3.84,
-   "rank_score": 0.4941,
+   "score": 3.86,
+   "rank_score": 0.5018,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -963,7 +963,7 @@
    "tasks": 3,
    "good": 2,
    "stars": 3.5,
-   "score": 3.51,
+   "score": 3.52,
    "rank_score": 0.2077,
    "provisional": true,
    "action": "keep",
@@ -1215,7 +1215,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.42,
+   "score": 3.43,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.42,
+   "score": 3.43,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1671,7 +1671,7 @@
    "tasks": 25,
    "good": 4,
    "stars": 3.0,
-   "score": 2.88,
+   "score": 2.89,
    "rank_score": 0.064,
    "provisional": false,
    "action": "keep",
@@ -1815,7 +1815,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.54,
+   "score": 3.55,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -2115,7 +2115,7 @@
    "tasks": 5,
    "good": 1,
    "stars": 3.0,
-   "score": 3.15,
+   "score": 3.16,
    "rank_score": 0.0362,
    "provisional": true,
    "action": "keep",
@@ -2255,9 +2255,9 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.632,
+ "company_mean": 0.633,
  "dept_mean": {
-  "exec": 0.662,
+  "exec": 0.667,
   "product": 0.398,
   "rnd": 0.519,
   "eng": 0.425,

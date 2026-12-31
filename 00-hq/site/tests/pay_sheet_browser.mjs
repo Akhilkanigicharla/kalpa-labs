@@ -38,7 +38,7 @@ function company() {
     if (!ord) return J({}, 404);
     if (m[2] && ord.status === "APPROVED" && s.approve === "DECLINED") return J({}, 422);
     if (m[2] && ord.status === "APPROVED") { ord.status = "COMPLETED"; s.cap = { id: "CAPTEST123456", status: "COMPLETED", amount: ord.unit.amount, custom_id: ord.unit.custom_id, create_time: new Date().toISOString() }; ord.caps = (ord.caps || 0) + 1; }
-    return J({ id: ord.id, status: ord.status, purchase_units: [{ custom_id: ord.unit.custom_id, payments: s.cap ? { captures: [s.cap] } : {} }], payer: { email_address: "buyer@example.com" } });
+    return J({ id: ord.id, status: ord.status, purchase_units: [{ custom_id: ord.unit.custom_id, payments: ord.caps ? { captures: [s.cap] } : {} }], payer: { email_address: "buyer@example.com" } });
   };
   return s;
 }
@@ -53,12 +53,13 @@ const PPS = `window.paypal={Buttons:(o)=>({render:async(sel)=>{const el=document
 
 async function visitor(browser, { country = "IN", phone = { width: 390, height: 844 }, co = company(), ctx = null } = {}) {
   const c = ctx || await browser.newContext({ viewport: phone, hasTouch: true, isMobile: phone.width < 600, deviceScaleFactor: 2, locale: country === "IN" ? "en-IN" : "en-US", timezoneId: country === "IN" ? "Asia/Kolkata" : "America/New_York" });
-  const net = { slow: 0, dead: new Set() }, seen = [], bad = [];
+  const net = { slow: 0, dead: new Set(), deny: new Map() }, seen = [], bad = [];
   const api = { order: core.createOrder, verify: core.verifyPayment, unlock: core.checkUnlock, restore: core.restoreUnlock, "paypal-order": core.createPaypal, "paypal-capture": core.capturePaypal, resume: resumeOrder, "move-link": move.moveLink, "move-open": move.moveOpen, "move-mail": moveMail };
   await c.route("**/apps/api/*", async (r) => {
     const q = r.request(), name = new URL(q.url()).pathname.split("/").pop(); seen.push(name);
     if (net.slow) await new Promise((ok) => setTimeout(ok, net.slow));
     if (net.dead.has(name)) return r.abort("internetdisconnected");
+    if (net.deny.has(name)) return r.fulfill({ status: net.deny.get(name), contentType: "text/html", body: "<h1>Not our answer</h1>" });
     const x = await api[name](new Request("https://kalpalabs.dpdns.org/apps/api/" + name, { method: "POST", headers: { "content-type": "application/json" }, body: q.postData() }), { env: ENV, fetchImpl: co.fetch, ip: `10.1.${++hits >> 8}.${hits & 255}`, country });
     return r.fulfill({ status: x.status, contentType: "application/json", body: await x.text() }).catch(() => {});
   });
@@ -84,7 +85,13 @@ async function visitor(browser, { country = "IN", phone = { width: 390, height: 
   v.shot = async (n) => { if (!SHOTS) return; await p.waitForTimeout(400); await p.screenshot({ path: `${SHOTS}/${n}.png` }); };
   return v;
 }
-const orders = (v) => [...v.co.orders.values()].length;
+const orders = (v) => [...v.co.orders.values()].length, charged = (v) => [...v.co.orders.values()].reduce((n, o) => n + (o.caps || 0), 0);
+// An unlock as the server would have signed it, already in this browser.
+const owned = (item, exp) => { const u = { item, pid: `pay_OWN${String(++made).padStart(11, "0")}`, exp }; return { ...u, sig: core.unlockSig(u, ENV.APP_UNLOCK_SECRET) }; };
+const own = (v, u) => v.p.evaluate((u) => localStorage.setItem("kalpa-unlock:" + u.item, JSON.stringify(u)), u);
+const payIn = async (v, button = "#rz-pay") => { await v.frame().locator("#ok").click(); await v.frame().locator("#pay").click(); await v.frame().locator(button).click(); };
+const text = (v) => v.frame().locator("main").innerText();
+const open = (v, offer = 0) => v.p.evaluate((offer) => window.KalpaPay.open({ group: "mapstory-pro", unlocks: ["mapstory-pro", "mapstory-pass"], offer, side: "in", page: "/apps/pay/mapstory-pro-in/", onPaid: () => {} }), offer);
 
 const CHECKS = {
   async "India, UPI: press Export, pay, the video starts"(b, note) {
@@ -110,7 +117,7 @@ const CHECKS = {
   },
   async "Double press makes one order, and closing then trying again uses the same one"(b) {
     const v = await visitor(b); await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pay").dblclick(); await v.frame().locator("#rz").waitFor(); assert.equal(await v.frame().locator("#rz").count(), 1);
-    await v.frame().locator("#rz-no").click(); await v.frame().getByText("Payment closed. Nothing was charged.").waitFor(); await v.frame().locator("#pay").click(); await v.frame().locator("#rz").waitFor(); assert.equal(orders(v), 1);
+    await v.frame().locator("#rz-no").click(); await v.frame().getByText(/No payment has reached us/).waitFor(); await v.frame().locator("#pay").click(); await v.frame().locator("#rz").waitFor(); assert.equal(orders(v), 1);
   },
   async "No tick, no payment"(b) {
     const v = await visitor(b); await v.load(); await v.ask(); await v.frame().locator("#pay").click(); await v.frame().getByText("Please tick the box first.").waitFor(); assert.equal(orders(v), 0); await v.shot("in-no-tick");
@@ -122,11 +129,11 @@ const CHECKS = {
     const v = await visitor(b); await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pay").click(); await v.frame().locator("#rz-late").click(); await v.frame().locator("#wait").waitFor(); await v.frame().locator("#x").click(); await v.p.waitForFunction(() => !window.KalpaPay.isOpen()); await v.running();
   },
   async "A refused card: said plainly, and the buyer can try again"(b) {
-    const v = await visitor(b, { country: "US" }); v.co.approve = "DECLINED"; await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pp-pay").click(); await v.frame().getByText(/could not take this card/).waitFor();
+    const v = await visitor(b, { country: "US" }); v.co.approve = "DECLINED"; await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pp-pay").click(); await v.frame().getByText(/could not take this payment/).waitFor();
     v.co.approve = "COMPLETED"; await v.frame().locator("#pp-pay").click(); await v.running();
   },
   async "PayPal cancelled: nothing charged, the trip untouched"(b) {
-    const v = await visitor(b, { country: "US" }); await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pp-no").click(); await v.frame().getByText("Payment closed. Nothing was charged.").waitFor(); await v.frame().locator("#x").click(); await v.p.waitForFunction(() => !window.KalpaPay.isOpen()); assert.equal(await v.p.textContent("#ms-tier"), "Free"); assert.equal(await v.p.locator("#d-export").isVisible(), true);
+    const v = await visitor(b, { country: "US" }); await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pp-no").click(); await v.frame().getByText(/No payment has reached us/).waitFor(); await v.frame().locator("#x").click(); await v.p.waitForFunction(() => !window.KalpaPay.isOpen()); assert.equal(await v.p.textContent("#ms-tier"), "Free"); assert.equal(await v.p.locator("#d-export").isVisible(), true);
   },
   async "A slow network (3 s an answer)"(b) {
     const v = await visitor(b); await v.load(); v.net.slow = 3000; await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pay").click(); await v.frame().locator("#rz-pay").click(); await v.running();
@@ -147,6 +154,58 @@ const CHECKS = {
     const w = await visitor(b, { co: v.co }); await w.p.goto(BASE + "/apps/open/" + new URL(url).hash); await w.shot("open-here"); await w.tap("#go"); await w.p.waitForURL("**/map-story/"); note(`${w.taps} tap on the new phone`);
     const u = await w.p.evaluate(() => JSON.parse(localStorage.getItem("kalpa-unlock:mapstory-pro"))); assert.equal(u.pid, v.co.pays[0].id);
     const x = await visitor(b, { co: v.co }); await x.p.goto(BASE + "/apps/open/" + new URL(url).hash); await x.tap("#go"); await x.p.getByText(/already used/).waitFor();
+  },
+  async "Paid, but no answer reaches us: never called unpaid, no second Pay button, and Check now finishes it"(b) {
+    const v = await visitor(b); await v.load(); await v.ask(); v.net.dead.add("verify"); v.net.dead.add("resume"); await payIn(v);
+    await v.frame().getByText("We can't check your payment right now").waitFor({ timeout: 40000 }); assert.doesNotMatch(await text(v), /nothing was charged|Pay ₹/i); assert.equal(await v.frame().locator("#pay").isVisible(), false); await v.shot("in-cant-check");
+    v.net.dead.clear(); await v.frame().locator("#again").click(); await v.running(); assert.equal(orders(v), 1);
+  },
+  async "Paid, the tab died, and Razorpay can't be reached: the sheet says don't pay again"(b) {
+    const v = await visitor(b); await v.load(); await v.ask(); await payIn(v, "#rz-gone"); await v.p.waitForTimeout(300); await v.p.close();
+    const w = await visitor(b, { ctx: v.c, co: v.co }); w.net.dead.add("resume"); await w.c.unroute("**/apps/api/resume"); await w.c.route("**/apps/api/resume", (r) => r.abort()); await w.load(); await open(w); await w.frame().locator("#wait").waitFor(); assert.equal(await w.frame().locator("#pay").isVisible(), false);
+  },
+  async "A strange answer (403, 404) never loses a paid order"(b) {
+    const v = await visitor(b); await v.load(); await v.ask(); await payIn(v, "#rz-gone"); await v.p.waitForTimeout(300);
+    for (const code of [403, 404]) { v.net.deny.set("resume", code); await v.load(); await v.p.waitForTimeout(800); assert.equal(await v.p.textContent("#ms-tier"), "Free"); assert.equal(await v.p.evaluate(() => window.KalpaOrders.list().length), 1); }
+    v.net.deny.clear(); await v.load(); await v.running();
+  },
+  async "Two PayPal orders approved, neither finished: only one is ever charged"(b) {
+    const v = await visitor(b, { country: "US" }); await v.load();
+    const ids = await v.p.evaluate(async () => { const O = window.KalpaOrders, out = []; for (const [item, unlocks] of [["mapstory-pro-intl", "mapstory-pro"], ["mapstory-pass-intl", "mapstory-pass"]]) { const r = await O.post("/apps/api/paypal-order", { item, age: "yes", sheet: true }); O.save({ provider: "paypal", item, unlocks, order_id: r.body.order_id, claim: r.body.claim, at: Date.now(), opened: true }); out.push(r.body.order_id); } return out; });
+    for (const id of ids) v.co.orders.get(id).status = "APPROVED";
+    for (let i = 0; i < 3; i++) { await v.load(); await v.p.waitForTimeout(1200); }
+    assert.equal(charged(v), 1);
+  },
+  async "A refused PayPal payment is not taken later by itself, and the next try gets its own order"(b) {
+    const v = await visitor(b, { country: "US" }); v.co.approve = "DECLINED"; await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pp-pay").click(); await v.frame().getByText(/could not take this payment/).waitFor(); await v.frame().locator("#x").click();
+    v.co.approve = "COMPLETED"; await v.load(); await v.p.waitForTimeout(1200); assert.equal(charged(v), 0);
+    await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pp-pay").click(); await v.running(); assert.equal(orders(v), 2); assert.equal(charged(v), 1);
+  },
+  async "With the 30-day pass on, lifetime can be bought, and is not called paid before it is"(b) {
+    const v = await visitor(b); await v.load(); await own(v, owned("mapstory-pass", Date.now() + 9 * 86400000)); await v.load(); await v.p.waitForFunction(() => document.getElementById("ms-tier").textContent !== "Free");
+    await open(v); await v.frame().locator("#pay").waitFor(); assert.equal(await v.frame().locator("#done").isVisible(), false); await payIn(v); await v.frame().getByText("Paid. Pro is on.").waitFor(); assert.equal(await v.p.evaluate(() => window.KalpaOrders.unlockOf("mapstory-pro").pid.startsWith("pay_TEST")), true);
+  },
+  async "Owned already: said so, no payment offered; and when we can't check, still none"(b) {
+    const v = await visitor(b); await v.load(); await own(v, owned("mapstory-pro", 0)); await v.load(); await open(v); await v.frame().getByText("Pro is already on.").waitFor(); await v.load();
+    v.net.deny.set("unlock", 503); await open(v); await v.frame().getByText("We can't check your Pro right now").waitFor(); assert.equal(await v.frame().locator("#pay").isVisible(), false); assert.equal(orders(v), 0);
+  },
+  async "An old ended pass and a look at the full page is not a payment"(b) {
+    const v = await visitor(b); await v.load(); await own(v, owned("mapstory-pass", Date.now() - 86400000));
+    assert.equal(await v.p.evaluate(() => { window.KalpaOrders.saveWant("mapstory-pass", { quality: "1080p" }); return window.KalpaOrders.resume(["mapstory-pro", "mapstory-pass"]); }), null);
+  },
+  async "Storage blocked (a strict private window): closing the sheet while the bank is slow still ends in Pro"(b) {
+    const v = await visitor(b); await v.c.addInitScript(() => { for (const k of ["getItem", "setItem"]) Storage.prototype[k] = () => { throw new DOMException("blocked", "SecurityError"); }; });
+    await v.load(); await v.ask(); await payIn(v, "#rz-late"); await v.frame().locator("#wait").waitFor(); await v.frame().locator("#x").click(); await v.p.waitForFunction(() => !window.KalpaPay.isOpen()); await v.running(); assert.equal(orders(v), 1);
+  },
+  async "Storage full: a second press still uses the first order"(b) {
+    const v = await visitor(b); await v.c.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
+    await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pay").click(); await v.frame().locator("#rz-no").click(); await v.frame().getByText(/No payment has reached us/).waitFor(); await v.frame().locator("#pay").click(); await v.frame().locator("#rz").waitFor(); assert.equal(orders(v), 1);
+  },
+  async "Escape pressed while the first answer is on its way: Pro still comes on"(b) {
+    const v = await visitor(b); await v.load(); await v.ask(); v.net.slow = 2500; await payIn(v); await v.frame().locator("#wait").waitFor(); await v.p.keyboard.press("Escape"); await v.p.waitForFunction(() => !window.KalpaPay.isOpen()); await v.running();
+  },
+  async "UPI approved only after the window was closed: the open sheet notices"(b) {
+    const v = await visitor(b); await v.load(); await v.ask(); await v.frame().locator("#ok").click(); await v.frame().locator("#pay").click(); await v.frame().locator("#rz-no").click(); await v.frame().getByText(/No payment has reached us/).waitFor(); v.co.pay([...v.co.orders.keys()][0]); await v.running();
   },
   async "On a computer"(b) {
     const v = await visitor(b, { phone: { width: 1280, height: 800 } }); await v.load(); await v.ask("4k"); await v.shot("wide-sheet"); await v.frame().locator("#ok").click(); await v.frame().locator("#pay").click(); await v.frame().locator("#rz-pay").click(); await v.running(); assert.deepEqual(v.bad, []);

@@ -1,13 +1,10 @@
 // Export: quality, the run with progress and cancel, and the finished file. Every frame waits for its map pictures, so a slow
 // connection makes the export slower, never blurry.
-import { ArrayBufferTarget, Muxer } from "mp4-muxer";
-import { Cancelled, encodeRecorder, encodeWebCodecs, sizeLabel } from "../../export/encode.js";
+import { sizeLabel } from "../../export/encode.js";
 import { QUALITIES, describePlan, eta, fileName, pickEncoder, qualityOptions } from "../../export/plan.js";
-import { TripScene } from "../scene.js";
-import { addSound, pickAudio } from "../audio-track.js";
-import { soundFor } from "./sound-ui.js";
+import { pickAudio } from "../audio-track.js";
+import { film, holdPage } from "./filming.js";
 import { ASPECTS, summary } from "../model.js";
-import { flagNow, country } from "../flags.js";
 import { $, clear, clock, on, show, text, toast } from "../../ui/dom.js";
 import { play } from "./preview.js";
 import { openPro } from "../../studio/pro-sheet.js";
@@ -122,92 +119,6 @@ function progressBar() {
     text($("x-pct"), `${Math.round(p * 100)}%${timeLeft(eta(done, total, performance.now() - t0))}`);
   };
 }
-// Keeps the page open and the screen on while a video is made. Returns the function that lets both go again.
-async function holdPage() {
-  const guard = (e) => {
-    e.preventDefault();
-    e.returnValue = "";
-  };
-  addEventListener("beforeunload", guard);
-  let lock = null;
-  try {
-    lock = await navigator.wakeLock.request("screen");
-  } catch {
-    /* the screen may dim; the export carries on */
-  }
-  return () => {
-    removeEventListener("beforeunload", guard);
-    if (lock)
-      lock.release().catch(() => {
-        /* the screen lock may already be gone */
-      });
-  };
-}
-async function soundTrack(plan, t) {
-  if (!audio) return null;
-  try {
-    const pcm = await soundFor(plan, t);
-    return pcm && { config: audio, write: (muxer) => addSound(muxer, pcm, audio, window.AudioEncoder, window.AudioData) };
-  } catch (e) {
-    throw Object.assign(new Error("sound"), { say: e && e.name === "AudioProblem" ? e.message : "" });
-  }
-}
-// Makes the file as fast as the device can: each frame waits for its map pictures, then is drawn and packed.
-async function makeFast({ plan, canvas, scene, look, onProgress, signal }) {
-  return encodeWebCodecs({
-    plan,
-    canvas,
-    frames: Math.max(1, Math.ceil(scene.plan.total * plan.fps)),
-    prepare: (i) => scene.ready(i / plan.fps, look.sharp),
-    draw: (i) => scene.draw(i / plan.fps, look),
-    VideoEncoder: window.VideoEncoder,
-    VideoFrame: window.VideoFrame,
-    Muxer,
-    ArrayBufferTarget,
-    audio: await soundTrack(scene.plan, trip()),
-    onProgress,
-    signal,
-  });
-}
-// A recorder films in real time, so all pictures are fetched before it starts.
-async function makeLive({ plan, canvas, scene, look, onProgress, signal }) {
-  const total = scene.plan.total;
-  for (let s = 0; s <= total; s += 0.25) {
-    if (signal.aborted) throw new Cancelled();
-    await scene.ready(s, look.sharp);
-    text($("x-pct"), `Loading the map, ${Math.round((s / total) * 100)}%`);
-  }
-  return encodeRecorder({
-    plan,
-    canvas,
-    seconds: total,
-    drawAt: (s) => scene.draw(s, look),
-    MediaRecorder: window.MediaRecorder,
-    onProgress,
-    signal,
-    raf: (f) => requestAnimationFrame(f),
-    clock: () => performance.now() / 1000,
-  });
-}
-async function film(plan, signal, onProgress) {
-  const canvas = Object.assign(document.createElement("canvas"), { width: plan.W, height: plan.H }),
-    look = { mark: app.pro.pro ? "" : "Made with Kalpa Map Story", sharp: plan.H * plan.W > 3e6 ? 1.5 : 1.15 },
-    scene = new TripScene({
-      canvas,
-      loadTile: app.assets.tile,
-      flags: flagNow,
-      countries: country,
-      photos: (id) => app.photos.get(id) || null,
-      maxZoom: app.maxZoom,
-    });
-  try {
-    scene.set(trip(), app.legs);
-    const make = plan.kind === "webcodecs" ? makeFast : makeLive;
-    finish(await make({ plan, canvas, scene, look, onProgress, signal }), plan, scene.plan.total);
-  } finally {
-    scene.dispose();
-  }
-}
 const REASONS = [
   [/^sound$/, "The music did not load. Check your connection and try again, or pick “No music”; your trip is safe."],
   [/memory|allocation|quota/i, "Your device ran out of memory making this video."],
@@ -239,7 +150,8 @@ async function run() {
   const onProgress = progressBar(),
     release = await holdPage();
   try {
-    await film(plan, app.exporting.signal, onProgress);
+    const { blob, total } = await film(plan, audio, app.exporting.signal, onProgress);
+    finish(blob, plan, total);
   } catch (e) {
     failed(e, plan);
   } finally {

@@ -2,7 +2,7 @@
 // another device. Razorpay, PayPal and the mailer are faked; no network. Run: node --test 00-hq/site/tests/app-sheet.test.mjs
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { createOrder, createPaypal, checkUnlock, unlockSig, product } from "../netlify/functions/_apps/pay-core.mjs";
+import { createOrder, createPaypal, checkUnlock, unlockSig, product, sellerOf, payPage } from "../netlify/functions/_apps/pay-core.mjs";
 import { makeClaim, claimTime, makeTicket, readTicket } from "../netlify/functions/_apps/claim.mjs";
 import { resumeOrder, TAKE_MS } from "../netlify/functions/_apps/resume.mjs";
 import { sheetPage, sheetOf } from "../netlify/functions/_apps/sheet.mjs";
@@ -43,7 +43,7 @@ function razorpay(payments, { item = "mapstory-pro-in", amount = product(item).a
   };
 }
 const pay = (o = {}) => ({ id: "pay_Test12345678", order_id: ORDER, status: "captured", amount: product("mapstory-pro-in").amount, currency: "INR", amount_refunded: 0, created_at: NOW / 1000 - 60, ...o });
-const resume = (body, o) => call(resumeOrder, body, o);
+const resume = (body, o = {}) => call(resumeOrder, body, o);
 const rzpBody = (o = {}) => ({ provider: "razorpay", order_id: ORDER, claim: makeClaim(KEY, "razorpay", ORDER, NOW - 60000), ...o });
 
 test("a claim fits only its own order, company, key and month", () => {
@@ -101,15 +101,15 @@ test("resume: without a true claim nothing is looked up, even for a real paid or
 });
 
 const PPO = "5O190127TN364715T";
-function paypal({ status = "APPROVED", capture = "COMPLETED", email = "buyer@example.com" } = {}) {
+function paypal({ status = "APPROVED", capture = "COMPLETED", email = "buyer@example.com", refuse = false } = {}) {
   const c = { id: "8AB12345CD678901E", status: capture, amount: { currency_code: "USD", value: (product("mapstory-pro-intl").amount / 100).toFixed(2) }, custom_id: "mapstory-pro-intl", create_time: "2026-12-31T11:59:00Z", supplementary_data: { related_ids: { order_id: PPO } } };
   const order = { id: PPO, status: "COMPLETED", purchase_units: [{ custom_id: c.custom_id, payments: { captures: [c] } }], payer: { email_address: email } }, calls = [];
   const f = async (url, o = {}) => {
     const p = String(url).replace(/^https:\/\/api-m\.(sandbox\.)?paypal\.com/, ""); calls.push([p, o]);
     if (p === "/v1/oauth2/token") return J({ access_token: "tok", expires_in: 3600 });
     if (p === "/v2/checkout/orders") return J({ id: PPO, status: "CREATED" }, 201);
-    if (p === `/v2/checkout/orders/${PPO}/capture`) return J(order, 201);
-    if (p === `/v2/checkout/orders/${PPO}`) return J({ ...order, status });
+    if (p === `/v2/checkout/orders/${PPO}/capture`) return refuse ? J({ details: [{ issue: "INSTRUMENT_DECLINED" }] }, 422) : J(order, 201);
+    if (p === `/v2/checkout/orders/${PPO}`) return J({ ...order, status, purchase_units: status === "COMPLETED" ? order.purchase_units : [{}] });
     if (p.startsWith("/v2/payments/captures/")) return J(c);
     return J({ ok: true, left: 50 });
   };
@@ -127,13 +127,49 @@ test("PayPal: the sheet's order names no payment source and needs no approval li
 });
 
 test("PayPal resume: an approved order is charged only soon after; an old or unapproved one never", async () => {
-  const f = paypal(), r = await resume(ppBody(), { fetchImpl: f });
+  const f = paypal(), r = await resume({ ...ppBody(), take: true }, { fetchImpl: f });
   assert.equal(r.body.paid, true); assert.equal(r.body.unlock.pid, "pp_8AB12345CD678901E");
   for (const [o, at] of [[{ status: "APPROVED" }, NOW - TAKE_MS - 1], [{ status: "CREATED" }, NOW], [{ status: "PAYER_ACTION_REQUIRED" }, NOW]]) {
-    const g = paypal(o), x = await resume(ppBody(at), { fetchImpl: g });
+    const g = paypal(o), x = await resume({ ...ppBody(at), take: true }, { fetchImpl: g });
     assert.equal(x.body.paid, false); assert.equal(g.calls.some(([p]) => p.endsWith("/capture")), false);
   }
   assert.equal((await resume(ppBody(NOW - DAY), { fetchImpl: paypal({ status: "COMPLETED" }) })).body.paid, true, "money already taken always counts");
+});
+
+test("resume always says where the order stands, so the page never guesses from a status code", async () => {
+  const at = async (list) => (await resume(rzpBody(), { fetchImpl: razorpay(list) })).body;
+  assert.equal((await at([pay({ status: "created" })])).status, "pending", "a UPI request the buyer may still approve");
+  assert.equal((await at([pay({ status: "created", created_at: NOW / 1000 - 3600 })])).status, "open", "given up an hour ago");
+  assert.equal((await at([pay({ id: "pay_Extra1234567", status: "refunded", amount_refunded: 99900 }), pay()])).unlock.pid, "pay_Test12345678", "an extra payment sent back never ends the good one");
+  assert.equal((await at([pay({ amount_refunded: 99900 })])).status, "refunded");
+  assert.equal((await resume(rzpBody({ claim: "a.b" }))).body.status, "not_ours");
+  assert.equal((await resume(rzpBody(), { fetchImpl: razorpay([], { down: true }) })).body.status, undefined, "unknown has no status");
+});
+
+test("PayPal resume: a refused payment is said as refused, and one the browser says not to finish is left alone", async () => {
+  const no = paypal({ refuse: true }), r = await resume({ ...ppBody(), take: true }, { fetchImpl: no });
+  assert.equal(r.body.status, "refused"); assert.equal(r.body.paid, false);
+  const f = paypal(), left = await resume({ ...ppBody(), take: false }, { fetchImpl: f });
+  assert.equal(left.body.status, "open"); assert.equal(f.calls.some(([p]) => p.endsWith("/capture")), false);
+  assert.equal((await resume({ ...ppBody(), take: false }, { fetchImpl: paypal({ status: "COMPLETED" }) })).body.paid, true, "money already taken always counts");
+  assert.equal((await resume(ppBody(), { fetchImpl: paypal({ status: "COMPLETED", capture: "REFUNDED" }) })).body.status, "refunded");
+});
+
+test("the sheet and the full page name the same seller, and both say when it is not open", async () => {
+  const dodo = { APP_DODO_ON: "yes", DODO_API_KEY: "d".repeat(40) }, noPaypal = { ...ENV, PAYPAL_CLIENT_ID: "", PAYPAL_CLIENT_SECRET: "" };
+  for (const env of [ENV, noPaypal, { ...ENV, ...dodo }, { ...noPaypal, ...dodo }]) for (const country of ["IN", "US", "DE"]) {
+    const html = await sheetPage("mapstory-pro", { env, ip: ip(), country }).text(), o = JSON.parse(/id="data">(.*?)<\/script>/s.exec(html)[1]).offers[0];
+    const s = sellerOf(o.id, country, env), page = await payPage(o.id, { env, ip: ip(), country }).text();
+    assert.equal(o.via, s.via); assert.equal(o.live, s.live && product(o.id).on_sale);
+    assert.equal(/id="off"/.test(page), !o.live, `${o.id} ${country}`);
+  }
+  assert.equal(sellerOf("mapstory-pro-intl", "DE", ENV).live, false, "no Dodo, no sale to Germany");
+});
+
+test("the same browser asking twice, because the answer got lost, is one use; another browser is not", async () => {
+  const store = blobs(), t = ticketOf(await link(store)), me = "a".repeat(32), go = (device) => call(moveOpen, { ticket: t, device }, { store });
+  assert.equal((await go(me)).status, 200); assert.equal((await go(me)).status, 200);
+  assert.equal((await go("b".repeat(32))).status, 410); assert.equal((await go("a,b")).status, 410); assert.equal((await go()).status, 410);
 });
 
 test("the sheet page: right company for the country, only that company allowed, framed only by us", async () => {

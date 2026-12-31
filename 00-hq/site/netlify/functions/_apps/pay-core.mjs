@@ -77,6 +77,12 @@ export const liveFor = (p, env) => (viaPaypal(p) ? paypalReady(env) : ready(env)
 // Dodo"). Off until APP_DODO_ON=yes, DODO_API_KEY and that offer's APP_DODO_PRODUCT_<OFFER> are set (see dodo.mjs).
 export const dodoReady = (env, id) => !!(dodoKeys(env) && unlockKey(env) && dodoProduct(env, id));
 export const viaDodo = (p, country) => viaPaypal(p) && viaDodoCountry(country);
+// Who sells offer id to a buyer in this country, and whether they can right now: {via: "razorpay"|"paypal"|"dodo", live}.
+// EU, EEA and UK buyers always use Dodo; other buyers abroad use it only while PayPal is not set up.
+export function sellerOf(id, country, env) {
+  const p = product(id), dodo = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id));
+  return { via: dodo ? "dodo" : viaPaypal(p) ? "paypal" : "razorpay", live: dodo ? dodoReady(env, id) : liveFor(p, env) };
+}
 
 export function unlockSig(u, key) {
   return createHmac("sha256", key).update(`kalpa-app-unlock-v2|${u.item}|${u.pid}|${u.exp}`).digest("hex");
@@ -535,8 +541,7 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title>${CHECKOUT_TOKENS}<style>${CHECKOUT_CSS}</style></head><body><main><h1>Not found</h1><p class="what">This checkout page does not exist.</p><a class="btn primary" href="/">Kalpa Labs home</a></main></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
-  // dd: EU/EEA/UK always use Dodo; other international buyers also use Dodo when PayPal is unset.
-  const dd = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id)), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
+  const { via: seller, live } = sellerOf(id, country, env), dd = seller === "dodo", pp = seller === "paypal", on = p.on_sale && live, cost = price(p);
   const gone = !p.on_sale && !!p.paused, anyLive = (ready(env) || paypalReady(env) || !!dodoKeys(env)) && !gone, back = gone ? "/" : p.app;
   const why = !p.on_sale ? `<p id="off"><b>${esc(offLine(p))}</b></p>`
     : dd ? `<p id="off"><b>Paying from the EU, EEA or UK opens soon.</b> Nothing is charged until then.</p>`

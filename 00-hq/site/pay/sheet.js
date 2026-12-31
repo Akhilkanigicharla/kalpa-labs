@@ -52,14 +52,15 @@
     if (!paid && was && was.onClose) was.onClose();
     return was;
   }
-  // The buyer closed the sheet while the payment company was still confirming: keep asking for about four minutes.
+  // The buyer closed the sheet with a payment window opened or a payment on its way: keep asking for about four minutes. With storage
+  // blocked, the frame's orders come along with its "close", since this page's memory is then the only place left for them.
   function follow(was, n) {
     if (n > 11) return;
     setTimeout(function () {
-      if (now) return;
+      if (now) return; // the sheet is open again and looks for itself
       window.KalpaOrders.resume(was.unlocks).then(function (r) {
         if (r && r.state === "paid") { if (was.onPaid) was.onPaid({ unlock: r.unlock, payment_id: r.payment_id, want: r.order.want }); }
-        else if (r && r.state !== "over") follow(was, n + 1);
+        else if (r && (r.state === "pending" || r.state === "unknown" || r.state === "open")) follow(was, n + 1);
       });
     }, 5000 + n * 3000);
   }
@@ -71,7 +72,7 @@
       frame.contentWindow.postMessage({ kalpaPay: "start", offer: now.offer || 0, want: now.want || null }, location.origin);
       frame.focus();
     } else if (d.kalpaPay === "side") { var o = now; close(true); o.side = d.side; open(o); }
-    else if (d.kalpaPay === "close") { var left = close(false); if (d.pending) follow(left, 0); }
+    else if (d.kalpaPay === "close") { (d.orders || []).forEach(window.KalpaOrders.save); var left = close(false); if (d.pending) follow(left, 0); }
     else if (d.kalpaPay === "paid" && d.unlock) { var was = close(true); if (was.onPaid) was.onPaid({ unlock: d.unlock, payment_id: d.payment_id, want: d.want || was.want || null }); }
   });
 

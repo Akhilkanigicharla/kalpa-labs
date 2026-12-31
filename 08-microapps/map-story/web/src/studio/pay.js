@@ -43,9 +43,10 @@ export function bindPay(then) {
     if (pay({ offer: m[1] === "pass" ? 1 : 0, side: m[2], then })) e.preventDefault();
   });
 }
-// On every start: was there a payment this browser never heard back from?
+// On every start: was there a payment this browser never heard back from? With the 30-day pass on, a lifetime payment still counts.
 export async function finishPayment(state, then) {
-  if (state.pro || !window.KalpaPay) return;
-  const r = await window.KalpaPay.resume(NAMES).catch(() => null);
+  const names = NAMES.slice(0, state.pro ? NAMES.indexOf(state.item) : NAMES.length);
+  if (!names.length || !window.KalpaPay) return;
+  const r = await window.KalpaPay.resume(names);
   if (r && r.state === "paid") await unlocked({ unlock: r.unlock, want: r.order.want }, then);
 }

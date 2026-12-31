@@ -23,6 +23,7 @@ PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeb
 PRIVATE.add("map-story/trip/index.html")   # trip video maker: noindex and unlinked until its world map data is hosted and Akhil says yes (31 Dec 2026)
 PRIVATE.add("chart-story/404.html")   # Chart Story app's own not-found page (24 Dec 2026), noindex
 PRIVATE.add("tab-lifeboat/uninstall.html")   # "why did you leave?" page after an uninstall, noindex (moved off GitHub Pages 22 Dec 2026)
+PRIVATE.add("apps/open/index.html")   # opens a paid app on another device from a private link in the #; noindex (31 Dec 2026)
 PRIVATE.add("dynamic.html")   # b8 Kalpa QR Pro owner dashboard: behind an account key, noindex (23 Dec 2026)
 
 # Paths the deploy adds at staging time, not in this folder: 00-hq/launch/stage_site.sh builds the free study tracker from

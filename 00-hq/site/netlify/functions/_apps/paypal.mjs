@@ -100,7 +100,8 @@ export async function getPaypalOrder(k, orderId, { fetchImpl = fetch } = {}) {
   if (!ORDER.test(String(orderId || ""))) return { ok: false, status: 400 };
   const r = await call(k, `/v2/checkout/orders/${orderId}`, { fetchImpl });
   if (!r.ok) return { ok: false, status: r.status };
-  return { ok: true, order_status: String(r.j.status || ""), email: String((r.j.payer && r.j.payer.email_address) || "") };
+  const pu = (r.j.purchase_units || [])[0] || {}, cap = ((pu.payments && pu.payments.captures) || [])[0];
+  return { ok: true, order_status: String(r.j.status || ""), capture: String((cap && cap.status) || ""), email: String((r.j.payer && r.j.payer.email_address) || "") };
 }
 
 export async function getCapture(k, captureId, { fetchImpl = fetch } = {}) {

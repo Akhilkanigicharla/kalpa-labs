@@ -8,7 +8,7 @@
   go.addEventListener("click", function () {
     if (go.disabled) return;
     go.disabled = true; say("Opening…");
-    window.KalpaOrders.post("/apps/api/move-open", { ticket: ticket }).then(function (r) {
+    window.KalpaOrders.post("/apps/api/move-open", { ticket: ticket, device: window.KalpaOrders.device() }).then(function (r) {
       if (r.body.paid && r.body.unlock) {
         window.KalpaOrders.keep(r.body.unlock);
         history.replaceState(null, "", location.pathname);

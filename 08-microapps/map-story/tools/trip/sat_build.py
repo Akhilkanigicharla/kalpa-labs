@@ -1,7 +1,7 @@
 """S2 cells + sea depth -> 512 px web-mercator tiles (webp). sat_build.py w s e n zmax out"""
 import os,sys,math,io,time,urllib.request,functools
 import numpy as np, cv2
-from PIL import Image
+import pic
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0,os.path.dirname(__file__)); from s2_fetch import name
 SRC=os.environ.get('S2','data/s2_8'); N=int(os.environ.get('S2N','1500')); Q=82
@@ -19,7 +19,7 @@ def elev(z,x,y):
                 time.sleep(1+t)
         with open(f'{p}.{os.getpid()}','wb') as f: f.write(b)
         os.replace(f'{p}.{os.getpid()}',p)   # four processes may want the same file at once
-    a=np.asarray(Image.open(p).convert('RGB')).astype(np.float32); return a[...,0]*256+a[...,1]+a[...,2]/256-32768
+    a=pic.load(p).astype(np.float32); return a[...,0]*256+a[...,1]+a[...,2]/256-32768
 def elev_for(z,x,y):
     # sea depth is coarse data, so take it 2 levels up and smooth it
     ez=max(0,min(z-1,7)); s=2**(z-ez); tx,ty=x//s,y//s; m=2**ez
@@ -75,7 +75,7 @@ def tile(z,x,y):
     glow=np.clip(land-np.array([34,78,92],np.float32),0,None)*.55*f[...,None]*ss(-55,-8,cv2.GaussianBlur(e,(0,0),6))[...,None]      # reefs and sand bars show through
     c=np.where(has[...,None],land,o)*(1-w)+(o+glow)*w
     return np.clip(c[P:-P,P:-P],0,255).astype(np.uint8)
-def save(a,p): os.makedirs(os.path.dirname(p),exist_ok=True); Image.fromarray(a).save(p,'WEBP',quality=Q,method=4)
+def save(a,p): os.makedirs(os.path.dirname(p),exist_ok=True); pic.save(a,p,Q)
 def job(a):
     z,x,y,out=a; p=f'{out}/{z}/{x}/{y}.webp'
     if not os.path.exists(p): save(tile(z,x,y),p)

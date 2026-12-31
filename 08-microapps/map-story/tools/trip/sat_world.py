@@ -50,14 +50,10 @@ def fetch(c):
 
 
 def parents(a):
-    from PIL import Image
+    import pic
     out, z, x, y = a
-    c = Image.new("RGB", (1024, 1024))
-    for i in (0, 1):
-        for j in (0, 1):
-            c.paste(Image.open(f"{out}/{z + 1}/{2 * x + i}/{2 * y + j}.webp"), (i * 512, j * 512))
     os.makedirs(f"{out}/{z}/{x}", exist_ok=True)
-    c.resize((512, 512), Image.LANCZOS).save(f"{out}/{z}/{x}/{y}.webp", quality=82, method=4)
+    pic.parent({(i, j): f"{out}/{z + 1}/{2 * x + i}/{2 * y + j}.webp" for i in (0, 1) for j in (0, 1)}, f"{out}/{z}/{x}/{y}.webp")
 
 
 def main(shard, of, out, limit=None):

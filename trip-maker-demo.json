@@ -1,0 +1,14 @@
+{
+ "id": "trip-maker-demo",
+ "title": "Trip maker demo video, upright and wide",
+ "next": [
+  "test Kokoro voice and faster-whisper captions on one line first",
+  "record the real screen: result, typing stops, vehicles, styles, export, price, what you get, steps after paying",
+  "show Akhil before anything is published"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:11:09+00:00",
+ "pr": 407,
+ "at": "2026-12-31T09:11:09+00:00"
+}

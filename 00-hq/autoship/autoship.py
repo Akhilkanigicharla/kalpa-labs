@@ -41,7 +41,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents"))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "tools"))
 import runner  # noqa: E402  (free-model routes, daily quotas, call())
-import build_tasks as B, second_try, ui_rules  # noqa: E402  (the free builder: queued company work, not only site findings)
+import build_tasks as B, second_try, ui_rules, waiting  # noqa: E402  (the free builder: queued company work, not only site findings)
 from findings import github_ideas, lighthouse_lines, run_lines  # noqa: E402,F401
 from reserve import reserve_release  # noqa: E402  (Akhil's one-deploy release of the kept-back deploy)
 
@@ -371,9 +371,7 @@ def cmd_research(a, env):
                     "tries": 0}
             q["items"].append(item)
             added.append(item)
-    ready = [i for i in q["items"] if i["status"] == "ready"]
-    for old in ready[: max(0, len(ready) - pol["limits"]["ready_cap"])]:  # keep the queue small: oldest extra ideas expire
-        old["status"], old["why_status"] = "expired", "queue full"
+    waiting.expire_ideas(q["items"], pol["limits"]["ready_cap"])
     q["items"] = q["items"][-300:]
     if not a.dry_run:
         save(QUEUE, q)
@@ -490,7 +488,7 @@ def finish_code(a, env, q, it, ok, problems, model):
     if not ok:
         it["why_status"] = "; ".join(problems)[:600]
         it["tries"] -= model is None or str(model).startswith("local/")  # every free model was busy or used up: not the task's fault
-        if str(model).startswith("local/"):  # the small model on the runner could not do it either: next task now, this one after the free calls reset
+        if str(model).startswith("local/") or (model is None and env.get("KL_LOCAL_URL")):  # not even the small model on the runner: next task now, this one after the free calls reset
             it["quota_day"] = it["last_try"][:10]
         if it["tries"] >= 2:
             it["status"] = "failed"

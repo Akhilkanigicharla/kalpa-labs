@@ -10245,8 +10245,20 @@
    "00-hq/knowledge/M-hq-site-2026w53-proof.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md"
   ],
-  "updated": "2026-12-31T02:00:28Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T02:22:08Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "qwen/qwen3.8-27b",
+  "role": "content-video",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add a shot list with specific timings for every visual element (currently only scene ranges).\n- Mark each claim as verified, wrong, or unproven in the script.\n- Provide three sources for key claims (e.g., \"small AI tools\", \"buyers anywhere in the world\").\n- Ensure captions are explicitly labeled and distinct from the spoken script if required by format.\n- Verify that \"heavy software\" comparison is not a banned claim (it is not, but ensure no implied superiority over specific rivals like OneTab).",
+  "draft_prev": "SCENE 1 (0-3s): SAY: Stop using heavy software for every small task. | SHOW: On-screen text: \"Ditch the complex apps\" Clean dark-mode screen showing a cluttered workspace.\nSCENE 2 (3-11s): SAY: First, pick one task you want to finish today without getting distracted. | SHOW: On-screen text: \"1. Pick one task\" Clean minimal checklist on a laptop screen.\nSCENE 3 (11-20s): SAY: Next, open a small AI tool built for that single job. | SHOW: On-screen text: \"2. Open a focused tool\" Screen recording of https://kalpalabs.dpdns.org/ showing small AI tools.\nSCENE 4 (20-29s): SAY: Finish the work fast without learning a heavy software suite. | SHOW: On-screen text: \"3. Finish the work\" Simple tool interface completing one task cleanly.\nSCENE 5 (29-38s): SAY: Kalpa Labs builds small AI tools for buyers anywhere in the world. Visit kalpalabs.dpdns.org. | SHOW: On-screen text: \"Try Kalpa Labs today\" Homepage of https://kalpalabs.dpdns.org/ with tool cards.\nCAPTION: You do not need a complex app for every small task.\n1. Pick one task you want to finish today.\n2. Open a small AI tool built for that single job.\n3. Finish the work without learning a heavy software suite.\nKalpa Labs builds small AI tools and apps that do one job well, for buyers anywhere in the world.\nhttps://kalpalabs.dpdns.org/",
+  "best_rank": 16
  },
  {
   "id": "M-hq-site-2026w53-image",
@@ -10272,6 +10284,13 @@
    "00-hq/knowledge/M-hq-site-2026w53-copy.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/brands/hq.json"
+  ],
+  "updated": "2026-12-31T02:23:26Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "IMAGE 1: Minimalist UI dashboard of a single AI tool, dark slate background (#0B0F19), amber accents (#F59E0B) for buttons and icons, a centered task card with a checkmark icon, a “Done” button, subtle shadow, no text beyond “One Tool” in amber, clean lines, high‑contrast, 4k resolution | ALT: A dark‑themed dashboard showing a single AI tool interface with a task card and a “Done” button highlighted in amber.\n\nIMAGE 2: Study tracker interface, dark slate background, amber highlights, list of exam topics with checkboxes, a progress bar, a “Study Tracker” title in amber, minimalistic, no people, high‑contrast, 4k resolution | ALT: A dark‑themed study tracker screen with a list of topics, checkboxes, and a progress bar, titled “Study Tracker” in amber.\n\nIMAGE 3: Browser tab bar illustration, dark slate background, amber tabs, one tab labeled “Tab Lifeboat” in amber, other tabs muted, subtle 3‑D effect, no text beyond title, high‑contrast, 4k resolution | ALT: A browser tab bar with several tabs, one highlighted tab labeled “Tab Lifeboat” in amber against a dark slate background.",
+   "openai/gpt-oss-20b"
   ]
  },
  {

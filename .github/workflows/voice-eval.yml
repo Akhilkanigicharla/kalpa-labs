@@ -1,0 +1,53 @@
+# Voice agent: the 20 test calls (01-botbhai/botbhai/voice/evals). Runs the phone agent's real instructions
+# and tools against the language model that will take calls, marks every call, and makes three calls
+# listenable. Invented test text only: no real caller, no phone line, nothing is published or sent.
+name: Voice test calls
+on:
+  workflow_dispatch:
+  push:
+    branches: ["voice/**"]
+    paths:
+      - "01-botbhai/botbhai/voice/**"
+      - "01-botbhai/botbhai/setups/**"
+      - ".github/workflows/voice-eval.yml"
+permissions:
+  contents: read
+concurrency:
+  group: voice-eval-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  calls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (no network)
+        working-directory: 01-botbhai/botbhai
+        run: |
+          (cd voice && python3 test_callparts.py)
+          python3 voice/evals/test_evals.py
+      - name: Run and mark the 20 test calls
+        working-directory: 01-botbhai/botbhai
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 voice/evals/run_calls.py --out "$RUNNER_TEMP/voice-calls"
+      - name: Make three calls listenable
+        if: always()
+        working-directory: 01-botbhai/botbhai
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 voice/evals/listen.py --results "$RUNNER_TEMP/voice-calls/results.json" --out "$RUNNER_TEMP/voice-calls"
+      - name: Report
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/voice-calls/report.md" >> "$GITHUB_STEP_SUMMARY" || true
+          cat "$RUNNER_TEMP/voice-calls/listen.txt" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-test-calls
+          path: ${{ runner.temp }}/voice-calls
+          retention-days: 30

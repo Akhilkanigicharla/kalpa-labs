@@ -1,0 +1,101 @@
+# The private office page: the CEO Room and the Kingdom game, kept fresh with no Claude (25 Dec 2026). Notes: 00-hq/office/README.md.
+# Pull request: offline tests only. Timer: sends fresh numbers to the page's own tables every 2 hours; before the page is up it
+# changes nothing. Run workflow > deploy: puts the page up. Only on Akhil's go; it is private, and it is not a site deploy.
+name: office
+on:
+  pull_request:
+    paths: ["00-hq/office/**", ".github/workflows/office.yml", "00-hq/tools/ceo_room_refresh.sh", "00-hq/tools/ceo_room_data.py"]
+  schedule:
+    - cron: "23 1-19/2 * * *"   # every 2 hours, 06:53 to 00:53 IST
+  workflow_dispatch:
+    inputs:
+      action: { description: "refresh (new numbers) | deploy (put the page up; needs Akhil's go)", default: "refresh" }
+permissions: { contents: read, actions: read }
+concurrency: { group: "office-${{ github.event_name }}", cancel-in-progress: false }
+jobs:
+  test:
+    if: github.event_name == 'pull_request' || inputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: node --no-warnings 00-hq/office/tests/test.mjs
+      - run: python3 00-hq/office/tests/test_refresh.py
+      - run: python3 00-hq/office/tests/test_play.py
+      - run: python3 00-hq/office/deploy.py --dry-run
+  look:   # both pages in a real browser, phone and computer, with sample targets and marks; the pictures hold nothing private
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Open every tab
+        env: { GH_TOKEN: "${{ github.token }}", GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          O="$RUNNER_TEMP/office"; bash 00-hq/tools/ceo_room_refresh.sh "$O"
+          node 00-hq/tools/registry_json.js > "$O/registry.json"
+          python3 00-hq/office/facts.py   # the live pay pages, the readiness board and his steps, as the page will show them
+          python3 00-hq/office/tests/sample_seed.py "$O" > "$RUNNER_TEMP/seed.json"
+          mkdir -p "$RUNNER_TEMP/pw" && npm i --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright-core@1.56.0 >/dev/null   # the runner already has Chrome
+          CHROME=$(command -v google-chrome) NODE_PATH="$RUNNER_TEMP/pw/node_modules" node --no-warnings 00-hq/office/tests/look.cjs "$RUNNER_TEMP/seed.json" "$RUNNER_TEMP/pictures"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: office-pictures, path: "${{ runner.temp }}/pictures", retention-days: 7, if-no-files-found: ignore }
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'deploy' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Put the page up (a new door address each time; never printed)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || secrets.CEO_CHAT_ID }}
+        run: |
+          DOOR=$(openssl rand -hex 16); echo "::add-mask::$DOOR"; export DOOR
+          BRAIN_KEY=$(printf 'kalpa-office brain' | openssl dgst -sha256 -hmac "$TELEGRAM_BOT_TOKEN" | sed 's/.* //'); echo "::add-mask::$BRAIN_KEY"; export BRAIN_KEY   # made from the bot's key, so nobody has to save a new one
+          python3 00-hq/office/deploy.py
+  refresh:
+    if: github.event_name != 'pull_request' && inputs.action != 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --depth 1 origin open-work:refs/remotes/origin/open-work || true
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Build the numbers
+        env: { GH_TOKEN: "${{ github.token }}", GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash 00-hq/tools/ceo_room_refresh.sh "$RUNNER_TEMP/office"
+          node 00-hq/tools/registry_json.js > "$RUNNER_TEMP/office/registry.json"
+      - name: Send them to the page
+        env:
+          CLOUDFLARE_D1_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # For the readiness board: only whether each setting is saved, never its value
+          WA_ACCESS_TOKEN: ${{ secrets.WA_ACCESS_TOKEN != '' && 'saved' || '' }}
+          WA_APP_SECRET: ${{ secrets.WA_APP_SECRET != '' && 'saved' || '' }}
+          WA_VERIFY_TOKEN: ${{ secrets.WA_VERIFY_TOKEN != '' && 'saved' || '' }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN != '' && 'saved' || '' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY != '' && 'saved' || '' }}
+          SUPABASE_URL: ${{ (secrets.SUPABASE_URL != '' || vars.SUPABASE_URL != '') && 'saved' || '' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY != '' && 'saved' || '' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN != '' && 'saved' || '' }}
+          TELEGRAM_CHAT_ID: ${{ (secrets.TELEGRAM_CHAT_ID != '' || secrets.TELEGRAM_CHANNEL_ID != '') && 'saved' || '' }}
+        run: python3 00-hq/office/refresh.py "$RUNNER_TEMP/office" ${{ github.event_name == 'workflow_dispatch' && '--shops' || '' }}
+      - name: The brain's turn in the Kingdom (claims only finished work, with proof)
+        env: { TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}", GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          OFFICE_BRAIN_KEY=; [ -z "$TELEGRAM_BOT_TOKEN" ] || OFFICE_BRAIN_KEY=$(printf 'kalpa-office brain' | openssl dgst -sha256 -hmac "$TELEGRAM_BOT_TOKEN" | sed 's/.* //'); echo "::add-mask::${OFFICE_BRAIN_KEY:-none}"
+          OFFICE_BRAIN_KEY=$OFFICE_BRAIN_KEY python3 00-hq/office/play.py

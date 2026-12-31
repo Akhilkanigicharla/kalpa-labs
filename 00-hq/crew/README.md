@@ -1,7 +1,8 @@
 # The crew: Claude builds, Antigravity finds what is wrong (A620, 24 Dec 2026)
 
 **Since 31 Dec 2026 Antigravity may build as well** (Akhil: "I want brain to work with and antigravity"): jobs from the open work list, back as
-drafts. Design, Google's rules and the Google tools table: `00-hq/antigravity/README.md`. Its own work is reviewed by somebody else.
+drafts. Design, Google's rules and the Google tools table: `00-hq/antigravity/README.md`. Its own work is reviewed by somebody else,
+and it signs what it does in the shared record (`AGENTS.md`).
 
 Akhil, 24 Dec 2026: "Work like this you do all the work antigravity act as review or adult or person who always finds problems or
 loopholes is your code or system what ever and enhance it pass my instructions what I asked to antigravity you work and verify and

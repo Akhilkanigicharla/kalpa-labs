@@ -1521,15 +1521,20 @@
   "owner": "Kalpa",
   "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
   "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:30+00:00",
-  "updated": "2026-12-31T12:47:45Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Task: OW-first-qa-usability (b8)\nProduct: Map Story\nChecked by: qa-regression-gate\n\n| Old Line (00-hq/site/map-story/download/index.html) | New Line (Beginner-friendly) | Expected Result |\n| :--- | :--- | :--- |\n| Copy the prompt below | Click the Copy button next to the prompt text. | Text is copied to your clipboard. |\n| Paste it into Claude | Open Claude.ai and paste the text into the chat box. | The prompt text appears in the chat. |\n| Ensure code execution is on | Click your profile icon, go to Settings, and toggle Code Execution to On. | The toggle switch moves to the On position. |\n| Start the skill | Press the Enter key to send the prompt. | Claude responds that Map Story is active. |\n\nNote: This skill requires a paid Claude plan with code execution turned on.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T12:54:02Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-qa-usability.md"
  },
  {
   "id": "OW-qr-help-pages",
@@ -1540,7 +1545,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-27T02:48:42+00:00",
-  "updated": "2026-12-31T12:50:09Z",
+  "updated": "2026-12-31T12:55:18Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

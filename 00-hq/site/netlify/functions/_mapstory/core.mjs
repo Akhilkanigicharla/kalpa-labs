@@ -173,6 +173,9 @@ const LATE = `Your video is late: we promised it within 24 hours. We are still w
 // A delivered video stays downloadable while its change is being made, and when that change could not be made.
 const canDownload = (o) => !!o.video_key && o.state !== "expired" && o.state !== "refunded";
 
+const isLate = (o, now) => ["queued", "drafting", "rendering"].includes(o.state) && !o.ready_at && now - o.at > PROMISE_MS;
+const lines = (list, most, chars) => (Array.isArray(list) ? list.slice(0, most).map((s) => clean(s, chars)) : []);
+
 // GET /map-story/api/status
 export async function orderStatus(req, { env = process.env, store, ip, now = Date.now() } = {}) {
   if (limited(ip, now, "ms-status", PAGE_LIMIT)) return json(429, { error: "Too many checks. Please wait a minute." });
@@ -182,12 +185,11 @@ export async function orderStatus(req, { env = process.env, store, ip, now = Dat
   try { o = (await getJson(store, `order:${pid}`)).v; } catch { return storageDown(); }
   if (!o) return json(404, { error: "No order found for this link." });
   const brief = o.brief || {}; // an expired order keeps no brief
-  const late = ["queued", "drafting", "rendering"].includes(o.state) && !o.ready_at && now - o.at > PROMISE_MS;
+  const late = isLate(o, now);
   return json(200, {
     state: o.state, words: late ? LATE : WORDS[o.state] || WORDS.queued, late, at: o.at, ready_at: o.ready_at || null,
     lang: brief.lang || null, aspect: brief.aspect || null, topic: brief.topic || null,
-    script: Array.isArray(o.script) ? o.script.slice(0, 40).map((s) => clean(s, 240)) : [],
-    sources: Array.isArray(o.sources) ? o.sources.slice(0, 8).map((s) => clean(s, 200)) : [],
+    script: lines(o.script, 40, 240), sources: lines(o.sources, 8, 200),
     changes_left: o.state === "ready" ? Math.max(0, 1 - (o.revisions || 0)) : 0,
     video: canDownload(o), expires_at: o.expires_at || null,
   });

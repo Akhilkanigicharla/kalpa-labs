@@ -1,0 +1,28 @@
+name: record-index
+# The work record's index for the brain (31 Dec 2026): 00-hq/record/index.json, rebuilt on every change to the entries
+# or facts, so the brain's server (no checkout) answers why / who / figures from one file read through GitHub.
+on:
+  push:
+    branches: [main]
+    paths: ["00-hq/record/entries/**", "00-hq/record/facts/**", "00-hq/record/ask.py", "00-hq/record/work.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: record-index, cancel-in-progress: false }
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Test and build
+        run: python3 00-hq/record/test_work.py && python3 00-hq/record/ask.py index
+      - name: Save
+        run: |
+          git config user.name "kalpa-agents"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/record/index.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "record: index $(date -u +%FT%TZ) [skip ci]"
+          for _ in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1

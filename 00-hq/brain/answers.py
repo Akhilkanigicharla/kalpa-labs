@@ -12,6 +12,12 @@ from datetime import datetime, timedelta, timezone
 from knowledge import Knowledge
 from council import convene
 import record
+try:  # 31 Dec 2026: the shared work record; on the server both files sit beside this one, in the repo in 00-hq/record
+    import ask as work_ask, work as work_record
+except ImportError:
+    import os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "record"))
+    import ask as work_ask, work as work_record
 from util import IST, URLISH, first_json, now_utc, parse_ts, redact
 
 # question words -> (extra search words, kinds of piece to lift)
@@ -223,10 +229,25 @@ class Answers:
                 return e["a"] + f"\n(same question at {at:%H:%M} IST: answer reused, no new model call)"
         return None
 
+    def from_work_record(self, question):
+        """31 Dec 2026 (Akhil: one right answer, with its root cause): why, who/when and figures come from the work record
+        by code (00-hq/record/index.json, rebuilt on every change); no model picks them. None: the record has nothing."""
+        try:
+            work_record.use(json.loads(self.gh.file("00-hq/record/index.json")))
+            return work_ask.reply(question)
+        except Exception:  # no index yet or GitHub unreachable: the usual answer
+            return None
+
     def answer(self, question, council=False):
         """Akhil asks anything in the bot: an answer with its sources, from the `ask` route (long-context models first).
         council: /council asks three free models, they rank each other blind and a chairman writes the answer (council.py)."""
         start = time.time()
+        rec = self.from_work_record(question)
+        if rec:
+            out = rec + "\n(from the work record, by code; no model)"
+            self.say(out)
+            self.st.log("answer", model="work record", sources=0, cited=0)
+            return out
         again = None if council else self.cached(question)
         if again:
             self.say(again)

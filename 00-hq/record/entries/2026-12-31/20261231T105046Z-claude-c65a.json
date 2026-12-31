@@ -1,0 +1,22 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Coordinator, 31 Dec: answers by code from the record; a model only words them",
+ "changed": "The brain answers why, who/when and figures from the work record by code before any model; index.json rebuilt on every change",
+ "where": [
+  "PR 423",
+  "00-hq/brain/answers.py"
+ ],
+ "proof": [
+  "test_work.py and test_answers.py pass"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "cause": "answers.py let whichever free model was available write answers from search hits, so the same question got different figures and causes",
+ "next": "20-question proof once the brain server is updated (needs Sir's yes)",
+ "at": "2026-12-31T10:50:46Z",
+ "id": "20261231T105046Z-claude-c65a"
+}

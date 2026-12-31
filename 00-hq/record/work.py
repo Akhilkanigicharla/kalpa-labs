@@ -10,11 +10,11 @@ The repo is public: nothing private goes here, not even encrypted. Sir's wishes 
               --result works|fails|partial|unknown [--cause ...] [--checked-by fykh] [--replaces id] [--next ...] [--inferred]
   work.py fact KEY [--set VALUE --unit U --period P --kind real|simulated|plan|count --source S --checked-by W]
   work.py check [--base origin/main] [--warn]     every new entry valid; a PR that changes code carries one
+Questions (why, who, figures) are answered by ask.py from this record.
 Format: README.md in this folder."""
 import argparse
 import glob
 import json
-import math
 import os
 import re
 import subprocess
@@ -28,6 +28,15 @@ RESULTS = ("works", "fails", "partial", "unknown")
 FACT_KINDS = ("real", "simulated", "plan", "count", "price", "status")
 NEED = ("id", "at", "who", "asked", "changed", "where", "proof", "result", "known")
 SLUG = re.compile(r"[^a-z0-9]+")
+
+
+DATA = None  # set by use(): an index (entries + facts) read from GitHub, for the brain's server, which has no checkout
+
+
+def use(index):
+    """Answer from an index (work.py index) instead of the files: {"entries": [...], "facts": [...]}."""
+    global DATA
+    DATA = index
 
 
 def slug(s):
@@ -78,8 +87,8 @@ def add(e, root=ROOT):
 
 
 def entries(root=ROOT):
-    out = []
-    for p in sorted(glob.glob(os.path.join(root, "00-hq/record/entries/*/*.json"))):
+    out = [dict(e) for e in DATA["entries"]] if DATA else []
+    for p in [] if DATA else sorted(glob.glob(os.path.join(root, "00-hq/record/entries/*/*.json"))):
         try:
             out.append(json.load(open(p, encoding="utf-8")))
         except (OSError, ValueError):
@@ -97,8 +106,16 @@ def fact_path(key, root=ROOT):
     return os.path.join(root, "00-hq/record/facts", key + ".json")
 
 
+def all_facts(root=ROOT):
+    if DATA:
+        return list(DATA["facts"])
+    return [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(root, "00-hq/record/facts/*.json")))]
+
+
 def fact(key, root=ROOT):
-    """{key, kind, unit, period, current: version or None, disputed: [versions], history: [...]}"""
+    """{key, kind, unit, period, history: [every value, one current or several disputed]}"""
+    if DATA:
+        return next((f for f in DATA["facts"] if f["key"] == key), None)
     p = fact_path(key, root)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
@@ -134,69 +151,6 @@ def current(key, root=ROOT):
         return None
     live = [v for v in f["history"] if v["status"] in ("current", "disputed")]
     return {"key": key, "kind": f["kind"], "values": live, "disputed": len(live) > 1 or any(v["status"] == "disputed" for v in live)}
-
-
-def say_fact(key, root=ROOT):
-    """One plain line, written by code: the value, its unit and period, whether simulated, its source and checker."""
-    c = current(key, root)
-    if not c:
-        return f"{key}: not in the record."
-    bits = []
-    for v in c["values"]:
-        chk = f"checked by {v['checked_by']}" if v.get("checked_by") else "not checked yet"
-        bits.append(f"{v['value']} {v['unit']} ({c['kind']}, {v['period']}; source {v['source']}; {chk}; as of {v['as_of']})")
-    return f"{key}: " + (" vs ".join(bits) + " - disputed, both shown" if c["disputed"] else bits[0])
-
-
-def fact_notes(root=ROOT):
-    """A fact's correction note is a recorded cause too ("corrects 6047: ..."), so "why" questions find it."""
-    out = []
-    for p in glob.glob(os.path.join(root, "00-hq/record/facts/*.json")):
-        f = json.load(open(p, encoding="utf-8"))
-        for v in f["history"]:
-            if v.get("note") and v["status"] in ("current", "disputed"):
-                out.append({"id": f"fact:{f['key']}@{v['as_of']}", "at": v["as_of"] + "T00:00:00Z", "changed": f"{f['key']} = {v['value']} {v['unit']}",
-                            "asked": "", "where": [v["source"]], "cause": v["note"], "checked_by": v.get("checked_by"), "known": "seen",
-                            "who": {"kind": "record", "name": "fact " + f["key"]}, "_replaced": False})
-    return out
-
-
-STOP = {"why", "the", "and", "was", "did", "our", "does", "who", "what", "when", "changed", "change", "made", "this", "that", "come", "came", "back", "brain"}
-
-
-def who(words, root=ROOT, n=5):
-    """Who changed something and when: the newest matching entries, with how the writer is known and the checker."""
-    terms = [w for w in re.findall(r"[a-z0-9]{3,}", words.lower()) if w not in STOP]
-    out = []
-    for e in sorted(entries(root), key=lambda e: e["at"], reverse=True):
-        text = " ".join(str(e.get(k, "")) for k in ("changed", "where")).lower()
-        if terms and all(t in text for t in terms):
-            chk = f"checked by {e['checked_by']}" if e.get("checked_by") else "not checked yet"
-            out.append(f"{e['at'][:16].replace('T', ' ')} UTC: {e['who']['kind']} ({e['who']['name']}; known by {e['who']['known_by']}, "
-                       f"{e['known']}, {chk}): {e['changed']}")
-    return out[:n] or ["Nothing in the record matches; the record starts on 25 Dec 2026."]
-
-
-def why(words, root=ROOT):
-    """Root causes from the entries that match the words, newest first. None recorded: say so; no guessing."""
-    terms = [w for w in re.findall(r"[a-z0-9]{3,}", words.lower()) if w not in STOP]
-    hits, es = [], [e for e in entries(root) if not e["_replaced"]] + fact_notes(root)
-    texts = [re.sub(r"(\d),(\d)", r"\1\2", " ".join(str(e.get(k, "")) for k in ("changed", "asked", "cause", "where")).lower()) for e in es]
-    rare = {t: 1 + math.log((len(es) + 1) / (1 + sum(t in x for x in texts))) for t in terms}  # a rare word counts more
-    for e, text in zip(es, texts):
-        got = [t for t in terms if re.search(rf"\b{t}", text)]
-        need = len(terms) if len(terms) <= 2 else (len(terms) + 1) // 2  # all of a short question's words, half of a long one's
-        score = sum(rare[t] for t in got) if got and len(got) >= need else 0
-        if score:
-            hits.append((score, e["at"], e))
-    hits.sort(key=lambda h: (h[0], h[1]), reverse=True)  # best match, then newest
-    found = [h[2] for h in hits if h[2].get("cause")][:3]
-    if not found:
-        return {"cause": None, "line": "No root cause is recorded for this yet; a job to find it is needed.", "entries": [h[2]["id"] for h in hits[:3]]}
-    e = found[0]
-    chk = f"checked by {e['checked_by']}" if e.get("checked_by") else "not checked yet"
-    return {"cause": e["cause"], "entries": [x["id"] for x in found],
-            "line": f"{e['cause']} (recorded {e['at'][:10]} by {e['who']['kind']} {e['who']['name']}, {e['known']}, {chk})"}
 
 
 def changed_files(base, root=ROOT):
@@ -237,10 +191,6 @@ def main(argv=None):
     for k in ("set", "unit", "period", "kind", "source", "checked-by", "as-of", "note"):
         f.add_argument("--" + k)
     f.add_argument("--dispute", action="store_true")
-    w = sub.add_parser("why")
-    w.add_argument("words")
-    h = sub.add_parser("who")
-    h.add_argument("words")
     c = sub.add_parser("check")
     c.add_argument("--base", default="origin/main")
     c.add_argument("--warn", action="store_true")
@@ -254,15 +204,12 @@ def main(argv=None):
     elif o.cmd == "fact":
         if o.set is not None:
             set_fact(o.key, o.set, o.unit, o.period, o.kind, o.source, o.checked_by, o.as_of, o.note or "", o.dispute)
-        print(say_fact(o.key))
-    elif o.cmd == "why":
-        print(why(o.words)["line"])
-    elif o.cmd == "who":
-        print("\n".join(who(o.words)))
+        print(ask.say_fact(o.key))
     else:
         return check(o.base, o.warn)
     return 0
 
 
 if __name__ == "__main__":
+    import ask  # noqa: E402  (ask imports work)
     sys.exit(main())

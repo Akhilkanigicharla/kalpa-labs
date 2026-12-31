@@ -10,12 +10,18 @@ import { markDone, pickSomeday } from "./someday";
 import { dropAutos, getSession, listSessions, putSession } from "./store";
 import { bannerSession } from "./tools";
 
-export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro">; proUntil?: () => Promise<number> }   // proUntil: when Pro or the trial ended (points made before stay)
+export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro">; proEnded?: () => Promise<number> }   // proEnded: lib/points.ts proEndedAt (points made before it stay)
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 let lock: Promise<unknown> = Promise.resolve();
 const serial = <T>(f: () => Promise<T>): Promise<T> => { const r = lock.then(f, f); lock = r.catch(() => {}); return r; };
 
 async function cfg(d: PointDeps): Promise<PointCfg> { return cfgFor((await d.br.storage.local.get("points")).points, await d.plan()); }
+
+/** The only place restore points are deleted (after a new point, and when the person saves the settings): past the
+ *  newest `keep`, never a starred one, never one made during a Pro period that is already over. */
+async function dropExtraPoints(d: PointDeps, keep: number) {
+  return dropAutos(pointsToDrop(await listSessions(), keep, (await d.proEnded?.()) ?? 0));
+}
 
 /** Seal, store, read back and check one restore point, then keep only the newest `keep`. Returns the stored copy,
  *  or null when there was nothing to keep (no web pages, or the same tabs as the newest point). */
@@ -28,8 +34,7 @@ async function keepPoint(d: PointDeps, s: Session, why: PointWhy): Promise<Sessi
   const back = await getSession(sealed.id);   // write, then read back: a point that can't be read is reported now, not on the bad day
   const check: PointCheck = back ? await checkPoint(back) : { id: sealed.id, state: "damaged", tabs: countTabs(sealed).tabs, reopen: 0 };
   await d.br.storage.local.set({ pointLast: { at: sealed.createdAt, id: sealed.id, why, state: check.state, tabs: check.tabs } });
-  const ended = (await d.plan()) === "free" ? ((await d.proUntil?.()) ?? 0) : 0;
-  await dropAutos(pointsToDrop(await listSessions(), (await cfg(d)).keep, ended));
+  await dropExtraPoints(d, (await cfg(d)).keep);
   return back ?? null;
 }
 
@@ -90,7 +95,7 @@ export async function pointsMsg(d: PointDeps, msg: Msg): Promise<Record<string, 
       let input: unknown; try { input = JSON.parse(msg.text ?? "{}"); } catch { return { ok: false, error: "Something went wrong. Try again." }; }
       const c = checkCfg(input, await d.plan()); if (typeof c === "string") return { ok: false, error: c };
       await br.storage.local.set({ points: c, pointArmed: true }); await armDaily(d);
-      await dropAutos(pointsToDrop(await listSessions(), c.keep));
+      await dropExtraPoints(d, c.keep);
       return { ok: true, cfg: c };
     }
     case "points-now": { const s = await takePoint(d, "now"); return s ? { ok: true, id: s.id, tabs: countTabs(s).tabs } : { ok: false, error: "There are no web pages open to keep." }; }

@@ -22,14 +22,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      HOST: ${{ vars.N8N_ORACLE_HOST || '129.159.237.246' }}
-      GOLD: ${{ vars.ORACLE_HOST }}
       U: ${{ vars.ORACLE_USER || 'ubuntu' }}
       ACTION: ${{ inputs.action }}
     steps:
       - uses: actions/checkout@v4
-      - name: Never the gold-bot server
+      - name: Never the gold-bot server (the addresses are masked from here on in this public log)
+        env:
+          H: ${{ vars.N8N_ORACLE_HOST }}
+          G: ${{ vars.ORACLE_HOST }}
         run: |
+          for v in "$H" "$G"; do [ -n "$v" ] && echo "::add-mask::$v"; done
+          { echo "HOST=$H"; echo "GOLD=$G"; } >> "$GITHUB_ENV"
+          HOST="$H"; GOLD="$G"
           [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
           if [ "$HOST" = "$GOLD" ] || [ "$HOST" = "129.225.86.248" ]; then echo "::error::that is the gold-bot server; refusing"; exit 1; fi
       - name: SSH key

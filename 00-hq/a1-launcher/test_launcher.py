@@ -8,7 +8,7 @@ import launcher as L, oci_sign
 open(os.environ["BRAIN_ENV"], "w").write("TELEGRAM_BOT_TOKEN=t\nCEO_CHAT_ID=1\n")
 os.chmod(os.environ["BRAIN_ENV"], 0o640)  # the brain's own mode; the launcher must keep it
 _real_keys = L.ssh_keys
-L.ssh_keys = lambda path=None: "ssh-ed25519 " + "A" * 68 + " kalpa"
+L.ssh_keys = lambda http=None: "ssh-ed25519 " + "A" * 68 + " kalpa"
 L.ssh_keys.__wrapped__ = _real_keys
 L.ssh_answers = lambda ip, connect=None: True
 TEN, COMP = "ocid1.tenancy.oc1..aaaa", "ocid1.compartment.oc1..bbbb"
@@ -147,10 +147,13 @@ open(os.environ["BRAIN_ENV"], "w").write("TELEGRAM_BOT_TOKEN=t\nCEO_CHAT_ID=1")
 L.set_env("A1_HOST", "203.0.113.9")
 assert open(os.environ["BRAIN_ENV"]).read() == "TELEGRAM_BOT_TOKEN=t\nCEO_CHAT_ID=1\nA1_HOST=203.0.113.9\n"
 
-# 6e. only the first key, options in front left out
-kf = os.path.join(d, "ak")
-open(kf, "w").write('no-port-forwarding ssh-ed25519 ' + "A" * 68 + ' first\nssh-rsa ' + "B" * 80 + ' later\n')
-assert L.ssh_keys.__wrapped__(kf) == "ssh-ed25519 " + "A" * 68
+# 6e. the key comes from Oracle's own metadata for this server, first key only, options in front left out
+meta_keys = lambda m, u, h=None, b=None, timeout=10: (200, {}, 'no-port-forwarding ssh-ed25519 ' + "A" * 68 + ' first\nssh-rsa ' + "B" * 80 + ' later\n') if u.endswith("/instance/metadata/ssh_authorized_keys") else (404, {}, "")
+assert L.ssh_keys.__wrapped__(meta_keys) == "ssh-ed25519 " + "A" * 68
+try:
+    L.ssh_keys.__wrapped__(lambda m, u, h=None, b=None, timeout=10: (404, {}, "")); raise SystemExit("a missing key was accepted")
+except RuntimeError:
+    pass
 
 # 7. a terminated A1 does not block a new one
 reset()
@@ -241,6 +244,19 @@ for t in range(35):
 assert not json.load(open(os.environ["A1_STATE"])).get("done")
 go(oracle(listing=(200, run_a1))[0], now=4_100_000)
 assert json.load(open(os.environ["A1_STATE"]))["done"]
+
+
+# e. an unclear answer (no capacity message) may have made the server: no second POST for an hour; a capacity no retries
+reset()
+L.ssh_answers = lambda ip, connect=None: True
+http, calls = oracle(launch=(502, {"code": "BadGateway", "message": "upstream"}))
+go(http, now=5_000_000)
+out = go(http, now=5_000_600)
+assert len([c for c in calls if c[0] == "POST" and c[1].endswith("/instances")]) == 1 and "less than an hour" in out
+reset()
+http, calls = oracle()
+go(http, now=6_000_000); go(http, now=6_000_600)
+assert len([c for c in calls if c[0] == "POST" and c[1].endswith("/instances")]) == 2
 
 
 w = oci_sign.private_folder()

@@ -9,8 +9,9 @@ Rules, in order, on every run:
   * list the servers in the tenancy and in this server's compartment; a list that fails means no try;
   * any VM.Standard.A1.Flex in any state but TERMINATED means never create another: if it is running, take its address;
   * otherwise ask for exactly one: kalpa-brain, AD-1, 2 OCPU, 12 GB, 50 GB boot volume, public IP, the n8n subnet,
-    Ubuntu 24.04 aarch64, this server's own SSH public keys. Free tier only: Oracle's free A1 allowance is 4 OCPU and
-    24 GB, so this uses half of it.
+    Ubuntu 24.04 aarch64, this server's own SSH key. Sized inside Oracle's Always Free A1 allowance (4 OCPU, 24 GB);
+    the job cannot read whether that allowance is still unused (the policy does not cover it), so it never makes a
+    second A1 and relies on the account being Always Free.
 When the server exists: its IP goes to /etc/kalpa/brain.env as A1_HOST (owner-only, never the repo), port 22 is
 checked, Sir gets one Telegram line, and the timer switches itself off for good. Logs never show an IP or an OCID."""
 import json, os, re, shutil, socket, subprocess, sys, time, urllib.parse
@@ -51,15 +52,16 @@ def save(st):
     os.replace(tmp, STATE)
 
 
-def ssh_keys(path="/home/ubuntu/.ssh/authorized_keys"):
-    """The first key only: the one Oracle put there when this server was made (the same pair GitHub uses), with any
-    options in front left out, so no other key that was added later reaches the new server."""
-    with open(path) as f:
-        for ln in f:
-            m = re.search(r"(?:^|\s)((?:ssh-(?:rsa|ed25519)|ecdsa-sha2-\S+) [A-Za-z0-9+/=]{60,})", ln.strip())
-            if m and not ln.lstrip().startswith("#"):
-                return m.group(1)
-    raise RuntimeError("no SSH public key in authorized_keys")
+def ssh_keys(http=oci_sign.http):
+    """The key Oracle itself holds for this server (its instance metadata, set when the server was made: the same pair
+    GitHub uses), first key only. Not authorized_keys, where any key added later would also reach the new server
+    (second free review, 31 Dec 2026)."""
+    st, _, text = http("GET", oci_sign.META + "/instance/metadata/ssh_authorized_keys", {"Authorization": "Bearer Oracle"}, timeout=10)
+    for ln in (text or "").splitlines() if st == 200 else ():
+        m = re.search(r"(?:^|\s)((?:ssh-(?:rsa|ed25519)|ecdsa-sha2-\S+) [A-Za-z0-9+/=]{60,})", ln.strip())
+        if m:
+            return m.group(1)
+    raise RuntimeError(f"no SSH key in this server's Oracle metadata (HTTP {st})")
 
 
 def api(o, method, path, body=None):
@@ -88,6 +90,8 @@ def list_a1(o):
             page = (h.get("opc-next-page") or h.get("Opc-Next-Page") or "")
             if not page:
                 break
+        else:  # 2,000 servers and still more pages: the list is not whole, so it is not trusted
+            return None, 200, {"code": "ListTooLong"}
     if not me:
         return None, 200, {"code": "ThisServerNotListed"}
     return found, 200, None
@@ -125,6 +129,8 @@ def set_env(key, value):
     if os.path.islink(ENV):
         raise RuntimeError("brain.env is a link; not written")
     old = os.stat(ENV) if os.path.exists(ENV) else None
+    if os.path.lexists(ENV + ".new"):  # a leftover keeps its old mode through O_TRUNC
+        os.remove(ENV + ".new")
     with open(os.open(ENV + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
         f.writelines(lines)
     if old:  # keep the brain's own owner and mode: this job runs as root and the brain must still read its file
@@ -228,18 +234,23 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
                 "shapeConfig": {"ocpus": 2, "memoryInGBs": 12},
                 "sourceDetails": {"sourceType": "image", "imageId": IMAGE, "bootVolumeSizeInGBs": 50},
                 "createVnicDetails": {"subnetId": SUBNET, "assignPublicIp": True},
-                "metadata": {"ssh_authorized_keys": ssh_keys()}}
+                "metadata": {"ssh_authorized_keys": ssh_keys(http)}}
         if now - st.get("launched_at", 0) < 3600:
             save(st)
             say("Oracle took a server less than an hour ago but the list does not show it yet; no second try")
             return 0
+        before, st["launched_at"] = st.get("launched_at", 0), now  # saved before the request: a lost answer or a crash
+        save(st)                                                     # after it still waits an hour (second review)
         code, _, d = api(o, "POST", "/instances", body)
         if code == 200:
-            st["launched_at"] = now
             save(st)
             say(f"created: Oracle accepted the server ({d.get('lifecycleState', '?')}); its address is taken next run")
             return 0
         msg = str((d or {}).get("message", ""))[:160]
+        if code in (400, 401, 403, 404, 409, 429) or "capacity" in msg.lower():  # a clear no: nothing was made
+            st["launched_at"] = before
+        else:
+            say(f"Oracle's answer was unclear (HTTP {code}); the server may exist, so no new try for an hour")
         if code == 429:
             st["pause_until"] = now + PAUSE_429
         refused(st, code in (401, 403, 404), http)

@@ -1,7 +1,7 @@
 # A1 creator
 
 Akhil, 25 Dec 2026: create the free 12 GB Oracle server by itself whenever Hyderabad has room, and give its address to the
-brain. Runs on the brain's server (129.159.237.246) from `kalpa-a1.timer`, one try every 10 minutes, nothing for 30
+brain. Runs on the brain's server (repository variable N8N_ORACLE_HOST) from `kalpa-a1.timer`, one try every 10 minutes, nothing for 30
 minutes after Oracle says "too many requests". It signs in as that server (instance principal, dynamic group
 `kalpa-launcher`, whose policy allows only LaunchInstance, ListInstances, GetInstance, ListVnicAttachments and GetVnic), so no Oracle key or password exists anywhere.
 

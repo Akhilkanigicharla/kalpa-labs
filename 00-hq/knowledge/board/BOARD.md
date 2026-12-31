@@ -4,8 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-28T21:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
-| 2026-12-28T22:21 | marketing | start | M-hq-book1-part107-launch | advisory | campaign started for hq-book1-part107 |
 | 2026-12-29T01:25 | marketing | request | M-tips-b8-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-29T01:53 | marketing | start | M-hq-site-2026w53 | advisory | campaign started for hq-site |
 | 2026-12-29T07:21 | marketing | blocked | M-b4-tab-lifeboat-2026w52 | hq | legal still found P0/P1 after a rewrite; needs a human |
@@ -44,3 +42,5 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-30T15:51 | marketing | handoff | M-b8-map-story-2026w53-proof | Scout | Sutradhar -> Scout |
 | 2026-12-30T20:53 | marketing | handoff | M-hq-book1-part107-launch-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-31T04:30 | marketing | handoff | M-hq-site-2026w53-backcheck | Setu | Bhasha + Vani -> Setu |
+| 2026-12-31T08:53 | marketing | handoff | M-hq-book1-part107-launch-copy-r2 | Kavi | queue checks back to Kavi before legal |
+| 2026-12-31T08:53 | marketing | handoff | M-b8-map-story-2026w53-hooks | Ankush | Scout -> Ankush |

@@ -651,7 +651,7 @@ def apply(task, result, root=ROOT):
         task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"; task["held_draft"] = [result["draft"][:12000], result["model"]]  # next run only asks a judge
         return task["status"]
     verdict = verdict or f"FIX:\n- {result['verdict'].strip()[:600]}"
-    hollow = grounding.hollow(result["draft"], grounding.readable(task.get("read"), root), grounding.wants_sources(task))  # no judge passes it
+    hollow = grounding.hollow(result["draft"], grounding.readable(task.get("read"), root), task)  # no judge passes it
     verdict = f"FIX:\n- {hollow}" if hollow and re.match(r"PASS\b", verdict, re.I) else verdict
     task.pop("last_error", None); task.pop("judge_misses", None); task.pop("held_draft", None)
     task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")

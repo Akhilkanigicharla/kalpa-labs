@@ -1,0 +1,17 @@
+{
+ "id": "R03-price-check",
+ "title": "One price sheet: every price in the product files checked against the locked price list",
+ "trigger": "every day at 07:00 IST, and after any change to a file that holds a price",
+ "world": "hq", "role": "sales-deal-desk", "checker": "exec-gatekeeper", "kind": "research",
+ "read": ["00-hq/agents/company-facts.md", "00-hq/marketing/launch/map-story-facts.md", "00-hq/site/llms.txt", "08-microapps/qr/README.md", "04-extensions/BUSINESS.md"],
+ "steps": [
+  "Take the locked prices from 00-hq/agents/company-facts.md.",
+  "List every price each other file states, with the product and the currency.",
+  "Mark each one 'matches' or 'differs', quoting both files' lines when it differs.",
+  "Never suggest a new price: a price is Sir's decision. Only report what differs."
+ ],
+ "example": "| Product | Locked price | Other file says | File | Matches? |\n|---|---|---|---|---|\n| Map Story skill | ₹299 | ₹299 | 00-hq/site/llms.txt | matches |",
+ "check": {"table_rows_min": 3, "every_row_names_a_file": true},
+ "output_to": "00-hq/knowledge/<id>.md; a 'differs' row goes on Sir's list",
+ "needs_yes": "any price change"
+}

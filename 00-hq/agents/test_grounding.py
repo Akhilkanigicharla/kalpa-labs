@@ -53,3 +53,24 @@ q = [{"id": "OW-d", "status": "done", "output": "00-hq/knowledge/OW-d.md"}, {"id
 assert G.reopen(q, d) == ["OW-d"] and q[0]["status"] == "todo" and q[0]["tries"] == 0 and "Reopened" in q[0]["vigil_notes"]
 assert q[1]["status"] == "review"  # a grounded answer stays
 print("grounding: all checks passed")
+
+# Written jobs: every recipe loads, becomes a task with its files, and the code check holds back thin answers.
+import recipes  # noqa: E402
+grounding = G
+book = recipes.load_all()
+assert len(book) >= 3, book.keys()
+for r in book.values():
+    t = recipes.to_task(r)
+    assert all(os.path.exists(os.path.join(grounding.ROOT, p)) for p in t["read"]), (r["id"], t["read"])
+    assert grounding.ground(t) and "Steps:\n1. " in t["details"] and t["check"] == r["check"]
+c = {"table_rows_min": 2, "every_row_names_a_file": True}
+good = "| A | B |\n|---|---|\n| x | 00-hq/a/b.md |\n| y | 00-hq/c/d.json |"
+assert recipes.check(good, c) == "", recipes.check(good, c)
+assert "at least 2 rows" in recipes.check("| A |\n|---|\n| x 00-hq/a/b.md |", c)
+assert "name no file" in recipes.check("| A | B |\n|---|---|\n| x | 00-hq/a/b.md |\n| y | no file |", c)
+steps = "\n".join(f"{i}. step {i} (00-hq/x/y.md)" for i in range(1, 7)) + "\nrefund within 24 hours"
+assert recipes.check(steps, {"numbered_steps_min": 6, "every_row_names_a_file": True, "mentions": ["24 hours", "refund"]}) == ""
+assert 'leaves out "refund"' in recipes.check(steps.replace("refund", "money back"), {"mentions": ["refund"]})
+rt = recipes.to_task(book["R03-price-check"])
+assert "rows" in grounding.hollow("| P | Q |\n|---|---|\n| a | 00-hq/agents/company-facts.md |", rt["read"], rt)
+print("recipes: all checks passed")

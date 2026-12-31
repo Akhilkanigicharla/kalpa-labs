@@ -10,6 +10,8 @@ files are not provided" and a judge still gave it 5/5; 11 of 19 "done" files wer
 Standard library only."""
 import json, os, re, subprocess, urllib.request
 
+import recipes
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 READABLE = (".md", ".json", ".html", ".txt", ".csv", ".py", ".js", ".mjs", ".yml")
 SKIP = re.compile(r"(^|/)(node_modules|\.git|vendor|dist|build|__pycache__|uploads?)/|(^|/)00-hq/knowledge/|(^|/)00-hq/tasks/"
@@ -98,10 +100,12 @@ def ground(task, root=ROOT, paths=None, fetch=None):
     return False
 
 
-def hollow(draft, read=(), cite=False):
+def hollow(draft, read=(), cite=False):  # cite may be the task itself: its sources rule and its written job's check
     """The reason an answer can never pass, or "" when it may go to the judges. cite: the job asks for its sources
     (its steps or proof speak of files), so the answer must name at least one file it was given. Posts and captions,
     which must never name internal files, are only held to the refusal check."""
+    task = cite if isinstance(cite, dict) else None
+    cite = wants_sources(task) if task else cite
     text = str(draft or "")
     m = HOLLOW.search(text)
     if m:
@@ -114,7 +118,7 @@ def hollow(draft, read=(), cite=False):
     names = {p for f in read or () for p in (f, os.path.basename(f), os.path.basename(f).rsplit(".", 1)[0])}
     if cite and read and not any(n and n.lower() in text.lower() for n in names):
         return "the answer names none of the files it was given: say which file each fact comes from"
-    return ""
+    return recipes.check(text, task.get("check")) if task else ""
 
 
 def reopen(queue, root=ROOT):

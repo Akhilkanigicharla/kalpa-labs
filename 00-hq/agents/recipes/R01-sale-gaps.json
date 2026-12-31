@@ -1,0 +1,18 @@
+{
+ "id": "R01-sale-gaps",
+ "title": "What stops a stranger paying today, for each product that can take an order",
+ "trigger": "every Monday at 08:00 IST, and after any change to a buy page or the price list",
+ "world": "hq", "role": "product-analyst", "checker": "product-gate", "kind": "research",
+ "read": ["00-hq/status/money-loop.json", "00-hq/agents/company-facts.md", "00-hq/site/llms.txt", "00-hq/marketing/launch/map-story-facts.md"],
+ "steps": [
+  "List every product the files say can take money today, and every one they say is closed.",
+  "For each open product, walk the steps a stranger takes from the page to paid, using only the files.",
+  "Name the first step where a stranger gets stuck, quoting the file line that shows it.",
+  "Give the one change that removes that step; leave out anything that changes a price or needs money.",
+  "Rank the products by the fewest steps left to a first sale."
+ ],
+ "example": "| Product | Pays today? | First stuck step | One change | File |\n|---|---|---|---|---|\n| Map Story made video | yes, India only | buyer abroad sees 'opens soon' and leaves | add an email box 'tell me when it opens' | 00-hq/marketing/launch/map-story-facts.md |",
+ "check": {"table_rows_min": 3, "every_row_names_a_file": true},
+ "output_to": "00-hq/knowledge/<id>.md; the morning plan reads the top row",
+ "needs_yes": "any change to a live page, a price or a payment setting"
+}

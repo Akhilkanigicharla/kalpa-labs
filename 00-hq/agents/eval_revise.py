@@ -26,7 +26,7 @@ import copy, json, os, re, sys, tempfile, time
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import runner as R  # noqa: E402
+import runner as R, grounding as G  # noqa: E402
 import team_checks as T  # noqa: E402
 import eval_quality as Q  # noqa: E402
 
@@ -249,8 +249,8 @@ def main(argv):
             pass
         for tid in argv[argv.index("--assigned") + 1].split(","):
             task = idx.get(tid)
-            if not task:
-                print(f"{tid}: not in the queues"); continue
+            if not task or not G.ground(task):  # 31 Dec: the live way, so the job names its files first
+                print(f"{tid}: not in the queues or no files ({(task or {}).get('held_reason')})"); continue
             t, post, res, rounds = clean(task), Counter(), None, 0
             while rounds < 3:
                 rounds += 1

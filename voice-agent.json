@@ -1,0 +1,12 @@
+{
+ "id": "voice-agent",
+ "title": "BotBhai voice agent against the sellers of voice agents",
+ "next": [
+  "Steps 1 to 4 done on 31 Dec: what ours does, rivals compared, buyer and offer proposed. Next: on Akhil's yes build the free web test call (reply time saved, language switch in a call, transcript and summary, hand-over) and the 20-call test set, as draft pull requests"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-31T11:25:58+00:00",
+ "world": "b1",
+ "at": "2026-12-31T11:25:58+00:00"
+}

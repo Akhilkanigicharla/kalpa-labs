@@ -87,7 +87,7 @@ export async function open(rec) {
 // After paying on a page that closed: back to the trip that was being exported, then the export itself.
 async function resumeTrip(want) {
   if (want.trip && want.trip !== app.id) {
-    const rec = await app.store.get(want.trip).catch(() => null /* no store: the open trip is exported */);
+    const rec = await app.store.get(want.trip).catch(() => null /* without the saved trip, the open one is exported */);
     if (rec) await open(rec);
   }
   await carryOn(want);

@@ -103,4 +103,5 @@ export async function moveOpen(req, { env = process.env, ip, now = Date.now(), s
   log("move_open", { item: t.i, pid: t.p, status: 200 });
   return json(200, { paid: true, unlock, back: item.app, app_name: item.app_name });
 }
-export const _reset = () => memo.clear(); // tests start with nothing counted
+// For the tests: in nothing, out nothing; every count starts again.
+export const _reset = () => memo.clear();

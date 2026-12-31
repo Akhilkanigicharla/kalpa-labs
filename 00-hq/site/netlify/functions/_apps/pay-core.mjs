@@ -22,6 +22,7 @@ export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the p
 import { PID, paidInFull, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
 import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED, NOT_TAKEN } from "./paypal.mjs";
 import { makeClaim } from "./claim.mjs"; import { dodoKeys, dodoProduct, viaDodoCountry, createDodoCheckout, getDodoPayment, dodoState, toPid, fromPid, DODO_PAY_ID } from "./dodo.mjs";
+import { json, readJson, log, day } from "./reply.mjs";
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // the support email Akhil chose for buyers (4 Dec 2026)
@@ -88,19 +89,17 @@ export function unlockSig(u, key) {
   return createHmac("sha256", key).update(`kalpa-app-unlock-v2|${u.item}|${u.pid}|${u.exp}`).digest("hex");
 }
 
+export { json, readJson, log, day };
+
 // Catalog item that gives this unlock (several offers can unlock the same thing, e.g. photo-in and photo-intl).
 export const byUnlock = (unlocks) => Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
-
-// One JSON line per checkout event, for the Netlify function log: no email, phone or card, only what links a payment to an unlock.
-export function log(evt, f = {}) {
-  console.log(JSON.stringify({ evt, item: f.item || null, pid: f.pid || null, status: f.status ?? null }));
-}
 
 function same(a, b) {
   const x = Buffer.from(String(a), "utf8"), y = Buffer.from(String(b), "utf8");
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
+// Asks Razorpay. In: a path like "/orders/order_x" and the keys. Out: {ok, status, j}, j = its JSON; status 0 = no answer.
 export async function rzp(path, k, { method = "GET", body, fetchImpl = fetch, timeoutMs = 8000 } = {}) {
   try {
     const r = await fetchImpl(`${API}${path}`, {
@@ -113,16 +112,6 @@ export async function rzp(path, k, { method = "GET", body, fetchImpl = fetch, ti
   } catch {
     return { ok: false, status: 0, j: {} };
   }
-}
-
-export const json = (status, obj) => new Response(JSON.stringify(obj), {
-  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
-
-export async function readJson(req) {
-  if (!(req.headers.get("content-type") || "").includes("application/json")) return null;
-  const t = await req.text();
-  if (t.length > 2000) return null;
-  try { const v = JSON.parse(t); return v && typeof v === "object" ? v : null; } catch { return null; }
 }
 
 export async function createOrder(req, { env = process.env, fetchImpl = fetch, ip } = {}) {
@@ -149,8 +138,6 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   return json(200, { order_id: r.j.id, claim: makeClaim(unlockKey(env), "razorpay", r.j.id), amount: p.amount, currency: p.currency, key: k.id, name: "Kalpa Labs", description: p.name });
 }
 
-export const day = (ms) => new Date(ms).toISOString().slice(0, 10);
-
 // The signed unlock for a captured payment. The days count from when the buyer paid (Razorpay's created_at, unix seconds),
 // not from this check, so sending the same payment reply (or restoring) later can't stretch a 30-day unlock for ever.
 export function issue(item, pid, payment, now, key) {
@@ -161,6 +148,7 @@ export function issue(item, pid, payment, now, key) {
   return { unlock };
 }
 
+// What the browser gets after a good payment. In: the offer, payment ID, signed unlock and a word like "Payment complete".
 export function paidBody(item, pid, unlock, how) {
   const until = unlock.exp ? day(unlock.exp) : "";
   return { paid: true, payment_id: pid, unlock, back: item.app, app_name: item.app_name, item_name: item.name, until,

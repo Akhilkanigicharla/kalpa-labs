@@ -14,6 +14,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const plain = (status, words) =>
   new Response(words, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 
+// In: a name from sheets.json. Out: that sheet {title, points, offers}, or null.
 export const sheetOf = (group) => (Object.hasOwn(SHEETS, group) && group !== "_note" ? SHEETS[group] : null);
 
 // What the frame's script needs to know about one offer.
@@ -26,12 +27,15 @@ function offerData(o, side, { env, country }) {
 // Each buyer's frame allows one payment company only. Razorpay's window writes its own styles, so its frame allows inline styles, like
 // the checkout page does; PayPal's script passes our nonce on to the styles it adds.
 function policy(nonce, via) {
-  const rzp = via === "razorpay", hosts = { razorpay: RZP, paypal: PP }[via] || "", scripts = { razorpay: "https://checkout.razorpay.com", paypal: PP }[via] || "";
+  const rzp = via === "razorpay", hosts = { razorpay: RZP, paypal: PP }[via] || "",
+    scripts = { razorpay: "https://checkout.razorpay.com", paypal: PP }[via] || "";
   return ["default-src 'none'", `script-src 'self' 'nonce-${nonce}' ${scripts}`,
-    `style-src 'self' ${rzp ? "'unsafe-inline'" : `'nonce-${nonce}'`} ${scripts}`, `img-src 'self' data: ${hosts}`, `font-src 'self' ${rzp ? RZP : ""}`, `connect-src 'self' ${hosts}`, `frame-src ${hosts || "'none'"}`,
+    `style-src 'self' ${rzp ? "'unsafe-inline'" : `'nonce-${nonce}'`} ${scripts}`, `img-src 'self' data: ${hosts}`,
+    `font-src 'self' ${rzp ? RZP : ""}`, `connect-src 'self' ${hosts}`, `frame-src ${hosts || "'none'"}`,
     "base-uri 'none'", "form-action 'none'", "object-src 'none'", "frame-ancestors 'self'"].map((x) => x.trim()).join("; ");
 }
 
+// In: the sheet's name, the buyer's country, and side ("in" or "intl") when they chose it. Out: the page, a Response.
 export function sheetPage(group, { env = process.env, nonce = randomBytes(16).toString("base64"), ip, country = "", side = "" } = {}) {
   if (ip && limited(ip, Date.now(), "page", PAGE_LIMIT)) return plain(429, "Too many requests. Please wait a minute.");
   const s = sheetOf(group);
@@ -41,7 +45,8 @@ export function sheetPage(group, { env = process.env, nonce = randomBytes(16).to
   const paypal = via === "paypal" && pp ? { id: pp.id, currency: product(offers[0].id).currency } : null;
   const data = { group, side: at, offers, support: SUPPORT, paypal, nonce };
   const other = at === "in" ? "Paying from outside India?" : "Paying from India? Use UPI or a card in rupees";
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light"><title>Pay for ${esc(s.title)}</title>
 <link rel="stylesheet" href="/pay/frame.css">
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>

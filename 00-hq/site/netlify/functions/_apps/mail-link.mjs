@@ -37,7 +37,8 @@ export async function moveMail(req, { env = process.env, fetchImpl = fetch, ip, 
   if (!(await ok.clone().json()).ok) return ok.status === 200 ? json(403, { error: "This browser has no paid unlock to send." }) : ok;
   const to = await addressOf(u.pid, { env, fetchImpl });
   if (!to) return json(200, { sent: false, reason: "no_email" });
-  if (!await take(`mails:${u.pid}`, MAILS, store).catch(() => false /* no count, no mail */)) return json(200, { sent: false, reason: "enough" });
+  const counted = await take(`mails:${u.pid}`, MAILS, store).catch(() => false /* without a count, nothing is mailed */);
+  if (!counted) return json(200, { sent: false, reason: "enough" });
   const sent = await send({ to, app: byUnlock(u.item).app_name, link: mailTicket(env, u, now), pid: u.pid }, { env, fetchImpl });
   log("move_mail", { item: u.item, pid: u.pid, status: sent ? 200 : 502 });
   return json(200, sent ? { sent: true } : { sent: false, reason: "failed" });

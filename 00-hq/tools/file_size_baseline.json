@@ -60,7 +60,7 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/site/netlify/functions/_apps/pay-core.mjs": {
-  "lines": 659,
+  "lines": 652,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/site/netlify/functions/_kits/pay-core.mjs": {

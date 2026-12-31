@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-27T09:26 | marketing | handoff | M-b4-tab-lifeboat-2026w52-copy-r3 | Kavi | legal findings back to Kavi |
 | 2026-12-28T21:54 | marketing | request | M-b4-tab-lifeboat-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-28T22:21 | marketing | start | M-hq-book1-part107-launch | advisory | campaign started for hq-book1-part107 |
 | 2026-12-29T01:25 | marketing | request | M-tips-b8-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-30T14:21 | marketing | request | M-b3-tracker-2026w52-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-30T15:51 | marketing | handoff | M-b8-map-story-2026w53-proof | Scout | Sutradhar -> Scout |
 | 2026-12-30T20:53 | marketing | handoff | M-hq-book1-part107-launch-backcheck | Setu | Bhasha + Vani -> Setu |
+| 2026-12-31T04:30 | marketing | handoff | M-hq-site-2026w53-backcheck | Setu | Bhasha + Vani -> Setu |

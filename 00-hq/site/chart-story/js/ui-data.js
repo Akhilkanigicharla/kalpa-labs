@@ -9,6 +9,7 @@ import { fetchLive, ourCredit, sheetFromUrl, PRESETS, RX } from './live.js';
 import { parseNumber, fmt } from './fmt.js';
 import { $, $$, h, clear, toast, saveBlob } from './dom.js';
 import { debounce } from './store.js';
+import { withData } from './project.js';
 
 const SHEET_KEY = 'cs-sheet';
 let busy = null;   // AbortController of the load in flight
@@ -156,29 +157,23 @@ async function loadLive(app, q, preset) {
   if (!r.ok) { if (!r.aborted) showError(r.message); return; }
   const m = parseText(r.csv, Papa);
   if (!m.names.length) { showError('That source answered, but no table of numbers was found in it.'); return; }
-  const next = { ...app.p, data: m, source: r.source || app.p.source };
-  if (preset) {
-    // A title the buyer typed is kept; an empty one, the example's or another preset's is replaced by this preset's name.
-    const t = app.p.title;
-    if (!t || t === "The world's biggest economies, 2000-2024" || PRESETS.some((x) => x.label === t)) next.title = preset.label;
-    next.style = { ...app.p.style, unit: { ...preset.unit } };
-  }
+  const next = freshModel(app, m, preset && preset.label);
+  next.source = r.source || next.source;
+  if (preset) next.style = { ...next.style, unit: { ...preset.unit } };
   app.commit(next);
   const when = r.fetched ? new Date(r.fetched) : null;
   $('#live-stamp').textContent = `Live data: ${r.source || 'source'}${when && !isNaN(when) ? `, fetched ${when.toLocaleString()}` : ''}.`;
   toast(`Loaded ${m.names.length} names × ${m.periods.length} periods. The source is credited in the video.`);
 }
 
-// The customer's own numbers. The credit, "$" and " bn" that came with the example or a live table belong to those numbers, so
-// they go too: a video must never say "Source: World Bank" under a team's scores. What the customer typed stays.
-function useModel(app, m, { coalesce = false } = {}) {
-  const next = { ...app.p, data: m };
-  if (ourCredit(next.source)) {
-    next.source = '';
-    next.style = { ...next.style, unit: { ...next.style.unit, prefix: '', suffix: '' } };
-  }
-  app.commit(next, { coalesce });
+// New numbers in the project. The credit, "$" and " bn", title and subtitles that came with the example or a live table belong to
+// those numbers, so they go too: a video must never say "Source: World Bank" under a team's scores. What the customer typed stays.
+function freshModel(app, m, title) {
+  const next = withData(app.p, m, { title, ours: PRESETS.map((x) => x.label) });
+  if (!ourCredit(next.source)) return next;
+  return { ...next, source: '', style: { ...next.style, unit: { ...next.style.unit, prefix: '', suffix: '' } } };
 }
+const useModel = (app, m, { coalesce = false } = {}) => app.commit(freshModel(app, m), { coalesce });
 
 function loading(on, text = '') {
   $('#loading').hidden = !on;

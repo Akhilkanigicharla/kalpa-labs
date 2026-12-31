@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-31T16:55:51Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-31T17:26:35Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -10,7 +10,7 @@ _Updated 2026-12-31T16:55:51Z. Stars from reviewer scores, real outcomes and Sir
 | 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 25 (25) | keep |
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 25 (25) | keep |
 | 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 26 (25) | keep |
-| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 30 (28) | keep |
+| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 31 (29) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 34 (31) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
 | 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 90 (71) | keep |

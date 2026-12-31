@@ -1,12 +1,12 @@
 {
- "at": "2026-12-31T22:57:34Z",
+ "at": "2026-12-31T23:32:05Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 4.0,
-   "n": 60,
+   "n": 62,
    "rejected": 21
   },
   {
@@ -830,8 +830,8 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 90,
-   "rejected": 15
+   "n": 91,
+   "rejected": 16
   },
   {
    "agent": "Privacy and data protection",
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-31T22:57:34Z",
+ "updated": "2026-12-31T23:32:05Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 60,
-   "good": 38,
+   "tasks": 62,
+   "good": 40,
    "stars": 4.0,
-   "score": 3.84,
-   "rank_score": 0.5068,
+   "score": 3.87,
+   "rank_score": 0.5208,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 90,
+   "tasks": 91,
    "good": 71,
    "stars": 4.0,
-   "score": 4.03,
-   "rank_score": 0.6937,
+   "score": 4.0,
+   "rank_score": 0.6848,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2257,7 +2257,7 @@
  },
  "company_mean": 0.637,
  "dept_mean": {
-  "exec": 0.665,
+  "exec": 0.673,
   "product": 0.398,
   "rnd": 0.523,
   "eng": 0.425,
@@ -2269,6 +2269,6 @@
   "sales": 0.669,
   "customer": 0.507,
   "finance": 0.452,
-  "legal": 0.733
+  "legal": 0.725
  }
 }

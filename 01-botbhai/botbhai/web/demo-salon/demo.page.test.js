@@ -12,7 +12,8 @@ function open(store = {}, clock = FIXED) {
   const el = (id) => els[id] || (els[id] = {
     id, innerHTML: "", textContent: "", hidden: new RegExp(`id="${id}"[^>]*\\shidden`).test(html), value: "", dataset: {}, attrs: {}, on: {}, scrollTop: 0, scrollHeight: 0,
     addEventListener(t, f) { this.on[t] = f; }, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; },
-    insertAdjacentHTML(_, h) { this.innerHTML += h; }, focus() { ctx.focused = id; },
+    insertAdjacentHTML(_, h) { this.innerHTML += h; }, focus() { ctx.focused = id; }, scrollIntoView() {},
+    classList: { on: {}, toggle(c, v) { this.on[c] = v; } },
     click() { this.on.click({ target: { closest: () => this } }); },
   });
   class FakeDate extends Date { constructor(...a) { if (a.length) super(...a); else super(ctx.clock); } static now() { return ctx.clock; } }
@@ -38,6 +39,7 @@ t("the page: no inline script, a clear sample tag, a label for the box", () => {
 t("first open: a hint, starter lines, two made-up bookings, empty states", () => {
   const p = open();
   assert.ok(/Say hello as a customer would/.test(p.chat())); assert.strictEqual(p.chips().length, 5);
+  assert.strictEqual(p.el("msgs").classList.on.empty, true, "no tall empty box on first open");
   assert.ok(/Sample customer A/.test(p.el("bookings").innerHTML) && /made-up customer/.test(p.el("bookings").innerHTML));
   assert.ok(/Nothing yet/.test(p.el("alerts").innerHTML) && /No chat needs a person/.test(p.el("needs").innerHTML));
   assert.strictEqual(p.el("rem-none").hidden, false); assert.strictEqual(p.el("rem-btns").hidden, true);
@@ -76,6 +78,7 @@ t("the day-before reminder, then its Reschedule and Cancel buttons", () => {
 t("an upset message: a person is alerted with the last lines, the page says why the bot is quiet, 'menu' brings it back", () => {
   const p = open(); p.type("hi"); p.type("worst service, nobody picked my call, cheated me");
   assert.ok(/sounds upset/.test(p.el("alerts").innerHTML) && /Handed to a person/.test(p.el("needs").innerHTML) && /Customer: worst service/.test(p.el("needs").innerHTML));
+  assert.ok(/Bot: Hi ✨ Welcome to <b>Sample Salon<\/b>! Book a slot, check prices or see today&#39;s offers\.<\/div>/.test(p.el("needs").innerHTML), p.el("needs").innerHTML);
   p.type("hello?"); assert.ok(/A person at the salon would reply here now/.test(p.chat())); assert.deepStrictEqual(p.chips().map((c) => c.label), ["menu"]);
   p.tap("menu"); assert.ok(p.chips().length >= 3, "the bot answers again");
 });

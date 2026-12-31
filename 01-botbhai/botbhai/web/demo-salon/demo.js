@@ -80,6 +80,7 @@
   function renderChat() {
     const box = $("msgs"), q = $("quick"), last = S.chat[S.chat.length - 1];
     box.innerHTML = S.chat.length ? S.chat.map(bubble).join("") : HINT;
+    box.classList.toggle("empty", !S.chat.length); // no tall empty box on first open: the starter lines and the box stay in view
     if (waiting) box.insertAdjacentHTML("beforeend", '<div class="typing" id="typing">Sample Salon is typing…</div>');
     box.scrollTop = box.scrollHeight;
     q.innerHTML = chipsFor(last).map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join("");
@@ -93,6 +94,12 @@
     if (x) x.status = status;
   }
   const alert = (text) => S.alerts.unshift({ t: Date.now(), text });
+  // One line of a message for the owner's list: its first line, cut at a word, with "…" when there was more.
+  function gist(text) {
+    const first = String(text).split("\n").find((l) => l.trim()) || "";
+    if (first.length <= 110) return first === String(text).trim() ? first : first + " …";
+    return first.slice(0, 110).replace(/\s+\S*$/, "") + " …";
+  }
   const ON = {
     booking(e) {
       if (e.replaces) mark(e.replaces, "moved");
@@ -105,7 +112,7 @@
     notify_owner: (e) => alert(e.text),
     handoff(e) {
       alert(e.text.split(". ")[0] + ".");
-      const lines = S.chat.filter((m) => m.who === "me" || m.who === "bot").slice(-6).map((m) => ({ who: m.who, text: m.text.slice(0, 160) }));
+      const lines = S.chat.filter((m) => m.who === "me" || m.who === "bot").slice(-6).map((m) => ({ who: m.who, text: gist(m.text) }));
       S.needs.unshift({ t: Date.now(), lines });
     },
   };
@@ -137,6 +144,7 @@
       save();
       render();
       $("text").focus();
+      $("send").scrollIntoView({ block: "nearest" }); // the reply may have added buttons: keep the message box on screen
     }, still ? 0 : 450);
   }
 
@@ -152,14 +160,14 @@
     show("chat");
     render();
   }
-  const alertRow = (a) => `<li>${fmt(a.text)} <span class="muted">· ${esc(clock(a.t))}</span></li>`;
+  const alertRow = (a) => `<li>${fmt(a.text)}<span class="sm">${esc(clock(a.t))}</span></li>`;
   function bookingRow(b) {
     const who = `<b>${esc(b.name)} · ${esc(b.service)}</b><span class="st ${b.status}">${STATUS[b.status]}</span>`;
     const note = b.sample ? " · made-up customer, so you can see a full hour" : "";
     return `<li class="bk"><div class="row">${who}</div><span class="sm">${esc(b.date)} at ${esc(b.slot)}${note}</span></li>`;
   }
   function needRow(n) {
-    const lines = n.lines.map((l) => `<div class="muted">${l.who === "me" ? "Customer" : "Bot"}: ${esc(l.text)}</div>`).join("");
+    const lines = n.lines.map((l) => `<div class="muted">${l.who === "me" ? "Customer" : "Bot"}: ${fmt(l.text)}</div>`).join("");
     return `<li><b>Handed to a person at ${esc(clock(n.t))}</b>${lines}</li>`;
   }
   function renderOwner() {

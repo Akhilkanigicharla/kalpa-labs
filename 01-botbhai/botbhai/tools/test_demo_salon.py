@@ -6,8 +6,12 @@ import base64, datetime, http.server, os, pathlib, threading
 from playwright.sync_api import sync_playwright
 dist = pathlib.Path(__file__).resolve().parent.parent / "web" / "dist" / "demo-salon"
 shots = pathlib.Path(os.environ.get("SHOTS", dist / "screens")); shots.mkdir(parents=True, exist_ok=True)
+fonts = pathlib.Path(__file__).resolve().parent.parent / "web" / "fonts"  # Kalpa's own fonts, so the pictures look as the page will
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=str(dist), **k)
+    def translate_path(self, path):
+        name = path.split("?")[0]
+        return str(fonts / pathlib.PurePosixPath(name).name) if name.startswith("/fonts/") else super().translate_path(path)
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{srv.server_port}/index.html"
@@ -36,6 +40,9 @@ with sync_playwright() as p:
     assert "Sample salon" in pg.inner_text(".tag") and pg.locator("h1").count() == 1
     assert pg.locator("#quick button").count() == 5 and pg.is_hidden("#pane-owner") and pg.is_visible("#pane-chat")
     assert pg.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(250, 250, 248)", "white page"
+    IN_VIEW = "(() => { const r = document.getElementById('text').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"
+    pg.wait_for_function("document.fonts.status === 'loaded'")
+    assert pg.evaluate(IN_VIEW), "on first open the message box is on the first screen, with the starter lines above it"
     shot(pg, "1-first-open")
     # a Tenglish booking, the asked hour is full
     tap(pg, "repu 5 ki haircut kavali")
@@ -44,6 +51,7 @@ with sync_playwright() as p:
     shot(pg, "2-pick-a-time", full_page=True)
     labels = pg.locator("#quick button").all_inner_texts()
     assert "5:00 PM" not in labels and "6:00 PM" in labels, labels
+    assert pg.evaluate(IN_VIEW), "after a reply with ten time buttons the message box is still on screen"
     tap(pg, "6:00 PM"); say(pg, "Suresh")
     assert "Booking confirm aipoyindi" in pg.inner_text("#msgs") and "maps.google" not in pg.inner_text("#msgs")
     assert pg.inner_text("#badge") == "1" and pg.is_visible("#badge")

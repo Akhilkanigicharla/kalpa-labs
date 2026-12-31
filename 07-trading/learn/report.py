@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from .luckbar import luck_bar
+
 
 def day_rows(d: pd.DataFrame, day: str) -> pd.DataFrame:
     return d[d["at"].astype(str).str[:10] == day] if len(d) else d
@@ -15,7 +17,9 @@ def write(st, day: str | None = None) -> str:
     lad = st.ladder; n = {k: sum(v["stage"] == k for v in lad.values()) for k in ("shadow", "ready", "demo", "dropped")}; looks = tr[tr["look"].notna()] if len(tr) else tr
     kinds = ", ".join(f"{c} {k}{'s' if c > 1 else ''}" for k, c in src.kind.value_counts().items()) if len(src) else "nothing new"
     head = f"Read {kinds}; {int(src.new_rules.sum()) if len(src) else 0} new rules from them, {tried - start} rules tested in all, {len(looks)} reached the unseen years, {int((looks.verdict == 'pass').sum()) if len(looks) else 0} passed."
+    bar = luck_bar(tried, 8)
     out = [f"# Gold brain, what it learned on {day}", "", head, "", f"In the shadow run {n['shadow']}, ready for the demo {n['ready']}, on the demo {n['demo']}, dropped {n['dropped']}. Tested since the start: {tried} rules, {st.state['looks']} looks at the unseen years.",
+           "", f"If all {tried} rules were worthless and unrelated, the best of them would still show a t-value near {bar['best_t_by_luck']} in the 8 learning years by luck alone (yearly Sharpe {bar['best_sharpe_by_luck']}). Many rules are close relatives, so the true figure is a little lower.",
            "", "Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.", "", "## Read", ""]
     out += [f"- [{r.title}]({r.url}) ({r.kind}, {r.licence}, {r.read}): " + ("no free model answered" if not r.answered else f"{r.rules} rules, {r.new_rules} new") for r in src.itertuples()] or ["- nothing new"]
     out += ["", "## Tested from what was read", "", "| Rule | From | 2010-2017, after double costs | Result |", "|---|---|---|---|"]

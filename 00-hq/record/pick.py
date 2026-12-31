@@ -36,17 +36,18 @@ Rules:
   (dates are in 2026 for June to December, 2027 for January to May).
 - What can be bought, what is on sale, or a product's price: pick only L:sale.
 - What waits on Akhil, what is pending on him: pick only L:pending.
-- A why question (why, enduku): pick only items marked "cause of a problem" or "purpose of a change" that are about
-  exactly that thing.
-- If nothing answers the question itself, pick none. A related item is not an answer.
+- A why question (why, enduku): pick items marked "cause of a problem" or "purpose of a change" about that thing.
+- Pick the item that is about the same thing the question asks about, even if its words differ (a second model checks
+  your pick). Pick none only when no item is about that thing at all.
 Reply with JSON only: {"ids": ["#12"]} or {"ids": []}.
 
 LIST:
 """
 CHECK_SYS = "You check whether an answer answers a question. " + DATA.replace("only pick ids", "only say yes or no")
 CHECK = """Does the ANSWER below directly answer the QUESTION? The question may be in English, Telugu or Tenglish.
-Say yes only if a person who asked this would accept it as the answer. Say no if it answers a different question,
-gives a cause for something else, is only related information, or only shares a few words with it.
+Say yes if it gives what the person asked for: the reason for a why question, the figure, the person, the state or the
+list asked about, even when the answer is bad news, a "no" or "not tested", and even with extra detail around it.
+Say no if it is about a different thing, gives a cause for something else, or only shares a few words with it.
 Reply with one word: yes or no.
 
 <question>{q}</question>
@@ -54,6 +55,34 @@ Reply with one word: yes or no.
 <answer>
 {a}
 </answer>"""
+
+
+MONTHS = {m: i + 1 for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
+DAY_Q = re.compile(r"\b(what|who)\b.*\b(happen\w*|did|do|done|change\w*|work\w*)\b|jarig|chesar|chesind", re.I)
+DATE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|"
+                  r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?\b", re.I)
+SALE_Q = re.compile(r"\b(buy|on sale|for sale|selling|sell now|konali|kontaru|konochu)\b", re.I)
+PEND_Q = re.compile(r"\b(pending|waiting on me|waits on me|on me|naa daggara|naa meeda|for me to do)\b", re.I)
+
+
+def route(question, now):
+    """A list question answered by code, with no model: a day (or today), what is on sale, what waits on Akhil.
+    None when the question is not plainly one of these (a why or who question never is)."""
+    q = question.strip()
+    if re.search(r"\bwhy\b|\ben?d+h?uku\b|^\s*who\b(?!.*\bdo\b)", q, re.I):
+        return None
+    m = DATE.search(q)
+    if m and DAY_Q.search(q):
+        day, mon = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+        month = MONTHS[mon[:3].lower()]
+        return f"L:day:{2026 if month >= 6 else 2027}-{month:02d}-{int(day):02d}"
+    if re.search(r"\b(today|ivala|eeroju|ee roju)\b", q, re.I) and DAY_Q.search(q):
+        return "L:today"
+    if SALE_Q.search(q):
+        return "L:sale"
+    if PEND_Q.search(q):
+        return "L:pending"
+    return None
 
 
 def norm(s):
@@ -82,13 +111,15 @@ def items(idx, question=""):
         by[f"#{n}"] = ("entry", e)
         near = len(q & set(norm(e["changed"] + " " + e.get("asked", "")).split()))
         rows.append((0 if e.get("cause") or e.get("purpose") else 1, -near * 1000 - i, f"#{n} | {_title(e)}"))
-    lines, size = [], 0
+    lines = ["L:sale | list | what can be bought now, with prices", "L:pending | list | what waits on Akhil",
+             "L:today | list | what happened today", "L:day:YYYY-MM-DD | list | what happened on that day"]
+    size = sum(len(x) + 1 for x in lines)
     for _, _, ln in sorted(rows, key=lambda r: (r[0], r[1])):
         if size + len(ln) + 1 > BUDGET:
             continue
         lines.append(ln)
         size += len(ln) + 1
-    lines.sort(key=lambda ln: int(ln.split(" ", 1)[0][1:]))
+    lines[4:] = sorted(lines[4:], key=lambda ln: int(ln.split(" ", 1)[0][1:]))
     return lines, by
 
 
@@ -172,6 +203,11 @@ def reply(question, idx, ask=None, check=None, lists=None, now=None):
     refused (the second family said no), none (nothing fits), no_model (no model answered), exact (no model given)."""
     now, lists = now or datetime.now(timezone.utc), lists if lists is not None else idx.get("lists", {})
     lines, by = items(idx, question)
+    code = route(question, now)
+    if code:
+        out = show(code, by, question, lists, now, idx)
+        if out:
+            return out, "listed by code, no model", "answered"
     if ask is None:
         pid = exact(question, by)
         out = pid and show(pid, by, question, lists, now, idx)

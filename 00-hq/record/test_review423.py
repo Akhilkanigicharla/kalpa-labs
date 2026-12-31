@@ -124,6 +124,13 @@ W.add(dict(base, who=dict(who, name="late")), d, clock=datetime.now(timezone.utc
 git(d, "add", "-A"); git(d, "commit", "-qm", "late")
 del os.environ["GIT_COMMITTER_DATE"]
 assert W.check(base=sha, root=d) == 1  # both entries carry times after their commits
+# tune run 52978011920: list questions are answered by code, never by a model's guess
+assert P.route("what happened on 28 december", now) == "L:day:2026-12-28"
+assert P.route("what did antigravity do on 27 december", now) == "L:day:2026-12-27"
+assert P.route("what can people buy now", now) == "L:sale" and P.route("what is pending on me", now) == "L:pending"
+assert P.route("who added map story pro prices", now) is None and P.route("why did the gold bot stop on 28 december", now) is None
+out = P.reply("what did antigravity do on 31 december", idx, lambda m: (None, None), None, now=now)
+assert out[2] == "answered" and "listed by code" in out[1]
 # 13. the back-fill reads to the last second of its day
 assert "T23:59:59Z" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "backfill.py")).read()
 print("review of PR 423: all checks passed")

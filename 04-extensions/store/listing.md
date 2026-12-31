@@ -39,7 +39,7 @@ A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps
 
 Privacy: your tabs stay on your computer unless you send a link yourself. No account, no ads. Anonymous usage counts are off until you say yes, and never include your tabs, addresses or titles. Policy: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Free, with no daily limit: saving, restoring, imports, the backup file, the last 3 automatic snapshots plus windows saved as you close them, sending up to 20 tabs in one link, and 1 schedule. Pro adds the focus timer, up to 20 schedules and up to 100 tabs per link; every install starts with a 14-day Pro trial. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
+Free, with no daily limit: saving, restoring, imports, the backup file, the last 3 automatic snapshots plus windows saved as you close them, sending up to 20 tabs in one link, and 1 schedule. Pro adds the focus timer, up to 20 schedules and up to 100 tabs per link; every install starts with a 14-day Pro trial. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
 Moving from another tab saver? Step-by-step guides: https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html and https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 

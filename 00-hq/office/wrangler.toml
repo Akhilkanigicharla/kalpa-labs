@@ -1,0 +1,12 @@
+name = "kalpa-office"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+[triggers]
+crons = []   # none: the free plan has 5 for the whole account and this page needs no timer
+[[d1_databases]]
+binding = "DB"
+database_name = "kalpa-live"
+database_id = "c09719da-a1b5-49bb-abda-f2f1117cf34f"
+[vars]
+SUBDOMAIN = "kalpalabs"
+REPO = "Akhilkanigicharla/kalpa-labs"

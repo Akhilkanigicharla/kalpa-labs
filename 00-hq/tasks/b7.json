@@ -1574,20 +1574,20 @@
   ],
   "created": "2026-12-31T00:00:00Z",
   "recurring": "desk-news",
-  "updated": "2026-12-31T00:23:42Z",
+  "updated": "2026-12-31T00:51:08Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 3,
+   "accuracy": 5,
    "usefulness": 3,
-   "complete": 4,
+   "complete": 3,
    "rules": 2
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- INDUSINDBK: delete the internal monologue (\"No, wait...\", \"Let's look at...\"); keep only short Bull/Bear/Event lines.\n- SHRIRAMFIN: mark \"Next results date 2027-01-22\" as UNVERIFIED (not visible in the provided repo text).\n- GOLDBEES: replace \"No scheduled corporate events in the next 30 days\" with the sheet's \"News: none in the last 7 days\" or mark UNVERIFIED.\n- INDUSINDBK: state the bear point only as a sheet fact (4.6% below 1-year high) without extra commentary.\n- Do not present any fact as verified unless it appears in the provided repo files.",
-  "draft_prev": "**BAJAJFINSV**\n*   **Bull:** Profit growth of +23.2% and revenue growth of +17.2% show strong fundamental momentum.\n*   **Bear:** Price is 1819.7, below the falling 200-day average of 1824.34, indicating weak technical trend.\n*   **Event:** Next results date is 2027-02-04.\n\n**HINDALCO**\n*   **Bull:** Profit growth of +58.8% and revenue growth of +38.8% signal robust operational improvement.\n*   **Bear:** Price is 875.05, well below the falling 200-day average of 974.68, showing significant technical weakness.\n*   **Event:** Next results date is 2027-02-11.\n\n**INDUSINDBK**\n*   **Bull:** Price is 1020.0, above the rising 200-day average of 928.39, indicating strong technical momentum.\n*   **Bear:** Profit margin of 15.7% is lower than BAJAJFINSV’s 6.5%? No, wait. INDUSINDBK margin is 15.7%. BAJAJFINSV is 6.5%. HINDALCO is 6.0%. The bear point must come from the sheet. The sheet says \"from 1-year high -4.6%\". This is a small drawdown, not a strong bear. Let's look at P/E. P/E is 26.4. Is that high? Compared to HINDALCO 10.1, yes. But is it a bear point? The sheet doesn't explicitly call it a bear. Let's look at the news. Board meeting on 23-Jan-2027. That's an event. What is a bear point? The sheet says \"above its 200-day average, which is rising\". That's a bull. The only negative-ish number is \"from 1-year high -4.6%\". That's not really a bear. Wait, the instructions say \"one bull point and one bear point that follow from the sheet's figures\". If there is no clear bear figure, I must mark it UNVERIFIED or state no verified bear point. However, usually, a high P/E relative to others or a drawdown from high is used. Let's look at the previous lesson: \"Replace the 'Bull' points for SHRIRAMFIN and GOLDBEES with a statement that no verified bull point is available and mark it UNVERIFIED\". This implies if the data doesn't support a clear directional point, mark it UNVERIFIED. For INDUSINDBK, the technicals are clearly bullish. The fundamentals are strong (rev +63.1%). Is there a bear? The P/E is 26.4. Is that a bear? Not necessarily. The drawdown is small. I will state that no clear bear point is evident from the provided figures, or use the drawdown. Let's use the drawdown from 1-year high as the bear point, as it is the only negative metric.\n*   **Bear:** Price is 4.6% below its 1-year high, indicating some recent pullback.\n*   **Event:** Board meeting scheduled for 23-Jan-2027.\n\n**SHRIRAMFIN**\n*   **Bull:** UNVERIFIED – no positive metric in sheet.\n*   **Bear:** UNVERIFIED – no negative metric in sheet.\n*   **Event:** Next results date is 2027-01-22.\n\n**GOLDBEES**\n*   **Bull:** UNVERIFIED – no positive metric in sheet.\n*   **Bear:** Price is 101.05, below the falling 200-day average of 119.86, showing significant technical weakness.\n*   **Event:** No scheduled corporate events in the next 30 days.\n\nPaper research for Akhil's own use, not advice.",
-  "best_rank": 12
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Add the two NSE filing links for BAJAJFINSV under a “News” bullet.\n- Add the three NSE filing links for HINDALCO under a “News” bullet.\n- Add the two NSE filing links for INDUSINDBK under a “News” bullet.\n- For GOLDBEES note “No news in the last 7 days” (no link needed) to satisfy the “give the link for each news fact” rule.\n- Ensure each paper’s section lists the news links (or explicitly states none) so the draft complies with the “give the link for each news fact” requirement.",
+  "draft_prev": "**BAJAJFINSV**\n*   **Bull:** Profit growth of +23.2% and revenue growth of +17.2% show strong fundamental momentum.\n*   **Bear:** Price is 1819.7, below the falling 200-day average of 1824.34, indicating weak technical trend.\n*   **Event:** Next results date is 2027-02-04.\n\n**HINDALCO**\n*   **Bull:** Profit growth of +58.8% and revenue growth of +38.8% signal robust operational improvement.\n*   **Bear:** Price is 875.05, well below the falling 200-day average of 974.68, showing significant technical weakness.\n*   **Event:** Next results date is 2027-02-11.\n\n**INDUSINDBK**\n*   **Bull:** Price is 1020.0, above the rising 200-day average of 928.39, indicating strong technical momentum.\n*   **Bear:** Price is 4.6% below its 1-year high.\n*   **Event:** Board meeting scheduled for 23-Jan-2027.\n\n**SHRIRAMFIN**\n*   **Bull:** UNVERIFIED – no positive metric in sheet.\n*   **Bear:** UNVERIFIED – no negative metric in sheet.\n*   **Event:** Next results date 2027-01-22 UNVERIFIED.\n\n**GOLDBEES**\n*   **Bull:** UNVERIFIED – no positive metric in sheet.\n*   **Bear:** Price is 101.05, below the falling 200-day average of 119.86, showing significant technical weakness.\n*   **Event:** News: none in the last 7 days.\n\nPaper research for Akhil's own use, not advice.",
+  "best_rank": 13
  },
  {
   "id": "R-b7-desk-technicals-20261231",
@@ -1601,6 +1601,20 @@
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-31T00:00:00Z",
-  "recurring": "desk-technicals"
+  "recurring": "desk-technicals",
+  "updated": "2026-12-31T00:53:04Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Add the 5th paper name’s trend facts from the repo file; if that section is not visible, mark it UNVERIFIED and leave it out of the count.  \n- Change “1 of the 5 names” to “1 of the 4 names shown” because the 5th name’s data is not in the provided repo text.  \n- Keep the “paper research, not advice / not a forecast” disclaimer and avoid any buy or sell language.",
+  "draft_prev": "**Trend facts (one‑line each)**  \n\n- **BAJAJFINSV** – price ₹1,819.7 is **below** its 200‑day average ₹1,824.34, the average is **falling**; 1‑month ‑3.4%, 3‑months +2.8%, distance from 1‑year high ‑13.6% (07‑trading/research/desk/latest.md).  \n- **HINDALCO** – price ₹875.05 is **below** its 200‑day average ₹974.68, the average is **falling**; 1‑month ‑5.6%, 3‑months ‑10.4%, distance from 1‑year high ‑23.5% (07‑trading/research/desk/latest.md).  \n- **INDUSINDBK** – price ₹1,020.0 is **above** its 200‑day average ₹928.39, the average is **rising**; 1‑month +7.4%, 3‑months +11.8%, distance from 1‑year high ‑4.6% (07‑trading/research/desk/latest.md).  \n- **GOLDBEES** – price ₹101.05 is **below** its 200‑day average ₹119.86, the average is **falling**; 1‑month ‑2.6%, 3‑months ‑18.1%, distance from 1‑year high ‑31.0% (07‑trading/research/desk/latest.md).  \n\n**List summary** – **1** of the 5 names is **above a rising 200‑day average** (07‑trading/research/desk/latest.md).  \n\n**Tested base rate** – “Stocks above a rising 200‑day average earned **+3.4 % per 3 months after costs**, **+0.55 % over the index**” (07‑trading/research/desk/latest.md). **This is past data, not a forecast.**  \n\n*Paper research for Akhil's own use, not advice.*",
+  "best_rank": 12
  }
 ]

@@ -1,0 +1,956 @@
+{
+ "b01": {
+  "duration": 4.025,
+  "heard": "It's 11 at night, a customer wants a slot tomorrow.",
+  "words": [
+   {
+    "word": "It's",
+    "start": 0.32,
+    "end": 0.441,
+    "score": 0.817
+   },
+   {
+    "word": "eleven",
+    "start": 0.521,
+    "end": 0.821,
+    "score": 0.849
+   },
+   {
+    "word": "at",
+    "start": 0.861,
+    "end": 0.921,
+    "score": 0.982
+   },
+   {
+    "word": "night.",
+    "start": 0.981,
+    "end": 1.262,
+    "score": 0.821
+   },
+   {
+    "word": "A",
+    "start": 1.662,
+    "end": 1.682,
+    "score": 0.999
+   },
+   {
+    "word": "customer",
+    "start": 1.742,
+    "end": 2.183,
+    "score": 0.741
+   },
+   {
+    "word": "wants",
+    "start": 2.223,
+    "end": 2.443,
+    "score": 0.86
+   },
+   {
+    "word": "a",
+    "start": 2.483,
+    "end": 2.523,
+    "score": 0.528
+   },
+   {
+    "word": "slot",
+    "start": 2.543,
+    "end": 2.763,
+    "score": 0.93
+   },
+   {
+    "word": "tomorrow.",
+    "start": 2.803,
+    "end": 3.224,
+    "score": 0.893
+   }
+  ]
+ },
+ "b02": {
+  "duration": 2.65,
+  "heard": "You're asleep but by answers.",
+  "words": [
+   {
+    "word": "You're",
+    "start": 0.281,
+    "end": 0.482,
+    "score": 0.745
+   },
+   {
+    "word": "asleep.",
+    "start": 0.522,
+    "end": 0.883,
+    "score": 0.95
+   },
+   {
+    "word": "BotBhai",
+    "start": 0.984,
+    "end": 1.405,
+    "score": 0.558
+   },
+   {
+    "word": "answers.",
+    "start": 1.506,
+    "end": 1.847,
+    "score": 0.898
+   }
+  ]
+ },
+ "b03": {
+  "duration": 3.875,
+  "heard": "It shows the free times, takes the name and books the slot.",
+  "words": [
+   {
+    "word": "It",
+    "start": 0.321,
+    "end": 0.361,
+    "score": 0.993
+   },
+   {
+    "word": "shows",
+    "start": 0.402,
+    "end": 0.663,
+    "score": 0.799
+   },
+   {
+    "word": "the",
+    "start": 0.703,
+    "end": 0.763,
+    "score": 0.999
+   },
+   {
+    "word": "free",
+    "start": 0.803,
+    "end": 0.984,
+    "score": 0.938
+   },
+   {
+    "word": "times,",
+    "start": 1.024,
+    "end": 1.385,
+    "score": 0.919
+   },
+   {
+    "word": "takes",
+    "start": 1.586,
+    "end": 1.847,
+    "score": 0.79
+   },
+   {
+    "word": "the",
+    "start": 1.867,
+    "end": 1.948,
+    "score": 0.832
+   },
+   {
+    "word": "name,",
+    "start": 1.988,
+    "end": 2.229,
+    "score": 0.899
+   },
+   {
+    "word": "and",
+    "start": 2.269,
+    "end": 2.349,
+    "score": 0.861
+   },
+   {
+    "word": "books",
+    "start": 2.389,
+    "end": 2.63,
+    "score": 0.864
+   },
+   {
+    "word": "the",
+    "start": 2.67,
+    "end": 2.751,
+    "score": 0.834
+   },
+   {
+    "word": "slot.",
+    "start": 2.771,
+    "end": 3.112,
+    "score": 0.919
+   }
+  ]
+ },
+ "b04": {
+  "duration": 4.825,
+  "heard": "Customers write the way they talk. English, Telugu, Hindi or Amix.",
+  "words": [
+   {
+    "word": "Customers",
+    "start": 0.3,
+    "end": 0.741,
+    "score": 0.738
+   },
+   {
+    "word": "write",
+    "start": 0.781,
+    "end": 0.941,
+    "score": 0.805
+   },
+   {
+    "word": "the",
+    "start": 0.981,
+    "end": 1.041,
+    "score": 0.998
+   },
+   {
+    "word": "way",
+    "start": 1.081,
+    "end": 1.201,
+    "score": 0.826
+   },
+   {
+    "word": "they",
+    "start": 1.261,
+    "end": 1.401,
+    "score": 0.795
+   },
+   {
+    "word": "talk.",
+    "start": 1.441,
+    "end": 1.762,
+    "score": 1.0
+   },
+   {
+    "word": "English,",
+    "start": 2.262,
+    "end": 2.603,
+    "score": 0.889
+   },
+   {
+    "word": "Telugu,",
+    "start": 2.703,
+    "end": 3.143,
+    "score": 0.717
+   },
+   {
+    "word": "Hindi,",
+    "start": 3.183,
+    "end": 3.524,
+    "score": 0.881
+   },
+   {
+    "word": "or",
+    "start": 3.584,
+    "end": 3.664,
+    "score": 0.986
+   },
+   {
+    "word": "a",
+    "start": 3.704,
+    "end": 3.744,
+    "score": 0.76
+   },
+   {
+    "word": "mix.",
+    "start": 3.784,
+    "end": 4.044,
+    "score": 0.998
+   }
+  ]
+ },
+ "b05": {
+  "duration": 4.9,
+  "heard": "It uses only your prices and your timings. It never makes up a price.",
+  "words": [
+   {
+    "word": "It",
+    "start": 0.341,
+    "end": 0.402,
+    "score": 0.753
+   },
+   {
+    "word": "uses",
+    "start": 0.502,
+    "end": 0.703,
+    "score": 0.858
+   },
+   {
+    "word": "only",
+    "start": 0.823,
+    "end": 1.004,
+    "score": 0.821
+   },
+   {
+    "word": "your",
+    "start": 1.064,
+    "end": 1.225,
+    "score": 0.729
+   },
+   {
+    "word": "prices",
+    "start": 1.265,
+    "end": 1.707,
+    "score": 0.803
+   },
+   {
+    "word": "and",
+    "start": 1.787,
+    "end": 1.868,
+    "score": 0.849
+   },
+   {
+    "word": "your",
+    "start": 1.908,
+    "end": 2.048,
+    "score": 0.677
+   },
+   {
+    "word": "timings.",
+    "start": 2.068,
+    "end": 2.53,
+    "score": 0.935
+   },
+   {
+    "word": "It",
+    "start": 2.952,
+    "end": 3.012,
+    "score": 0.757
+   },
+   {
+    "word": "never",
+    "start": 3.073,
+    "end": 3.273,
+    "score": 0.9
+   },
+   {
+    "word": "makes",
+    "start": 3.334,
+    "end": 3.534,
+    "score": 0.818
+   },
+   {
+    "word": "up",
+    "start": 3.575,
+    "end": 3.675,
+    "score": 0.832
+   },
+   {
+    "word": "a",
+    "start": 3.695,
+    "end": 3.735,
+    "score": 0.498
+   },
+   {
+    "word": "price.",
+    "start": 3.775,
+    "end": 4.077,
+    "score": 0.943
+   }
+  ]
+ },
+ "b06": {
+  "duration": 4.775,
+  "heard": "If someone asks for a person, it stops talking and marks the chat for you.",
+  "words": [
+   {
+    "word": "If",
+    "start": 0.341,
+    "end": 0.421,
+    "score": 0.838
+   },
+   {
+    "word": "someone",
+    "start": 0.482,
+    "end": 0.782,
+    "score": 0.897
+   },
+   {
+    "word": "asks",
+    "start": 0.863,
+    "end": 1.063,
+    "score": 0.803
+   },
+   {
+    "word": "for",
+    "start": 1.083,
+    "end": 1.184,
+    "score": 0.993
+   },
+   {
+    "word": "a",
+    "start": 1.224,
+    "end": 1.244,
+    "score": 1.0
+   },
+   {
+    "word": "person,",
+    "start": 1.284,
+    "end": 1.705,
+    "score": 0.897
+   },
+   {
+    "word": "it",
+    "start": 2.006,
+    "end": 2.087,
+    "score": 0.74
+   },
+   {
+    "word": "stops",
+    "start": 2.127,
+    "end": 2.388,
+    "score": 0.958
+   },
+   {
+    "word": "talking,",
+    "start": 2.448,
+    "end": 2.889,
+    "score": 0.944
+   },
+   {
+    "word": "and",
+    "start": 2.949,
+    "end": 3.03,
+    "score": 0.847
+   },
+   {
+    "word": "marks",
+    "start": 3.07,
+    "end": 3.31,
+    "score": 0.772
+   },
+   {
+    "word": "the",
+    "start": 3.351,
+    "end": 3.431,
+    "score": 0.853
+   },
+   {
+    "word": "chat",
+    "start": 3.451,
+    "end": 3.672,
+    "score": 0.892
+   },
+   {
+    "word": "for",
+    "start": 3.712,
+    "end": 3.812,
+    "score": 0.967
+   },
+   {
+    "word": "you.",
+    "start": 3.852,
+    "end": 3.993,
+    "score": 0.986
+   }
+  ]
+ },
+ "b07": {
+  "duration": 2.775,
+  "heard": "Every chat sits in one inbox.",
+  "words": [
+   {
+    "word": "Every",
+    "start": 0.342,
+    "end": 0.543,
+    "score": 0.9
+   },
+   {
+    "word": "chat",
+    "start": 0.603,
+    "end": 0.885,
+    "score": 0.836
+   },
+   {
+    "word": "sits",
+    "start": 0.945,
+    "end": 1.186,
+    "score": 0.839
+   },
+   {
+    "word": "in",
+    "start": 1.247,
+    "end": 1.327,
+    "score": 0.842
+   },
+   {
+    "word": "one",
+    "start": 1.448,
+    "end": 1.568,
+    "score": 0.897
+   },
+   {
+    "word": "inbox.",
+    "start": 1.609,
+    "end": 1.749,
+    "score": 0.454
+   }
+  ]
+ },
+ "b08": {
+  "duration": 4.475,
+  "heard": "And your day is one list, who is coming for what and at what time.",
+  "words": [
+   {
+    "word": "And",
+    "start": 0.301,
+    "end": 0.381,
+    "score": 0.958
+   },
+   {
+    "word": "your",
+    "start": 0.421,
+    "end": 0.542,
+    "score": 0.918
+   },
+   {
+    "word": "day",
+    "start": 0.562,
+    "end": 0.763,
+    "score": 0.89
+   },
+   {
+    "word": "is",
+    "start": 0.823,
+    "end": 0.903,
+    "score": 0.899
+   },
+   {
+    "word": "one",
+    "start": 1.023,
+    "end": 1.144,
+    "score": 0.726
+   },
+   {
+    "word": "list.",
+    "start": 1.184,
+    "end": 1.445,
+    "score": 0.899
+   },
+   {
+    "word": "Who",
+    "start": 1.806,
+    "end": 1.926,
+    "score": 0.73
+   },
+   {
+    "word": "is",
+    "start": 1.967,
+    "end": 2.047,
+    "score": 0.529
+   },
+   {
+    "word": "coming,",
+    "start": 2.107,
+    "end": 2.448,
+    "score": 0.795
+   },
+   {
+    "word": "for",
+    "start": 2.488,
+    "end": 2.609,
+    "score": 0.904
+   },
+   {
+    "word": "what,",
+    "start": 2.649,
+    "end": 2.91,
+    "score": 0.852
+   },
+   {
+    "word": "and",
+    "start": 2.95,
+    "end": 3.05,
+    "score": 0.731
+   },
+   {
+    "word": "at",
+    "start": 3.09,
+    "end": 3.151,
+    "score": 0.75
+   },
+   {
+    "word": "what",
+    "start": 3.191,
+    "end": 3.351,
+    "score": 0.894
+   },
+   {
+    "word": "time.",
+    "start": 3.391,
+    "end": 3.672,
+    "score": 0.872
+   }
+  ]
+ },
+ "b09": {
+  "duration": 5.15,
+  "heard": "It works in your website chat and on Telegram today. WhatsApp comes next.",
+  "words": [
+   {
+    "word": "It",
+    "start": 0.321,
+    "end": 0.381,
+    "score": 0.752
+   },
+   {
+    "word": "works",
+    "start": 0.421,
+    "end": 0.641,
+    "score": 0.879
+   },
+   {
+    "word": "in",
+    "start": 0.681,
+    "end": 0.741,
+    "score": 0.764
+   },
+   {
+    "word": "your",
+    "start": 0.761,
+    "end": 0.882,
+    "score": 0.876
+   },
+   {
+    "word": "website",
+    "start": 0.902,
+    "end": 1.323,
+    "score": 0.91
+   },
+   {
+    "word": "chat,",
+    "start": 1.363,
+    "end": 1.663,
+    "score": 0.939
+   },
+   {
+    "word": "and",
+    "start": 1.723,
+    "end": 1.804,
+    "score": 0.837
+   },
+   {
+    "word": "on",
+    "start": 1.844,
+    "end": 1.924,
+    "score": 0.857
+   },
+   {
+    "word": "Telegram,",
+    "start": 1.964,
+    "end": 2.465,
+    "score": 0.942
+   },
+   {
+    "word": "today.",
+    "start": 2.485,
+    "end": 2.825,
+    "score": 0.748
+   },
+   {
+    "word": "WhatsApp",
+    "start": 3.286,
+    "end": 3.687,
+    "score": 0.752
+   },
+   {
+    "word": "comes",
+    "start": 3.747,
+    "end": 3.988,
+    "score": 0.681
+   },
+   {
+    "word": "next.",
+    "start": 4.068,
+    "end": 4.348,
+    "score": 0.942
+   }
+  ]
+ },
+ "b10": {
+  "duration": 4.075,
+  "heard": "Here's how to start, ask for the free pilot on our page",
+  "words": [
+   {
+    "word": "Here's",
+    "start": 0.301,
+    "end": 0.542,
+    "score": 0.839
+   },
+   {
+    "word": "how",
+    "start": 0.582,
+    "end": 0.723,
+    "score": 0.905
+   },
+   {
+    "word": "to",
+    "start": 0.763,
+    "end": 0.843,
+    "score": 0.992
+   },
+   {
+    "word": "start.",
+    "start": 0.903,
+    "end": 1.265,
+    "score": 0.882
+   },
+   {
+    "word": "Ask",
+    "start": 1.726,
+    "end": 1.887,
+    "score": 0.975
+   },
+   {
+    "word": "for",
+    "start": 1.907,
+    "end": 2.007,
+    "score": 0.926
+   },
+   {
+    "word": "the",
+    "start": 2.027,
+    "end": 2.108,
+    "score": 0.832
+   },
+   {
+    "word": "free",
+    "start": 2.128,
+    "end": 2.308,
+    "score": 0.991
+   },
+   {
+    "word": "pilot",
+    "start": 2.349,
+    "end": 2.69,
+    "score": 0.841
+   },
+   {
+    "word": "on",
+    "start": 2.73,
+    "end": 2.79,
+    "score": 0.76
+   },
+   {
+    "word": "our",
+    "start": 2.83,
+    "end": 2.931,
+    "score": 0.841
+   },
+   {
+    "word": "page.",
+    "start": 2.951,
+    "end": 3.312,
+    "score": 0.969
+   }
+  ]
+ },
+ "b11": {
+  "duration": 3.975,
+  "heard": "Tell us your prices and timings, we set it up with you.",
+  "words": [
+   {
+    "word": "Tell",
+    "start": 0.281,
+    "end": 0.462,
+    "score": 0.997
+   },
+   {
+    "word": "us",
+    "start": 0.522,
+    "end": 0.602,
+    "score": 0.768
+   },
+   {
+    "word": "your",
+    "start": 0.622,
+    "end": 0.783,
+    "score": 0.806
+   },
+   {
+    "word": "prices",
+    "start": 0.823,
+    "end": 1.285,
+    "score": 0.862
+   },
+   {
+    "word": "and",
+    "start": 1.345,
+    "end": 1.445,
+    "score": 0.82
+   },
+   {
+    "word": "timings.",
+    "start": 1.486,
+    "end": 1.947,
+    "score": 0.945
+   },
+   {
+    "word": "We",
+    "start": 2.269,
+    "end": 2.389,
+    "score": 0.971
+   },
+   {
+    "word": "set",
+    "start": 2.429,
+    "end": 2.61,
+    "score": 0.889
+   },
+   {
+    "word": "it",
+    "start": 2.65,
+    "end": 2.71,
+    "score": 0.76
+   },
+   {
+    "word": "up",
+    "start": 2.77,
+    "end": 2.851,
+    "score": 0.734
+   },
+   {
+    "word": "with",
+    "start": 2.891,
+    "end": 3.031,
+    "score": 0.836
+   },
+   {
+    "word": "you.",
+    "start": 3.052,
+    "end": 3.212,
+    "score": 1.0
+   }
+  ]
+ },
+ "b12": {
+  "duration": 4.4,
+  "heard": "Use it for 14 days. You pay nothing unless you say yes.",
+  "words": [
+   {
+    "word": "Use",
+    "start": 0.402,
+    "end": 0.542,
+    "score": 0.854
+   },
+   {
+    "word": "it",
+    "start": 0.603,
+    "end": 0.663,
+    "score": 0.772
+   },
+   {
+    "word": "for",
+    "start": 0.703,
+    "end": 0.804,
+    "score": 0.995
+   },
+   {
+    "word": "fourteen",
+    "start": 0.844,
+    "end": 1.246,
+    "score": 0.881
+   },
+   {
+    "word": "days.",
+    "start": 1.286,
+    "end": 1.607,
+    "score": 0.827
+   },
+   {
+    "word": "You",
+    "start": 1.989,
+    "end": 2.11,
+    "score": 0.995
+   },
+   {
+    "word": "pay",
+    "start": 2.15,
+    "end": 2.351,
+    "score": 0.888
+   },
+   {
+    "word": "nothing",
+    "start": 2.391,
+    "end": 2.672,
+    "score": 0.883
+   },
+   {
+    "word": "unless",
+    "start": 2.712,
+    "end": 2.953,
+    "score": 0.907
+   },
+   {
+    "word": "you",
+    "start": 2.994,
+    "end": 3.094,
+    "score": 0.969
+   },
+   {
+    "word": "say",
+    "start": 3.134,
+    "end": 3.275,
+    "score": 0.999
+   },
+   {
+    "word": "yes.",
+    "start": 3.315,
+    "end": 3.536,
+    "score": 0.88
+   }
+  ]
+ },
+ "b13": {
+  "duration": 3.675,
+  "heard": "But by your front desk, even at 11 at night.",
+  "words": [
+   {
+    "word": "BotBhai.",
+    "start": 0.281,
+    "end": 0.743,
+    "score": 0.617
+   },
+   {
+    "word": "Your",
+    "start": 0.763,
+    "end": 0.924,
+    "score": 0.788
+   },
+   {
+    "word": "front",
+    "start": 0.944,
+    "end": 1.165,
+    "score": 0.877
+   },
+   {
+    "word": "desk,",
+    "start": 1.185,
+    "end": 1.546,
+    "score": 0.997
+   },
+   {
+    "word": "even",
+    "start": 1.868,
+    "end": 2.028,
+    "score": 0.794
+   },
+   {
+    "word": "at",
+    "start": 2.068,
+    "end": 2.149,
+    "score": 0.831
+   },
+   {
+    "word": "eleven",
+    "start": 2.209,
+    "end": 2.49,
+    "score": 0.889
+   },
+   {
+    "word": "at",
+    "start": 2.53,
+    "end": 2.591,
+    "score": 0.911
+   },
+   {
+    "word": "night.",
+    "start": 2.631,
+    "end": 2.872,
+    "score": 0.812
+   }
+  ]
+ }
+}

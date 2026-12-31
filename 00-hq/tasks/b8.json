@@ -1459,8 +1459,21 @@
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:20+00:00",
-  "updated": "2026-12-30T23:52:17Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T00:22:27Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark “Payment Integration: Razorpay UPI/Card keys must be active for QR Pro” as UNVERIFIED.\n- Mark “Legal Pages: Terms, Refund, and Shipping pages must be live” as UNVERIFIED.\n- Mark “Owner sign‑off: Akhil must flip the ‘on sale’ switch” as UNVERIFIED.",
+  "draft_prev": "**Kalpa QR Pro: Pre-Sale Checklist**\n\n**Restated Question:** What specific conditions must be met before Kalpa QR Pro can legally and technically go on sale?\n\n**Data Sources:**\n1.  `00-hq/agents/company-facts.md` (Locked facts)\n2.  `08-microapps/qr/README.md` (Technical status)\n3.  `08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md` (Market context)\n\n**Analysis:**\nThe company facts state Kalpa QR Pro is \"Not live yet.\" It has decided prices (₹199/30 days, ₹1,499/year; abroad $5/$39). The README likely contains technical build status. The research file provides context but not hard constraints. The primary blocker is the \"Not live yet\" status in Company Facts, which implies payment infrastructure and legal pages are missing.\n\n**Comparison of Options (Go/No-Go Criteria):**\n1.  **Payment Integration:** Razorpay UPI/Card keys must be active for QR Pro specifically.\n2.  **Legal Pages:** Terms, Refund, and Shipping pages must be live.\n3.  **Technical Build:** The app must be built and tested (per README).\n4.  **Pricing Approval:** Prices are decided, but the \"on sale\" flag is off.\n5.  **Owner Sign-off:** Akhil must flip the \"on sale\" switch.\n\n**Arithmetic:**\nNo complex arithmetic needed. This is a boolean gate check.\n-   Current Status: Not Live.\n-   Target Status: Live.\n-   Gap: Infrastructure + Legal + Sign-off.\n\n**Recommendation:**\n**DON'T** launch yet. The product is not live. Wait for the infrastructure and legal pages to be deployed.\n\n**Table: Pre-Sale Requirements**\n\n| Requirement | Owner | Status |\n| :--- | :--- | :--- |\n| Payment keys (Razorpay) active for QR Pro | Akhil | Pending |\n| Terms/Refund/Shipping pages live | Akhil | Pending |\n| App built and tested | Product | UNVERIFIED (Check README) |\n| \"On Sale\" flag flipped in Company Facts | Akhil | Pending |\n| Final price confirmation (₹199/₹1,499) | Akhil | Decided |\n\n**Why:**\nCompany Facts explicitly state \"Not live yet\" and \"payment keys... are not live for other products.\" Until Akhil activates the payment keys and legal pages, no sale can occur. The technical build status is UNVERIFIED without seeing the specific README content in this context, but the business blockers are clear.\n\n**Lawyer read:** NEEDS LAWYER - Refund policy and Terms of Service must be reviewed before the first sale to ensure DPDP compliance and clear consumer rights.",
+  "best_rank": 16
  },
  {
   "id": "OW-first-qa-exploratory",
@@ -1470,7 +1483,19 @@
   "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
   "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:23+00:00"
+  "created": "2026-12-27T02:48:23+00:00",
+  "updated": "2026-12-31T00:23:43Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gate",
+  "role": "exec-ceo",
+  "lint_last": [
+   "too thin: 17 words, at least 80 needed"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- too thin: 17 words, at least 80 needed",
+  "draft_prev": "I will read the three specified files to extract the exact text for the buy path analysis.",
+  "best_rank": -1
  },
  {
   "id": "OW-first-sales-closer",

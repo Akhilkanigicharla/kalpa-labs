@@ -8113,6 +8113,22 @@
    "rice": 0.0,
    "id": "IDEA0506",
    "at": "2026-12-31T15:53:49Z"
+  },
+  {
+   "title": "Paid Ads Automation API",
+   "kind": "api",
+   "why": "Paid ads manager shows only 1 task with 0 good outcomes while campaign strategist has a 4‑star success rate (31/34 good). Automating ad‑creation, budgeting and reporting can capture missed revenue and give a professional, reliable service to advertisers.",
+   "by": "mkt-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0507",
+   "at": "2026-12-31T16:00:04Z"
   }
  ]
 }

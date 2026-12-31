@@ -1,11 +1,14 @@
 {
  "id": "A632",
- "title": "BotBhai page in the order that sells (drafts 413 and 414)",
+ "title": "BotBhai page: missed-booking sum, plain answers and the true on-WhatsApp line (pull requests 413 and 414, his yes to merge is given)",
  "next": [
-  "Drafts 413 (owner's own sum, three answers, demo card) and 414 (which promises need WhatsApp) wait for Akhil. After his yes: merge 413, then decide 414; the site deploy needs his go. Check: node --test 00-hq/site/tests/botbhai-loss.test.mjs; python3 00-hq/sales/desk/test_demo_prep.py"
+  "Hold until main's checks are green (410 for the call and Route Movie pages, 407's owner for the leak scan alarm, gate also names Tab Lifeboat extension and trading dashboard pages)",
+  "Then bring 413 up to date with main, see its checks green, mark it ready and merge it; point 414 at main, bring it up to date, see checks green, merge it",
+  "No site deploy: both go live with the January site update, on Akhil's own yes then; add both to what waits for that update and report the two merge commits"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T09:50:11+00:00",
+ "touched": "2026-12-31T11:55:46+00:00",
+ "pr": 413,
  "at": "2026-12-31T09:50:11+00:00"
 }

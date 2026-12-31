@@ -1,0 +1,11 @@
+{
+ "id": "A625-ab-realpath",
+ "title": "Blind A/B must use the real agent code path, read only",
+ "next": [
+  "Rewrite 00-hq/agents/ab_skills.py to build each agent prompt through runner.work() (the exact path a live agent gets), not a hand-made prompt; save the exact text each agent received as proof; keep only wins and ties; set the ab-skills.yml workflow permissions to read only with an artifact, no push. Then one blind run per department-kind, old vs new, cross-family judge."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T09:07:20+00:00",
+ "at": "2026-12-31T09:07:20+00:00"
+}

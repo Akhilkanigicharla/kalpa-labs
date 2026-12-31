@@ -8,7 +8,7 @@
   "GROQ_API_KEY|openai/gpt-oss-20b": 8,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 3,
   "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 2,
-  "ZAI_API_KEY|glm-4.7-flash": 56
+  "ZAI_API_KEY|glm-4.7-flash": 58
  },
  "date": "2026-12-31",
  "google_date": "2026-12-31",
@@ -53,9 +53,9 @@
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   70654,
-   1204,
-   6205
+   79222,
+   1238,
+   8669
   ]
  }
 }

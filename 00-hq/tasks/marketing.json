@@ -11096,7 +11096,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "telugu",
@@ -11111,13 +11111,16 @@
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-31T23:26:18Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "POST 1 TE | channels: telegram\nప్రతి చిన్న పనికి ఒక పెద్ద యాప్ అవసరం లేదు.\n1. ఈరోజు మీరు పూర్తి చేయాలనుకుంటున్న ఒక చిన్న పనిని ఎంచుకోండి.\n2. ఆ పని కోసం ఒక ఫోకస్డ్ AI టూల్ కోసం Kalpa Labs ఓపెన్ చేయండి.\n3. ప్రపంచంలో ఎక్కడి నుండైనా Map Story, Chart Story, లేదా Tab Lifeboat ప్రయత్నించండి.\nhttps://kalpalabs.dpdns.org/\n\nPOST 2 TE | channels: telegram\nస్టడీ ట్రాకర్లు ఖరీదైనవిగా లేదా కష్టంగా ఉండనక్కర్లేదు.\n1. ఈ వారం మీరు పూర్తి చేయాల్సిన ఎగ్జామ్ టాపిక్స్‌ను లిస్ట్ చేయండి.\n2. Kalpa Labs లో ఉన్న ఉచిత ఎగ్జామ్ స్టడీ ట్రాకర్లను ఓపెన్ చేయండి.\n3. ప్రపంచంలో ఎక్కడి నుండైనా మీ రోజువారీ ప్రోగ్రెస్ ట్రాక్ చేయండి.\nhttps://kalpalabs.dpdns.org/\n\nPOST 3 TE | channels: telegram\nమీ బ్రౌజర్ ట్యాబ్స్‌ను మరింత సమర్థవంతంగా ఆర్గనైజ్ చేయడానికి మూడు మార్గాలు.\n1. ఈ వారం మీరు వాడని ట్యాబ్స్‌ను క్లోజ్ చేయండి.\n2. మీరు చేస్తున్న పనిని బట్టి మిగిలిన ట్యాబ్స్‌ను గ్రూప్ చేయండి.\n3. మీ ట్యాబ్స్‌ను ఆర్గనైజ్డ్ గా ఉంచుకోవడానికి Kalpa Labs లో Tab Lifeboat వాడండి.\nhttps://kalpalabs.dpdns.org/",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T23:54:23Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-telugu-r2.md"
  },
  {
   "id": "M-hq-site-2026w53-hindi-r2",
@@ -11128,7 +11131,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "hindi",
@@ -11143,13 +11146,16 @@
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-31T23:27:03Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "POST 1 HI | channels: telegram\nहर छोटे काम के लिए आपको किसी मुश्किल ऐप की ज़रूरत नहीं है।\n1. आज पूरा करने के लिए कोई एक छोटा काम चुनें।\n2. उस काम के लिए एक फोकस्ड AI टूल ढूँढने के लिए Kalpa Labs खोलें।\n3. दुनिया में कहीं से भी Map Story, Chart Story, या Tab Lifeboat इस्तेमाल करें।\nhttps://kalpalabs.dpdns.org/\n\nPOST 2 HI | channels: telegram\nस्टडी ट्रैकर्स का महंगा या मुश्किल होना ज़रूरी नहीं है।\n1. उन एग्जाम टॉपिक्स की लिस्ट बनाएं जिन्हें आपको इस हफ्ते कवर करना है।\n2. Kalpa Labs पर फ्री एग्जाम स्टडी ट्रैकर्स खोलें।\n3. दुनिया में कहीं से भी अपनी डेली प्रोग्रेस ट्रैक करें।\nhttps://kalpalabs.dpdns.org/\n\nPOST 3 HI | channels: telegram\nअपने ब्राउज़र टैब्स को बेहतर तरीके से ऑर्गनाइज़ करने के तीन तरीके।\n1. उन सभी टैब्स को बंद करें जिन्हें आपने इस हफ्ते इस्तेमाल नहीं किया।\n2. बचे हुए टैब्स को अपने काम के हिसाब से ग्रुप करें।\n3. अपने टैब्स को ऑर्गनाइज़ रखने के लिए Kalpa Labs पर Tab Lifeboat का इस्तेमाल करें।\nhttps://kalpalabs.dpdns.org/",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T23:55:09Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-hindi-r2.md"
  },
  {
   "id": "M-hq-site-2026w53-seo-r2",

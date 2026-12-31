@@ -1,0 +1,20 @@
+{
+ "id": "QUEST-hq11",
+ "title": "Quest hq11: Foundation audit of the company's own setup",
+ "next": [
+  "From the files only: a table with one row for each setup step (what it is, the file that proves it is done, done or missing), then the three missing steps that matter most, each with the one next action. No guesses: a step with no file is marked missing."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-31T09:17:17+00:00",
+ "world": "hq",
+ "role": "exec-gatekeeper",
+ "checker": "qa-regression-gate",
+ "proof": "every row names the file it was read from",
+ "read": [
+  "00-hq/SOFT-LAUNCH.md",
+  "00-hq/README.md",
+  "00-hq/TEAM.md"
+ ],
+ "at": "2026-12-31T09:17:17+00:00"
+}

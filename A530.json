@@ -1,0 +1,12 @@
+{
+ "id": "A530",
+ "title": "Free resources table + Z.ai drafting fallback",
+ "next": [
+  "wait until main's launch check (gate) is green, re-run PR 186's checks, then ask Akhil to merge; leave the gold dashboard and agent-team pages to the thread repairing them"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:25:09+00:00",
+ "pr": 186,
+ "at": "2026-12-31T09:25:09+00:00"
+}

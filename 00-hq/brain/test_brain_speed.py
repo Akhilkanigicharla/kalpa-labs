@@ -51,7 +51,15 @@ class BrainSpeedTests(unittest.TestCase):
         self.assertEqual(b.models._day()["total"], 0)
         self.assertTrue(b.models._day()["cool"].get("gemini-3.8-flash"))
 
-    def test_quick_chat_prefers_faster_measured_models(self):
+    def test_max_tokens_truncation_never_cools_model(self):
+        b, _, _ = make(env={"GEMINI_API_KEY": "m"}, models_call=Fake([
+            ("POST", r".", (200, {"choices": [{"message": {"content": "cut"}, "finish_reason": "length"}]}))]))
+        b.models.sleep = lambda *_: None
+        text, _ = b.models.ask([{"role": "user", "content": "hi"}], max_tokens=150, only=["gemini-flash"])
+        self.assertIsNone(text)
+        self.assertNotIn("gemini-3.8-flash", b.models._day()["cool"])
+
+    def test_quick_chat_keeps_best_first_and_picks_fastest_second(self):
         b, _, _ = make(env={"GEMINI_API_KEY": "m", "ZAI_API_KEY": "z", "GROQ_API_KEY": "g"}, models_call=Fake([
             ("POST", r".", (200, {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]}))]))
         lat = b.models._day()["lat"]
@@ -62,7 +70,7 @@ class BrainSpeedTests(unittest.TestCase):
         lat["openai/gpt-oss-120b"] = 5000.0
         lat["qwen/qwen3.8-27b"] = 4000.0
         ordered = b.models._sort_quick(["gemini-flash", "glm-zai", "flash-lite", "gemma31", "gptoss-groq", "qwen-groq"])
-        self.assertEqual(ordered[:2], ["gemma31", "flash-lite"])
+        self.assertEqual(ordered, ["gemini-flash", "gemma31", "glm-zai", "flash-lite", "gptoss-groq", "qwen-groq"])
 
 
 if __name__ == "__main__":

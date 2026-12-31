@@ -108,12 +108,18 @@ class Models:
             lat[name] = round(ms if prev is None else 0.6 * ms + 0.4 * prev, 1)
 
     def _sort_quick(self, ids):
-        """Put models with known faster EMA latency first; unmeasured models stay in route order ahead of slow ones."""
+        """Keep the route's first ready model as racer #1; use EMA latency only to pick the fastest backup as racer #2."""
+        if len(ids) < 2:
+            return ids
         with self._lock:
             lat = self._day()["lat"]
         if not lat:
             return ids
-        return sorted(ids, key=lambda mid: lat.get(self.models[mid]["model"], 0.0))
+        rest = ids[1:]
+        if not any(self.models[mid]["model"] in lat for mid in rest):
+            return ids
+        fast = min(rest, key=lambda mid: (0 if self.models[mid]["model"] in lat else 1, lat.get(self.models[mid]["model"], 0.0)))
+        return [ids[0], fast, *[mid for mid in rest if mid != fast]]
 
     def ready(self, mid):
         """A model that can take a call now: its key is set, it is under its day cap and not cooling down."""
@@ -126,7 +132,7 @@ class Models:
 
     def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None, quick=False,
             only=None):
-        """A chat question (quick, whole route) races the two fastest ready models and keeps the first good answer."""
+        """A chat question (quick, whole route) races the route's best ready model with the fastest ready backup."""
         kw = dict(max_tokens=max_tokens, job=job, avoid=avoid, trim=trim, partial_ok=partial_ok, local=local, quick=quick)
         if not quick or only:
             return self._ask(messages, only=only, **kw)
@@ -143,7 +149,7 @@ class Models:
                 for f in done:
                     text, name = f.result()
                     if text:
-                        return text, name
+                        return text, name  # the slower call ends on its own in the background; its answer is not used
         finally:
             pool.shutdown(wait=False)
         return self._ask(messages, only=ids[2:], **kw) if ids[2:] else (None, None)
@@ -162,7 +168,7 @@ class Models:
             name, url = m["model"], m["url"]
             with self._lock:
                 day = self._day()
-                if day["calls"].get(name, 0) >= m.get("day_cap", 10) * (1 if quick else 0.7):
+                if day["calls"].get(name, 0) >= m.get("day_cap", 10) * (1 if quick else 0.7):  # 30% kept for Akhil's questions
                     continue
                 cool = day["cool"].get(name)
                 if cool and parse_ts(cool) > now_utc():
@@ -186,7 +192,7 @@ class Models:
             pay = {"model": name, "messages": msgs, "temperature": 0.2, "max_tokens": max_tokens, **m.get("extra", {})}
             if "generativelanguage" in url and name.startswith("gemini"):
                 pay["reasoning_effort"] = "low"
-            for attempt in (1, 2):
+            for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
                 with self._lock:
                     day = self._day()
                     day["calls"][name] = day["calls"].get(name, 0) + 1
@@ -214,13 +220,14 @@ class Models:
                     if partial_ok and choice.get("finish_reason") == "length" and "<think>" not in text and text.count("\n") >= 2:
                         self._note_lat(name, elapsed_ms)
                         return text.rsplit("\n", 1)[0].strip() + "\n(cut short)", name
-                    print(f"model {name}: {'cut off at max_tokens' if choice.get('finish_reason') == 'length' else 'empty reply'}",
-                          file=sys.stderr)
+                    cut_off = choice.get("finish_reason") == "length"
+                    print(f"model {name}: {'cut off at max_tokens' if cut_off else 'empty reply'}", file=sys.stderr)
                     if more and llm_errors.empty_answer(choice, text):
                         self.sleep(llm_errors.wait(attempt, st))
                         continue
-                    with self._lock:
-                        self._day()["cool"][name] = iso(now_utc() + timedelta(minutes=EMPTY_COOL_MIN))
+                    if not cut_off and not text:  # only a really empty reply cools; a caller's own short max_tokens is not the model's fault
+                        with self._lock:
+                            self._day()["cool"][name] = iso(now_utc() + timedelta(minutes=EMPTY_COOL_MIN))
                     break
                 if st == 0 or st >= 500:  # unreachable or provider outage: do not burn the brain's daily total cap
                     with self._lock:
@@ -233,7 +240,7 @@ class Models:
                     continue
                 if act != "skip":
                     mins = 24 * 60 if act == "key" else next_reset(m) if act == "day" else self.cool_minutes(st, body)
-                    prov = shared_quota.bills(m)
+                    prov = shared_quota.bills(m)  # Cloudflare and OpenRouter count the day for the whole account
                     with self._lock:
                         day = self._day()
                         for o in ([x for x in self.models.values() if shared_quota.bills(x) == prov]

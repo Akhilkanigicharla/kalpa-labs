@@ -40,3 +40,6 @@ test("bad files get plain words", async () => {
   const ok = class { async decodeAudioData() { const a = tone(3)[0]; return { numberOfChannels: 1, getChannelData: () => a }; } }, f = await openAudio(new File([wav(3)], "My\u202e song.wav"), ok); assert.equal(f.seconds, 3); assert.equal(f.name, "My song.wav"); assert.equal(shape(f.sound, 50).length, 50);
 });
 test("a saved trip keeps its own audio and drops a broken one", () => { const t = clean({ track: "own", own: { id: "a1", name: "x", seconds: 30 }, from: 400, musicVol: 150 }); assert.equal(t.own.id, "a1"); assert.equal(t.from, 29); assert.equal(t.musicVol, 80); assert.equal(clean({ own: { id: "../x", seconds: 3 } }).own, undefined); assert.equal(clean({ track: "road" }).track, "upbeat"); });
+test("the page hands a paid unlock to the export (31 Dec 2026: Pro showed as on, but 1080p stayed locked)", async () => {
+  const s = await (await import("node:fs/promises")).readFile(new URL("../src/trip/main.js", import.meta.url), "utf8"); assert.match(s, /onPro\(\(s\) => \{ app\.pro = s;/); assert.match(s, /\$\("ms-tier"\), "click", openPro/);
+});

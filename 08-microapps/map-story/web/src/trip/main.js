@@ -2,7 +2,7 @@
 // legs worked out -> scene -> preview; every step can fail on its own and says so in plain words.
 import { createAutosave } from "../state/autosave.js";
 import { openStore, persist } from "../state/idb.js";
-import { refreshPro, bindPro, onPro } from "../studio/pro-sheet.js";
+import { refreshPro, bindPro, onPro, openPro } from "../studio/pro-sheet.js";
 import { $, ago, clear, clone, isTyping, on, show, text, toast } from "../ui/dom.js";
 import { createAssets } from "./assets.js";
 import { createLegs } from "./legs.js";
@@ -62,8 +62,8 @@ async function boot() {
   app.assets = createAssets({ data: meta("trip-data", "/map-story/trip/data"), sat: meta("trip-sat", "/map-story/trip/sat") }); app.maxZoom = +meta("trip-zoom", "10"); app.find = createSearch(app.assets.json); app.route = createLegs(createRouter(app.assets.road));
   app.store = await openStore(globalThis.indexedDB, { db: "kalpa-maptrip", summary, only: (r) => !!r.story });
   app.autosave = createAutosave(app.store, { onState: (s, msg) => { const c = $("ms-save"); c.dataset.state = s; text(c, { saving: "Saving…", saved: "Saved on this device", error: "Not saved" }[s]); if (msg) toast(msg, { ms: 8000 }); } });
-  buildLook(); bindPreview(); bindRoute(); bindExport(); bindSound({ play }); bindPro(); onPro(draw); tabs();
-  on($("ms-undo"), "click", () => history.undo()); on($("ms-redo"), "click", () => history.redo()); on(document, "keydown", keys); on($("ms-list-open"), "click", openList); on($("t-new"), "click", async () => { await start(blank()); $("d-list").close(); $("t-find").focus(); }); on($("ms-retry"), "click", () => { show($("ms-error"), false); work(); });
+  buildLook(); bindPreview(); bindRoute(); bindExport(); bindSound({ play }); bindPro(); onPro((s) => { app.pro = s; draw(); }); tabs();
+  on($("ms-tier"), "click", openPro); on($("ms-undo"), "click", () => history.undo()); on($("ms-redo"), "click", () => history.redo()); on(document, "keydown", keys); on($("ms-list-open"), "click", openList); on($("t-new"), "click", async () => { await start(blank()); $("d-list").close(); $("t-find").focus(); }); on($("ms-retry"), "click", () => { show($("ms-error"), false); work(); });
   on(window, "pagehide", () => app.autosave.flush());
   for (const [id, s] of Object.entries(SAMPLES)) { const b = clone("tpl-sample"); text(b.querySelector("b"), s.name); text(b.querySelector("small"), s.about); on(b, "click", () => { start(s.trip); app.autosave.schedule({ id: app.id, story: trip() }); $("tab-route").focus({ preventScroll: true }); }); b.dataset.sample = id; $("t-samples").appendChild(b); }
   try { startScene(); } catch { $("ms-stage").setAttribute("aria-busy", "false"); text($("ms-error-text"), "This browser has 3D graphics switched off, which the map needs. Try Chrome, Edge or Safari on a newer phone or computer."); show($("ms-retry"), false); show($("ms-error"), true); return; }

@@ -10229,7 +10229,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "reel",
@@ -10245,21 +10245,18 @@
    "00-hq/knowledge/M-hq-site-2026w53-proof.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md"
   ],
-  "updated": "2026-12-31T02:54:09Z",
-  "model": "gemini-4-hydrogen",
-  "vmodel": "qwen/qwen3.8-27b",
+  "updated": "2026-12-31T03:25:17Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "content-video",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 2,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add a shot list with specific timings for every visual element (currently only scene ranges).\n- Mark each claim as verified, wrong, or unproven in the script.\n- Provide three sources for key claims (e.g., \"small AI tools\", \"buyers anywhere in the world\").\n- Ensure captions are explicitly labeled and distinct from the spoken script if required by format.\n- Verify that \"heavy software\" comparison is not a banned claim (it is not, but ensure no implied superiority over specific rivals like OneTab).",
-  "draft_prev": "SCENE 1 (0-3s): SAY: Stop using heavy software for every small task. | SHOW: On-screen text: \"Ditch the complex apps\" Clean dark-mode screen showing a cluttered workspace.\nSCENE 2 (3-11s): SAY: First, pick one task you want to finish today without getting distracted. | SHOW: On-screen text: \"1. Pick one task\" Clean minimal checklist on a laptop screen.\nSCENE 3 (11-20s): SAY: Next, open a small AI tool built for that single job. | SHOW: On-screen text: \"2. Open a focused tool\" Screen recording of https://kalpalabs.dpdns.org/ showing small AI tools.\nSCENE 4 (20-29s): SAY: Finish the work fast without learning a heavy software suite. | SHOW: On-screen text: \"3. Finish the work\" Simple tool interface completing one task cleanly.\nSCENE 5 (29-38s): SAY: Kalpa Labs builds small AI tools for buyers anywhere in the world. Visit kalpalabs.dpdns.org. | SHOW: On-screen text: \"Try Kalpa Labs today\" Homepage of https://kalpalabs.dpdns.org/ with tool cards.\nCAPTION: You do not need a complex app for every small task.\n1. Pick one task you want to finish today.\n2. Open a small AI tool built for that single job.\n3. Finish the work without learning a heavy software suite.\nKalpa Labs builds small AI tools and apps that do one job well, for buyers anywhere in the world.\nhttps://kalpalabs.dpdns.org/",
-  "best_rank": 16,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/M-hq-site-2026w53-reel.md"
  },
  {
   "id": "M-hq-site-2026w53-image",
@@ -10286,7 +10283,7 @@
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/brands/hq.json"
   ],
-  "updated": "2026-12-31T02:23:26Z",
+  "updated": "2026-12-31T03:26:02Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

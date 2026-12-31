@@ -29,6 +29,8 @@ jobs:
       max-parallel: 4  # 25 Dec 2026: 12 at once met Groq's 10 requests and 8K tokens a minute together and refused each other
       matrix:
         include:
+          # 31 Dec 2026: the written jobs (00-hq/agents/recipes) start first and are a priority user of the free allowance
+          - { world: recipes, prefer: gemini }
           # 50-50 (Akhil, 6 Nov 2026): 4 worlds start on Google Gemini (free tier), 4 on our Groq/OpenRouter setup.
           - { world: b1, prefer: groq }
           - { world: b2, prefer: gemini }
@@ -52,6 +54,9 @@ jobs:
         with: { ref: main }  # A397: start from the newest main (the previous run's results), not the push sha
       - name: Add today's recurring work (A446, idempotent)
         run: python3 00-hq/agents/feeder.py --world ${{ matrix.world }}
+      - name: Written jobs due today (plain-code ones run here, no model)
+        if: matrix.world == 'recipes'
+        run: python3 00-hq/agents/recipes.py --feed
       - name: Legal and advisory teams pick up new company work (A491, idempotent)
         if: matrix.world == 'legal' || matrix.world == 'advisory'
         run: python3 00-hq/agents/team_watch.py --team ${{ matrix.world }}

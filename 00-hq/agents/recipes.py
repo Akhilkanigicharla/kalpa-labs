@@ -6,6 +6,8 @@ to_task() turns a recipe into a queue task; check() is the code check, which no 
 import json
 import os
 import re
+import subprocess
+import sys
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -94,3 +96,45 @@ def check(draft, c, read=()):
     if gone:
         return "the answer leaves out " + ", ".join(f'"{w}"' for w in gone)
     return ""
+
+
+def due(r, queue, now):
+    """True when the recipe should get a new task today: none open for it, and its last one is old enough."""
+    mine = [t for t in queue if t.get("recipe") == r["id"]]
+    if any(t.get("status") in ("todo", "review") for t in mine):
+        return False
+    last = max((t.get("created", "") for t in mine), default="")
+    gap = {"day": 1, "week": 7, "once": 10**6}.get(r.get("every", "week"), 7)
+    if not last:
+        return True
+    then = datetime.strptime(last[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    return (now - then).days >= gap
+
+
+def feed(queue_path, now=None, folder=DIR, root=os.path.dirname(os.path.dirname(HERE))):
+    """Add today's due written jobs to their own queue, money jobs first. A recipe with "code" runs that script instead
+    of a model and writes its table to 00-hq/knowledge/<id>-<date>.md. Returns the ids added or run."""
+    now = now or datetime.now(timezone.utc)
+    queue = json.load(open(queue_path, encoding="utf-8")) if os.path.exists(queue_path) else []
+    done = []
+    for r in sorted(load_all(folder).values(), key=lambda r: (-int(r.get("money", 0)), r["id"])):
+        if not due(r, queue, now):
+            continue
+        t = to_task(r, now, now.strftime("%Y%m%d"))
+        if r.get("code"):
+            out = subprocess.run([sys.executable, os.path.join(root, r["code"])], capture_output=True, text=True, timeout=300)
+            path = f"00-hq/knowledge/{t['id']}.md"
+            with open(os.path.join(root, path), "w", encoding="utf-8") as f:
+                f.write(f"# {t['id']} · {r['title']}\n\n_Plain code ({r['code']}), no model · {t['created']}_\n\n{out.stdout}")
+            t.update(status="review" if out.returncode == 0 else "rejected", output=path,
+                     vigil_notes="" if out.returncode == 0 else f"the script failed: {out.stderr[-200:]}")
+        queue.append(t)
+        done.append(t["id"])
+    with open(queue_path, "w", encoding="utf-8") as f:
+        json.dump(queue, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    return done
+
+
+if __name__ == "__main__" and "--feed" in sys.argv:
+    print("written jobs added or run:", feed(os.path.join(os.path.dirname(os.path.dirname(HERE)), "00-hq/tasks/recipes.json")) or "none due")

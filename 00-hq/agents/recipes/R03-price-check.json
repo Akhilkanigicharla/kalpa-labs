@@ -27,5 +27,7 @@
  "output_to": "00-hq/knowledge/<id>.md; a 'differs' row goes on Sir's list",
  "needs_yes": "any price change",
  "code": "00-hq/agents/price_check.py",
- "note": "Done in plain code, no model (31 Dec 2026): a price is either in the locked list or not."
+ "note": "Done in plain code, no model (31 Dec 2026): a price is either in the locked list or not.",
+ "every": "day",
+ "money": 1
 }

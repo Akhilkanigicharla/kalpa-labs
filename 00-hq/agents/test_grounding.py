@@ -85,4 +85,18 @@ assert [m[2] for m in G.avoid(route, t)] == ["m2"] and "Moved to another model" 
 t["vigil_notes"] = "FIX:\n- still wrong"
 assert G.retry_or_reject(t, {"model": "m2"}, True) == "rejected" and t["vigil_notes"].startswith("Set aside after m1, m2")
 assert G.avoid(route, {"avoid_models": ["m1", "m2"]}) == route  # nothing else left: the whole route
+import tempfile as _tf  # noqa: E402
+from datetime import datetime as _dt, timezone as _tz  # noqa: E402
+qd = _tf.mkdtemp(); qp = os.path.join(qd, "recipes.json")
+os.makedirs(os.path.join(qd, "00-hq/knowledge")); os.makedirs(os.path.join(qd, "00-hq/agents"))
+import shutil  # noqa: E402
+shutil.copy(os.path.join(grounding.ROOT, "00-hq/agents/price_check.py"), os.path.join(qd, "00-hq/agents/price_check.py"))
+shutil.copy(os.path.join(grounding.ROOT, "00-hq/agents/company-facts.md"), os.path.join(qd, "00-hq/agents/company-facts.md"))
+day = _dt(2027, 1, 1, tzinfo=_tz.utc)
+added = recipes.feed(qp, day, root=qd)
+assert added[0].startswith("R01") and len(added) == 3, added  # money jobs first, then by id
+q = json.load(open(qp)); r03 = [t for t in q if t["recipe"] == "R03-price-check"][0]
+assert r03["status"] == "review" and "prices found" in open(os.path.join(qd, r03["output"])).read()
+assert recipes.feed(qp, day, root=qd) == []  # nothing twice while one is open or the gap has not passed
+assert "quota_share" and __import__("quota_share").allowed(100, "recipes") == 85
 print("recipes: all checks passed")

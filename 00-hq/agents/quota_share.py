@@ -8,7 +8,8 @@ hours, about 1,450 of them refused, and left the brain, the CEO job and the buil
 Standard library only; imported by runner.py."""
 import re
 
-PRIORITY = {"autoship", "ceo", "brain"}  # the free builder (00-hq/autoship), the daily CEO job, the company brain
+PRIORITY = {"autoship", "ceo", "brain", "recipes"}  # the free builder (00-hq/autoship), the daily CEO job, the company brain,
+# and the written jobs (31 Dec 2026: they get first call on the shared allowance; the 12 drafting teams stop at 60%)
 TEAM_SHARE = 0.6
 # 25 Dec 2026: the free builder and the CEO job stop at 85%, so the last 15% of every free day is left for Akhil's own
 # questions to the brain (00-hq/brain/shared_quota.py reads these files and keeps the same 15% back from its own jobs).

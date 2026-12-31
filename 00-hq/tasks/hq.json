@@ -3584,23 +3584,20 @@
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:14+00:00",
-  "updated": "2026-12-31T07:51:48Z",
+  "updated": "2026-12-31T08:21:18Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "price ₹402 is not in the price files or the repo files given"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- price ₹402 is not in the price files or the repo files given",
-  "draft_prev": "```json\n{\n  \"plan\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"BotBhai 14‑day pilot\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Exam study tracker\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Tab Lifeboat free plan\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    }\n  ],\n  \"cost_choice\": \"Option 1: ₹598 on Map + Chart; Option 2: ₹499 on both‑skills; remaining ₹402 to free pilots\",\n  \"stop_rule\": \"Stop if total spend > ₹1,000 or if CTR < 5 %\",\n  \"verdict\": \"hold\",\n  \"verdict_reason\": \"Gate evidence: mkt‑gate pending; money‑loop.json shows no budget allocation; REACH‑PLAN‑2026‑12‑17.md indicates no approved spend yet\",\n  \"gate_evidence\": \"UNVERIFIED\",\n  \"legal\": \"Not legal advice: checked against Kalpa checks L1‑L30 only. Lawyer read: none needed for these findings.\"\n}\n```",
-  "best_rank": -1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "```json\n{\n  \"plan\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"BotBhai 14‑day pilot\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Exam study tracker\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Tab Lifeboat free plan\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    }\n  ],\n  \"cost_choice\": \"Option 1: ₹598 on Map + Chart; Option 2: ₹499 on both-skills; remaining budget unallocated\",\n  \"stop_rule\": \"Stop if total spend > ₹1,000 or if CTR < 5 %\",\n  \"verdict\": \"hold\",\n  \"verdict_reason\": \"Gate evidence: mkt‑gate pending; money‑loop.json shows no budget allocation; REACH‑PLAN‑2026‑12‑17.md indicates no approved spend yet\",\n  \"gate_evidence\": \"UNVERIFIED\",\n  \"legal\": \"Not legal advice: checked against Kalpa checks L1‑L30 only. Lawyer read: none needed for these findings.\"\n}\n```",
-   "openai/gpt-oss-20b"
-  ]
+  "vmodel": "gemini-3.5-flash-lite",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Replace UNVERIFIED gate evidence or remove it if not in repo.\n- Ensure all facts strictly match COMPANY FACTS (e.g., Map Story ₹299, Chart Story ₹299, both ₹499).\n- Keep lists to 5 items at most.\n- Plain short English.\n\nPASS",
+  "draft_prev": "```json\n{\n  \"plan\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"BotBhai 14‑day pilot\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Exam study tracker\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Tab Lifeboat free plan\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    }\n  ],\n  \"cost_choice\": \"Option 1: ₹598 on Map + Chart; Option 2: ₹499 on both-skills; remaining budget unallocated\",\n  \"stop_rule\": \"Stop if total spend > ₹1,000 or if CTR < 5 %\",\n  \"verdict\": \"hold\",\n  \"verdict_reason\": \"Gate evidence: mkt‑gate pending; money‑loop.json shows no budget allocation; REACH‑PLAN‑2026‑12‑17.md indicates no approved spend yet\",\n  \"gate_evidence\": \"UNVERIFIED\",\n  \"legal\": \"Not legal advice: checked against Kalpa checks L1‑L30 only. Lawyer read: none needed for these findings.\"\n}\n```",
+  "best_rank": 13,
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  }
  },
  {
   "id": "OW-first-product-gate",
@@ -3609,15 +3606,20 @@
   "owner": "Kalpa",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
   "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T02:47:17+00:00",
-  "updated": "2026-12-31T07:52:33Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Product Review – GATE 2027 Kit Plan**  \n*Assumes 1 hour of work = ₹10,000 and a 2 % fee – both **UNVERIFIED**.*\n\n**Owner:** Akhil (Founder – verified in COMPANY FACTS)  \n**Checked by:** exec‑gatekeeper (live)  \n\n---\n\n### Evidence examined\n- **03‑kits/gate-2027/README.md** – the primary product brief.  \n- **03‑kits/ACCEPTANCE.md** – the acceptance checklist.  \n\n*(All references are to the files listed above; no other sources were consulted.)*\n\n### Goal / Test / Stop‑Rule checklist  \n\n| Item | Found in file? | Comment |\n|------|----------------|---------|\n| **Goal** | **UNVERIFIED** – no line beginning “Goal:” was located in either README.md or ACCEPTANCE.md. | The plan must state a clear, measurable objective (e.g., “Sell 500 kits by Q2 2027”). |\n| **Test** | **UNVERIFIED** – no explicit “Test:” clause identified. | A test metric (e.g., “Conversion ≥ 3 % on landing page”) is required to validate the goal. |\n| **Stop Rule** | **UNVERIFIED** – no “Stop Rule:” statement detected. | Without a stop condition (e.g., “Abort if sales < 200 by month 3”) the team cannot know when to halt work. |\n\n### Gatekeeper verdict\n**Verdict:** **HOLD** – the plan is incomplete.  \n\n**Reason:** The core three elements (Goal, Test, Stop Rule) are missing or not explicitly documented in the referenced files (UNVERIFIED). Until these lines are added and clearly visible, the product change must not proceed to build.\n\n---\n\n**Next steps**  \n1. Insert a single line for each missing element in **README.md** (or **ACCEPTANCE.md**) using the exact headings “Goal:”, “Test:”, and “Stop Rule:”.  \n2. Resubmit the updated files for a fresh gate review.  \n\n*Prepared by the Product Review squad, Kalpa Labs – Hyderabad.*",
-   "openai/gpt-oss-120b"
-  ]
+  "updated": "2026-12-31T08:22:07Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-product-gate.md"
  },
  {
   "id": "OW-first-reply-set",

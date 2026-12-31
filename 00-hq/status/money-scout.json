@@ -1,9 +1,9 @@
 {
- "at": "2026-12-31T04:45:29.301960+00:00",
+ "at": "2026-12-31T05:15:34.187944+00:00",
  "funnel": {
-  "found": 114,
-  "ideas": 87,
-  "new": 72,
+  "found": 116,
+  "ideas": 89,
+  "new": 74,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1647,6 +1647,36 @@
    ]
   },
   {
+   "id": "MS0088",
+   "concept": "Contextual Game Solver",
+   "world": "b8",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Enterprises needing strategic decision support (security, finance, logistics)",
+   "how_earns": "Subscription SaaS and usage‑based compute fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.48435v1",
+     "title": "Context-Aware LLM Agents as World-to-Game Bridges for Solving Open Games",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0025",
    "concept": "AI Gateway SaaS",
    "world": "b2",
@@ -1885,36 +1915,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0063",
-   "concept": "AI Oversight Simulation Platform",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Governments, regulatory agencies, research institutes",
-   "how_earns": "License fees, enterprise subscriptions for custom scenario building",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.42537v1",
-     "title": "Attributing Coordination in LLM Social Simulations: A Game with Exact equilibrium",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1953,7 +1953,7 @@
   {
    "name": "arxiv",
    "budget": 7,
-   "finds": 29,
+   "finds": 31,
    "planned": 0,
    "wins": 0
   },

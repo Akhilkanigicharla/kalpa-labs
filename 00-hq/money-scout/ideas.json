@@ -4023,6 +4023,88 @@
    "world": "b8",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0088": {
+   "id": "MS0088",
+   "concept": "Contextual Game Solver",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.48435v1",
+     "title": "Context-Aware LLM Agents as World-to-Game Bridges for Solving Open Games",
+     "text": "Game theory underpins many high-stakes applications---security, defense, resource allocation, auctions, and negotiation---yet practical deployment is blocked by a fundamental tension: models faithful enough to capture reality are typically intractable, while models simple enough to solve discard the information that actually matters. In real deployments the game is also dynamic and open: its parameters change over time, and the decisive information arrives as unstructured, semantic, and drifting context (traffic reports, road closures, observed trajectories, market signals). Existing solvers---equilibrium algorithms, deep RL, or pure LLM-generated policies---cannot consume such context, because they assume a fully specified, fixed, numeric game. We introduce the Context-Aware Game-Theoretic Agent (CAGTA), a general framework that resolves this tension. An LLM acts as a world-to-game bridge: it interprets the unstructured context stream and maps it into the numeric parameters of a game that a solver can handle, thereby deciding what to be robust against, while the solver decides how to be optimal. Experiments on urban network security games and repeated auctions with a changing market context demonstrate substantial gains over baselines.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-30T13:22:29Z",
+     "ok": true,
+     "concept": "Contextual Game Solver",
+     "who_pays": "Enterprises needing strategic decision support (security, finance, logistics)",
+     "how_earns": "Subscription SaaS and usage‑based compute fees",
+     "kalpa_angle": "Release a free web demo for simple scenarios, then sell API access and custom model integration using Kalpa's free‑tool ecosystem",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Enterprises needing strategic decision support (security, finance, logistics)",
+   "how_earns": "Subscription SaaS and usage‑based compute fees",
+   "kalpa_angle": "Release a free web demo for simple scenarios, then sell API access and custom model integration using Kalpa's free‑tool ecosystem",
+   "stage": "new",
+   "found": "2026-12-31T05:15:34.187944+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.3,
+   "world": "b8",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0089": {
+   "id": "MS0089",
+   "concept": "Cockpit Agent Benchmark",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.48363v1",
+     "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
+     "text": "In-car agents use large language models (LLMs) to interpret user requests and call services such as vehicle control and navigation. They must choose among tools with similar functions, respect safety constraints as vehicle conditions change, and use dialogue and long-term memory to fill in missing details. We introduce MICAR-bench (Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark), a benchmark of 1,000 Chinese-language tasks grounded in five fictional user profiles, life-event timelines, and 300 simulated trips. Its simulator provides a searchable catalog of 500 logical vehicle tools, dynamic vehicle states, persistent memory, and connected services. A unified protocol supports repeated evaluation and trace analysis across agent architectures. We evaluate eight language models and two agent architectures in 45,000 task runs. Reliable execution across repeated runs remains challenging. The best-performing configuration succeeds in all five runs on 75.2% of tasks. With NaiveAgent, Qwen3.8-27B completes 87.8% of tasks at least once in five runs, compared with 11.4% for Qwen3.5-4B (Pass@5). In a controlled test of simple vehicle-control tasks, Qwen3.5-4B echoed earlier replies when dialogue was retained, claiming completion without acting in no-fault histories and reporting the available target tool as busy after earlier failure reports. MICAR-bench provides a testbed for measuring execution reliability and diagnosing failures in in-car agents. We plan to release the task dataset and simulator source code.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-30T12:33:22Z",
+     "ok": true,
+     "concept": "Cockpit Agent Benchmark",
+     "who_pays": "Automotive manufacturers and AI developers",
+     "how_earns": "Dataset licensing and evaluation‑as‑a‑service subscriptions",
+     "kalpa_angle": "Offer open‑source baseline benchmark and scripts for free, monetize premium analytics, custom scenario generation, and hosted scoring on Kalpa's platform",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Automotive manufacturers and AI developers",
+   "how_earns": "Dataset licensing and evaluation‑as‑a‑service subscriptions",
+   "kalpa_angle": "Offer open‑source baseline benchmark and scripts for free, monetize premium analytics, custom scenario generation, and hosted scoring on Kalpa's platform",
+   "stage": "new",
+   "found": "2026-12-31T05:15:34.187944+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -4139,7 +4221,9 @@
   "https://dev.to/crisplostudio/how-we-built-a-zero-backend-chrome-mv3-side-panel-for-meta-ad-library-dual-world-capture-offline-44ji",
   "http://arxiv.org/abs/2612.48039v1",
   "http://arxiv.org/abs/2612.47992v1",
-  "http://arxiv.org/abs/2612.47814v1"
+  "http://arxiv.org/abs/2612.47814v1",
+  "http://arxiv.org/abs/2612.48435v1",
+  "http://arxiv.org/abs/2612.48363v1"
  ],
  "stats": {
   "github": {
@@ -4163,7 +4247,7 @@
    "wins": 0
   },
   "arxiv": {
-   "finds": 29,
+   "finds": 31,
    "planned": 0,
    "wins": 0
   },
@@ -4174,5 +4258,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 87
+ "next_id": 89
 }

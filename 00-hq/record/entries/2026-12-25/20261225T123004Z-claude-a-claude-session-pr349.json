@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261225T123004Z-claude-a-claude-session-pr349",
- "cause": "From the PR's own text (before the change): when a change was green and waiting, the brain could already send Akhil a Merge / Skip card on Telegram and merge exactly the commit he saw, only while its checks were still green. But the card showed only the title, any change could get a card (payments and prices included), and nothing happened if the merge then broke main."
+ "purpose": "From the PR's own text (before the change): when a change was green and waiting, the brain could already send Akhil a Merge / Skip card on Telegram and merge exactly the commit he saw, only while its checks were still green. But the card showed only the title, any change could get a card (payments and prices included), and nothing happened if the merge then broke main."
 }

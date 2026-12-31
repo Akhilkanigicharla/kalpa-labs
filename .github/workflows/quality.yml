@@ -67,7 +67,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          python3 00-hq/record/test_work.py
+          python3 00-hq/record/test_work.py && python3 00-hq/record/test_review423.py
           if [ -z "$BASE" ] || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then BASE=$(git rev-parse HEAD~1); fi
           if [ "$(date -u +%Y%m%d)" -lt 20270102 ]; then python3 00-hq/record/work.py check --base "$BASE" --warn
           else python3 00-hq/record/work.py check --base "$BASE"; fi

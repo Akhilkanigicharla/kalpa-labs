@@ -12,10 +12,7 @@ from datetime import datetime, timedelta, timezone
 from knowledge import Knowledge
 from council import convene
 import record
-try:  # 31 Dec 2026: the shared work record; on the server its files sit beside this one, in the repo in 00-hq/record
-    import pick as work_pick
-except ImportError:
-    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "record")); import pick as work_pick  # noqa: E401,E702
+import record_ask  # 31 Dec 2026: the shared work record (its files sit beside this one on the server)
 from util import IST, URLISH, first_json, now_utc, parse_ts, redact
 
 # question words -> (extra search words, kinds of piece to lift)
@@ -227,28 +224,16 @@ class Answers:
                 return e["a"] + f"\n(same question at {at:%H:%M} IST: answer reused, no new model call)"
         return None
 
-    def from_work_record(self, question):  # 31 Dec 2026: a model picks by id, code prints, another family confirms (pick.py)
-        try:  # no index yet or GitHub unreachable: the usual answer
-            idx = json.loads(self.gh.file("00-hq/record/index.json"))
-        except Exception:
-            return None
-        out, how = work_pick.reply(question, idx, lambda m: self._pick_ask(m), lambda m, f: self._pick_ask(m, f))
-        return self.st.log("record", how=how) or (None if out.startswith("Not in the record") else out)
-
-    def _pick_ask(self, msgs, avoid=None):  # (text, family): a short pick or yes/no, never a written answer
-        text, m = self.models.ask(msgs, max_tokens=200, job="ask", quick=True, avoid=avoid)
-        return text, next((x.get("family") or m for x in self.models.chain("ask") if x["id"] == m), m) if m else None
+    def keep(self, question, out, model):  # the answer log, kept on the server only (never in the journal status prints)
+        log = self.st.d.setdefault("asks_log", [])
+        log.append({"at": now_utc().isoformat()[:19], "q": redact(question)[:300], "a": out[:900], "model": model,
+                    "key": " ".join(re.findall(r"[a-z0-9]+", question.lower()))})
+        del log[:-40]
 
     def answer(self, question, council=False):
         """Akhil asks anything in the bot: an answer with its sources, from the `ask` route (long-context models first).
         council: /council asks three free models, they rank each other blind and a chairman writes the answer (council.py)."""
         start = time.time()
-        rec = self.from_work_record(question)
-        if rec:
-            out = rec + "\n(from the work record, by code; no model)"
-            self.say(out)
-            self.st.log("answer", model="work record", sources=0, cited=0)
-            return out
         again = None if council else self.cached(question)
         if again:
             self.say(again)
@@ -258,6 +243,12 @@ class Answers:
             self.say("Today's questions are used up (free model budget). Ask again tomorrow.")
             return None
         self.st.bump("asks")
+        rec, why_not = (None, "Not in the work record") if council else record_ask.answer(self, question)
+        if rec:  # the shared work record first (record_ask.py), after the cache and the day's budget
+            self.say(rec)
+            self.keep(question, rec, "work record")
+            self.st.log("answer", model="work record", sources=0, cited=0)
+            return rec
         system, user, hits = self.context(question)
         text = model = None
         if council and self.st.today("council") < self.cfg["council"]["per_day"]:
@@ -289,12 +280,9 @@ class Answers:
         cite = "; ".join(f"[{', '.join(ns)}] {src}" for src, ns in groups.items())
         if not cite and hits:  # the model gave no [n]: still show where the answer came from
             cite = "; ".join(list(dict.fromkeys(f"{h['src']} ({h['date']})" for h in hits))[:3])
-        out = "Not in the work record; from the brain's search:\n" + body + (f"\n\nSources: {cite}" if cite else "") + f"\n({model})"
+        out = f"{why_not}; from the brain's search:\n" + body + (f"\n\nSources: {cite}" if cite else "") + f"\n({model})"
         self.say(out)
-        log = self.st.d.setdefault("asks_log", [])  # kept on the server only (never in the journal, which status prints)
         self.st.log("answer-time", model=model, secs=round(time.time() - start))
-        log.append({"at": now_utc().isoformat()[:19], "q": redact(question)[:300], "a": out[:900], "model": model,
-                    "key": " ".join(re.findall(r"[a-z0-9]+", question.lower()))})
-        del log[:-40]
+        self.keep(question, out, model)
         self.st.log("answer", model=model, sources=len(hits), cited=len(used))
         return out

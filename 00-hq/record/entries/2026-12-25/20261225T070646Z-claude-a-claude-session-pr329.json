@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261225T070646Z-claude-a-claude-session-pr329",
- "cause": "From the PR's own text (before the change): when Kalpa QR or PinVeil is staged onto the company site, some of their files still carried `kalpa-qr.netlify.app` or `pinveil.netlify.app`. Those addresses were never deployed and nobody holds the names, so anyone could register one, and our pages would point customers and search engines at a stranger's site."
+ "purpose": "From the PR's own text (before the change): when Kalpa QR or PinVeil is staged onto the company site, some of their files still carried `kalpa-qr.netlify.app` or `pinveil.netlify.app`. Those addresses were never deployed and nobody holds the names, so anyone could register one, and our pages would point customers and search engines at a stranger's site."
 }

@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261225T130728Z-claude-a-claude-session-pr326",
- "cause": "From the PR's own text (before the change): the gold demo runs v2.6b. Akhil's trailing rule is on every trade, and a small model with 10 inputs sets the lot. Order flow, fair value gaps and VWAP are not used, and volume profile and order blocks are only setups of their own."
+ "purpose": "From the PR's own text (before the change): the gold demo runs v2.6b. Akhil's trailing rule is on every trade, and a small model with 10 inputs sets the lot. Order flow, fair value gaps and VWAP are not used, and volume profile and order blocks are only setups of their own."
 }

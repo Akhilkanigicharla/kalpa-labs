@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261226T123025Z-claude-a-claude-session-pr267",
- "cause": "From the PR's own text (before the change): the old demo site kalpa-botbhai.netlify.app is still public. It is dark, still sells a \"WhatsApp bot\", and shows internal tools to clients."
+ "purpose": "From the PR's own text (before the change): the old demo site kalpa-botbhai.netlify.app is still public. It is dark, still sells a \"WhatsApp bot\", and shows internal tools to clients."
 }

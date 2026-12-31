@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261226T123210Z-claude-a-claude-session-pr156",
- "cause": "From the PR's own text (before the change): ** Kalpa Bhasha Kids had no paid tier in code. The catalog offer `kids-pack` ($9.99, \"Every Telugu and Hindi lesson for your family on this device. One payment, no subscription, no account.\") existed but the app could not lock, sell, unlock or restore anything."
+ "purpose": "From the PR's own text (before the change): ** Kalpa Bhasha Kids had no paid tier in code. The catalog offer `kids-pack` ($9.99, \"Every Telugu and Hindi lesson for your family on this device. One payment, no subscription, no account.\") existed but the app could not lock, sell, unlock or restore anything."
 }

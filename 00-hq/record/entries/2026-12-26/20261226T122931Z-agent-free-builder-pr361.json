@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261226T122931Z-agent-free-builder-pr361",
- "cause": "From the PR's own text (before the change): the site deploy job always kept the month's last Netlify deploy back for Akhil, and nothing could release it. On 25 Dec it held the new home page (PRs 303 and 321) although Akhil had said to put it live."
+ "purpose": "From the PR's own text (before the change): the site deploy job always kept the month's last Netlify deploy back for Akhil, and nothing could release it. On 25 Dec it held the new home page (PRs 303 and 321) although Akhil had said to put it live."
 }

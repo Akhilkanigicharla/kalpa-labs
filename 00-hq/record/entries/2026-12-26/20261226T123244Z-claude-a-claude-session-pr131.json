@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261226T123244Z-claude-a-claude-session-pr131",
- "cause": "From the PR's own text (before the change): the gold demo was down about $207 and nobody had split that loss by bot version, setup or cost."
+ "purpose": "From the PR's own text (before the change): the gold demo was down about $207 and nobody had split that loss by bot version, setup or cost."
 }

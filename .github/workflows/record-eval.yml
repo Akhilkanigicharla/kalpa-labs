@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - name: Build the index (record, checkout list, open-work list)
-        run: git fetch -q origin open-work && python3 00-hq/record/ask.py index
+        run: git fetch -q --depth=1 origin open-work:refs/remotes/origin/open-work && python3 00-hq/record/ask.py index
       - name: Ask the questions
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

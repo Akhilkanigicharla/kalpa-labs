@@ -53,7 +53,7 @@ print("work record: all checks passed")
 
 # pick.py: a model only picks ids; code refuses unknown ids and prints; a second family confirms; no model = exact only
 import pick as P  # noqa: E402
-W.add(dict(e, at="2026-12-31T12:00:00Z", changed="site: home page white", cause="From the PR's own text (before the change): the page was dark"), r)
+W.add(dict({k: v for k, v in e.items() if k != "cause"}, at="2026-12-31T12:00:00Z", changed="site: home page white", purpose="From the PR's own text (before the change): the page was dark"), r)
 idx = {"entries": [{k: v for k, v in x.items() if not k.startswith("_")} for x in W.entries(r)], "facts": W.all_facts(r),
        "lists": {"sale": "On sale: Map Story skill Rs 299", "pending": ""}}
 lines, by = P.items(idx)
@@ -61,7 +61,7 @@ ids = {it["changed"]: pid for pid, (kind, it) in by.items() if kind == "entry"}
 fact_id = next(pid for pid, (kind, it) in by.items() if kind == "fact" and it["key"] == "gold.demo.win_rate")
 say = lambda ids_: (lambda m: (json.dumps({"ids": [i.replace("#", "") if i.startswith("#") else i for i in ids_]}), "fam-a"))  # noqa: E731
 yes, no = (lambda m, f: ("yes", "fam-b")), (lambda m, f: ("no", "fam-b"))
-out, how = P.reply("gold bot win rate entha", idx, say([fact_id]), yes)
+out, how, _ = P.reply("gold bot win rate entha", idx, say([fact_id]), yes)
 assert "Disputed, both shown" in out and "confirmed by fam-b" in how
 assert P.reply("gold bot win rate", idx, say(["e999", "rm -rf"]), yes)[0] == "Not in the record."  # ids not in the list
 assert P.reply("gold bot win rate", idx, say([fact_id]), no)[0] == "Not in the record."  # the second family says no

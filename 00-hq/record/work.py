@@ -7,10 +7,10 @@ entry with "replaces"). Facts: 00-hq/record/facts/<key>.json, every value the fa
 The repo is public: nothing private goes here, not even encrypted. Sir's wishes are written in neutral words.
 
   work.py add --who claude:C65a --known-by session:cse_... --asked "..." --changed "..." --where PR417 --proof run:123 \\
-              --result works|fails|partial|unknown [--cause ...] [--checked-by fykh] [--replaces id] [--next ...] [--inferred]
-  work.py fact KEY [--set VALUE --unit U --period P --kind real|simulated|plan|count --source S --checked-by W]
+              --result works|fails|partial|unknown [--cause ...] [--purpose ...] [--checked-by fykh] [--replaces id] [--next ...] [--inferred]
+  work.py fact KEY [--set VALUE --unit U --period P --kind real|simulated|plan|count --source S --by WRITER --checked-by W]
   work.py check [--base origin/main] [--warn]     every new entry valid; a PR that changes code carries one
-Questions (why, who, figures) are answered by ask.py from this record.
+Questions (why, who, what happened, figures) are answered by ask.py "<question>" (a model picks, code prints).
 Format: README.md in this folder."""
 import argparse
 import glob
@@ -30,13 +30,7 @@ NEED = ("id", "at", "who", "asked", "changed", "where", "proof", "result", "know
 SLUG = re.compile(r"[^a-z0-9]+")
 
 
-DATA = None  # set by use(): an index (entries + facts) read from GitHub, for the brain's server, which has no checkout
-
-
-def use(index):
-    """Answer from an index (work.py index) instead of the files: {"entries": [...], "facts": [...]}."""
-    global DATA
-    DATA = index
+ID = re.compile(r"\d{8}T\d{6}Z-[a-z0-9-]{1,110}")  # 20261231T100000Z-claude-c65a: never a path
 
 
 def slug(s):
@@ -59,9 +53,14 @@ def problems(e):
         out.append(f"result must be one of {', '.join(RESULTS)}")
     if e.get("known") not in ("seen", "inferred"):
         out.append('known must be "seen" or "inferred"')
+    if e.get("id") and not ID.fullmatch(str(e["id"])):
+        out.append("id must look like 20261231T100000Z-claude-name (letters, digits, dashes)")
     chk = str(e.get("checked_by") or "").strip().lower()
-    if chk and chk in (str(who.get("name", "")).lower(), str(who.get("kind", "")).lower()):
+    mine = [str(who.get(k, "")).strip().lower() for k in ("name", "known_by")]
+    if chk and (chk == str(who.get("kind", "")).lower() or any(len(x) > 2 and x != "inferred" and x in chk for x in mine)):
         out.append("checked_by may not be the writer")
+    if e.get("replaces") and e.get("replaces") == e.get("id"):
+        out.append("an entry cannot replace itself")
     if not isinstance(e.get("where"), list) or not isinstance(e.get("proof"), list):
         out.append("where and proof are lists")
     return out
@@ -86,9 +85,10 @@ def add(e, root=ROOT):
     return path
 
 
-def entries(root=ROOT):
-    out = [dict(e) for e in DATA["entries"]] if DATA else []
-    for p in [] if DATA else sorted(glob.glob(os.path.join(root, "00-hq/record/entries/*/*.json"))):
+def entries(root=ROOT, data=None):
+    """data: an index (ask.py index) instead of the files, for the brain's server, which has no checkout."""
+    out = [dict(e) for e in data["entries"]] if data else []
+    for p in [] if data else sorted(glob.glob(os.path.join(root, "00-hq/record/entries/*/*.json"))):
         try:
             out.append(json.load(open(p, encoding="utf-8")))
         except (OSError, ValueError):
@@ -106,30 +106,36 @@ def fact_path(key, root=ROOT):
     return os.path.join(root, "00-hq/record/facts", key + ".json")
 
 
-def all_facts(root=ROOT):
-    if DATA:
-        return list(DATA["facts"])
+def all_facts(root=ROOT, data=None):
+    if data:
+        return list(data["facts"])
     return [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(root, "00-hq/record/facts/*.json")))]
 
 
-def fact(key, root=ROOT):
+def fact(key, root=ROOT, data=None):
     """{key, kind, unit, period, history: [every value, one current or several disputed]}"""
-    if DATA:
-        return next((f for f in DATA["facts"] if f["key"] == key), None)
+    if data:
+        return next((f for f in data["facts"] if f["key"] == key), None)
     p = fact_path(key, root)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
-def set_fact(key, value, unit, period, kind, source, checked_by=None, as_of=None, note="", dispute=False, root=ROOT, label=None):
+def set_fact(key, value, unit, period, kind, source, checked_by=None, as_of=None, note="", dispute=False, root=ROOT, label=None,
+             by=None):
     """A new value: the current one becomes replaced (or, with dispute, both stand as disputed). Real and simulated are
-    different facts with different keys, so one never replaces the other."""
+    different facts with different keys, so one never replaces the other. by: who wrote it (never its checker)."""
     if kind not in FACT_KINDS:
         raise ValueError(f"kind must be one of {', '.join(FACT_KINDS)}")
+    if not all(str(x or "").strip() for x in (value, period, source)):
+        raise ValueError("a fact needs a value, a period and a source")
+    if by and checked_by and str(by).strip().lower() in str(checked_by).lower():
+        raise ValueError("checked_by may not be the writer")
     f = fact(key, root) or {"key": key, "kind": kind, "unit": unit, "period": period, "history": []}
     if f["kind"] != kind:
         raise ValueError(f"{key} is a {f['kind']} fact; a {kind} value needs its own key")
     v = {"value": value, "unit": unit, "period": period, "as_of": as_of or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-         "source": source, "checked_by": checked_by, "note": note, "status": "disputed" if dispute else "current"}
+         "source": source, "checked_by": checked_by, "note": note, "status": "disputed" if dispute else "current",
+         **({"by": by} if by else {})}
     for old in f["history"]:
         if old["status"] in ("current", "disputed"):
             old["status"] = "disputed" if dispute else "replaced"
@@ -144,9 +150,9 @@ def set_fact(key, value, unit, period, kind, source, checked_by=None, as_of=None
     return f
 
 
-def current(key, root=ROOT):
+def current(key, root=ROOT, data=None):
     """The value to give today: one current version, or the disputed ones (all of them, never a silent pick)."""
-    f = fact(key, root)
+    f = fact(key, root, data)
     if not f:
         return None
     live = [v for v in f["history"] if v["status"] in ("current", "disputed")]
@@ -154,21 +160,54 @@ def current(key, root=ROOT):
 
 
 def changed_files(base, root=ROOT):
-    out = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=root, capture_output=True, text=True)
-    return [f for f in out.stdout.split() if f]
+    """[(status, path)] from git (A added, M changed, D deleted, R renamed). A git failure stops the check."""
+    out = subprocess.run(["git", "diff", "--name-status", "-z", f"{base}...HEAD"], cwd=root, capture_output=True, text=True, check=True)
+    parts, rows = out.stdout.split("\0"), []
+    while parts and parts[0]:
+        st = parts.pop(0)
+        paths = [parts.pop(0) for _ in range(2 if st[:1] in "RC" else 1)]
+        rows += [(st[:1], paths[0])] + ([("A", paths[1])] if st[:1] in "RC" else [])
+    return rows
+
+
+def _load(p, bad, name):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError) as x:
+        bad.append(f"{name}: not readable JSON ({type(x).__name__})")
+        return None
+
+
+def _old(base, path, root):
+    out = subprocess.run(["git", "show", f"{base}:{path}"], cwd=root, capture_output=True, text=True)
+    return json.loads(out.stdout) if out.returncode == 0 and out.stdout.strip() else None
 
 
 def check(base="origin/main", warn=False, root=ROOT, files=None):
-    """Every entry added on this branch is valid, and a branch that changes code adds at least one entry. warn: report
-    only (the first two days, so waiting fixes are not stopped). Returns the exit code."""
-    files = changed_files(base, root) if files is None else files
-    new = [f for f in files if f.startswith("00-hq/record/entries/") and f.endswith(".json")]
-    bad = []
-    for f in new:
-        p = os.path.join(root, f)
-        if os.path.exists(p):
-            bad += [f"{f}: {x}" for x in problems(json.load(open(p, encoding="utf-8")))]
-    code = [f for f in files if not f.startswith(("00-hq/record/", "00-hq/tasks/", "00-hq/knowledge/", "00-hq/log/", "00-hq/agents/usage/", "00-hq/agents/memory/"))]
+    """Every entry added on this branch is valid and none is edited or deleted; a fact keeps every earlier value; a branch
+    that changes code adds at least one entry. warn: report only (the first two days). Returns the exit code.
+    files: [(status, path)] or plain paths (taken as added)."""
+    rows = changed_files(base, root) if files is None else [x if isinstance(x, tuple) else ("A", x) for x in files]
+    bad, new = [], []
+    for st, f in rows:
+        if f.startswith("00-hq/record/entries/") and f.endswith(".json"):
+            if st != "A":
+                bad.append(f"{f}: entries are never edited or deleted ({ {'M': 'changed', 'D': 'deleted', 'R': 'renamed'}.get(st, st)}); write a new one with replaces")
+                continue
+            new.append(f)
+            e = _load(os.path.join(root, f), bad, f)
+            bad += [f"{f}: {x}" for x in problems(e)] if isinstance(e, dict) else ([] if e is None else [f"{f}: not an entry"])
+        elif f.startswith("00-hq/record/facts/") and f.endswith(".json"):
+            if st == "D":
+                bad.append(f"{f}: a fact is never deleted")
+                continue
+            fa, old = _load(os.path.join(root, f), bad, f), _old(base, f, root) if files is None else None
+            hist = fa.get("history") if isinstance(fa, dict) else None
+            if fa is not None and (not hist or any(not all(str(v.get(k) or "").strip() for k in ("value", "period", "source")) for v in hist)):
+                bad.append(f"{f}: every value needs a value, a period and a source")
+            elif old and [(v["value"], v["as_of"]) for v in old.get("history", [])] != [(v.get("value"), v.get("as_of")) for v in hist[:len(old.get("history", []))]]:
+                bad.append(f"{f}: an earlier value was changed or removed; add a new one instead")
+    code = [f for st, f in rows if not f.startswith(("00-hq/record/", "00-hq/tasks/", "00-hq/knowledge/", "00-hq/log/", "00-hq/agents/usage/", "00-hq/agents/memory/"))]
     if code and not new:
         bad.append(f"{len(code)} changed files and no work entry: add one with python3 00-hq/record/work.py add ...")
     for b in bad:
@@ -181,14 +220,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add")
-    for k in ("who", "known-by", "asked", "changed", "result", "cause", "checked-by", "replaces", "next", "at"):
+    for k in ("who", "known-by", "asked", "changed", "result", "cause", "purpose", "checked-by", "replaces", "next", "at"):
         a.add_argument("--" + k)
     a.add_argument("--where", action="append", default=[])
     a.add_argument("--proof", action="append", default=[])
     a.add_argument("--inferred", action="store_true")
     f = sub.add_parser("fact")
     f.add_argument("key")
-    for k in ("set", "unit", "period", "kind", "source", "checked-by", "as-of", "note", "label"):
+    for k in ("set", "unit", "period", "kind", "source", "checked-by", "as-of", "note", "label", "by"):
         f.add_argument("--" + k)
     f.add_argument("--dispute", action="store_true")
     c = sub.add_parser("check")
@@ -199,11 +238,11 @@ def main(argv=None):
         kind, _, name = (o.who or "unknown:?").partition(":")
         e = {"who": {"kind": kind, "name": name or kind, "known_by": o.known_by}, "asked": o.asked, "changed": o.changed,
              "where": o.where, "proof": o.proof, "result": o.result, "known": "inferred" if o.inferred else "seen"}
-        e.update({k: v for k, v in (("cause", o.cause), ("checked_by", o.checked_by), ("replaces", o.replaces), ("next", o.next), ("at", o.at)) if v})
+        e.update({k: v for k, v in (("cause", o.cause), ("purpose", o.purpose), ("checked_by", o.checked_by), ("replaces", o.replaces), ("next", o.next), ("at", o.at)) if v})
         print(add(e))
     elif o.cmd == "fact":
         if o.set is not None:
-            set_fact(o.key, o.set, o.unit, o.period, o.kind, o.source, o.checked_by, o.as_of, o.note or "", o.dispute, label=o.label)
+            set_fact(o.key, o.set, o.unit, o.period, o.kind, o.source, o.checked_by, o.as_of, o.note or "", o.dispute, label=o.label, by=o.by)
         print(ask.say_fact(o.key))
     else:
         return check(o.base, o.warn)

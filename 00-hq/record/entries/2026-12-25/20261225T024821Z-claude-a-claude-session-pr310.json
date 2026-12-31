@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261225T024821Z-claude-a-claude-session-pr310",
- "cause": "From the PR's own text (before the change): the brain could plan and start jobs, but it didn't take work from the shared list, never confirmed a job was really finished, and didn't check marketing or sales. Akhil got separate reports from separate jobs."
+ "purpose": "From the PR's own text (before the change): the brain could plan and start jobs, but it didn't take work from the shared list, never confirmed a job was really finished, and didn't check marketing or sales. Akhil got separate reports from separate jobs."
 }

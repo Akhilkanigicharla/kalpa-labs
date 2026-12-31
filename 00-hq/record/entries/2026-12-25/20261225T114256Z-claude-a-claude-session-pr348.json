@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261225T114256Z-claude-a-claude-session-pr348",
- "cause": "From the PR's own text (before the change): only the Oracle timer's own jobs were watched (oracle-backup.yml). On 24 Dec GitHub started the marketing job 4 of ~36 times and nobody noticed. In the 48 hours to 25 Dec 12:30 IST, GitHub started Map Story orders on time 8 of 188 times, the n8n watchdog 8 of 94 and oracle-backup itself 8 of 188."
+ "purpose": "From the PR's own text (before the change): only the Oracle timer's own jobs were watched (oracle-backup.yml). On 24 Dec GitHub started the marketing job 4 of ~36 times and nobody noticed. In the 48 hours to 25 Dec 12:30 IST, GitHub started Map Story orders on time 8 of 188 times, the n8n watchdog 8 of 94 and oracle-backup itself 8 of 188."
 }

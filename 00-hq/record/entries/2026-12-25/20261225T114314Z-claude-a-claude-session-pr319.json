@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261225T114314Z-claude-a-claude-session-pr319",
- "cause": "From the PR's own text (before the change): nothing looked at our live product pages the way a customer does. Broken buttons, missing pages and dark pages were found by Akhil, not by the company."
+ "purpose": "From the PR's own text (before the change): nothing looked at our live product pages the way a customer does. Broken buttons, missing pages and dark pages were found by Akhil, not by the company."
 }

@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261225T064544Z-claude-a-claude-session-pr303",
- "cause": "From the PR's own text (before the change): on tonight's tree home, leaves only move when someone touches the page, birds cross every 9 to 21 seconds, and the site chat answered Tenglish in English with bullet lists and a false \"I've saved your details\"."
+ "purpose": "From the PR's own text (before the change): on tonight's tree home, leaves only move when someone touches the page, birds cross every 9 to 21 seconds, and the site chat answered Tenglish in English with bullet lists and a false \"I've saved your details\"."
 }

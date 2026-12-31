@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261225T020857Z-claude-a-claude-session-pr298",
- "cause": "From the PR's own text (before the change): Tab Lifeboat Pro had no working way to pay. The Buy buttons pointed at a Dodo checkout that needs settings nobody has set, so it would answer \"Checkout opens soon\", and the store build had no licence key, so Pro could never switch on. If the browser emptied the extension's storage, saved sessions were simply gone."
+ "purpose": "From the PR's own text (before the change): Tab Lifeboat Pro had no working way to pay. The Buy buttons pointed at a Dodo checkout that needs settings nobody has set, so it would answer \"Checkout opens soon\", and the store build had no licence key, so Pro could never switch on. If the browser emptied the extension's storage, saved sessions were simply gone."
 }

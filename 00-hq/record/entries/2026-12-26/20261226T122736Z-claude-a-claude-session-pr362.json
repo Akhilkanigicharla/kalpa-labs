@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261226T122736Z-claude-a-claude-session-pr362",
- "cause": "From the PR's own text (before the change): on the Tab Lifeboat settings page, after you pressed Undo and then made another edit within 2.5 seconds (for example Remove, then Merge), the new Undo bar disappeared about a second later, before you could press it."
+ "purpose": "From the PR's own text (before the change): on the Tab Lifeboat settings page, after you pressed Undo and then made another edit within 2.5 seconds (for example Remove, then Merge), the new Undo bar disappeared about a second later, before you could press it."
 }

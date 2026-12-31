@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Runs the record's question set on free models (record-eval.yml): one model picks, a model of another family checks.
 Prints every answer, then: right, wrong (answered but not with the expected thing: a wrong answer or cause), missed
-(said 'Not in the record' though the record holds it). Usage: evalrun.py tune|unseen|all"""
+(said 'Not in the record' though the record holds it) and no result (no model answered: an outage is never counted as
+right). Fails (exit 1) below PASS right of a set or with any wrong answer. Usage: evalrun.py tune|unseen|all"""
 import json
 import os
 import sys
@@ -18,8 +19,8 @@ MODELS = [  # (family, key, url, model): the picker is the first that answers; t
     ("google", "GEMINI_API_KEY", GM, "gemini-3.6-flash"),
     ("openai-oss", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b"),
     ("zhipu", "ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.7-flash"),
-    ("meta", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "meta-llama/llama-4-scout-17b-16e-instruct"),
-]
+]  # llama-4-scout left out: Groq answered 404 for it on every call (run 52954390296)
+PASS = 18
 CALLS = {"ok": 0, "failed": 0}
 
 
@@ -70,24 +71,31 @@ def check(messages, picker):
 def main(which):
     qs = json.load(open(os.path.join(HERE, "questions.json"), encoding="utf-8"))
     idx = json.load(open(os.path.join(HERE, "index.json"), encoding="utf-8"))
-    sets = ["tune", "unseen"] if which == "all" else [which]
+    sets, failed = (["tune", "unseen"] if which == "all" else [which]), False
     for s in sets:
-        right = wrong = missed = 0
-        for item in qs[s]:
-            ans, how = pick.reply(item["q"], idx, ask, check)
-            none = ans.startswith("Not in the record")
-            if item["expect"] == "none":
-                ok = none
-                wrong += not none
-            else:
-                ok = item["expect"].lower() in ans.lower()
-                missed += none
-                wrong += (not ok and not none)
-            right += ok
-            print(f"[{'RIGHT' if ok else 'MISSED' if none else 'WRONG'}] {item['q']}\n  -> {ans[:400]}\n  ({how}; picker said: {LAST.get('pick')})", flush=True)
-            time.sleep(6)  # stay under the free per-minute limits
-        print(f"SUMMARY {s}: right {right} of {len(qs[s])}, wrong {wrong}, missed {missed}; model calls {CALLS}")
+        n = score(qs[s], idx)
+        print(f"SUMMARY {s}: right {n['right']} of {len(qs[s])}, wrong {n['wrong']}, missed {n['missed']}, "
+              f"no result {n['no result']}; model calls {CALLS}; pass needs {PASS} right and none wrong")
+        failed |= n["right"] < PASS or n["wrong"] > 0
+    return 1 if failed else 0
+
+
+def score(questions, idx, ask_=None, check_=None, pause=6):
+    n = {"right": 0, "wrong": 0, "missed": 0, "no result": 0}
+    for item in questions:
+        ans, how, state = pick.reply(item["q"], idx, ask_ or ask, check_ or check)
+        none = ans.startswith("Not in the record")
+        if state == "no_model":
+            tag = "NO RESULT"  # an outage: neither right nor missed
+        elif item["expect"] == "none":
+            tag = "RIGHT" if none else "WRONG"
+        else:
+            tag = "RIGHT" if item["expect"].lower() in ans.lower() else "MISSED" if none else "WRONG"
+        n[{"NO RESULT": "no result"}.get(tag, tag.lower())] += 1
+        print(f"[{tag}] {item['q']}\n  -> {ans[:400]}\n  ({how}; picker said: {LAST.get('pick')})", flush=True)
+        time.sleep(pause)  # stay under the free per-minute limits
+    return n
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "tune")
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "tune"))

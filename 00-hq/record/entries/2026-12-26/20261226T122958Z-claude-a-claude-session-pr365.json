@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261226T122958Z-claude-a-claude-session-pr365",
- "cause": "From the PR's own text (before the change): the result table shows the brain only with the wider trailing steps, which are switched off on the demo."
+ "purpose": "From the PR's own text (before the change): the result table shows the brain only with the wider trailing steps, which are switched off on the demo."
 }

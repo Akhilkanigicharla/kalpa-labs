@@ -17,5 +17,5 @@
  "known": "inferred",
  "next": null,
  "id": "20261226T123234Z-claude-a-claude-session-pr180",
- "cause": "From the PR's own text (before the change): we had not tested whether many quick gold trades, picked by an ML brain, could beat v1.9 after costs."
+ "purpose": "From the PR's own text (before the change): we had not tested whether many quick gold trades, picked by an ML brain, could beat v1.9 after costs."
 }

@@ -31,7 +31,7 @@ jobs:
       - name: Offline tests
         run: |
           python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
-          python3 00-hq/brain/test_answers.py && python3 00-hq/record/test_work.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py && python3 00-hq/brain/test_private.py && python3 00-hq/brain/test_resources.py
+          python3 00-hq/brain/test_answers.py && python3 00-hq/record/test_work.py && python3 00-hq/record/test_review423.py && python3 00-hq/brain/test_record_ask.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py && python3 00-hq/brain/test_private.py && python3 00-hq/brain/test_resources.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
@@ -183,11 +183,13 @@ jobs:
       ACTION: ${{ inputs.action || 'install' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Never the gold-bot server (31 Dec 2026, the addresses are masked from here on in this public log)
+      # The step's env is printed before it runs, and repository variables are not masked: a secret of the same name is
+      # used first (shown as ***), so the addresses leave this log once Sir saves them as secrets (laptop list, 31 Dec).
+      - name: Never the gold-bot server (the addresses are masked once they are secrets)
         env:
-          H: ${{ inputs.host || vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
-          O: ${{ vars.N8N_ORACLE_HOST }}
-          G: ${{ vars.ORACLE_HOST }}
+          H: ${{ inputs.host || secrets.BRAIN_HOST || secrets.N8N_ORACLE_HOST || vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
+          O: ${{ secrets.N8N_ORACLE_HOST || vars.N8N_ORACLE_HOST }}
+          G: ${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}
         run: |
           for v in "$H" "$O" "$G"; do [ -n "$v" ] && echo "::add-mask::$v"; done
           { echo "HOST=$H"; echo "OLD=$O"; echo "GOLD=$G"; } >> "$GITHUB_ENV"
@@ -220,7 +222,7 @@ jobs:
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
-          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,company.py,agent_cards.py,money_note.py,job_check.py,jobs_watch.py,shared_quota.py,record.py,merge_card.py,private.py,resources.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
+          scp "${O[@]}" 00-hq/brain/{brain.py,record_ask.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,company.py,agent_cards.py,money_note.py,job_check.py,jobs_watch.py,shared_quota.py,record.py,merge_card.py,private.py,resources.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
           scp "${O[@]}" 00-hq/record/{work.py,ask.py,pick.py} "$U@$HOST:~/kalpa-brain/"  # 31 Dec: the work record answers
           ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
           scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"

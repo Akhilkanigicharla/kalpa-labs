@@ -130,3 +130,14 @@ def test_parts_keeps_a_target_hit_inside_the_exit_minute():
     res = [(-1.0, 2, 0.5, 1, 0.0)]                                     # the walk met the stop first: stays as walked
     pr, fair = M.parts(t, res, np.array([0]), np.array([1]), o, h, l, np.array([10.0]), np.array([0.01]), 0.20, slip)
     assert fair[0] == -1.0 and pr["stopped in the walk only"] == [1, -30, -30]
+
+
+def test_why_names_the_rule_that_dropped_a_signal():
+    import demo_audit_why as W
+    t = pd.Timestamp("2026-12-23 09:30"); mk = lambda **k: pd.DataFrame([dict(dict(name="Pullback M5", cfg="k2h23", side=-1, entry=3600.0, stop=3607.4, r=-1.0), **k)])
+    raw = mk(t_in=t, t_out=t + pd.Timedelta("1h")); none = raw.iloc[:0]
+    assert W._taken(raw, raw, "Pullback M5", -1, t, "v1.9")["step"] == "paired"
+    assert W._taken(raw, none, "Pullback M5", -1, t, "v1.9")["step"] == "lot"
+    busy = pd.concat([mk(t_in=t - pd.Timedelta("2h"), t_out=t + pd.Timedelta("1h")), mk(t_in=t - pd.Timedelta("1h"), t_out=t + pd.Timedelta("2h"))], ignore_index=True)
+    assert W._taken(busy, busy, "Pullback M5", -1, t, "v1.9") == dict(step="full", open_in_test=2)
+    assert W._taken(busy.iloc[:1], busy, "Pullback M5", -1, t, "v1.9") == dict(step="other", open_in_test=1)

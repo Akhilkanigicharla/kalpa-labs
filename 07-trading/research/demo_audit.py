@@ -163,7 +163,7 @@ def main(oanda: str, gc1: str | None = None, gc5: str | None = None) -> int:
     #--- MATCH
     sim = sim_lists(m2[m2.index >= "2026-03-01"])
     if len(sim):
-        sim = live_filter(sim[sim.t_in >= "2026-11-27"].reset_index(drop=True))
+        raw = sim[sim.t_in >= "2026-11-27"].reset_index(drop=True); sim = live_filter(raw)
         sim = sim[sim.ran_on != "before the demo"].reset_index(drop=True)
         mt, extra = match(real, sim); print("MATCH table\n" + mt.to_string(), flush=True)
         print("MATCH real trades the test also takes:", int((mt.in_test == "yes").sum()), "of", len(mt), flush=True)
@@ -173,7 +173,7 @@ def main(oanda: str, gc1: str | None = None, gc5: str | None = None) -> int:
         print("MATCH only test | ", tally(extra, "usd"), "| trades still open at the last price:", int((extra.t_out >= m2.index[-1]).sum()), flush=True)
         import demo_audit_why as W, new_families as N, stack_hours_v17 as SH
         mm = m2[m2.index >= "2026-03-01"]; gs, ge = L.gates(mm, events_csv=SH.events_file(mm), extended=True)
-        W.show(mm, real, mt, N.closed_mask(mm, gs, ge), TOL)
+        W.show(mm, real, mt, N.closed_mask(mm, gs, ge), TOL, raw, sim)
         print("ONLYTEST table\n" + extra[["t_in_utc", "name", "cfg", "ran_on", "side", "entry", "stop", "exit", "t_out", "r", "lot", "usd"]].assign(r=extra.r.round(2)).to_string(), flush=True)
         for v, g in sim.sort_values("t_in").groupby("ran_on", sort=False):
             print("TESTV", v, "| test, same weeks:", tally(g, "usd"), flush=True)

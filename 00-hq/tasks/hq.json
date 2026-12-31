@@ -3456,31 +3456,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-reply-set",
-  "world": "hq",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Ready replies for the eight questions buyers ask most",
-  "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:15+00:00",
-  "updated": "2026-12-30T08:23:59Z",
-  "kind": "reasoning",
-  "model": "gemini-3.6-flash",
-  "vmodel": "openai/gpt-oss-20b",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-first-reply-set.md",
-  "reviewed": "2026-12-30T08:29:34Z",
-  "review_note": "free editor dropped (openai/gpt-oss-20b): Draft uses placeholders and claims not supported by any provided file, so it is not grounded in the repository data.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-rnd-idea-generator",
   "world": "hq",
   "priority": "P1",
@@ -3684,5 +3659,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:17+00:00"
+ },
+ {
+  "id": "OW-first-reply-set",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Ready replies for the eight questions buyers ask most",
+  "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-31T02:47:25+00:00"
  }
 ]

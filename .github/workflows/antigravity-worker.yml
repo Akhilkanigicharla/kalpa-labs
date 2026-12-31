@@ -14,13 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      HOST: ${{ inputs.host || vars.AGY_HOST || vars.N8N_ORACLE_HOST || '129.159.237.246' }}
+      HOST: ${{ inputs.host || vars.AGY_HOST || vars.N8N_ORACLE_HOST }}
       GOLD: ${{ vars.ORACLE_HOST }}
       U: ${{ vars.ORACLE_USER || 'ubuntu' }}
       MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 00-hq/crew/test_agy_jobs.py && python3 00-hq/antigravity/test_agy_worker.py && bash -n 00-hq/antigravity/install.sh
+      - run: python3 00-hq/crew/test_agy_jobs.py && python3 00-hq/crew/test_bridge.py && python3 00-hq/antigravity/test_agy_worker.py && python3 00-hq/antigravity/test_agy_bridge.py && bash -n 00-hq/antigravity/install.sh
       - name: Checks before anything is touched
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
         run: |

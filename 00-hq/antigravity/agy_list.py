@@ -1,12 +1,14 @@
 """The shared list as the Antigravity worker sees it: jobs on the branch open-work, read and written through GitHub's API with the token only
 root holds. The branch and this repo's logs are public, so every text passes hide() first. See README.md beside this file."""
-import base64, datetime as dt, json, re
+import base64, datetime as dt, json, re, secrets
 
 import kalpa_coder as K
 
 LIST = "open-work"
 ID = re.compile(r"[A-Za-z0-9-]{1,60}")
 GOOGLE_KEY = re.compile(r"\b1//0[\w-]{20,}|\bya29\.[\w.-]{10,}")         # its own sign-in, should a job ever copy it into a file
+IPV4 = re.compile(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)")
+AUTHOR = "kalpa-antigravity"
 
 
 def api_file(token, name):
@@ -38,9 +40,34 @@ def jobs(token):
 
 
 def hide(text):
-    """What goes to the public list or a public log."""
+    """What goes to the public list, bridge or a public log."""
     import private
-    return GOOGLE_KEY.sub("[hidden]", private.mask(text))
+    out = GOOGLE_KEY.sub("[hidden]", private.mask(str(text or "")))
+    return IPV4.sub("[ip]", out)
+
+
+def safe_push_ok(git_fn, branch):
+    """Returns ('', expected_sha) if safe to push origin/<branch>, else (reason, '')."""
+    r = git_fn(["ls-remote", "--heads", "origin", branch], check=False)
+    if r.returncode != 0 or not r.stdout.strip():
+        return "", ""
+    sha = r.stdout.strip().split()[0]
+    f = git_fn(["fetch", "-q", "--depth", "1", "origin", f"refs/heads/{branch}:refs/remotes/origin/{branch}"], check=False)
+    if f.returncode != 0:
+        return "could not fetch existing remote branch to verify author", ""
+    who = git_fn(["log", "-1", "--format=%an", f"refs/remotes/origin/{branch}"], check=False).stdout.strip()
+    return ("", sha) if who == AUTHOR else (f"remote branch {branch} has commits by '{who or 'unknown'}', refusing overwrite", "")
+
+
+def bridge_send(token, kind, body, *, to="claude", thread="agy-worker", job="", pr=0, branch="", next_steps=None, at=None):
+    """Posts an immutable message on open-work/bridge/ so Claude sees worker outcomes directly in its inbox."""
+    t = at or dt.datetime.now(dt.timezone.utc)
+    mid = f"msg-{t:%Y%m%dT%H%M%SZ}-antigravity-{secrets.token_hex(3)}"
+    msg = {"v": 1, "id": mid, "thread": thread, "from": "antigravity", "to": to, "kind": kind,
+           "at": t.isoformat(timespec="seconds"), "reply_to": "", "job": job, "pr": int(pr or 0),
+           "branch": branch, "commit": "", "body": hide(body)[:2000],
+           "next": [hide(s)[:200] for s in (next_steps or [])[:5]], "refs": []}
+    return put(token, f"bridge/{mid}.json", lambda old: old or msg, f"bridge: antigravity->{to} {kind} ({mid})")
 
 
 def started(token, job):

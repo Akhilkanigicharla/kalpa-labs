@@ -24,9 +24,9 @@ const LANG_HINT = {
 
 const PRODUCT_GUIDES = {
   kalpa: { name: "Kalpa Labs Suite", url: "https://kalpalabs.dpdns.org/", teach: "Explore all Kalpa Labs tools: Map Story, Chart Story, Exam Kits, Tab Lifeboat Pro, Ledger Peaks, Agent Team, and BotBhai." },
-  "map-story": { name: "Map Story & Chart Story", url: "https://kalpalabs.dpdns.org/map-story/", teach: "Turn any history or data brief into broadcast-style animated map or chart reels in minutes — one-time purchase, no subscription." },
+  "map-story": { name: "Map Story & Chart Story", url: "https://kalpalabs.dpdns.org/map-story/", teach: "Turn any history or data brief into broadcast-style animated map or chart reels in minutes: one-time purchase, no subscription." },
   kits: { name: "Exam Kits & Study Tracker", url: "https://kalpalabs.dpdns.org/kits/app/", teach: "Track TGPSC, TG TET, UPSC, SSC, and GATE CS syllabi free on your phone with daily revision plans and progress tracking." },
-  botbhai: { name: "BotBhai Business AI", url: "https://kalpalabs.dpdns.org/botbhai/", teach: "5-language AI booking and enquiry assistant for salons, gyms, and real estate teams — starts with a free 14-day pilot." },
+  botbhai: { name: "BotBhai Business AI", url: "https://kalpalabs.dpdns.org/botbhai/", teach: "5-language AI booking and enquiry assistant for salons, gyms, and real estate teams. It starts with a free 14-day pilot." },
   "tab-lifeboat": { name: "Tab Lifeboat Pro", url: "https://kalpalabs.dpdns.org/tab-lifeboat/", teach: "100% local Chrome extension that auto-saves and restores tab groups after crashes with zero cloud tracking." },
   "ledger-peaks": { name: "Ledger Peaks AI FinOps", url: "https://kalpalabs.dpdns.org/", teach: "Audit your OpenAI, Anthropic, and Gemini API spend locally in your browser to cut wasted token costs." },
   "agent-team": { name: "Agent Team Pack", url: "https://kalpalabs.dpdns.org/agent-team/", teach: "Ready-to-run multi-agent templates and checklists to automate research, quality gates, and marketing workflows." },
@@ -70,7 +70,7 @@ export function buildFollowupEmail(lead) {
       lead.bestTime ? `Requested callback window: ${lead.bestTime}` : "",
       "Akhil from Kalpa Labs (Hyderabad) will follow up within 1 working day (IST).",
       "",
-      "— Kalpa Labs Company Brain (hustlerlobo29@gmail.com)",
+      "Kalpa Labs (hustlerlobo29@gmail.com)",
     ].filter(Boolean).join("\n"),
   };
 }
@@ -229,7 +229,7 @@ export async function handleVoiceCall(body, ip = "anon") {
 
   if (action === "lead") {
     if (!allowRate(LEAD_HITS, ip, 3, 86_400_000)) {
-      return json(429, { ok: false, error: "Too many enquiries today. Kalpa Brain already has your earlier request." });
+      return json(429, { ok: false, error: "Too many enquiries today. We already have your earlier request." });
     }
     const name = String(body?.name || "").trim().slice(0, 80);
     const email = String(body?.email || "").trim().toLowerCase().slice(0, 120);
@@ -250,7 +250,7 @@ export async function handleVoiceCall(body, ip = "anon") {
       const form = new URLSearchParams({ "form-name": "contact", name, email, phone, product: topic, message: `[BRAIN VOICE] ${need} | ${summary}` });
       await fetch(`${SITE}/`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString(), signal: AbortSignal.timeout(6000) });
     } catch { /* non-fatal */ }
-    return json(200, { ok: true, routed, followupSubject: followupEmail.subject, message: "Sent to Kalpa Company Brain! Your guide is queued and Akhil will follow up within 1 working day." });
+    return json(200, { ok: true, routed, followupSubject: followupEmail.subject, message: "Sent! Your guide is queued and Akhil will follow up within 1 working day." });
   }
 
   if (!allowRate(RATE_HITS, ip, 20, 60_000)) return json(429, { ok: false, error: "Please wait a few seconds before speaking again." });
@@ -271,9 +271,9 @@ export async function handleVoiceCall(body, ip = "anon") {
       .map((m) => ({ role: m.role, content: m.content.slice(0, 300) }))
     : [];
   const g = PRODUCT_GUIDES[topic];
-  const voiceSys = `${SYSTEM}\n\nKALPA LABS VOICE CONCIERGE & TEACHER (Topic: ${g.name} — ${g.teach}): You are on a LIVE audio call for ALL of Kalpa Labs. ${LANG_HINT[lang]} Teach the caller clearly in under 40 spoken words, then invite them to share their name, email, and WhatsApp number below so the Kalpa Company Brain can email them the exact guide and arrange a callback.`;
+  const voiceSys = `${SYSTEM}\n\nKALPA LABS VOICE CONCIERGE & TEACHER (Topic: ${g.name}. ${g.teach}): You are on a LIVE audio call for ALL of Kalpa Labs. ${LANG_HINT[lang]} Teach the caller clearly in under 40 spoken words, then invite them to share their name, email, and WhatsApp number below so the Kalpa Company Brain can email them the exact guide and arrange a callback.`;
   const reply = (await callFreeLlm([{ role: "system", content: voiceSys }, ...history, { role: "user", content: transcript }]))
-    || `${g.teach} Share your name, email, and WhatsApp below so our Company Brain can email your guide and schedule a callback.`;
+    || `${g.teach} Share your name, email, and WhatsApp below so we can email your guide and schedule a callback.`;
   const audioWavBase64 = await synthesizeNeuralVoice(reply, lang);
 
   return json(200, { ok: true, transcript, lang, reply, audioWavBase64, hints: extractLeadHints(transcript) });

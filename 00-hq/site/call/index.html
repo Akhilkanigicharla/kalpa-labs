@@ -3,30 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Call Kalpa AI — Live Inbound Audio Agent | Kalpa Labs</title>
-  <meta name="description" content="Call Kalpa Labs' 5-language AI audio concierge. Ask any enquiry, learn how our products work, and get email guides routed via Kalpa Brain." />
+  <title>Call Kalpa AI: talk to our live audio helper | Kalpa Labs</title>
+  <meta name="description" content="Call Kalpa Labs' 5-language AI audio concierge. Ask any enquiry, learn how our products work, and get a guide by email." />
   <link rel="canonical" href="https://kalpalabs.dpdns.org/call/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:site_name" content="Kalpa Labs" />
-  <meta property="og:title" content="Call Kalpa AI — Live Inbound Audio Agent" />
-  <meta property="og:description" content="Live 5-language AI audio concierge for all Kalpa Labs products — enquiry, guided walkthrough, and Brain-managed follow-up." />
+  <meta property="og:title" content="Call Kalpa AI: talk to our live audio helper" />
+  <meta property="og:description" content="Live 5-language AI audio concierge for all Kalpa Labs products: ask, get a guided walkthrough and a follow-up by email." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kalpalabs.dpdns.org/call/" />
   <meta property="og:image" content="https://kalpalabs.dpdns.org/og.png" />
   <meta name="twitter:card" content="summary" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Call Kalpa AI","url":"https://kalpalabs.dpdns.org/call/","description":"Inbound AI audio concierge and customer guide for all Kalpa Labs products, routed through the Kalpa Company Brain."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Call Kalpa AI","url":"https://kalpalabs.dpdns.org/call/","description":"Inbound AI audio concierge and customer guide for all Kalpa Labs products."}</script>
+  <link rel="stylesheet" href="/tap.css" />
   <link rel="stylesheet" href="/call/call.css" />
+  <link rel="stylesheet" href="/kui/kalpa-ui.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="/">Kalpa Labs</a>
     <a class="back" href="/">All products</a>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="card hero" aria-labelledby="h-call">
-      <p class="eyebrow">Kalpa Labs AI Concierge · Powered by Company Brain</p>
       <h1 id="h-call">Call Kalpa AI live</h1>
-      <p class="sub">Speak in English, తెలుగు, हिन्दी, Tenglish, or Hinglish. Ask any enquiry — our AI teaches you how each Kalpa Labs product works and routes your follow-up through the Kalpa Brain.</p>
+      <p class="eyebrow">Kalpa Labs AI concierge</p>
+      <p class="sub">Speak in English, తెలుగు, हिन्दी, Tenglish, or Hinglish. Ask any enquiry: our AI teaches you how each Kalpa Labs product works, and we follow up by email.</p>
 
       <div class="row">
         <label class="field">
@@ -76,9 +79,8 @@
     </section>
 
     <section class="card lead-card" aria-labelledby="h-lead">
-      <p class="eyebrow">Routed via Kalpa Company Brain</p>
       <h2 id="h-lead">Get your personalized guide &amp; callback</h2>
-      <p class="sub">Our Company Brain logs your enquiry, sends your product guide by email, and schedules a callback with Akhil within 1 working day (IST).</p>
+      <p class="sub">We note your enquiry, send your product guide by email, and plan a callback with Akhil within 1 working day (IST).</p>
       <form id="leadForm" novalidate>
         <div class="row">
           <label class="field">
@@ -108,14 +110,15 @@
           <input id="lConsent" type="checkbox" required />
           <span>Yes, it is OK for Kalpa Labs to email, call, or WhatsApp me about this enquiry.</span>
         </label>
-        <button type="submit" class="btn btn-call" id="btnLead">Send Enquiry to Kalpa Brain</button>
+        <button type="submit" class="btn btn-call" id="btnLead">Send Enquiry</button>
         <p class="msg" id="leadMsg" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
   <footer class="foot">
-    <p>Kalpa Labs · Hyderabad, India · AI audio concierge managed by Kalpa Brain (you are speaking with an AI). <a href="/privacy.html">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/cookies">Cookies</a> · <a href="mailto:hustlerlobo29@gmail.com">Support</a><br>© 2026 Kalpa Labs</p>
+    <p>Kalpa Labs · Hyderabad, India · AI audio concierge (you are speaking with an AI). <a href="/privacy.html">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/cookies">Cookies</a> · <a href="mailto:hustlerlobo29@gmail.com">Support</a><br>© 2026 Kalpa Labs</p>
   </footer>
+  <script src="/tap.js" defer></script>
   <script src="/call/call.js" defer></script>
 </body>
 </html>

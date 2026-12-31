@@ -15,17 +15,20 @@
   <meta property="og:image" content="https://kalpalabs.dpdns.org/map-story/media/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kalpa Route Movie","url":"https://kalpalabs.dpdns.org/map-story/route/","applicationCategory":"MultimediaApplication","description":"Browser-based Destination A to B animated travel route video maker."}</script>
+  <link rel="stylesheet" href="/tap.css" />
   <link rel="stylesheet" href="/map-story/route/route.css" />
+  <link rel="stylesheet" href="/kui/kalpa-ui.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="/">Kalpa Labs</a>
     <nav class="nav"><a href="/map-story/">Map Story</a><a href="/map-story/#chart">Chart Story</a></nav>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="card">
-      <p class="eyebrow">Map Story · Destination-to-Destination Route Animator</p>
       <h1>Route Movie: Point A → Point B</h1>
+      <p class="eyebrow">Map Story · Destination-to-Destination Route Animator</p>
       <p class="sub">Pick any two cities, choose Plane, Car, Train, or Ship, watch the animated journey move from origin to destination, and record your reel right in the browser.</p>
 
       <div class="grid">
@@ -35,7 +38,7 @@
             <button type="button" class="btn primary" id="rPlay">Play Animation</button>
             <button type="button" class="btn" id="rRecord">Record &amp; Download Video</button>
           </div>
-          <p class="status" id="rStatus" role="status" aria-live="polite">Ready — pick cities and tap Play</p>
+          <p class="status" id="rStatus" role="status" aria-live="polite">Ready: pick cities and tap Play</p>
         </div>
 
         <form class="form" id="rForm" novalidate>
@@ -74,6 +77,7 @@
           <div class="cta-box">
             <p><strong>Need 4K / custom voiceover?</strong></p>
             <a class="btn primary" href="/map-story/order/">Order custom route video (₹499 / $20)</a>
+            <p class="small">No hidden fees: the price shown is the full price.</p>
           </div>
         </form>
       </div>
@@ -82,6 +86,7 @@
   <footer class="foot">
     <p>© 2026 Kalpa Labs · Hyderabad, India · Videos render 100% locally in your browser. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/cookies">Cookies</a> · <a href="mailto:hustlerlobo29@gmail.com">Support</a></p>
   </footer>
+  <script src="/tap.js" defer></script>
   <script src="/map-story/route/route.js" defer></script>
 </body>
 </html>

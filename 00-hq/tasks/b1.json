@@ -2881,19 +2881,23 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/design/ux-check.md",
    "01-botbhai/README.md"
   ],
   "created": "2026-12-31T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-30T23:51:22Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "1. Update empty state copy\nChange \"No messages yet\" to \"Inbox is clear. BotBhai is on duty.\" This matches the helpful tone of other empty states.\nWhere: Inbox screen.\nHow to test: Open the inbox on a 390 px phone with no active chats.\n\n2. Add language toggle (UNVERIFIED)\nAdd a selector for English, Telugu, Hindi, Tenglish, and Hinglish to let owners switch the interface language.\nWhere: Dashboard footer.\nHow to test: Tap the toggle and verify the UI text changes to the selected language.\n\n3. Reduce taps for dashboard access\nAdd a Dashboard icon to the chat header so the user can jump to the main screen without going back to the chat list first.\nWhere: Inbox chat view.\nHow to test: Open any chat on a 390 px phone and tap the icon to return to the dashboard in one tap.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T00:20:40Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-enhance-20261231.md"
  }
 ]

@@ -2,9 +2,9 @@
  "calls": {
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 9,
   "GEMINI_API_KEY|gemma-4-31b-it": 12,
-  "ZAI_API_KEY|glm-4.7-flash": 10
+  "GROQ_API_KEY|openai/gpt-oss-120b": 1
  },
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "google_date": "2026-12-30",
  "spent": [],
  "spent_models": {},
@@ -19,10 +19,10 @@
    661,
    2040
   ],
-  "ZAI_API_KEY|glm-4.7-flash": [
-   5382,
-   432,
-   5
+  "GROQ_API_KEY|openai/gpt-oss-120b": [
+   2587,
+   437,
+   0
   ]
  }
 }

@@ -1,11 +1,11 @@
 {
  "id": "A631-DAY",
- "title": "One full day of the private office page run by the timer and the brain, no Claude",
+ "title": "Private dashboard and game: one full day with no Claude",
  "next": [
-  "Check that office.yml ran by its timer (schedule) through 1 Jan 2027 and that play.py's log lists the brain's quests; show the log"
+  "After 1 Jan, check the office runs of the whole day (event workflow_run, one after each worlds-health run) and list what the brain claimed with proof; then show Akhil the log"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T11:53:46+00:00",
+ "touched": "2026-12-31T15:20:38+00:00",
  "at": "2026-12-31T11:53:46+00:00"
 }

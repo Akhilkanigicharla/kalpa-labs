@@ -50,7 +50,7 @@ Inputs: the final brain's 103, plus (second version) outside data: two-year yiel
 volatility against real volatility, funds' positions, the price's and the euro's own reaction since the last big release, day of the month, daily trend, ADX, 12-month move.
 Each counts only from the moment it was public.
 
-Two exits. **Goal**: closed at +0.25 of the risk after costs and one night's fee. **Lock**: at +0.35 the stop jumps to +0.25 after costs, then follows
+Two exits. **Goal**: closed at +0.25 of the risk after costs and three nights' fees (so a win still counts as a quarter if it takes some days). **Lock**: at +0.35 the stop jumps to +0.25 after costs, then follows
 half a risk behind the best price (his rule: a trade in profit doesn't close at a loss, and the bot never closes a loser itself). Stop: half or one daily ATR.
 
 ## 5. Tries, all counted: 34

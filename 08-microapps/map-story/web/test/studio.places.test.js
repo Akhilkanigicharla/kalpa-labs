@@ -5,7 +5,8 @@ import { open, until } from "./studio-page.js";
 
 // Rows as places_build.py writes them: [name, lat, lng, country, region, score, local name, matched name?].
 const VILLAGES = [["Hampi", 15.3358, 76.461, "IN", "Karnataka", 2, ""], ["Gokarna", 14.544, 74.3184, "IN", "Karnataka", 4, ""], ["Gokarna", 27.7263, 85.3759, "NP", "Bagamati Province", 4, ""],
-  ["Manali", 13.1811, 80.2694, "IN", "Tamil Nadu", 9.9, ""], ["Manali", 32.2455, 77.1873, "IN", "Himachal Pradesh", 9.1, ""]];
+  ["Manali", 13.1811, 80.2694, "IN", "Tamil Nadu", 9.9, ""], ["Manali", 32.2455, 77.1873, "IN", "Himachal Pradesh", 9.1, ""],
+  ["Majuli Island", 26.95, 94.2, "", "island", 5, "", "Majuli"]];
 const issues = (p) => [...p.$("ms-issues").children].map((li) => li.textContent);
 const typeStory = (p, words) => { p.click(p.$("g-text")); p.$("d-text-box").value = words; p.click(p.$("d-text-go")); };
 
@@ -52,9 +53,9 @@ test("two places with one name: the one we took is said, the other is a tap away
   await p.ready();
   p.$("d-start").close();
   typeStory(p, "Manali: Snow.");
-  await until(() => issues(p).some((t) => /"Manali" is the one in Tamil Nadu, India/.test(t)));
+  await until(() => issues(p).some((t) => /"Manali": Tamil Nadu, India\. Did you mean another/.test(t)));
   p.click([...p.$("ms-issues").querySelectorAll("button")].find((b) => /Himachal/.test(b.textContent)));
   assert.equal(issues(p).filter((t) => /Manali/.test(t)).length, 0);
-  typeStory(p, "Manali, Himachal Pradesh: Snow.");
-  await until(() => !issues(p).some((t) => /Manali|Looking/.test(t)));
+  typeStory(p, "Manali, Himachal Pradesh: Snow.\nMajuli: The river island.");
+  await until(() => !issues(p).some((t) => /Manali|Majuli|Looking/.test(t)));
 });

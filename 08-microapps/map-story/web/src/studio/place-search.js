@@ -24,7 +24,6 @@ function split(text) {
   return { name: name.trim(), where: norm(rest.join(" ")) };
 }
 const isIn = (r, where) => !where || [r.region, country(r.cc), r.cc].some((x) => norm(x || "").startsWith(where));
-const named = (r, name) => [norm(r.name), norm(r.also || "")].includes(norm(name));
 
 export function createPlaceSearch(load) {
   const find = createSearch(load);
@@ -34,22 +33,21 @@ export function createPlaceSearch(load) {
     const { name, where } = split(text);
     try {
       const all = (await find(name, { near, limit: 40 })).filter((r) => isIn(r, where)),
-        same = all.filter((r) => named(r, name));
+        same = all.filter((r) => r.exact);
       if (same.length)
-        return { place: toPlace(same[0]), others: where ? [] : same.slice(1, 4).filter((r) => same[0].s - r.s < TIED).map(toPlace) };
+        return { place: toPlace(same[0]), others: where ? [] : same.slice(1, 4).filter((r) => same[0].s - r.s < TIED && Math.hypot(r.lat - same[0].lat, r.lng - same[0].lng) > 1).map(toPlace) };
       return { close: await like(name, near) };
     } catch {
       return null; // the list is not there or the connection dropped: the caller falls back to the built-in names
     }
   }
-  // Names a letter or two away: search with the end cut off, keep what looks like the word that was typed.
+  // Names a letter or two away, the closest first: search with the end cut off, keep what looks like the word that was typed.
   async function like(name, near) {
     const q = [...norm(name)],
-      out = new Map();
-    for (let cut = 0; cut <= 2 && q.length - cut >= 3 && out.size < 3; cut++)
-      for (const r of await find(q.slice(0, q.length - cut).join(""), { near, limit: 40 }))
-        if (far(norm(r.name), norm(name)) <= 2 && !out.has(norm(r.name)) && out.size < 3) out.set(norm(r.name), toPlace(r));
-    return [...out.values()];
+      rows = await find(q.slice(0, Math.max(3, q.length - 2)).join(""), { near, limit: 2000 }),
+      hits = rows.map((r) => ({ r, d: far(norm(r.name), q.join("")) })).filter((x) => x.d <= (q.length > 5 ? 2 : 1));
+    hits.sort((a, b) => a.d - b.d || b.r.s - a.r.s);
+    return [...new Map(hits.map((x) => [norm(x.r.name), toPlace(x.r)])).values()].slice(0, 3);
   }
   // For the list under a place box, while typing.
   const offer = (text, near = null) => find(split(text).name, { near, limit: 6 }).then((rows) => rows.map(toPlace), () => [] /* no list, no offers */);

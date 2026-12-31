@@ -45,7 +45,7 @@ function unknown(it) {
 // A name that more than one well-known place has: say which one we took, once, and offer the others.
 function namesakes() {
   return Object.entries(story().places || {}).filter(([k, p]) => !p.ok && ((answers.get(k) || {}).others || []).length)
-    .map(([k, p]) => row("", `"${p.n}" is the one in ${p.note}. Did you mean another?`,
+    .map(([k, p]) => row("", `"${p.n}": ${p.note}. Did you mean another?`,
       [...answers.get(k).others.map((o) => button(o.note || o.n, () => choosePlace(k, o), `Use ${full(o)}`)), button("Keep", () => choosePlace(k, p), `Keep ${full(p)}`)]));
 }
 export function renderIssues() {

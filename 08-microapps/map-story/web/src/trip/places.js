@@ -48,6 +48,7 @@ export function rank(rows, q, near, typed = "") {
     top.delete(id);
     top.set(id, {
       s,
+      exact: m >= 9,
       name: byAlias && alias.startsWith(q) ? other : name,
       also: byAlias && other ? name : "",
       lat,

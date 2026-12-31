@@ -10171,13 +10171,20 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md"
   ],
-  "updated": "2026-12-30T23:53:52Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Subject: FAA Part 107 study resource\n\nMessage:\nHello, we are Kalpa Labs. We are introducing the FAA Part 107 Remote Pilot Study Guide 2027. This 19,596-word guide covers Remote ID, airspace, METARs, and worked calculations, and includes a 60-question practice exam. It may be a helpful tool for your drone license aspirants.\n\nDetails here: LINK_HERE\n\nReply STOP and we won't write again.\n\nWho it suits: Drone flight schools or commercial drone training institutes.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T00:24:49Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "role": "sales-sdr",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Start with a single short line (≤16 words) that states the reader’s problem.\n- Add three numbered steps (1., 2., 3.) each ≤18 words, describing actions the reader can take today.\n- Keep total word count under 80 words, including STOP line.\n- Ensure only the placeholder LINK_HERE is used for the product link; no other URLs.\n- Remove the “Who it suits” line; the audience is implied by the problem statement.",
+  "draft_prev": "Subject: FAA Part 107 study resource\n\nMessage:\nHello, we are Kalpa Labs. We are introducing the FAA Part 107 Remote Pilot Study Guide 2027. This 19,596-word guide covers Remote ID, airspace, METARs, and worked calculations, and includes a 60-question practice exam. It may be a helpful tool for your drone license aspirants.\n\nDetails here: LINK_HERE\n\nReply STOP and we won't write again.\n\nWho it suits: Drone flight schools or commercial drone training institutes.",
+  "best_rank": 14
  },
  {
   "id": "M-hq-site-2026w53-carousel",
@@ -10188,7 +10195,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "carousel",
@@ -10204,13 +10211,16 @@
    "00-hq/knowledge/M-hq-site-2026w53-proof.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md"
   ],
-  "updated": "2026-12-30T23:55:51Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "SLIDE 1: Complex apps for every small task? | ALT: Text asking about the struggle with complex apps.\nSLIDE 2: Pick one task you want to finish today. | ALT: A simple checklist icon.\nSLIDE 3: Open a small AI tool for that job. | ALT: An icon representing a focused AI tool.\nSLIDE 4: Finish work without learning heavy software. | ALT: A person completing a task efficiently.\nSLIDE 5: Kalpa Labs builds tools that do one job well. | ALT: Kalpa Labs branding with a list of tools.\nSLIDE 6: Visit https://kalpalabs.dpdns.org/ | ALT: A clear call to action with the website link.\n\nCAPTION: Stop overcomplicating your small tasks.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T00:25:35Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-carousel.md"
  },
  {
   "id": "M-hq-site-2026w53-reel",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh numbers for the private office page, every 2 hours, with no Claude (25 Dec 2026).
+"""Fresh numbers for the private office page, every hour, with no Claude (25 Dec 2026).
 
   bash 00-hq/tools/ceo_room_refresh.sh OUT        # the CEO Room's own files, as before
   python3 00-hq/office/refresh.py OUT [--dry-run] # adds roadmap, agents, workers and the five numbers, then sends all to D1

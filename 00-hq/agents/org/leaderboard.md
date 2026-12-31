@@ -1,26 +1,26 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-31T13:54:36Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-31T18:25:50Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
-| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
-| 3 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
-| 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 25 (25) | keep |
+| 1 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 26 (26) | keep |
+| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 26 (26) | keep |
+| 3 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 26 (26) | keep |
+| 4 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
 | 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 25 (25) | keep |
-| 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 25 (24) | keep |
-| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 30 (28) | keep |
+| 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 26 (25) | keep |
+| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 31 (29) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 34 (31) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
 | 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 90 (71) | keep |
 | 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 57 (36) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
 | 13 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
-| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 98 (50) | keep |
+| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 99 (51) | keep |
 | 15 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 35 (20) | keep |
 | 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
-| 17 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 45 (22) | keep |
+| 17 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 46 (23) | keep |
 | 18 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
 | 19 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 20 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 10 (5) | keep |
@@ -39,7 +39,7 @@ _Updated 2026-12-31T13:54:36Z. Stars from reviewer scores, real outcomes and Sir
 | 33 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
 | 34 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 18 (6) | keep |
 | 35 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 4 (2) | keep |
-| 36 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
+| 36 | FP&A analyst (`fin-fpa`) | Finance | ★★★½ 3.5 provisional | 9 (3) | keep |
 | 37 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 16 (4) | keep |
 | 38 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
 | 39 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |

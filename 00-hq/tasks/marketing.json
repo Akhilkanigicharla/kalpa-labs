@@ -10966,7 +10966,7 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-31T20:32:47Z",
+  "updated": "2026-12-31T21:00:16Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "facts_check",
   "lint_last": [
@@ -10975,7 +10975,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- false claim \"https://kalpalabs.dpdns.org/map-story/\": the fact sheet lists this under 'never say' (it is not true of the product)",
   "draft_prev": "POST 1 | channels: telegram\nMap animations do not have to be expensive or technical.\n1. Add the Map Story skill inside the Claude app with nothing to install.\n2. Turn on code execution on a paid Claude plan to make vintage map videos.\n3. Choose a made-for-you video instead if you do not have a paid Claude plan.\nClaude is a trademark of Anthropic.\nhttps://kalpalabs.dpdns.org/map-story/\n\nPOST 2 | channels: telegram\nTwo ways to get vintage map videos for your channel.\n1. Pick English, Telugu, or Hindi for word-by-word subtitles on your animated map.\n2. Run the Map Story skill on a paid Claude plan with code execution turned on.\n3. Or request a made-for-you video with no Claude plan needed.\nClaude is a trademark of Anthropic.\nhttps://kalpalabs.dpdns.org/map-story/\n\nPOST 3 | channels: telegram\nDo not pay high fees for simple map explainers.\n1. Make animated vintage-map explainers for history topics like the Salt March.\n2. Use the Map Story skill on a paid Claude plan with code execution turned on.\n3. Or order a made-for-you video with English, Telugu, or Hindi subtitles.\nhttps://kalpalabs.dpdns.org/map-story/",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-site-2026w53-carousel-r2",

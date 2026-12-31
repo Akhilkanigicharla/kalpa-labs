@@ -10674,7 +10674,7 @@
    "00-hq/marketing/skills/human-content.md"
   ],
   "lint_fix": true,
-  "updated": "2026-12-31T12:55:20Z",
+  "updated": "2026-12-31T13:23:44Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -10707,8 +10707,13 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
   ],
-  "updated": "2026-12-31T12:58:05Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T13:26:25Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "SLIDE 1: Stop guessing on airspace and Remote ID rules. | ALT: Text on a plain background about drone airspace rules.\nSLIDE 2: 1. Use the FAA Part 107 Remote Pilot Study Guide 2027 to clear complex rules. | ALT: Text explaining the study guide's purpose.\nSLIDE 3: 2. Review airspace sections and weather reports to understand flight paths. | ALT: Text about airspace and weather reports.\nSLIDE 4: 3. Study METARs and worked calculations for better exam preparation. | ALT: Text mentioning METARs and calculations.\nSLIDE 5: 4. Test your knowledge with a full 60-question practice exam. | ALT: Text about the practice exam.\nSLIDE 6: Meet the FAA Part 107 Remote Pilot Study Guide 2027 at LINK_HERE. | ALT: Call to action with a link placeholder.\n\nCAPTION: Check out the FAA Part 107 Remote Pilot Study Guide 2027.",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "M-hq-book1-part107-launch-reel-r2",

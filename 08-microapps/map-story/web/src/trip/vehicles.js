@@ -147,7 +147,7 @@ function ship() { // old sailing ship: wooden hull, three masts, sails leaning s
   g.add(tube([[0.42, 0, 0.17], [0.55, 0, 0.22], [0.66, 0, 0.27]], 0.012, wood, "matt"));
   for (const [x, w, h] of [[0.26, 0.42, 0.26], [-0.02, 0.54, 0.32], [-0.29, 0.4, 0.24]]) {
     g.add(tube([[x, 0, 0.15], [x, 0, 0.45], [x, 0, 0.28 + h * 1.5]], 0.013, wood, "matt"));
-    for (const [z, k] of [[0.3, 1], [0.3 + h * 0.78, 0.7]]) { const s = box(0.022, w * k, h * 0.74, x + 0.035, 0, z + 0.02, sail, "matt"); s.rotation.y = -0.75; g.add(s); }
+    for (const [z, k] of [[0.3, 1], [0.3 + h * 0.78, 0.7]]) { const s = box(0.022, w * k, h * 0.74, x + 0.035, 0, z + 0.02, k === 1 ? 0xf3ead2 : 0xfffaf0, "light"); s.rotation.y = -0.75; g.add(s); }
   }
   g.add(box(0.1, 0.008, 0.05, -0.34, 0, 0.67, 0xd0392b, "matt")); return g;
 }

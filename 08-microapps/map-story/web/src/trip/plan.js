@@ -7,7 +7,7 @@ export const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
 const cruise = (x) => { const e = 0.16; x = clamp(x, 0, 1); const v = 1 / (1 - e); // speeds up, holds, slows down
   return x < e ? v * x * x / (2 * e) : x > 1 - e ? 1 - v * (1 - x) ** 2 / (2 * e) : v * (x - e / 2); };
 
-export const COUNTDOWN = 3; // seconds of "3, 2, 1" before a guessing game shows its answer
+export const COUNTDOWN = 2.1; // seconds that "3, 2, 1" takes before a guessing game shows its answer
 export const PACE = Object.freeze({ calm: 1.35, normal: 1, quick: 0.68 });
 const legSeconds = (d) => clamp(1.7 + 0.88 * Math.log2(1 + d / 60), 1.9, 8.5);
 export const spanFor = (d, way) => (way === "air" || way === "sea" ? clamp(d * 0.85, 120, 9500) : clamp(d * 0.6, 42, 2600)); // km across the short side
@@ -15,16 +15,17 @@ const pitchFor = (span) => 50 - 38 * smooth((Math.log10(span) - 2.2) / 1.6);
 
 // trip: {title, stops[], pace, intro, recap}; legs[i] joins stop i to i+1: {line, way, mode} or null for a jump to a new trip.
 export function makePlan(trip, legs, { aspect = 9 / 16 } = {}) {
-  const pace = (PACE[trip.pace] || 1) * (trip.guess ? 0.58 : 1), segs = []; // a game moves faster, but stops longer to let a clue be read
+  const pace = (PACE[trip.pace] || 1) * (trip.guess ? 0.5 : 1), segs = []; // a game moves faster, but stops longer to let a clue be read
+  const near = (l) => spanFor(l.line.length, l.way) * (trip.guess && l.way !== "air" && l.way !== "sea" ? 1.6 : 1); // a game stays a little higher, so a coast or a border can be recognised
   let t = 0;
   const push = (s, d) => { segs.push({ ...s, t0: t, t1: t + d }); t += d; };
   if (trip.intro !== false) push({ kind: "intro" }, 2.1);
   legs.forEach((leg, i) => {
     if (!leg) return push({ kind: "jump", leg: i }, 1.15 * Math.max(0.8, pace));
     push({ kind: "move", leg: i, mode: leg.mode }, legSeconds(leg.line.length) * pace);
-    push({ kind: "stay", leg: i }, trip.stops[i + 1].photo ? 2.4 : trip.guess ? 1.1 : 0.55 * pace);
+    push({ kind: "stay", leg: i }, trip.stops[i + 1].photo ? 2.4 : trip.guess ? 1 : 0.55 * pace);
   });
-  if (trip.recap !== false) push({ kind: "recap" }, trip.guess ? 3.4 + COUNTDOWN : 5);
+  if (trip.recap !== false) push({ kind: "recap" }, trip.guess ? 3.6 + COUNTDOWN : 5);
   const total = t, before = [0];
   legs.forEach((l, i) => before.push(before[i] + (l ? l.km ?? l.line.length : 0)));
   const seen = segs.filter((s) => s.kind === "move");
@@ -34,7 +35,7 @@ export function makePlan(trip, legs, { aspect = 9 / 16 } = {}) {
   function raw(time) {
     const s = segAt(time), p = (time - s.t0) / (s.t1 - s.t0);
     if (s.kind === "intro") {
-      const first = toVec(trip.stops[0].lng, trip.stops[0].lat), l = legs.find(Boolean), span = l ? spanFor(l.line.length, l.way) : 200;
+      const first = toVec(trip.stops[0].lng, trip.stops[0].lat), l = legs.find(Boolean), span = l ? near(l) : 200;
       return shot(first, Math.exp(Math.log(Math.max(whole.span, span * 3)) * (1 - smooth(p)) + Math.log(span) * smooth(p)), 0);
     }
     // a guess about a trip round the world ends on a turning globe, so the whole line is seen while people think
@@ -45,7 +46,7 @@ export function makePlan(trip, legs, { aspect = 9 / 16 } = {}) {
       const a = toVec(trip.stops[s.leg].lng, trip.stops[s.leg].lat), b = toVec(trip.stops[s.leg + 1].lng, trip.stops[s.leg + 1].lat), d = km([trip.stops[s.leg].lng, trip.stops[s.leg].lat], [trip.stops[s.leg + 1].lng, trip.stops[s.leg + 1].lat]);
       return shot(slerp(a, b, smooth(p)), Math.max(90, d * 1.1), 0);
     }
-    const d = s.kind === "move" ? cruise(p) * leg.line.length : leg.line.length, span = spanFor(leg.line.length, leg.way);
+    const d = s.kind === "move" ? cruise(p) * leg.line.length : leg.line.length, span = near(leg);
     const ahead = pointAt(leg.line, d + leg.line.length * 0.06 * Math.sin(Math.PI * clamp(d / leg.line.length, 0, 1)));
     return shot(ahead, span * (1 + 0.22 * Math.sin(Math.PI * d / leg.line.length)), s.leg);
   }

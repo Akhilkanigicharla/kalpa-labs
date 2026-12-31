@@ -1,0 +1,11 @@
+{
+ "id": "jobcard-442",
+ "title": "JobCard tests: month turn fix (test only)",
+ "next": [
+  "PR 442 merges on Sir's yes once its jobcard check is green; no app code changed"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T19:18:41+00:00",
+ "at": "2026-12-31T19:18:41+00:00"
+}

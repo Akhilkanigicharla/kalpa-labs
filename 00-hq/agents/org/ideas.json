@@ -8065,6 +8065,38 @@
    "rice": 0.0,
    "id": "IDEA0503",
    "at": "2026-12-31T13:54:37Z"
+  },
+  {
+   "title": "Quality Assurance Audit Loop",
+   "kind": "process",
+   "why": "The Marketing Reviewer has a 100% success rate (25/25 good), whereas high-volume roles like Instagram (51% good), SEO (48% good), and Community (14% good) show significant quality gaps and low star ratings.",
+   "by": "mkt-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0504",
+   "at": "2026-12-31T15:42:38Z"
+  },
+  {
+   "title": "High-Performance Campaign Playbook",
+   "kind": "process",
+   "why": "The Campaign strategist is the most successful high-volume role (91% success), providing a proven model to improve the performance of the Instagram (51%) and SEO (48%) specialists.",
+   "by": "mkt-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0505",
+   "at": "2026-12-31T15:42:38Z"
   }
  ]
 }

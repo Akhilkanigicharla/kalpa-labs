@@ -1,0 +1,10 @@
+/* The colours and sizes the CEO Room took from its old host, as Kalpa's own (light and dark; 00-hq/design/ceo-room-ux.test.js). */
+:root{color-scheme:light dark;--color-fg:light-dark(#1f1e1b,#ece9e1);--color-fg-muted:light-dark(#625e56,#a8a397);--color-bg:light-dark(#faf8f3,#191815);--color-panel:light-dark(#fff,#23221e);
+--color-border-line:light-dark(#e6e1d6,#3a3833);--color-ok:light-dark(#2f7d3a,#7cc78a);--color-warn:light-dark(#8a620a,#e0b04a);--color-bad:light-dark(#b3261e,#f0877f);--font-anthropic-sans:"Anek Latin","Anek Telugu",system-ui,sans-serif;--font-anthropic-serif:"Rozha One",Georgia,serif;
+--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-weight-medium:600;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;
+--cds-chart-grid:#8883;--cds-chart-axis:#8886;--cds-dur-slow:.3s;--cds-ease-out:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}body{margin:0;background:var(--color-bg)}
+#dash-root{padding:max(14px,env(safe-area-inset-top)) clamp(12px,3vw,28px) 28px}
+.of-top{display:flex;gap:8px;justify-content:flex-end;align-items:center;max-width:1240px;margin:0 auto 10px;font-family:var(--font-anthropic-sans)}
+.of-top a,.of-top button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);font:600 14px var(--font-anthropic-sans);text-decoration:none;cursor:pointer}
+.of-top :focus-visible{outline:2px solid #2F6A3A;outline-offset:2px}

@@ -3142,9 +3142,23 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-31T00:00:00Z",
-  "source_task": "OW-first-exec-chief-of-staff"
+  "source_task": "OW-first-exec-chief-of-staff",
+  "updated": "2026-12-31T13:22:59Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-OW-first-exec-chief-of-staff.md",
+  "reviewed": "2026-12-31T13:27:14Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-QUEST-L04",
@@ -3162,7 +3176,9 @@
   "created": "2026-12-31T09:17:17+00:00",
   "role": "legal-contracts",
   "checker": "legal-compliance",
-  "proof": "each finding quotes the line it is about"
+  "proof": "each finding quotes the line it is about",
+  "updated": "2026-12-31T13:53:09Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-QUEST-b6h",

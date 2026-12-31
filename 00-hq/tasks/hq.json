@@ -3456,32 +3456,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-mkt-ads",
-  "world": "hq",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
-  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemini-3.5-flash-lite): The draft says verdict is go, but nothing is on sale and no money is spent until Akhil says go.",
-  "status": "rejected",
-  "created": "2026-12-27T02:47:54+00:00",
-  "updated": "2026-12-30T08:51:50Z",
-  "kind": "extract",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-20b",
-  "tries": 2,
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-first-mkt-ads.md",
-  "editor_fix": 1,
-  "reviewed": "2026-12-30T08:58:01Z",
-  "review_note": "free editor (openai/gpt-oss-20b): The draft lists unverified prices and omits a clear cost choice and full product coverage.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-product-gate",
   "world": "hq",
   "priority": "P1",
@@ -3717,5 +3691,15 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000
+ },
+ {
+  "id": "OW-first-mkt-ads",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
+  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-31T02:47:14+00:00"
  }
 ]

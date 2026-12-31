@@ -5,6 +5,7 @@ import Papa from '../web/vendor/papaparse.min.js';
 import { fmt, number, short, groupIndian, parseNumber, niceStep, ticks } from '../web/js/fmt.js';
 import { parseText, fromRows, toCsv, cleanLabel, LIMITS } from '../web/js/data.js';
 import { check, applyFix, fillBetween, carry } from '../web/js/validate.js';
+import { withData, periodTitle, EXAMPLE, defaultProject } from '../web/js/project.js';
 import { valuesAt, ranks, raceFrame, lineFrame, columnsFrame, posAt, summary, K } from '../web/js/interp.js';
 
 test('Indian and Western number formats', () => {
@@ -126,4 +127,21 @@ test('line, columns and timing maths', () => {
   assert.equal(posAt(10, 10, 5), 4, 'final frame held');
   const s = summary([[1, 2], [10, 30]], ['A', 'B']);
   assert.equal(s.name, 'B'); assert.equal(s.change, 2);
+});
+
+test("new numbers never go out under the example's words; what the customer typed stays", () => {
+  const gdp = parseText('Country,2000,2024\nIndia,468,3900\nJapan,4968,4000', Papa), team = parseText('Team,2021,2023\nAsha,120,260\nRavi,200,230', Papa);
+  const start = { ...defaultProject(gdp), title: EXAMPLE.title };
+  EXAMPLE.captions.forEach((c, i) => { start.scenes[i].caption = c; });
+  const own = withData(start, team);
+  assert.equal(own.title, '2021 to 2023');
+  assert.deepEqual(own.scenes.map((s) => s.caption), ['', '', '']);
+  assert.equal(start.scenes[0].caption, EXAMPLE.captions[0], 'undo still has the old words');
+  assert.equal(withData(own, gdp).title, '2000 to 2024', 'the years follow the numbers until a title is typed');
+  assert.equal(withData(start, team, { title: 'Population' }).title, 'Population');
+  assert.equal(withData({ ...own, title: 'Population' }, gdp, { ours: ['Population'] }).title, '2000 to 2024');
+  const typed = { ...own, title: 'Team points', scenes: own.scenes.map((s) => ({ ...s, caption: 'Asha leads' })) };
+  assert.equal(withData(typed, gdp).title, 'Team points');
+  assert.equal(withData(typed, gdp).scenes[1].caption, 'Asha leads');
+  assert.equal(periodTitle({ periods: ['2024'] }), '2024'); assert.equal(periodTitle({ periods: [] }), '');
 });

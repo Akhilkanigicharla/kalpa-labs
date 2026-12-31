@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org
 import org  # noqa: E402  A530 the specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  council + quota + A622 craft skills
+import context_read, grounding, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  31 Dec: files + no hollow pass
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -549,11 +549,8 @@ def count_items(text):
     return len({int(n) for n in nums})
 
 
-# A529 token savers (Akhil's "10 tricks" card, 22 Dec 2026: put the fixed part once, at the start): the rules, the style line and
-# the locked COMPANY FACTS are the same for every agent and every judge, so they now open the system prompt and the agent's own
-# name and playbook follow. Groq caches a repeated opening on gpt-oss-120b/20b and "cached tokens do not count towards your rate
-# limits" (console.groq.com/docs/prompt-caching, read 22 Dec 2026); Gemini 2.5+ caches it too ("put large and common contents
-# at the beginning of your prompt", ai.google.dev/gemini-api/docs/caching). Tokens per call are logged in usage/<world>.json.
+# A529: the fixed part (rules, style, locked COMPANY FACTS) opens every prompt so Groq and Gemini cache it (their caching docs,
+# read 22 Dec 2026); the agent's own name and playbook follow. Tokens per call are logged in usage/<world>.json.
 CACHE_ORDER = True
 REVISE_CAP = 8000  # characters of the last draft given back to the writer (longer drafts are rewritten from the notes, as before)
 REVISE_NOTE = ("\n\nYOUR LAST DRAFT is below. Edit THIS draft: keep every part that was right, change only what the fixes ask, "
@@ -654,6 +651,8 @@ def apply(task, result, root=ROOT):
         task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"; task["held_draft"] = [result["draft"][:12000], result["model"]]  # next run only asks a judge
         return task["status"]
     verdict = verdict or f"FIX:\n- {result['verdict'].strip()[:600]}"
+    hollow = grounding.hollow(result["draft"], grounding.readable(task.get("read"), root), grounding.wants_sources(task))  # no judge passes it
+    verdict = f"FIX:\n- {hollow}" if hollow and re.match(r"PASS\b", verdict, re.I) else verdict
     task.pop("last_error", None); task.pop("judge_misses", None); task.pop("held_draft", None)
     task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")
     if result.get("role"):
@@ -723,7 +722,8 @@ def main(argv):
         print(world, "queue empty")
         return 0
     queue = json.load(open(path, encoding="utf-8"))
-    picked = pick(queue, n)
+    print(f"{world}: reopened hollow answers: {grounding.reopen(queue) or 'none'}")
+    picked = [t for t in pick(queue, n * 2) if grounding.ground(t) or print(t["id"], "held:", t["held_reason"])][:n]
     if not picked:
         print(world, "queue empty")
         return 0

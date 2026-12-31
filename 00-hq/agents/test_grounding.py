@@ -1,0 +1,55 @@
+"""python3 00-hq/agents/test_grounding.py: jobs get their files, and an empty answer never passes (31 Dec 2026)."""
+import json, os, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import grounding as G
+import runner
+
+d = tempfile.mkdtemp()
+for p, body in (("08-microapps/map-story/README.md", "map story"), ("00-hq/site/map-story/index.html", "<p>buy</p>"),
+                ("00-hq/agents/company-facts.md", "facts"), ("03-kits/shop/shop.json", "{}")):
+    os.makedirs(os.path.join(d, os.path.dirname(p)), exist_ok=True)
+    open(os.path.join(d, p), "w").write(body)
+paths = ["08-microapps/map-story/README.md", "00-hq/site/map-story/index.html", "00-hq/agents/company-facts.md", "03-kits/shop/shop.json"]
+no_list = lambda url: b"{}"
+
+# 1. a job's own list wins; then the open-work job's list; then "read:" in its steps; then the picker; else held
+t = {"id": "x", "title": "anything", "read": ["00-hq/agents/company-facts.md", "missing.md"]}
+assert G.ground(t, d, paths) and t["read"] == ["00-hq/agents/company-facts.md"]
+t = {"id": "OW-a", "title": "anything", "details": "From the open-work list (the brain handed it out). Steps: x"}
+assert G.ground(t, d, paths, fetch=lambda url: json.dumps({"read": ["03-kits/shop/shop.json"]}).encode()) and t["read"] == ["03-kits/shop/shop.json"]
+t = {"id": "OW-b", "title": "a", "details": "Steps: do it; read: 00-hq/agents/company-facts.md, nope.md; proof: x"}
+assert G.ground(t, d, paths, fetch=no_list) and t["read"] == ["00-hq/agents/company-facts.md"]
+t = {"id": "y", "title": "Three questions buyers ask about Map Story"}
+assert G.ground(t, d, paths, fetch=no_list) and "08-microapps/map-story/README.md" in t["read"]
+t = {"id": "z", "title": "Plan the winter garden party", "status": "todo"}
+assert not G.ground(t, d, paths, fetch=no_list) and t["status"] == "held" and "no repo file" in t["held_reason"]
+
+# 2. hollow answers: a refusal, "UNVERIFIED", too short, or no file named
+long = "Map Story sells a made video for 499 rupees. " * 6
+assert "could not do the job" in G.hollow("I cannot complete this task because the required source files are not provided. " + long)
+assert G.hollow("All UNVERIFIED claims below. " + long) == ""  # one honest flag alone is not empty work
+assert "names none of the files" in G.hollow(long, ["08-microapps/map-story/README.md"], cite=True)
+assert G.hollow(long, ["08-microapps/map-story/README.md"]) == ""  # a post or caption never names internal files
+assert G.hollow(long + " (source: map-story/README.md)", ["08-microapps/map-story/README.md"], cite=True) == ""
+
+rows = "".join(f"{i}. Buyer kind {i} pays for a made video. (Source: UNVERIFIED)\n" for i in range(6))
+assert "claims say UNVERIFIED" in G.hollow(long + rows + "1. Teachers (Source: 08-microapps/map-story/README.md)", [], cite=True)
+assert G.hollow(long + "1. a (Source: a/b.md) 2. b (Source: a/c.md) 3. c (Source: UNVERIFIED)", [], cite=True) == ""
+
+# 3. a judge's PASS on a hollow answer becomes a FIX, carried to the next try; a grounded PASS still passes
+task = {"id": "OW-c", "title": "t", "status": "todo", "read": ["08-microapps/map-story/README.md"], "proof": "each row names a file"}
+res = {"draft": "I cannot complete this task because the required source files are not provided. " + long, "model": "m",
+       "verdict": "PASS\nscores: accuracy 5/5", "vmodel": "v"}
+assert runner.apply(task, res, root=d) == "todo" and "could not do the job" in task["vigil_notes"] and not task.get("output")
+res = {"draft": long, "model": "m", "verdict": "PASS", "vmodel": "v"}
+assert runner.apply(task, res, root=d) == "todo" and "names none of the files" in task["vigil_notes"]
+res = {"draft": long + " Source: README.md.", "model": "m", "verdict": "PASS", "vmodel": "v"}
+assert runner.apply(task, res, root=d) == "review" and task["output"].endswith("OW-c.md")
+
+# 4. hollow answers already in review or done are reopened with the reason
+os.makedirs(os.path.join(d, "00-hq/knowledge"), exist_ok=True)
+open(os.path.join(d, "00-hq/knowledge/OW-d.md"), "w").write("# OW-d\n\n_Agent: x · Vigil: PASS 5/5_\n\nI cannot complete this task because the required source files are not provided.")
+q = [{"id": "OW-d", "status": "done", "output": "00-hq/knowledge/OW-d.md"}, {"id": "OW-c", **task}]
+assert G.reopen(q, d) == ["OW-d"] and q[0]["status"] == "todo" and q[0]["tries"] == 0 and "Reopened" in q[0]["vigil_notes"]
+assert q[1]["status"] == "review"  # a grounded answer stays
+print("grounding: all checks passed")

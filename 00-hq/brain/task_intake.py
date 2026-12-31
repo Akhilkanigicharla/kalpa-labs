@@ -14,6 +14,11 @@ from datetime import datetime, timezone
 
 import private
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agents"))
+import grounding  # noqa: E402  every handed job names its files (31 Dec 2026)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 REPO = os.environ.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
 API = "https://api.github.com/repos/" + REPO
 BRANCH = "open-work"
@@ -102,14 +107,21 @@ def team(a):
         raise SystemExit(f"{a.id} is not an open team job on the list")
     tid = "OW-" + a.id
 
+    new = {"id": tid, "world": job["world"], "priority": "P1", "owner": job.get("owner") or "Kalpa", "title": job["title"],
+           "details": "From the open-work list (the brain handed it out). Steps: " + "; ".join(job["next"])
+           + (f". Proof: {job['proof']}" if job.get("proof") else ""), "status": "todo", "created": now(),
+           **{k: job[k] for k in ("role", "checker", "proof", "read") if job.get(k)}}
+    if not grounding.ground(new, ROOT):  # 31 Dec: never handed out without files; it stays on the list with the reason
+        raise SystemExit(f"held: {a.id}: {new['held_reason']}")
+
     def put(tasks):
         tasks = tasks or []
         if any(t.get("id") == tid and t.get("status") in ("todo", "review", "done") for t in tasks):
             return tasks  # already there: nothing to add
-        tasks = [t for t in tasks if t.get("id") != tid]  # a rejected try is replaced by a fresh one
-        return tasks + [{"id": tid, "world": job["world"], "priority": "P1", "owner": "Kalpa", "title": job["title"],
-                         "details": "From the open-work list (the brain handed it out). Steps: " + "; ".join(job["next"]),
-                         "status": "todo", "created": now()}]
+        old = [t for t in tasks if t.get("id") == tid]  # a rejected try is replaced, and its judges' reason goes with it
+        if old and old[-1].get("vigil_notes"):
+            new["vigil_notes"] = "The last try was rejected. " + str(old[-1]["vigil_notes"])[:1200]
+        return [t for t in tasks if t.get("id") != tid] + [new]
     change(f"00-hq/tasks/{job['world']}.json", "main", put, f"brain: hand {a.id} to team {job['world']}")
     return job
 

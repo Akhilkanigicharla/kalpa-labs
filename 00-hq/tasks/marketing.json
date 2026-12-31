@@ -10283,7 +10283,7 @@
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/brands/hq.json"
   ],
-  "updated": "2026-12-31T03:55:47Z",
+  "updated": "2026-12-31T04:16:18Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
@@ -10300,7 +10300,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "telugu",
@@ -10315,19 +10315,17 @@
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-31T04:00:31Z",
+  "updated": "2026-12-31T04:20:38Z",
   "model": "gemma-4-31b-it",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
-   "complete": 4,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- WAIT: Have a native Telugu speaker verify the wording for naturalness in all three posts.",
-  "draft_prev": "POST 1 TE | channels: telegram\nప్రతి చిన్న పనికి ఒక పెద్ద యాప్ అవసరం లేదు.\n1. ఈరోజు మీరు పూర్తి చేయాలనుకుంటున్న ఒక పనిని ఎంచుకోండి.\n2. ఆ ఒక్క పని కోసం తయారు చేసిన చిన్న AI tool ని ఓపెన్ చేయండి.\n3. భారీ సాఫ్ట్‌వేర్ నేర్చుకోకుండానే మీ పనిని పూర్తి చేయండి.\nప్రపంచవ్యాప్తంగా ఎవరైనా వాడుకునేలా, ఒక్కో పనిని చక్కగా చేసే చిన్న AI tools మరియు apps ని Kalpa Labs తయారు చేస్తుంది.\nhttps://kalpalabs.dpdns.org/\n\nPOST 2 TE | channels: telegram\nStudy trackers ఖరీదైనవిగా లేదా కష్టంగా ఉండాల్సిన అవసరం లేదు.\n1. మీరు చదవాల్సిన ఎగ్జామ్ టాపిక్స్ అన్నింటినీ ఒకచోట రాయండి.\n2. వాటిని మీరు రోజూ పూర్తి చేయగలిగే చిన్న చిన్న లక్ష్యాలుగా విభజించండి.\n3. ఒక్కో టాపిక్ చదివిన తర్వాత దాన్ని చెక్ చేయండి.\nప్రపంచవ్యాప్తంగా ఎవరైనా వాడుకునేలా, ఉచిత exam study trackers ని Kalpa Labs అందిస్తోంది.\nhttps://kalpalabs.dpdns.org/\n\nPOST 3 TE | channels: telegram\nమీ బ్రౌజర్ ట్యాబ్స్‌ని మరింత సమర్థవంతంగా ఆర్గనైజ్ చేయడానికి మూడు మార్గాలు.\n1. గత కొన్ని రోజులుగా మీరు చదవని ట్యాబ్స్‌ని క్లోజ్ చేయండి.\n2. మీరు చేస్తున్న ప్రాజెక్ట్‌ను బట్టి సంబంధిత ట్యాబ్స్‌ని గ్రూప్ చేయండి.\n3. మీకు ఒక ఫోకస్డ్ టూల్ కావాల్సి వచ్చినప్పుడు Tab Lifeboat ని వాడండి.\nఒక్కో పనిని చక్కగా చేసే చిన్న AI tools మరియు apps ని Kalpa Labs తయారు చేస్తుంది.\nhttps://kalpalabs.dpdns.org/",
-  "best_rank": 19
+  "output": "00-hq/knowledge/M-hq-site-2026w53-telugu.md"
  },
  {
   "id": "M-hq-site-2026w53-hindi",
@@ -10338,7 +10336,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-hq-site-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "hindi",
@@ -10352,7 +10350,17 @@
    "00-hq/knowledge/M-hq-site-2026w53-copy.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-31T04:25:04Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-hindi.md"
  },
  {
   "id": "M-hq-site-2026w53-seo",

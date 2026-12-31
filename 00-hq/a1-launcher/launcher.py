@@ -13,7 +13,7 @@ Rules, in order, on every run:
     24 GB, so this uses half of it.
 When the server exists: its IP goes to /etc/kalpa/brain.env as A1_HOST (owner-only, never the repo), port 22 is
 checked, Sir gets one Telegram line, and the timer switches itself off for good. Logs never show an IP or an OCID."""
-import json, os, re, shutil, socket, subprocess, sys, time
+import json, os, re, shutil, socket, subprocess, sys, time, urllib.parse
 
 import oci_sign
 
@@ -33,11 +33,14 @@ def say(msg):
 
 
 def load():
+    """The saved state; {} when there is none yet, None when it exists but cannot be read (then no try: a pause may be lost)."""
+    if not os.path.exists(STATE):
+        return {}
     try:
         with open(STATE) as f:
             return json.load(f)
     except (OSError, ValueError):
-        return {}
+        return None
 
 
 def save(st):
@@ -70,18 +73,23 @@ def api(o, method, path, body=None):
 
 
 def list_a1(o):
-    """Every A1 server that is not terminated, or None when a list could not be read."""
-    found = []
+    """Every A1 server that is not terminated, or None when a list could not be read. A list that does not hold this
+    server itself is not trusted either: it would be the wrong place, and an empty answer must never mean "no server"."""
+    found, me = [], False
     for comp in dict.fromkeys([o["tenancy"], o["comp"]]):
         page = ""
         for _ in range(20):
-            st, h, d = api(o, "GET", f"/instances?compartmentId={comp}&limit=100" + (f"&page={page}" if page else ""))
+            q = urllib.parse.urlencode({"compartmentId": comp, "limit": 100, **({"page": page} if page else {})})
+            st, h, d = api(o, "GET", f"/instances?{q}")
             if st != 200 or not isinstance(d, list):
                 return None, st, d
             found += [i for i in d if i.get("shape") == SHAPE and i.get("lifecycleState") != "TERMINATED"]
+            me = me or any(i.get("id") == o["me"] for i in d)
             page = (h.get("opc-next-page") or h.get("Opc-Next-Page") or "")
             if not page:
                 break
+    if not me:
+        return None, 200, {"code": "ThisServerNotListed"}
     return found, 200, None
 
 
@@ -111,6 +119,8 @@ def set_env(key, value):
         with open(ENV) as f:
             lines = [ln if ln.endswith("\n") else ln + "\n" for ln in f if not ln.startswith(key + "=")]
     lines.append(f"{key}={value}\n")
+    if os.path.islink(ENV):
+        raise RuntimeError("brain.env is a link; not written")
     with open(os.open(ENV + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
         f.writelines(lines)
     os.replace(ENV + ".new", ENV)
@@ -153,6 +163,9 @@ def finish(st, o, inst, run):
 def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instance_principal):
     now = now or time.time()
     st = load()
+    if st is None:
+        say("the saved state cannot be read; no try until it is fixed")
+        return 1
     if st.get("done"):
         run(["systemctl", "disable", "--now", "kalpa-a1.timer"], capture_output=True)
         say("already done; timer off")
@@ -162,8 +175,8 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
         return 0
     work = oci_sign.private_folder()
     try:
-        signer, tenancy, region, comp = auth(work, http=http, run=run)
-        o = {"http": http, "signer": signer, "tenancy": tenancy, "region": region, "comp": comp}
+        signer, tenancy, region, comp, me = auth(work, http=http, run=run)
+        o = {"http": http, "signer": signer, "tenancy": tenancy, "region": region, "comp": comp, "me": me}
         st["tries"] = st.get("tries", 0) + 1
         a1, code, d = list_a1(o)
         if a1 is None:
@@ -195,6 +208,10 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
                 "sourceDetails": {"sourceType": "image", "imageId": IMAGE, "bootVolumeSizeInGBs": 50},
                 "createVnicDetails": {"subnetId": SUBNET, "assignPublicIp": True},
                 "metadata": {"ssh_authorized_keys": ssh_keys()}}
+        if now - st.get("launched_at", 0) < 3600:
+            save(st)
+            say("Oracle took a server less than an hour ago but the list does not show it yet; no second try")
+            return 0
         code, _, d = api(o, "POST", "/instances", body)
         if code == 200:
             st["launched_at"] = now
@@ -204,6 +221,10 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
         msg = str((d or {}).get("message", ""))[:160]
         if code == 429:
             st["pause_until"] = now + PAUSE_429
+        st["refused"] = st.get("refused", 0) + 1 if code in (401, 403, 404) else 0
+        if st["refused"] == 6:  # an hour of refusals: tell Sir once
+            telegram("Sir, Oracle has refused the server creator for an hour (not allowed or not found). It keeps trying "
+                     "every 10 minutes; the permission or the Ubuntu image may need a look.", http=http)
         save(st)
         why = ("no room in Hyderabad yet" if "capacity" in msg.lower() else "too many requests, pausing 30 minutes" if code == 429
                else "not allowed or not found: the permission or the image" if code in (401, 403, 404) else "")

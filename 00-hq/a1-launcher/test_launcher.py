@@ -18,8 +18,11 @@ class Sig:
         return {}
 
 
+ME = "ocid1.instance.oc1.brain"
+
+
 def auth(work, http=None, run=None):
-    return Sig(), TEN, "ap-hyderabad-1", COMP
+    return Sig(), TEN, "ap-hyderabad-1", COMP, ME
 
 
 def oracle(listing=(200, []), launch=(500, {"code": "InternalError", "message": "Out of host capacity."})):
@@ -30,7 +33,8 @@ def oracle(listing=(200, []), launch=(500, {"code": "InternalError", "message": 
         if "api.telegram.org" in url:
             return 200, {}, "{}"
         if "/instances?" in url:
-            return listing[0], {}, json.dumps(listing[1])
+            mine = [{"id": ME, "shape": "VM.Standard.E2.1.Micro", "lifecycleState": "RUNNING"}] if listing[0] == 200 and not NO_ME else []
+            return listing[0], {}, json.dumps(listing[1] + mine if listing[0] == 200 else listing[1])
         if "/images?" in url:
             return 200, {}, json.dumps([{"id": "ocid1.image.new"}])
         if url.endswith("/instances"):
@@ -43,6 +47,7 @@ def oracle(listing=(200, []), launch=(500, {"code": "InternalError", "message": 
     return http, calls
 
 
+NO_ME = False
 ran = []
 run = lambda cmd, **k: ran.append(cmd) or type("R", (), {"returncode": 0})()
 
@@ -152,6 +157,32 @@ http, calls = oracle(listing=(200, [{"shape": L.SHAPE, "lifecycleState": "TERMIN
 go(http)
 assert [c for c in calls if c[0] == "POST" and c[1].endswith("/instances")]
 
+# 7b. a list that answers but does not hold this server is not trusted: no try
+reset()
+NO_ME = True
+http, calls = oracle()
+assert "no try" in go(http) and not [c for c in calls if c[0] == "POST"]
+NO_ME = False
+
+# 7c. a state file that cannot be read: no try at all
+open(os.environ["A1_STATE"], "w").write("{broken")
+http, calls = oracle()
+assert "cannot be read" in go(http) and not calls
+
+# 7d. Oracle took a server but the list does not show it yet: no second try for an hour
+reset()
+http, calls = oracle(launch=(200, {"lifecycleState": "PROVISIONING"}))
+go(http)
+http, calls = oracle()
+assert "no second try" in go(http, now=1_000_600) and not [c for c in calls if c[0] == "POST"]
+
+# 7e. an hour of refusals (not allowed or not found): Sir told once, the tries go on
+reset()
+for n in range(8):
+    http, calls = oracle(launch=(404, {"code": "NotAuthorizedOrNotFound", "message": "Authorization failed or requested resource not found."}))
+    go(http, now=1_000_000 + n * 600)
+    assert len([c for c in calls if "api.telegram.org" in c[1]]) == (1 if n == 5 else 0), n
+
 # 8. a signer's request signature: the body headers are signed for a POST
 os.environ.setdefault("OPENSSL_CONF", "/dev/null")
 k = os.path.join(d, "k.pem")
@@ -172,12 +203,12 @@ def meta(method, url, headers=None, body=None, timeout=30):
         assert headers == {"Authorization": "Bearer Oracle"}
         part = url.rsplit("/", 1)[1]
         return 200, {}, {"cert.pem": cert, "key.pem": leaf, "intermediate.pem": cert, "canonicalRegionName": "ap-hyderabad-1",
-                         "compartmentId": "ocid1.compartment.oc1..c"}[part]
+                         "compartmentId": "ocid1.compartment.oc1..c", "id": "ocid1.instance.oc1..me"}[part]
     return 200, {}, json.dumps({"token": "tok123"})
 
 
 w = oci_sign.private_folder()
-sig, ten, reg, comp = oci_sign.instance_principal(w, http=meta)
+sig, ten, reg, comp, me = oci_sign.instance_principal(w, http=meta)
 fed = seen[-1]
 assert fed[1] == "https://auth.ap-hyderabad-1.oraclecloud.com/v1/x509" and ten == "ocid1.tenancy.oc1..t" and reg == "ap-hyderabad-1"
 assert 'keyId="ocid1.tenancy.oc1..t/fed-x509/' in fed[2]["authorization"] and sig.key_id == "ST$tok123"

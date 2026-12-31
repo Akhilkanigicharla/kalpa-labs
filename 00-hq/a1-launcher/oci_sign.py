@@ -57,11 +57,11 @@ class Signer:
 
 
 def instance_principal(work, http=http, run=subprocess.run):
-    """(signer, tenancy id, region, this server's compartment id). work is a private (0700) folder."""
+    """(signer, tenancy id, region, this server's compartment id, this server's own id). work is a private folder."""
     mh = {"Authorization": "Bearer Oracle"}
     got = {}
     for name, path in (("cert", "/identity/cert.pem"), ("key", "/identity/key.pem"), ("inter", "/identity/intermediate.pem"),
-                       ("region", "/instance/canonicalRegionName"), ("comp", "/instance/compartmentId")):
+                       ("region", "/instance/canonicalRegionName"), ("comp", "/instance/compartmentId"), ("me", "/instance/id")):
         st, _, text = http("GET", META + path, mh, timeout=10)
         if st != 200:
             raise RuntimeError(f"metadata {path} answered HTTP {st}")
@@ -74,7 +74,7 @@ def instance_principal(work, http=http, run=subprocess.run):
     if not m:
         raise RuntimeError("the certificate names no tenancy")
     tenancy = m.group(1)
-    fp = openssl(["x509", "-noout", "-fingerprint", "-sha1"], got["cert"].encode(), run).decode().strip().split("=", 1)[1].upper()
+    fp = openssl(["x509", "-noout", "-fingerprint", "-sha1"], got["cert"].encode(), run).decode().strip().split("=")[-1].upper()
     session = os.path.join(work, "session.pem")
     with open(os.open(session, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f:
         f.write(openssl(["genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048"], None, run))
@@ -87,7 +87,7 @@ def instance_principal(work, http=http, run=subprocess.run):
     os.remove(leaf_key)
     if st != 200:
         raise RuntimeError(f"Oracle's auth service answered HTTP {st}")
-    return Signer("ST$" + json.loads(text)["token"], session, run), tenancy, got["region"], got["comp"]
+    return Signer("ST$" + json.loads(text)["token"], session, run), tenancy, got["region"], got["comp"], got["me"]
 
 
 def private_folder():

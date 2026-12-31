@@ -125,6 +125,14 @@ export const BANNER_DAYS = 3;
 
 /** The session the "your tabs are safe" banner points at: the newest automatic snapshot taken before the restart
  *  (else the newest session of any kind). null when there is nothing worth restoring. */
+/** v2.8.1 (fourth check): while this browser run's start point isn't stored yet (a start left undone), the newest
+ *  snapshot from before the run is kept too, so the tabs from before a crash can't roll out. */
+export function preBootKeep(sessions: Session[], boot: number, pointLast: unknown): string[] {
+  const pl = pointLast as { why?: unknown; at?: unknown } | undefined;
+  if (pl?.why === "start" && typeof pl.at === "number" && pl.at >= boot) return [];
+  const pre = bannerSession(sessions, boot);
+  return pre ? [pre.id] : [];
+}
 export function bannerSession(sessions: Session[], at: number): Session | null {
   // v2.8.1: strictly before (a snapshot of this run starts at or after it)
   const before = sessions.filter((s) => s.createdAt < at && s.windows.some((w) => w.tabs.length)).sort((a, b) => b.createdAt - a.createdAt);

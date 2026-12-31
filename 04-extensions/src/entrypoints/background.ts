@@ -31,7 +31,7 @@ import { checkSchedule, type Focus, focusLeft, nextAt, type Schedule, SCHEDULES 
 import { PACKS } from "../lib/packs";
 import { closedSession, closingCopy, type Live, mergeWindows, noteTabClose, shrinkOf, upsertLive } from "../lib/closed";
 import { checkRules, type GroupRule, ruleFor } from "../lib/autogroup";
-import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
+import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, preBootKeep, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
 export const SNAPSHOT_MINUTES = 5;
 
@@ -164,8 +164,8 @@ async function readBanner(now = Date.now()): Promise<Banner | null> {
   if (!b || !BANNER_KINDS.includes(b.kind as BannerKind) || num(b.at) === null || typeof b.id !== "string") return null;
   return now - (b.at as number) > BANNER_DAYS * 864e5 ? null : (b as Banner);
 }
-// v2.8.1 (fourth check): also the newest snapshot from before this browser run, so a start left undone can't lose it
-const keepIds = async () => { const b = await readBanner(); const pre = bannerSession(await listSessions(), await bootAt()); return [...(b ? [b.id] : []), ...(pre ? [pre.id] : [])]; };
+const keepIds = async () => { const b = await readBanner(); const { pointLast } = await browser.storage.local.get("pointLast");   // v2.8.1: lib/tools.ts preBootKeep
+  return [...(b ? [b.id] : []), ...preBootKeep(await listSessions(), await bootAt(), pointLast)]; };
 /** Remember which snapshot was taken just before Chrome restarted or updated. Never opens a tab by itself. */
 async function setBanner(kind: BannerKind, at: number) {
   const s = bannerSession(await listSessions(), at);

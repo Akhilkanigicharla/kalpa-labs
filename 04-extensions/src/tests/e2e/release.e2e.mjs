@@ -53,13 +53,18 @@ for (const day of [1, 13, 14, 15, 30]) {
 
 // ---- 2. with the trial over, a browser restart (and the restore point it takes) deletes nothing
 const before = (await msg({ type: "list" })).sessions.map((x) => x.id);
+// v2.8.1 (fourth check): Chrome fires no onStartup for an extension loaded from the command line, so this run's start
+// point was never made and the newest snapshot from before the run was kept as well (lib/tools.ts preBootKeep). After
+// the restart a newer one takes that place, so the earlier one may roll over too.
+const boot1 = await sw.evaluate(() => chrome.storage.session.get("bootAt").then((x) => x.bootAt));
+const preKept = (await msg({ type: "list" })).sessions.filter((x) => x.kind === "auto" && x.createdAt < boot1 && !x.name.startsWith("Restore point")).sort((a, b) => b.createdAt - a.createdAt)[0]?.id;
 await ctx.close(); ctx = await launch(); sw = await sw0(ctx); await new Promise((r) => setTimeout(r, 2500));
 await ctx.route("https://eu.i.posthog.com/**", (r) => { posted.push(r.request().url()); return r.fulfill({ status: 200, body: "{}" }); });
 pg = await ctx.newPage(); await pg.goto(`chrome-extension://${id}/popup.html`); msg = (m) => pg.evaluate((x) => chrome.runtime.sendMessage(x), m);
 web.length = 0; for (const p of ["/mail", "/docs", "/news"]) { const t = await ctx.newPage(); await t.goto(base + p); web.push(t); }
 await msg({ type: "snapshot" });
 const after = (await msg({ type: "list" })).sessions.map((x) => x.id);
-check(before.filter((x) => !after.includes(x)).length <= 1, `after a restart with the trial over, nothing of yours went (${before.length} then ${after.length}; only the oldest of the newest-3 snapshots may roll over)`);
+check(before.filter((x) => !after.includes(x) && x !== preKept).length <= 1, `after a restart with the trial over, nothing of yours went (${before.length} then ${after.length}; only the oldest of the newest-3 snapshots may roll over)`);
 
 // ---- 3. copies dated in the future (the clock was ahead, then put right) don't push out new ones
 await idb("put", Array.from({ length: 3 }, (_, i) => row(`future${i}`, Date.now() + (i + 1) * 30 * DAY)));

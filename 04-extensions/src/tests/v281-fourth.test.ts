@@ -78,3 +78,14 @@ describe("a browser start left half-done", () => {
     expect(did).toEqual([]);   // nothing due: nothing runs
   });
 });
+
+describe("the snapshot from before this browser run", () => {
+  it("is kept while the start point isn't stored, and no longer once it is", async () => {
+    const { preBootKeep } = await import("../lib/tools");
+    const pre = { id: "pre", name: "pre", createdAt: NOW - 60_000, kind: "auto", windows: [win(30)] } as Session;
+    const now1 = { id: "now", name: "now", createdAt: NOW + 1, kind: "auto", windows: [win(1)] } as Session;
+    expect(preBootKeep([now1, pre], NOW, undefined)).toEqual(["pre"]);
+    expect(preBootKeep([now1, pre], NOW, { why: "start", at: NOW + 5 })).toEqual([]);
+    expect(preBootKeep([now1, pre], NOW, { why: "start", at: NOW - 86_400_000 })).toEqual(["pre"]);   // last run's start point
+  });
+});

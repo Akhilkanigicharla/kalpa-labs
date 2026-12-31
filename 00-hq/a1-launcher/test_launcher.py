@@ -6,6 +6,7 @@ os.environ["A1_STATE"], os.environ["BRAIN_ENV"] = os.path.join(d, "state.json"),
 import launcher as L, oci_sign
 
 open(os.environ["BRAIN_ENV"], "w").write("TELEGRAM_BOT_TOKEN=t\nCEO_CHAT_ID=1\n")
+os.chmod(os.environ["BRAIN_ENV"], 0o640)  # the brain's own mode; the launcher must keep it
 _real_keys = L.ssh_keys
 L.ssh_keys = lambda path=None: "ssh-ed25519 " + "A" * 68 + " kalpa"
 L.ssh_keys.__wrapped__ = _real_keys
@@ -76,7 +77,7 @@ assert (b["shape"], b["shapeConfig"], b["availabilityDomain"], b["displayName"])
 assert b["sourceDetails"] == {"sourceType": "image", "imageId": L.IMAGE, "bootVolumeSizeInGBs": 50}
 assert not [c for c in calls if "/images" in c[1]]  # not covered by the permission, so never asked
 assert b["createVnicDetails"]["assignPublicIp"] is True and b["compartmentId"] == COMP  # the brain server's own compartment
-assert "ocid1.tenancy" not in out and "ocid1.…" in out or "ocid1" not in out
+assert TEN not in out and COMP not in out  # ids are masked in every line
 # both compartments were listed before the try
 assert sum("/instances?compartmentId=" in c[1] for c in calls) == 2
 
@@ -116,7 +117,7 @@ assert "A1_HOST=203.0.113.7" in open(os.environ["BRAIN_ENV"]).read()
 tg = [c for c in calls if "api.telegram.org" in c[1]]
 assert len(tg) == 1 and "203.0.113.7" not in tg[0][2]["text"]
 assert ["systemctl", "disable", "--now", "kalpa-a1.timer"] in ran
-assert oct(os.stat(os.environ["BRAIN_ENV"]).st_mode)[-3:] == "600"
+assert oct(os.stat(os.environ["BRAIN_ENV"]).st_mode)[-3:] == "640"  # owner and mode kept
 http, calls = oracle()
 assert "already done" in go(http, now=1_002_000) and not calls
 
@@ -205,6 +206,41 @@ def meta(method, url, headers=None, body=None, timeout=30):
         return 200, {}, {"cert.pem": cert, "key.pem": leaf, "intermediate.pem": cert, "canonicalRegionName": "ap-hyderabad-1",
                          "compartmentId": "ocid1.compartment.oc1..c", "id": "ocid1.instance.oc1..me"}[part]
     return 200, {}, json.dumps({"token": "tok123"})
+
+
+# Round 2 review fixes (31 Dec 2026)
+# a. the network card with the public address is taken, not just the first one
+def two_cards(method, url, headers=None, body=None, timeout=30):
+    if "/vnicAttachments?" in url:
+        return 200, {}, json.dumps([{"vnicId": "v1"}, {"vnicId": "v2"}])
+    return 200, {}, json.dumps({"publicIp": "203.0.113.9"} if url.endswith("/v2") else {})
+o = {"http": two_cards, "signer": Sig(), "region": "ap-hyderabad-1"}
+assert L.public_ip(o, {"compartmentId": COMP, "id": "i"}) == "203.0.113.9"
+# b. our own server stopped: Sir told once, never a second server
+reset()
+http, calls = oracle(listing=(200, [{"shape": L.SHAPE, "displayName": "kalpa-brain", "lifecycleState": "STOPPED", "id": "x", "compartmentId": TEN}]))
+for t in range(3):
+    go(http, now=2_000_000 + t * 600)
+assert len([c for c in calls if "api.telegram.org" in c[1]]) == 1 and not [c for c in calls if c[0] == "POST" and c[1].endswith("/instances")]
+# c. this server missing from the list counts as a refusal: Sir told once at six, no try
+reset()
+NO_ME = True
+http, calls = oracle()
+for t in range(8):
+    go(http, now=3_000_000 + t * 600)
+assert len([c for c in calls if "api.telegram.org" in c[1]]) == 1 and not [c for c in calls if c[1].endswith("/instances")]
+NO_ME = False
+# d. no Telegram token: the hour cap alone does not end it, six hours does
+reset()
+open(os.environ["BRAIN_ENV"], "w").write("CEO_CHAT_ID=1\n")
+L.ssh_answers = lambda ip, connect=None: False
+run_a1 = [{"shape": L.SHAPE, "displayName": "kalpa-brain", "lifecycleState": "RUNNING", "id": "y", "compartmentId": TEN}]
+for t in range(35):
+    http, calls = oracle(listing=(200, run_a1))
+    go(http, now=4_000_000 + t * 600)
+assert not json.load(open(os.environ["A1_STATE"])).get("done")
+go(oracle(listing=(200, run_a1))[0], now=4_100_000)
+assert json.load(open(os.environ["A1_STATE"]))["done"]
 
 
 w = oci_sign.private_folder()

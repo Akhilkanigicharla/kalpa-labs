@@ -97,8 +97,11 @@ def public_ip(o, inst):
     st, _, att = api(o, "GET", f"/vnicAttachments?compartmentId={inst['compartmentId']}&instanceId={inst['id']}")
     if st != 200 or not att:
         return ""
-    st, _, vnic = api(o, "GET", f"/vnics/{att[0]['vnicId']}")
-    return vnic.get("publicIp", "") if st == 200 else ""
+    for a in att:  # the server may have more than one network card; take the one with a public address
+        st, _, vnic = api(o, "GET", f"/vnics/{a['vnicId']}")
+        if st == 200 and vnic.get("publicIp"):
+            return vnic["publicIp"]
+    return ""
 
 
 def ssh_answers(ip, connect=socket.create_connection):
@@ -121,8 +124,12 @@ def set_env(key, value):
     lines.append(f"{key}={value}\n")
     if os.path.islink(ENV):
         raise RuntimeError("brain.env is a link; not written")
+    old = os.stat(ENV) if os.path.exists(ENV) else None
     with open(os.open(ENV + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
         f.writelines(lines)
+    if old:  # keep the brain's own owner and mode: this job runs as root and the brain must still read its file
+        os.chown(ENV + ".new", old.st_uid, old.st_gid)
+        os.chmod(ENV + ".new", old.st_mode & 0o777)
     os.replace(ENV + ".new", ENV)
 
 
@@ -138,20 +145,30 @@ def telegram(text, http=oci_sign.http):
     return http("POST", f"https://api.telegram.org/bot{tok}/sendMessage", {"Content-Type": "application/json"}, body)[0] == 200
 
 
+def refused(st, no, http):
+    """Count refusals in a row (not allowed, not found, or this server missing from the list); tell Sir once at six."""
+    st["refused"] = st.get("refused", 0) + 1 if no else 0
+    if st["refused"] == 6:  # an hour of refusals
+        telegram("Sir, Oracle has refused the server creator for an hour (not allowed or not found). It keeps trying "
+                 "every 10 minutes; the permission or the Ubuntu image may need a look.", http=http)
+
+
 def finish(st, o, inst, run):
+    st["finish_runs"] = st.get("finish_runs", 0) + 1
     ip = public_ip(o, inst)
-    if not ip:
+    if not ip and st["finish_runs"] < 36:
         save(st)
         say("the server exists but has no public address yet; looking again next run")
         return 0
-    set_env("A1_HOST", ip)
-    ok = ssh_answers(ip)
-    st["finish_runs"] = st.get("finish_runs", 0) + 1
+    if ip:
+        set_env("A1_HOST", ip)
+    ok = bool(ip) and ssh_answers(ip)
     sent = st.get("told") or telegram("Sir, the free Oracle server kalpa-brain is ready: 2 cores, 12 GB, 50 GB disk. "
                     + ("It answers on SSH. " if ok else "It does not answer on SSH yet. ")
                     + "Next the brain installs its own model there. The permission you gave the launcher can now be removed.", http=o["http"])
     st.update(told=bool(sent), ssh=ok, at=int(time.time()))
-    st["done"] = bool(ok and sent) or st["finish_runs"] >= 6  # an hour of checks at most, then it stops for good
+    # an hour of checks once Sir is told; six hours at most if Telegram cannot reach him, then it stops for good
+    st["done"] = bool(ok and sent) or (st["finish_runs"] >= 6 and bool(sent)) or st["finish_runs"] >= 36
     save(st)
     say(f"server saved for the brain, ssh {'answers' if ok else 'not yet'}, Telegram {'sent' if sent else 'not sent'}"
         + ("; done, timer off" if st["done"] else "; checking again next run"))
@@ -182,6 +199,7 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
         if a1 is None:
             if code == 429:
                 st["pause_until"] = now + PAUSE_429
+            refused(st, code in (401, 403, 404) or (d or {}).get("code") == "ThisServerNotListed", http)
             save(st)
             say(f"no try: the server list answered HTTP {code} {(d or {}).get('code', '')}"
                 + (" (waiting for the permission)" if code in (401, 403, 404) else ""))
@@ -192,6 +210,9 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
                 return finish(st, o, ours[0], run)
             other = a1[0]
             if other.get("displayName") == "kalpa-brain":
+                if other.get("lifecycleState") in ("STOPPED", "FAILED") and not st.get("told_down"):
+                    st["told_down"] = telegram(f"Sir, the free server kalpa-brain is {other['lifecycleState'].lower()}. The "
+                                               "creator will not make another one; start it again in the Oracle console.", http=http)
                 save(st)
                 say(f"our server is {other.get('lifecycleState')}; waiting for it to run")
                 return 0
@@ -221,10 +242,7 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
         msg = str((d or {}).get("message", ""))[:160]
         if code == 429:
             st["pause_until"] = now + PAUSE_429
-        st["refused"] = st.get("refused", 0) + 1 if code in (401, 403, 404) else 0
-        if st["refused"] == 6:  # an hour of refusals: tell Sir once
-            telegram("Sir, Oracle has refused the server creator for an hour (not allowed or not found). It keeps trying "
-                     "every 10 minutes; the permission or the Ubuntu image may need a look.", http=http)
+        refused(st, code in (401, 403, 404), http)
         save(st)
         why = ("no room in Hyderabad yet" if "capacity" in msg.lower() else "too many requests, pausing 30 minutes" if code == 429
                else "not allowed or not found: the permission or the image" if code in (401, 403, 404) else "")

@@ -10171,7 +10171,7 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md"
   ],
-  "updated": "2026-12-31T00:56:30Z",
+  "updated": "2026-12-31T01:30:00Z",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-120b",
   "role": "sales-sdr",

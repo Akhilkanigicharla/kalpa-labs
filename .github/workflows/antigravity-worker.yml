@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode: { description: "look (changes nothing) | install | install-agy (also Google's program) | link | status | smoke | off", default: "status" }
-      host: { description: "Server IP (empty = variable AGY_HOST, else N8N_ORACLE_HOST)", default: "" }
+      host: { description: "Server IP (better empty: this form shows on the public run page; the variable AGY_HOST, else N8N_ORACLE_HOST, is used)", default: "" }
 permissions: { contents: read }
 concurrency: { group: antigravity-worker, cancel-in-progress: false }
 jobs:
@@ -24,12 +24,14 @@ jobs:
         run: |
           H=$(jq -r '.inputs.host // empty' "$GITHUB_EVENT_PATH"); H="${H:-$VAR_HOST}"
           [ -n "$H" ] || { echo "::error::no server address: fill in host, or set the variable AGY_HOST"; exit 1; }
-          echo "::add-mask::$H"; echo "HOST=$H" >> "$GITHUB_ENV"
+          echo "::add-mask::$H"
+          # checked before it is written: a value with a line break could set other variables for the later steps
+          [[ "$H" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
+          echo "HOST=$H" >> "$GITHUB_ENV"
       - run: python3 00-hq/crew/test_agy_jobs.py && python3 00-hq/crew/test_bridge.py && python3 00-hq/antigravity/test_agy_worker.py && python3 00-hq/antigravity/test_agy_bridge.py && bash -n 00-hq/antigravity/install.sh
       - name: Checks before anything is touched
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
         run: |
-          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
           [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server; refusing"; exit 1; }
           case "$MODE" in look|install|install-agy|link|status|smoke|off) ;; *) echo "::error::unknown mode"; exit 1;; esac
           [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }

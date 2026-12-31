@@ -10392,7 +10392,7 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-31T05:28:38Z",
+  "updated": "2026-12-31T05:53:37Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",
   "role": "mkt-seo",
@@ -10405,7 +10405,8 @@
   "tries": 2,
   "vigil_notes": "FIX:  \n- Remove all unverified claims (e.g., “single‑task efficiency”, “plain English works everywhere”, “no India‑only framing”, “helps you organise study”, “one job well ensures less learning”, “better than OneTab”).  \n- Replace them with verified facts from the product card (list the tools and their URLs).  \n- Add a line stating the target query (e.g., “Target query: Kalpa Labs small AI tools”).  \n- Ensure no hype, urgency, or unproven benefit statements remain.  \n- Keep the title, meta description, and H1 unchanged; delete any remaining unverified statements.",
   "draft_prev": "Title (under 60 characters): Kalpa Labs: Small AI Tools & Free Study Trackers\nMeta description (under 155 characters): Explore Kalpa Labs for small AI tools and apps that do one job well, including Tab Lifeboat and free exam study trackers for buyers anywhere in the world.\nH1: Small AI Tools and Apps That Do One Job Well\n\nKalpa Labs builds small AI tools and apps that do one job well. You can explore the full set of tools on the Kalpa Labs website at https://kalpalabs.dpdns.org/.\n\nEverything on the site is built for buyers anywhere in the world. The tools use plain English that works in any country, with no India-only framing.\n\n### What You Will Find on Kalpa Labs\n\nThe website brings together focused tools for different everyday tasks:\n\n* **Tab Lifeboat:** A tool for browser tab management, available at https://kalpalabs.dpdns.org/tab-lifeboat/.\n* **Free exam study trackers:** Accessible trackers to help you organize your exam preparation.\n* **Map Story and Chart Story:** Focused tools for turning data and locations into clear visuals.\n* **Agent Team Template, Ledger Peaks, and BotBhai:** Specialized apps and templates for specific workflows.\n\nEach tool is designed to handle a single task without unnecessary extras. Whether you need to manage browser tabs or track your study progress, you can go straight to the tool that fits your job.\n\n### How to Get Started\n\nVisit https://kalpalabs.dpdns.org/ to see the available tools. You can open Tab Lifeboat directly or use the free exam study trackers right away.\n\nFAQ:\n1. **Who can use Kalpa Labs tools?**\nKalpa Labs is built for buyers anywhere in the world. The website and tools use plain English that works in any country.\n\n2. **Are the exam study trackers free?**\nYes, the exam study trackers on Kalpa Labs are free to use. You can access them directly through the website.\n\n3. **Is Tab Lifeboat better than OneTab?**\nThere is no data comparing Tab Lifeboat to OneTab. You can check Tab Lifeboat at https://kalpalabs.dpdns.org/tab-lifeboat/ to see if it fits your needs.\n\nInternal link: https://kalpalabs.dpdns.org/",
-  "best_rank": 19
+  "best_rank": 19,
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-site-2026w53-outreach",

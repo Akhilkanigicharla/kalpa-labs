@@ -1540,14 +1540,23 @@
   "owner": "Oracle",
   "title": "Research desk: company figures and filings for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-31T00:00:00Z",
   "recurring": "desk-fundamentals",
-  "updated": "2026-12-30T23:51:33Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T00:21:46Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261231.md"
  },
  {
   "id": "R-b7-desk-news-20261231",
@@ -1561,7 +1570,21 @@
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-31T00:00:00Z",
-  "recurring": "desk-news"
+  "recurring": "desk-news",
+  "updated": "2026-12-31T00:23:42Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- INDUSINDBK: delete the internal monologue (\"No, wait...\", \"Let's look at...\"); keep only short Bull/Bear/Event lines.\n- SHRIRAMFIN: mark \"Next results date 2027-01-22\" as UNVERIFIED (not visible in the provided repo text).\n- GOLDBEES: replace \"No scheduled corporate events in the next 30 days\" with the sheet's \"News: none in the last 7 days\" or mark UNVERIFIED.\n- INDUSINDBK: state the bear point only as a sheet fact (4.6% below 1-year high) without extra commentary.\n- Do not present any fact as verified unless it appears in the provided repo files.",
+  "draft_prev": "**BAJAJFINSV**\n*   **Bull:** Profit growth of +23.2% and revenue growth of +17.2% show strong fundamental momentum.\n*   **Bear:** Price is 1819.7, below the falling 200-day average of 1824.34, indicating weak technical trend.\n*   **Event:** Next results date is 2027-02-04.\n\n**HINDALCO**\n*   **Bull:** Profit growth of +58.8% and revenue growth of +38.8% signal robust operational improvement.\n*   **Bear:** Price is 875.05, well below the falling 200-day average of 974.68, showing significant technical weakness.\n*   **Event:** Next results date is 2027-02-11.\n\n**INDUSINDBK**\n*   **Bull:** Price is 1020.0, above the rising 200-day average of 928.39, indicating strong technical momentum.\n*   **Bear:** Profit margin of 15.7% is lower than BAJAJFINSV’s 6.5%? No, wait. INDUSINDBK margin is 15.7%. BAJAJFINSV is 6.5%. HINDALCO is 6.0%. The bear point must come from the sheet. The sheet says \"from 1-year high -4.6%\". This is a small drawdown, not a strong bear. Let's look at P/E. P/E is 26.4. Is that high? Compared to HINDALCO 10.1, yes. But is it a bear point? The sheet doesn't explicitly call it a bear. Let's look at the news. Board meeting on 23-Jan-2027. That's an event. What is a bear point? The sheet says \"above its 200-day average, which is rising\". That's a bull. The only negative-ish number is \"from 1-year high -4.6%\". That's not really a bear. Wait, the instructions say \"one bull point and one bear point that follow from the sheet's figures\". If there is no clear bear figure, I must mark it UNVERIFIED or state no verified bear point. However, usually, a high P/E relative to others or a drawdown from high is used. Let's look at the previous lesson: \"Replace the 'Bull' points for SHRIRAMFIN and GOLDBEES with a statement that no verified bull point is available and mark it UNVERIFIED\". This implies if the data doesn't support a clear directional point, mark it UNVERIFIED. For INDUSINDBK, the technicals are clearly bullish. The fundamentals are strong (rev +63.1%). Is there a bear? The P/E is 26.4. Is that a bear? Not necessarily. The drawdown is small. I will state that no clear bear point is evident from the provided figures, or use the drawdown. Let's use the drawdown from 1-year high as the bear point, as it is the only negative metric.\n*   **Bear:** Price is 4.6% below its 1-year high, indicating some recent pullback.\n*   **Event:** Board meeting scheduled for 23-Jan-2027.\n\n**SHRIRAMFIN**\n*   **Bull:** UNVERIFIED – no positive metric in sheet.\n*   **Bear:** UNVERIFIED – no negative metric in sheet.\n*   **Event:** Next results date is 2027-01-22.\n\n**GOLDBEES**\n*   **Bull:** UNVERIFIED – no positive metric in sheet.\n*   **Bear:** Price is 101.05, below the falling 200-day average of 119.86, showing significant technical weakness.\n*   **Event:** No scheduled corporate events in the next 30 days.\n\nPaper research for Akhil's own use, not advice.",
+  "best_rank": 12
  },
  {
   "id": "R-b7-desk-technicals-20261231",

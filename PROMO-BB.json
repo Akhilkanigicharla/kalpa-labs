@@ -1,0 +1,11 @@
+{
+ "id": "PROMO-BB",
+ "title": "BotBhai promo pack: video, short, posts, pictures",
+ "next": [
+  "Script at 00-hq/marketing/promo/botbhai-tour.script.json, voice on shots/promo-voice after run 52940181387. Film the demo salon chat, inbox and dashboard, then cut"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:39:34+00:00",
+ "at": "2026-12-31T09:39:34+00:00"
+}

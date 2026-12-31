@@ -1,0 +1,154 @@
+"""python3 00-hq/a1-launcher/test_launcher.py: the server creator against a pretend Oracle, offline."""
+import io, json, os, sys, tempfile, contextlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+d = tempfile.mkdtemp()
+os.environ["A1_STATE"], os.environ["BRAIN_ENV"] = os.path.join(d, "state.json"), os.path.join(d, "brain.env")
+import launcher as L, oci_sign
+
+open(os.environ["BRAIN_ENV"], "w").write("TELEGRAM_BOT_TOKEN=t\nCEO_CHAT_ID=1\n")
+L.ssh_keys = lambda path=None: "ssh-ed25519 " + "A" * 68 + " kalpa"
+L.ssh_answers = lambda ip, connect=None: True
+TEN, COMP = "ocid1.tenancy.oc1..aaaa", "ocid1.compartment.oc1..bbbb"
+
+
+class Sig:
+    def headers(self, method, url, body=b""):
+        return {}
+
+
+def auth(work, http=None, run=None):
+    return Sig(), TEN, "ap-hyderabad-1", COMP
+
+
+def oracle(listing=(200, []), launch=(500, {"code": "InternalError", "message": "Out of host capacity."})):
+    calls = []
+
+    def http(method, url, headers=None, body=None, timeout=30):
+        calls.append((method, url, json.loads(body) if body else None))
+        if "api.telegram.org" in url:
+            return 200, {}, "{}"
+        if "/instances?" in url:
+            return listing[0], {}, json.dumps(listing[1])
+        if "/images?" in url:
+            return 200, {}, json.dumps([{"id": "ocid1.image.new"}])
+        if url.endswith("/instances"):
+            return launch[0], {}, json.dumps(launch[1])
+        if "/vnicAttachments?" in url:
+            return 200, {}, json.dumps([{"vnicId": "ocid1.vnic.x"}])
+        if "/vnics/" in url:
+            return 200, {}, json.dumps({"publicIp": "203.0.113.7"})
+        return 404, {}, "{}"
+    return http, calls
+
+
+ran = []
+run = lambda cmd, **k: ran.append(cmd) or type("R", (), {"returncode": 0})()
+
+
+def go(http, now=1_000_000):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        L.main(http=http, run=run, now=now, auth=auth)
+    return out.getvalue()
+
+
+def reset():
+    for p in (os.environ["A1_STATE"],):
+        if os.path.exists(p):
+            os.remove(p)
+    ran.clear()
+
+
+# 1. Hyderabad full: one launch with exactly the agreed settings, then wait for the next run
+http, calls = oracle()
+out = go(http)
+launch = [c for c in calls if c[0] == "POST" and c[1].endswith("/instances")]
+assert len(launch) == 1 and "no room in Hyderabad" in out, out
+b = launch[0][2]
+assert (b["shape"], b["shapeConfig"], b["availabilityDomain"], b["displayName"]) == (L.SHAPE, {"ocpus": 2, "memoryInGBs": 12}, L.AD, "kalpa-brain")
+assert b["sourceDetails"] == {"sourceType": "image", "imageId": "ocid1.image.new", "bootVolumeSizeInGBs": 50}
+assert b["createVnicDetails"]["assignPublicIp"] is True and b["compartmentId"] == TEN
+assert "ocid1.tenancy" not in out and "ocid1.…" in out or "ocid1" not in out
+# both compartments were listed before the try
+assert sum("/instances?compartmentId=" in c[1] for c in calls) == 2
+
+# 2. 429: pause 30 minutes, and no call at all inside the pause
+reset()
+http, calls = oracle(launch=(429, {"code": "TooManyRequests", "message": "Too many requests"}))
+assert "pausing 30 minutes" in go(http)
+http2, calls2 = oracle()
+assert "paused" in go(http2, now=1_000_000 + 600) and not calls2
+assert "no room" in go(http2, now=1_000_000 + 1801)
+
+# 3. permission not there yet: the list fails, no launch
+reset()
+http, calls = oracle(listing=(404, {"code": "NotAuthorizedOrNotFound"}))
+out = go(http)
+assert "waiting for the permission" in out and not [c for c in calls if c[0] == "POST"], out
+
+# 4. a list that cannot be read: no launch
+reset()
+http, calls = oracle(listing=(500, {"code": "InternalError"}))
+assert "no try" in go(http) and not [c for c in calls if c[0] == "POST"]
+
+# 5. created: Oracle accepts; the next run finds it provisioning and never asks for a second one
+reset()
+http, calls = oracle(launch=(200, {"lifecycleState": "PROVISIONING"}))
+assert "created" in go(http)
+a1 = [{"shape": L.SHAPE, "lifecycleState": "PROVISIONING", "id": "ocid1.instance.a", "compartmentId": TEN}]
+http, calls = oracle(listing=(200, a1))
+assert "never a second" in go(http, now=1_000_700) and not [c for c in calls if c[0] == "POST"]
+
+# 6. already there and running: address saved for the brain, Telegram once, timer off, nothing more ever
+a1[0]["lifecycleState"] = "RUNNING"
+http, calls = oracle(listing=(200, a1))
+out = go(http, now=1_001_300)
+assert "done" in out and "203.0.113.7" not in out
+assert "A1_HOST=203.0.113.7" in open(os.environ["BRAIN_ENV"]).read()
+tg = [c for c in calls if "api.telegram.org" in c[1]]
+assert len(tg) == 1 and "203.0.113.7" not in tg[0][2]["text"]
+assert ["systemctl", "disable", "--now", "kalpa-a1.timer"] in ran
+assert oct(os.stat(os.environ["BRAIN_ENV"]).st_mode)[-3:] == "600"
+http, calls = oracle()
+assert "already done" in go(http, now=1_002_000) and not calls
+
+# 7. a terminated A1 does not block a new one
+reset()
+http, calls = oracle(listing=(200, [{"shape": L.SHAPE, "lifecycleState": "TERMINATED", "id": "x", "compartmentId": TEN}]))
+go(http)
+assert [c for c in calls if c[0] == "POST" and c[1].endswith("/instances")]
+
+# 8. a signer's request signature: the body headers are signed for a POST
+os.environ.setdefault("OPENSSL_CONF", "/dev/null")
+k = os.path.join(d, "k.pem")
+open(k, "wb").write(oci_sign.openssl(["genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048"]))
+h = oci_sign.Signer("ST$tok", k).headers("POST", "https://iaas.ap-hyderabad-1.oraclecloud.com/20160918/instances", b"{}")
+assert 'headers="date (request-target) host content-length content-type x-content-sha256"' in h["authorization"]
+assert h["content-length"] == "2" and 'keyId="ST$tok"' in h["authorization"]
+# 9. sign-in as the server: a pretend metadata service with a made-up certificate; the token request is signed with it
+cert = oci_sign.openssl(["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", os.path.join(d, "leaf.key"), "-days", "1",
+                         "-subj", "/CN=x/OU=opc-instance:ocid1.instance.oc1..i/OU=opc-tenant:ocid1.tenancy.oc1..t"]).decode()
+leaf = open(os.path.join(d, "leaf.key")).read()
+seen = []
+
+
+def meta(method, url, headers=None, body=None, timeout=30):
+    seen.append((method, url, headers, body))
+    if "169.254.169.254" in url:
+        assert headers == {"Authorization": "Bearer Oracle"}
+        part = url.rsplit("/", 1)[1]
+        return 200, {}, {"cert.pem": cert, "key.pem": leaf, "intermediate.pem": cert, "canonicalRegionName": "ap-hyderabad-1",
+                         "compartmentId": "ocid1.compartment.oc1..c"}[part]
+    return 200, {}, json.dumps({"token": "tok123"})
+
+
+w = oci_sign.private_folder()
+sig, ten, reg, comp = oci_sign.instance_principal(w, http=meta)
+fed = seen[-1]
+assert fed[1] == "https://auth.ap-hyderabad-1.oraclecloud.com/v1/x509" and ten == "ocid1.tenancy.oc1..t" and reg == "ap-hyderabad-1"
+assert 'keyId="ocid1.tenancy.oc1..t/fed-x509/' in fed[2]["authorization"] and sig.key_id == "ST$tok123"
+p = json.loads(fed[3])
+assert set(p) == {"certificate", "publicKey", "intermediateCertificates"} and "BEGIN" not in p["certificate"]
+assert not os.path.exists(os.path.join(w, "leaf.pem"))  # the server's own key is not kept
+assert oct(os.stat(os.path.join(w, "session.pem")).st_mode)[-3:] == "600"
+print("a1 launcher: all checks passed")

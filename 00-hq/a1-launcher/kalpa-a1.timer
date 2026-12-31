@@ -1,0 +1,11 @@
+[Unit]
+Description=Kalpa: one try every 10 minutes to create the free A1 server (switches itself off once it exists)
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+RandomizedDelaySec=30
+Persistent=false
+
+[Install]
+WantedBy=timers.target

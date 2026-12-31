@@ -108,7 +108,7 @@ function bindTransport() {
   on($("ms-add-scene"), "click", addScene);
   on($("ms-list-open"), "click", () => app.store && openList());
   on($("ms-tier"), "click", openPro);
-  on($("ms-pro-open2"), "click", openPro);
+  for (const id of ["ms-pro-open2", "ms-pro-open3"]) on($(id), "click", openPro);
   on($("ms-retry"), "click", boot);
   on($("ms-play"), "click", () => play(!app.playing));
   on($("ms-loop"), "click", () => { app.loop = !app.loop; $("ms-loop").setAttribute("aria-pressed", String(app.loop)); });

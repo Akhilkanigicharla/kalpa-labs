@@ -59,12 +59,12 @@ async function run() {
   } catch (e) {
     if (e && e.name === "AbortError") { xs("pick"); toast("Export cancelled."); }
     else { const m = String((e && e.message) || ""); text($("x-fail-h"), m === "sound" ? e.say || "The music did not load. Check your connection and try again, or pick “No music”; your trip is safe." : /memory|allocation|quota/i.test(m) ? "Your device ran out of memory making this video." : /fetch|network|HTTP|load/i.test(m) ? "The map pictures stopped loading. Check your connection and try again; your trip is safe." : "The video could not be made on this device."); show($("x-lower"), plan.quality !== "720p"); xs("fail"); }
-  } finally { if (scene) scene.dispose(); if (lock) lock.release().catch(() => {}); app.exporting = null; app.locked = false; removeEventListener("beforeunload", guard); }
+  } finally { if (scene) scene.dispose(); if (lock) lock.release().catch(() => { /* the screen lock may already be gone */ }); app.exporting = null; app.locked = false; removeEventListener("beforeunload", guard); }
 }
 function finish(blob, plan, total) {
   if (app.dlUrl) URL.revokeObjectURL(app.dlUrl); app.dlUrl = URL.createObjectURL(blob);
   const n = fileName(name(), plan), a = $("x-dl"); a.href = app.dlUrl; a.download = n; text($("x-done-meta"), `${n} · ${sizeLabel(blob.size)} · ${plan.W} × ${plan.H} · ${clock(total)}`);
-  const file = typeof File === "function" ? new File([blob], n, { type: blob.type }) : null, can = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); show($("x-share"), can); $("x-share").onclick = () => navigator.share({ files: [file], title: name() }).catch(() => {});
+  const file = typeof File === "function" ? new File([blob], n, { type: blob.type }) : null, can = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); show($("x-share"), can); $("x-share").onclick = () => navigator.share({ files: [file], title: name() }).catch(() => { /* closing the share sheet is not a fault */ });
   show($("x-free-note"), !app.pro.pro); xs("done"); a.focus();
 }
 export function bindExport() {

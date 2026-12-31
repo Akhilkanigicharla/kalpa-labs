@@ -4,6 +4,7 @@ import { ASPECTS } from "../model.js";
 import { flagNow, country } from "../flags.js";
 import { $, clock, on, show, text, toast } from "../../ui/dom.js";
 import { app, trip } from "./ctx.js";
+import { drawMini } from "./mini.js";
 import { fillSound, soundTime, startSound, stopSound } from "./sound-ui.js";
 
 let raf = 0, last = 0, waiting = 0;
@@ -22,7 +23,7 @@ export function stage() {
   const t = trip(), ok = t.stops.length > 1 && app.legs.length === t.stops.length - 1 && app.legs.some(Boolean);
   $("ms-stage").dataset.aspect = t.aspect; show($("t-empty"), !ok);
   for (const id of ["ms-play", "ms-scrub", "ms-export-open"]) $(id).disabled = !ok;
-  if (!ok) { app.plan = null; play(false); text($("ms-time"), "0:00 / 0:00"); return; }
+  if (!ok) { app.plan = null; drawMini(); play(false); text($("ms-time"), "0:00 / 0:00"); return; }
   const { W, H } = frame(t.aspect, previewWidth()); app.scene.size(W, H); app.scene.set(t, app.legs); app.plan = app.scene.plan;
   app.t = Math.min(app.t, app.plan.total); $("ms-scrub").max = app.plan.total.toFixed(2); draw(); fillSound();
 }
@@ -30,7 +31,7 @@ export function draw() {
   if (!app.plan || waiting) return;
   waiting = requestAnimationFrame(() => {
     waiting = 0; if (!app.plan) return;
-    const st = app.scene.draw(app.t, { mark: app.pro.pro ? "" : "Made with Kalpa Map Story", sharp: 1.6 });
+    const st = app.scene.draw(app.t, { mark: app.pro.pro ? "" : "Made with Kalpa Map Story", sharp: 1.6 }); drawMini();
     $("ms-stage").setAttribute("aria-busy", "false"); show($("t-loading"), st.missing > 2 && !app.playing);
     const s = $("ms-scrub"); if (document.activeElement !== s || app.playing) s.value = app.t; s.setAttribute("aria-valuetext", clock(app.t));
     text($("ms-time"), `${clock(app.t)} / ${clock(app.plan.total)}`);

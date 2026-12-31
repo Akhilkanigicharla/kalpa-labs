@@ -92,7 +92,7 @@ export class Globe {
       const px = (img.width || 512), h = 0.5 / px;
       const m = new T.Mesh(t.g, new T.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: tileVert, fragmentShader: tileFrag, uniforms: { ...this.u, map: { value: tex }, uO: { value: new T.Vector3(...t.c) }, uUv: { value: new T.Vector4(h, h, 1 - 2 * h, 1 - 2 * h) } } }));
       m.position.set(...t.c); m.renderOrder = t.z; m.frustumCulled = false; t.mesh = m; t.tex = tex; t.state = "ready"; this.onLoad();
-    }, () => { t.state = "new"; t.fails = (t.fails || 0) + 1; if (t.fails > 3) t.state = "none"; });
+    }).catch(() => { t.state = "new"; t.fails = (t.fails || 0) + 1; if (t.fails > 3) t.state = "none"; });
     return t.job;
   }
   // Shows what is loaded for this shot (coarse under fine, so there are no holes) and asks for the rest. Resolves when all is in.

@@ -28,7 +28,7 @@ export function peekSeconds(b) {
       if ((tag === "Xing" || tag === "Info") && b[x + 7] & 1) return v.getUint32(x + 8) * (v1 ? 1152 : 576) / rate;
       return (b.length - i) * 8 / (kb * 1000);
     }
-  } catch { /* a cut-off header: let the browser try */ }
+  } catch { /* header cut short: let the browser try */ }
   return null;
 }
 export const minutes = (s) => (s < 90 ? `${Math.round(s)} seconds` : `${Math.round(s / 60)} minutes`);

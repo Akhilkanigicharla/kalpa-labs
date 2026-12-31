@@ -33,7 +33,7 @@ export function stopSound() { turn++; if (node) { try { node.stop(); } catch { /
 // Called straight from a tap: phones only allow sound that a tap started. The picture runs on; the sound joins where it is.
 export async function startSound() {
   stopSound(); const my = turn, AC = window.AudioContext || window.webkitAudioContext; if (!AC || !app.plan) return;
-  if (!ac) ac = new AC(); if (ac.state !== "running") ac.resume().catch(() => {});
+  if (!ac) ac = new AC(); if (ac.state !== "running") ac.resume().catch(() => { /* the browser wants a tap first: the film still plays, silent */ });
   let pcm = null; try { pcm = await soundFor(app.plan); failed = ""; } catch (e) { const m = e instanceof AudioProblem ? e.message : "The music did not load. Check your connection; the picture still plays."; if (m !== failed) toast(m); failed = m; return; }
   if (my !== turn || !pcm || !app.playing || app.t >= app.plan.total) return;
   const buf = ac.createBuffer(2, pcm[0].length, RATE); buf.copyToChannel(pcm[0], 0); buf.copyToChannel(pcm[1], 1);

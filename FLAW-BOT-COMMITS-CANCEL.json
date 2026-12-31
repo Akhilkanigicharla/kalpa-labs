@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-BOT-COMMITS-CANCEL",
+ "title": "Main's test is cancelled by data commits: let it finish",
+ "next": [
+  "On 30 Dec main got 425 commits (337 from the agents job, 50 from the money scout); each one cancels the running Kalpa quality and standard-gate run, so 130 of 161 runs on main since 24 Dec were cancelled. Give this cause to the session that is making main green: either a paths-ignore for the data folders the bots write (00-hq/tasks, 00-hq/knowledge, 00-hq/money-scout, 00-hq/agents/org and usage files) on both workflows, or bots batch into one commit an hour. Test: after the change, a data-only commit starts neither workflow and a code commit's run reaches a verdict; a weekly count fails when more than 20 percent of main's quality runs were cancelled."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T14:10:06+00:00",
+ "at": "2026-12-31T14:10:06+00:00"
+}

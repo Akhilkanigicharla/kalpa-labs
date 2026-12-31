@@ -1,10 +1,10 @@
 /* The pay sheet itself (00-hq/site/netlify/functions/_apps/sheet.mjs): a white card at the bottom on phones, in the middle on wider screens. */
-@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/kui/IBMPlexSans-latin.woff2) format("woff2");font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";src:url(/kui/IBMPlexSans-rupee.woff2) format("woff2");font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+20B9}
 :root{--fg:#1e2a1f;--muted:#5a6152;--rule:#e5e5e1;--soft:#f1f1ee;--go:#2f6a3a;--ok:#2c7a43;--bad:#b13a2d;--ring:#c38e12;color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;background:transparent}
-body{margin:0;display:flex;align-items:flex-end;justify-content:center;font:400 16px/1.5 "Anek Latin","Anek Telugu",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
+body{margin:0;display:flex;align-items:flex-end;justify-content:center;font:400 16px/1.5 "IBM Plex Sans",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
 .sheet{width:100%;max-width:440px;max-height:100%;overflow:auto;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px -20px rgba(12,20,30,.5);animation:up .24s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:560px){body{align-items:center}.sheet{border-radius:20px;padding:20px 24px}}
 @keyframes up{from{transform:translateY(24px)}}

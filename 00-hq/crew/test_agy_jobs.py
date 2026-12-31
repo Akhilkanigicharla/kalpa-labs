@@ -36,14 +36,27 @@ def job(i="J1", waits="builder", **kw):
 
 class Room(unittest.TestCase):
     def test_reads_googles_answer_and_ignores_the_other_companies_models(self):
-        self.assertEqual(J.room(USAGE), (True, {"weekly": 0.44, "5h": 1.0}, None))
+        self.assertEqual(J.room(USAGE, now=NOW + dt.timedelta(days=2)), (True, {"weekly": 0.44, "5h": 1.0}, None))
 
     def test_akhils_share_is_left_and_the_later_reset_counts(self):
         ok, left, until = J.room(usage(0, remaining_fraction=0.25))
         self.assertEqual((ok, until.isoformat()), (False, "2027-01-04T07:58:22+00:00"))
-        self.assertTrue(J.room(usage(0, remaining_fraction=0.26))[0])
-        ok, _, until = J.room(usage(1, remaining_fraction=0.1))
+        self.assertTrue(J.room(usage(0, remaining_fraction=0.26), now=NOW + dt.timedelta(days=3))[0])
+        ok, _, until = J.room(usage(1, remaining_fraction=0.1), now=NOW + dt.timedelta(days=3))
         self.assertEqual((ok, until.hour), (False, 16))
+
+    def test_the_week_is_spread_so_it_is_not_gone_in_two_days(self):
+        reset = NOW + dt.timedelta(days=7)
+        def at(left, days):
+            return J.room(usage(0, remaining_fraction=left, reset_time=reset.isoformat()), now=NOW + dt.timedelta(days=days))
+        self.assertTrue(at(1, 0)[0])
+        self.assertTrue(at(0.90, 0)[0])                      # inside the first day's seventh
+        ok, _, until = at(0.70, 0)                           # 40% of our part gone on day one: wait
+        self.assertFalse(ok)
+        self.assertAlmostEqual((until - NOW).total_seconds() / 86400, 1.8, places=3)
+        self.assertTrue(at(0.70, 1.81)[0])
+        self.assertTrue(at(0.30, 6)[0])                      # the last day may use what is left of our part
+        self.assertFalse(at(0.25, 6.9)[0])
 
     def test_a_form_we_do_not_know_is_no_permission(self):
         for bad in ({}, [], None, {"command": {"data": {"groups": []}}}, usage(0, window="monthly"), usage(0, remaining_fraction=None)):

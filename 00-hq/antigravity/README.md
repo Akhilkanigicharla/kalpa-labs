@@ -23,6 +23,7 @@ the usual reviewer, checks and yes stand in front of `main`.
 
 | What is seen | What happens |
 |---|---|
+| The week's share goes faster than one seventh a day | Door shut until the even pace has caught up |
 | Less than 25% of the week or 10% of the 5 hours is left (kept for Akhil's own use) | Door shut until Google's reset time; no job is started |
 | The limit runs out in the middle of a job | The job is not blamed; door shut |
 | Signed out | Door shut; one private note a day, 8:30 AM to 8:30 PM |
@@ -49,7 +50,8 @@ The job is the one of `open_work.py` plus: `waits: "antigravity"` · `given` (wh
   brings one back, Google's sign-in keys included.
 - It has no GitHub token, model key or server password. Root holds the token and does the push.
 - Its sign-in stays inside Google's program. Our code never reads, copies or prints it, and no other tool uses it.
-- No bought credits (`useG1Credits: false` in every run), no web, no other tools, 30 minutes and 8 jobs a day at most, one at a time.
+- No bought credits (`useG1Credits: false` in every run), no web, no other tools, 30 minutes a job, one at a time.
+  Eight jobs a day is our own ceiling, not Google's number: how many really run is set by what `agy usage` says is left.
 - Not in its reach: payments, prices, legal text, workflows, the checks themselves, the site, the gold bot.
 
 ## What Google's pages say (read 31 Dec 2026)
@@ -61,6 +63,7 @@ The job is the one of `open_work.py` plus: `waits: "antigravity"` · `given` (wh
 | So here | It does whole jobs with its own tools, through its own program, on Akhil's one account | |
 | Our text | "We use Interactions to evaluate, develop, and improve Google and Alphabet research"; Akhil can turn it off with **Enable Telemetry** | /terms section 5, /docs/cli/settings |
 | May its answers train our model? | **No.** Not allowed: using "AI-generated content from our services to develop machine learning models or related AI technology" | policies.google.com/terms |
+| How much Pro gives | No number is printed. "Every 5 hours (up to a higher weekly limit)"; "Limits correlate with the amount of work the agent performs per prompt". A trial gets a "Lower trial entitlement" | /docs/plans, /pricing |
 | At the limit | With overages off, "requests wait until baseline quota refreshes" | /docs/plans |
 | Business use on a personal account | Not forbidden on any page we read, and not promised either. Company accounts have their own plans | /docs/plans |
 
@@ -78,7 +81,7 @@ The job is the one of `open_work.py` plus: `waits: "antigravity"` · `given` (wh
 | **Gemini CLI** | Stopped for personal plans on 18 June 2026; Antigravity replaced it | | None | Nothing |
 
 Sources: support.google.com/googleone/answer/14534406, research.google.com/colaboratory (terms and FAQ), github.com/googlecolab/google-colab-cli.
-What a plan gives depends on its name: AI Plus or a trial gives less, so `SIGN-IN.md` starts with reading it.
+Akhil's plan is Google AI Pro (5 TB), since 25 December 2026 (his picture, 31 December). Whether it is a trial isn't shown there.
 
 ## Where it runs
 

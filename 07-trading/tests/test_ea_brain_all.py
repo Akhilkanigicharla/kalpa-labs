@@ -70,7 +70,7 @@ def test_every_entry_path_asks_the_brain():
     assert act.count("m_trade.Buy(") == 3 and act.count("BrainAllPass(") == 3              # Donchian, news and EMA9 send inline; EMA9 is never on
     body = MIX[MIX.index("bool BrainAllPass(int i, int side, double dist)"):MIX.index("void SendMarket(")]
     assert 'ML brain inputs not ready: skipped"); return false;' in body                    # no inputs = no trade
-    assert "bool ok = (p >= cut);" in body and "return ok || !block;" in body
+    assert "bool ok = (p >= cut);" in body and "return ok || !block || CMinTrades::Take(m_s[i].name, \"ML brain\");" in body   # A596: the minimum may pass a brain skip, never a guard
 
 
 def test_brain_covers_every_v15_setup_outside_the_tree_gate():

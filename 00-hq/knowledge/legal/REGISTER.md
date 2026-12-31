@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b3-tracker-2026w52-pack-r3 · Legal check of M-b3-tracker-2026w52-pack-r3 (marketing): Marketing pack for legal review: 
+_2026-12-31T08:52:31Z · `00-hq/knowledge/L-M-b3-tracker-2026w52-pack-r3.md`_
+- 1. P0 · L8 · "Reply STOP and we won't write again." · Rule: TRAI prohibits unsolicited SMS and calls without explicit opt-in proof · Fix: Add explicit opt-in confirmation or restrict outreach to Telegram channel broadcast
+- 2. P0 · L12 · "policy pages 1.0, merged 19 Dec 2026" · Rule: Terms, Refund, and Shipping pages are drafts, not live per COMPANY FACTS · Fix: Change to "policy pages drafted; not live yet"
+- Lawyer read: NEEDS LAWYER - direct outreach messaging draft requires verified opt-in consent proof under TRAI regulations.
+
 ### L-OW-first-legal-compliance · Legal check of OW-first-legal-compliance (b8): Compliance officer (Legal and compliance): 
 _2026-12-31T08:22:40Z · `00-hq/knowledge/L-OW-first-legal-compliance.md`_
 - 1. P0 · L12 · "exact words" · Rule: Every post for the skills must say the paid-Claude-plan requirement. · Fix: Add "Requires a paid Claude plan with code execution turned on."
@@ -158,8 +164,3 @@ _2026-12-26T02:22:40Z · `00-hq/knowledge/L-W-first-reply-set.md`_
 - 2. P0 · L26 · "We do not have a detailed data safety policy in our current files" · Rule: Privacy policy must state data, purpose, retention, delete route, contact · Fix: Replace with a link to a live privacy policy or state "Privacy policy coming soon; data is not sold."
 - 3. P1 · L4 · "full refund for select tools like Photo Studio and the agent template" · Rule: Refund conditions and timeline must be clear; no "discretion" · Fix: List all refundable items explicitly or link to the refund policy page when live.
 - 4. P1 · L7 · "direct checkout opens soon" · Rule: "Opens soon" must be true and dated · Fix: Add a specific date or remove the phrase if no date is set.
-
-### R-legal-sebi-data-20261226 · SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)
-_2026-12-26T01:55:41Z · `00-hq/knowledge/R-legal-sebi-data-20261226.md`_
-- 1. P1 · L26 · MISSING: contact or grievance officer in privacy section · Rule: Privacy notice must include a contact or grievance officer · Fix: Add a contact method (e.g., "[email] UNVERIFIED") to the privacy section.
-- Lawyer read: NEEDS LAWYER - Bhasha Kids requires verification of parental consent mechanisms and COPPA/FTC compliance before launch.

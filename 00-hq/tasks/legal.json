@@ -3014,20 +3014,22 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "source_task": "M-b3-tracker-2026w52-pack-r3",
   "pack": true,
-  "updated": "2026-12-31T08:21:51Z",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 7: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
-  ],
+  "updated": "2026-12-31T08:52:31Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
   "tries": 2,
-  "vigil_notes": "FIX:\n- line 7: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
-  "draft_prev": "Scope: 00-hq/knowledge/marketing/packs/M-b3-tracker-2026w52-r3.md · Marketing pack review for Telegram exam study tracker\n\nFindings (max 10, P0 first):\n1. P0 · L12 · \"policy pages 1.0, merged 19 Dec 2026\" · Rule: Terms/Refund/Shipping pages are drafts, not live per COMPANY FACTS · Fix: Change to \"policy pages drafted; not live yet\"\n2. P0 · L8 · \"Reply STOP and we won't write again\" · Rule: TRAI prohibits unsolicited SMS/calls; no opt-in proof shown · Fix: Add explicit opt-in confirmation or restrict outreach to Telegram channel broadcast\n3. P1 · L13 · \"Free exam study tracker\" · Rule: COMPANY FACTS confirms exam study tracker is free today · Fix: Match (verified)\n4. P2 · L1 · Seller identity and grievance officer details included in SITE-WIDE block · Rule: Seller identity and support required · Fix: Match (verified)\n\nFacts check: \"Free exam study tracker\" matches COMPANY FACTS (free today); no prices or paid items on sale; policy page merge status corrected.\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - outreach messaging requires verified opt-in consent to ensure compliance with TRAI regulations.",
-  "best_rank": -1
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-b3-tracker-2026w52-pack-r3.md"
  },
  {
   "id": "L-OW-first-legal-compliance",
@@ -3077,7 +3079,17 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-31T00:00:00Z",
-  "source_task": "OW-first-mkt-social-reddit"
+  "source_task": "OW-first-mkt-social-reddit",
+  "updated": "2026-12-31T08:53:28Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
+  "draft_prev": "Scope: 00-hq/knowledge/OW-first-mkt-social-reddit.md · Internal marketing research list of Reddit communities for showing map videos.\n\nFindings (max 10, P0 first):\nNone.\n\nFacts check: match (internal channel research file; contains no prices, plans, or refund terms).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+  "best_rank": -1
  },
  {
   "id": "L-OW-first-mkt-email",

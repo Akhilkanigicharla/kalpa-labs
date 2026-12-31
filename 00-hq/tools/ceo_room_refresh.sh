@@ -8,7 +8,12 @@
 set -euo pipefail
 OUT="$1"; mkdir -p "$OUT"
 R=repos/Akhilkanigicharla/kalpa-labs
-gh api "$R/actions/workflows?per_page=100" > "$OUT/wf.json"
+# GitHub gives at most 100 a page and we passed 100 workflows: ask page by page until one comes back short (25 Dec 2026)
+for p in 1 2 3 4 5; do
+  gh api "$R/actions/workflows?per_page=100&page=$p" > "$OUT/wf.$p.json"
+  [ "$(jq '.workflows | length' "$OUT/wf.$p.json")" -eq 100 ] || break
+done
+jq -s '{total_count: .[0].total_count, workflows: (map(.workflows) | add)}' "$OUT"/wf.?.json > "$OUT/wf.json" && rm -f "$OUT"/wf.?.json
 gh api "$R/actions/runs?per_page=30" > "$OUT/runs.json"
 python3 - "$OUT" <<'PY'
 import json, subprocess, sys

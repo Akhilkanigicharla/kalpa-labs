@@ -1,12 +1,12 @@
 {
- "at": "2026-12-31T04:32:24Z",
+ "at": "2026-12-31T04:58:09Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 4.0,
-   "n": 43,
+   "n": 44,
    "rejected": 14
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-31T04:32:24Z",
+ "updated": "2026-12-31T04:58:09Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 43,
-   "good": 29,
+   "tasks": 44,
+   "good": 30,
    "stars": 4.0,
-   "score": 3.84,
-   "rank_score": 0.5252,
+   "score": 3.86,
+   "rank_score": 0.5344,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -891,7 +891,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.54,
+   "score": 3.55,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -1215,7 +1215,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.41,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.41,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1599,7 +1599,7 @@
    "tasks": 6,
    "good": 3,
    "stars": 3.5,
-   "score": 3.45,
+   "score": 3.46,
    "rank_score": 0.1876,
    "provisional": true,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.2,
+   "score": 3.21,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2257,7 +2257,7 @@
  },
  "company_mean": 0.627,
  "dept_mean": {
-  "exec": 0.653,
+  "exec": 0.658,
   "product": 0.398,
   "rnd": 0.517,
   "eng": 0.425,

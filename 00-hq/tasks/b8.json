@@ -1676,8 +1676,19 @@
   "owner": "Kalpa",
   "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-31T02:47:20+00:00"
+  "status": "review",
+  "created": "2026-12-31T02:47:20+00:00",
+  "updated": "2026-12-31T23:53:31Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-qa-e2e.md"
  },
  {
   "id": "R-b8-outreach-20270101",
@@ -1686,13 +1697,24 @@
   "owner": "Doot",
   "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
   "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "08-microapps/README.md"
   ],
   "created": "2027-01-01T00:00:00Z",
   "recurring": "outreach",
-  "playbook": "sales-offer-lead-gen-strategist"
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-31T23:56:19Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b8-outreach-20270101.md"
  }
 ]

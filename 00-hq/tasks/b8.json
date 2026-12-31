@@ -1396,7 +1396,7 @@
   "owner": "Kalpa",
   "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
   "details": "From the open-work list (the brain handed it out). Steps: One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.; read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md; proof: a build or drop line with its reason; checked by: product-gate; target: money; product: Chart Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Needs concrete, file‑based cost details for free tiers and verification of limits rather than speculative figures.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:06+00:00",
   "updated": "2026-12-31T00:51:40Z",
   "kind": "reasoning",
@@ -1410,7 +1410,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-product-pm-api.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-31T00:59:14Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft does not include concrete cost and limit details from the referenced README and Cloudflare files, so it must be updated with verified data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-qa-e2e",

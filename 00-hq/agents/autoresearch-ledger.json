@@ -4376,7 +4376,7 @@
   {
    "id": "AR047",
    "agent": "Guard",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Strictly verify every claim against the provided source files before writing; never invent missing items, headers, or tests, and accurately handle truncated source text without hallucinating."
@@ -4472,7 +4472,12 @@
      true
     ]
    },
-   "started": "2026-12-28T09:55:02Z"
+   "started": "2026-12-28T09:55:02Z",
+   "decided": "2026-12-31T00:59:17Z",
+   "result": {
+    "rate": 0.0,
+    "n": 5
+   }
   },
   {
    "id": "AR048",
@@ -8226,6 +8231,15 @@
     "Vani": 1.5513,
     "Mitavyayi": 0.9025
    }
+  },
+  {
+   "at": "2026-12-31T00:59:17Z",
+   "event": "reverted",
+   "id": "AR047",
+   "agent": "Guard",
+   "rate": 0.0,
+   "n": 5,
+   "baseline": 0.3
   }
  ],
  "floor_since": {}

@@ -1,7 +1,9 @@
 {
  "calls": {
   "GEMINI_API_KEY|gemini-3.5-flash-lite": 3,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 12
+  "GROQ_API_KEY|openai/gpt-oss-120b": 12,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 2,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1
  },
  "date": "2026-12-31",
  "google_date": "2026-12-30",
@@ -17,6 +19,11 @@
    11209,
    2915,
    256
+  ],
+  "GROQ_API_KEY|openai/gpt-oss-20b": [
+   1921,
+   968,
+   0
   ]
  }
 }

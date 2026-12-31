@@ -38,7 +38,7 @@ jobs:
         if: env.GO
         timeout-minutes: 140
         run: |
-          mkdir -p "$RUNNER_TEMP/out"; cd 00-hq/marketing/promo/auditions
+          mkdir -p "$RUNNER_TEMP/out"; git fetch -q --depth 1 origin "shots/voice-${{ matrix.who }}" && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/out" || true; cd 00-hq/marketing/promo/auditions
           if [[ "${{ matrix.who }}" == caramel* ]]; then python space.py "$RUNNER_TEMP/out"; else timeout 7800 python local.py ${{ matrix.who }} "$RUNNER_TEMP/out" || echo "stopped early"; fi
       - name: Keep the takes on their own branch
         if: always() && env.GO

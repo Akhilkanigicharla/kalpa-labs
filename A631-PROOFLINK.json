@@ -1,0 +1,11 @@
+{
+ "id": "A631-PROOFLINK",
+ "title": "Office page: quest b4f proof link answers with a redirect",
+ "next": [
+  "In 00-hq/office/brain.js follow one redirect when it stays on the same host, add a test; it reaches the page with the next office deploy (each deploy sends Akhil a new door address, so join it with other changes)"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T11:54:00+00:00",
+ "at": "2026-12-31T11:54:00+00:00"
+}

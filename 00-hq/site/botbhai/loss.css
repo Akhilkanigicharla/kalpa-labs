@@ -12,8 +12,8 @@
 .loss-out[hidden]{display:none}
 .loss-big{margin:0;font:400 var(--t-4xl,36px)/1.1 var(--f-display);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
 .loss-big span{font:600 var(--t-base,16px) var(--f-body);color:var(--muted)}
-.loss .btn{width:100%;white-space:normal;text-align:center;padding-block:10px}
-.loss-beside{margin:0 0 16px;padding:16px;border:1px solid var(--rule);border-left:4px solid var(--l1);border-radius:var(--r-m);background:var(--panel);font-size:var(--t-base,16px);line-height:1.5;max-width:64ch}
+.loss .btn{width:100%;white-space:normal;text-align:center;padding-block:8px}
+.loss-beside{margin:0 0 16px;padding:16px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--panel);font-size:var(--t-base,16px);line-height:1.5;max-width:64ch}
 .loss-beside a{color:var(--accent);font-weight:600;display:inline-block;min-height:44px;line-height:44px}
 .loss-beside b{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.loss input{transition:none}}

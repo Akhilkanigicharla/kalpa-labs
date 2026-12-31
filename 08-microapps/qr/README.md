@@ -9,8 +9,9 @@ Why: dynamic-QR sites whose codes die after a free trial are the #1 complaint in
 | `index.html`, `styles.css`, `src/app.js` | The page (Kalpa design system, `tokens.css`) |
 | `src/payload.js` | Form → QR text (URL, UPI deep link, Wi-Fi, text, tel) with validation |
 | `src/render.js` | Text → QR matrix (UTF-8) → SVG; PNG drawn on a canvas in `app.js` |
+| `src/style.js`, `src/design-ui.js` | Designer (24 Dec 2026): dot shape (square, rounded, dots), rounded corners, colours with a 4.5:1 contrast floor, a logo in the middle (protection goes to Highest; a one-module clear ring), words under the code. Every change is read back with jsQR at three sizes and the page says whether it scans. PNG and SVG come from one geometry |
 | `vendor/qrcode.js` | qrcode-generator 2.0.4, MIT, unmodified (`vendor/README.md`) |
-| `test/` | `npm test`: unit + round-trip decode (jsQR) + 390 px Chromium test, light + dark |
+| `test/` | `npm test`: unit + round-trip decode (jsQR) + 390 px Chromium test, light + dark. `test/design.browser.js`: 18 designs (3 dot shapes x 2 corners x no logo / photo logo / SVG logo) read back on screen and as PNG at 320, 500 and 760 px |
 | `design/` | `eng-check.md`, `ux-check.md` |
 
 Run tests: `cd 08-microapps/qr && npm ci --ignore-scripts && npm test` (pages), `cd worker && npm test` (Worker),

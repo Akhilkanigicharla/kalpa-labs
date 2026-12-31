@@ -15,7 +15,7 @@ export const TYPES = new Set([
   "rest-status", "rest-set", "archive-set", "rest-now", "group-sites", "snooze-add", "snooze-list", "snooze-open", "snooze-cancel",
   "sync-set", "sync-now", "restore-mode-set", "space-list", "space-new", "space-switch", "diff", "diff-reopen",
   "export", "preview-backup", "restore-backup", "banner-dismiss",
-  "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "note-set", "save-close", "track", "insights-set", "feedback-send", "licence-set", "licence-status", "licence-clear",
+  "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "note-set", "save-close", "track", "insights-set", "feedback-send", "licence-set", "licence-status", "licence-clear", "pay-restore",
   // v2.7 sharing, invites, starter packs, schedules, focus timer
   "share-open", "share-save", "refer-status", "invite-use", "refer-claim", "pack-add", "schedule-list", "schedule-set", "schedule-delete", "focus-start", "focus-stop", "focus-status", "autogroup-list", "autogroup-set",
   // v2.8 restore points and the Someday card (lib/points-bg.ts)

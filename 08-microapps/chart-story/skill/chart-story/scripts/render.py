@@ -150,7 +150,7 @@ def cmd_video(args, world):
         prev_last = last
         print(f"scene {i + 1}/{len(story['scenes'])} rendered ({time.time() - t_start:.0f} s so far)", flush=True)
     lst = os.path.join(work, "concat.txt")
-    with open(lst, "w") as fh:
+    with open(lst, "w", encoding="utf-8") as fh:
         fh.writelines(f"file '{os.path.abspath(p)}'\n" for p in parts)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst]
     if args.audio:

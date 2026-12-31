@@ -38,6 +38,8 @@ export const DEFAULT_LABELS = {
   noMatch: "They don't match",
   rejected: "Pairing stopped because the codes didn't match. Nothing was sent.",
   veilHint: "Your phone shows where each number is. Tap the same spot here.",
+  // WCAG 2.2 SC 3.3.8: remembering a PIN is a cognitive test, so the page should offer another way in (onAlternative)
+  alternative: "Use another way to sign in",
   rows: ["Top row", "Second row", "Third row", "Bottom row"],
   cols: ["left", "middle", "right"],
 };

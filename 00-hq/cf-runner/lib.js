@@ -24,7 +24,7 @@ export const VIGIL_MODELS = [
   ["GEMINI_API_KEY", GEM, "gemini-3.5-flash-lite"],
 ];
 // Copied from runner.py RULES; test.mjs checks the two copies stay the same.
-export const RULES = `KALPA RULES (never break): free tools only; never invent prices, customers, results or dates; any fact you cannot see in the
+export const RULES = `KALPA RULES (never break): free tools only; never invent prices, customers, results or dates; nothing is on sale until COMPANY FACTS says so; any fact you cannot see in the
 provided repo files is marked UNVERIFIED; no personal data of real people; no scraping of Google Maps, Justdial, Instagram or
 LinkedIn; WhatsApp only with opt-in and templates; TRAI: no unsolicited calls/SMS; DPDP: consent and deletion on request;
 ASCI: affiliate links marked #ad; SEBI: no stock tips; plain short English (or Telugu when asked), lists of 5 at most; every Kalpa chatbot speaks 5 languages: English, Telugu, Hindi, Tenglish, Hinglish.

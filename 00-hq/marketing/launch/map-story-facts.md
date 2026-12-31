@@ -1,8 +1,14 @@
 # Map Story: launch facts for the marketing swarm (19 Dec 2026)
 
-Checked from the Map Story pull request (PR 139, branch b8-map-story-skill, not merged, not live) and its files:
-`08-microapps/map-story/README.md`, `SELLING-PLAN.md`, `research/research-2026-12-19.md`, `00-hq/site/map-story/index.html`.
-Only these facts may be stated. NOT LIVE: posts wait in the queue until the product passes Kalpa's production-grade check.
+Synced 25 Dec 2026 from the live page kalpalabs.dpdns.org/map-story and its page source (`00-hq/site/map-story/index.html`),
+plus `08-microapps/map-story/README.md` and `SELLING-PLAN.md`. Only these facts may be stated. A price change is Akhil's.
+
+## Status & prices (LIVE in India via Razorpay; outside India "opens soon")
+- Map Story skill: ₹299, one payment. Chart Story skill: ₹299 (see chart-story-facts.md). Both skills together: ₹499 (₹598 bought one by one). [src: live page "one payment, no extra charges"; "both skills ₹499 / ₹598 bought one by one"]
+- Made-for-you video (MAP videos only): ₹499 per video, one payment. There is NO made-for-you Chart Story video. [src: live page made-for-you sits under the Map Story heading; no chart-video service]
+- India: pay by UPI or card through Razorpay. Paying from outside India opens soon. [src: live page "Pay with UPI or a card through Razorpay in India"; "paying from outside India opens soon"]
+- The skill needs a paid Claude plan with code execution turned on (say this in every post). The made-for-you video needs no Claude plan. [src: live page "Needs a paid Claude plan with code execution turned on"; "No Claude plan needed"]
+- Made-for-you timing: usually ready in a few hours, at most 24 hours; full refund if not delivered within 24 hours; one change is free. [src: live page "Usually ready in a few hours, at most 24 hours"; refund section]
 
 ## What it is
 - Map Story makes animated map videos for reels and YouTube: the camera glides over an old-style atlas, routes draw
@@ -34,9 +40,20 @@ Only these facts may be stated. NOT LIVE: posts wait in the queue until the prod
   need Claude Code on a computer. None runs inside the Claude app with no install, and none does Telugu or Hindi or
   India's own map view. Fiverr map-animation gigs start at $5 for 10 s and $50 for 20 s.
 
-## Rules for launch posts
-- Write the link as LINK_HERE (the page address is set at launch; the queue fills it in).
-- Name no prices in posts: prices are on the page and may still change before launch.
+## Rules for posts
+- The page is kalpalabs.dpdns.org/map-story. Prices above may be stated for India; for buyers outside India say "opens soon".
+- Every post for the skill must say it needs a paid Claude plan with code execution turned on.
 - Say "for Claude", never "Claude Map Story"; add "Claude is a trademark of Anthropic" if a post names Claude more
   than in passing. Never say Anthropic made, endorses or partners with it.
-- No launch date, no "now live", no promise that a video goes viral or gets views.
+- No promise that a video goes viral or gets views. State only facts in this sheet; anything else is UNVERIFIED.
+- Public posts still wait for Akhil's approval before they go out.
+
+## Never say (false — the gate and judge fail a draft that contains these)
+- trip photos into a map
+- turns your photos into a map
+- photos into an animated map
+- traces your route from your photos
+- free tool
+- free to use
+- it is free
+- no Claude plan needed for the skill

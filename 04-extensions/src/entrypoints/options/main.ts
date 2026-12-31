@@ -3,19 +3,19 @@ import "./options.css";
 import { stamp } from "../../lib/capture";
 import { prepareImport } from "../../lib/html-import";
 import { CAPS, restorable } from "../../lib/model";
-import { daysLeft, PRICES, yearlySaving } from "../../lib/feedback";
+import { daysLeft, PRICES, yearlySaving } from "../../lib/feedback"; import { PID_RE, payUrl } from "../../lib/apppay";
 import { allTags, sessionMatches } from "../../lib/notes";
 import { type Phase, planWord, type ProState } from "../../lib/pay";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
-import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer";
+import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer"; import { askConsent } from "../../lib/consent"; import "./nav";
 import { PACKS } from "../../lib/packs";
 import type { GroupRule } from "../../lib/autogroup";
 import { describe as describeSchedule, type Schedule } from "../../lib/schedule";
 import { decodeShare, type Target, targetUrl } from "../../lib/share";
 import { LANG, startI18n } from "../../lib/i18n-dom";
-import { wireBackupFile } from "./backup-file"; import "./points-ui";
+import { wireBackupFile } from "./backup-file"; import "./points-ui"; import { countTo, shake } from "../../lib/motion";
 /** v2.6: a confirmation box in the page itself, in the person's language. Cancel has the focus, Esc cancels. */
 const ask = (text: string) => new Promise<boolean>((done) => {
   const box = document.getElementById("ask-box") as HTMLDialogElement;
@@ -37,14 +37,15 @@ const n = (x: number) => x.toLocaleString("en-US");
 const plural = (x: number, w: string) => `${n(x)} ${w}${x === 1 ? "" : "s"}`;
 const err = (e?: string) => (e || "Something went wrong.").replace(/^Error:\s*/, "");
 const when = (t: number) => stamp(new Date(t));
-const ago = (t: number | null) => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : when(t); };
+let firstCopy = false; const ago = (t: number | null) => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : when(t); };
 
 /** v0.5 opt-in usage insights: the background drops anything not on the allow-list (lib/telemetry.ts). */
 const track = (name: string, props: Record<string, unknown> = {}) => void send({ type: "track", name, text: JSON.stringify(props) });
-let rows: Row[] = [];
+let rows: Row[] = []; let allShown = false;
 function draw() {
   const q = $<HTMLInputElement>("q").value.trim().toLowerCase();
-  const shown = rows.filter((r) => sessionMatches(r, q));
+  const all = rows.filter((r) => sessionMatches(r, q)), shown = q || allShown ? all : all.slice(0, 12);   // v2.9: 12 at a time
+  const more = $<HTMLButtonElement>("list-more"); more.hidden = shown.length === all.length; more.textContent = `Show all ${all.length} sessions`;
   drawTags(q);
   renderSessions($("list"), shown, {
     send, refresh, pageSize: 200, where: "options", track,
@@ -53,6 +54,7 @@ function draw() {
   }, rows.length ? "No session matches." : "Nothing saved yet. Use the toolbar button: Save all tabs.");
 }
 
+$("list-more").addEventListener("click", () => { allShown = true; draw(); });
 /** v2.3: one chip per tag in use (most used first); a tap filters the list to that tag, a second tap clears it. */
 function drawTags(q: string) {
   const box = $("tag-chips"); const tags = allTags(rows).slice(0, 30);
@@ -98,7 +100,7 @@ function showUndo(text: string, msg: object, ms: number) {
 const offerUndo = (id: string, name: string) => showUndo(`Deleted "${short(name)}".`, { type: "undelete", id }, 10_000);
 $("undo-btn").addEventListener("click", async () => {
   clearTimeout(undoT); const r = await send(undoMsg);
-  $("undo-msg").textContent = r.ok ? ((undoMsg as { type: string }).type === "undelete" ? "Put back." : "Undone.") : (r.error || "Could not undo."); setTimeout(() => { $("undo").hidden = true; }, 2500);
+  $("undo-msg").textContent = r.ok ? ((undoMsg as { type: string }).type === "undelete" ? "Put back." : "Undone.") : (r.error || "Could not undo."); clearTimeout(undoT); undoT = setTimeout(() => { $("undo").hidden = true; }, 2500); // kept in undoT, so a newer Undo bar is not hidden by this old timer
   await refresh(); if (editing) void openEditor(editing);
 });
 
@@ -159,13 +161,25 @@ $("edit-merge").addEventListener("click", () => {
   void change({ type: "edit-merge", id: editing, to: to.value }, `Merged into ${short(name, 60)}.`);
 });
 
+// 25 Dec review: "Your tabs are safe" only once a snapshot or a save exists; before that, say so and offer one button.
+function showSafe(safe: boolean) {
+  $("h-proof").textContent = safe ? "Your tabs are safe" : "Nothing is saved yet";
+  $("st-empty").hidden = safe;
+}
+$("st-save-now").addEventListener("click", async () => {
+  const b = $<HTMLButtonElement>("st-save-now"); b.disabled = true; $("st-empty-msg").textContent = "Saving your tabs…";
+  const r = await send({ type: "save", scope: "all" }); b.disabled = false;
+  $("st-empty-msg").textContent = r.ok ? "Saved. Your tabs are safe now." : err(r.error);
+  if (r.ok) await refresh();
+});
+
 async function refresh() {
   const [list, st] = await Promise.all([send<{ sessions: Row[] }>({ type: "list" }), send<Status>({ type: "status" })]);
   if (!list.ok) { const li = document.createElement("li"); li.className = "empty"; li.textContent = err(list.error); $("list").replaceChildren(li); return; }
   rows = list.sessions ?? [];
-  $("st-sessions").textContent = n(rows.length);
-  $("st-tabs").textContent = n(rows.reduce((a, r) => a + r.tabs, 0));
-  $("st-last").textContent = ago(st.lastSnapshot);
+  countTo($("st-sessions"), rows.length); countTo($("st-tabs"), rows.reduce((a, r) => a + r.tabs, 0));
+  showSafe(!!st.lastSnapshot || rows.length > 0);
+  $("st-last").textContent = ago(st.lastSnapshot); if (!st.lastSnapshot && !firstCopy) { firstCopy = true; void send({ type: "snapshot" }).then(() => send<{ lastSnapshot: number | null }>({ type: "status" })).then((s2) => { if (s2.ok) $("st-last").textContent = ago(s2.lastSnapshot); }); }   // v2.9 review: "safe" with "not yet" under it; take the first copy now
   const remind = st.ok ? backupReminder({ lastFileAt: st.lastFileAt, sessions: rows.length }) : null;
   $("backup-age").textContent = remind ?? (st.lastFileAt ? `Last backup file: ${daysAgo(st.lastFileAt)}.` : "");
   $("backup-age").classList.toggle("warn", !!remind);
@@ -312,7 +326,7 @@ async function driveRefresh() {
   $<HTMLInputElement>("sync-on").checked = !!r.syncOn;
   $("sync-state").textContent = !r.lastSyncAt ? "Sync is on. It checks your other computers' backups every hour." : `Last synced ${when(r.lastSyncAt)}.${r.syncLocked ? ` Locked backups from ${plural(r.syncLocked, "computer")}: open one of each below once with its passphrase, and sync takes them from then on.` : ""}`;
   $("lock-state").textContent = r.locked ? "On. New backups are locked with your passphrase." : "Off. Backups are private to your Google account but not locked.";
-  $("drive-state").textContent = !r.ready ? "Google Drive backup is being set up. It arrives in the next update."
+  $("drive-state").textContent = !r.ready ? "Google Drive backup isn't available yet. Your tabs are safe on this computer, and you can save a backup file any time."
     : !on ? "Off. Your tabs are only on this computer."
     : r.lastAt ? `On. Last backup ${when(r.lastAt)}. Checks every hour and uploads only when your tabs changed.` : "On. The first backup is on its way.";
   $<HTMLButtonElement>("drive-connect").disabled = !r.ready;
@@ -493,10 +507,13 @@ for (const el of document.querySelectorAll<HTMLElement>(".amt")) {
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEventListener("click", () => {
   track("upgrade_clicked", { bill: b.dataset.bill, plan: planNow });
-  // v2.6: checkout opens only in a build made with WXT_CHECKOUT_OPEN=1 (Release B, after Akhil's "go"); our server makes the Dodo session.
-  if (import.meta.env.WXT_CHECKOUT_OPEN === "1" && /^(month|year|lifetime)$/.test(b.dataset.bill ?? "")) {
+  // v2.9: checkout opens only in a build made with WXT_CHECKOUT_OPEN=1 (after Akhil's "go"): Kalpa's own app checkout,
+  // Razorpay for rupees, PayPal (or Dodo from the EU/UK) otherwise. The currency shown is the currency charged.
+  const bill = b.dataset.bill;
+  if (import.meta.env.WXT_CHECKOUT_OPEN === "1" && (bill === "month" || bill === "year" || bill === "lifetime")) {
     for (const x of document.querySelectorAll<HTMLButtonElement>(".buy")) { x.disabled = true; setTimeout(() => { x.disabled = false; }, 4000); }   // one tap, one checkout
-    void browser.tabs.create({ url: `https://kalpalabs.dpdns.org/tlb/buy?bill=${b.dataset.bill}&cur=${cur}` }); return;   // the currency shown is the currency charged
+    void browser.tabs.create({ url: payUrl(bill, cur) }); ($("key-box") as HTMLDetailsElement).open = true;
+    $("buy-msg").textContent = "Checkout opened in a new tab. After paying, paste your payment ID below if Pro isn't on yet."; return;
   }
   $("buy-msg").textContent = planNow === "trial"
     ? `Thanks! Checkout opens in the next update. Your trial keeps Pro on for ${trialLeft} more day${trialLeft === 1 ? "" : "s"}, and you'll see the button here.`
@@ -504,30 +521,36 @@ for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEvent
 });
 // v2.4 payments: paste a key, see where Pro stands, remove the key. The "Payment complete" page opens by itself on success.
 const dayLong = (t: number) => new Date(t).toLocaleDateString(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short", year: "numeric" });
+let pricesOpen = false;
+$("prices-open").addEventListener("click", async () => { pricesOpen = true; await drawKey(); $("prices-box").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
 async function drawKey() {
-  const st = await send<ProState & { refundedAt?: number | null }>({ type: "licence-status" }); if (!st.ok) return;
+  const st = await send<ProState & { refundedAt?: number | null; app?: boolean }>({ type: "licence-status" }); if (!st.ok) return;
   if (st.phase === "none" && st.refundedAt) $("key-msg").textContent = "This purchase was refunded, so Pro is off on this computer. Everything you saved stays.";
   const on = st.phase !== "none" && st.phase !== "ended";
   $("key-off").hidden = st.phase === "none"; $("key-form").hidden = on; $("key-box").hidden = on;   // a working key: only "Remove" is offered
   const lines: Record<Phase, string> = {
     none: "", lifetime: "You have Pro for life. Thank you for supporting Tab Lifeboat.",
-    active: `You have Pro, ${planWord(st.kind)}. It renews or ends on ${dayLong(st.endsAt ?? 0)}.`,
-    soon: `You have Pro, ${planWord(st.kind)}. It renews or ends on ${dayLong(st.endsAt ?? 0)}.`,
+    active: `You have Pro until ${dayLong(st.endsAt ?? 0)}.`,   // 25 Dec: every Pro payment is one-time, so nothing renews
+    soon: `You have Pro until ${dayLong(st.endsAt ?? 0)}.`,
     grace: `Your Pro renewal is being processed. Pro stays on until ${dayLong(st.graceUntil ?? 0)}.`,
     ended: `Your Pro ended on ${dayLong(st.endsAt ?? 0)}. Everything you saved is still here.`,
   };
   // v2.6: no price cards for someone who has Pro for life; a subscriber is told what buying lifetime does to their plan
-  $("prices-box").hidden = st.phase === "lifetime";
-  $("upgrade-note").hidden = !(on && st.phase !== "lifetime");
+  // v2.9: someone with a timed plan sees their plan first; prices are one tap away under "Extend or change your plan"
+  const timed = on && st.phase !== "lifetime";
+  $("prices-box").hidden = st.phase === "lifetime" || (timed && !pricesOpen); $("prices-open").hidden = !timed || pricesOpen;
+  $("upgrade-note").hidden = !(on && st.phase !== "lifetime") || !!st.app;
   if (st.phase !== "none") { $("trial-state").textContent = lines[st.phase]; ($("key-box") as HTMLDetailsElement).open = st.phase === "ended"; }
 }
 $("key-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const key = $<HTMLInputElement>("key-in").value.trim(); const go = $<HTMLButtonElement>("key-go");
-  if (!key) { $("key-msg").textContent = "That doesn't look like a Tab Lifeboat key. Paste the whole licence key from your email."; $("key-in").focus(); return; }
-  go.disabled = true; $("key-msg").textContent = "Checking your key…";
-  const r = await send<{ message?: string }>({ type: "licence-set", text: key }); go.disabled = false;
-  if (!r.ok) { $("key-msg").textContent = r.message || err(r.error); $("key-in").focus(); return; }
+  if (!key) { $("key-msg").textContent = "Paste the payment ID from your receipt (it starts with pay_, pp_ or dd_)."; $("key-in").focus(); shake($("key-in")); return; }
+  const paid = PID_RE.test(key);   // v2.9: a payment ID from our app checkout; anything else is an older licence key
+  if (paid && !(await askConsent("pay"))) { $("key-msg").textContent = "Firefox asked, and the answer was no, so nothing was sent. Pro needs one check of your payment with Kalpa Labs."; return; }   // Firefox asks first
+  go.disabled = true; $("key-msg").textContent = paid ? "Checking your payment…" : "Checking your key…";
+  const r = await send<{ message?: string }>({ type: paid ? "pay-restore" : "licence-set", text: key }); go.disabled = false;
+  if (!r.ok) { $("key-msg").textContent = r.message || err(r.error); $("key-in").focus(); shake($("key-in")); return; }
   $<HTMLInputElement>("key-in").value = ""; $("key-msg").textContent = "Payment complete. Pro is on."; void refresh();
 });
 $("key-off").addEventListener("click", async () => {
@@ -540,7 +563,7 @@ $("key-off").addEventListener("click", async () => {
 let proSeen = false;
 new IntersectionObserver((es, ob) => { if (!proSeen && es.some((e) => e.isIntersecting)) { proSeen = true; ob.disconnect(); track("upgrade_viewed", { plan: planNow, trial_left: trialLeft }); } }, { threshold: 0.4 }).observe($("pro"));
 $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
-  const on = (e.target as HTMLInputElement).checked;
+  const box = e.target as HTMLInputElement, on = box.checked; if (on && !(await askConsent("insights"))) { box.checked = false; $("insights-msg").textContent = "Off. Firefox asked, and the answer was no, so nothing is shared."; return; }
   const r = await send({ type: "insights-set", name: on ? "yes" : "no" });
   $("insights-msg").textContent = !r.ok ? (r.error || "Could not change that. Try again.") : on ? "Thank you. Sharing anonymous usage counts." : "Off. Nothing is shared, and anything waiting to be sent was deleted.";
 });
@@ -654,7 +677,7 @@ $("trash-empty").addEventListener("click", async () => {
     const li = document.createElement("li"); li.className = `pack pack-${p.color}`;
     const h = document.createElement("b"); h.textContent = p.title; const about = document.createElement("span"); about.className = "hint"; about.textContent = `${p.about} · ${plural(p.tabs.length, "tab")}`;
     const add = document.createElement("button"); add.type = "button"; add.textContent = "Add"; add.setAttribute("aria-label", `Add the starter pack ${p.title}`);
-    const open = document.createElement("button"); open.type = "button"; open.className = "secondary"; open.textContent = "Add and open"; open.setAttribute("aria-label", `Add and open the starter pack ${p.title}`);
+    const open = document.createElement("button"); open.type = "button"; open.className = "secondary"; open.textContent = `Open here: ${p.title}`; // the pack name makes each button say which pack (a11y: the name is the visible text)
     const run = async (scope: string, b: HTMLButtonElement) => {
       b.disabled = true; const r = await send({ type: "pack-add", id: p.id, scope }); b.disabled = false;
       msg("packs-msg", r.ok ? `Added “${p.title}” to your saved sessions${scope === "open" ? " and opened it as a tab group" : ""}. Share it from there.` : err(r.error), r.ok);

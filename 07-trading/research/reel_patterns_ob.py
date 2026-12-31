@@ -259,9 +259,9 @@ def ob_zones(b: pd.DataFrame, alive: int = 48) -> pd.DataFrame:
                 continue
             a, z = k + 4, min(k + 4 + alive, len(b))
             dead = np.flatnonzero(c[a:z] < l[k]) if s == 1 else np.flatnonzero(c[a:z] > h[k])
-            end = a + int(dead[0]) if len(dead) else z
-            if end > a:
-                rows.append((idx[a], idx[end - 1] + np.timedelta64(1, "h"), l[k], h[k], s, g))
+            last = a + int(dead[0]) if len(dead) else z - 1      # A585: dies at the CLOSE of the bar that broke it, not at its open
+            if last >= a:
+                rows.append((idx[a], idx[last] + np.timedelta64(1, "h"), l[k], h[k], s, g))
     return pd.DataFrame(rows, columns=["t0", "t1", "lo", "hi", "s", "tier"]).sort_values("t0").reset_index(drop=True)
 
 

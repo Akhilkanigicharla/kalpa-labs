@@ -1,0 +1,4 @@
+Source: https://github.com/latent-spaces/brag (skills/brag-slim)
+Commit: 51a7c5a (read 24 Dec 2026)
+Copied unmodified: skills/brag-slim/SKILL.md and the repo LICENSE. The full /brag skill (265 bundled music and sound files, CC BY 4.0 music) is not copied.
+Licence: MIT

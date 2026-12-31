@@ -19,7 +19,7 @@ What it does
           drops any pick that is not on the menu. If no model answers, rules decide.
   report  20:45 IST: one short note: money in, what the brain fixed, what waits for Akhil.
   chat    always: reads the existing Kalpa Telegram bot (shared with the marketing autopilot, see Brain.poll). Only
-          Akhil's user id counts. Plain questions, /brain /queue /agents /plan /run /brainpause /brainresume /help, and
+          Akhil's user id counts. Plain questions, /council, /brain /queue /agents /plan /run /brainpause /brainresume /help, and
           his Yes / Skip taps on the brain's cards.
 
 Hard limits, in code (Policy) and in the planner prompt: it never spends, moves or refunds money; never posts publicly or
@@ -29,17 +29,18 @@ on that exact card, and a merge is pinned to the commit he saw.
 
 Run:  brain.py serve            the service loop (systemd)
       brain.py tick|plan|report [--dry-run] [--force]   one step; --dry-run makes no write and prints Telegram text
-      brain.py ask <question> [--dry-run]   answer one question from live facts + the knowledge base (BRAIN_KB = file)
+      brain.py ask <question> [--council] [--dry-run]   answer one question from live facts + the knowledge base (BRAIN_KB = file)
       brain.py kb [--refresh]   what the knowledge base holds / download the newest one
 Files: config.json beside this file; state in $BRAIN_STATE_DIR (default /var/lib/kalpa-brain); GitHub token from the systemd
 credential gh_token (or GH_TOKEN); model keys and Telegram settings from the environment (/etc/kalpa/brain.env).
 """
-import csv, io, json, os, re, sys, time
+import csv, io, json, os, re, sys, threading, time
 from datetime import timedelta
 
 from knowledge import Knowledge
-from models import Models
-from talk import Talk
+from agent_cards import card_text; from company import Company; from models import Models  # noqa: E702
+from talk import Talk; import jobs_watch; import record; import merge_card  # noqa: E702
+from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
                   redact)
 
@@ -51,7 +52,8 @@ SERVERLESS = os.path.join(HERE, "serverless", "tgcloud")
 MONEY_WORDS = re.compile(r"\b(switch|orders?|price|checkout|sale|sales|pay|payments?|launch|buy|kit|kits|razorpay|paypal|"
                          r"store|revenue|refund promise|live)\b", re.I)
 # Commands the brain answers in the shared Kalpa bot; /status /pause /resume /ship* stay with the marketing autopilot.
-BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/run", "/kb", "/brainpause", "/brainresume", "/help", "/start"}
+SAVE_LOCK = threading.Lock()
+BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/council", "/task", "/more", "/agent", "/run", "/kb", "/jobs", "/record", "/brainpause", "/brainresume", "/help", "/start"}
 
 
 class PolicyError(Exception):
@@ -78,15 +80,21 @@ class State:
                      "llm": {}, "revenue": {}, "needs_akhil": {}, "plan": {}}.items():
             self.d.setdefault(k, v)
 
-    def save(self):
-        tmp = self.path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(self.d, f, indent=1, sort_keys=True)
-        os.replace(tmp, self.path)
+    def save(self):  # chat and jobs threads both save (serve.py): one at a time, retried if a dict changed mid-dump
+        with SAVE_LOCK:
+            for i in range(3):
+                try:
+                    text = json.dumps(self.d, indent=1, sort_keys=True)
+                    break
+                except RuntimeError:
+                    time.sleep(0.05 * (i + 1))
+            with open(self.path + ".tmp", "w", encoding="utf-8") as f:
+                f.write(text)
+            os.replace(self.path + ".tmp", self.path)
 
     def today(self, key):
-        """Per-day counters (UTC day), reset at midnight."""
-        day = now_utc().strftime("%Y-%m-%d")
+        """Per-day counters, reset at midnight IST."""
+        day = now_utc().astimezone(IST).strftime("%Y-%m-%d")  # Akhil's day (IST), not the server's UTC day
         if self.d["day"].get("date") != day:
             self.d["day"] = {"date": day}
         return self.d["day"].get(key, 0)
@@ -121,7 +129,10 @@ class Policy:
         self.reads = [re.compile(p) for p in (
             rf"^/repos/{r}/actions/runs(\?.*)?$", rf"^/repos/{r}/actions/runs/\d+(/jobs)?(\?.*)?$",
             rf"^/repos/{r}/actions/workflows/[\w.-]+/runs(\?.*)?$", rf"^/repos/{r}/pulls(\?.*)?$", rf"^/repos/{r}/pulls/\d+$",
-            rf"^/repos/{r}/commits/[0-9a-f]{{40}}/(check-runs|status)(\?.*)?$", rf"^/repos/{r}/contents/[\w./-]+(\?ref=[\w./-]+)?$")]
+            rf"^/repos/{r}/commits/[0-9a-f]{{40}}/(check-runs|status)(\?.*)?$", rf"^/repos/{r}/contents(/[\w./-]+)?(\?ref=[\w./-]+)?$",
+            rf"^/repos/{r}/actions/jobs/\d+/logs$", rf"^/repos/{r}/actions/workflows(\?per_page=\d+)?$",
+            rf"^/repos/{r}/pulls/\d+/files(\?per_page=\d+&page=\d+)?$",
+            rf"^/repos/{r}/commits/[0-9a-f]{{40}}$")]
         self.writes = {
             "rerun": ("POST", re.compile(rf"^/repos/{r}/actions/runs/(\d+)/rerun-failed-jobs$")),
             "cancel": ("POST", re.compile(rf"^/repos/{r}/actions/runs/(\d+)/cancel$")),
@@ -150,7 +161,7 @@ class Policy:
         if kind in ("rerun", "cancel") and workflow not in self.cfg["heal"]["rerun_allow"]:
             raise PolicyError(f"{workflow} is not on the re-run list")
         if kind == "dispatch":
-            if workflow in self.cfg["dispatch_allow"]:
+            if workflow in self.cfg["dispatch_allow"] or workflow in self.cfg.get("hands", {}):  # hands: never on the plan menu
                 pass
             elif workflow in self.cfg["gated_dispatch"]:
                 self._approved(approval, "dispatch", workflow)
@@ -159,8 +170,8 @@ class Policy:
             if (body or {}).get("ref") != self.cfg["branch"]:
                 raise PolicyError("dispatch only on the main branch")
             allowed = self.cfg.get("dispatch_inputs", {}).get(workflow, {})
-            for k, v in ((body or {}).get("inputs") or {}).items():
-                if str(v) not in allowed.get(k, []):
+            for k, v in ((body or {}).get("inputs") or {}).items():  # a list of exact values, or one regex for free text
+                if not (str(v) in allowed.get(k, []) if isinstance(allowed.get(k, []), list) else re.fullmatch(allowed[k], str(v))):
                     raise PolicyError(f"{workflow}: input {k}={v} is not allowed")
         if kind == "merge":
             pr = int(rx.match(path).group(1))
@@ -275,7 +286,7 @@ def wf_name(run):
 
 
 # ---------------------------------------------------------------- the brain
-class Brain(Talk):
+class Brain(Talk, Company):
     def __init__(self, cfg, env, state, gh, models, tg_call=http, dry=False):
         self.cfg, self.env, self.st, self.gh, self.models, self.tg_call, self.dry = cfg, env, state, gh, models, tg_call, dry
         self.owner = str(cfg.get("owner_id") or "")
@@ -582,20 +593,10 @@ class Brain(Talk):
                 p["_merge"] = {"ok": False, "why": f"not read ({type(e).__name__})"}
 
     def offer_merges(self, prs):
-        for p in prs:
-            m = p.get("_merge") or {}
-            if p.get("draft") or not m.get("ok"):
-                continue
-            key = f"merge:{p['number']}:{m['sha'][:12]}"
-            if key in self.st.d["offered"] or key in self.st.d["skipped"]:
-                continue
-            self.ask_approval("merge", p["number"], m["sha"],
-                              f"Merge PR {p['number']}?\n{clean_line(p['title'], 200)}\nChecks: {m['checks']} green, merges cleanly.\n"
-                              "Merging puts this change on main. Nothing else happens.")
-            self.st.d["offered"][key] = iso(now_utc())
+        return merge_card.offer(self, prs)  # plain-words card, never payments/prices/keys/accounts/trading
 
     def ask_approval(self, kind, target, sha, text):
-        aid = f"{kind[:1]}{target}-{int(time.time()) % 100000}"
+        aid = f"{kind[:1]}{target}-{int(time.time()) % 100000}-{len(self.st.d['approvals'])}"  # never two cards on one id
         hours = self.cfg["limits"]["approval_hours"]
         self.st.d["approvals"][aid] = {"kind": kind, "target": target, "sha": sha, "status": "waiting",
                                        "created": iso(now_utc()), "expires": iso(now_utc() + timedelta(hours=hours))}
@@ -618,6 +619,7 @@ class Brain(Talk):
             except Exception:
                 pass
         self.offer_merges(prs)
+        merge_card.undo_check(self)
         self.agent_check(snap)
         b = self.blockers(snap, prs, runs_latest)
         self.st.d["blockers"] = b[:15]
@@ -738,7 +740,7 @@ class Brain(Talk):
         km = self.kb.meta()
         if km:
             lines.append(f"Knowledge: {km.get('pieces')} pieces from {km.get('docs')} docs and {km.get('prs')} merged PRs, built {km.get('built', '')[:10]}.")
-        lines.append(f"Free-model calls today: {sum((self.st.d['llm'].get('calls') or {}).values())}. Claude used: none.")
+        lines.append(f"Free-model calls today: {self.st.d['llm'].get('total', 0)}. Claude used: none.")
         return "\n".join(lines)
 
     def report(self):
@@ -824,19 +826,16 @@ class Brain(Talk):
         """Runs an approved card. Re-checks the world first: a merge goes ahead only if the PR is still at the commit he saw."""
         try:
             if a["kind"] == "merge":
-                full = self.gh.pull(a["target"])
-                if full.get("state") != "open" or full["head"]["sha"] != a["sha"]:
+                why = merge_card.still_same(self, a)  # same commit, title, words and files; ours; every check green
+                if why:
                     a["status"] = "stale"
-                    return "The PR changed since this card, so nothing was merged. A new card comes if it is ready."
-                red, waiting, _ = self.gh.checks(a["sha"])
-                if red or waiting:
-                    a["status"] = "stale"
-                    return "Its checks are no longer all green, so nothing was merged."
+                    return why[0].upper() + why[1:] + "."
                 st, out = self.gh.merge(a["target"], a["sha"], a)
                 a["status"] = "done" if st == 200 else "failed"
+                merge_card.merged(self, a["target"], a["sha"], out) if st == 200 else None
                 return f"Merged PR {a['target']}." if st == 200 else f"GitHub refused the merge (HTTP {st}); nothing changed."
             if a["kind"] == "dispatch":
-                st, _ = self.gh.dispatch(a["target"], approval=a)
+                st, _ = self.gh.dispatch(a["target"], approval=a, inputs=a.get("inputs"))
                 a["status"] = "done" if st in (200, 204) else "failed"
                 return f"Started {a['target']}." if st in (200, 204) else f"GitHub refused it (HTTP {st})."
         except PolicyError as e:
@@ -872,10 +871,14 @@ class Brain(Talk):
             self.say(self.agents_text())
         elif cmd == "/plan":
             self.plan(force=True)
-        elif cmd == "/ask" and rest:
-            self.answer(rest)
-        elif cmd == "/kb":
-            self.say(self.kb_text())
+        elif cmd in ("/more", "/jobs"):
+            self.more() if cmd == "/more" else self.say(jobs_watch.text(self))
+        elif cmd == "/agent" and rest:
+            self.say(card_text(self.gh.file("00-hq/status/company-map.json"), rest))
+        elif cmd in ("/ask", "/council", "/task") and rest:
+            self.add_task(rest) if cmd == "/task" else self.answer(rest, council=cmd == "/council")
+        elif cmd in ("/kb", "/record"):
+            self.say(self.kb_text() if cmd == "/kb" else "\n".join(["Company record, last 24 h:"] + record.recent(self, 24, limit=6)))
         elif cmd == "/run" and rest:
             w = rest.strip().split()[0]
             if w in self.cfg["dispatch_allow"]:
@@ -888,7 +891,7 @@ class Brain(Talk):
                 self.say(f"{clean_line(w, 60)} is not one I may start. Allowed: " + ", ".join(list(self.cfg["dispatch_allow"]) + list(self.cfg["gated_dispatch"])))
         else:
             self.say("I'm Kalpa's brain, in this same bot. Just type a question, or: /brain day note · /queue what waits for you · "
-                     "/agents scores of every agent · /plan today's money blockers · /run <job> · /kb what I know · /brainpause · /brainresume. "
+                     "/agents scores of every agent · /plan today's money blockers · /council <question> four free models debate a hard one · /task <job> add work · /agent <job> what one agent does · /more the full morning report · /run <job> · /kb what I know · /jobs every scheduled job, planned against what ran · /record what happened in the last day · /brainpause · /brainresume. "
                      "(/status, /pause, /resume and /ship… stay with the marketing autopilot.) I never pay, post, sign or deploy without your Yes.")
 
     def queue_text(self):
@@ -962,7 +965,9 @@ class Brain(Talk):
     def tick(self, force=False):
         did = {}
         for job, fn in (("kb", self.kb_refresh), ("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check),
-                        ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync)):
+                        ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync), ("company", self.company),
+                        ("jobs_am", lambda: jobs_watch.run(self)), ("jobs_pm", lambda: jobs_watch.run(self)),
+                        ("record", lambda: record.collect(self))):
             if force or self.due(job):
                 try:
                     did[job] = fn()
@@ -1004,29 +1009,8 @@ def main(argv):
     if cmd == "serve":
         if not b.owner:
             print("CEO_CHAT_ID (Akhil's private chat id) is not set; Telegram is off", file=sys.stderr)
-        started = parse_ts(b.st.d["last"].get("started"))
-        if not started or now_utc() - started > timedelta(hours=6):  # no hello spam if systemd restarts it
-            b.say("🧠 Kalpa brain is running in this bot. Type a question, or /help.")
-        b.st.d["last"]["started"] = iso(now_utc())
-        b.st.save()
-        errors = 0
-        while True:
-            try:
-                b.tick()
-                if b.tgc:
-                    b.sync()
-                    time.sleep(60)
-                elif b.bot:
-                    for _ in range(4):  # quick replies: a short poll every 15 s, the jobs check once a minute
-                        b.poll()
-                        time.sleep(15)
-                else:
-                    time.sleep(60)
-                errors = 0
-            except Exception as e:  # keep running; systemd restarts us if the process itself dies
-                errors += 1
-                b.st.log("error", what="loop", why=f"{type(e).__name__} {redact(str(e))[:160]}")
-                time.sleep(min(600, 15 * 2 ** min(errors, 5)))
+        serve(b)
+        return 1
     if cmd == "tick":
         b.tick(force="--force" in argv)
     elif cmd == "plan":
@@ -1035,7 +1019,7 @@ def main(argv):
         b.report()
     elif cmd == "ask":
         q = " ".join(a for a in argv[1:] if not a.startswith("--"))
-        out = b.answer(q)
+        out = b.answer(q, council="--council" in argv)
         if not b.dry:
             print(out or "(no answer)")
     elif cmd == "kb":

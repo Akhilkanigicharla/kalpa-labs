@@ -21,7 +21,7 @@
     const end = pre + fmt(+to, dec) + suf;
     el.setAttribute('aria-label', end);
     if (still()) { el.textContent = end; return; }
-    el.classList.add('kl-m-pop');
+    el.classList.add('kl-m-pop'); el.style.fontVariantNumeric = 'tabular-nums';
     const t0 = performance.now();
     const step = (t) => {
       const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);

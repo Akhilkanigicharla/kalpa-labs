@@ -1,55 +1,55 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-30",
  "paper_only": true,
  "rebalance_day": false,
- "run_ist": "2026-12-23 23:04",
+ "run_ist": "2026-12-30 23:31",
  "picks": {
-  "INDUSINDBK": 2000,
-  "ADANIPORTS": 2000,
-  "JSWSTEEL": 2000,
-  "NESTLEIND": 2000,
-  "GOLDBEES": 2000
+  "SHRIRAMFIN": 2000,
+  "RELIANCE": 2000,
+  "TATASTEEL": 2000,
+  "BAJAJFINSV": 2000,
+  "SBIN": 2000
  },
  "top10": [
   [
    "ADANIENT",
-   0.981
+   0.99
   ],
   [
-   "INDUSINDBK",
-   0.856
+   "SHRIRAMFIN",
+   0.99
   ],
   [
-   "ADANIPORTS",
+   "RELIANCE",
+   0.942
+  ],
+  [
+   "TATASTEEL",
+   0.904
+  ],
+  [
+   "MARUTI",
    0.846
   ],
   [
-   "BAJAJ-AUTO",
-   0.837
-  ],
-  [
-   "ULTRACEMCO",
-   0.817
-  ],
-  [
-   "JSWSTEEL",
+   "HEROMOTOCO",
    0.788
   ],
   [
-   "NESTLEIND",
+   "HINDUNILVR",
+   0.779
+  ],
+  [
+   "BAJAJFINSV",
    0.74
   ],
   [
-   "GOLDBEES",
-   0.712
+   "ULTRACEMCO",
+   0.731
   ],
   [
-   "BHARTIARTL",
-   0.712
-  ],
-  [
-   "AXISBANK",
-   0.702
+   "SBIN",
+   0.731
   ]
  ]
 }

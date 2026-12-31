@@ -4,21 +4,21 @@
  "rule": "30+ trades and avg R >= +0.10",
  "candidates": {
   "1h_fresh_short_k2": {
-   "trades": 41,
-   "sum_r": 12.68,
-   "avg_r": 0.309,
+   "trades": 45,
+   "sum_r": 14.48,
+   "avg_r": 0.322,
    "verdict": "earning"
   },
   "1h_fresh_short_k2_story": {
-   "trades": 41,
-   "sum_r": 12.68,
-   "avg_r": 0.309,
+   "trades": 45,
+   "sum_r": 14.48,
+   "avg_r": 0.322,
    "verdict": "earning"
   },
   "4h_fresh_short_k5": {
-   "trades": 11,
-   "sum_r": 1.44,
-   "avg_r": 0.131,
+   "trades": 12,
+   "sum_r": 1.94,
+   "avg_r": 0.162,
    "verdict": "watch"
   }
  }

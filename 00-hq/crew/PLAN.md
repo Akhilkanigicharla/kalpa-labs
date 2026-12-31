@@ -58,8 +58,11 @@ The top open models (Kimi, DeepSeek) are too big for any free machine and nobody
 | Oracle, bigger server | Antigravity without a paste, small local model | Always free, 2 processors, 12 GB | Not made yet |
 | Groq | Quick answers | 100 requests a day for each of 3 models | On; it was used up at 6 PM on 24 December |
 | Cloudflare | Backup answers, note search, pictures | 10,000 units a day: about 122 long answers from the big model or 378 from GLM-4.7 Flash | On |
-| OpenRouter | GLM-5.3 and Nemotron 3 Ultra | 50 requests a day | On |
+| OpenRouter | GLM-5.3 | 50 requests a day | On |
 | Google's Gemini API | Gemma 4 31B, public work only, because Google may read it | Shown only inside the account | On, often busy |
+| Z.ai | Brain and agent answers, on GLM-4.7 Flash | Priced free; Z.ai prints no daily limit | The key passed its test on 24 December; merged (PR 282), going onto the server |
+| AIKosh, the Indian government's AI site | Big batches: testing models and long jobs saved up for a session | 3 sessions a week of 4 hours on a shared graphics card | First session booked for 25 December, 2 to 6 PM |
+| An old computer at home | A small model that answers all day, reached through Cloudflare Tunnel (on all plans, no public address needed) | No daily limit; costs its electricity | Only if Akhil has a spare one |
 
 ## Does it cover a day?
 
@@ -68,16 +71,17 @@ The top open models (Kimi, DeepSeek) are too big for any free machine and nobody
 | Model answers for brain, agents and builder | 2,283 requests tried on 23 December | About 470 to 800 certain, plus the Gemini API | **No.** Most refusals come from here |
 | Reviews of risky changes | About 10 (73 in the last 7 days) | Stand-in: about 3 a day at best, 1 on 24 December. Antigravity: not known until the first review | **Partly.** Riskiest first |
 
-- Many of those requests were the same question asked again after a refusal. PR 282 stops that and PR 257 shares the quota between teams; both are still open.
+- Many of those requests were the same question asked again after a refusal. PR 282 (merged 24 December) stops that. PR 257, still open, shares the quota between teams.
 - Payments, licences, customer messages and trading get a review before merge. The rest is taken from the top of the risk list.
 - The first Antigravity review is measured in Settings > Usage before and after, and the weekly number is set from that.
 
 ## What costs money
 
-Nothing in this plan. Two paid options exist, and neither is needed to start:
+Nothing in this plan. Akhil, 24 December: "Stay fully free", so the paid options are left out.
 
-- **OpenRouter:** a one-time $10 purchase raises 50 free requests a day to 1,000.
-- **Google AI Pro:** $19.99 a month refills Antigravity every 5 hours and lets it run on a schedule.
+- **Free, but they need a payment method:** Modal gives $30 of graphics card time a month and bills anything above it. Northflank and Google Cloud also have free machines. They stay out unless Akhil wants to add a card.
+- **Not open to a sole proprietorship:** the IndiaAI subsidy and NVIDIA Inception. Every foreign government program checked wants a local company, university or resident.
+- **Not counted yet:** OVHcloud answers 2 questions a minute with no account, but we could not confirm that business use is allowed.
 
 ## The first run of the loop
 
@@ -94,13 +98,14 @@ The first job was the sales desk (built 23 December, switched off). Its 53 check
 
 What the first run also taught:
 
-- Free models run out by the evening. Reviews go best after 5:30 AM, when most daily limits start again. The stand-in now waits and tries again, and uses a small local model when nothing answers.
+- Free models run out by the evening. Reviews go best after 5:30 AM, when most daily limits start again. The stand-in tries again at 05:37, and Qwen4-35B-A3B on GitHub's own machine reads every pack with no daily or weekly limit (two runs found 7 real problems in 21 findings, 2 of them new, in 33 and 37 minutes).
 - One wrong finding came from a file missing in the pack, so packs now include the code that calls the new code.
 
 ## What is on now
 
 - **On:** brain, agent teams, GitHub checks, Groq, Cloudflare, OpenRouter, Gemini API, the stand-in reviewer.
-- **Waits for a yes to merge:** these review rules (PR 278), the free builder (PR 257), the free-model fixes (PR 282). The sales desk fixes (PR 290) wait for round 2 first.
+- **On since 24 December:** these review rules (PR 278) and the private folder `kalpa-reviews`, which holds only review packs.
+- **Waits for a yes to merge:** the free builder (PR 257). The sales desk fixes (PR 290) wait for round 2 first.
 - **Waits for the laptop:** Antigravity, the bigger Oracle server.
 
 ## Only Akhil can do these, on the laptop

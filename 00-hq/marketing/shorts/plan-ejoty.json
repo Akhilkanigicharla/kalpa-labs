@@ -1,0 +1,30 @@
+{
+ "lines": [
+  {
+   "start": 0,
+   "end": 3,
+   "text": "Still counting | A to Z | on your fingers?"
+  },
+  {
+   "start": 3,
+   "end": 8,
+   "text": "Remember | one word: | E-J-O-T-Y | 5, 10, 15, | 20, 25"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "R? | Two before T. | So 18."
+  },
+  {
+   "start": 12,
+   "end": 15,
+   "text": "Seconds, | not minutes."
+  }
+ ],
+ "label": "AI-generated video",
+ "end_card": [
+  "EJOTY = 5, 10, 15, 20, 25",
+  "Save it for your next mock"
+ ],
+ "end_seconds": 3
+}

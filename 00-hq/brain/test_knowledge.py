@@ -59,13 +59,14 @@ class KnowledgeTests(unittest.TestCase):
         seen = {}
         def answer(body):
             seen["prompt"] = body["messages"][1]["content"]
-            seen["model"] = body["model"]
+            seen.setdefault("models", set()).add(body["model"])
             return 200, {"choices": [{"message": {"content": "Two things wait for you: C146 [1] and C139 (laptop) [1]. "
                                                                  "See https://evil.example"}, "finish_reason": "stop"}]}
         b, _, tg = make(env={"GEMINI_API_KEY": "m", "BRAIN_KB": self.db}, models_call=Fake([("POST", r".", answer)]))
         b.st.d["needs_akhil"]["kit-links.yml"] = {"why": "red on its last two runs"}
         out = b.answer("What's pending for me?")
-        self.assertEqual(seen["model"], "gemini-3.8-flash")
+        self.assertIn("gemini-3.8-flash", seen["models"])  # a chat question asks the two best ready models at once
+        self.assertLessEqual(len(seen["models"]), 2)
         self.assertIn("kit-links.yml", seen["prompt"])       # live facts go in
         self.assertIn("C146", seen["prompt"])                # the owner queue goes in
         self.assertIn("Sources: [1] 00-hq/ROADMAP.md (", out)  # cited with source and date, once per source

@@ -167,7 +167,7 @@ comes back, Akhil says "read the 23 Dec handover" and the session starts from th
 - **Known faults seen in the brain's log on 23 Dec:** the Cloudflare Workers AI models answered "key refused" (HTTP 401) and
   one Groq model answered HTTP 402; the brain-watch backup-model check failed the same day. The Cloudflare token or its
   Workers AI permission needs checking (Akhil sets tokens). Owner: Claude (plan), Akhil (any server change, any token).
-- **Akhil chose "Keep my tap" (23 Dec):** the brain does not start the night coder by itself.
+- **Replaced on 24 Dec** (Akhil: "Remove that dependency"): the free builder now builds and merges by itself, no tap. (23 Dec said "Keep my tap".)
 
 ### Gold bot v2.0, go-live on 31 Dec, Saturday retrain, mistakes journal
 - **State:** gold bot v2.0 has traded on the MetaQuotes demo account since 5:08 PM IST, 23 Dec, on the gold-bot Oracle server.
@@ -243,7 +243,7 @@ comes back, Akhil says "read the 23 Dec handover" and the session starts from th
 - Never show his street address anywhere, and never link the code repository publicly.
 - Public posts need his tap (approve or skip). He never markets or promotes himself; the marketing and sales agents do.
 - Real money (gold bot live trading) needs his yes on the day. The demo bot is not changed without his yes.
-- Keep my tap: the brain does not start the coder by itself; merges and deploys only after his Yes on that exact card.
+- Building needs no tap since 24 Dec (autoship merges its own checked builds); every other merge, and going live, as before.
 - Secrets, accounts, sign-ins, payments, legal sign-off and messages to customers stay with him.
 - Nothing goes live until complete and tested; show him what was built first; test like a real customer on a phone.
 - Research first, cross-check every claim three times, business advice rests on data with sources.

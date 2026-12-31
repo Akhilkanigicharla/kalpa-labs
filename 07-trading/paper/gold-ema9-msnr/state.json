@@ -1,9 +1,9 @@
 {
  "status": "pass",
- "trades": 61,
- "sum_R": 8.36,
- "balance_usd": 54157.0,
+ "trades": 69,
+ "sum_R": 8.89,
+ "balance_usd": 54544.0,
  "start": "2026-11-21",
- "today": "2026-12-23",
+ "today": "2026-12-30",
  "risk_usd": 400
 }

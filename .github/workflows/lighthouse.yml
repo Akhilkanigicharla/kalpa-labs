@@ -7,6 +7,9 @@ on:
     paths: ["01-botbhai/botbhai/seo/**", "01-botbhai/botbhai/setups/**", "00-hq/site/**", ".github/workflows/lighthouse.yml"]
 permissions:
   contents: read
+concurrency:  # a newer push stops this branch's older check (25 Dec 2026); a run someone started is never stopped
+  group: lighthouse-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
 jobs:
   lighthouse:
     runs-on: ubuntu-latest

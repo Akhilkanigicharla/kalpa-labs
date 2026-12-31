@@ -53,3 +53,6 @@ graft/
 
 # logo-design reference logos are other companies' trademarks: fetch with 00-hq/tools/logo_library.sh, never commit (19 Dec 2026)
 .claude/skills/logo-design/assets/library/svg/
+
+# ffmpeg-skill is fetched at a pinned commit by 00-hq/tools/ffmpeg_skill.sh, never committed (24 Dec 2026, A622)
+.cache/

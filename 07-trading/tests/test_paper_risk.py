@@ -53,8 +53,9 @@ def test_limits_never_looser_than_guard():
 
 
 def test_buy_needs_a_stop_below_entry():
-    assert "no_stop" in risk.check(buy(stop=None), book())
-    assert "no_stop" in risk.check(buy(stop=101.0), book())
+    import math
+    for bad in (None, math.nan, math.inf, -math.inf, 0.0, -5.0, 100.0, 101.0):
+        assert "no_stop" in risk.check(buy(stop=bad), book())
 
 
 def test_override_is_a_breach():

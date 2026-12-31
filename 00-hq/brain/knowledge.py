@@ -4,7 +4,7 @@ import gzip, math, os, re, sqlite3, sys
 from datetime import datetime
 
 from emb import Embedder
-from util import now_utc
+from util import IST, now_utc
 
 
 class Knowledge:
@@ -68,7 +68,7 @@ class Knowledge:
         terms = list(dict.fromkeys(self.terms(question) + [t.lower() for t in extra if t and t.lower() not in self.STOP]))[:32]
         if not self.ok() or not (terms or kinds):
             return []
-        today, lists = now_utc().date(), []
+        today, lists = now_utc().astimezone(IST).date(), []
         for path in [self.path] + [p for p in self.extra if os.path.exists(p)]:
             try:
                 lists.append(self._order(self._rows(path, terms, kinds), today, kinds))

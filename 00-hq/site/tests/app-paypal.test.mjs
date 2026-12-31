@@ -18,6 +18,9 @@ const post = (url, body, headers = {}) => new Request(`https://kalpalabs.dpdns.o
 const J = (obj, status = 200) => new Response(JSON.stringify(obj), { status });
 
 beforeEach(() => { _reset(); _resetToken(); });
+// 24 Dec 2026: the photo offers ship paused until /apps/photo/ is live (app-pay.test.mjs checks that); the PayPal flow is
+// still tested with them switched on.
+for (const id of ["photo-in", "photo-intl"]) product(id).on_sale = true;
 
 // PayPal, faked: one $4.99 order for photo-intl. capture() can be told to fail, pend, or answer "already captured".
 function fakePaypal({ capture = "ok", custom = "photo-intl", value: v = "4.99", currency = "USD", captureStatus = "COMPLETED", verify = "SUCCESS" } = {}) {

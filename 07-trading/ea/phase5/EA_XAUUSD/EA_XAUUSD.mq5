@@ -349,7 +349,7 @@ int OnInit()
    }
 
    // --- Step 11: Log account state
-   Logger.Info("INIT", "Account state at startup",
+   Logger.Info("INIT", CClock::Line()); Logger.Info("INIT", "Account state at startup",   // A590 clock line first
       StringFormat("balance=%.2f equity=%.2f "
                    "profitable_days=%d daily_trades=%d daily_pnl=%.2f",
                    AccountInfoDouble(ACCOUNT_BALANCE),

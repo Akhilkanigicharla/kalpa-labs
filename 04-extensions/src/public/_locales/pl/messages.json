@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Autozapis kart i grup kart"
+  "message": "Tab Lifeboat – Zapisuj i przywracaj karty"
  },
  "extDesc": {
-  "message": "Sam zapisuje karty i grupy co 5 minut. Przywracanie jednym kliknięciem po awarii. Udostępniaj linkiem lub kodem QR. Bez konta."
+  "message": "Karty zniknęły po awarii lub aktualizacji? Tab Lifeboat sam zapisuje okna i grupy co 5 minut i przywraca je jednym kliknięciem."
  }
 }

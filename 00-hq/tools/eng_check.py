@@ -44,8 +44,7 @@ WORLDS = {
     "thali": ("02-jobcard/apps/thali", ["02-jobcard/apps/thali/netlify.toml"], ["02-jobcard/apps/thali/netlify/functions"], "02-jobcard/apps/thali/design"),  # b2 Kalpa Thali calorie tracker (A449)
     # b8 micro-apps (A448): Kalpa QR v1 static PWA + Kalpa QR Pro (dashboard + Cloudflare Worker in worker/src)
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], ["08-microapps/qr/worker/src"], "08-microapps/qr/design"),  # + Kalpa QR Pro Worker (23 Dec 2026)
-    # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions
-    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),
+    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),  # b8 PinVeil: static, no functions
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),
     "extension": ("04-extensions/src/entrypoints", [], [], "04-extensions/design"),
     # Python worlds (no public pages): secrets, timeouts, shell and eval checks only
@@ -54,19 +53,20 @@ WORLDS = {
     "kit-tracker-site": ("03-kits/tracker-app/web", ["03-kits/tracker-app/web/_headers"], [], "03-kits/design"),
     "finops": ("06-finops/src", [], [], "06-finops/design"),
     "trading": ("07-trading/src", [], [], "07-trading/design"),
-    "finops-site": ("06-finops/site/_dist", ["06-finops/site/_dist/_headers"], ["06-finops/src/api"], "06-finops/design"),  # built output: run 06-finops/site/build.py first
+    "finops-site": ("06-finops/site/_dist/ledger-peaks", ["06-finops/site/_dist/_headers"], ["06-finops/src/api"], "06-finops/design"),  # built output: run 06-finops/site/build.py first
     # 22 Dec 2026 standard gate (00-hq/quality/standard): every product gets the checks that fit it. Python/Node worlds with
     # no public pages get secrets, timeouts, shell and eval checks, like "kits".
     "agents": ("00-hq/agents", [], [], "00-hq/agents"),
     "marketing": ("00-hq/marketing", [], [], "00-hq/marketing"),
     "llm-router": ("00-hq/llm-router", [], [], "00-hq/llm-router"),
     "map-story": ("08-microapps/map-story", [], [], "08-microapps/map-story"),
-    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story"),
+    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story/design"),  # b8; its web app below is served at /chart-story/
+    "chart-story-site": ("08-microapps/chart-story/web", ["00-hq/site/netlify.toml"], [], "08-microapps/chart-story/design"),  # site headers, hq-site API
     "deals": ("05-deals/site/dist", ["05-deals/site/public/_headers"], ["05-deals/site/functions"], "05-deals/design"),  # built output: run `npm run build` first
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
 GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids", "thali"], "b3": ["kits", "kit-tracker-site"],
-          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil", "map-story", "chart-story"],
+          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil", "map-story", "chart-story", "chart-story-site"],
           "hq-agents": ["agents", "marketing", "llm-router"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)
@@ -561,7 +561,7 @@ def run(name):
         add("Inline on*= handlers", not handlers, ", ".join(handlers[:4]))
         spa = re.search(r'from = "/\*"\s*\n\s*to = "/index\.html"\s*\n\s*status = 200', conf)
         has404 = bool(spa) or any(p.name.startswith("404") for p in pages) or (ROOT / web / "404.html").exists() or (ROOT / web / "pages/404.astro").exists() \
-            or (ROOT / web).parent.joinpath("src/pages/404.astro").exists()  # Astro source, so an unbuilt dist/ doesn't fail it
+            or any((ROOT / web).parent.joinpath(f).exists() for f in ("src/pages/404.astro", "404.html"))  # Astro source (unbuilt dist/ passes); or an app in a folder of a site whose 404 covers it (Ledger Peaks)
         add("Custom 404 page", has404, "single-page app: unknown paths open the app" if spa else "" if has404 else "add a 404 page")
     blank = [p.name for p in pages if blank_without_noopener(p.read_text(encoding="utf-8", errors="ignore"))]
     add("target=_blank has rel=noopener", not blank, ", ".join(blank[:4]))
@@ -597,7 +597,7 @@ def run(name):
     ai = [f for f in srv if LLM.search(f.read_text(encoding="utf-8", errors="ignore"))]
     nofo = [f.name for f in ai if not re.search(r"fallback|MODELS|models\.json|next model|for \(const (m|model) of", f.read_text(encoding="utf-8", errors="ignore"), re.I)]
     add("Failover (AI calls fall back to another model or a fixed reply)", not nofo, ", ".join(nofo[:4]) or (f"{len(ai)} file(s) call AI, all with fallback" if ai else "no AI calls"))
-    calls = [p for p in js if re.search(r"\bfetch\(", p.read_text(encoding="utf-8", errors="ignore"))]
+    calls = [p for p in js if "test" not in p.parts and "tests" not in p.parts and ".test." not in p.name and ".browser." not in p.name and re.search(r"\bfetch\(", p.read_text(encoding="utf-8", errors="ignore"))]
     nocatch = [p.name for p in calls if not re.search(r"\.catch\(|catch\s*(\(|\{)", p.read_text(encoding="utf-8", errors="ignore"))]
     add("Graceful Degradation (browser fetch failures are caught)", not nocatch, ", ".join(nocatch[:4]) or (f"{len(calls)} file(s) call the server, all catch errors" if calls else "no server calls"))
     if pages:

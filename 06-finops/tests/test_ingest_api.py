@@ -95,4 +95,5 @@ def test_callback_buffer_is_bounded():
 @pytest.mark.skipif(subprocess.run(["node", "--version"], capture_output=True).returncode != 0, reason="node missing")
 def test_js_ingest_suite():
     r = subprocess.run(["node", "--test"], cwd=API, capture_output=True, text=True)
-    assert r.returncode == 0, r.stdout[-800:]
+    bad = [x for x in r.stdout.splitlines() if "not ok" in x or "error:" in x]
+    assert r.returncode == 0, "\n".join(bad)[:800] or r.stdout[-800:]

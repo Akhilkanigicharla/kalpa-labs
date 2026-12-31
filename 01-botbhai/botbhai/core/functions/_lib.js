@@ -147,7 +147,10 @@ function inboxStatus(state, nowMs = Date.now()) {
 
 // ---------- WhatsApp senders
 const GRAPH = "https://graph.facebook.com/v21.0";
+const WA = require("../waprovider.js");
 async function graph(path, { method = "GET", token, body } = {}) {
+  // Message sends go through the chosen provider (core/waprovider.js: Meta direct, 360dialog or Twilio). Meta direct is the default and is unchanged.
+  if (method === "POST" && /^[^/]+\/messages$/.test(path) && WA.providerName() !== "meta") return WA.send(path.split("/")[0], body);
   const res = await fetch(`${GRAPH}/${path}`, { method, headers: { Authorization: `Bearer ${token || process.env.WA_ACCESS_TOKEN}`, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(10000) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`Graph ${res.status}: ${JSON.stringify(data.error || data)}`);

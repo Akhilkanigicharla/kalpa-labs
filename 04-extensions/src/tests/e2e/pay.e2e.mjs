@@ -23,6 +23,7 @@ const ext = path.join(root, ".output/chrome-mv3");
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "lifeboat-pay-"));
 const ctx = await chromium.launchPersistentContext(profile, { headless: true, channel: "chromium",
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"] });
+await ctx.addInitScript(() => { try { localStorage.setItem("tlb-group", "all"); } catch { /* storage off */ } });   // settings groups (25 Dec): tests reach every section at once
 let failed = false;
 const check = (ok, m) => { console.log(`  ${ok ? "✓" : "✗"} ${m}`); if (!ok) failed = true; };
 const key = (kind, ago = 0, k = priv) => sign(k, { kind, id: `test-${kind}-${ago}`, now: Date.now() - ago });
@@ -45,7 +46,7 @@ try {
     await pg.waitForFunction(() => !/Checking/.test(document.querySelector("#key-msg").textContent), null, { timeout: 5000 });
     return (await pg.textContent("#key-msg")).trim();
   };
-  check(/Paste the whole licence key/.test(await tryKey("")), "an empty box asks for the key, nothing is sent");
+  check(/Paste the payment ID/.test(await tryKey("")), "an empty box asks for the payment ID, nothing is sent");
   check(/doesn't look like a Tab Lifeboat key/.test(await tryKey("hello")), "a random text is refused in plain words");
   check(/isn't valid/.test(await tryKey(await key("month", 0, stranger))), "a key signed by someone else is refused");
   check(/run out/.test(await tryKey(await key("week", 30 * DAY))), "an expired weekly key is refused (renew message)");
@@ -57,7 +58,7 @@ try {
   const [thanks] = await Promise.all([ctx.waitForEvent("page", { timeout: 8000 }), pg.click("#key-go")]);
   await thanks.waitForLoadState(); await thanks.waitForFunction(() => document.querySelector("#plan-line").textContent.length > 10, null, { timeout: 5000 });
   check(/payment complete/i.test(thanks.url() + (await thanks.textContent("h1"))), `payment page opened: "${(await thanks.textContent("h1")).trim()}"`);
-  check(/Pro, monthly\. It renews or ends on/.test(await thanks.textContent("#plan-line")), `plan line: "${(await thanks.textContent("#plan-line")).trim()}"`);
+  check(/You have Pro until /.test(await thanks.textContent("#plan-line")), `plan line: "${(await thanks.textContent("#plan-line")).trim()}"`);
   { // v2.6: Drive lines only when this build can turn Drive on (no OAuth client in CI builds)
     const drive = await thanks.evaluate(() => chrome.runtime.sendMessage({ type: "drive-status" }));
     const items = await thanks.locator("#unlocked li").allTextContents();
@@ -71,7 +72,7 @@ try {
   for (const scheme of ["light", "dark"]) { await thanks.setViewportSize({ width: 390, height: 1100 }); await thanks.emulateMedia({ colorScheme: scheme }); await thanks.waitForTimeout(300); await thanks.screenshot({ path: path.join(out, `pay-complete-${scheme}.png`), fullPage: true }); }
   check((await plan()) === "pro", "Pro is on everywhere after the payment");
   await pg.reload(); await pg.waitForFunction(() => /You have Pro, monthly/.test(document.querySelector("#trial-state").textContent), null, { timeout: 5000 }).catch(() => {});
-  check(/You have Pro, monthly/.test(await pg.textContent("#trial-state")), "settings say which plan and when it renews");
+  check(/You have Pro until /.test(await pg.textContent("#trial-state")), "settings say when Pro ends (one-time payment, nothing renews)");
   check(await pg.isVisible("#key-off") && !(await pg.isVisible("#key-form")), "settings offer to remove the key, not to paste another");
   await pg.screenshot({ path: path.join(out, "pay-settings-pro.png") });
   await thanks.click("#go-pro"); await thanks.waitForURL(/options\.html#pro/, { timeout: 5000 }).catch(() => {});
@@ -83,7 +84,7 @@ try {
   const popup = await ctx.newPage(); await popup.setViewportSize({ width: 380, height: 700 });
   const trialText = async () => { await popup.goto(`chrome-extension://${id}/popup.html`); await popup.waitForTimeout(700); return (await popup.isVisible("#trial")) ? (await popup.textContent("#trial")).trim() : ""; };
   await put(await key("week", 6 * DAY));
-  check((await status()).phase === "soon" && /Pro renews or ends on/.test(await trialText()), "a week in its last day: the popup says when it renews or ends");
+  check((await status()).phase === "soon" && /Pro ends on/.test(await trialText()), "a week in its last day: the popup says when Pro ends (one-time payment, nothing renews)");
   await popup.screenshot({ path: path.join(out, "pay-popup-soon.png") });
   await put(await key("week", 8 * DAY));
   check((await status()).phase === "grace" && (await plan()) === "pro" && /renewal processing/.test(await trialText()), "renewal still processing: Pro stays on, the popup says so");

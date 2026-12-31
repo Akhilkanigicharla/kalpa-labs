@@ -1,0 +1,333 @@
+{
+ "v": 1,
+ "exam": "tgpsc-group-3",
+ "id": "paper1-1",
+ "paper": 1,
+ "minutes": 15,
+ "checked": "2026-12-26",
+ "title": {
+  "en": "Practice set 1: TGPSC Group 3 Paper I Foundation",
+  "te": "అభ్యాస పత్రం 1: TGPSC గ్రూప్ 3 పేపర్ I"
+ },
+ "note": {
+  "en": "10-question syllabus-aligned starter set by Kalpa Labs (not an official TGPSC paper).",
+  "te": "అధికారిక సిలబస్ ఆధారంగా కల్ప ల్యాబ్స్ తయారుచేసిన 10 ప్రశ్నల అభ్యాస పత్రం."
+ },
+ "sections": [
+  {
+   "en": "5. World Geography, Indian Geography and Geography of Telangana State."
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "s": 0,
+   "q": {
+    "en": "Which is the longest river flowing through Telangana?",
+    "te": "తెలంగాణలో ప్రవహించే అత్యంత పొడవైన నది ఏది?"
+   },
+   "o": [
+    {
+     "en": "Krishna",
+     "te": "కృష్ణా"
+    },
+    {
+     "en": "Godavari",
+     "te": "గోదావరి"
+    },
+    {
+     "en": "Pranhita",
+     "te": "ప్రాణహిత"
+    },
+    {
+     "en": "Tungabhadra",
+     "te": "తుంగభద్ర"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Godavari is the longest river in Telangana and Peninsular India.",
+    "te": "గోదావరి తెలంగాణలో మరియు దక్షిణ భారతదేశంలో అత్యంత పొడవైన నది."
+   }
+  },
+  {
+   "n": 2,
+   "s": 0,
+   "q": {
+    "en": "Kawal Tiger Reserve is situated in which district of Telangana?",
+    "te": "కవాల్ టైగర్ రిజర్వ్ తెలంగాణలోని ఏ జిల్లాలో ఉంది?"
+   },
+   "o": [
+    {
+     "en": "Mancherial",
+     "te": "మంచిర్యాల"
+    },
+    {
+     "en": "Nagarkurnool",
+     "te": "నాగర్‌కర్నూల్"
+    },
+    {
+     "en": "Khammam",
+     "te": "ఖమ్మం"
+    },
+    {
+     "en": "Nalgonda",
+     "te": "నల్గొండ"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Kawal Tiger Reserve is in Jannaram, Mancherial district.",
+    "te": "కవాల్ టైగర్ రిజర్వ్ మంచిర్యాల జిల్లా జన్నారంలో ఉంది."
+   }
+  },
+  {
+   "n": 3,
+   "s": 0,
+   "q": {
+    "en": "Which soil type covers the largest area in Telangana?",
+    "te": "తెలంగాణలో అత్యధిక విస్తీర్ణంలో ఉన్న నేలలు ఏవి?"
+   },
+   "o": [
+    {
+     "en": "Alluvial soils",
+     "te": "ఒండ్రు నేలలు"
+    },
+    {
+     "en": "Red soils (Chalka/Dubba)",
+     "te": "ఎర్ర నేలలు (చల్కా/దుబ్బ)"
+    },
+    {
+     "en": "Laterite soils",
+     "te": "లేటరైట్ నేలలు"
+    },
+    {
+     "en": "Saline soils",
+     "te": "చౌడు నేలలు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Red soils (Chalka and Dubba) cover over half of Telangana's agricultural land.",
+    "te": "తెలంగాణలో సగానికి పైగా భూభాగంలో ఎర్ర నేలలు ఉన్నాయి."
+   }
+  },
+  {
+   "n": 4,
+   "s": 0,
+   "q": {
+    "en": "Singareni Collieries is famous for mining which mineral in Telangana?",
+    "te": "తెలంగాణలో సింగరేణి కాలరీస్ ఏ ఖనిజ తవ్వకానికి ప్రసిద్ధి చెందింది?"
+   },
+   "o": [
+    {
+     "en": "Iron ore",
+     "te": "ఇనుప ఖనిజం"
+    },
+    {
+     "en": "Coal",
+     "te": "బొగ్గు"
+    },
+    {
+     "en": "Bauxite",
+     "te": "బాక్సైట్"
+    },
+    {
+     "en": "Mica",
+     "te": "మైకా"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Singareni Collieries Company Limited mines coal across the Godavari valley coalfields.",
+    "te": "గోదావరి లోయ బొగ్గు క్షేత్రాలలో సింగరేణి బొగ్గును వెలికితీస్తుంది."
+   }
+  },
+  {
+   "n": 5,
+   "s": 0,
+   "q": {
+    "en": "Which Pass connects Jammu and Srinagar across the Pir Panjal range?",
+    "te": "పీర్ పంజాల్ శ్రేణిలో జమ్మూ-శ్రీనగర్‌లను కలిపే కనుమ ఏది?"
+   },
+   "o": [
+    {
+     "en": "Nathu La",
+     "te": "నాథులా"
+    },
+    {
+     "en": "Banihal Pass",
+     "te": "బనిహాల్ కనుమ"
+    },
+    {
+     "en": "Lipulekh",
+     "te": "లిపులేఖ్"
+    },
+    {
+     "en": "Bomdi La",
+     "te": "బొమ్డిలా"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Banihal Pass (with Jawahar Tunnel) connects Jammu with the Kashmir Valley.",
+    "te": "బనిహాల్ కనుమ జమ్మూను కాశ్మీర్ లోయతో కలుపుతుంది."
+   }
+  },
+  {
+   "n": 6,
+   "s": 0,
+   "q": {
+    "en": "Which state receives the highest rainfall from the retreating (North-East) monsoon?",
+    "te": "తిరోగమన (ఈశాన్య) రుతుపవనాల వల్ల అత్యధిక వర్షపాతం పొందే రాష్ట్రం ఏది?"
+   },
+   "o": [
+    {
+     "en": "Kerala",
+     "te": "కేరళ"
+    },
+    {
+     "en": "Tamil Nadu",
+     "te": "తమిళనాడు"
+    },
+    {
+     "en": "Maharashtra",
+     "te": "మహారాష్ట్ర"
+    },
+    {
+     "en": "Gujarat",
+     "te": "గుజరాత్"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Tamil Nadu receives most of its annual rainfall during October–December from the North-East monsoon.",
+    "te": "అక్టోబర్-డిసెంబర్ మధ్య ఈశాన్య రుతుపవనాల వల్ల తమిళనాడులో అత్యధిక వర్షం కురుస్తుంది."
+   }
+  },
+  {
+   "n": 7,
+   "s": 0,
+   "q": {
+    "en": "The Tropic of Cancer passes through how many Indian states?",
+    "te": "కర్కట రేఖ భారతదేశంలోని ఎన్ని రాష్ట్రాల గుండా పోతుంది?"
+   },
+   "o": [
+    {
+     "en": "6",
+     "te": "6"
+    },
+    {
+     "en": "7",
+     "te": "7"
+    },
+    {
+     "en": "8",
+     "te": "8"
+    },
+    {
+     "en": "9",
+     "te": "9"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "8 states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram.",
+    "te": "8 రాష్ట్రాలు: గుజరాత్, రాజస్థాన్, MP, ఛత్తీస్‌గఢ్, జార్ఖండ్, పశ్చిమ బెంగాల్, త్రిపుర, మిజోరం."
+   }
+  },
+  {
+   "n": 8,
+   "s": 0,
+   "q": {
+    "en": "Nagarjuna Sagar Dam is built across which river?",
+    "te": "నాగార్జున సాగర్ ఆనకట్ట ఏ నదిపై నిర్మించబడింది?"
+   },
+   "o": [
+    {
+     "en": "Godavari",
+     "te": "గోదావరి"
+    },
+    {
+     "en": "Krishna",
+     "te": "కృష్ణా"
+    },
+    {
+     "en": "Pennar",
+     "te": "పెన్నా"
+    },
+    {
+     "en": "Kaveri",
+     "te": "కావేరి"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Nagarjuna Sagar Dam is built across the Krishna River between Nalgonda and Palnadu.",
+    "te": "నాగార్జున సాగర్ ఆనకట్ట కృష్ణా నదిపై నిర్మించబడింది."
+   }
+  },
+  {
+   "n": 9,
+   "s": 0,
+   "q": {
+    "en": "Which is the deepest oceanic trench on Earth?",
+    "te": "భూమిపై అత్యంత లోతైన సముద్ర గర్తం ఏది?"
+   },
+   "o": [
+    {
+     "en": "Java Trench",
+     "te": "జావా గర్తం"
+    },
+    {
+     "en": "Mariana Trench",
+     "te": "మరియానా గర్తం"
+    },
+    {
+     "en": "Puerto Rico Trench",
+     "te": "ప్యూర్టో రికో గర్తం"
+    },
+    {
+     "en": "Tonga Trench",
+     "te": "టోంగా గర్తం"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Mariana Trench (Challenger Deep) in the western Pacific Ocean is the deepest known point.",
+    "te": "పసిఫిక్ మహాసముద్రంలోని మరియానా గర్తం అత్యంత లోతైనది."
+   }
+  },
+  {
+   "n": 10,
+   "s": 0,
+   "q": {
+    "en": "Pakhal Lake in Telangana is located in which district?",
+    "te": "తెలంగాణలోని పాకాల సరస్సు ఏ జిల్లాలో ఉంది?"
+   },
+   "o": [
+    {
+     "en": "Warangal",
+     "te": "వరంగల్"
+    },
+    {
+     "en": "Adilabad",
+     "te": "ఆదిలాబాద్"
+    },
+    {
+     "en": "Nizamabad",
+     "te": "నిజామాబాద్"
+    },
+    {
+     "en": "Medak",
+     "te": "మెదక్"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Pakhal Lake is a man-made Kakatiya-era lake in Warangal district.",
+    "te": "పాకాల సరస్సు వరంగల్ జిల్లాలో ఉంది."
+   }
+  }
+ ]
+}

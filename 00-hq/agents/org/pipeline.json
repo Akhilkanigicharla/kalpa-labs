@@ -5,50 +5,184 @@
    "owner": "exec-gatekeeper",
    "component": "reliability",
    "stage": "G0 idea",
-   "state": "open",
+   "state": "held",
    "since": "2026-12-23T12:53:42Z",
    "rice": 1250.0,
    "sources": [
     "https://internal.kalpa.com/recent-results"
    ],
-   "history": []
+   "history": [
+    {
+     "stage": "G0 idea",
+     "by": "rnd-gate",
+     "verdict": "hold",
+     "at": "2026-12-25T12:44:00Z"
+    }
+   ]
   },
   "IDEA0034": {
    "title": "Premium Exam‑Kit Subscription",
    "owner": "exec-gatekeeper",
    "component": "kit",
    "stage": "G0 idea",
-   "state": "open",
+   "state": "held",
    "since": "2026-12-23T13:13:45Z",
    "rice": 166.67,
    "sources": [
     "https://internal.kalpa.com/recent-results"
    ],
-   "history": []
+   "history": [
+    {
+     "stage": "G0 idea",
+     "by": "rnd-gate",
+     "verdict": "hold",
+     "at": "2026-12-25T12:44:00Z"
+    }
+   ]
   },
   "IDEA0047": {
    "title": "Task Completion & Analytics API",
    "owner": "exec-gatekeeper",
    "component": "api",
    "stage": "G0 idea",
-   "state": "open",
+   "state": "held",
    "since": "2026-12-23T16:12:17Z",
    "rice": 1500.0,
    "sources": [
     "https://internal.kalpa.com/recent-results"
    ],
-   "history": []
+   "history": [
+    {
+     "stage": "G0 idea",
+     "by": "rnd-gate",
+     "verdict": "hold",
+     "at": "2026-12-25T12:44:04Z"
+    }
+   ]
   },
   "IDEA0048": {
    "title": "Performance Dashboard Browser Extension",
    "owner": "exec-gatekeeper",
    "component": "extension",
    "stage": "G0 idea",
-   "state": "open",
+   "state": "held",
    "since": "2026-12-23T16:25:09Z",
    "rice": 666.67,
    "sources": [
     "https://internal.kalpa.com/recent-results"
+   ],
+   "history": [
+    {
+     "stage": "G0 idea",
+     "by": "rnd-gate",
+     "verdict": "hold",
+     "at": "2026-12-25T12:44:04Z"
+    }
+   ]
+  },
+  "IDEA0162": {
+   "title": "Automated code review & test gating for Prototype Engineer",
+   "owner": "rnd-gate",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-25T10:32:16Z",
+   "rice": 50.0,
+   "sources": [
+    "https://docs.github.com/en/actions/automating-builds-and-tests/about-continuous-integration"
+   ],
+   "history": []
+  },
+  "IDEA0163": {
+   "title": "R&D review criteria checklist & schema validation process",
+   "owner": "rnd-gate",
+   "component": "process",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-25T11:00:28Z",
+   "rice": 20.0,
+   "sources": [
+    "https://json-schema.org/understanding-json-schema/"
+   ],
+   "history": []
+  },
+  "IDEA0243": {
+   "title": "Continuous automated evaluation framework for LLM prompts and tasks",
+   "owner": "eng-code-reviewer",
+   "component": "process",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-26T17:54:56Z",
+   "rice": 333.33,
+   "sources": [
+    "https://www.promptfoo.dev/docs/integrations/github-action/"
+   ],
+   "history": []
+  },
+  "IDEA0242": {
+   "title": "Automated PR evaluation pipeline with static analysis and LLM unit test validation",
+   "owner": "eng-code-reviewer",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-26T18:27:15Z",
+   "rice": 100.0,
+   "sources": [
+    "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python"
+   ],
+   "history": []
+  },
+  "IDEA0262": {
+   "title": "Automated Web and Mobile Regression Smoke Gate via GitHub Actions and Playwright",
+   "owner": "qa-regression-gate",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-27T05:57:28Z",
+   "rice": 500.0,
+   "sources": [
+    "https://playwright.dev/docs/emulation"
+   ],
+   "history": []
+  },
+  "IDEA0263": {
+   "title": "Free Automated Web Vitals and Mobile Usability Audit Check via Lighthouse CI",
+   "owner": "qa-regression-gate",
+   "component": "process",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-27T06:26:06Z",
+   "rice": 500.0,
+   "sources": [
+    "https://github.com/GoogleChrome/lighthouse-ci"
+   ],
+   "history": []
+  },
+  "IDEA0334": {
+   "title": "Automated SAST & Secret Scanning in CI/CD via Semgrep and TruffleHog",
+   "owner": "sec-appsec",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-28T21:00:39Z",
+   "rice": 800.0,
+   "sources": [
+    "https://github.com/semgrep/semgrep",
+    "https://github.com/trufflesecurity/trufflehog"
+   ],
+   "history": []
+  },
+  "IDEA0335": {
+   "title": "OWASP ASVS & ZAP Automated Baseline Security Review Process",
+   "owner": "sec-appsec",
+   "component": "process",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-28T21:29:25Z",
+   "rice": 533.33,
+   "sources": [
+    "https://owasp.org/www-project-application-security-verification-standard/",
+    "https://www.zaproxy.org/docs/docker/baseline-scan/"
    ],
    "history": []
   }

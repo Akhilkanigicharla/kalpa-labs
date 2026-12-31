@@ -20,6 +20,8 @@ export interface ListOpts {
   deleted: (row: Row) => void;
   /** extra buttons for the toolbar (the settings page adds "Edit tabs") */
   extra?: (row: Row) => HTMLButtonElement[];
+  /** v2.9: how many saved sessions to draw before "Show all {n} sessions" (the popup sets 12; unset draws all) */
+  limit?: number;
   /** how many tabs to draw before "Show all" */
   pageSize?: number;
   /** v0.5 usage insights (opt-in, see lib/telemetry.ts): which page the list is on, and the sender */
@@ -52,10 +54,12 @@ export function favicon(url: string, size = 16): HTMLElement {
   const host = hostOf(url);
   const tile = el("span", "fav fav-letter", (host[0] ?? "•").toUpperCase()); tile.setAttribute("aria-hidden", "true");
   if (import.meta.env.BROWSER === "firefox" || !restorable(url)) return tile;
-  const img = el("img", "fav"); img.alt = ""; img.width = size; img.height = size; img.decoding = "async"; img.loading = "lazy";
+  // v2.9: the letter shows until the icon arrives, so a slow or off-screen icon never leaves an empty box
+  const img = el("img", "fav fav-img"); img.alt = ""; img.width = size; img.height = size; img.decoding = "async";
   img.src = `${(browser.runtime.getURL as (p: string) => string)("/_favicon/")}?pageUrl=${encodeURIComponent(url)}&size=${size * 2}`;
-  img.onerror = () => img.replaceWith(tile);
-  return img;
+  img.onerror = () => img.remove();
+  tile.classList.add("fav-under"); tile.append(img);
+  return tile;
 }
 
 const KIND: Record<string, string> = { auto: "Auto", import: "Imported" };
@@ -64,6 +68,7 @@ const GROUP_COLOR: Record<string, string> = { grey: "#5f6368", blue: "#1a73e8", 
 /** Rows the person opened stay open when the list redraws (after Star, Rename, Undo…). */
 const openIds = new Set<string>();
 let showOlder = false;
+let allKept = false;
 
 /** v0.5.1: saved and imported sessions first; automatic snapshots folded under the newest one, so a day of 5-minute
  *  snapshots doesn't bury what the person saved on purpose. */
@@ -71,7 +76,13 @@ export function renderSessions(ul: HTMLElement, rows: Row[], o: ListOpts, empty 
   ul.replaceChildren(); ul.removeAttribute("aria-busy");
   if (!rows.length) { const li = el("li", "empty", empty); ul.append(li); return; }
   const kept = rows.filter((r) => r.kind !== "auto"), autos = rows.filter((r) => r.kind === "auto");
-  for (const r of kept) ul.append(sessionRow(r, o));
+  const cut = o.limit && !allKept && kept.length > o.limit ? o.limit : kept.length;
+  for (const r of kept.slice(0, cut)) ul.append(sessionRow(r, o));
+  if (cut < kept.length) {
+    const li = el("li", "more-row"); const b = button(`Show all ${kept.length} sessions`, "link more");
+    b.onclick = () => { allKept = true; renderSessions(ul, rows, o, empty); };
+    li.append(b); ul.append(li);
+  }
   if (!autos.length) return;
   const head = el("li", "group-label", autos.length === 1 ? "Automatic snapshot" : `Automatic snapshots · newest of ${n(autos.length)}`);
   ul.append(head, sessionRow(autos[0]!, o));

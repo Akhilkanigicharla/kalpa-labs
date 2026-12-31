@@ -42,3 +42,18 @@ Not worth it for the company brain, the gold quant agents or the marketing agent
 GitHub > Actions > **oracle-coder-deploy** > Run workflow, mode `smoke`, engine `dsh`. That installs Node.js 24 and dsh
 `0.3.0-rc.4` on the second Oracle server and checks which free model can finish a real tool task. Engine `claude` switches
 back. Until then nothing on the server changes.
+
+## Used since 24 Dec 2026: the free builder's second try
+Akhil asked whether the harness is in use. It was not: every coder deploy ran with engine `keep`. Side-by-side trial the same day, same
+free model (Nemotron 3.5 Super on OpenRouter), scored by checks neither engine saw (branch `trial/dsh-vs-builder-2026-12-24`, runs
+51585032326 and 51593276042):
+
+| Engine | Task | Result | Model calls | Minutes |
+|---|---|---|---|---|
+| DeepSeek Harness | spend jump | 9 of 9 | 10 | 5.6 |
+| DeepSeek Harness | fix list | 12 of 12 | 12 | 3.5 |
+| Our builder | spend jump, 8,000-token answers | cut off twice, nothing written | 2 | 4.7 |
+| Our builder | spend jump, 32,000-token answers | 9 of 9 | 1 | 4.2 |
+| Our builder | fix list | not run: the day's 50 free calls were gone | 0 | 0 |
+
+Two tasks are a small sample. Both can do the work; ours costs a tenth of the calls. Akhil's pick: "Yes, as second try" (`00-hq/autoship/second_try.py`).

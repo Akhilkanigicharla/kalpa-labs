@@ -1,0 +1,6088 @@
+{
+ "prices": [
+  "2009-01-01 20:31:00",
+  "2026-12-11 20:07:00"
+ ],
+ "trades": 21189,
+ "leak": {
+  "changed": {},
+  "trades_compared": 2460,
+  "inputs": 102
+ },
+ "inputs": [
+  "setup",
+  "side",
+  "hour",
+  "wday",
+  "vol",
+  "stopw",
+  "mom60",
+  "mom240",
+  "mom1440",
+  "rngpos",
+  "c_hammer",
+  "c_engulf",
+  "c_star",
+  "ob_bos",
+  "mtf_h4",
+  "mtf_room",
+  "mtf_m15",
+  "mtf_m5",
+  "vw_dist",
+  "vw_rvol",
+  "oc_dayopen",
+  "oc_prevday",
+  "oc_london",
+  "tt_20",
+  "tt_55",
+  "ps_loss3",
+  "ps_setup_last",
+  "ob_same",
+  "ob_opp",
+  "td_h4_bos",
+  "td_h4_ema",
+  "td_liq_room",
+  "td_liq_risk",
+  "td_sweep",
+  "td_m15_fvg",
+  "td_m15_pos",
+  "td_m5_bos",
+  "td_m5_engulf",
+  "td_score",
+  "of_delta60",
+  "of_up60",
+  "of_twap",
+  "of_poc",
+  "fvg_block",
+  "fvg_with",
+  "ema9_side",
+  "ema9_slope",
+  "ema9_m5_side",
+  "ema9_m5_slope",
+  "ema21_m5_side",
+  "ema21_m5_slope",
+  "ema50_m5_side",
+  "ema50_m5_slope",
+  "ema9_m15_side",
+  "ema9_m15_slope",
+  "ema21_m15_side",
+  "ema21_m15_slope",
+  "ema50_m15_side",
+  "ema50_m15_slope",
+  "ema9_h1_side",
+  "ema9_h1_slope",
+  "ema21_h1_side",
+  "ema21_h1_slope",
+  "ema50_h1_side",
+  "ema50_h1_slope",
+  "ema9_h4_side",
+  "ema9_h4_slope",
+  "ema21_h4_side",
+  "ema21_h4_slope",
+  "ema50_h4_side",
+  "ema50_h4_slope",
+  "ema_align",
+  "asia_pos",
+  "asia_break",
+  "lon_orb",
+  "week_open_dist",
+  "month_open_dist",
+  "round10_ahead",
+  "round50_ahead",
+  "h_to_pm_fix",
+  "moy_sin",
+  "moy_cos",
+  "sess_asia",
+  "sess_london",
+  "sess_overlap",
+  "sess_ny_late",
+  "cal_h_to_next",
+  "cal_h_since",
+  "vol_rank250",
+  "hmm_hivol",
+  "mac_dxy_ret5",
+  "mac_dxy_ret20",
+  "mac_ry_chg5",
+  "mac_ry_lvl",
+  "mac_us10_chg5",
+  "mac_vix_chg5",
+  "mac_vix_lvl",
+  "cot_net",
+  "cot_chg4",
+  "cot_chg13",
+  "cot_rank3y",
+  "fn_tone"
+ ],
+ "top20": [
+  "mac_vix_lvl",
+  "mac_ry_lvl",
+  "mac_dxy_ret5",
+  "of_poc",
+  "mac_dxy_ret20",
+  "cot_chg13",
+  "cot_rank3y",
+  "cot_chg4",
+  "tt_55",
+  "vol_rank250",
+  "td_liq_room",
+  "mom1440",
+  "cot_net",
+  "tt_20",
+  "week_open_dist",
+  "mac_ry_chg5",
+  "month_open_dist",
+  "mac_vix_chg5",
+  "mac_us10_chg5",
+  "vol"
+ ],
+ "random": {
+  "A": {
+   "bot": -0.0485,
+   "random_mean": -0.0725,
+   "random_best": -0.0453,
+   "beats": 99,
+   "of": 100
+  },
+  "C": {
+   "bot": -0.0168,
+   "random_mean": -0.0688,
+   "random_best": -0.0398,
+   "beats": 100,
+   "of": 100
+  },
+  "D": {
+   "bot": -0.0218,
+   "random_mean": -0.0709,
+   "random_best": -0.0448,
+   "beats": 100,
+   "of": 100
+  },
+  "B": {
+   "bot": 0.0156,
+   "random_mean": -0.0652,
+   "random_best": -0.0289,
+   "beats": 100,
+   "of": 100
+  },
+  "O": {
+   "bot": 0.0376,
+   "random_mean": -0.0604,
+   "random_best": -0.0215,
+   "beats": 100,
+   "of": 100
+  }
+ },
+ "ideas": {
+  "day candle so far agrees | exit A | 2017-2024": {
+   "trades": 5928,
+   "r": -0.0906,
+   "all_r": -0.1066,
+   "beats_random": 0.932
+  },
+  "day candle so far agrees | exit A | 2025-2026": {
+   "trades": 1367,
+   "r": 0.0192,
+   "all_r": 0.0231,
+   "beats_random": 0.472
+  },
+  "day candle so far agrees | exit O | 2017-2024": {
+   "trades": 5928,
+   "r": -0.0457,
+   "all_r": -0.0252,
+   "beats_random": 0.268
+  },
+  "day candle so far agrees | exit O | 2025-2026": {
+   "trades": 1367,
+   "r": 0.1086,
+   "all_r": 0.2789,
+   "beats_random": 0.046
+  },
+  "yesterday's candle agrees | exit A | 2017-2024": {
+   "trades": 6375,
+   "r": -0.1116,
+   "all_r": -0.1066,
+   "beats_random": 0.292
+  },
+  "yesterday's candle agrees | exit A | 2025-2026": {
+   "trades": 1519,
+   "r": 0.0905,
+   "all_r": 0.0231,
+   "beats_random": 0.998
+  },
+  "yesterday's candle agrees | exit O | 2017-2024": {
+   "trades": 6375,
+   "r": -0.0457,
+   "all_r": -0.0252,
+   "beats_random": 0.202
+  },
+  "yesterday's candle agrees | exit O | 2025-2026": {
+   "trades": 1519,
+   "r": 0.4313,
+   "all_r": 0.2789,
+   "beats_random": 0.958
+  },
+  "London first hour agrees | exit A | 2017-2024": {
+   "trades": 3794,
+   "r": -0.1001,
+   "all_r": -0.1066,
+   "beats_random": 0.692
+  },
+  "London first hour agrees | exit A | 2025-2026": {
+   "trades": 825,
+   "r": 0.0443,
+   "all_r": 0.0231,
+   "beats_random": 0.664
+  },
+  "London first hour agrees | exit O | 2017-2024": {
+   "trades": 3794,
+   "r": -0.0779,
+   "all_r": -0.0252,
+   "beats_random": 0.132
+  },
+  "London first hour agrees | exit O | 2025-2026": {
+   "trades": 825,
+   "r": 0.139,
+   "all_r": 0.2789,
+   "beats_random": 0.182
+  },
+  "2+ of the last 3 trades lost | exit A | 2017-2024": {
+   "trades": 3445,
+   "r": -0.0913,
+   "all_r": -0.1066,
+   "beats_random": 0.786
+  },
+  "2+ of the last 3 trades lost | exit A | 2025-2026": {
+   "trades": 766,
+   "r": 0.0787,
+   "all_r": 0.0231,
+   "beats_random": 0.844
+  },
+  "2+ of the last 3 trades lost | exit O | 2017-2024": {
+   "trades": 3445,
+   "r": 0.0352,
+   "all_r": -0.0252,
+   "beats_random": 0.888
+  },
+  "2+ of the last 3 trades lost | exit O | 2025-2026": {
+   "trades": 766,
+   "r": 0.5452,
+   "all_r": 0.2789,
+   "beats_random": 0.942
+  },
+  "0 of the last 3 trades lost | exit A | 2017-2024": {
+   "trades": 2738,
+   "r": -0.1279,
+   "all_r": -0.1066,
+   "beats_random": 0.144
+  },
+  "0 of the last 3 trades lost | exit A | 2025-2026": {
+   "trades": 709,
+   "r": 0.0419,
+   "all_r": 0.0231,
+   "beats_random": 0.612
+  },
+  "0 of the last 3 trades lost | exit O | 2017-2024": {
+   "trades": 2738,
+   "r": -0.07,
+   "all_r": -0.0252,
+   "beats_random": 0.208
+  },
+  "0 of the last 3 trades lost | exit O | 2025-2026": {
+   "trades": 709,
+   "r": -0.0127,
+   "all_r": 0.2789,
+   "beats_random": 0.03
+  },
+  "same setup's last trade won | exit A | 2017-2024": {
+   "trades": 5660,
+   "r": -0.1225,
+   "all_r": -0.1066,
+   "beats_random": 0.068
+  },
+  "same setup's last trade won | exit A | 2025-2026": {
+   "trades": 1448,
+   "r": 0.0758,
+   "all_r": 0.0231,
+   "beats_random": 0.972
+  },
+  "same setup's last trade won | exit O | 2017-2024": {
+   "trades": 5660,
+   "r": -0.0577,
+   "all_r": -0.0252,
+   "beats_random": 0.164
+  },
+  "same setup's last trade won | exit O | 2025-2026": {
+   "trades": 1448,
+   "r": 0.0978,
+   "all_r": 0.2789,
+   "beats_random": 0.02
+  }
+ },
+ "results": {
+  "DEMO now (v2.6 brain + sizer)": {
+   "sel": {
+    "trades": 7130,
+    "profit": -3775,
+    "worst_drop": 4523,
+    "pf": 0.89,
+    "win": 0.546,
+    "winners": 3891,
+    "losers": 3239,
+    "avg_win": 7.86,
+    "avg_loss": -10.6,
+    "worst_trade": -62.89,
+    "worst_day": -155,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 534,
+    "per_day": 3.42,
+    "sharpe": -0.66,
+    "by_year": {
+     "2017": -242,
+     "2018": -1750,
+     "2019": 183,
+     "2020": 884,
+     "2021": -833,
+     "2022": -418,
+     "2023": -777,
+     "2024": -822
+    },
+    "skipped": {
+     "min lot": 1463,
+     "setup 2 losses": 722,
+     "10 a day": 242,
+     "day stop": 22
+    }
+   },
+   "weak": {
+    "trades": 705,
+    "profit": 2014,
+    "worst_drop": 808,
+    "pf": 1.39,
+    "win": 0.569,
+    "winners": 401,
+    "losers": 304,
+    "avg_win": 17.98,
+    "avg_loss": -17.09,
+    "worst_trade": -72.63,
+    "worst_day": -146,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 58,
+    "per_day": 1.39,
+    "sharpe": 1.04,
+    "by_year": {
+     "2025": 559,
+     "2026": 1455
+    },
+    "skipped": {
+     "min lot": 1590,
+     "setup 2 losses": 35,
+     "10 a day": 7,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7150,
+    "profit": -967,
+    "worst_drop": 2398,
+    "pf": 0.97,
+    "win": 0.566,
+    "winners": 4048,
+    "losers": 3102,
+    "avg_win": 7.94,
+    "avg_loss": -10.67,
+    "worst_trade": -62.29,
+    "worst_day": -150,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 534,
+    "per_day": 3.43,
+    "sharpe": -0.17,
+    "by_year": {
+     "2017": 234,
+     "2018": -1220,
+     "2019": 609,
+     "2020": 1140,
+     "2021": -544,
+     "2022": -160,
+     "2023": -452,
+     "2024": -573
+    },
+    "skipped": {
+     "min lot": 1463,
+     "setup 2 losses": 705,
+     "10 a day": 242,
+     "day stop": 19
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 705,
+    "profit": 2179,
+    "worst_drop": 781,
+    "pf": 1.43,
+    "win": 0.584,
+    "winners": 412,
+    "losers": 293,
+    "avg_win": 17.73,
+    "avg_loss": -17.5,
+    "worst_trade": -72.43,
+    "worst_day": -145,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 58,
+    "per_day": 1.39,
+    "sharpe": 1.13,
+    "by_year": {
+     "2025": 683,
+     "2026": 1496
+    },
+    "skipped": {
+     "min lot": 1590,
+     "setup 2 losses": 35,
+     "10 a day": 7,
+     "day stop": 3
+    }
+   },
+   "dsr": 0.0
+  },
+  "His rule alone (A)": {
+   "sel": {
+    "trades": 7866,
+    "profit": -4331,
+    "worst_drop": 4578,
+    "pf": 0.83,
+    "win": 0.61,
+    "winners": 4801,
+    "losers": 3065,
+    "avg_win": 4.42,
+    "avg_loss": -8.33,
+    "worst_trade": -41.92,
+    "worst_day": -108,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 103,
+    "per_day": 3.77,
+    "sharpe": -1.16,
+    "by_year": {
+     "2017": -308,
+     "2018": -1110,
+     "2019": -52,
+     "2020": 304,
+     "2021": -822,
+     "2022": -937,
+     "2023": -733,
+     "2024": -672
+    },
+    "skipped": {
+     "setup 2 losses": 896,
+     "10 a day": 433,
+     "min lot": 375,
+     "day stop": 9
+    }
+   },
+   "weak": {
+    "trades": 910,
+    "profit": 147,
+    "worst_drop": 909,
+    "pf": 1.03,
+    "win": 0.62,
+    "winners": 564,
+    "losers": 346,
+    "avg_win": 8.9,
+    "avg_loss": -14.09,
+    "worst_trade": -49.57,
+    "worst_day": -87,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 10,
+    "per_day": 1.79,
+    "sharpe": 0.15,
+    "by_year": {
+     "2025": -380,
+     "2026": 527
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 92,
+     "10 a day": 26
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7882,
+    "profit": -1652,
+    "worst_drop": 2401,
+    "pf": 0.93,
+    "win": 0.627,
+    "winners": 4941,
+    "losers": 2941,
+    "avg_win": 4.64,
+    "avg_loss": -8.36,
+    "worst_trade": -41.52,
+    "worst_day": -103,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 103,
+    "per_day": 3.78,
+    "sharpe": -0.44,
+    "by_year": {
+     "2017": 141,
+     "2018": -630,
+     "2019": 354,
+     "2020": 546,
+     "2021": -560,
+     "2022": -669,
+     "2023": -422,
+     "2024": -411
+    },
+    "skipped": {
+     "setup 2 losses": 880,
+     "10 a day": 433,
+     "min lot": 375,
+     "day stop": 9
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 910,
+    "profit": 343,
+    "worst_drop": 809,
+    "pf": 1.07,
+    "win": 0.63,
+    "winners": 573,
+    "losers": 337,
+    "avg_win": 8.98,
+    "avg_loss": -14.25,
+    "worst_trade": -49.37,
+    "worst_day": -87,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 10,
+    "per_day": 1.79,
+    "sharpe": 0.35,
+    "by_year": {
+     "2025": -224,
+     "2026": 567
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 92,
+     "10 a day": 26
+    }
+   }
+  },
+  "v2.2 alone (B)": {
+   "sel": {
+    "trades": 7394,
+    "profit": -2276,
+    "worst_drop": 3794,
+    "pf": 0.94,
+    "win": 0.407,
+    "winners": 3012,
+    "losers": 4382,
+    "avg_win": 11.9,
+    "avg_loss": -8.7,
+    "worst_trade": -41.92,
+    "worst_day": -139,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 1560,
+    "per_day": 3.54,
+    "sharpe": -0.37,
+    "by_year": {
+     "2017": 148,
+     "2018": -2050,
+     "2019": -148,
+     "2020": 1272,
+     "2021": -1218,
+     "2022": 132,
+     "2023": -35,
+     "2024": -378
+    },
+    "skipped": {
+     "setup 2 losses": 1576,
+     "min lot": 375,
+     "10 a day": 220,
+     "day stop": 13,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 871,
+    "profit": 3027,
+    "worst_drop": 1080,
+    "pf": 1.45,
+    "win": 0.458,
+    "winners": 399,
+    "losers": 472,
+    "avg_win": 24.41,
+    "avg_loss": -14.22,
+    "worst_trade": -49.8,
+    "worst_day": -87,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 148,
+    "per_day": 1.71,
+    "sharpe": 1.31,
+    "by_year": {
+     "2025": 1574,
+     "2026": 1452
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 139,
+     "10 a day": 18
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7422,
+    "profit": 280,
+    "worst_drop": 2219,
+    "pf": 1.01,
+    "win": 0.432,
+    "winners": 3208,
+    "losers": 4213,
+    "avg_win": 11.55,
+    "avg_loss": -8.73,
+    "worst_trade": -41.52,
+    "worst_day": -136,
+    "losing_years": 3,
+    "reached_half_r_then_lost": 1564,
+    "per_day": 3.56,
+    "sharpe": 0.05,
+    "by_year": {
+     "2017": 583,
+     "2018": -1585,
+     "2019": 247,
+     "2020": 1511,
+     "2021": -976,
+     "2022": 369,
+     "2023": 248,
+     "2024": -116
+    },
+    "skipped": {
+     "setup 2 losses": 1548,
+     "min lot": 375,
+     "10 a day": 220,
+     "day stop": 13,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 874,
+    "profit": 3187,
+    "worst_drop": 1031,
+    "pf": 1.48,
+    "win": 0.476,
+    "winners": 416,
+    "losers": 458,
+    "avg_win": 23.63,
+    "avg_loss": -14.51,
+    "worst_trade": -49.6,
+    "worst_day": -85,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 149,
+    "per_day": 1.72,
+    "sharpe": 1.38,
+    "by_year": {
+     "2025": 1695,
+     "2026": 1492
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 134,
+     "10 a day": 20
+    }
+   }
+  },
+  "Breakeven then own exit (C)": {
+   "sel": {
+    "trades": 7859,
+    "profit": -3066,
+    "worst_drop": 3523,
+    "pf": 0.88,
+    "win": 0.603,
+    "winners": 4736,
+    "losers": 3123,
+    "avg_win": 4.75,
+    "avg_loss": -8.18,
+    "worst_trade": -41.92,
+    "worst_day": -108,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 126,
+    "per_day": 3.77,
+    "sharpe": -0.65,
+    "by_year": {
+     "2017": -467,
+     "2018": -1385,
+     "2019": -256,
+     "2020": 1433,
+     "2021": -682,
+     "2022": -685,
+     "2023": -664,
+     "2024": -359
+    },
+    "skipped": {
+     "setup 2 losses": 905,
+     "10 a day": 431,
+     "min lot": 375,
+     "day stop": 9
+    }
+   },
+   "weak": {
+    "trades": 907,
+    "profit": 642,
+    "worst_drop": 971,
+    "pf": 1.13,
+    "win": 0.596,
+    "winners": 541,
+    "losers": 366,
+    "avg_win": 10.28,
+    "avg_loss": -13.45,
+    "worst_trade": -49.57,
+    "worst_day": -87,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 18,
+    "per_day": 1.79,
+    "sharpe": 0.48,
+    "by_year": {
+     "2025": -115,
+     "2026": 756
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 95,
+     "10 a day": 26
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7879,
+    "profit": -395,
+    "worst_drop": 2416,
+    "pf": 0.98,
+    "win": 0.622,
+    "winners": 4904,
+    "losers": 2975,
+    "avg_win": 4.93,
+    "avg_loss": -8.26,
+    "worst_trade": -41.52,
+    "worst_day": -103,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 126,
+    "per_day": 3.78,
+    "sharpe": -0.08,
+    "by_year": {
+     "2017": -18,
+     "2018": -908,
+     "2019": 141,
+     "2020": 1675,
+     "2021": -420,
+     "2022": -417,
+     "2023": -353,
+     "2024": -95
+    },
+    "skipped": {
+     "setup 2 losses": 885,
+     "10 a day": 431,
+     "min lot": 375,
+     "day stop": 9
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 910,
+    "profit": 820,
+    "worst_drop": 926,
+    "pf": 1.17,
+    "win": 0.614,
+    "winners": 559,
+    "losers": 351,
+    "avg_win": 10.17,
+    "avg_loss": -13.85,
+    "worst_trade": -49.37,
+    "worst_day": -87,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 19,
+    "per_day": 1.79,
+    "sharpe": 0.61,
+    "by_year": {
+     "2025": 23,
+     "2026": 797
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 92,
+     "10 a day": 26
+    }
+   }
+  },
+  "C + lock at 1.5R (D)": {
+   "sel": {
+    "trades": 7865,
+    "profit": -3373,
+    "worst_drop": 3759,
+    "pf": 0.87,
+    "win": 0.61,
+    "winners": 4794,
+    "losers": 3071,
+    "avg_win": 4.62,
+    "avg_loss": -8.31,
+    "worst_trade": -41.92,
+    "worst_day": -108,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 104,
+    "per_day": 3.77,
+    "sharpe": -0.75,
+    "by_year": {
+     "2017": -371,
+     "2018": -1291,
+     "2019": -196,
+     "2020": 1046,
+     "2021": -837,
+     "2022": -589,
+     "2023": -777,
+     "2024": -359
+    },
+    "skipped": {
+     "setup 2 losses": 897,
+     "10 a day": 433,
+     "min lot": 375,
+     "day stop": 9
+    }
+   },
+   "weak": {
+    "trades": 910,
+    "profit": 827,
+    "worst_drop": 918,
+    "pf": 1.17,
+    "win": 0.616,
+    "winners": 561,
+    "losers": 349,
+    "avg_win": 10.18,
+    "avg_loss": -13.99,
+    "worst_trade": -49.57,
+    "worst_day": -87,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 1.79,
+    "sharpe": 0.62,
+    "by_year": {
+     "2025": -58,
+     "2026": 884
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 92,
+     "10 a day": 26
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7882,
+    "profit": -695,
+    "worst_drop": 2246,
+    "pf": 0.97,
+    "win": 0.627,
+    "winners": 4940,
+    "losers": 2942,
+    "avg_win": 4.84,
+    "avg_loss": -8.36,
+    "worst_trade": -41.52,
+    "worst_day": -103,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 104,
+    "per_day": 3.78,
+    "sharpe": -0.15,
+    "by_year": {
+     "2017": 79,
+     "2018": -811,
+     "2019": 210,
+     "2020": 1289,
+     "2021": -576,
+     "2022": -326,
+     "2023": -465,
+     "2024": -95
+    },
+    "skipped": {
+     "setup 2 losses": 880,
+     "10 a day": 433,
+     "min lot": 375,
+     "day stop": 9
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 910,
+    "profit": 1022,
+    "worst_drop": 851,
+    "pf": 1.21,
+    "win": 0.626,
+    "winners": 570,
+    "losers": 340,
+    "avg_win": 10.23,
+    "avg_loss": -14.15,
+    "worst_trade": -49.37,
+    "worst_day": -87,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 13,
+    "per_day": 1.79,
+    "sharpe": 0.77,
+    "by_year": {
+     "2025": 98,
+     "2026": 925
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 92,
+     "10 a day": 26
+    }
+   }
+  },
+  "Setups' own exits, no breakeven (reference)": {
+   "sel": {
+    "trades": 7080,
+    "profit": -529,
+    "worst_drop": 3770,
+    "pf": 0.99,
+    "win": 0.292,
+    "winners": 2068,
+    "losers": 5012,
+    "avg_win": 20.06,
+    "avg_loss": -8.38,
+    "worst_trade": -41.92,
+    "worst_day": -139,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 2287,
+    "per_day": 3.39,
+    "sharpe": -0.07,
+    "by_year": {
+     "2017": 386,
+     "2018": -2644,
+     "2019": -123,
+     "2020": 2641,
+     "2021": -1222,
+     "2022": 419,
+     "2023": 161,
+     "2024": -147
+    },
+    "skipped": {
+     "setup 2 losses": 1956,
+     "min lot": 375,
+     "10 a day": 138,
+     "day stop": 29,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 840,
+    "profit": 2006,
+    "worst_drop": 1488,
+    "pf": 1.26,
+    "win": 0.324,
+    "winners": 272,
+    "losers": 568,
+    "avg_win": 35.3,
+    "avg_loss": -13.37,
+    "worst_trade": -52.87,
+    "worst_day": -108,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 244,
+    "per_day": 1.65,
+    "sharpe": 0.96,
+    "by_year": {
+     "2025": 915,
+     "2026": 1092
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 186,
+     "10 a day": 2
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7111,
+    "profit": 1968,
+    "worst_drop": 2814,
+    "pf": 1.05,
+    "win": 0.32,
+    "winners": 2275,
+    "losers": 4836,
+    "avg_win": 18.66,
+    "avg_loss": -8.37,
+    "worst_trade": -41.52,
+    "worst_day": -136,
+    "losing_years": 2,
+    "reached_half_r_then_lost": 2294,
+    "per_day": 3.41,
+    "sharpe": 0.26,
+    "by_year": {
+     "2017": 805,
+     "2018": -2193,
+     "2019": 256,
+     "2020": 2864,
+     "2021": -987,
+     "2022": 680,
+     "2023": 437,
+     "2024": 107
+    },
+    "skipped": {
+     "setup 2 losses": 1933,
+     "min lot": 375,
+     "10 a day": 138,
+     "day stop": 21,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 847,
+    "profit": 2211,
+    "worst_drop": 1394,
+    "pf": 1.29,
+    "win": 0.355,
+    "winners": 301,
+    "losers": 546,
+    "avg_win": 32.29,
+    "avg_loss": -13.75,
+    "worst_trade": -52.67,
+    "worst_day": -106,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 245,
+    "per_day": 1.67,
+    "sharpe": 1.06,
+    "by_year": {
+     "2025": 1080,
+     "2026": 1131
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 179,
+     "10 a day": 2
+    }
+   }
+  },
+  "DEMO brain, small lots kept at 0.01": {
+   "sel": {
+    "trades": 7835,
+    "profit": -4069,
+    "worst_drop": 4808,
+    "pf": 0.89,
+    "win": 0.55,
+    "winners": 4309,
+    "losers": 3526,
+    "avg_win": 7.42,
+    "avg_loss": -10.22,
+    "worst_trade": -62.89,
+    "worst_day": -155,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 559,
+    "per_day": 3.75,
+    "sharpe": -0.7,
+    "by_year": {
+     "2017": -285,
+     "2018": -1764,
+     "2019": 136,
+     "2020": 879,
+     "2021": -889,
+     "2022": -489,
+     "2023": -815,
+     "2024": -843
+    },
+    "skipped": {
+     "setup 2 losses": 1029,
+     "10 a day": 409,
+     "min lot": 280,
+     "day stop": 26
+    }
+   },
+   "weak": {
+    "trades": 1072,
+    "profit": 2269,
+    "worst_drop": 971,
+    "pf": 1.29,
+    "win": 0.572,
+    "winners": 613,
+    "losers": 459,
+    "avg_win": 16.25,
+    "avg_loss": -16.76,
+    "worst_trade": -72.63,
+    "worst_day": -146,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 69,
+    "per_day": 2.11,
+    "sharpe": 1.07,
+    "by_year": {
+     "2025": 612,
+     "2026": 1656
+    },
+    "skipped": {
+     "min lot": 1102,
+     "setup 2 losses": 130,
+     "10 a day": 30,
+     "day stop": 6
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7857,
+    "profit": -1143,
+    "worst_drop": 2474,
+    "pf": 0.97,
+    "win": 0.57,
+    "winners": 4479,
+    "losers": 3378,
+    "avg_win": 7.51,
+    "avg_loss": -10.29,
+    "worst_trade": -62.29,
+    "worst_day": -150,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 560,
+    "per_day": 3.76,
+    "sharpe": -0.2,
+    "by_year": {
+     "2017": 195,
+     "2018": -1230,
+     "2019": 570,
+     "2020": 1153,
+     "2021": -598,
+     "2022": -214,
+     "2023": -467,
+     "2024": -552
+    },
+    "skipped": {
+     "setup 2 losses": 1010,
+     "10 a day": 409,
+     "min lot": 280,
+     "day stop": 23
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1073,
+    "profit": 2492,
+    "worst_drop": 931,
+    "pf": 1.33,
+    "win": 0.582,
+    "winners": 624,
+    "losers": 449,
+    "avg_win": 16.19,
+    "avg_loss": -16.95,
+    "worst_trade": -72.43,
+    "worst_day": -145,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 69,
+    "per_day": 2.11,
+    "sharpe": 1.18,
+    "by_year": {
+     "2025": 774,
+     "2026": 1718
+    },
+    "skipped": {
+     "min lot": 1102,
+     "setup 2 losses": 129,
+     "10 a day": 30,
+     "day stop": 6
+    }
+   }
+  },
+  "DEMO before the clock fix of 25 Dec (hour read in UTC)": {
+   "sel": {
+    "trades": 7247,
+    "profit": -3502,
+    "worst_drop": 4001,
+    "pf": 0.9,
+    "win": 0.546,
+    "winners": 3955,
+    "losers": 3292,
+    "avg_win": 8.2,
+    "avg_loss": -10.91,
+    "worst_trade": -62.89,
+    "worst_day": -156,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 546,
+    "per_day": 3.47,
+    "sharpe": -0.57,
+    "by_year": {
+     "2017": -370,
+     "2018": -1977,
+     "2019": 274,
+     "2020": 1176,
+     "2021": -1167,
+     "2022": 153,
+     "2023": -760,
+     "2024": -832
+    },
+    "skipped": {
+     "min lot": 1295,
+     "setup 2 losses": 725,
+     "10 a day": 284,
+     "day stop": 28
+    }
+   },
+   "weak": {
+    "trades": 759,
+    "profit": 2907,
+    "worst_drop": 1001,
+    "pf": 1.49,
+    "win": 0.552,
+    "winners": 419,
+    "losers": 340,
+    "avg_win": 21.22,
+    "avg_loss": -17.59,
+    "worst_trade": -73.99,
+    "worst_day": -168,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 62,
+    "per_day": 1.49,
+    "sharpe": 1.0,
+    "by_year": {
+     "2025": 1408,
+     "2026": 1500
+    },
+    "skipped": {
+     "min lot": 1532,
+     "setup 2 losses": 37,
+     "10 a day": 8,
+     "day stop": 4
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7265,
+    "profit": -600,
+    "worst_drop": 2105,
+    "pf": 0.98,
+    "win": 0.566,
+    "winners": 4109,
+    "losers": 3156,
+    "avg_win": 8.29,
+    "avg_loss": -10.99,
+    "worst_trade": -62.29,
+    "worst_day": -150,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 549,
+    "per_day": 3.48,
+    "sharpe": -0.1,
+    "by_year": {
+     "2017": 116,
+     "2018": -1430,
+     "2019": 726,
+     "2020": 1446,
+     "2021": -875,
+     "2022": 423,
+     "2023": -430,
+     "2024": -576
+    },
+    "skipped": {
+     "min lot": 1295,
+     "setup 2 losses": 709,
+     "10 a day": 284,
+     "day stop": 26
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 759,
+    "profit": 3080,
+    "worst_drop": 973,
+    "pf": 1.52,
+    "win": 0.567,
+    "winners": 430,
+    "losers": 329,
+    "avg_win": 20.9,
+    "avg_loss": -17.96,
+    "worst_trade": -73.79,
+    "worst_day": -167,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 62,
+    "per_day": 1.49,
+    "sharpe": 1.06,
+    "by_year": {
+     "2025": 1538,
+     "2026": 1542
+    },
+    "skipped": {
+     "min lot": 1532,
+     "setup 2 losses": 37,
+     "10 a day": 8,
+     "day stop": 4
+    }
+   }
+  },
+  "base R size only": {
+   "sel": {
+    "trades": 7884,
+    "profit": -4515,
+    "worst_drop": 4681,
+    "pf": 0.86,
+    "win": 0.61,
+    "winners": 4809,
+    "losers": 3075,
+    "avg_win": 5.72,
+    "avg_loss": -10.42,
+    "worst_trade": -62.89,
+    "worst_day": -140,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 104,
+    "per_day": 3.78,
+    "sharpe": -0.87,
+    "by_year": {
+     "2017": -220,
+     "2018": -1168,
+     "2019": 113,
+     "2020": 748,
+     "2021": -1077,
+     "2022": -1184,
+     "2023": -735,
+     "2024": -992
+    },
+    "skipped": {
+     "setup 2 losses": 895,
+     "10 a day": 439,
+     "min lot": 345,
+     "day stop": 16
+    }
+   },
+   "weak": {
+    "trades": 1063,
+    "profit": 349,
+    "worst_drop": 1255,
+    "pf": 1.05,
+    "win": 0.625,
+    "winners": 664,
+    "losers": 399,
+    "avg_win": 11.39,
+    "avg_loss": -18.08,
+    "worst_trade": -79.73,
+    "worst_day": -108,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 12,
+    "per_day": 2.09,
+    "sharpe": 0.24,
+    "by_year": {
+     "2025": -698,
+     "2026": 1047
+    },
+    "skipped": {
+     "min lot": 1157,
+     "setup 2 losses": 92,
+     "10 a day": 28
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7901,
+    "profit": -1328,
+    "worst_drop": 3095,
+    "pf": 0.96,
+    "win": 0.627,
+    "winners": 4953,
+    "losers": 2948,
+    "avg_win": 5.97,
+    "avg_loss": -10.48,
+    "worst_trade": -62.29,
+    "worst_day": -136,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 104,
+    "per_day": 3.79,
+    "sharpe": -0.26,
+    "by_year": {
+     "2017": 267,
+     "2018": -595,
+     "2019": 580,
+     "2020": 1046,
+     "2021": -750,
+     "2022": -856,
+     "2023": -340,
+     "2024": -679
+    },
+    "skipped": {
+     "setup 2 losses": 878,
+     "10 a day": 439,
+     "min lot": 345,
+     "day stop": 16
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1063,
+    "profit": 600,
+    "worst_drop": 1144,
+    "pf": 1.08,
+    "win": 0.639,
+    "winners": 679,
+    "losers": 384,
+    "avg_win": 11.37,
+    "avg_loss": -18.55,
+    "worst_trade": -79.53,
+    "worst_day": -106,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 12,
+    "per_day": 2.09,
+    "sharpe": 0.41,
+    "by_year": {
+     "2025": -509,
+     "2026": 1109
+    },
+    "skipped": {
+     "min lot": 1157,
+     "setup 2 losses": 92,
+     "10 a day": 28
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 3,
+    "boot": 0.27,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.0
+   }
+  },
+  "base R may skip": {
+   "sel": {
+    "trades": 5367,
+    "profit": -3498,
+    "worst_drop": 3884,
+    "pf": 0.88,
+    "win": 0.614,
+    "winners": 3297,
+    "losers": 2070,
+    "avg_win": 7.69,
+    "avg_loss": -13.94,
+    "worst_trade": -62.89,
+    "worst_day": -140,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 74,
+    "per_day": 2.57,
+    "sharpe": -0.69,
+    "by_year": {
+     "2017": 38,
+     "2018": -878,
+     "2019": 145,
+     "2020": 788,
+     "2021": -929,
+     "2022": -1193,
+     "2023": -630,
+     "2024": -839
+    },
+    "skipped": {
+     "brain": 3727,
+     "setup 2 losses": 369,
+     "min lot": 101,
+     "10 a day": 8,
+     "day stop": 7
+    }
+   },
+   "weak": {
+    "trades": 885,
+    "profit": 519,
+    "worst_drop": 1125,
+    "pf": 1.08,
+    "win": 0.641,
+    "winners": 567,
+    "losers": 318,
+    "avg_win": 13.03,
+    "avg_loss": -21.6,
+    "worst_trade": -79.73,
+    "worst_day": -102,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 10,
+    "per_day": 1.74,
+    "sharpe": 0.35,
+    "by_year": {
+     "2025": -548,
+     "2026": 1067
+    },
+    "skipped": {
+     "brain": 818,
+     "min lot": 606,
+     "setup 2 losses": 31
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5383,
+    "profit": -802,
+    "worst_drop": 2858,
+    "pf": 0.97,
+    "win": 0.635,
+    "winners": 3420,
+    "losers": 1963,
+    "avg_win": 7.93,
+    "avg_loss": -14.23,
+    "worst_trade": -62.29,
+    "worst_day": -136,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 74,
+    "per_day": 2.58,
+    "sharpe": -0.16,
+    "by_year": {
+     "2017": 432,
+     "2018": -395,
+     "2019": 527,
+     "2020": 1011,
+     "2021": -645,
+     "2022": -904,
+     "2023": -278,
+     "2024": -550
+    },
+    "skipped": {
+     "brain": 3727,
+     "setup 2 losses": 354,
+     "min lot": 101,
+     "10 a day": 8,
+     "day stop": 6
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 886,
+    "profit": 735,
+    "worst_drop": 1032,
+    "pf": 1.11,
+    "win": 0.659,
+    "winners": 584,
+    "losers": 302,
+    "avg_win": 12.89,
+    "avg_loss": -22.5,
+    "worst_trade": -79.53,
+    "worst_day": -100,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 10,
+    "per_day": 1.74,
+    "sharpe": 0.5,
+    "by_year": {
+     "2025": -387,
+     "2026": 1122
+    },
+    "skipped": {
+     "brain": 818,
+     "min lot": 606,
+     "setup 2 losses": 30
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 3,
+    "boot": 0.583,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.0
+   }
+  },
+  "base F size only": {
+   "sel": {
+    "trades": 7876,
+    "profit": -3743,
+    "worst_drop": 4612,
+    "pf": 0.9,
+    "win": 0.583,
+    "winners": 4594,
+    "losers": 3282,
+    "avg_win": 7.35,
+    "avg_loss": -11.42,
+    "worst_trade": -62.89,
+    "worst_day": -140,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 313,
+    "per_day": 3.77,
+    "sharpe": -0.66,
+    "by_year": {
+     "2017": 38,
+     "2018": -1842,
+     "2019": 94,
+     "2020": 950,
+     "2021": -1214,
+     "2022": -874,
+     "2023": -364,
+     "2024": -530
+    },
+    "skipped": {
+     "setup 2 losses": 897,
+     "10 a day": 438,
+     "min lot": 344,
+     "day stop": 24
+    }
+   },
+   "weak": {
+    "trades": 1075,
+    "profit": 1150,
+    "worst_drop": 1208,
+    "pf": 1.13,
+    "win": 0.588,
+    "winners": 632,
+    "losers": 443,
+    "avg_win": 16.19,
+    "avg_loss": -20.5,
+    "worst_trade": -79.73,
+    "worst_day": -171,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 44,
+    "per_day": 2.12,
+    "sharpe": 0.64,
+    "by_year": {
+     "2025": -96,
+     "2026": 1247
+    },
+    "skipped": {
+     "min lot": 1142,
+     "setup 2 losses": 92,
+     "10 a day": 28,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7895,
+    "profit": -593,
+    "worst_drop": 2678,
+    "pf": 0.98,
+    "win": 0.6,
+    "winners": 4738,
+    "losers": 3157,
+    "avg_win": 7.52,
+    "avg_loss": -11.48,
+    "worst_trade": -62.29,
+    "worst_day": -136,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 313,
+    "per_day": 3.78,
+    "sharpe": -0.1,
+    "by_year": {
+     "2017": 524,
+     "2018": -1289,
+     "2019": 561,
+     "2020": 1248,
+     "2021": -888,
+     "2022": -545,
+     "2023": 16,
+     "2024": -221
+    },
+    "skipped": {
+     "setup 2 losses": 878,
+     "10 a day": 438,
+     "min lot": 344,
+     "day stop": 24
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1075,
+    "profit": 1403,
+    "worst_drop": 1086,
+    "pf": 1.16,
+    "win": 0.604,
+    "winners": 649,
+    "losers": 426,
+    "avg_win": 16.0,
+    "avg_loss": -21.08,
+    "worst_trade": -79.53,
+    "worst_day": -169,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 44,
+    "per_day": 2.12,
+    "sharpe": 0.78,
+    "by_year": {
+     "2025": 93,
+     "2026": 1310
+    },
+    "skipped": {
+     "min lot": 1142,
+     "setup 2 losses": 92,
+     "10 a day": 28,
+     "day stop": 3
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 4,
+    "boot": 0.523,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.0
+   }
+  },
+  "base F may skip": {
+   "sel": {
+    "trades": 5044,
+    "profit": -2808,
+    "worst_drop": 4053,
+    "pf": 0.92,
+    "win": 0.574,
+    "winners": 2897,
+    "losers": 2147,
+    "avg_win": 10.59,
+    "avg_loss": -15.6,
+    "worst_trade": -62.89,
+    "worst_day": -140,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 250,
+    "per_day": 2.42,
+    "sharpe": -0.51,
+    "by_year": {
+     "2017": 240,
+     "2018": -1555,
+     "2019": 145,
+     "2020": 951,
+     "2021": -1145,
+     "2022": -882,
+     "2023": -349,
+     "2024": -213
+    },
+    "skipped": {
+     "brain": 4137,
+     "setup 2 losses": 297,
+     "min lot": 83,
+     "day stop": 11,
+     "10 a day": 7
+    }
+   },
+   "weak": {
+    "trades": 789,
+    "profit": 1379,
+    "worst_drop": 1062,
+    "pf": 1.16,
+    "win": 0.592,
+    "winners": 467,
+    "losers": 322,
+    "avg_win": 21.02,
+    "avg_loss": -26.2,
+    "worst_trade": -79.73,
+    "worst_day": -171,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 42,
+    "per_day": 1.55,
+    "sharpe": 0.76,
+    "by_year": {
+     "2025": 112,
+     "2026": 1267
+    },
+    "skipped": {
+     "brain": 985,
+     "min lot": 550,
+     "setup 2 losses": 13,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5062,
+    "profit": -213,
+    "worst_drop": 2581,
+    "pf": 0.99,
+    "win": 0.599,
+    "winners": 3031,
+    "losers": 2031,
+    "avg_win": 10.64,
+    "avg_loss": -15.99,
+    "worst_trade": -62.29,
+    "worst_day": -136,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 250,
+    "per_day": 2.43,
+    "sharpe": -0.04,
+    "by_year": {
+     "2017": 633,
+     "2018": -1091,
+     "2019": 527,
+     "2020": 1174,
+     "2021": -861,
+     "2022": -593,
+     "2023": -44,
+     "2024": 43
+    },
+    "skipped": {
+     "brain": 4137,
+     "setup 2 losses": 280,
+     "min lot": 83,
+     "day stop": 10,
+     "10 a day": 7
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 790,
+    "profit": 1576,
+    "worst_drop": 982,
+    "pf": 1.19,
+    "win": 0.615,
+    "winners": 486,
+    "losers": 304,
+    "avg_win": 20.44,
+    "avg_loss": -27.5,
+    "worst_trade": -79.53,
+    "worst_day": -169,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 42,
+    "per_day": 1.56,
+    "sharpe": 0.87,
+    "by_year": {
+     "2025": 252,
+     "2026": 1324
+    },
+    "skipped": {
+     "brain": 985,
+     "min lot": 550,
+     "setup 2 losses": 12,
+     "day stop": 3
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.821,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "ridge R size only": {
+   "sel": {
+    "trades": 7918,
+    "profit": -3903,
+    "worst_drop": 4366,
+    "pf": 0.87,
+    "win": 0.611,
+    "winners": 4834,
+    "losers": 3084,
+    "avg_win": 5.24,
+    "avg_loss": -9.48,
+    "worst_trade": -62.89,
+    "worst_day": -139,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 104,
+    "per_day": 3.79,
+    "sharpe": -0.78,
+    "by_year": {
+     "2017": -219,
+     "2018": -1029,
+     "2019": 116,
+     "2020": 810,
+     "2021": -1175,
+     "2022": -1059,
+     "2023": -943,
+     "2024": -403
+    },
+    "skipped": {
+     "setup 2 losses": 907,
+     "10 a day": 438,
+     "min lot": 306,
+     "day stop": 10
+    }
+   },
+   "weak": {
+    "trades": 1130,
+    "profit": 908,
+    "worst_drop": 1419,
+    "pf": 1.12,
+    "win": 0.618,
+    "winners": 698,
+    "losers": 432,
+    "avg_win": 12.41,
+    "avg_loss": -17.95,
+    "worst_trade": -79.73,
+    "worst_day": -127,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 2.22,
+    "sharpe": 0.44,
+    "by_year": {
+     "2025": -674,
+     "2026": 1581
+    },
+    "skipped": {
+     "min lot": 1074,
+     "setup 2 losses": 102,
+     "10 a day": 31,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7935,
+    "profit": -973,
+    "worst_drop": 3111,
+    "pf": 0.97,
+    "win": 0.628,
+    "winners": 4982,
+    "losers": 2953,
+    "avg_win": 5.47,
+    "avg_loss": -9.55,
+    "worst_trade": -62.29,
+    "worst_day": -129,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 104,
+    "per_day": 3.8,
+    "sharpe": -0.2,
+    "by_year": {
+     "2017": 265,
+     "2018": -481,
+     "2019": 541,
+     "2020": 1118,
+     "2021": -834,
+     "2022": -804,
+     "2023": -661,
+     "2024": -117
+    },
+    "skipped": {
+     "setup 2 losses": 890,
+     "10 a day": 438,
+     "min lot": 306,
+     "day stop": 10
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1131,
+    "profit": 1164,
+    "worst_drop": 1299,
+    "pf": 1.15,
+    "win": 0.633,
+    "winners": 716,
+    "losers": 415,
+    "avg_win": 12.32,
+    "avg_loss": -18.45,
+    "worst_trade": -79.53,
+    "worst_day": -127,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 14,
+    "per_day": 2.23,
+    "sharpe": 0.56,
+    "by_year": {
+     "2025": -485,
+     "2026": 1649
+    },
+    "skipped": {
+     "min lot": 1074,
+     "setup 2 losses": 101,
+     "10 a day": 31,
+     "day stop": 3
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 3,
+    "boot": 0.457,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.0
+   }
+  },
+  "ridge R may skip": {
+   "sel": {
+    "trades": 5293,
+    "profit": -2744,
+    "worst_drop": 3695,
+    "pf": 0.89,
+    "win": 0.617,
+    "winners": 3266,
+    "losers": 2027,
+    "avg_win": 6.79,
+    "avg_loss": -12.29,
+    "worst_trade": -62.89,
+    "worst_day": -139,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 66,
+    "per_day": 2.54,
+    "sharpe": -0.57,
+    "by_year": {
+     "2017": 9,
+     "2018": -849,
+     "2019": 269,
+     "2020": 888,
+     "2021": -1127,
+     "2022": -836,
+     "2023": -952,
+     "2024": -147
+    },
+    "skipped": {
+     "brain": 3692,
+     "setup 2 losses": 332,
+     "min lot": 128,
+     "10 a day": 124,
+     "day stop": 10
+    }
+   },
+   "weak": {
+    "trades": 967,
+    "profit": 1165,
+    "worst_drop": 1249,
+    "pf": 1.16,
+    "win": 0.63,
+    "winners": 609,
+    "losers": 358,
+    "avg_win": 13.72,
+    "avg_loss": -20.08,
+    "worst_trade": -79.73,
+    "worst_day": -131,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 11,
+    "per_day": 1.9,
+    "sharpe": 0.57,
+    "by_year": {
+     "2025": -382,
+     "2026": 1547
+    },
+    "skipped": {
+     "min lot": 719,
+     "brain": 603,
+     "setup 2 losses": 41,
+     "10 a day": 7,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5303,
+    "profit": -341,
+    "worst_drop": 2966,
+    "pf": 0.99,
+    "win": 0.637,
+    "winners": 3376,
+    "losers": 1927,
+    "avg_win": 7.03,
+    "avg_loss": -12.49,
+    "worst_trade": -62.29,
+    "worst_day": -129,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 66,
+    "per_day": 2.54,
+    "sharpe": -0.07,
+    "by_year": {
+     "2017": 418,
+     "2018": -349,
+     "2019": 611,
+     "2020": 1175,
+     "2021": -808,
+     "2022": -694,
+     "2023": -787,
+     "2024": 94
+    },
+    "skipped": {
+     "brain": 3692,
+     "setup 2 losses": 324,
+     "min lot": 128,
+     "10 a day": 124,
+     "day stop": 8
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 968,
+    "profit": 1382,
+    "worst_drop": 1146,
+    "pf": 1.19,
+    "win": 0.649,
+    "winners": 628,
+    "losers": 340,
+    "avg_win": 13.53,
+    "avg_loss": -20.93,
+    "worst_trade": -79.53,
+    "worst_day": -131,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 11,
+    "per_day": 1.91,
+    "sharpe": 0.67,
+    "by_year": {
+     "2025": -226,
+     "2026": 1608
+    },
+    "skipped": {
+     "min lot": 719,
+     "brain": 603,
+     "setup 2 losses": 35,
+     "10 a day": 12,
+     "day stop": 3
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.77,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "ridge F size only": {
+   "sel": {
+    "trades": 7867,
+    "profit": -3825,
+    "worst_drop": 5169,
+    "pf": 0.89,
+    "win": 0.564,
+    "winners": 4437,
+    "losers": 3430,
+    "avg_win": 7.01,
+    "avg_loss": -10.18,
+    "worst_trade": -62.89,
+    "worst_day": -136,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 443,
+    "per_day": 3.77,
+    "sharpe": -0.68,
+    "by_year": {
+     "2017": 71,
+     "2018": -1510,
+     "2019": -242,
+     "2020": 1040,
+     "2021": -1443,
+     "2022": -1080,
+     "2023": -721,
+     "2024": 59
+    },
+    "skipped": {
+     "setup 2 losses": 969,
+     "10 a day": 425,
+     "min lot": 302,
+     "day stop": 16
+    }
+   },
+   "weak": {
+    "trades": 1122,
+    "profit": 2060,
+    "worst_drop": 1201,
+    "pf": 1.22,
+    "win": 0.553,
+    "winners": 620,
+    "losers": 502,
+    "avg_win": 18.75,
+    "avg_loss": -19.05,
+    "worst_trade": -79.73,
+    "worst_day": -203,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 82,
+    "per_day": 2.21,
+    "sharpe": 0.98,
+    "by_year": {
+     "2025": 228,
+     "2026": 1832
+    },
+    "skipped": {
+     "min lot": 1066,
+     "setup 2 losses": 119,
+     "10 a day": 28,
+     "day stop": 5
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7888,
+    "profit": -924,
+    "worst_drop": 3569,
+    "pf": 0.97,
+    "win": 0.584,
+    "winners": 4603,
+    "losers": 3285,
+    "avg_win": 7.12,
+    "avg_loss": -10.26,
+    "worst_trade": -62.29,
+    "worst_day": -126,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 445,
+    "per_day": 3.78,
+    "sharpe": -0.16,
+    "by_year": {
+     "2017": 549,
+     "2018": -962,
+     "2019": 176,
+     "2020": 1346,
+     "2021": -1129,
+     "2022": -824,
+     "2023": -432,
+     "2024": 353
+    },
+    "skipped": {
+     "setup 2 losses": 949,
+     "10 a day": 425,
+     "min lot": 302,
+     "day stop": 15
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1125,
+    "profit": 2278,
+    "worst_drop": 1138,
+    "pf": 1.24,
+    "win": 0.571,
+    "winners": 642,
+    "losers": 483,
+    "avg_win": 18.34,
+    "avg_loss": -19.65,
+    "worst_trade": -79.53,
+    "worst_day": -202,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 83,
+    "per_day": 2.21,
+    "sharpe": 1.09,
+    "by_year": {
+     "2025": 378,
+     "2026": 1900
+    },
+    "skipped": {
+     "min lot": 1066,
+     "setup 2 losses": 114,
+     "10 a day": 30,
+     "day stop": 5
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": false,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.479,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.0
+   }
+  },
+  "ridge F may skip": {
+   "sel": {
+    "trades": 5273,
+    "profit": -2753,
+    "worst_drop": 4413,
+    "pf": 0.91,
+    "win": 0.553,
+    "winners": 2914,
+    "losers": 2359,
+    "avg_win": 9.53,
+    "avg_loss": -12.94,
+    "worst_trade": -62.89,
+    "worst_day": -136,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 381,
+    "per_day": 2.53,
+    "sharpe": -0.5,
+    "by_year": {
+     "2017": 273,
+     "2018": -1330,
+     "2019": -43,
+     "2020": 1114,
+     "2021": -1381,
+     "2022": -675,
+     "2023": -987,
+     "2024": 275
+    },
+    "skipped": {
+     "brain": 3692,
+     "setup 2 losses": 360,
+     "min lot": 122,
+     "10 a day": 120,
+     "day stop": 12
+    }
+   },
+   "weak": {
+    "trades": 961,
+    "profit": 2429,
+    "worst_drop": 1078,
+    "pf": 1.27,
+    "win": 0.555,
+    "winners": 533,
+    "losers": 428,
+    "avg_win": 21.41,
+    "avg_loss": -20.99,
+    "worst_trade": -79.73,
+    "worst_day": -203,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 80,
+    "per_day": 1.89,
+    "sharpe": 1.17,
+    "by_year": {
+     "2025": 532,
+     "2026": 1897
+    },
+    "skipped": {
+     "min lot": 704,
+     "brain": 608,
+     "setup 2 losses": 57,
+     "10 a day": 5,
+     "day stop": 5
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5285,
+    "profit": -369,
+    "worst_drop": 3408,
+    "pf": 0.99,
+    "win": 0.575,
+    "winners": 3040,
+    "losers": 2245,
+    "avg_win": 9.59,
+    "avg_loss": -13.15,
+    "worst_trade": -62.29,
+    "worst_day": -126,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 384,
+    "per_day": 2.53,
+    "sharpe": -0.07,
+    "by_year": {
+     "2017": 678,
+     "2018": -833,
+     "2019": 293,
+     "2020": 1399,
+     "2021": -1090,
+     "2022": -532,
+     "2023": -809,
+     "2024": 525
+    },
+    "skipped": {
+     "brain": 3692,
+     "setup 2 losses": 351,
+     "min lot": 122,
+     "10 a day": 121,
+     "day stop": 8
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 965,
+    "profit": 2619,
+    "worst_drop": 1031,
+    "pf": 1.29,
+    "win": 0.579,
+    "winners": 559,
+    "losers": 406,
+    "avg_win": 20.66,
+    "avg_loss": -22.0,
+    "worst_trade": -79.53,
+    "worst_day": -202,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 80,
+    "per_day": 1.9,
+    "sharpe": 1.25,
+    "by_year": {
+     "2025": 659,
+     "2026": 1960
+    },
+    "skipped": {
+     "min lot": 704,
+     "brain": 608,
+     "setup 2 losses": 48,
+     "10 a day": 10,
+     "day stop": 5
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 4,
+    "boot": 0.782,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "lgbm10 R size only": {
+   "sel": {
+    "trades": 7912,
+    "profit": -3838,
+    "worst_drop": 4267,
+    "pf": 0.87,
+    "win": 0.61,
+    "winners": 4823,
+    "losers": 3089,
+    "avg_win": 5.5,
+    "avg_loss": -9.83,
+    "worst_trade": -44.96,
+    "worst_day": -148,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 107,
+    "per_day": 3.79,
+    "sharpe": -0.75,
+    "by_year": {
+     "2017": -86,
+     "2018": -1151,
+     "2019": 263,
+     "2020": 767,
+     "2021": -882,
+     "2022": -1400,
+     "2023": -593,
+     "2024": -755
+    },
+    "skipped": {
+     "setup 2 losses": 905,
+     "10 a day": 437,
+     "min lot": 315,
+     "day stop": 10
+    }
+   },
+   "weak": {
+    "trades": 1113,
+    "profit": 811,
+    "worst_drop": 1054,
+    "pf": 1.11,
+    "win": 0.62,
+    "winners": 690,
+    "losers": 423,
+    "avg_win": 11.7,
+    "avg_loss": -17.17,
+    "worst_trade": -72.63,
+    "worst_day": -127,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 2.19,
+    "sharpe": 0.48,
+    "by_year": {
+     "2025": -124,
+     "2026": 935
+    },
+    "skipped": {
+     "min lot": 1090,
+     "setup 2 losses": 104,
+     "10 a day": 29,
+     "day stop": 4
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7928,
+    "profit": -811,
+    "worst_drop": 3298,
+    "pf": 0.97,
+    "win": 0.627,
+    "winners": 4968,
+    "losers": 2960,
+    "avg_win": 5.73,
+    "avg_loss": -9.89,
+    "worst_trade": -43.36,
+    "worst_day": -138,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 107,
+    "per_day": 3.8,
+    "sharpe": -0.16,
+    "by_year": {
+     "2017": 408,
+     "2018": -595,
+     "2019": 703,
+     "2020": 1042,
+     "2021": -575,
+     "2022": -1104,
+     "2023": -231,
+     "2024": -459
+    },
+    "skipped": {
+     "setup 2 losses": 889,
+     "10 a day": 437,
+     "min lot": 315,
+     "day stop": 10
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1114,
+    "profit": 1057,
+    "worst_drop": 983,
+    "pf": 1.15,
+    "win": 0.636,
+    "winners": 708,
+    "losers": 406,
+    "avg_win": 11.63,
+    "avg_loss": -17.67,
+    "worst_trade": -72.43,
+    "worst_day": -127,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 13,
+    "per_day": 2.19,
+    "sharpe": 0.62,
+    "by_year": {
+     "2025": 54,
+     "2026": 1003
+    },
+    "skipped": {
+     "min lot": 1090,
+     "setup 2 losses": 102,
+     "10 a day": 30,
+     "day stop": 4
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.48,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.0
+   }
+  },
+  "lgbm10 R may skip": {
+   "sel": {
+    "trades": 5673,
+    "profit": -2784,
+    "worst_drop": 3410,
+    "pf": 0.9,
+    "win": 0.614,
+    "winners": 3484,
+    "losers": 2189,
+    "avg_win": 6.99,
+    "avg_loss": -12.4,
+    "worst_trade": -44.96,
+    "worst_day": -148,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 81,
+    "per_day": 2.72,
+    "sharpe": -0.55,
+    "by_year": {
+     "2017": 161,
+     "2018": -923,
+     "2019": 266,
+     "2020": 986,
+     "2021": -819,
+     "2022": -1082,
+     "2023": -507,
+     "2024": -866
+    },
+    "skipped": {
+     "brain": 3368,
+     "setup 2 losses": 272,
+     "min lot": 168,
+     "10 a day": 89,
+     "day stop": 9
+    }
+   },
+   "weak": {
+    "trades": 952,
+    "profit": 852,
+    "worst_drop": 1064,
+    "pf": 1.13,
+    "win": 0.618,
+    "winners": 588,
+    "losers": 364,
+    "avg_win": 13.02,
+    "avg_loss": -18.69,
+    "worst_trade": -72.63,
+    "worst_day": -129,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 1.87,
+    "sharpe": 0.51,
+    "by_year": {
+     "2025": -129,
+     "2026": 981
+    },
+    "skipped": {
+     "min lot": 803,
+     "brain": 540,
+     "setup 2 losses": 35,
+     "10 a day": 6,
+     "day stop": 4
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5682,
+    "profit": -205,
+    "worst_drop": 2731,
+    "pf": 0.99,
+    "win": 0.635,
+    "winners": 3607,
+    "losers": 2075,
+    "avg_win": 7.22,
+    "avg_loss": -12.65,
+    "worst_trade": -43.36,
+    "worst_day": -138,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 81,
+    "per_day": 2.72,
+    "sharpe": -0.04,
+    "by_year": {
+     "2017": 578,
+     "2018": -437,
+     "2019": 637,
+     "2020": 1215,
+     "2021": -547,
+     "2022": -842,
+     "2023": -202,
+     "2024": -606
+    },
+    "skipped": {
+     "brain": 3368,
+     "setup 2 losses": 265,
+     "min lot": 168,
+     "10 a day": 91,
+     "day stop": 5
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 952,
+    "profit": 1068,
+    "worst_drop": 1005,
+    "pf": 1.16,
+    "win": 0.637,
+    "winners": 606,
+    "losers": 346,
+    "avg_win": 12.86,
+    "avg_loss": -19.44,
+    "worst_trade": -72.43,
+    "worst_day": -128,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 13,
+    "per_day": 1.87,
+    "sharpe": 0.64,
+    "by_year": {
+     "2025": 26,
+     "2026": 1043
+    },
+    "skipped": {
+     "min lot": 803,
+     "brain": 540,
+     "setup 2 losses": 35,
+     "10 a day": 6,
+     "day stop": 4
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 6,
+    "boot": 0.798,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "lgbm10 F size only": {
+   "sel": {
+    "trades": 7845,
+    "profit": -2980,
+    "worst_drop": 4109,
+    "pf": 0.92,
+    "win": 0.557,
+    "winners": 4367,
+    "losers": 3478,
+    "avg_win": 7.77,
+    "avg_loss": -10.62,
+    "worst_trade": -44.96,
+    "worst_day": -148,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 513,
+    "per_day": 3.76,
+    "sharpe": -0.48,
+    "by_year": {
+     "2017": -186,
+     "2018": -1713,
+     "2019": 91,
+     "2020": 1221,
+     "2021": -840,
+     "2022": -654,
+     "2023": -396,
+     "2024": -503
+    },
+    "skipped": {
+     "setup 2 losses": 981,
+     "10 a day": 421,
+     "min lot": 319,
+     "day stop": 13
+    }
+   },
+   "weak": {
+    "trades": 1099,
+    "profit": 2344,
+    "worst_drop": 863,
+    "pf": 1.29,
+    "win": 0.586,
+    "winners": 644,
+    "losers": 455,
+    "avg_win": 16.1,
+    "avg_loss": -17.64,
+    "worst_trade": -72.63,
+    "worst_day": -146,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 47,
+    "per_day": 2.16,
+    "sharpe": 1.13,
+    "by_year": {
+     "2025": 775,
+     "2026": 1568
+    },
+    "skipped": {
+     "min lot": 1102,
+     "setup 2 losses": 106,
+     "10 a day": 26,
+     "day stop": 7
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7865,
+    "profit": 33,
+    "worst_drop": 2656,
+    "pf": 1.0,
+    "win": 0.575,
+    "winners": 4526,
+    "losers": 3339,
+    "avg_win": 7.88,
+    "avg_loss": -10.67,
+    "worst_trade": -43.36,
+    "worst_day": -138,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 514,
+    "per_day": 3.77,
+    "sharpe": 0.01,
+    "by_year": {
+     "2017": 309,
+     "2018": -1153,
+     "2019": 532,
+     "2020": 1494,
+     "2021": -548,
+     "2022": -361,
+     "2023": -35,
+     "2024": -206
+    },
+    "skipped": {
+     "setup 2 losses": 961,
+     "10 a day": 421,
+     "min lot": 319,
+     "day stop": 13
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1100,
+    "profit": 2577,
+    "worst_drop": 808,
+    "pf": 1.32,
+    "win": 0.603,
+    "winners": 663,
+    "losers": 437,
+    "avg_win": 15.87,
+    "avg_loss": -18.18,
+    "worst_trade": -72.43,
+    "worst_day": -145,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 47,
+    "per_day": 2.17,
+    "sharpe": 1.24,
+    "by_year": {
+     "2025": 944,
+     "2026": 1633
+    },
+    "skipped": {
+     "min lot": 1102,
+     "setup 2 losses": 103,
+     "10 a day": 28,
+     "day stop": 7
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.805,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.002
+   }
+  },
+  "lgbm10 F may skip": {
+   "sel": {
+    "trades": 5609,
+    "profit": -1769,
+    "worst_drop": 2744,
+    "pf": 0.95,
+    "win": 0.544,
+    "winners": 3050,
+    "losers": 2559,
+    "avg_win": 10.45,
+    "avg_loss": -13.15,
+    "worst_trade": -44.96,
+    "worst_day": -148,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 467,
+    "per_day": 2.69,
+    "sharpe": -0.28,
+    "by_year": {
+     "2017": -34,
+     "2018": -1425,
+     "2019": 51,
+     "2020": 1490,
+     "2021": -800,
+     "2022": -69,
+     "2023": -369,
+     "2024": -613
+    },
+    "skipped": {
+     "brain": 3395,
+     "setup 2 losses": 316,
+     "min lot": 169,
+     "10 a day": 83,
+     "day stop": 7
+    }
+   },
+   "weak": {
+    "trades": 932,
+    "profit": 2450,
+    "worst_drop": 825,
+    "pf": 1.33,
+    "win": 0.577,
+    "winners": 538,
+    "losers": 394,
+    "avg_win": 18.56,
+    "avg_loss": -19.13,
+    "worst_trade": -72.63,
+    "worst_day": -146,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 47,
+    "per_day": 1.83,
+    "sharpe": 1.19,
+    "by_year": {
+     "2025": 798,
+     "2026": 1651
+    },
+    "skipped": {
+     "min lot": 809,
+     "brain": 547,
+     "setup 2 losses": 41,
+     "day stop": 7,
+     "10 a day": 4
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5620,
+    "profit": 783,
+    "worst_drop": 1847,
+    "pf": 1.02,
+    "win": 0.566,
+    "winners": 3181,
+    "losers": 2439,
+    "avg_win": 10.47,
+    "avg_loss": -13.34,
+    "worst_trade": -43.36,
+    "worst_day": -138,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 468,
+    "per_day": 2.69,
+    "sharpe": 0.13,
+    "by_year": {
+     "2017": 385,
+     "2018": -924,
+     "2019": 424,
+     "2020": 1713,
+     "2021": -544,
+     "2022": 166,
+     "2023": -62,
+     "2024": -374
+    },
+    "skipped": {
+     "brain": 3395,
+     "setup 2 losses": 305,
+     "min lot": 169,
+     "10 a day": 83,
+     "day stop": 7
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 934,
+    "profit": 2656,
+    "worst_drop": 774,
+    "pf": 1.36,
+    "win": 0.597,
+    "winners": 558,
+    "losers": 376,
+    "avg_win": 18.14,
+    "avg_loss": -19.85,
+    "worst_trade": -72.43,
+    "worst_day": -145,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 47,
+    "per_day": 1.84,
+    "sharpe": 1.29,
+    "by_year": {
+     "2025": 945,
+     "2026": 1711
+    },
+    "skipped": {
+     "min lot": 809,
+     "brain": 547,
+     "setup 2 losses": 38,
+     "day stop": 7,
+     "10 a day": 5
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": true,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 7,
+    "boot": 0.982,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.008
+   }
+  },
+  "lgbm20 R size only": {
+   "sel": {
+    "trades": 7955,
+    "profit": -2707,
+    "worst_drop": 3560,
+    "pf": 0.9,
+    "win": 0.612,
+    "winners": 4865,
+    "losers": 3090,
+    "avg_win": 5.15,
+    "avg_loss": -8.99,
+    "worst_trade": -54.56,
+    "worst_day": -125,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 107,
+    "per_day": 3.81,
+    "sharpe": -0.54,
+    "by_year": {
+     "2017": -359,
+     "2018": -937,
+     "2019": 37,
+     "2020": 1551,
+     "2021": -806,
+     "2022": -1167,
+     "2023": -675,
+     "2024": -351
+    },
+    "skipped": {
+     "setup 2 losses": 924,
+     "10 a day": 448,
+     "min lot": 241,
+     "day stop": 11
+    }
+   },
+   "weak": {
+    "trades": 1061,
+    "profit": 1784,
+    "worst_drop": 1301,
+    "pf": 1.29,
+    "win": 0.613,
+    "winners": 650,
+    "losers": 411,
+    "avg_win": 12.36,
+    "avg_loss": -15.21,
+    "worst_trade": -70.99,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 14,
+    "per_day": 2.09,
+    "sharpe": 0.85,
+    "by_year": {
+     "2025": -307,
+     "2026": 2091
+    },
+    "skipped": {
+     "min lot": 1123,
+     "setup 2 losses": 124,
+     "10 a day": 31,
+     "day stop": 1
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7971,
+    "profit": 181,
+    "worst_drop": 2891,
+    "pf": 1.01,
+    "win": 0.628,
+    "winners": 5006,
+    "losers": 2965,
+    "avg_win": 5.38,
+    "avg_loss": -9.03,
+    "worst_trade": -53.96,
+    "worst_day": -118,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 107,
+    "per_day": 3.82,
+    "sharpe": 0.04,
+    "by_year": {
+     "2017": 110,
+     "2018": -487,
+     "2019": 457,
+     "2020": 1854,
+     "2021": -488,
+     "2022": -897,
+     "2023": -319,
+     "2024": -48
+    },
+    "skipped": {
+     "setup 2 losses": 908,
+     "10 a day": 448,
+     "min lot": 241,
+     "day stop": 11
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1065,
+    "profit": 2007,
+    "worst_drop": 1240,
+    "pf": 1.32,
+    "win": 0.63,
+    "winners": 671,
+    "losers": 394,
+    "avg_win": 12.2,
+    "avg_loss": -15.68,
+    "worst_trade": -70.79,
+    "worst_day": -144,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 15,
+    "per_day": 2.1,
+    "sharpe": 0.96,
+    "by_year": {
+     "2025": -138,
+     "2026": 2145
+    },
+    "skipped": {
+     "min lot": 1123,
+     "setup 2 losses": 120,
+     "10 a day": 31,
+     "day stop": 1
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.758,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "lgbm20 R may skip": {
+   "sel": {
+    "trades": 5558,
+    "profit": -1234,
+    "worst_drop": 2768,
+    "pf": 0.95,
+    "win": 0.621,
+    "winners": 3450,
+    "losers": 2108,
+    "avg_win": 6.19,
+    "avg_loss": -10.71,
+    "worst_trade": -54.56,
+    "worst_day": -124,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 75,
+    "per_day": 2.66,
+    "sharpe": -0.26,
+    "by_year": {
+     "2017": -219,
+     "2018": -622,
+     "2019": 25,
+     "2020": 1625,
+     "2021": -596,
+     "2022": -831,
+     "2023": -552,
+     "2024": -63
+    },
+    "skipped": {
+     "brain": 3259,
+     "setup 2 losses": 435,
+     "10 a day": 178,
+     "min lot": 140,
+     "day stop": 9
+    }
+   },
+   "weak": {
+    "trades": 880,
+    "profit": 898,
+    "worst_drop": 1406,
+    "pf": 1.17,
+    "win": 0.611,
+    "winners": 538,
+    "losers": 342,
+    "avg_win": 11.63,
+    "avg_loss": -15.67,
+    "worst_trade": -70.99,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 8,
+    "per_day": 1.73,
+    "sharpe": 0.46,
+    "by_year": {
+     "2025": -737,
+     "2026": 1635
+    },
+    "skipped": {
+     "min lot": 672,
+     "brain": 669,
+     "setup 2 losses": 93,
+     "10 a day": 25,
+     "day stop": 1
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5562,
+    "profit": 1127,
+    "worst_drop": 2278,
+    "pf": 1.05,
+    "win": 0.636,
+    "winners": 3538,
+    "losers": 2024,
+    "avg_win": 6.47,
+    "avg_loss": -10.75,
+    "worst_trade": -53.96,
+    "worst_day": -117,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 75,
+    "per_day": 2.67,
+    "sharpe": 0.24,
+    "by_year": {
+     "2017": 179,
+     "2018": -259,
+     "2019": 375,
+     "2020": 1912,
+     "2021": -326,
+     "2022": -658,
+     "2023": -251,
+     "2024": 156
+    },
+    "skipped": {
+     "brain": 3259,
+     "setup 2 losses": 431,
+     "10 a day": 178,
+     "min lot": 140,
+     "day stop": 9
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 883,
+    "profit": 1081,
+    "worst_drop": 1339,
+    "pf": 1.2,
+    "win": 0.631,
+    "winners": 557,
+    "losers": 326,
+    "avg_win": 11.46,
+    "avg_loss": -16.27,
+    "worst_trade": -70.79,
+    "worst_day": -144,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 8,
+    "per_day": 1.74,
+    "sharpe": 0.55,
+    "by_year": {
+     "2025": -597,
+     "2026": 1678
+    },
+    "skipped": {
+     "min lot": 672,
+     "brain": 669,
+     "setup 2 losses": 90,
+     "10 a day": 25,
+     "day stop": 1
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": true,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 6,
+    "boot": 0.928,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.01
+   }
+  },
+  "lgbm20 F size only": {
+   "sel": {
+    "trades": 7830,
+    "profit": -3087,
+    "worst_drop": 4068,
+    "pf": 0.91,
+    "win": 0.555,
+    "winners": 4345,
+    "losers": 3485,
+    "avg_win": 6.98,
+    "avg_loss": -9.59,
+    "worst_trade": -54.56,
+    "worst_day": -141,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 545,
+    "per_day": 3.75,
+    "sharpe": -0.55,
+    "by_year": {
+     "2017": -173,
+     "2018": -1725,
+     "2019": -156,
+     "2020": 965,
+     "2021": -979,
+     "2022": -245,
+     "2023": -388,
+     "2024": -386
+    },
+    "skipped": {
+     "setup 2 losses": 1110,
+     "10 a day": 399,
+     "min lot": 221,
+     "day stop": 18,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 998,
+    "profit": 2548,
+    "worst_drop": 1335,
+    "pf": 1.38,
+    "win": 0.555,
+    "winners": 554,
+    "losers": 444,
+    "avg_win": 16.72,
+    "avg_loss": -15.12,
+    "worst_trade": -70.99,
+    "worst_day": -164,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 63,
+    "per_day": 1.96,
+    "sharpe": 1.05,
+    "by_year": {
+     "2025": 861,
+     "2026": 1688
+    },
+    "skipped": {
+     "min lot": 1185,
+     "setup 2 losses": 130,
+     "10 a day": 25,
+     "day stop": 2
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7851,
+    "profit": -226,
+    "worst_drop": 2140,
+    "pf": 0.99,
+    "win": 0.573,
+    "winners": 4502,
+    "losers": 3349,
+    "avg_win": 7.11,
+    "avg_loss": -9.62,
+    "worst_trade": -53.96,
+    "worst_day": -137,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 545,
+    "per_day": 3.76,
+    "sharpe": -0.04,
+    "by_year": {
+     "2017": 303,
+     "2018": -1307,
+     "2019": 240,
+     "2020": 1258,
+     "2021": -662,
+     "2022": 20,
+     "2023": -29,
+     "2024": -50
+    },
+    "skipped": {
+     "setup 2 losses": 1090,
+     "10 a day": 399,
+     "min lot": 221,
+     "day stop": 17,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1001,
+    "profit": 2756,
+    "worst_drop": 1282,
+    "pf": 1.42,
+    "win": 0.575,
+    "winners": 576,
+    "losers": 425,
+    "avg_win": 16.3,
+    "avg_loss": -15.61,
+    "worst_trade": -70.79,
+    "worst_day": -163,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 64,
+    "per_day": 1.97,
+    "sharpe": 1.14,
+    "by_year": {
+     "2025": 1019,
+     "2026": 1737
+    },
+    "skipped": {
+     "min lot": 1185,
+     "setup 2 losses": 127,
+     "10 a day": 25,
+     "day stop": 2
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 6,
+    "boot": 0.677,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "lgbm20 F may skip": {
+   "sel": {
+    "trades": 5423,
+    "profit": -1818,
+    "worst_drop": 3104,
+    "pf": 0.94,
+    "win": 0.542,
+    "winners": 2939,
+    "losers": 2484,
+    "avg_win": 8.98,
+    "avg_loss": -11.35,
+    "worst_trade": -54.56,
+    "worst_day": -141,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 485,
+    "per_day": 2.6,
+    "sharpe": -0.34,
+    "by_year": {
+     "2017": -151,
+     "2018": -1498,
+     "2019": -18,
+     "2020": 1079,
+     "2021": -734,
+     "2022": -273,
+     "2023": -217,
+     "2024": -7
+    },
+    "skipped": {
+     "brain": 3284,
+     "setup 2 losses": 588,
+     "10 a day": 153,
+     "min lot": 123,
+     "day stop": 7,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 748,
+    "profit": 2050,
+    "worst_drop": 1175,
+    "pf": 1.4,
+    "win": 0.544,
+    "winners": 407,
+    "losers": 341,
+    "avg_win": 17.74,
+    "avg_loss": -15.16,
+    "worst_trade": -70.99,
+    "worst_day": -164,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 52,
+    "per_day": 1.47,
+    "sharpe": 0.98,
+    "by_year": {
+     "2025": 525,
+     "2026": 1525
+    },
+    "skipped": {
+     "brain": 888,
+     "min lot": 594,
+     "setup 2 losses": 92,
+     "10 a day": 16,
+     "day stop": 2
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5430,
+    "profit": 538,
+    "worst_drop": 1906,
+    "pf": 1.02,
+    "win": 0.56,
+    "winners": 3042,
+    "losers": 2388,
+    "avg_win": 9.12,
+    "avg_loss": -11.39,
+    "worst_trade": -53.96,
+    "worst_day": -137,
+    "losing_years": 3,
+    "reached_half_r_then_lost": 485,
+    "per_day": 2.6,
+    "sharpe": 0.1,
+    "by_year": {
+     "2017": 254,
+     "2018": -1154,
+     "2019": 300,
+     "2020": 1350,
+     "2021": -472,
+     "2022": -100,
+     "2023": 91,
+     "2024": 268
+    },
+    "skipped": {
+     "brain": 3284,
+     "setup 2 losses": 581,
+     "10 a day": 153,
+     "min lot": 123,
+     "day stop": 7,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 750,
+    "profit": 2204,
+    "worst_drop": 1139,
+    "pf": 1.43,
+    "win": 0.568,
+    "winners": 426,
+    "losers": 324,
+    "avg_win": 17.18,
+    "avg_loss": -15.79,
+    "worst_trade": -70.79,
+    "worst_day": -163,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 52,
+    "per_day": 1.48,
+    "sharpe": 1.06,
+    "by_year": {
+     "2025": 643,
+     "2026": 1562
+    },
+    "skipped": {
+     "brain": 888,
+     "min lot": 594,
+     "setup 2 losses": 90,
+     "10 a day": 16,
+     "day stop": 2
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 7,
+    "boot": 0.888,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.005
+   }
+  },
+  "lgbm R size only": {
+   "sel": {
+    "trades": 7933,
+    "profit": -3366,
+    "worst_drop": 4236,
+    "pf": 0.89,
+    "win": 0.61,
+    "winners": 4836,
+    "losers": 3097,
+    "avg_win": 5.41,
+    "avg_loss": -9.53,
+    "worst_trade": -44.96,
+    "worst_day": -121,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 107,
+    "per_day": 3.8,
+    "sharpe": -0.64,
+    "by_year": {
+     "2017": -416,
+     "2018": -771,
+     "2019": 500,
+     "2020": 1228,
+     "2021": -1196,
+     "2022": -1213,
+     "2023": -1081,
+     "2024": -417
+    },
+    "skipped": {
+     "setup 2 losses": 917,
+     "10 a day": 457,
+     "min lot": 265,
+     "day stop": 7
+    }
+   },
+   "weak": {
+    "trades": 1069,
+    "profit": 580,
+    "worst_drop": 1223,
+    "pf": 1.09,
+    "win": 0.61,
+    "winners": 652,
+    "losers": 417,
+    "avg_win": 11.3,
+    "avg_loss": -16.27,
+    "worst_trade": -72.63,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 16,
+    "per_day": 2.1,
+    "sharpe": 0.33,
+    "by_year": {
+     "2025": -318,
+     "2026": 898
+    },
+    "skipped": {
+     "min lot": 1128,
+     "setup 2 losses": 110,
+     "10 a day": 30,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7951,
+    "profit": -341,
+    "worst_drop": 3437,
+    "pf": 0.99,
+    "win": 0.627,
+    "winners": 4984,
+    "losers": 2967,
+    "avg_win": 5.64,
+    "avg_loss": -9.6,
+    "worst_trade": -43.36,
+    "worst_day": -118,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 107,
+    "per_day": 3.81,
+    "sharpe": -0.07,
+    "by_year": {
+     "2017": 98,
+     "2018": -259,
+     "2019": 939,
+     "2020": 1516,
+     "2021": -852,
+     "2022": -945,
+     "2023": -736,
+     "2024": -100
+    },
+    "skipped": {
+     "setup 2 losses": 899,
+     "10 a day": 457,
+     "min lot": 265,
+     "day stop": 7
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1073,
+    "profit": 806,
+    "worst_drop": 1167,
+    "pf": 1.12,
+    "win": 0.627,
+    "winners": 673,
+    "losers": 400,
+    "avg_win": 11.17,
+    "avg_loss": -16.78,
+    "worst_trade": -72.43,
+    "worst_day": -144,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 17,
+    "per_day": 2.11,
+    "sharpe": 0.46,
+    "by_year": {
+     "2025": -146,
+     "2026": 952
+    },
+    "skipped": {
+     "min lot": 1128,
+     "setup 2 losses": 106,
+     "10 a day": 30,
+     "day stop": 3
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 4,
+    "boot": 0.607,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "lgbm R may skip": {
+   "sel": {
+    "trades": 5730,
+    "profit": -1996,
+    "worst_drop": 3464,
+    "pf": 0.92,
+    "win": 0.62,
+    "winners": 3551,
+    "losers": 2179,
+    "avg_win": 6.6,
+    "avg_loss": -11.66,
+    "worst_trade": -44.96,
+    "worst_day": -121,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 73,
+    "per_day": 2.75,
+    "sharpe": -0.4,
+    "by_year": {
+     "2017": -239,
+     "2018": -402,
+     "2019": 517,
+     "2020": 1442,
+     "2021": -1145,
+     "2022": -594,
+     "2023": -960,
+     "2024": -614
+    },
+    "skipped": {
+     "brain": 3155,
+     "setup 2 losses": 384,
+     "min lot": 168,
+     "10 a day": 136,
+     "day stop": 6
+    }
+   },
+   "weak": {
+    "trades": 932,
+    "profit": 520,
+    "worst_drop": 1264,
+    "pf": 1.09,
+    "win": 0.623,
+    "winners": 581,
+    "losers": 351,
+    "avg_win": 11.24,
+    "avg_loss": -17.13,
+    "worst_trade": -72.63,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 11,
+    "per_day": 1.83,
+    "sharpe": 0.3,
+    "by_year": {
+     "2025": -341,
+     "2026": 861
+    },
+    "skipped": {
+     "brain": 679,
+     "min lot": 635,
+     "setup 2 losses": 65,
+     "10 a day": 26,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5741,
+    "profit": 537,
+    "worst_drop": 2668,
+    "pf": 1.02,
+    "win": 0.64,
+    "winners": 3675,
+    "losers": 2066,
+    "avg_win": 6.83,
+    "avg_loss": -11.88,
+    "worst_trade": -43.36,
+    "worst_day": -118,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 73,
+    "per_day": 2.75,
+    "sharpe": 0.11,
+    "by_year": {
+     "2017": 213,
+     "2018": 32,
+     "2019": 886,
+     "2020": 1693,
+     "2021": -833,
+     "2022": -424,
+     "2023": -674,
+     "2024": -356
+    },
+    "skipped": {
+     "brain": 3155,
+     "setup 2 losses": 372,
+     "min lot": 168,
+     "10 a day": 137,
+     "day stop": 6
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 935,
+    "profit": 715,
+    "worst_drop": 1216,
+    "pf": 1.12,
+    "win": 0.644,
+    "winners": 602,
+    "losers": 333,
+    "avg_win": 11.08,
+    "avg_loss": -17.88,
+    "worst_trade": -72.43,
+    "worst_day": -144,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 11,
+    "per_day": 1.84,
+    "sharpe": 0.41,
+    "by_year": {
+     "2025": -192,
+     "2026": 907
+    },
+    "skipped": {
+     "brain": 679,
+     "min lot": 635,
+     "setup 2 losses": 62,
+     "10 a day": 26,
+     "day stop": 3
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.874,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.004
+   }
+  },
+  "lgbm F size only": {
+   "sel": {
+    "trades": 7811,
+    "profit": -2820,
+    "worst_drop": 4704,
+    "pf": 0.92,
+    "win": 0.551,
+    "winners": 4307,
+    "losers": 3504,
+    "avg_win": 7.61,
+    "avg_loss": -10.16,
+    "worst_trade": -44.96,
+    "worst_day": -144,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 573,
+    "per_day": 3.74,
+    "sharpe": -0.46,
+    "by_year": {
+     "2017": -250,
+     "2018": -1192,
+     "2019": 291,
+     "2020": 2078,
+     "2021": -1115,
+     "2022": -1202,
+     "2023": -911,
+     "2024": -520
+    },
+    "skipped": {
+     "setup 2 losses": 1108,
+     "10 a day": 401,
+     "min lot": 237,
+     "day stop": 21,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 1004,
+    "profit": 3698,
+    "worst_drop": 1081,
+    "pf": 1.53,
+    "win": 0.558,
+    "winners": 560,
+    "losers": 444,
+    "avg_win": 19.03,
+    "avg_loss": -15.67,
+    "worst_trade": -70.99,
+    "worst_day": -164,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 61,
+    "per_day": 1.98,
+    "sharpe": 1.47,
+    "by_year": {
+     "2025": 1523,
+     "2026": 2174
+    },
+    "skipped": {
+     "min lot": 1173,
+     "setup 2 losses": 134,
+     "10 a day": 25,
+     "day stop": 4
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7828,
+    "profit": 163,
+    "worst_drop": 3599,
+    "pf": 1.0,
+    "win": 0.57,
+    "winners": 4462,
+    "losers": 3366,
+    "avg_win": 7.74,
+    "avg_loss": -10.21,
+    "worst_trade": -43.36,
+    "worst_day": -137,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 573,
+    "per_day": 3.75,
+    "sharpe": 0.03,
+    "by_year": {
+     "2017": 269,
+     "2018": -699,
+     "2019": 706,
+     "2020": 2358,
+     "2021": -777,
+     "2022": -952,
+     "2023": -564,
+     "2024": -177
+    },
+    "skipped": {
+     "setup 2 losses": 1091,
+     "10 a day": 401,
+     "min lot": 237,
+     "day stop": 21,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1007,
+    "profit": 3906,
+    "worst_drop": 1032,
+    "pf": 1.57,
+    "win": 0.578,
+    "winners": 582,
+    "losers": 425,
+    "avg_win": 18.54,
+    "avg_loss": -16.19,
+    "worst_trade": -70.79,
+    "worst_day": -163,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 62,
+    "per_day": 1.98,
+    "sharpe": 1.55,
+    "by_year": {
+     "2025": 1678,
+     "2026": 2228
+    },
+    "skipped": {
+     "min lot": 1173,
+     "setup 2 losses": 131,
+     "10 a day": 25,
+     "day stop": 4
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 4,
+    "boot": 0.755,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.002
+   }
+  },
+  "lgbm F may skip": {
+   "sel": {
+    "trades": 5627,
+    "profit": -1063,
+    "worst_drop": 3542,
+    "pf": 0.97,
+    "win": 0.542,
+    "winners": 3051,
+    "losers": 2576,
+    "avg_win": 10.03,
+    "avg_loss": -12.3,
+    "worst_trade": -44.96,
+    "worst_day": -144,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 511,
+    "per_day": 2.7,
+    "sharpe": -0.18,
+    "by_year": {
+     "2017": -129,
+     "2018": -881,
+     "2019": 409,
+     "2020": 2178,
+     "2021": -1046,
+     "2022": -621,
+     "2023": -705,
+     "2024": -268
+    },
+    "skipped": {
+     "brain": 3137,
+     "setup 2 losses": 568,
+     "min lot": 136,
+     "10 a day": 87,
+     "day stop": 23,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 805,
+    "profit": 3470,
+    "worst_drop": 1057,
+    "pf": 1.58,
+    "win": 0.554,
+    "winners": 446,
+    "losers": 359,
+    "avg_win": 21.21,
+    "avg_loss": -16.68,
+    "worst_trade": -70.99,
+    "worst_day": -164,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 56,
+    "per_day": 1.58,
+    "sharpe": 1.4,
+    "by_year": {
+     "2025": 1410,
+     "2026": 2060
+    },
+    "skipped": {
+     "brain": 854,
+     "min lot": 578,
+     "setup 2 losses": 83,
+     "10 a day": 16,
+     "day stop": 4
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5634,
+    "profit": 1474,
+    "worst_drop": 2823,
+    "pf": 1.05,
+    "win": 0.563,
+    "winners": 3170,
+    "losers": 2464,
+    "avg_win": 10.11,
+    "avg_loss": -12.41,
+    "worst_trade": -43.36,
+    "worst_day": -138,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 512,
+    "per_day": 2.7,
+    "sharpe": 0.24,
+    "by_year": {
+     "2017": 338,
+     "2018": -457,
+     "2019": 745,
+     "2020": 2425,
+     "2021": -743,
+     "2022": -456,
+     "2023": -413,
+     "2024": 35
+    },
+    "skipped": {
+     "brain": 3137,
+     "setup 2 losses": 562,
+     "min lot": 136,
+     "10 a day": 87,
+     "day stop": 22,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 807,
+    "profit": 3635,
+    "worst_drop": 1023,
+    "pf": 1.61,
+    "win": 0.576,
+    "winners": 465,
+    "losers": 342,
+    "avg_win": 20.57,
+    "avg_loss": -17.34,
+    "worst_trade": -70.79,
+    "worst_day": -163,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 56,
+    "per_day": 1.59,
+    "sharpe": 1.47,
+    "by_year": {
+     "2025": 1531,
+     "2026": 2104
+    },
+    "skipped": {
+     "brain": 854,
+     "min lot": 578,
+     "setup 2 losses": 81,
+     "10 a day": 16,
+     "day stop": 4
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": true,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 6,
+    "boot": 0.974,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.016
+   }
+  },
+  "tabicl R size only": {
+   "sel": {
+    "trades": 7931,
+    "profit": -3284,
+    "worst_drop": 3856,
+    "pf": 0.89,
+    "win": 0.61,
+    "winners": 4837,
+    "losers": 3094,
+    "avg_win": 5.31,
+    "avg_loss": -9.37,
+    "worst_trade": -62.89,
+    "worst_day": -117,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 106,
+    "per_day": 3.8,
+    "sharpe": -0.66,
+    "by_year": {
+     "2017": -20,
+     "2018": -1098,
+     "2019": 203,
+     "2020": 1091,
+     "2021": -1184,
+     "2022": -1207,
+     "2023": -726,
+     "2024": -342
+    },
+    "skipped": {
+     "setup 2 losses": 932,
+     "10 a day": 439,
+     "min lot": 268,
+     "day stop": 9
+    }
+   },
+   "weak": {
+    "trades": 1160,
+    "profit": 878,
+    "worst_drop": 1160,
+    "pf": 1.12,
+    "win": 0.626,
+    "winners": 726,
+    "losers": 434,
+    "avg_win": 11.12,
+    "avg_loss": -16.57,
+    "worst_trade": -72.63,
+    "worst_day": -127,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 2.28,
+    "sharpe": 0.46,
+    "by_year": {
+     "2025": -524,
+     "2026": 1402
+    },
+    "skipped": {
+     "min lot": 1009,
+     "setup 2 losses": 136,
+     "10 a day": 33,
+     "day stop": 2
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7949,
+    "profit": -383,
+    "worst_drop": 3069,
+    "pf": 0.99,
+    "win": 0.627,
+    "winners": 4984,
+    "losers": 2965,
+    "avg_win": 5.54,
+    "avg_loss": -9.44,
+    "worst_trade": -62.29,
+    "worst_day": -114,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 106,
+    "per_day": 3.81,
+    "sharpe": -0.08,
+    "by_year": {
+     "2017": 480,
+     "2018": -618,
+     "2019": 577,
+     "2020": 1376,
+     "2021": -849,
+     "2022": -948,
+     "2023": -368,
+     "2024": -35
+    },
+    "skipped": {
+     "setup 2 losses": 914,
+     "10 a day": 439,
+     "min lot": 268,
+     "day stop": 9
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1162,
+    "profit": 1119,
+    "worst_drop": 1067,
+    "pf": 1.16,
+    "win": 0.636,
+    "winners": 739,
+    "losers": 423,
+    "avg_win": 11.14,
+    "avg_loss": -16.83,
+    "worst_trade": -72.43,
+    "worst_day": -126,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 2.29,
+    "sharpe": 0.59,
+    "by_year": {
+     "2025": -356,
+     "2026": 1475
+    },
+    "skipped": {
+     "min lot": 1009,
+     "setup 2 losses": 134,
+     "10 a day": 33,
+     "day stop": 2
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 6,
+    "boot": 0.625,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "tabicl R may skip": {
+   "sel": {
+    "trades": 5570,
+    "profit": -1862,
+    "worst_drop": 3228,
+    "pf": 0.93,
+    "win": 0.618,
+    "winners": 3442,
+    "losers": 2128,
+    "avg_win": 6.72,
+    "avg_loss": -11.74,
+    "worst_trade": -62.89,
+    "worst_day": -117,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 73,
+    "per_day": 2.67,
+    "sharpe": -0.39,
+    "by_year": {
+     "2017": 214,
+     "2018": -893,
+     "2019": 288,
+     "2020": 1110,
+     "2021": -1109,
+     "2022": -758,
+     "2023": -662,
+     "2024": -53
+    },
+    "skipped": {
+     "brain": 3295,
+     "setup 2 losses": 459,
+     "min lot": 147,
+     "10 a day": 102,
+     "day stop": 6
+    }
+   },
+   "weak": {
+    "trades": 970,
+    "profit": 1005,
+    "worst_drop": 906,
+    "pf": 1.17,
+    "win": 0.629,
+    "winners": 610,
+    "losers": 360,
+    "avg_win": 11.58,
+    "avg_loss": -16.83,
+    "worst_trade": -72.63,
+    "worst_day": -127,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 8,
+    "per_day": 1.91,
+    "sharpe": 0.54,
+    "by_year": {
+     "2025": -262,
+     "2026": 1268
+    },
+    "skipped": {
+     "min lot": 761,
+     "brain": 487,
+     "setup 2 losses": 114,
+     "10 a day": 6,
+     "day stop": 2
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5585,
+    "profit": 562,
+    "worst_drop": 2539,
+    "pf": 1.02,
+    "win": 0.639,
+    "winners": 3570,
+    "losers": 2015,
+    "avg_win": 6.93,
+    "avg_loss": -11.99,
+    "worst_trade": -62.29,
+    "worst_day": -114,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 73,
+    "per_day": 2.68,
+    "sharpe": 0.12,
+    "by_year": {
+     "2017": 653,
+     "2018": -498,
+     "2019": 562,
+     "2020": 1359,
+     "2021": -803,
+     "2022": -582,
+     "2023": -350,
+     "2024": 220
+    },
+    "skipped": {
+     "brain": 3295,
+     "setup 2 losses": 447,
+     "min lot": 147,
+     "10 a day": 102,
+     "day stop": 3
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 972,
+    "profit": 1209,
+    "worst_drop": 830,
+    "pf": 1.2,
+    "win": 0.638,
+    "winners": 620,
+    "losers": 352,
+    "avg_win": 11.62,
+    "avg_loss": -17.04,
+    "worst_trade": -72.43,
+    "worst_day": -126,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 8,
+    "per_day": 1.91,
+    "sharpe": 0.66,
+    "by_year": {
+     "2025": -122,
+     "2026": 1331
+    },
+    "skipped": {
+     "min lot": 761,
+     "brain": 487,
+     "setup 2 losses": 112,
+     "10 a day": 6,
+     "day stop": 2
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 6,
+    "boot": 0.894,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.004
+   }
+  },
+  "tabicl F size only": {
+   "sel": {
+    "trades": 7867,
+    "profit": -2645,
+    "worst_drop": 4158,
+    "pf": 0.92,
+    "win": 0.57,
+    "winners": 4488,
+    "losers": 3379,
+    "avg_win": 6.76,
+    "avg_loss": -9.76,
+    "worst_trade": -62.89,
+    "worst_day": -130,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 403,
+    "per_day": 3.77,
+    "sharpe": -0.47,
+    "by_year": {
+     "2017": 348,
+     "2018": -1409,
+     "2019": 220,
+     "2020": 1749,
+     "2021": -1258,
+     "2022": -1211,
+     "2023": -725,
+     "2024": -359
+    },
+    "skipped": {
+     "setup 2 losses": 1032,
+     "10 a day": 403,
+     "min lot": 264,
+     "day stop": 12,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 1111,
+    "profit": 1752,
+    "worst_drop": 1126,
+    "pf": 1.22,
+    "win": 0.566,
+    "winners": 629,
+    "losers": 482,
+    "avg_win": 15.58,
+    "avg_loss": -16.69,
+    "worst_trade": -72.63,
+    "worst_day": -127,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 62,
+    "per_day": 2.19,
+    "sharpe": 0.84,
+    "by_year": {
+     "2025": -535,
+     "2026": 2287
+    },
+    "skipped": {
+     "min lot": 1028,
+     "setup 2 losses": 169,
+     "10 a day": 30,
+     "day stop": 2
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7894,
+    "profit": 269,
+    "worst_drop": 3350,
+    "pf": 1.01,
+    "win": 0.589,
+    "winners": 4647,
+    "losers": 3247,
+    "avg_win": 6.91,
+    "avg_loss": -9.81,
+    "worst_trade": -62.29,
+    "worst_day": -126,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 405,
+    "per_day": 3.78,
+    "sharpe": 0.05,
+    "by_year": {
+     "2017": 858,
+     "2018": -938,
+     "2019": 612,
+     "2020": 2029,
+     "2021": -925,
+     "2022": -947,
+     "2023": -369,
+     "2024": -52
+    },
+    "skipped": {
+     "setup 2 losses": 1008,
+     "10 a day": 403,
+     "min lot": 264,
+     "day stop": 9,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1114,
+    "profit": 1972,
+    "worst_drop": 1068,
+    "pf": 1.25,
+    "win": 0.579,
+    "winners": 645,
+    "losers": 469,
+    "avg_win": 15.42,
+    "avg_loss": -17.0,
+    "worst_trade": -72.43,
+    "worst_day": -126,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 62,
+    "per_day": 2.19,
+    "sharpe": 0.94,
+    "by_year": {
+     "2025": -383,
+     "2026": 2354
+    },
+    "skipped": {
+     "min lot": 1028,
+     "setup 2 losses": 164,
+     "10 a day": 32,
+     "day stop": 2
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 6,
+    "boot": 0.802,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.002
+   }
+  },
+  "tabicl F may skip": {
+   "sel": {
+    "trades": 5640,
+    "profit": -968,
+    "worst_drop": 3624,
+    "pf": 0.97,
+    "win": 0.568,
+    "winners": 3201,
+    "losers": 2439,
+    "avg_win": 8.74,
+    "avg_loss": -11.86,
+    "worst_trade": -62.89,
+    "worst_day": -130,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 334,
+    "per_day": 2.7,
+    "sharpe": -0.18,
+    "by_year": {
+     "2017": 583,
+     "2018": -1202,
+     "2019": 353,
+     "2020": 1794,
+     "2021": -1202,
+     "2022": -915,
+     "2023": -631,
+     "2024": 252
+    },
+    "skipped": {
+     "brain": 3195,
+     "setup 2 losses": 499,
+     "min lot": 141,
+     "10 a day": 94,
+     "day stop": 9,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 934,
+    "profit": 2035,
+    "worst_drop": 940,
+    "pf": 1.3,
+    "win": 0.571,
+    "winners": 533,
+    "losers": 401,
+    "avg_win": 16.47,
+    "avg_loss": -16.82,
+    "worst_trade": -72.63,
+    "worst_day": -127,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 57,
+    "per_day": 1.84,
+    "sharpe": 1.0,
+    "by_year": {
+     "2025": -175,
+     "2026": 2211
+    },
+    "skipped": {
+     "min lot": 793,
+     "brain": 466,
+     "setup 2 losses": 139,
+     "10 a day": 6,
+     "day stop": 2
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5659,
+    "profit": 1504,
+    "worst_drop": 3046,
+    "pf": 1.05,
+    "win": 0.591,
+    "winners": 3346,
+    "losers": 2313,
+    "avg_win": 8.81,
+    "avg_loss": -12.09,
+    "worst_trade": -62.29,
+    "worst_day": -126,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 334,
+    "per_day": 2.71,
+    "sharpe": 0.27,
+    "by_year": {
+     "2017": 1041,
+     "2018": -801,
+     "2019": 651,
+     "2020": 2042,
+     "2021": -894,
+     "2022": -741,
+     "2023": -324,
+     "2024": 529
+    },
+    "skipped": {
+     "brain": 3195,
+     "setup 2 losses": 481,
+     "min lot": 141,
+     "10 a day": 95,
+     "day stop": 7,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 939,
+    "profit": 2231,
+    "worst_drop": 902,
+    "pf": 1.33,
+    "win": 0.585,
+    "winners": 549,
+    "losers": 390,
+    "avg_win": 16.25,
+    "avg_loss": -17.15,
+    "worst_trade": -72.43,
+    "worst_day": -126,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 57,
+    "per_day": 1.85,
+    "sharpe": 1.09,
+    "by_year": {
+     "2025": -40,
+     "2026": 2270
+    },
+    "skipped": {
+     "min lot": 793,
+     "brain": 466,
+     "setup 2 losses": 134,
+     "10 a day": 6,
+     "day stop": 2
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": true,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 6,
+    "boot": 0.975,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.016
+   }
+  },
+  "gru R size only": {
+   "sel": {
+    "trades": 7911,
+    "profit": -4213,
+    "worst_drop": 4496,
+    "pf": 0.85,
+    "win": 0.61,
+    "winners": 4828,
+    "losers": 3083,
+    "avg_win": 5.14,
+    "avg_loss": -9.41,
+    "worst_trade": -44.28,
+    "worst_day": -132,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 104,
+    "per_day": 3.79,
+    "sharpe": -0.86,
+    "by_year": {
+     "2017": -98,
+     "2018": -867,
+     "2019": -241,
+     "2020": 1010,
+     "2021": -1066,
+     "2022": -1063,
+     "2023": -1118,
+     "2024": -769
+    },
+    "skipped": {
+     "setup 2 losses": 916,
+     "10 a day": 437,
+     "min lot": 305,
+     "day stop": 10
+    }
+   },
+   "weak": {
+    "trades": 1139,
+    "profit": 692,
+    "worst_drop": 1278,
+    "pf": 1.09,
+    "win": 0.619,
+    "winners": 705,
+    "losers": 434,
+    "avg_win": 11.82,
+    "avg_loss": -17.6,
+    "worst_trade": -79.73,
+    "worst_day": -146,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 14,
+    "per_day": 2.24,
+    "sharpe": 0.41,
+    "by_year": {
+     "2025": -474,
+     "2026": 1166
+    },
+    "skipped": {
+     "min lot": 1053,
+     "setup 2 losses": 110,
+     "10 a day": 32,
+     "day stop": 6
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7928,
+    "profit": -1308,
+    "worst_drop": 3262,
+    "pf": 0.95,
+    "win": 0.627,
+    "winners": 4973,
+    "losers": 2955,
+    "avg_win": 5.37,
+    "avg_loss": -9.47,
+    "worst_trade": -42.48,
+    "worst_day": -123,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 104,
+    "per_day": 3.8,
+    "sharpe": -0.27,
+    "by_year": {
+     "2017": 346,
+     "2018": -341,
+     "2019": 193,
+     "2020": 1314,
+     "2021": -747,
+     "2022": -795,
+     "2023": -809,
+     "2024": -468
+    },
+    "skipped": {
+     "setup 2 losses": 899,
+     "10 a day": 437,
+     "min lot": 305,
+     "day stop": 10
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1139,
+    "profit": 954,
+    "worst_drop": 1160,
+    "pf": 1.13,
+    "win": 0.632,
+    "winners": 720,
+    "losers": 419,
+    "avg_win": 11.8,
+    "avg_loss": -18.0,
+    "worst_trade": -79.53,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 14,
+    "per_day": 2.24,
+    "sharpe": 0.57,
+    "by_year": {
+     "2025": -279,
+     "2026": 1233
+    },
+    "skipped": {
+     "min lot": 1053,
+     "setup 2 losses": 110,
+     "10 a day": 32,
+     "day stop": 6
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 4,
+    "boot": 0.366,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.0
+   }
+  },
+  "gru R may skip": {
+   "sel": {
+    "trades": 5428,
+    "profit": -3113,
+    "worst_drop": 3711,
+    "pf": 0.87,
+    "win": 0.62,
+    "winners": 3367,
+    "losers": 2061,
+    "avg_win": 6.44,
+    "avg_loss": -12.03,
+    "worst_trade": -44.28,
+    "worst_day": -126,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 70,
+    "per_day": 2.6,
+    "sharpe": -0.66,
+    "by_year": {
+     "2017": 32,
+     "2018": -486,
+     "2019": -223,
+     "2020": 1078,
+     "2021": -1000,
+     "2022": -733,
+     "2023": -1267,
+     "2024": -513
+    },
+    "skipped": {
+     "brain": 3478,
+     "setup 2 losses": 390,
+     "min lot": 174,
+     "10 a day": 101,
+     "day stop": 8
+    }
+   },
+   "weak": {
+    "trades": 1012,
+    "profit": 793,
+    "worst_drop": 1249,
+    "pf": 1.11,
+    "win": 0.624,
+    "winners": 631,
+    "losers": 381,
+    "avg_win": 12.78,
+    "avg_loss": -19.09,
+    "worst_trade": -79.73,
+    "worst_day": -146,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 1.99,
+    "sharpe": 0.47,
+    "by_year": {
+     "2025": -370,
+     "2026": 1164
+    },
+    "skipped": {
+     "min lot": 685,
+     "brain": 571,
+     "setup 2 losses": 56,
+     "10 a day": 10,
+     "day stop": 6
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5436,
+    "profit": -708,
+    "worst_drop": 2789,
+    "pf": 0.97,
+    "win": 0.637,
+    "winners": 3465,
+    "losers": 1971,
+    "avg_win": 6.7,
+    "avg_loss": -12.14,
+    "worst_trade": -42.48,
+    "worst_day": -117,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 70,
+    "per_day": 2.6,
+    "sharpe": -0.15,
+    "by_year": {
+     "2017": 393,
+     "2018": -29,
+     "2019": 135,
+     "2020": 1361,
+     "2021": -738,
+     "2022": -539,
+     "2023": -1033,
+     "2024": -257
+    },
+    "skipped": {
+     "brain": 3478,
+     "setup 2 losses": 382,
+     "min lot": 174,
+     "10 a day": 101,
+     "day stop": 8
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1012,
+    "profit": 1029,
+    "worst_drop": 1141,
+    "pf": 1.14,
+    "win": 0.638,
+    "winners": 646,
+    "losers": 366,
+    "avg_win": 12.72,
+    "avg_loss": -19.64,
+    "worst_trade": -79.53,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 1.99,
+    "sharpe": 0.61,
+    "by_year": {
+     "2025": -193,
+     "2026": 1223
+    },
+    "skipped": {
+     "min lot": 685,
+     "brain": 571,
+     "setup 2 losses": 56,
+     "10 a day": 10,
+     "day stop": 6
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 4,
+    "boot": 0.655,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.001
+   }
+  },
+  "gru F size only": {
+   "sel": {
+    "trades": 7876,
+    "profit": -3013,
+    "worst_drop": 4537,
+    "pf": 0.91,
+    "win": 0.571,
+    "winners": 4501,
+    "losers": 3375,
+    "avg_win": 7.06,
+    "avg_loss": -10.31,
+    "worst_trade": -44.28,
+    "worst_day": -141,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 377,
+    "per_day": 3.77,
+    "sharpe": -0.5,
+    "by_year": {
+     "2017": 324,
+     "2018": -1514,
+     "2019": -220,
+     "2020": 2184,
+     "2021": -1292,
+     "2022": -958,
+     "2023": -1098,
+     "2024": -439
+    },
+    "skipped": {
+     "setup 2 losses": 945,
+     "10 a day": 435,
+     "min lot": 306,
+     "day stop": 17
+    }
+   },
+   "weak": {
+    "trades": 1119,
+    "profit": 1682,
+    "worst_drop": 1261,
+    "pf": 1.2,
+    "win": 0.583,
+    "winners": 652,
+    "losers": 467,
+    "avg_win": 15.79,
+    "avg_loss": -18.44,
+    "worst_trade": -79.73,
+    "worst_day": -146,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 52,
+    "per_day": 2.2,
+    "sharpe": 0.86,
+    "by_year": {
+     "2025": 248,
+     "2026": 1434
+    },
+    "skipped": {
+     "min lot": 1053,
+     "setup 2 losses": 128,
+     "10 a day": 30,
+     "day stop": 10
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7897,
+    "profit": -152,
+    "worst_drop": 3579,
+    "pf": 1.0,
+    "win": 0.591,
+    "winners": 4664,
+    "losers": 3233,
+    "avg_win": 7.18,
+    "avg_loss": -10.4,
+    "worst_trade": -42.48,
+    "worst_day": -135,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 380,
+    "per_day": 3.78,
+    "sharpe": -0.03,
+    "by_year": {
+     "2017": 762,
+     "2018": -992,
+     "2019": 214,
+     "2020": 2474,
+     "2021": -1000,
+     "2022": -691,
+     "2023": -790,
+     "2024": -130
+    },
+    "skipped": {
+     "setup 2 losses": 926,
+     "10 a day": 435,
+     "min lot": 306,
+     "day stop": 15
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1120,
+    "profit": 1922,
+    "worst_drop": 1200,
+    "pf": 1.23,
+    "win": 0.596,
+    "winners": 667,
+    "losers": 453,
+    "avg_win": 15.66,
+    "avg_loss": -18.82,
+    "worst_trade": -79.53,
+    "worst_day": -145,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 52,
+    "per_day": 2.2,
+    "sharpe": 0.99,
+    "by_year": {
+     "2025": 422,
+     "2026": 1500
+    },
+    "skipped": {
+     "min lot": 1053,
+     "setup 2 losses": 125,
+     "10 a day": 32,
+     "day stop": 10
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 4,
+    "boot": 0.694,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.002
+   }
+  },
+  "gru F may skip": {
+   "sel": {
+    "trades": 5398,
+    "profit": -1921,
+    "worst_drop": 3851,
+    "pf": 0.94,
+    "win": 0.563,
+    "winners": 3038,
+    "losers": 2360,
+    "avg_win": 9.44,
+    "avg_loss": -12.96,
+    "worst_trade": -44.28,
+    "worst_day": -134,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 351,
+    "per_day": 2.59,
+    "sharpe": -0.33,
+    "by_year": {
+     "2017": 444,
+     "2018": -1134,
+     "2019": -202,
+     "2020": 2252,
+     "2021": -1225,
+     "2022": -597,
+     "2023": -1256,
+     "2024": -204
+    },
+    "skipped": {
+     "brain": 3479,
+     "setup 2 losses": 419,
+     "min lot": 175,
+     "10 a day": 97,
+     "day stop": 11
+    }
+   },
+   "weak": {
+    "trades": 990,
+    "profit": 1774,
+    "worst_drop": 1241,
+    "pf": 1.22,
+    "win": 0.581,
+    "winners": 575,
+    "losers": 415,
+    "avg_win": 17.43,
+    "avg_loss": -19.88,
+    "worst_trade": -79.73,
+    "worst_day": -146,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 51,
+    "per_day": 1.95,
+    "sharpe": 0.91,
+    "by_year": {
+     "2025": 342,
+     "2026": 1432
+    },
+    "skipped": {
+     "min lot": 685,
+     "brain": 571,
+     "setup 2 losses": 76,
+     "day stop": 10,
+     "10 a day": 8
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5409,
+    "profit": 444,
+    "worst_drop": 3087,
+    "pf": 1.01,
+    "win": 0.583,
+    "winners": 3152,
+    "losers": 2257,
+    "avg_win": 9.54,
+    "avg_loss": -13.12,
+    "worst_trade": -42.48,
+    "worst_day": -129,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 354,
+    "per_day": 2.59,
+    "sharpe": 0.08,
+    "by_year": {
+     "2017": 799,
+     "2018": -676,
+     "2019": 156,
+     "2020": 2522,
+     "2021": -989,
+     "2022": -405,
+     "2023": -1023,
+     "2024": 60
+    },
+    "skipped": {
+     "brain": 3479,
+     "setup 2 losses": 409,
+     "min lot": 175,
+     "10 a day": 97,
+     "day stop": 10
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 992,
+    "profit": 1994,
+    "worst_drop": 1184,
+    "pf": 1.24,
+    "win": 0.596,
+    "winners": 591,
+    "losers": 401,
+    "avg_win": 17.2,
+    "avg_loss": -20.38,
+    "worst_trade": -79.53,
+    "worst_day": -145,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 51,
+    "per_day": 1.95,
+    "sharpe": 1.02,
+    "by_year": {
+     "2025": 505,
+     "2026": 1489
+    },
+    "skipped": {
+     "min lot": 685,
+     "brain": 571,
+     "setup 2 losses": 73,
+     "day stop": 10,
+     "10 a day": 9
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": false,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 4,
+    "boot": 0.881,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.006
+   }
+  },
+  "ens R size only": {
+   "sel": {
+    "trades": 7917,
+    "profit": -3453,
+    "worst_drop": 4259,
+    "pf": 0.88,
+    "win": 0.611,
+    "winners": 4834,
+    "losers": 3083,
+    "avg_win": 5.42,
+    "avg_loss": -9.62,
+    "worst_trade": -44.96,
+    "worst_day": -132,
+    "losing_years": 6,
+    "reached_half_r_then_lost": 105,
+    "per_day": 3.79,
+    "sharpe": -0.68,
+    "by_year": {
+     "2017": -37,
+     "2018": -938,
+     "2019": 284,
+     "2020": 1070,
+     "2021": -1255,
+     "2022": -1096,
+     "2023": -1025,
+     "2024": -456
+    },
+    "skipped": {
+     "setup 2 losses": 912,
+     "10 a day": 442,
+     "min lot": 297,
+     "day stop": 11
+    }
+   },
+   "weak": {
+    "trades": 1120,
+    "profit": 438,
+    "worst_drop": 1334,
+    "pf": 1.06,
+    "win": 0.617,
+    "winners": 691,
+    "losers": 429,
+    "avg_win": 11.52,
+    "avg_loss": -17.53,
+    "worst_trade": -79.73,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 2.2,
+    "sharpe": 0.22,
+    "by_year": {
+     "2025": -421,
+     "2026": 859
+    },
+    "skipped": {
+     "min lot": 1073,
+     "setup 2 losses": 112,
+     "10 a day": 32,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7933,
+    "profit": -482,
+    "worst_drop": 3166,
+    "pf": 0.98,
+    "win": 0.627,
+    "winners": 4977,
+    "losers": 2956,
+    "avg_win": 5.65,
+    "avg_loss": -9.68,
+    "worst_trade": -43.36,
+    "worst_day": -123,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 105,
+    "per_day": 3.8,
+    "sharpe": -0.09,
+    "by_year": {
+     "2017": 461,
+     "2018": -419,
+     "2019": 703,
+     "2020": 1374,
+     "2021": -920,
+     "2022": -831,
+     "2023": -697,
+     "2024": -152
+    },
+    "skipped": {
+     "setup 2 losses": 896,
+     "10 a day": 442,
+     "min lot": 297,
+     "day stop": 11
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1122,
+    "profit": 673,
+    "worst_drop": 1211,
+    "pf": 1.09,
+    "win": 0.631,
+    "winners": 708,
+    "losers": 414,
+    "avg_win": 11.47,
+    "avg_loss": -17.99,
+    "worst_trade": -79.53,
+    "worst_day": -144,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 13,
+    "per_day": 2.21,
+    "sharpe": 0.34,
+    "by_year": {
+     "2025": -251,
+     "2026": 924
+    },
+    "skipped": {
+     "min lot": 1073,
+     "setup 2 losses": 110,
+     "10 a day": 32,
+     "day stop": 3
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": false,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.589,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.0
+   }
+  },
+  "ens R may skip": {
+   "sel": {
+    "trades": 5552,
+    "profit": -1515,
+    "worst_drop": 3191,
+    "pf": 0.94,
+    "win": 0.622,
+    "winners": 3455,
+    "losers": 2097,
+    "avg_win": 7.03,
+    "avg_loss": -12.3,
+    "worst_trade": -44.96,
+    "worst_day": -130,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 70,
+    "per_day": 2.66,
+    "sharpe": -0.3,
+    "by_year": {
+     "2017": 219,
+     "2018": -657,
+     "2019": 405,
+     "2020": 1170,
+     "2021": -1105,
+     "2022": -496,
+     "2023": -947,
+     "2024": -104
+    },
+    "skipped": {
+     "brain": 3365,
+     "setup 2 losses": 375,
+     "min lot": 175,
+     "10 a day": 104,
+     "day stop": 8
+    }
+   },
+   "weak": {
+    "trades": 1004,
+    "profit": 534,
+    "worst_drop": 1376,
+    "pf": 1.08,
+    "win": 0.631,
+    "winners": 634,
+    "losers": 370,
+    "avg_win": 11.91,
+    "avg_loss": -18.97,
+    "worst_trade": -79.73,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 10,
+    "per_day": 1.98,
+    "sharpe": 0.27,
+    "by_year": {
+     "2025": -315,
+     "2026": 849
+    },
+    "skipped": {
+     "min lot": 739,
+     "brain": 518,
+     "setup 2 losses": 67,
+     "10 a day": 9,
+     "day stop": 3
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5562,
+    "profit": 995,
+    "worst_drop": 2433,
+    "pf": 1.04,
+    "win": 0.643,
+    "winners": 3575,
+    "losers": 1987,
+    "avg_win": 7.26,
+    "avg_loss": -12.55,
+    "worst_trade": -43.36,
+    "worst_day": -122,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 70,
+    "per_day": 2.67,
+    "sharpe": 0.2,
+    "by_year": {
+     "2017": 658,
+     "2018": -206,
+     "2019": 734,
+     "2020": 1451,
+     "2021": -807,
+     "2022": -334,
+     "2023": -688,
+     "2024": 187
+    },
+    "skipped": {
+     "brain": 3365,
+     "setup 2 losses": 365,
+     "min lot": 175,
+     "10 a day": 104,
+     "day stop": 8
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1008,
+    "profit": 751,
+    "worst_drop": 1270,
+    "pf": 1.11,
+    "win": 0.649,
+    "winners": 654,
+    "losers": 354,
+    "avg_win": 11.79,
+    "avg_loss": -19.65,
+    "worst_trade": -79.53,
+    "worst_day": -144,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 10,
+    "per_day": 1.98,
+    "sharpe": 0.38,
+    "by_year": {
+     "2025": -158,
+     "2026": 908
+    },
+    "skipped": {
+     "min lot": 739,
+     "brain": 518,
+     "setup 2 losses": 63,
+     "10 a day": 9,
+     "day stop": 3
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": true,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.93,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.007
+   }
+  },
+  "ens F size only": {
+   "sel": {
+    "trades": 7858,
+    "profit": -2024,
+    "worst_drop": 4206,
+    "pf": 0.94,
+    "win": 0.57,
+    "winners": 4477,
+    "losers": 3381,
+    "avg_win": 7.27,
+    "avg_loss": -10.23,
+    "worst_trade": -44.28,
+    "worst_day": -131,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 408,
+    "per_day": 3.77,
+    "sharpe": -0.33,
+    "by_year": {
+     "2017": 253,
+     "2018": -1309,
+     "2019": 156,
+     "2020": 1902,
+     "2021": -1410,
+     "2022": -1022,
+     "2023": -577,
+     "2024": -17
+    },
+    "skipped": {
+     "setup 2 losses": 996,
+     "10 a day": 424,
+     "min lot": 289,
+     "day stop": 11,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 1097,
+    "profit": 2449,
+    "worst_drop": 1136,
+    "pf": 1.29,
+    "win": 0.56,
+    "winners": 614,
+    "losers": 483,
+    "avg_win": 17.85,
+    "avg_loss": -17.61,
+    "worst_trade": -79.73,
+    "worst_day": -164,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 65,
+    "per_day": 2.16,
+    "sharpe": 1.04,
+    "by_year": {
+     "2025": 342,
+     "2026": 2107
+    },
+    "skipped": {
+     "min lot": 1064,
+     "setup 2 losses": 143,
+     "10 a day": 29,
+     "day stop": 7
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 7881,
+    "profit": 913,
+    "worst_drop": 3287,
+    "pf": 1.03,
+    "win": 0.588,
+    "winners": 4633,
+    "losers": 3248,
+    "avg_win": 7.41,
+    "avg_loss": -10.29,
+    "worst_trade": -42.48,
+    "worst_day": -126,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 411,
+    "per_day": 3.78,
+    "sharpe": 0.15,
+    "by_year": {
+     "2017": 752,
+     "2018": -806,
+     "2019": 580,
+     "2020": 2194,
+     "2021": -1103,
+     "2022": -762,
+     "2023": -247,
+     "2024": 305
+    },
+    "skipped": {
+     "setup 2 losses": 974,
+     "10 a day": 424,
+     "min lot": 289,
+     "day stop": 10,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 1100,
+    "profit": 2667,
+    "worst_drop": 1094,
+    "pf": 1.32,
+    "win": 0.577,
+    "winners": 635,
+    "losers": 465,
+    "avg_win": 17.49,
+    "avg_loss": -18.15,
+    "worst_trade": -79.53,
+    "worst_day": -163,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 65,
+    "per_day": 2.17,
+    "sharpe": 1.14,
+    "by_year": {
+     "2025": 497,
+     "2026": 2170
+    },
+    "skipped": {
+     "min lot": 1064,
+     "setup 2 losses": 138,
+     "10 a day": 31,
+     "day stop": 7
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": true,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 5,
+    "boot": 0.913,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.006
+   }
+  },
+  "ens F may skip": {
+   "sel": {
+    "trades": 5507,
+    "profit": -140,
+    "worst_drop": 3223,
+    "pf": 1.0,
+    "win": 0.565,
+    "winners": 3113,
+    "losers": 2394,
+    "avg_win": 9.84,
+    "avg_loss": -12.86,
+    "worst_trade": -44.28,
+    "worst_day": -131,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 361,
+    "per_day": 2.64,
+    "sharpe": -0.02,
+    "by_year": {
+     "2017": 521,
+     "2018": -984,
+     "2019": 284,
+     "2020": 1998,
+     "2021": -1265,
+     "2022": -355,
+     "2023": -558,
+     "2024": 220
+    },
+    "skipped": {
+     "brain": 3353,
+     "setup 2 losses": 446,
+     "min lot": 167,
+     "10 a day": 98,
+     "day stop": 7,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 967,
+    "profit": 2576,
+    "worst_drop": 1191,
+    "pf": 1.32,
+    "win": 0.566,
+    "winners": 547,
+    "losers": 420,
+    "avg_win": 19.25,
+    "avg_loss": -18.94,
+    "worst_trade": -79.73,
+    "worst_day": -164,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 64,
+    "per_day": 1.9,
+    "sharpe": 1.1,
+    "by_year": {
+     "2025": 436,
+     "2026": 2141
+    },
+    "skipped": {
+     "min lot": 710,
+     "brain": 556,
+     "setup 2 losses": 94,
+     "10 a day": 7,
+     "day stop": 6
+    }
+   },
+   "sel_normal_cost": {
+    "trades": 5522,
+    "profit": 2361,
+    "worst_drop": 2501,
+    "pf": 1.08,
+    "win": 0.587,
+    "winners": 3240,
+    "losers": 2282,
+    "avg_win": 9.92,
+    "avg_loss": -13.05,
+    "worst_trade": -42.48,
+    "worst_day": -126,
+    "losing_years": 4,
+    "reached_half_r_then_lost": 364,
+    "per_day": 2.65,
+    "sharpe": 0.39,
+    "by_year": {
+     "2017": 961,
+     "2018": -536,
+     "2019": 621,
+     "2020": 2266,
+     "2021": -995,
+     "2022": -195,
+     "2023": -295,
+     "2024": 533
+    },
+    "skipped": {
+     "brain": 3353,
+     "setup 2 losses": 431,
+     "min lot": 167,
+     "10 a day": 98,
+     "day stop": 7,
+     "2 open": 1
+    }
+   },
+   "weak_normal_cost": {
+    "trades": 972,
+    "profit": 2778,
+    "worst_drop": 1153,
+    "pf": 1.35,
+    "win": 0.586,
+    "winners": 570,
+    "losers": 402,
+    "avg_win": 18.73,
+    "avg_loss": -19.65,
+    "worst_trade": -79.53,
+    "worst_day": -163,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 64,
+    "per_day": 1.91,
+    "sharpe": 1.19,
+    "by_year": {
+     "2025": 579,
+     "2026": 2199
+    },
+    "skipped": {
+     "min lot": 710,
+     "brain": 556,
+     "setup 2 losses": 89,
+     "10 a day": 7,
+     "day stop": 6
+    }
+   },
+   "rules": {
+    "checks": {
+     "1 more profit than the demo, above zero": false,
+     "2 worst drop at most 1.10x": true,
+     "3 better in 5 of 8 years": true,
+     "4 bootstrap 90%": true,
+     "5 beats 95 of 100 shuffles": false,
+     "6 overfitting at most 30%": true
+    },
+    "years_better": 7,
+    "boot": 0.998,
+    "beats_shuffles": -1,
+    "passed": false,
+    "dsr": 0.041
+   }
+  }
+ },
+ "choice": {
+  "pbo": 0.297,
+  "dsr_demo": 0.0,
+  "R": {
+   "menu": "his breakeven rule on every trade",
+   "passed": [],
+   "chosen": null,
+   "weak_check": false,
+   "shown": "lgbm20 R may skip"
+  },
+  "F": {
+   "menu": "may use v2.2: breaks his breakeven rule on some trades",
+   "passed": [],
+   "chosen": null,
+   "weak_check": false,
+   "shown": "ens F may skip"
+  }
+ },
+ "shown": {
+  "R": "lgbm20 R may skip",
+  "F": "ens F may skip"
+ },
+ "friday": {
+  "lgbm20 R may skip": {
+   "sel": {
+    "trades": 5558,
+    "profit": -1743,
+    "worst_drop": 2737,
+    "pf": 0.92,
+    "win": 0.627,
+    "winners": 3484,
+    "losers": 2074,
+    "avg_win": 5.9,
+    "avg_loss": -10.75,
+    "worst_trade": -54.56,
+    "worst_day": -124,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 70,
+    "per_day": 2.66,
+    "sharpe": -0.37,
+    "by_year": {
+     "2017": -307,
+     "2018": -558,
+     "2019": -207,
+     "2020": 1417,
+     "2021": -520,
+     "2022": -888,
+     "2023": -527,
+     "2024": -153
+    },
+    "skipped": {
+     "brain": 3259,
+     "setup 2 losses": 437,
+     "10 a day": 178,
+     "min lot": 140,
+     "day stop": 7
+    }
+   },
+   "weak": {
+    "trades": 883,
+    "profit": 662,
+    "worst_drop": 1332,
+    "pf": 1.12,
+    "win": 0.618,
+    "winners": 546,
+    "losers": 337,
+    "avg_win": 11.05,
+    "avg_loss": -15.94,
+    "worst_trade": -70.99,
+    "worst_day": -145,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 7,
+    "per_day": 1.74,
+    "sharpe": 0.34,
+    "by_year": {
+     "2025": -481,
+     "2026": 1143
+    },
+    "skipped": {
+     "min lot": 672,
+     "brain": 669,
+     "setup 2 losses": 90,
+     "10 a day": 25,
+     "day stop": 1
+    }
+   }
+  },
+  "ens F may skip": {
+   "sel": {
+    "trades": 5514,
+    "profit": -724,
+    "worst_drop": 2824,
+    "pf": 0.98,
+    "win": 0.577,
+    "winners": 3179,
+    "losers": 2335,
+    "avg_win": 9.27,
+    "avg_loss": -12.93,
+    "worst_trade": -44.28,
+    "worst_day": -131,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 339,
+    "per_day": 2.64,
+    "sharpe": -0.12,
+    "by_year": {
+     "2017": 453,
+     "2018": -868,
+     "2019": -104,
+     "2020": 1482,
+     "2021": -1061,
+     "2022": -280,
+     "2023": -501,
+     "2024": 156
+    },
+    "skipped": {
+     "brain": 3353,
+     "setup 2 losses": 439,
+     "min lot": 167,
+     "10 a day": 98,
+     "day stop": 7,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 973,
+    "profit": 1790,
+    "worst_drop": 1270,
+    "pf": 1.23,
+    "win": 0.571,
+    "winners": 556,
+    "losers": 417,
+    "avg_win": 17.32,
+    "avg_loss": -18.79,
+    "worst_trade": -79.73,
+    "worst_day": -164,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 62,
+    "per_day": 1.92,
+    "sharpe": 0.78,
+    "by_year": {
+     "2025": 46,
+     "2026": 1744
+    },
+    "skipped": {
+     "min lot": 710,
+     "brain": 556,
+     "setup 2 losses": 90,
+     "10 a day": 7,
+     "day stop": 4
+    }
+   }
+  },
+  "DEMO now (v2.6 brain + sizer)": {
+   "sel": {
+    "trades": 7131,
+    "profit": -4223,
+    "worst_drop": 5015,
+    "pf": 0.88,
+    "win": 0.554,
+    "winners": 3952,
+    "losers": 3179,
+    "avg_win": 7.52,
+    "avg_loss": -10.68,
+    "worst_trade": -62.89,
+    "worst_day": -155,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 515,
+    "per_day": 3.42,
+    "sharpe": -0.73,
+    "by_year": {
+     "2017": -319,
+     "2018": -1613,
+     "2019": -239,
+     "2020": 883,
+     "2021": -993,
+     "2022": -616,
+     "2023": -734,
+     "2024": -592
+    },
+    "skipped": {
+     "min lot": 1463,
+     "setup 2 losses": 721,
+     "10 a day": 242,
+     "day stop": 22
+    }
+   },
+   "weak": {
+    "trades": 705,
+    "profit": 1604,
+    "worst_drop": 794,
+    "pf": 1.31,
+    "win": 0.573,
+    "winners": 404,
+    "losers": 301,
+    "avg_win": 16.58,
+    "avg_loss": -16.93,
+    "worst_trade": -72.63,
+    "worst_day": -146,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 55,
+    "per_day": 1.39,
+    "sharpe": 0.86,
+    "by_year": {
+     "2025": 471,
+     "2026": 1133
+    },
+    "skipped": {
+     "min lot": 1590,
+     "setup 2 losses": 35,
+     "10 a day": 7,
+     "day stop": 3
+    }
+   }
+  },
+  "His rule alone (A)": {
+   "sel": {
+    "trades": 7866,
+    "profit": -4283,
+    "worst_drop": 4621,
+    "pf": 0.83,
+    "win": 0.617,
+    "winners": 4851,
+    "losers": 3015,
+    "avg_win": 4.31,
+    "avg_loss": -8.35,
+    "worst_trade": -41.92,
+    "worst_day": -108,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 94,
+    "per_day": 3.77,
+    "sharpe": -1.11,
+    "by_year": {
+     "2017": -377,
+     "2018": -1048,
+     "2019": -334,
+     "2020": 376,
+     "2021": -723,
+     "2022": -950,
+     "2023": -782,
+     "2024": -446
+    },
+    "skipped": {
+     "setup 2 losses": 898,
+     "10 a day": 433,
+     "min lot": 375,
+     "day stop": 7
+    }
+   },
+   "weak": {
+    "trades": 910,
+    "profit": 161,
+    "worst_drop": 931,
+    "pf": 1.03,
+    "win": 0.62,
+    "winners": 564,
+    "losers": 346,
+    "avg_win": 8.93,
+    "avg_loss": -14.09,
+    "worst_trade": -49.57,
+    "worst_day": -87,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 10,
+    "per_day": 1.79,
+    "sharpe": 0.16,
+    "by_year": {
+     "2025": -390,
+     "2026": 551
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 92,
+     "10 a day": 26
+    }
+   }
+  },
+  "v2.2 alone (B)": {
+   "sel": {
+    "trades": 7405,
+    "profit": -2654,
+    "worst_drop": 4189,
+    "pf": 0.93,
+    "win": 0.425,
+    "winners": 3146,
+    "losers": 4259,
+    "avg_win": 10.97,
+    "avg_loss": -8.73,
+    "worst_trade": -41.92,
+    "worst_day": -139,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 1499,
+    "per_day": 3.55,
+    "sharpe": -0.44,
+    "by_year": {
+     "2017": 216,
+     "2018": -1839,
+     "2019": -386,
+     "2020": 981,
+     "2021": -1091,
+     "2022": -236,
+     "2023": 115,
+     "2024": -414
+    },
+    "skipped": {
+     "setup 2 losses": 1567,
+     "min lot": 375,
+     "10 a day": 220,
+     "day stop": 11,
+     "2 open": 1
+    }
+   },
+   "weak": {
+    "trades": 874,
+    "profit": 1895,
+    "worst_drop": 943,
+    "pf": 1.29,
+    "win": 0.467,
+    "winners": 408,
+    "losers": 466,
+    "avg_win": 20.74,
+    "avg_loss": -14.09,
+    "worst_trade": -49.8,
+    "worst_day": -87,
+    "losing_years": 0,
+    "reached_half_r_then_lost": 141,
+    "per_day": 1.72,
+    "sharpe": 1.1,
+    "by_year": {
+     "2025": 473,
+     "2026": 1422
+    },
+    "skipped": {
+     "min lot": 1312,
+     "setup 2 losses": 136,
+     "10 a day": 18
+    }
+   }
+  }
+ }
+}

@@ -1,4 +1,4 @@
-/* Kalpa QR Pro dashboard: start-up, language, theme, which view shows, offline bar. Shared state lives in KQ. */
+/* Kalpa QR Pro dashboard: start-up, language, which view shows, offline bar. Shared state lives in KQ. */
 (function (root) {
   "use strict";
   var C = root.KQConfig, X = root.KQText, U = root.KQUi;
@@ -36,11 +36,7 @@
   };
 
   $$("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { KQ.lang = b.dataset.lang; put("kq-lang", KQ.lang); KQ.paint(); }); });
-  $("#theme").addEventListener("click", function () {
-    var r = document.documentElement, dark = r.dataset.theme === "dark";
-    r.dataset.theme = dark ? "light" : "dark"; put("kq-theme", r.dataset.theme);
-  });
-  var th = get("kq-theme"); if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;
+  try { localStorage.removeItem("kq-theme"); } catch (e) { /* private mode */ }   // white only (24 Dec 2026)
 
   function online() { $("#offline").classList.toggle("hidden", navigator.onLine !== false); }
   root.addEventListener("online", online); root.addEventListener("offline", online); online();

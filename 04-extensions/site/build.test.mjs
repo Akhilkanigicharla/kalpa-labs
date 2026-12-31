@@ -18,7 +18,7 @@ test("no built page contains a raw {{ placeholder", () => {
 
 test("every built page has the brand bar, and the 404 links home", () => {
   for (const f of pages.filter((p) => p !== "uninstall.html")) assert.match(read(f), /<header class="top">[\s\S]*class="brand"/, `${f}: no brand header`);
-  assert.match(read("404.html"), /href="\/kalpa-labs\/"/);
+  assert.match(read("404.html"), /href="\.\/"/);
 });
 
 test("the home page has one Add to Chrome primary above the fold and a real product picture", () => {
@@ -39,7 +39,8 @@ test("the home page shows sharing in three steps: decorative CSS mock, real capt
   for (const t of ["Group your tabs", "Tap Share", "Your friend taps Open all"]) assert.match(demo, new RegExp(`<h3>${t}</h3>`));
   assert.doesNotMatch(demo, /<(img|video|iframe|script)\b|https?:\/\/(?!kalpalabs)/, "no media, scripts or outside assets in the mock");
   const css = fs.readFileSync(path.join(dist, "site.css"), "utf8");
-  const motion = css.indexOf("@media (prefers-reduced-motion:no-preference){\n  /* each step");
+  const m = css.match(/@media \(prefers-reduced-motion:no-preference\)\{\r?\n  \/\* each step/);
+  const motion = m ? m.index : -1;
   assert.ok(motion > 0, "the demo animates only when motion is allowed");
   const outside = css.slice(css.indexOf("/* \"See it work\""), motion);
   assert.doesNotMatch(outside, /animation\s*:/, "no demo animation outside the no-preference block, so reduced motion shows still frames");

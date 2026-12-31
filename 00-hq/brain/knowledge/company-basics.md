@@ -12,7 +12,9 @@ Update a line the day it changes; live numbers (sales, pull requests, scorecard)
 - The company brain runs on the Oracle Cloud free server that also runs n8n, uses free AI models only (Google Gemini and
   Gemma, Groq, OpenRouter free models, Cloudflare), and answers Akhil in the Kalpa Telegram bot.
 - It reads the Kalpa Labs Wiki in Notion every 15 minutes, and its knowledge base is rebuilt every night and after merges.
-- The night coder runs at 05:45 and 20:00 IST (PR 227). Starting it always waits for Akhil's tap (Akhil, 23 Dec: "Keep my tap").
+- The night coder runs at 05:45 and 20:00 IST (PR 227). It is now the spare: since 24 Dec the free builder (autoship.yml, ten times a day) does the building:
+  it takes a task from 00-hq/autoship/build-tasks.json, builds it on free models, runs its tests and the quality checks, and merges
+  what passes, with no tap. When fewer than 3 tasks wait, it writes new small ones from the ROADMAP. Nothing it merges goes live by itself.
 
 ## Gold bot (23 Dec 2026, research thread, PR 214)
 - Version 1.9 runs on a MetaQuotes demo account. It is not real money.

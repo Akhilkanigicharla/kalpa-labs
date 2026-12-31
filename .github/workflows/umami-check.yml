@@ -7,6 +7,9 @@ on:
     paths: ["01-botbhai/botbhai/core/whocomesback*.js", "01-botbhai/botbhai/tools/test_umami_e2e.py", ".github/workflows/umami-check.yml"]
 permissions:
   contents: read
+concurrency:  # a newer push stops this branch's older check (25 Dec 2026); a run someone started is never stopped
+  group: umami-check-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
 jobs:
   e2e:
     runs-on: ubuntu-24.04

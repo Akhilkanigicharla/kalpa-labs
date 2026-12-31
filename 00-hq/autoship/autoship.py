@@ -34,14 +34,16 @@ Standard library only (git + the GitHub REST API). Prints no tokens.
 """
 from __future__ import annotations
 
-import argparse, csv, datetime as dt, fnmatch, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse
-import urllib.request
+import argparse, csv, datetime as dt, fnmatch, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents"))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "tools"))
 import runner  # noqa: E402  (free-model routes, daily quotas, call())
+import build_tasks as B, second_try, ui_rules  # noqa: E402  (the free builder: queued company work, not only site findings)
+from findings import github_ideas, lighthouse_lines, run_lines  # noqa: E402,F401
+from reserve import reserve_release  # noqa: E402  (Akhil's one-deploy release of the kept-back deploy)
 
 POLICY = os.path.join(HERE, "policy.json")
 CONTROL = os.path.join(HERE, "control.json")
@@ -89,6 +91,11 @@ def git(*args, cwd=None, check=True):
 
 
 # ------------------------------------------------------------------ rules (policy.json)
+def policy_for(item_id):
+    items = load(QUEUE, {"items": []})["items"]
+    return B.profile(load(POLICY), next((i for i in items if i["id"] == item_id), {}))
+
+
 def path_ok(path, pol):
     """(ok, why). Forbidden wins over allowed; anything not allowed is out of scope."""
     p = path.replace("\\", "/")
@@ -227,39 +234,6 @@ def status_text(c=None):
 
 
 # ------------------------------------------------------------------ research
-def run_lines(cmd, cwd=ROOT, timeout=300):
-    try:
-        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
-        return (r.stdout + "\n" + r.stderr).splitlines()
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return [f"(could not run {cmd[1] if len(cmd) > 1 else cmd[0]}: {type(e).__name__})"]
-
-
-def lighthouse_lines(path, limit=12, skip_categories=()):
-    """Failing audits from one Lighthouse report (lhci collect on the live page, mobile): the strongest evidence we have.
-    skip_categories: e.g. "seo" for a noindex app screen, whose SEO audits are wrong on purpose."""
-    lhr = load(path)
-    if not isinstance(lhr, dict) or "audits" not in lhr:
-        return []
-    skip = {r.get("id") for c in skip_categories for r in ((lhr.get("categories") or {}).get(c) or {}).get("auditRefs", [])}
-    out = []
-    for key, au in lhr["audits"].items():
-        if key in skip:
-            continue
-        sc = au.get("score")
-        if sc is None or sc >= 0.9 or au.get("scoreDisplayMode") not in ("binary", "numeric", "metricSavings"):
-            continue
-        where = []
-        for item in ((au.get("details") or {}).get("items") or [])[:2]:
-            node = item.get("node") if isinstance(item, dict) else None
-            bit = (node or {}).get("snippet") or (item.get("url") if isinstance(item, dict) else "") or ""
-            if bit:
-                where.append(re.sub(r"\s+", " ", str(bit))[:90])
-        line = f"lighthouse: {au.get('title', key)} (score {sc:.2f}) {au.get('displayValue', '')}".strip()
-        out.append((sc, (line + (" at " + " ; ".join(where) if where else ""))[:260]))
-    return [l for _, l in sorted(out)[:limit]]
-
-
 def touches_forbidden(line, pol):
     """A finding about a file autoship may never change is no use to it (e.g. payment functions)."""
     for tok in line.split():
@@ -297,26 +271,6 @@ def signals(product, pol, run=run_lines, root=ROOT, lh_dir=None):
             seen.add(s)
             uniq.append(s)
     return uniq[:30]
-
-
-def github_ideas(queries, token, fetch=None, n=3):
-    """Top starred, recently active GitHub projects for a product (free search API; short queries, 2-3 words, find
-    results). Returns 'owner/name (stars): description <url>' lines."""
-    fetch = fetch or gh_get
-    out = []
-    for query in ([queries] if isinstance(queries, str) else queries):
-        q = urllib.parse.quote(f"{query} stars:>200 pushed:>{(now() - dt.timedelta(days=365)):%Y-%m-%d}")
-        try:
-            data = fetch(f"/search/repositories?q={q}&sort=stars&order=desc&per_page={n}", token)
-        except Exception as e:  # search is a bonus; the checks still give evidence
-            print(f"  github search skipped: {type(e).__name__}", file=sys.stderr)
-            continue
-        for r in (data or {}).get("items", [])[:n]:
-            desc = re.sub(r"\s+", " ", (r.get("description") or "")[:140])
-            line = f"{r['full_name']} ({r.get('stargazers_count', 0)} stars): {desc} {r['html_url']}"
-            if line not in out:
-                out.append(line)
-    return out
 
 
 RESEARCH_SYS = """You improve one live product of Kalpa Labs, a one-person company in Hyderabad. You may only suggest SMALL changes
@@ -396,7 +350,7 @@ def cmd_research(a, env):
     added = []
     for product in pol["products"]:
         sigs = signals(product, pol, lh_dir=a.lighthouse_dir)
-        ideas = github_ideas(product["github_search"], token) if token else []
+        ideas = github_ideas(product["github_search"], token, gh_get) if token else []
         previews = {f: open(os.path.join(ROOT, f), encoding="utf-8", errors="replace").read()[:1500] for f in product["files"]
                     if os.path.isfile(os.path.join(ROOT, f))}
         print(f"{product['id']}: {len(sigs)} findings, {len(ideas)} GitHub projects")
@@ -438,15 +392,18 @@ live); put behaviour in the page's own .js file instead. Answer ONLY JSON:
 "search" must appear exactly once in that file. Use at most 6 edits. If the change is unsafe or unclear, answer {"edits": []}."""
 
 
-def pick_next(queue, day=None):
-    for it in queue["items"]:
-        if it["status"] == "ready" and it.get("tries", 0) < 2:
-            return it
-    return None
+def pick_next(queue, day=None, pol=None):
+    """Highest priority first (P0 before P2), then oldest; each kind of work has its own daily merge cap. While a person's
+    site deploy is under way (policy site_hold_until, an IST date), anything the site is built from waits."""
+    ready = [it for it in queue["items"] if it["status"] == "ready" and not it.get("parked") and it.get("tries", 0) < 2 and it.get("quota_day") != iso(now())[:10]
+             and not (pol and merges_on(queue, day, it.get("kind")) >= B.profile(pol, it)["limits"]["merges_per_day"])
+             and not (pol and str(day) < pol.get("site_hold_until", "") and any(f.startswith(tuple(pol["site_parts"])) for f in it["files"]))]
+    return min(ready, key=lambda it: (it.get("priority", "P2"), it.get("created", "")), default=None)
 
 
-def merges_on(queue, day):
-    return sum(1 for it in queue["items"] if it["status"] == "merged" and str(it.get("merged_at", ""))[:10] == day)
+def merges_on(queue, day, kind=None):
+    return sum(1 for it in queue["items"] if it["status"] == "merged" and it.get("kind") == kind
+               and str(it.get("merged_at", ""))[:10] == day)
 
 
 def apply_edits(edits, files, root=None):
@@ -485,19 +442,24 @@ def cmd_code(a, env):
         print("autoship paused: no code")
         return 3
     day = now().astimezone(IST).strftime("%Y-%m-%d")
-    if merges_on(q, day) >= pol["limits"]["merges_per_day"]:
-        print(f"autoship: {pol['limits']['merges_per_day']} merges today already")
-        return 3
-    it = pick_next(q)
+    B.add_specs(q, pol, iso(now()))
+    it = pick_next(q, day, pol)
     if not it:
-        print("autoship: no ready proposal")
+        print("autoship: nothing ready to build (or today's merge caps are reached)")
+        save(QUEUE, q)
         return 3
+    pol = B.profile(pol, it)
+    runner.load_usage("autoship")
+    if it.get("kind") == B.KIND:
+        got = (False, ["our builder was skipped for this test"], "none") if env.get("KL_SECOND_ONLY") else B.code(it, pol, env, a.dry_run)
+        if not got[0] and got[2] and not a.dry_run:  # our builder had its models and still failed: DeepSeek Harness gets one go
+            got = second_try.code(it, pol, env, got)
+        return finish_code(a, env, q, it, *got)
     files = {f: open(os.path.join(ROOT, f), encoding="utf-8").read() for f in it["files"]}
     if any(len(t) > pol["limits"]["max_file_kb"] * 1024 for t in files.values()):
         it.update(status="needs_sir", why_status="file too big for the free coder")
         save(QUEUE, q)
         return 3
-    runner.load_usage("autoship")
     msg = [{"role": "system", "content": CODE_SYS},
            {"role": "user", "content": "\n".join([f"CHANGE: {it['title']}", f"WHY: {it['why']}", f"WHAT: {it['change']}",
                                                   f"CHECK: {it['check']}", ""] + [f"=== {f}\n{t}" for f, t in files.items()])}]
@@ -520,9 +482,16 @@ def cmd_code(a, env):
             if ok:
                 break
             print(f"  {m}: {'; '.join(problems)[:200]}", file=sys.stderr)
+    return finish_code(a, env, q, it, ok, problems, model)
+
+
+def finish_code(a, env, q, it, ok, problems, model):
     it["coder_model"], it["last_try"] = model, iso(now())
     if not ok:
-        it["why_status"] = "; ".join(problems)[:300]
+        it["why_status"] = "; ".join(problems)[:600]
+        it["tries"] -= model is None or str(model).startswith("local/")  # every free model was busy or used up: not the task's fault
+        if str(model).startswith("local/"):  # the small model on the runner could not do it either: next task now, this one after the free calls reset
+            it["quota_day"] = it["last_try"][:10]
         if it["tries"] >= 2:
             it["status"] = "failed"
     else:
@@ -533,7 +502,7 @@ def cmd_code(a, env):
     if ok and env.get("GITHUB_OUTPUT"):
         with open(env["GITHUB_OUTPUT"], "a") as f:
             f.write(f"id={it['id']}\nmodel={model}\n")
-    return 0 if ok else 4  # 4 = the free model's edit was not usable this time (recorded in the queue; not a crash)
+    return 0 if ok else 5 if model is None else 4  # 5 = no model answered (the workflow then starts one on the runner); 4 = the free model's edit was not usable this time (recorded in the queue; not a crash)
 
 
 def cmd_mark(a, env):
@@ -541,7 +510,9 @@ def cmd_mark(a, env):
     it = next((i for i in q["items"] if i["id"] == a.id), None)
     if not it:
         return 1
-    if it["status"] in ("rejected", "failed", "merged"):
+    if it.get("kind") == B.KIND and a.status == "rejected" and it.get("tries", 0) < 2:
+        it.update(status="ready", why_status=(str(it.get("why_status") or "") + "; " + a.why)[-300:])  # one more try, told why
+    elif it["status"] in ("rejected", "failed", "merged"):
         it["why_status"] = (str(it.get("why_status") or "") + "; " + a.why)[:300]
     else:
         it.update(status=a.status, why_status=a.why[:300])
@@ -550,8 +521,17 @@ def cmd_mark(a, env):
     return 0
 
 
+def note(a, why, give_back=False, parked=""):
+    """What a gate saw, for the next try and the morning report. give_back: not the code's fault. parked: keep the branch (parked.py)."""
+    q = load(QUEUE, {"items": []})
+    it = next((i for i in q["items"] if i["id"] == getattr(a, "id", None)), None)
+    if it and it.get("kind") == B.KIND:
+        it.update(why_status=why, parked=parked, tries=max(0, it.get("tries", 0) - bool(give_back)))
+        save(QUEUE, q)
+
+
 def cmd_check_diff(a, env):
-    pol = load(POLICY)
+    pol = policy_for(a.id)
     ns, diff = git_change(a.base, a.head)
     problems = check_change(ns, diff, pol)
     print("in scope" if not problems else "OUT OF SCOPE:\n  " + "\n  ".join(problems))
@@ -581,10 +561,15 @@ def cmd_review(a, env):
     diff = git("diff", f"{a.base}..{a.head}")[:30000]
     judges = runner.judges_for(a.coder_model or "")
     runner.load_usage("autoship")
-    msg = [{"role": "system", "content": REVIEW_SYS},
-           {"role": "user", "content": f"PROPOSAL: {it['title']}\nWHY: {it['why']}\nWHAT: {it['change']}\n\nDIFF:\n{diff}"}]
+    msg = [{"role": "system", "content": B.REVIEW_SYS if it.get("kind") == B.KIND else REVIEW_SYS},
+           {"role": "user", "content": f"PROPOSAL: {it['title']}\nWHY: {it['why']}\nWHAT: {it['change']}\n\n{ui_rules.text(it)}\n\nDIFF:\n{diff}"}]
     text, model = runner.call(judges, msg, env, runner.http_post)
     runner.save_usage("autoship")
+    if not text:  # no reviewer today is not a "no": the task keeps its try
+        it.update(status="ready", parked=a.head if it.get("kind") == B.KIND else "", tries=max(0, it.get("tries", 1) - 1), why_status="no free reviewer answered; the next run asks again")
+        save(QUEUE, q)
+        print("review: no free model answered")
+        return 1
     ok, reasons = review_verdict(text)
     print(f"review by {model}: {'APPROVE' if ok else 'REJECT'}: {'; '.join(map(str, reasons))[:400]}")
     if not ok:
@@ -623,12 +608,22 @@ def gate_runs(runs, sha, since):
     return best
 
 
+def red_elsewhere(ref, token):
+    """{branch: jobs that failed} for the newest failed Kalpa quality run of up to 6 other branches."""
+    seen = {}
+    for r in gh_get(f"/repos/{REPO}/actions/workflows/quality.yml/runs?status=failure&per_page=30", token).get("workflow_runs", []):
+        if r["head_branch"] != ref and r["head_branch"] not in seen and len(seen) < 6:
+            jobs = gh_get(f"/repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100", token).get("jobs", [])
+            seen[r["head_branch"]] = {j["name"] for j in jobs if j.get("conclusion") == "failure"}
+    return seen
+
+
 def cmd_wait(a, env, sleep=time.sleep):
     """Dispatch each gate workflow on a ref that points at this exact commit and wait until all have passed on it.
     --reuse: a gate that already passed on this commit (e.g. a push run) is not run again. A moving branch (main: the agents
     push every half hour) gets a short-lived pin branch autoship-check/<sha> so the runs test exactly this commit."""
-    pol, token = load(POLICY), env["GITHUB_TOKEN"]
-    gates, ref, pin = list(pol["gates"]["workflows"]), a.ref, None
+    pol, token = policy_for(getattr(a, "id", None)), env["GITHUB_TOKEN"]
+    gates, ref, pin = ui_rules.gates(pol["gates"]["workflows"], next((i for i in load(QUEUE, {"items": []})["items"] if i["id"] == getattr(a, "id", None)), None)), a.ref, None
     if a.reuse:
         for wf in list(gates):
             runs = gh_get(f"/repos/{REPO}/actions/workflows/{wf}/runs?head_sha={a.sha}&per_page=20", token).get("workflow_runs", [])
@@ -660,11 +655,16 @@ def cmd_wait(a, env, sleep=time.sleep):
             bad = [f"{wf}={r.get('conclusion')}" for wf, r in done.items() if r.get("conclusion") != "success"]
             if bad:
                 print("gates FAILED: " + ", ".join(bad) + " " + " ".join(r["html_url"] for r in done.values()))
+                jobs = [j["name"] for r in done.values() if r.get("conclusion") != "success"
+                        for j in gh_get(f"/repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100", token).get("jobs", [])
+                        if j.get("conclusion") not in ("success", "skipped")]
+                note(a, "these checks failed: " + ", ".join(jobs[:6]), give_back=B.shared_failure(jobs, red_elsewhere(ref, token)))
                 return 1
             if all(wf in done for wf in gates):
                 print("gates passed: " + ", ".join(f"{wf} {done[wf]['html_url']}" for wf in gates))
                 return 0
         print("gates timed out")
+        note(a, "its checks were still running; the next run picks it up", give_back=True, parked=a.sha)
         return 1
     finally:
         if pin:
@@ -691,7 +691,7 @@ def cmd_merge(a, env):
         save(QUEUE, q)
         return 1
     title = f"Autoship: {it['title']}"[:120]
-    body = (f"{it['why']}\n\nEvidence: {it['evidence']}\nChange: {it['change']}\n\nGates: Kalpa quality, sloplint, lighthouse on "
+    body = (f"{it['why']}\n\nEvidence: {it['evidence']}\nChange: {it['change']}\n\nGates: {', '.join(policy_for(a.id)['gates']['workflows'])} on "
             f"{a.sha[:12]}; independent free-model review APPROVE; policy check in scope.\n\n{TRAILER} {it['id']}")
     merged = None
     try:  # a pull request keeps the record on GitHub; needs "Allow GitHub Actions to create pull requests"
@@ -757,17 +757,18 @@ def classify(commits, pol, ctl):
     return auto, held
 
 
-def budget_ok(pol, rows=None, today=None):
+def budget_ok(pol, rows=None, today=None, release=None):
     import deploy_budget as B
     today = today or now().astimezone(IST).date()
     rows = B.read_rows(DEPLOYS) if rows is None else rows
-    r = B.check(rows, pol["deploy"]["site_name"], today, int(os.environ.get("KL_NETLIFY_CYCLE_DAY", "1") or 1))
+    r = B.check(rows, pol["deploy"]["site_name"], today, int(os.environ.get("KL_NETLIFY_CYCLE_DAY", "1") or 1), cap=(release or {}).get("cap") or B.CAP, allow_same_day=bool((release or {}).get("allow_same_day")))
     left_after = r["deploys_left"] - 1
     if r["code"] != 0:
         return False, f"Netlify budget says {r['verdict']} ({r['used']}/{r['cap']} credits)", r
-    if left_after < pol["deploy"]["reserve_deploys"]:
-        return False, f"only {r['deploys_left']} deploys left this month; {pol['deploy']['reserve_deploys']} kept for Akhil", r
-    return True, f"{r['deploys_left'] - 1} deploys left after this one", r
+    if left_after < pol["deploy"]["reserve_deploys"]:  # Akhil's word (reserve.py) may spend the kept-back one, never past the cap
+        if not (release and r["deploys_left"] >= 1):
+            return False, f"only {r['deploys_left']} deploys left this month; {pol['deploy']['reserve_deploys']} kept for Akhil", r
+    return True, f"{r['deploys_left'] - 1} deploys left after this one" + (f" (kept-back one, on {str(release['by'])[:120]})" if left_after < pol["deploy"]["reserve_deploys"] else ""), r
 
 
 def plan(pol, ctl, st, head, staged_same, commits, rows=None, today=None):
@@ -784,7 +785,7 @@ def plan(pol, ctl, st, head, staged_same, commits, rows=None, today=None):
     if last_auto and not any(c.get("by_go") for c in auto) and \
             (today - dt.date.fromisoformat(last_auto)).days < pol["deploy"]["min_days_between"]:
         return {"action": "wait", "why": f"last automatic deploy {last_auto}; at most one every {pol['deploy']['min_days_between']} days"}
-    ok, why, _ = budget_ok(pol, rows, today)
+    ok, why, _ = budget_ok(pol, rows, today, release=reserve_release(ctl, now()))
     if not ok:
         return {"action": "wait", "why": why}
     return {"action": "go", "why": why, "auto": [c["subject"][:90] for c in auto], "head": head}
@@ -827,11 +828,10 @@ def cmd_record(a, env):
         w.writerow([today, pol["deploy"]["site_name"], a.deploy_id, why, 15])
     if not a.rolled_back_to:
         st.update(last_deployed_commit=a.sha, last_deploy_id=a.deploy_id, last_deploy_at=iso(now()), last_auto_deploy_date=today)
-        if ctl.get("go_at"):
-            ctl.pop("go_at", None)
-            save(CONTROL, ctl)
-    st.setdefault("history", []).append({"at": iso(now()), "sha": a.sha, "deploy": a.deploy_id, "rolled_back_to": a.rolled_back_to})
-    st["history"] = st["history"][-50:]
+    drop = [k for k in ("go_at", "reserve_release") if k in ctl and (k != "go_at" or not a.rolled_back_to)]
+    if drop:  # a made deploy (kept or rolled back) uses Akhil's one reserve release; the go only when it stays live
+        save(CONTROL, {k: v for k, v in ctl.items() if k not in drop})
+    st["history"] = (st.get("history", []) + [{"at": iso(now()), "sha": a.sha, "deploy": a.deploy_id, "rolled_back_to": a.rolled_back_to}])[-50:]
     save(STATE, st)
     return 0
 
@@ -880,8 +880,8 @@ def cmd_deploy_note(a, env):
 # ------------------------------------------------------------------ Telegram
 def notify(env, text, post=None):
     tok, chat = env.get("TELEGRAM_BOT_TOKEN", ""), env.get("CEO_CHAT_ID", "")
-    if not tok or not chat:
-        print("telegram not set; note was:\n" + text)
+    if not tok or not chat or chat.startswith(("-", "@")):  # "-"/"@" = group or channel: notes stay private
+        print("telegram not set (or not a private chat); note was:\n" + text)
         return False
     post = post or (lambda url, data: urllib.request.urlopen(urllib.request.Request(
         url, data=data, headers={"Content-Type": "application/json"}), timeout=30).status)
@@ -900,8 +900,8 @@ def main(argv=None, env=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("research"); s.add_argument("--dry-run", action="store_true"); s.add_argument("--lighthouse-dir")
     s = sub.add_parser("code"); s.add_argument("--dry-run", action="store_true")
-    s = sub.add_parser("check-diff"); s.add_argument("--base", required=True); s.add_argument("--head", default="HEAD")
-    s = sub.add_parser("wait"); s.add_argument("--ref", required=True); s.add_argument("--sha", required=True)
+    s = sub.add_parser("check-diff"); s.add_argument("--base", required=True); s.add_argument("--head", default="HEAD"); s.add_argument("--id")
+    s = sub.add_parser("wait"); s.add_argument("--id"); s.add_argument("--ref", required=True); s.add_argument("--sha", required=True)
     s.add_argument("--reuse", action="store_true")
     s = sub.add_parser("review"); s.add_argument("--base", required=True); s.add_argument("--head", default="HEAD")
     s.add_argument("--id", required=True); s.add_argument("--coder-model", default="")

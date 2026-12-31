@@ -16,6 +16,8 @@ A friendly Hyderabad builder talking to a busy shop owner: plain, warm, honest, 
 - Honest: no guarantees, no fake urgency, no "best/No.1", no number we can't show proof for.
 - One call to action, and it is real (a link or WhatsApp), never a placeholder.
 
+Before anything goes out, it also passes the 11-check review in `human-content.md` (Akhil, 24 Dec 2026).
+
 ## Words we never use
 revolutionary, game-changer, game changing, cutting-edge, seamless, unlock, leverage, synergy, delve, elevate,
 supercharge, world-class, next-level, disrupt, skyrocket, unleash, effortless, magic.

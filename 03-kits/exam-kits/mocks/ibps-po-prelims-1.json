@@ -1,0 +1,274 @@
+{
+ "v": 1,
+ "exam": "ibps-po",
+ "id": "prelims-1",
+ "paper": 1,
+ "minutes": 12,
+ "checked": "2026-12-26",
+ "title": {
+  "en": "Practice set 1: IBPS PO Prelims English Foundation"
+ },
+ "note": {
+  "en": "10-question syllabus-aligned starter set by Kalpa Labs (not an official IBPS paper)."
+ },
+ "sections": [
+  {
+   "en": "Error Spotting, Phrase Replacement & Sentence Improvement"
+  },
+  {
+   "en": "Cloze Test & Double/Single Fillers"
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "s": 0,
+   "q": {
+    "en": "Find the grammatically correct sentence:"
+   },
+   "o": [
+    {
+     "en": "Neither the manager nor the clerks was present."
+    },
+    {
+     "en": "Neither the manager nor the clerks were present."
+    },
+    {
+     "en": "Neither the manager or the clerks were present."
+    },
+    {
+     "en": "Neither the manager nor the clerks is present."
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "With 'neither...nor', the verb agrees with the nearer subject ('clerks' → plural 'were')."
+   }
+  },
+  {
+   "n": 2,
+   "s": 0,
+   "q": {
+    "en": "Spot the error: 'Each of the participants have submitted their report before Friday.'"
+   },
+   "o": [
+    {
+     "en": "Each of the participants"
+    },
+    {
+     "en": "have submitted"
+    },
+    {
+     "en": "their report"
+    },
+    {
+     "en": "before Friday"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "'Each' takes a singular verb: 'has submitted' instead of 'have submitted'."
+   }
+  },
+  {
+   "n": 3,
+   "s": 0,
+   "q": {
+    "en": "Choose the best replacement for the bracketed phrase: 'Scarcely had the bell rung [than] the students rushed out.'"
+   },
+   "o": [
+    {
+     "en": "when"
+    },
+    {
+     "en": "then"
+    },
+    {
+     "en": "while"
+    },
+    {
+     "en": "No correction required"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "'Scarcely' and 'Hardly' pair with 'when', whereas 'No sooner' pairs with 'than'."
+   }
+  },
+  {
+   "n": 4,
+   "s": 0,
+   "q": {
+    "en": "Improve the sentence: 'He is senior than me by three years.'"
+   },
+   "o": [
+    {
+     "en": "senior from me"
+    },
+    {
+     "en": "senior to me"
+    },
+    {
+     "en": "more senior than me"
+    },
+    {
+     "en": "No improvement"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Adjectives ending in '-ior' (senior, junior, prior, superior) take 'to', not 'than'."
+   }
+  },
+  {
+   "n": 5,
+   "s": 0,
+   "q": {
+    "en": "Identify the error-free sentence:"
+   },
+   "o": [
+    {
+     "en": "One of my friend lives in Hyderabad."
+    },
+    {
+     "en": "One of my friends live in Hyderabad."
+    },
+    {
+     "en": "One of my friends lives in Hyderabad."
+    },
+    {
+     "en": "One of my friend live in Hyderabad."
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "'One of + plural noun + singular verb' → 'One of my friends lives...'."
+   }
+  },
+  {
+   "n": 6,
+   "s": 1,
+   "q": {
+    "en": "The RBI kept the policy rate unchanged to ______ inflation without hurting credit growth."
+   },
+   "o": [
+    {
+     "en": "aggravate"
+    },
+    {
+     "en": "contain"
+    },
+    {
+     "en": "multiply"
+    },
+    {
+     "en": "abandon"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "'Contain' means to keep under control, which fits inflation control."
+   }
+  },
+  {
+   "n": 7,
+   "s": 1,
+   "q": {
+    "en": "Although the quarterly numbers looked ______, the bank remained cautious about rural demand."
+   },
+   "o": [
+    {
+     "en": "bleak"
+    },
+    {
+     "en": "encouraging"
+    },
+    {
+     "en": "alarming"
+    },
+    {
+     "en": "stagnant"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "'Although' signals contrast with 'remained cautious', so 'encouraging' fits best."
+   }
+  },
+  {
+   "n": 8,
+   "s": 1,
+   "q": {
+    "en": "To ensure transparency, the committee ______ all procurement bids on the public portal."
+   },
+   "o": [
+    {
+     "en": "concealed"
+    },
+    {
+     "en": "disclosed"
+    },
+    {
+     "en": "deferred"
+    },
+    {
+     "en": "withheld"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Transparency pairs logically with 'disclosed'."
+   }
+  },
+  {
+   "n": 9,
+   "s": 1,
+   "q": {
+    "en": "Public sector banks have ______ their digital onboarding to cut turnaround time by half."
+   },
+   "o": [
+    {
+     "en": "streamlined"
+    },
+    {
+     "en": "obstructed"
+    },
+    {
+     "en": "complicated"
+    },
+    {
+     "en": "halted"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "'Streamlined' means simplified and made faster/more efficient."
+   }
+  },
+  {
+   "n": 10,
+   "s": 1,
+   "q": {
+    "en": "A ______ approach to credit risk helps lenders spot early defaults before they turn into NPAs."
+   },
+   "o": [
+    {
+     "en": "negligent"
+    },
+    {
+     "en": "proactive"
+    },
+    {
+     "en": "reactive"
+    },
+    {
+     "en": "hasty"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "'Proactive' means acting in advance to prevent problems."
+   }
+  }
+ ]
+}

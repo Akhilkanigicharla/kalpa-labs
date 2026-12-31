@@ -14,7 +14,8 @@ async function handle(event) {
   let input; try { input = JSON.parse(event.body || "{}"); } catch (e) { return L.json(400, { error: "bad json" }); }
   const { client: clientId, visitor, text, source } = input;
   const lang = ["en", "te", "hi"].includes(input.lang) ? input.lang : undefined; // A73: the page's language button
-  if (!/^[0-9a-f-]{36}$/.test(clientId || "") || !/^[\w-]{6,64}$/.test(visitor || "") || typeof text !== "string" || !text.trim() || text.length > 500) return L.json(400, { error: "bad input" });
+  if (!/^[0-9a-f-]{36}$/.test(clientId || "") || !/^[\w-]{6,64}$/.test(visitor || "") || typeof text !== "string" || !text.trim()) return L.json(400, { error: "bad input" });
+  if (text.length > 500) return L.json(200, { replies: [{ text: "That's a long message 🙏 Please send it in shorter parts, one question at a time." }] });
 
   // Anyone on the internet can call this, so cap traffic per visitor and per IP before touching the calendar.
   const ip = L.clientIp(event, "unknown");
@@ -60,6 +61,8 @@ async function handle(event) {
   }
   const cfg = client.config || {};
   const h = humanize(out.replies, { setup: client.niche, business: cfg.business || client.name, persona: cfg.persona, firstContact: !sess, userText: text, contact, turn: out.state.turns, nowMs: Date.now() });
+  // The visitor was just told a person is coming (a complaint): now somebody really hears of it.
+  if (h.handoff && !out.state.minor && !out.events.some((e) => e.type === "handoff")) out.events.push({ type: "handoff", text: `⚠️ Unhappy visitor: "${text.slice(0, 160)}"` });
   for (const e of out.events) if (["notify_owner", "handoff", "forward_to_owner"].includes(e.type)) {
     if (await L.rateHit(`chat:alert:${client.id}:${visitor}`, 3600, 3)) { // max 3 owner alerts per visitor per hour
       await L.alertOwner(client, e.text + " (website)");

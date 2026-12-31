@@ -1,0 +1,69 @@
+# A598 (31 Dec 2026): audit of the gold backtest against the real demo record. Akhil: "you are giving wrong backtest
+# numbers that's why bot is losing the trades in the live". Replays every real demo trade in the test and the test's own
+# entry rules over the demo's weeks, and puts the live bot's news and Friday closures onto the research list.
+# Read-only research on public prices: no secrets, no server, no orders, no push.
+name: Gold demo audit
+on:
+  workflow_dispatch:
+  push:
+    branches: ["audit/gold-demo-vs-test-2026-12-31"]
+    paths:
+      - 07-trading/research/demo_audit.py
+      - 07-trading/research/demo_audit_data.py
+      - 07-trading/research/demo_audit_guards.py
+      - 07-trading/research/demo_audit_more.py
+      - 07-trading/research/validation/demo-real-trades-2026-12-31.csv
+      - .github/workflows/gold-demo-audit.yml
+permissions:
+  contents: read
+concurrency: { group: gold-demo-audit, cancel-in-progress: true }
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: 07-trading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: OANDA XAU_USD 1-minute (the test's prices)
+        run: python3 research/oanda_download.py
+      - name: Yahoo GC=F futures minutes for the days OANDA's public file does not reach
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import pandas as pd
+          import yfinance as yf
+
+          def grab(interval, days, step):
+              end = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(days=1); parts = []
+              for k in range(0, days, step):
+                  e = end - dt.timedelta(days=k); s = max(e - dt.timedelta(days=step), end - dt.timedelta(days=days))
+                  try:
+                      d = yf.download("GC=F", start=s.strftime("%Y-%m-%d"), end=e.strftime("%Y-%m-%d"), interval=interval, progress=False, auto_adjust=False)
+                      d.columns = [c[0] if isinstance(c, tuple) else c for c in d.columns]
+                      if len(d):
+                          parts.append(d)
+                  except Exception as x:
+                      print("futures", interval, s.date(), "failed:", repr(x)[:200])
+              if not parts:
+                  return pd.DataFrame(columns=["time_utc", "open", "high", "low", "close"])
+              m = pd.concat(parts).sort_index(); m = m[~m.index.duplicated()]
+              m.index = m.index.tz_convert("UTC").tz_localize(None)
+              return pd.DataFrame(dict(time_utc=m.index, open=m.Open.values, high=m.High.values, low=m.Low.values, close=m.Close.values)).dropna()
+
+          for interval, days, step, name in (("1m", 29, 7, "gc_1m"), ("5m", 58, 29, "gc_5m")):
+              d = grab(interval, days, step); d.to_csv(f"/tmp/{name}.csv", index=False)
+              print(name, len(d), d.time_utc.min() if len(d) else None, d.time_utc.max() if len(d) else None)
+          PY
+      - name: Real demo trades against the test, trade by trade
+        run: python3 research/demo_audit.py /tmp/oanda_m1.parquet /tmp/gc_1m.csv /tmp/gc_5m.csv
+      - name: The live bot's news and Friday closures put onto the research list
+        if: always()
+        run: python3 research/demo_audit_guards.py /tmp/oanda_m1.parquet
+      - name: More checks (optional file)
+        if: always()
+        run: if [ -f research/demo_audit_more.py ]; then python3 research/demo_audit_more.py /tmp/oanda_m1.parquet; else echo "none"; fi

@@ -1,0 +1,11 @@
+{
+ "id": "JOBCARD-IST-MONTH-TEST",
+ "title": "Jobcard quota test fails in the last 5.5 h of each month (UTC)",
+ "next": [
+  "Make the test's fake DB compare visited_at as times (Date.parse), not strings; or freeze the clock in the quota test. Seen on main 31 Dec 19:40Z."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T19:40:48+00:00",
+ "at": "2026-12-31T19:40:48+00:00"
+}

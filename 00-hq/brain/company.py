@@ -13,7 +13,7 @@ Every morning at 08:15 IST, with no model call and no Claude session:
 Akhil adds a job in plain words with /task <words>; the brain says who has it. /brainpause stops all of it (Policy)."""
 import base64, json, re, urllib.request
 from datetime import datetime, timedelta
-import resources
+import goal, resources
 from money_note import ceo_note
 from util import IST, now_utc, parse_ts
 
@@ -261,6 +261,8 @@ class Company:
             lines.append(f"Visitors ({sc['date']} scorecard): site {n.get('Site visits', 'not read')}, Tab Lifeboat page "
                          f"{n.get('Tab Lifeboat page visits', 'not read')}; Tab Lifeboat users {n.get('Tab Lifeboat users', 'not read')}.")
         lines.append(resources.line(self))
+        plan_head, plan_more = goal.plan(self, sc)
+        lines.append(plan_head)
         lines.append("Send /more for the full list.")
         done = [f"- {x}" for x in fin + [re.sub(r"^PR \d+: ", "", x) for x in (merged or [])]]
         more = ["Finished overnight:"] + (done or ["- nothing"])
@@ -270,7 +272,7 @@ class Company:
         more += ["Sent back by the checks: " + ", ".join(f"{k} ({v})" for k, v in mk["why"].items())] if mk["why"] else []
         more += ["Expired since yesterday: " + "; ".join(mk["expired"][:4])] if mk["expired"] else []
         more += ceo_note(self.gh.file) + ([f"Waiting for Claude ({len(claude)}):"] + [f"- {x}" for x in claude[:4]] if claude else [])
-        self.st.d.setdefault("company", {})["more"] = "\n".join(more)[:3900]
+        self.st.d.setdefault("company", {})["more"] = "\n".join(plan_more + more)[:3900]
         self.say("\n".join(lines)[:1800])
         self.log_line(f"morning message sent: {len(fin)} done, {len(stuck)} stuck, {len(need)} for Akhil")
         return {"finished": len(fin), "stuck": len(stuck), "needs_akhil": len(need)}

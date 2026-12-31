@@ -143,3 +143,27 @@ def reopen(queue, root=ROOT):
 
 def wants_sources(task):
     return bool(re.search(r"\bfiles?\b|\bsource", f"{task.get('details', '')} {task.get('proof', '')}", re.I))
+
+
+def avoid(route, task):
+    """The route without the models that already failed this job; the whole route when nothing else is left."""
+    bad = set(task.get("avoid_models") or ())
+    left = [m for m in route if not (isinstance(m, (tuple, list)) and len(m) > 2 and m[2] in bad)]
+    return left or route
+
+
+def retry_or_reject(task, result, give_up, move=True):
+    """After repeated failure the job moves once to another model with the last reason; the second time it is set aside
+    with one line. move=False when the same fix was asked twice: the facts are missing, so another model can't help.
+    Returns the new status."""
+    if not give_up:
+        return "todo"
+    model, why = result.get("model") or "?", (str(task.get("vigil_notes") or "").strip().splitlines() or ["no reason given"])[0]
+    if move and not task.get("moved") and result.get("model"):
+        task.update(moved=True, tries=1, avoid_models=list(task.get("avoid_models") or ()) + [model])
+        task.pop("draft_prev", None); task.pop("best_rank", None)
+        task["vigil_notes"] = f"Moved to another model after {model} failed this job three times. Last reason: {task.get('vigil_notes', '')}"
+        return "todo"
+    tried = ", ".join(list(task.get("avoid_models") or ()) + ([model] if model not in (task.get("avoid_models") or ()) else []))
+    task["vigil_notes"] = f"Set aside after {tried} could not pass it: {why[:200]}"
+    return "rejected"

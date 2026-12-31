@@ -43,7 +43,8 @@ def to_task(r, now=None, suffix=""):
         "world": r["world"], "priority": "P1", "owner": r["role"], "role": r["role"], "checker": r["checker"],
         "kind": r["kind"], "status": "todo", "created": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "title": r["title"], "read": list(r["read"]), "recipe": r["id"], "check": r["check"],
-        "details": (f"Written job {r['id']}. Read only the files given; every fact names the file it comes from.\n"
+        "details": (f"Written job {r['id']}. Read only the files given; every fact names the file path it comes from (a fact from the "
+                    f"company facts is written as 00-hq/agents/company-facts.md).\n"
                     f"Steps:\n{steps}\n\nFinished example (the shape to follow, not facts to copy):\n{r['example']}\n\n"
                     f"The answer must pass: {rules}.\nWhere it goes: {r['output_to']}.\n"
                     f"Waits for Akhil's yes: {r['needs_yes']}. Draft it; never send, post, pay or change a live page."),
@@ -73,8 +74,8 @@ def rows(text):
 
 def check(draft, c, read=()):
     """"" when the answer meets the written job's check, else the reason. Plain code; a judge cannot pass it.
-    A row may name its file by path, by the file's own name, or as COMPANY FACTS (the runner sends
-    company-facts.md under that heading)."""
+    A row names its file by path or by the file's own name. "COMPANY FACTS" is not accepted: the leak check
+    cuts our prompt's labels from drafts, so the job tells the model to write 00-hq/agents/company-facts.md."""
     if not c:
         return ""
     text = str(draft or "")
@@ -85,7 +86,7 @@ def check(draft, c, read=()):
         return f"the written job needs at least {c['numbered_steps_min']} numbered steps; the answer has {len(steps)}"
     if c.get("every_row_names_a_file"):
         items = table or steps
-        names = [n.lower() for f in read or () for n in (f, os.path.basename(f))] + ["company facts"]
+        names = [n.lower() for f in read or () for n in (f, os.path.basename(f))]
         bare = [i for i in items if not FILE.search(i) and not any(n in i.lower() for n in names)]
         if not items or bare:
             return f"{len(bare) or 'all'} rows or steps name no file: give the file each one comes from"

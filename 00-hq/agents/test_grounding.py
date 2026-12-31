@@ -73,5 +73,16 @@ assert recipes.check(steps, {"numbered_steps_min": 6, "every_row_names_a_file": 
 assert 'leaves out "refund"' in recipes.check(steps.replace("refund", "money back"), {"mentions": ["refund"]})
 rt = recipes.to_task(book["R03-price-check"])
 assert "rows" in grounding.hollow("| P | Q |\n|---|---|\n| a | 00-hq/agents/company-facts.md |", rt["read"], rt)
-assert recipes.check("| A | B |\n|---|---|\n| x | `COMPANY FACTS` |\n| y | money-loop.json |", c, ["00-hq/status/money-loop.json"]) == ""
+assert recipes.check("| A | B |\n|---|---|\n| x | company-facts.md |\n| y | money-loop.json |", c, ["00-hq/status/money-loop.json", "00-hq/agents/company-facts.md"]) == ""
+assert "name no file" in recipes.check("| A | B |\n|---|---|\n| x | COMPANY FACTS |\n| y | money-loop.json |", c, ["00-hq/status/money-loop.json"])
+
+# After three failures a job moves once to another model; the second time it is set aside with one line.
+route = [("K", "u", "m1"), ("K", "u", "m2")]
+t = {"id": "x", "vigil_notes": "FIX:\n- price wrong", "tries": 3}
+assert G.retry_or_reject(t, {"model": "m1"}, False) == "todo"
+assert G.retry_or_reject(t, {"model": "m1"}, True) == "todo" and t["tries"] == 1 and t["avoid_models"] == ["m1"]
+assert [m[2] for m in G.avoid(route, t)] == ["m2"] and "Moved to another model" in t["vigil_notes"]
+t["vigil_notes"] = "FIX:\n- still wrong"
+assert G.retry_or_reject(t, {"model": "m2"}, True) == "rejected" and t["vigil_notes"].startswith("Set aside after m1, m2")
+assert G.avoid(route, {"avoid_models": ["m1", "m2"]}) == route  # nothing else left: the whole route
 print("recipes: all checks passed")

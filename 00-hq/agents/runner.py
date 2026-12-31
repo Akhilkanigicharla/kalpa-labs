@@ -600,7 +600,7 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
     if web:
         user += f"\n\n{web}"
     if draft is None:
-        draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
+        draft, model = call(grounding.avoid(models or ROUTES[kind], task), [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
     else:
         draft, model = draft
     if not draft:
@@ -680,7 +680,7 @@ def apply(task, result, root=ROOT):
     if rank >= task.get("best_rank", -99):  # Self-Refine keeps the best round, not the last: the next try edits this one
         task["draft_prev"], task["best_rank"] = result["draft"][:REVISE_CAP + 1], rank
     memory.store(task.get("world", "hq"), task["id"], memory.lesson_from_verdict(verdict), root)
-    task["status"] = "rejected" if task["tries"] >= 3 or repeat else "todo"
+    task["status"] = grounding.retry_or_reject(task, result, task["tries"] >= 3 or repeat, not repeat)  # one move first
     if task["status"] == "rejected":
         task.pop("draft_prev", None); task.pop("best_rank", None)
     if repeat:

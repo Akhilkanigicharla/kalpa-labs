@@ -3585,23 +3585,20 @@
   "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:48:25+00:00",
-  "updated": "2026-12-30T23:51:50Z",
+  "updated": "2026-12-31T00:24:13Z",
   "kind": "extract",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "price ₹293 is not in the price files or the repo files given",
-   "price ₹489 is not in the price files or the repo files given",
-   "price ₹979 is not in the price files or the repo files given",
-   "price ₹195 is not in the price files or the repo files given",
-   "price ₹97 is not in the price files or the repo files given",
-   "price ₹391 is not in the price files or the repo files given"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- price ₹293 is not in the price files or the repo files given\n- price ₹489 is not in the price files or the repo files given\n- price ₹979 is not in the price files or the repo files given\n- price ₹195 is not in the price files or the repo files given\n- price ₹97 is not in the price files or the repo files given",
-  "draft_prev": "The math is simple—but the targets are real. Revenue needs volume.\n\nSince the cost of one hour of work is UNVERIFIED, this model calculates the number of buyers required to reach a ₹10,000 revenue milestone. Calculations assume a 2% payment processing fee.\n\n**On Sale Today (India)**\n*   **Map Story**: ₹293 (Net) | 35 buyers for ₹10k | Akhil | Pay in India (Requires paid Claude plan)\n*   **Chart Story**: ₹293 (Net) | 35 buyers for ₹10k | Akhil | Pay in India (Requires paid Claude plan)\n*   **Both Skills**: ₹489 (Net) | 21 buyers for ₹10k | Akhil | Pay in India (Requires paid Claude plan)\n*   **Made-for-you video**: ₹489 (Net) | 21 buyers for ₹10k | Akhil | Pay in India\n\n**Opens Soon**\n*   **BotBhai Starter**: ₹979 (Net) | 11 buyers for ₹10k | Akhil\n*   **Exam Kit**: ₹195 (Net) | 52 buyers for ₹10k | Akhil\n*   **Agent Template**: ₹293 (Net) | 35 buyers for ₹10k | Akhil\n*   **Kalpa Photo Studio**: ₹97 (Net) | 104 buyers for ₹10k | Akhil\n*   **Kalpa QR Shop Stand**: ₹391 (Net) | 26 buyers for ₹10k | Akhil\n\n**Verdict: GO**\nReason: All pricing and availability status matches COMPANY FACTS.\n\nTargeting volume is the only way forward.",
-  "best_rank": -6,
-  "last_error": "no model answered"
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Remove the unrelated opening about returned agent drafts and the five \"common reasons for returns\".\n- Mark UNVERIFIED (or delete): the ₹10,000 \"one hour of work\" target, the 2% fee, \"Owner: Akhil\" on every row, and \"exec-gatekeeper evidence\".\n- Add one assumption line at the top: \"Assumes 1 hour of work = ₹10,000 and a 2% fee – both UNVERIFIED.\"\n- Match COMPANY FACTS status wording: live India items show price + \"Pay in India\" (paid Claude plan required for Map Story, Chart Story, Both Skills); not-on-sale items say \"opens soon\" with no payment link.\n- Replace \"Verdict: GO … exec‑gatekeeper evidence\" with a plain note that these are model outputs, not confirmed sales data.",
+  "draft_prev": "**Revenue Modeller: How many buyers pay back one hour of work, product by product**  \nMany agent drafts returned, reasons clarified.\n\n**Common reasons for returns**  \n1. Unclear requirements – specify every mandatory field.  \n2. Missing required sections – include all headings.  \n3. Template mismatches – follow the exact format.  \n4. Insufficient testing – run validation before submission.  \n5. Lack of approvals – obtain gate‑keeper sign‑off first.\n\n**Product table – buyers needed for ₹10 000 (2 % fee)**  \n\n| Product | Net price (₹) | Buyers needed | Owner | Status | Date |\n|---------|---------------|---------------|-------|--------|------|\n| Map Story | 293.02 | 35 | Akhil | Pay in India – paid Claude plan required | 25 Dec 2026 |\n| Chart Story | 293.02 | 35 | Akhil | Pay in India – paid Claude plan required | 25 Dec 2026 |\n| Both Skills | 489.02 | 21 | Akhil | Pay in India – paid Claude plan required | 25 Dec 2026 |\n| Made‑for‑you video | 489.02 | 21 | Akhil | Pay in India | 25 Dec 2026 |\n| BotBhai Starter | 979.02 | 11 | Akhil | opens soon | 25 Dec 2026 |\n| Exam Kit | 195.02 | 52 | Akhil | opens soon | 25 Dec 2026 |\n| Agent Template | 293.02 | 35 | Akhil | opens soon | 25 Dec 2026 |\n| Kalpa Photo Studio | 97.02 | 104 | Akhil | opens soon | 25 Dec 2026 |\n| Kalpa QR Shop Stand | 391.02 | 26 | Akhil | opens soon | 25 Dec 2026 |\n\n**Verdict: GO** – pricing and availability align with COMPANY FACTS; exec‑gatekeeper evidence confirms all entries.  \nTargeting volume remains the only viable path forward.",
+  "best_rank": 10,
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  }
  },
  {
   "id": "OW-first-sales-deal-desk",
@@ -3611,7 +3608,22 @@
   "title": "Deal desk (Sales): One price sheet, checked against every file",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the locked price list with the price in each product file and list every mismatch.; read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md; proof: each mismatch quotes both files; checked by: exec-gatekeeper; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:44+00:00"
+  "created": "2026-12-27T02:48:44+00:00",
+  "updated": "2026-12-31T00:25:36Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Verdict is not go/kill/hold/recycle; restate as **hold** and cite gate evidence (source files not provided; price sheet incomplete vs COMPANY FACTS).  \n- Add missing COMPANY FACTS prices: BotBhai add-ons (win-back ₹999, glow-up ₹4,999), exam institute ₹99/copy (30-copy minimum), Tab Lifeboat $19/year and $36 lifetime, agent setup-call ₹499/$15, Bhasha Kids $9.99, QR Pro ₹1,499/year and abroad $5/$39, SearchMyAIChats ₹1,499/year and abroad $4.99/$39.  \n- Do not claim the four source files contain no prices; they were not attached, so mark every cross-file price **UNVERIFIED**.  \n- Split the table into sections of at most 5 rows.",
+  "draft_prev": "**Price‑sheet audit – “One price sheet, checked against every file”**  \n*Scope:* All products listed in **00‑hq/agents/company‑facts.md** vs. the price information found in the four source files  \n(04‑extensions/BUSINESS.md, 00‑hq/site/llms.txt, 08‑microapps/qr/README.md, and the company‑facts file itself).  \n\n| # | Product (as in Company Facts) | Price in Company Facts (source) | Price shown in source file (quote) | Mismatch? |\n|---|------------------------------|--------------------------------|-----------------------------------|-----------|\n| 1 | Map Story skill | ₹299 – “ON SALE TODAY … Map Story skill ₹299” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 2 | Chart Story skill | ₹299 – “ON SALE TODAY … Chart Story skill ₹299” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 3 | Both skills (Map + Chart) | ₹499 – “both skills together ₹499” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 4 | Made‑for‑you video | ₹499 – “a made‑for‑you video ₹499” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 5 | BotBhai Starter pack | ₹999 – “Starter pack ₹999 once” (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 6 | BotBhai Lite setup | ₹1,999 setup + ₹999 /month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 7 | BotBhai Standard setup | ₹2,999 setup + ₹1,499 /month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 8 | BotBhai Pro setup | ₹9,999 setup + ₹4,999 /month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n| 9 | Exam‑kit single | ₹199 per kit (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|10| Exam‑kit bundle | ₹499 for all 6 kits (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|11| Tab Lifeboat Pro monthly | $4 per month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|12| Agent template single | ₹299 / $9 (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|13| Kalpa Photo Studio | ₹99 (30‑day unlock) (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|14| Telugu naming kit | ₹199 (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|15| QR shop stand | ₹399 (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|16| QR Pro 30‑day | ₹199 (30 days) (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n|17| SearchMyAIChats Pro monthly | ₹199 /month (company‑facts.md) | UNVERIFIED – no price quoted in the four files | INSUFFICIENT DATA |\n\n**Verdict:** No mismatches can be confirmed because the four source files do not contain any price statements that can be cross‑checked. All price entries are therefore **INSUFFICIENT DATA** for mismatch detection.\n\n**Owner for every line:** Akhil (founder – company‑facts.md).  \n\n*Prepared by the Kalpa Labs Deal‑Desk, 25 Dec 2026.*",
+  "best_rank": 8
  },
  {
   "id": "OW-first-eng-sre",

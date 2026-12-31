@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-MONEY-BOOK",
+ "title": "Money book: read payments into the book every week",
+ "next": [
+  "00-hq/revenue/received.csv is empty and 00-hq/launch/reconciled.json is missing, so the launch check's money row is red. Add a read-only weekly job that writes captured and refunded payments (date, product, amount, payment state; no buyer details) to received.csv and the reconciled file. Test: with a sample export of one refunded test payment the book shows one row marked refunded and net zero."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T14:11:39+00:00",
+ "at": "2026-12-31T14:11:39+00:00"
+}

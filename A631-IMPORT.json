@@ -6,8 +6,8 @@
   "Prove one full day: the refresh and the brain's turn ran on the timer with no Claude session, log saved"
  ],
  "waits": "claude",
- "status": "open",
- "touched": "2026-12-31T09:17:17+00:00",
+ "status": "done",
+ "touched": "2026-12-31T11:53:44+00:00",
  "pr": 402,
  "at": "2026-12-31T09:17:17+00:00"
 }

@@ -44,17 +44,17 @@ Reply with JSON only: {"ids": ["#12"]} or {"ids": []}.
 LIST:
 """
 CHECK_SYS = "You check whether an answer answers a question. " + DATA.replace("only pick ids", "only say yes or no")
-CHECK = """Does the ANSWER below directly answer the QUESTION? The question may be in English, Telugu or Tenglish.
-Say yes if it gives what the person asked for: the reason for a why question, the figure, the person, the state or the
-list asked about, even when the answer is bad news, a "no" or "not tested", and even with extra detail around it.
-Say no if it is about a different thing, gives a cause for something else, or only shares a few words with it.
-Reply with one word: yes or no.
+CHECK = """Which of the numbered ANSWERS below directly answer the QUESTION? The question may be in English, Telugu or
+Tenglish. An answer counts if it gives what the person asked for: the reason for a why question, the figure, the person,
+the state or the list asked about, even when it is bad news, a "no" or "not tested", and even with extra detail.
+It does not count if it is about a different thing, gives a cause for something else, or only shares a few words.
+Reply with JSON only: {{"yes": [1]}} with the numbers that answer, or {{"yes": []}} when none does.
 
 <question>{q}</question>
 
-<answer>
+<answers>
 {a}
-</answer>"""
+</answers>"""
 
 
 MONTHS = {m: i + 1 for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
@@ -219,14 +219,29 @@ def reply(question, idx, ask=None, check=None, lists=None, now=None):
     shown = [s for s in (show(p, by, question, lists, now, idx) for p in ids) if s]
     if not shown:
         return "Not in the record.", f"picked by {fam}: none fits", "none"
-    answer = "\n".join(shown)
-    verdict, fam2 = check([{"role": "system", "content": CHECK_SYS}, {"role": "user", "content": CHECK.format(q=question, a=answer)}],
+    numbered = "\n".join(f"[{i}] {a}" for i, a in enumerate(shown, 1))
+    verdict, fam2 = check([{"role": "system", "content": CHECK_SYS}, {"role": "user", "content": CHECK.format(q=question, a=numbered)}],
                           fam) if check else (None, None)
     if not fam2 or fam2.split(":")[0] == fam.split(":")[0]:
-        return answer + "\n(Not confirmed: no model of a second family answered.)", f"picked by {fam}; not confirmed", "unconfirmed"
-    if not re.match(r"\W*yes\b", str(verdict or ""), re.I):
+        return "\n".join(shown) + "\n(Not confirmed: no model of a second family answered.)", f"picked by {fam}; not confirmed", "unconfirmed"
+    keep = [shown[n - 1] for n in yes_numbers(verdict, len(shown))]  # each picked item is confirmed on its own
+    if not keep:
         return "Not in the record.", f"picked by {fam}, refused by {fam2} ({str(verdict or '')[:40]!r})", "refused"
-    return answer, f"picked by {fam}, confirmed by {fam2}", "answered"
+    return "\n".join(keep), f"picked by {fam}, confirmed by {fam2}" + ("" if len(keep) == len(shown) else f" ({len(keep)} of {len(shown)})"), "answered"
+
+
+def yes_numbers(text, n):
+    """The item numbers a checker confirmed, from {"yes": [...]}; a bare "yes" confirms a single item only."""
+    dec, i = json.JSONDecoder(), 0
+    while text and (i := text.find("{", i)) >= 0:
+        try:
+            obj = dec.raw_decode(text, i)[0]
+            if isinstance(obj, dict) and isinstance(obj.get("yes"), list):
+                return [int(x) for x in dict.fromkeys(obj["yes"]) if str(x).isdigit() and 1 <= int(x) <= n]
+        except (ValueError, TypeError):
+            pass
+        i += 1
+    return [1] if n == 1 and re.match(r"\W*yes\b", str(text or ""), re.I) else []
 
 
 def lists_from(catalog, open_work):

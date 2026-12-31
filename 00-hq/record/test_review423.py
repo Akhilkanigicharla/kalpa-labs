@@ -76,7 +76,7 @@ assert "known by session:cse_x" in A.line(W.entries(r)[0])
 idx = {"entries": idx["entries"], "facts": W.all_facts(r), "lists": {}}
 lines, by = P.items(idx)
 fid = {it["key"]: k for k, (kind, it) in by.items() if kind == "fact"}
-out = P.reply("gold results", idx, lambda m: (json.dumps({"ids": [fid["g.sim"], fid["g.real"]]}), "a:x"), lambda m, f: ("yes", "b:y"))[0]
+out = P.reply("gold results", idx, lambda m: (json.dumps({"ids": [fid["g.sim"], fid["g.real"]]}), "a:x"), lambda m, f: ('{"yes": [1, 2]}', "b:y"))[0]
 assert out.index("27 %") < out.index("-743"), out
 # 10. a checker naming the writer, an id with a path, a self-replacing entry and an empty fact are refused
 for bad in (dict(base, checked_by="C65a checked it"), dict(base, id="../../../../escaped"),
@@ -131,6 +131,13 @@ assert P.route("what can people buy now", now) == "L:sale" and P.route("what is 
 assert P.route("who added map story pro prices", now) is None and P.route("why did the gold bot stop on 28 december", now) is None
 out = P.reply("what did antigravity do on 31 december", idx, lambda m: (None, None), None, now=now)
 assert out[2] == "answered" and "listed by code" in out[1]
+# tune run 52983805390: each picked item is confirmed on its own; an unconfirmed answer is "no result" in the test
+two = P.reply("gold results", idx2 := {"entries": [], "facts": W.all_facts(r), "lists": {}},
+              lambda m: (json.dumps({"ids": ["#1", "#2"]}), "a:x"), lambda m, f: ('{"yes": [2]}', "b:y"), now=now)
+assert two[2] == "answered" and "(1 of 2)" in two[1] and two[0].count("\n") == 0, two
+assert P.yes_numbers("yes", 1) == [1] and P.yes_numbers("yes", 2) == [] and P.yes_numbers('{"yes": [5, 1, 1]}', 2) == [1]
+n = E.score([{"q": "gold results", "expect": "none"}], idx2, lambda m: (json.dumps({"ids": ["#1"]}), "a:x"), lambda m, f: (None, None), pause=0)
+assert n["no result"] == 1 and n["wrong"] == 0, n
 # 13. the back-fill reads to the last second of its day
 assert "T23:59:59Z" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "backfill.py")).read()
 print("review of PR 423: all checks passed")

@@ -85,8 +85,8 @@ def score(questions, idx, ask_=None, check_=None, pause=6):
     for item in questions:
         ans, how, state = pick.reply(item["q"], idx, ask_ or ask, check_ or check)
         none = ans.startswith("Not in the record")
-        if state == "no_model":
-            tag = "NO RESULT"  # an outage: neither right nor missed
+        if state in ("no_model", "unconfirmed"):
+            tag = "NO RESULT"  # an outage of the picker or of every second-family checker: neither right nor wrong
         elif item["expect"] == "none":
             tag = "RIGHT" if none else "WRONG"
         else:

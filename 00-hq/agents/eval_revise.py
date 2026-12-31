@@ -264,7 +264,7 @@ def main(argv):
             rows.append({"id": tid, "kind": R.task_kind(task), "status": t.get("status"), "rounds": rounds, "model": (res or {}).get("model"),
                          "judge": (res or {}).get("vmodel"), "scores": t.get("scores"), "tokens": post.tok, "failed_calls": post.errors,
                          "notes": t.get("vigil_notes", "")[:600], "draft": (res or {}).get("draft", "")})
-            print(f"{tid}: {t.get('status')} after {rounds} round(s), writer {(res or {}).get('model')}, judge {(res or {}).get('vmodel')}", flush=True)
+            print(f"{tid}: {t.get('status')} after {rounds} round(s), writer {(res or {}).get('model')}, judge {(res or {}).get('vmodel')}\n  code check: {G.hollow((res or {}).get('draft', ''), t.get('read'), t) or 'passes'}\n--- draft (repo facts only) ---\n{str((res or {}).get('draft', ''))[:5000]}\n--- end ---", flush=True)
         summary, name = {"tasks": len(rows), "review": sum(r["status"] == "review" for r in rows)}, "assigned"
     elif "--bakeoff" in argv:
         summary, rows = bakeoff(idx, env)

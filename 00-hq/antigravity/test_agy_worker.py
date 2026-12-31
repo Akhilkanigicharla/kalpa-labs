@@ -131,8 +131,9 @@ class Worker(unittest.TestCase):
         self.assertEqual(sorted(set(got) - set(entry)), sorted(SPEC["new_files"]))
         show = lambda *a: subprocess.run(["git", "-C", f"{self.t}/hub.git", *a], capture_output=True, text=True).stdout
         e = json.loads(show("show", f"agy/j1:{entry[0]}"))
-        self.assertEqual(list(e), ["id", "at", "who", "how_known", "asked", "changed", "where", "cause", "proof", "checked_by", "result", "replaces", "next", "known"])
-        self.assertEqual((e["who"]["kind"], e["checked_by"], entry[0]), ("antigravity", "not checked yet", f"00-hq/record/entries/{e['at'][:10]}/{e['id']}.json"))
+        self.assertEqual(list(e), ["id", "at", "who", "asked", "changed", "where", "cause", "proof", "checked_by", "result", "replaces", "next", "known"])
+        self.assertEqual((e["who"]["kind"], e["checked_by"], entry[0]), ("antigravity", "", f"00-hq/record/entries/{e['at'][:10]}/{e['id']}.json"))
+        self.assertTrue(e["who"]["known_by"] and isinstance(e["proof"], list))
         self.assertTrue(show("log", "-1", "--format=%B", "agy/j1").strip().endswith("Worked-by: antigravity"))
         self.assertEqual(self.hub.door()["state"], "open")
         self.run_it(write=CODE)

@@ -66,8 +66,8 @@ def entry_for(job, item, t):
     what root saw, never from what Antigravity says about itself; a failed try stays on the open work list, where the brain reads it."""
     eid = f"{t:%Y%m%dT%H%M%SZ}-antigravity-{job['id'].lower()}"
     path = f"00-hq/record/entries/{t:%Y-%m-%d}/{eid}.json"
-    entry = {"id": eid, "at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "who": {"kind": "antigravity", "name": "Google Antigravity on our server"},
-             "how_known": f"open work {job['id']}", "asked": item["title"], "changed": item["change"][:600], "where": item["files"], "cause": item["why"][:400],
-             "proof": f"passed on the server without any keys: {' ; '.join(item['check'])}", "checked_by": "not checked yet", "result": "works",
+    entry = {"id": eid, "at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "who": {"kind": "antigravity", "name": "Google Antigravity on our server",
+             "known_by": f"open work {job['id']}"}, "asked": item["title"], "changed": item["change"][:600], "where": item["files"], "cause": item["why"][:400],
+             "proof": [f"passed on the server without any keys: {c}" for c in item["check"]], "checked_by": "", "result": "works",
              "replaces": "", "next": "Claude reads the draft, then the usual yes", "known": "seen"}
     return path, entry

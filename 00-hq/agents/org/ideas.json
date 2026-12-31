@@ -7665,6 +7665,22 @@
    "rice": 0.0,
    "id": "IDEA0478",
    "at": "2026-12-31T02:54:40Z"
+  },
+  {
+   "title": "Fix Community Manager Reliability to Stop Churn",
+   "kind": "reliability",
+   "why": "The Community Manager role has the lowest rating (2.5 stars) and a low success rate (4 good out of 28 tasks). Poor community management leads to user dissatisfaction and churn, directly impacting the retention of exam kits and app users. Fixing this reliability issue stops lost sales and improves the professional reputation of the brand.",
+   "by": "mkt-gate",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0479",
+   "at": "2026-12-31T03:27:11Z"
   }
  ]
 }

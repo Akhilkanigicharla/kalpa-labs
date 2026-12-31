@@ -19,8 +19,8 @@ async function cfg(d: PointDeps): Promise<PointCfg> { return cfgFor((await d.br.
 
 /** The only place restore points are deleted (after a new point, and when the person saves the settings): past the
  *  newest `keep`, never a starred one, never one made during a Pro period that is already over. */
-async function dropExtraPoints(d: PointDeps, keep: number) {
-  return dropAutos(pointsToDrop(await listSessions(), keep, (await d.proEnded?.()) ?? 0));
+async function dropExtraPoints(d: PointDeps, keep: number, justMade = "") {
+  return dropAutos(pointsToDrop(await listSessions(), keep, (await d.proEnded?.()) ?? 0).filter((id) => id !== justMade));   // never the point just made
 }
 
 /** Seal, store, read back and check one restore point, then keep only the newest `keep`. Returns the stored copy,
@@ -34,7 +34,7 @@ async function keepPoint(d: PointDeps, s: Session, why: PointWhy): Promise<Sessi
   const back = await getSession(sealed.id);   // write, then read back: a point that can't be read is reported now, not on the bad day
   const check: PointCheck = back ? await checkPoint(back) : { id: sealed.id, state: "damaged", tabs: countTabs(sealed).tabs, reopen: 0 };
   await d.br.storage.local.set({ pointLast: { at: sealed.createdAt, id: sealed.id, why, state: check.state, tabs: check.tabs } });
-  await dropExtraPoints(d, (await cfg(d)).keep);
+  await dropExtraPoints(d, (await cfg(d)).keep, sealed.id);
   return back ?? null;
 }
 

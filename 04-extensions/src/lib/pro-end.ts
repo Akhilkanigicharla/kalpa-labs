@@ -1,0 +1,24 @@
+// v2.8.1 (second check, 31 Dec 2026): when the last Pro period that is over ended, so copies made during it (5-minute
+// snapshots and restore points) are never deleted because Pro ended. The Pro card promises "If Pro ends, nothing you
+// saved is deleted". A paid plan can end with no date left to read: a plan from our own checkout has no grace date, and
+// a refund or "Remove the key" removes the record. So while paid Pro is on, the time is noted here (at most once a
+// minute), and the moment it is seen off, that time becomes the end.
+import { proEndedAt } from "./points";
+
+type Store = { get(k: string | string[]): Promise<Record<string, unknown>>; set(o: Record<string, unknown>): Promise<void> };
+const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+
+/** Call with whether paid Pro is on now. Returns when the last paid Pro period that is over ended (0 if none). */
+export async function notePaid(store: Store, paidOn: boolean, now: number): Promise<number> {
+  const st = await store.get(["paidOnAt", "paidEndedAt"]);
+  const on = n(st.paidOnAt), ended = n(st.paidEndedAt);
+  if (paidOn) { if (now - on > 60_000 || on > now) await store.set({ paidOnAt: now }); return ended; }
+  if (on > ended) { await store.set({ paidEndedAt: on }); return on; }
+  return ended;
+}
+
+/** The end of the last Pro period that is over: the trial's end, a paid plan's end (its grace date, or its end date
+ *  when it has none, as on our own checkout), or the time paid Pro was last seen on. 0 when none has ended. */
+export function lastProEnd(trialEnds: number | null, paid: { graceUntil: number | null; endsAt: number | null } | null, paidSeen: number, now: number): number {
+  return Math.max(proEndedAt(trialEnds, paidSeen, now), proEndedAt(null, paid?.graceUntil ?? paid?.endsAt ?? null, now));
+}

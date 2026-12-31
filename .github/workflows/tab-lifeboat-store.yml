@@ -57,6 +57,8 @@ jobs:
       - run: npm run build
       # users on the store version keep every saved session after the update (17 Dec 2026: this step had no old build to compare)
       - run: OLD_EXT="$RUNNER_TEMP/old-0.7/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
+      # v2.8.1: trial days 1 to 30, copies made during the trial, future dates, exports and imports, a killed browser
+      - run: PKG=.output/chrome-mv3 node tests/e2e/release.e2e.mjs
       - name: Every screen in all 6 languages
         run: |
           bad=""
@@ -71,6 +73,8 @@ jobs:
         run: |
           npx wxt zip
           for z in .output/*-chrome.zip; do echo "zip: $z ($(stat -c %s "$z") bytes)"; done
+          # content hash of the files in the package (zip bytes change with time stamps; this doesn't): compare with the checked build
+          echo "content hash: $(cd .output/chrome-mv3 && find . -type f | sort | xargs sha256sum | sha256sum | cut -d' ' -f1)"
           node -e "const m=require('./.output/chrome-mv3/manifest.json');console.log('version',m.version,'permissions',m.permissions.join(','))"
       - name: Send to the Chrome Web Store (API v2)
         env:

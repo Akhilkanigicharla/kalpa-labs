@@ -2,7 +2,7 @@ import { withNote } from "../lib/notes";
 import { backupFileName, backupSet, parseBackup, toBackup } from "../lib/backup";
 import { captureAll, lazyAtFor, restore, stamp } from "../lib/capture";
 import { baseline, diffTabs, SINCE, type Since } from "../lib/diff";
-import { isSpace, MAX_SPACES, openPart, planLeave, SPACE_SOURCE, spaceNameIssue } from "../lib/spaces";
+import { isSpace, leaveWrites, MAX_SPACES, openPart, planLeave, SPACE_SOURCE, spaceNameIssue } from "../lib/spaces";
 import { cleanPulled, isDeviceId, newDeviceId, syncable, toPull } from "../lib/sync";
 import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, pack, remove as driveRemove, sha256, toPrune, unpack, upload as driveUpload, verifyBackup } from "../lib/drive";
 import { authUrl, needsWebFlow, parseRedirect, randomState, type WebToken } from "../lib/oauth";
@@ -19,12 +19,12 @@ import { checkMsg, errorText, fromUs } from "../lib/messages";
 import { usageOf } from "../lib/usage";
 import { installPoints, pointsMsg } from "../lib/points-bg";
 import { appClear, appDaily, appHandoff, appPro, appRestore, appStatus } from "../lib/apppay-bg"; import { healedNote, syncSpare } from "../lib/spare";
-import { damagedCount, proEndedAt } from "../lib/points";
+import { damagedCount } from "../lib/points"; import { lastProEnd, notePaid } from "../lib/pro-end"; import { ageNow } from "../lib/age-clock";
 import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
 import { DODO_KEY, externalKey, externalShare, LICENCE_API, proState, refreshDue, replaces } from "../lib/pay";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, failWord, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry"; import { hasConsent, isFirefox } from "../lib/consent";
 import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, safeUrl, sameKey, type SavedTab, type SavedWindow, type Session } from "../lib/model";
-import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashSession, undeleteSession } from "../lib/store";
+import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashCopy, trashSession, undeleteSession } from "../lib/store";
 import { decodeShare, shareToSession } from "../lib/share";
 import { applyInvite, cleanCode, newSecret, REF_API, refCode, SECRET_RE } from "../lib/refer";
 import { checkSchedule, type Focus, focusLeft, nextAt, type Schedule, SCHEDULES } from "../lib/schedule";
@@ -58,7 +58,7 @@ const appDeps = { get store() { return browser.storage.local as never; }, thanks
 const spareNow = () => syncSpare({ get store() { return browser.storage.local as never; }, list: listSessions, trash: () => listTrash(), restoreAll }).catch(() => 0);   // before a forever-delete too
 let spareT: ReturnType<typeof setTimeout> | undefined; const spareSoon = () => { spareT ??= setTimeout(() => { spareT = undefined; void spareNow(); }, 3000); };   // at most one run per 3 s
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
-const pointDeps = { br: browser, plan, proEnded: async () => proEndedAt((await planInfo()).trialEnds, (await licenceStatus()).graceUntil ?? null, Date.now()) };   // v2.8.1: restore points made before the last Pro period that is over stay (lib/points.ts)
+const pointDeps = { br: browser, plan, proEnded: () => proUntil() }; const ageClock = () => ageNow(browser.storage.local as never, Date.now());   // v2.8.1: lib/pro-end.ts, lib/age-clock.ts
 /** v2.4 payments: where the stored licence stands (lib/pay.ts). An expired key still says when it ended. */
 async function licenceStatus(now = Date.now()) {
   const { licence } = await browser.storage.local.get("licence");
@@ -86,11 +86,11 @@ async function refreshLicence(now = Date.now()) {
     if (v.ok && replaces(lic, v.licence)) { await browser.storage.local.set({ licence: r.key }); licCache = null; }   // quiet: a renewal needs no message
   }
 }
-/** Snapshots made while Pro was on (trial or paid) keep the Pro history after it ends: the later of the trial's end and
- *  a paid plan's end (with its grace days). Promised on the Pro card: "nothing you saved is deleted". */
+/** Snapshots and restore points made while Pro was on (trial or paid) are kept after it ends: the end of the last Pro
+ *  period that is over (lib/pro-end.ts). Promised on the Pro card: "nothing you saved is deleted". */
 async function proUntil(now = Date.now()): Promise<number> {
-  const st = await licenceStatus(now); const ends = (await planInfo(now)).trialEnds ?? 0;
-  return Math.max(ends, st.phase === "lifetime" ? now : (st.graceUntil ?? 0));
+  const info = await planInfo(now); const seen = await notePaid(browser.storage.local as never, info.kind === "pro", now);
+  return lastProEnd(info.trialEnds, await licenceStatus(now), seen, now);
 }
 /** The moment a key is accepted: a tick on the icon and the "Payment complete" page, straight away. */
 async function celebrate() {
@@ -114,15 +114,15 @@ async function snapshot() {
   const last = !empty && prev?.fp === fp && typeof prev.id === "string" ? await getSession(prev.id) : undefined;
   if (last && last.kind === "auto" && fingerprint(last) === fp) {
     // v2.3: thinning is by age, so it runs even when nothing changed (a still window for hours must not keep every 5-minute copy)
-    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), last.id], await proUntil());
+    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), last.id], await proUntil(), await ageClock());
     await browser.storage.local.set({ lastSnapshot: Date.now(), lastAutoRun: Date.now() }); await setBadge(null); return null;
   }
   if (!empty) {
     await putSession(s); await browser.storage.local.set({ lastSnapFp: { id: s.id, fp } });
-    await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());
+    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), s.id], await proUntil(), await ageClock());   // never the copy just made
     await browser.storage.local.set({ lastSnapshot: s.createdAt }); // shown in the popup: proof backups happen
   }
-  else await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());   // thinning is by age: it runs with nothing to save too
+  else await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil(), await ageClock());   // thinning is by age: it runs with nothing to save too
   await browser.storage.local.set({ lastAutoRun: Date.now() });   // ran fine (even with nothing to save): clears the stale warning
   await setBadge(null); spareSoon();
   return empty ? null : s;
@@ -344,7 +344,7 @@ async function spaceMove(to: { name: string } | { id: string }): Promise<Record<
   if (act[key] === target.id) return { ok: true, same: true, name: target.name };
   // 1. keep what this window holds: in the space it was in, or in a new saved session
   const from = spaces.find((s) => s.id === act[key]);
-  if (from) await putSession({ ...from, windows: [leave.store], updatedAt: now });
+  if (from) { const w = leaveWrites(from, leave.store, now, newId()); if (w.old) await trashCopy(w.old, now); if (w.put) await putSession(w.put); }
   else if (leave.store.tabs.length) await putSession({ id: newId(), name: `Before switching to ${target.name}`.slice(0, CAPS.name), createdAt: now, kind: "manual", windows: [leave.store] });
   // 2. open the target space here, 3. only then close the old tabs
   const part = openPart(target);
@@ -736,7 +736,7 @@ async function windowClosed(windowId: number) {
     const lang = supported((await browser.storage.local.get("lang")).lang as string ?? browser.i18n?.getUILanguage?.() ?? "en");
     const s = closedSession(w, Date.now(), `${translate("Closed window", lang)} ${stamp(new Date())}`);
     if (!s) return;
-    await putSession(s); await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());
+    await putSession(s); await pruneAuto(await plan(), Date.now(), [...(await keepIds()), s.id], await proUntil(), await ageClock());
   });
 }
 /** v2.7 review: alarms can be cleared when the extension updates. Snooze and the focus timer are set up again; after a
@@ -808,7 +808,7 @@ export default defineBackground(() => {
     if (a.name === "insights") { void activeDay().then(() => flush()); void setUninstall(); }
     if (a.name === "snapshot") void snapshot().catch((e) => { plainError(e); oops("snapshot", e); });   // a failed run leaves lastAutoRun old, so the warning shows; disk full says so
     else healthSoon();
-    if (a.name === "daily-backup") { void dailyBackup().catch(() => undefined); void purgeTrash().catch(() => undefined); void refreshLicence().catch(() => undefined); void appDaily(appDeps).catch(() => undefined); }
+    if (a.name === "daily-backup") { void dailyBackup().catch(() => undefined); void spareNow().then(async () => purgeTrash(await ageClock())).catch(() => undefined); void refreshLicence().catch(() => undefined); void appDaily(appDeps).catch(() => undefined); }
     if (a.name === "drive-backup") void driveOnce(false).catch(() => { /* error saved for the settings page */ }).finally(() => { void syncOnce().catch(() => {}); });
     if (a.name === "tab-rest") void restOnce().catch(() => {});
     if (a.name === "snooze") void wakeSnoozed().catch(() => {});

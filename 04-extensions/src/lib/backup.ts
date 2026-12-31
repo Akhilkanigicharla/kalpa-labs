@@ -60,6 +60,7 @@ export function parseBackup(text: string): BackupPreview {
       kind: KINDS.includes(r.kind as Session["kind"]) ? (r.kind as Session["kind"]) : "import", windows };
     if (typeof r.source === "string") s.source = r.source;
     if (r.starred === true) s.starred = true;
+    if (r.closed === true && s.kind === "auto") s.closed = true;   // v2.8.1: a closed-window copy stays one after a backup round trip
     if (POINT_WHY.includes(r.point as never)) s.point = r.point as Session["point"];   // v2.8 restore points keep their seal
     if (typeof r.sum === "string" && /^[0-9a-f]{64}$/.test(r.sum)) s.sum = r.sum;
     const note = cleanNote(r.note); if (note) s.note = note;

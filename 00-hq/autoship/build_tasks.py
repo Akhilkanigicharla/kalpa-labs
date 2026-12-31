@@ -12,7 +12,7 @@ without .git, so it can't read a key. Standard library only.
 plan_tasks.py adds tasks when the list runs short. The workflow is .github/workflows/autoship.yml.
 """
 import fnmatch, json, os, re, shutil, subprocess, sys, tempfile
-import ui_rules
+import ui_rules, waiting
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -110,6 +110,7 @@ def read(path):
 
 def add_specs(queue, pol, at, specs=None, root=ROOT):
     """New tasks from build-tasks.json become ready queue items (once each). A bad one is kept with the reason, not built."""
+    waiting.come_back(queue["items"])
     known, added = {i["id"] for i in queue["items"]}, 0
     for s in (load(SPECS, {}).get("tasks", []) if specs is None else specs):
         if s.get("id") in known or not s.get("id"):

@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-31T20:37:20Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-31T21:00:47Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -39,8 +39,8 @@ _Updated 2026-12-31T20:37:20Z. Stars from reviewer scores, real outcomes and Sir
 | 33 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
 | 34 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 18 (6) | keep |
 | 35 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 4 (2) | keep |
-| 36 | FP&A analyst (`fin-fpa`) | Finance | ★★★½ 3.5 provisional | 9 (3) | keep |
-| 37 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 16 (4) | keep |
+| 36 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (5) | keep |
+| 37 | FP&A analyst (`fin-fpa`) | Finance | ★★★½ 3.5 provisional | 9 (3) | keep |
 | 38 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
 | 39 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 40 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |

@@ -1,0 +1,11 @@
+/* A633 · the "paste your payment ID" box on the pages a buyer returns to. Only tokens the pages already have. */
+.restore-box{display:grid;gap:8px;margin:16px 0;padding:16px;border:1px solid var(--rule);border-radius:var(--r-m,12px);background:var(--bg)}
+.restore-box h2{margin:0;font-size:var(--t-lg,18px);line-height:1.3}
+.restore-box label{display:block;font-weight:600;margin:0}
+.restore-box input{width:100%;box-sizing:border-box;min-height:48px;padding:12px;border-radius:var(--r-m,12px);border:1px solid color-mix(in srgb,var(--fg) 24%,var(--rule));background:var(--bg);color:var(--fg);font:inherit}
+.restore-box input[aria-invalid=true]{border-color:#b3261e}
+.restore-box p{margin:0}
+.restore-box .btn{justify-self:start}
+.restore-box .rb-msg{min-height:1.4em;font-weight:600}
+.restore-box .rb-msg.err{color:#b3261e}
+@media (max-width:480px){.restore-box .btn{justify-self:stretch}}

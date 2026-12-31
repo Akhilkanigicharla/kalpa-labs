@@ -8305,6 +8305,38 @@
    "rice": 0.0,
    "id": "IDEA0518",
    "at": "2026-12-31T21:30:27Z"
+  },
+  {
+   "title": "Launch 'ExamKit API' for standardized test data delivery",
+   "kind": "api",
+   "why": "The Marketing reviewer has a 100% success rate (25/25 good tasks) and the Campaign strategist is highly effective (32/35 good), indicating strong internal capability to define and validate product-market fit. Leveraging this high-trust internal team to package existing exam kit data into a sellable API aligns with the goal of earning more money through a new offer, utilizing the proven reliability of the top-performing marketing roles to drive initial B2B adoption.",
+   "by": "mkt-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0519",
+   "at": "2026-12-31T21:58:24Z"
+  },
+  {
+   "title": "Implement automated email lifecycle for abandoned cart recovery",
+   "kind": "process",
+   "why": "The 'Email and lifecycle marketer' role has only 1 task with 0 good results, suggesting a critical gap in retention and conversion infrastructure. Fixing this stops lost sales by automating recovery for users who add exam kits or apps to cart but do not purchase, directly addressing the 'fix that stops lost sales' criterion using the existing team structure.",
+   "by": "mkt-gate",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0520",
+   "at": "2026-12-31T21:58:24Z"
   }
  ]
 }

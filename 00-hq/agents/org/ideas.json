@@ -7809,6 +7809,38 @@
    "rice": 0.0,
    "id": "IDEA0487",
    "at": "2026-12-31T05:32:58Z"
+  },
+  {
+   "title": "Campaign Planner API",
+   "kind": "api",
+   "why": "The Campaign Strategist role shows a high success rate (31/34 good tasks, 4.0★) indicating strong expertise in designing effective marketing campaigns. Packaging this expertise as a sellable API lets external developers and agencies automate campaign planning, boosting Kalpa’s professional image and creating a recurring revenue stream.",
+   "by": "mkt-gate",
+   "reach": 12000.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0488",
+   "at": "2026-12-31T05:59:03Z"
+  },
+  {
+   "title": "Community Engagement Kit",
+   "kind": "kit",
+   "why": "Community Manager performance is low (4/28 good tasks, 2.5★), suggesting missed opportunities and lost sales from poor user interaction. A ready‑to‑use kit (templates, SOPs, moderation tools) will raise reliability, improve retention, and indirectly increase upsell conversions.",
+   "by": "mkt-gate",
+   "reach": 8000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0489",
+   "at": "2026-12-31T05:59:03Z"
   }
  ]
 }

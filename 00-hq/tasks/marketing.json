@@ -10803,7 +10803,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "telugu",
@@ -10818,8 +10818,16 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-31T16:53:34Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T17:25:11Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-telugu-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-hindi-r2",
@@ -10844,7 +10852,9 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-31T17:25:57Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-book1-part107-launch-seo-r2",

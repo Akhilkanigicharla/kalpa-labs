@@ -1,0 +1,11 @@
+{
+ "id": "TLB-STORE-TEXT",
+ "title": "Tab Lifeboat: send the new Chrome store text",
+ "next": [
+  "Put the 13 language text from 04-extensions/store/listing-i18n/2026-12-23 in the store after Akhil's yes; the live text is older than 2.8.0"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:38:46+00:00",
+ "at": "2026-12-31T09:38:46+00:00"
+}

@@ -115,12 +115,13 @@
         if (j.ok) { sent = true; cf.hidden = true; tick(); } else say(m, j.error || "Please try again.", "err");
       }).catch(function () { say(m, "The connection dropped. Please try again.", "err"); }).then(function () { busy(btn, false); });
     });
+    function ended(state) { return ["ready", "needs_help", "refunded", "expired"].indexOf(state) >= 0; }
     function tick() {
-      fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      fetch(url, { cache: "no-store" }).then(function (r) { if (r.status === 503) throw new Error("busy"); return r.json(); }).then(function (j) {
         if (j.error) { say($("words"), j.error, "err"); return; }
-        var w = $("words"); w.className = j.state === "ready" ? "okmsg" : j.state === "needs_help" ? "err" : "";
+        var w = $("words"); w.className = j.state === "ready" ? "okmsg" : j.state === "needs_help" || j.late ? "err" : "";
         w.textContent = j.words;
-        if (j.state !== "ready" && j.state !== "needs_help" && j.state !== "refunded") { var s = document.createElement("span"); s.className = "skel"; s.setAttribute("aria-hidden", "true"); w.prepend(s, " "); }
+        if (!ended(j.state)) { var s = document.createElement("span"); s.className = "skel"; s.setAttribute("aria-hidden", "true"); w.prepend(s, " "); }
         say($("topicline"), j.topic ? "Topic: " + j.topic + " · " + j.aspect : "");
         $("getrow").hidden = !j.video;
         if (j.video) $("get").href = "/map-story/api/video?p=" + encodeURIComponent(P) + "&k=" + encodeURIComponent(K);
@@ -130,7 +131,7 @@
         $("scriptbox").hidden = !(j.script && j.script.length);
         say($("sources"), j.sources && j.sources.length ? "Facts from: " + j.sources.join("; ") : "");
         cf.hidden = !(j.changes_left > 0) || sent;
-        var done = j.state === "ready" || j.state === "needs_help" || j.state === "refunded";
+        var done = ended(j.state);
         clearTimeout(timer); if (!done) timer = setTimeout(tick, 20000);
       }).catch(function () { say($("words"), "Can't reach the server. Retrying…", ""); clearTimeout(timer); timer = setTimeout(tick, 30000); });
     }

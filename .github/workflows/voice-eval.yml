@@ -87,14 +87,14 @@ jobs:
         if: always()
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT: ${{ vars.CEO_CHAT_ID || secrets.CEO_CHAT_ID }}
+          CHAT: ${{ vars.CEO_CHAT_ID || '1905524851' }}   # the owner's private chat, as autoship.yml and 00-hq/HANDOFF.md have it
         run: |
           shopt -s nullglob
           for j in "$RUNNER_TEMP"/earlier/webcall-*.json "$RUNNER_TEMP"/voice-calls/webcall-*.json; do
             echo "--- $(basename "$j")"
             python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('gaps', d['gaps_ms'], '| page notes', [n for n in d['notes'] if n.get('type') != 'reply_ms'], '| reply_ms', [n['ms'] for n in d['notes'] if n.get('type') == 'reply_ms'], '| record', d['record'].get('summary'), d['record'].get('events'))" "$j" || true
           done
-          if [ -z "$TOKEN" ] || [ -z "$CHAT" ]; then echo "no private chat settings: nothing sent"; exit 0; fi
+          if [ -z "$TOKEN" ]; then echo "no bot token: nothing sent"; exit 0; fi
           sent=0
           for f in "$RUNNER_TEMP"/earlier/webcall-*.wav "$RUNNER_TEMP"/voice-calls/webcall-*.wav; do
             [ "$(stat -c %s "$f")" -gt 400000 ] || { echo "skipped $(basename "$f"): under about 12 seconds"; continue; }

@@ -5,7 +5,7 @@
   "02-jobcard/test/fake.mjs line 50: compare gte. values as dates when both hold a time (Date.parse), and add a test with a fixed clock at 19:00 UTC on 31 December; the bot code itself is right"
  ],
  "waits": "claude",
- "status": "open",
- "touched": "2026-12-31T19:53:00+00:00",
+ "status": "done",
+ "touched": "2026-12-31T23:03:17+00:00",
  "at": "2026-12-31T19:53:00+00:00"
 }

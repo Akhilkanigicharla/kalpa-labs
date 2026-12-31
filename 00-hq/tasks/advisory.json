@@ -915,7 +915,7 @@
   "owner": "Spardha",
   "title": "Competitor read-out: exam kits (Friday)",
   "details": "Follow your SOP for the exam kits. Date every fact with its file's date; data older than 60 days is a gap.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/research/a151-exam-market.md",
    "03-kits/docs/go-to-market-2026-12-04.md"
@@ -925,7 +925,15 @@
   "playbook": "competitor-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-31T20:17:36Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T20:30:51Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-rivals-kits-20270101.md"
  }
 ]

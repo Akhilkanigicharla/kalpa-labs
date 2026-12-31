@@ -911,7 +911,14 @@
    "02-jobcard/apps/photo-studio/README.md"
   ],
   "created": "2027-01-01T00:00:00Z",
-  "recurring": "enhance"
+  "recurring": "enhance",
+  "updated": "2026-12-31T20:27:08Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "### Weekly: 3 customer-visible improvements for Kalpa Photo Studio\n\nError messages sit at the bottom—too easy to miss on a 390px screen. These updates fix visibility and language gaps for mobile users.\n\n**1. Centered Error Overlays**\n*   **What to change:** Move `fileProblem` and `imageProblem` text from the bottom margin to a centered overlay within the image preview area. Use existing Kalpa error CSS classes to avoid new styles.\n*   **File:** `apps/photo-studio/app.js`\n*   **How to test:** Upload a non-photo file on a mobile browser; verify the error message appears in the center of the viewport without scrolling.\n\n**2. Anchored Loading Status**\n*   **What to change:** Anchor the \"Finding your face on this phone...\" pulsing status to the center of the image container instead of sitting above it.\n*   **File:** `apps/photo-studio/app.js`\n*   **How to test:** Use a device with a slow processor; confirm the status text stays visible over the image while the 15 MB face-finder loads.\n\n**3. Local Language Instructions (UNVERIFIED)**\n*   **What to change:** Add Telugu and Hindi translations for \"No face found. Fit the box by hand\" and \"Finding your face on this phone...\". \n*   **File:** `apps/photo-studio/app.js`\n*   **How to test:** Inspect the DOM on a mobile device to ensure the new string keys are present.\n*   **Note:** These strings require review by a Telugu speaker and a Hindi speaker before go-live.\n\nSmall tweaks, big impact.",
+   "gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "R-b2-seo-photo-20270101",
@@ -920,7 +927,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
   "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json",
    "02-jobcard/apps/photo-studio/README.md"
@@ -928,7 +935,16 @@
   "created": "2027-01-01T00:00:00Z",
   "recurring": "seo-photo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-31T19:27:29Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T20:25:52Z",
+  "kind": "extract",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-seo-photo-20270101.md"
  }
 ]

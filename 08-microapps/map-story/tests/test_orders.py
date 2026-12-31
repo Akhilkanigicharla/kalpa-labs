@@ -42,7 +42,7 @@ class FactCheck(unittest.TestCase):
         def post(_url, _headers, payload):
             seen.append(payload["messages"][1]["content"])
             return {"choices": [{"message": {"content": '{"problems": []}'}}]}
-        worker.fact_check({"topic": "Godavari"}, {"scenes": []}, {"GROQ_API_KEY": "k"}, post, "none", "Use 1,465 km")
+        worker.fact_check(worker.brief_block({"topic": "Godavari"}, "Use 1,465 km", {}), {"scenes": []}, {"GROQ_API_KEY": "k"}, post, "none")
         self.assertIn("Use 1,465 km", seen[0])
 
 

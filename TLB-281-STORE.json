@@ -1,0 +1,12 @@
+{
+ "id": "TLB-281-STORE",
+ "title": "Tab Lifeboat 2.8.1 to the Chrome store (waits on Sir's yes)",
+ "next": [
+  "Draft PR 412 has version 2.8.1, the upgrade test from live 2.8.0 and 04-extensions/store/SUBMIT-2.8.1.md. After Sir's yes: merge 405, then the Pro decision, then 412; run tab-lifeboat-store.yml in publish mode on main; Sir pastes the description and changes the privacy URL and Location box in the Dashboard (the API sends only the zip). Then read the public page."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-31T09:45:46+00:00",
+ "world": "b4",
+ "at": "2026-12-31T09:45:46+00:00"
+}

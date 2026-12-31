@@ -30,8 +30,8 @@ WORLDS = [
     ("tracker", "Exam tracker app", "_build/trk", ["/ssc-cgl/"]),
     # served under /kalpa-labs/ like GitHub Pages, so its absolute /kalpa-labs/... links resolve
     ("tablifeboat", "Tab Lifeboat site", "04-extensions/site/_dist@kalpa-labs",
-     ["/kalpa-labs/index.html", "/kalpa-labs/switch-onetab.html", "/kalpa-labs/404.html"]),
-    ("ledger", "Ledger Peaks", "06-finops/site/_dist", ["/"]),
+     ["/kalpa-labs/index.html", "/kalpa-labs/privacy.html", "/kalpa-labs/switch-onetab.html", "/kalpa-labs/404.html"]),
+    ("ledger", "Ledger Peaks", "06-finops/site/_dist", ["/ledger-peaks/"]),
     ("photo", "Photo Studio app", "02-jobcard/apps/photo-studio", ["/"]),
     ("jyotish", "Jyotish naming app", "02-jobcard/apps/jyotish", ["/"]),
     ("bhasha", "Bhasha Kids app", "02-jobcard/apps/bhasha-kids", ["/"]),

@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1D3A25">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Kalpa QR: free QR codes for links, UPI payments, Wi-Fi and text that never expire. Made on your phone, nothing stored.">
 <title>Kalpa QR · Free QR codes that never expire</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -23,8 +24,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="tap.css">
+<link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="styles.css">
 <script src="tap.js" defer></script>
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,15 +40,26 @@
         <button type="button" class="seg" data-lang="te" lang="te" aria-label="తెలుగు">తె</button>
         <button type="button" class="seg" data-lang="hi" lang="hi" aria-label="हिंदी">हि</button>
       </div>
-      <button type="button" class="icon-btn" id="theme" data-ta="theme" aria-label="Theme"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="main">
   <section class="intro">
+    <img class="intro-tree" src="examples/tree.svg" alt="" width="72" height="72">
     <h1 data-t="tagline">Free QR codes that never expire</h1>
     <p class="lead" data-t="lead">Made on your phone. No account, no trial, nothing sent to us.</p>
+    <div class="show">
+      <figure><img src="examples/qr-classic.svg" alt="" width="120" height="120"><figcaption data-t="exClassic">Classic</figcaption></figure>
+      <figure><img src="examples/qr-dots.svg" alt="" width="120" height="120"><figcaption data-t="exDots">Dots</figcaption></figure>
+      <figure><img src="examples/qr-rounded.svg" alt="" width="120" height="120"><figcaption data-t="exColour">Your colours</figcaption></figure>
+    </div>
+    <p class="show-note" data-t="exNote">Examples made by this app.</p>
+    <ul class="trust">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="tr1">No ads and no scan limit</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="tr2">Your logo and colours, checked to scan</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="tr3">UPI, Wi-Fi, links and a shop counter stand</span></li>
+    </ul>
   </section>
 
   <form class="card maker" id="form" novalidate data-local-only>
@@ -59,7 +73,7 @@
     </div>
 
     <fieldset class="f" data-for="url">
-      <label><span data-t="fUrl"></span><input name="url" type="url" inputmode="url" autocomplete="url" maxlength="1000" placeholder="kalpalabs.in"></label>
+      <label><span data-t="fUrl"></span><span class="clearable"><input id="fUrlIn" name="url" type="url" inputmode="url" autocomplete="url" maxlength="1000" placeholder="example.com"><button type="button" class="clr" data-kl-clear="#fUrlIn" data-ta="clear">×</button></span></label>
     </fieldset>
     <fieldset data-for="upi" class="f hidden">
       <label><span data-t="fVpa"></span><input name="vpa" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="320" placeholder="shopname@okaxis"></label>
@@ -74,7 +88,7 @@
       <label class="check"><input name="hidden" type="checkbox"><span data-t="fHidden"></span></label>
     </fieldset>
     <fieldset data-for="text" class="f hidden">
-      <label><span data-t="fText"></span><textarea name="text" maxlength="900"></textarea></label>
+      <label><span data-t="fText"></span><span class="clearable"><textarea id="fTextIn" name="text" maxlength="900" placeholder=" "></textarea><button type="button" class="clr" data-kl-clear="#fTextIn" data-ta="clear">×</button></span></label>
     </fieldset>
     <fieldset data-for="phone" class="f hidden">
       <label><span data-t="fPhone"></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="98480 00000"></label>
@@ -88,14 +102,63 @@
   </form>
 
   <section class="card hidden" id="out" aria-live="polite">
-    <h2 data-t="ready"></h2>
-    <img class="qr" id="qr" alt="" width="320" height="320">
+    <h2 class="ready-h"><span data-t="ready"></span><svg class="kl-m-check" id="readyCheck" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></h2>
+    <p class="note" id="dOk" role="status" aria-live="polite"></p>
+    <div class="quick" role="group" aria-label="Quick style">
+      <div class="quick-looks">
+        <button type="button" class="look" data-preset="classic"><img src="examples/qr-classic.svg" alt="" width="44" height="44"><span data-t="exClassic">Classic</span></button>
+        <button type="button" class="look" data-preset="dots"><img src="examples/qr-dots.svg" alt="" width="44" height="44"><span data-t="exDots">Dots</span></button>
+        <button type="button" class="look" data-preset="rounded"><img src="examples/qr-rounded.svg" alt="" width="44" height="44"><span data-t="exRounded">Rounded</span></button>
+      </div>
+      <div class="swatches quick-sw"><button type="button" class="sw" data-swatch="#111111" aria-label="Black"></button><button type="button" class="sw" data-swatch="#1F3A93" aria-label="Navy"></button><button type="button" class="sw" data-swatch="#14532D" aria-label="Forest green"></button><button type="button" class="sw" data-swatch="#7A1F3D" aria-label="Maroon"></button><button type="button" class="sw" data-swatch="#4C1D95" aria-label="Purple"></button><button type="button" class="sw" data-swatch="#7C2D12" aria-label="Brown"></button></div>
+    </div>
     <p class="payload" id="payload"></p>
     <div class="acts">
       <a class="btn" id="png" download="kalpa-qr.png" href="#" data-t="png"></a>
       <a class="btn ghost" id="svg" download="kalpa-qr.svg" href="#" data-t="svg"></a>
     </div>
     <p class="note gap" data-t="forever"></p>
+    <details class="design" id="design">
+      <summary data-td="designH"></summary>
+      <div class="d-body">
+        <div class="d-for hidden" id="dFor">
+          <p class="d-label" id="dForName"></p>
+          <button type="button" class="btn" id="dSave" data-td="dSave"></button>
+          <a class="linkish" href="dynamic.html" data-td="dBack"></a>
+        </div>
+        <div class="d-pic">
+          <p class="d-label" data-tp="pH"></p>
+          <p class="hint" data-tp="pNote"></p>
+          <label class="file-pick"><input type="file" id="dPic" class="vh" accept="image/png,image/jpeg,image/webp">
+            <span class="btn ghost file-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/></svg><span data-tp="pPick"></span></span></label>
+          <div class="d-seg two hidden" id="pMode" role="group"><button type="button" class="kind" data-pmode="picture" data-tp="pPic"></button><button type="button" class="kind" data-pmode="clear" data-tp="pClear"></button></div>
+          <p class="hint" id="pMsg" role="status" aria-live="polite"></p>
+          <button type="button" class="btn ghost small hidden" id="dPicOff" data-tp="pOff"></button>
+        </div>
+        <p class="d-label" data-td="dDots"></p>
+        <div class="d-seg" role="group"><button type="button" class="kind" data-dots="square" data-td="sq"></button><button type="button" class="kind" data-dots="rounded" data-td="rnd"></button><button type="button" class="kind" data-dots="dots" data-td="dot"></button></div>
+        <p class="d-label" data-td="dEyes"></p>
+        <div class="d-seg two" role="group"><button type="button" class="kind" data-eyes="square" data-td="sq"></button><button type="button" class="kind" data-eyes="rounded" data-td="rnd"></button></div>
+        <p class="d-label" data-td="dColors"></p>
+        <div class="swatches" role="group">
+          <button type="button" class="sw" data-swatch="#111111" aria-label="Black"></button><button type="button" class="sw" data-swatch="#1F3A93" aria-label="Navy"></button><button type="button" class="sw" data-swatch="#14532D" aria-label="Forest green"></button><button type="button" class="sw" data-swatch="#7A1F3D" aria-label="Maroon"></button><button type="button" class="sw" data-swatch="#4C1D95" aria-label="Purple"></button><button type="button" class="sw" data-swatch="#7C2D12" aria-label="Brown"></button>
+        </div>
+        <div class="d-colors">
+          <label><span data-td="dFg"></span><input type="color" id="dFg" value="#111111"></label>
+          <label><span data-td="dEye"></span><input type="color" id="dEye" value="#111111"></label>
+          <label><span data-td="dBg"></span><input type="color" id="dBg" value="#ffffff"></label>
+        </div>
+        <label class="file-pick"><span data-td="dLogo"></span>
+          <input type="file" id="dLogo" class="vh" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+          <span class="btn ghost file-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/></svg><span data-td="dLogoPick"></span></span>
+          <span class="hint" id="dLogoName"></span></label>
+        <p class="hint hidden" id="dLogoNote" data-td="dLogoNote"></p>
+        <button type="button" class="btn ghost small hidden" id="dLogoOff" data-td="dLogoOff"></button>
+        <label><span data-td="dCap"></span><input id="dCap" maxlength="40" autocomplete="off"></label>
+        <p class="err" id="dMsg" role="alert"></p>
+        <button type="button" class="linkish" id="dReset" data-td="dReset"></button>
+      </div>
+    </details>
   </section>
 
   <form class="card quiet" id="standForm" novalidate>
@@ -113,7 +176,6 @@
         <button class="btn ghost" type="submit" data-ts="standMake"></button>
         <p class="err" id="standErr" role="alert"></p>
         <div class="hidden" id="standOut" aria-live="polite">
-          <img class="stand" id="standImg" alt="" width="210" height="296">
           <div class="acts one"><a class="btn" id="standDl" download="kalpa-shop-stand.svg" href="#" data-ts="standDl"></a></div>
           <p class="note" data-ts="standScan"></p>
         </div>
@@ -144,6 +206,10 @@
 <script src="vendor/qrcode.js"></script>
 <script src="src/payload.js"></script>
 <script src="src/render.js"></script>
+<script src="src/style.js"></script>
+<script src="src/picture.js"></script>
+<script src="src/design-ui.js"></script>
+<script src="src/picture-ui.js"></script>
 <script src="src/app.js"></script>
 <script src="src/stand.js"></script>
 <script src="src/stand-ui.js"></script>

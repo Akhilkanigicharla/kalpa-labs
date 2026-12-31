@@ -1,0 +1,106 @@
+{
+ "_about": "The only pages the brain's eyes and hands may open. Each is one of our own public product pages; nothing typed at run time can change a job. Add a page here by pull request only.",
+ "freefall": {
+  "version": "v0.3.1",
+  "sha256": "9d714061fb3cb787a58a54334ef540fcc6ecc954c8d513412edadee6ec584aa7"
+ },
+ "model": "ollama:qwen2.5vl:7b",
+ "look_text": "You are a first-time customer. Does this page show any error or look broken? What is its main heading and what does the main button say? Answer in three short lines.",
+ "no_page": {
+  "Photo Studio": "closed on purpose: off sale since 24 Dec 2026 and never put on the live site; /apps/photo/ stays closed until Akhil says go, so 'page not found' there is expected and is nobody's job",
+  "Kalpa QR": "never deployed; planned for /apps/qr/ on our site. The netlify.app address in its files is a placeholder nobody holds",
+  "PinVeil": "held off the live site until Akhil has seen the rebuild; planned for /pinveil/. Its netlify.app address is a placeholder too",
+  "Ledger Peaks": "never deployed; its netlify.app address is a placeholder",
+  "Jyotish": "staged for /apps/jyotish/, not live",
+  "Bhasha Kids": "staged for /apps/bhasha-kids/, not live",
+  "JobCard": "no public page in the repo's records",
+  "Telugu Deals": "runs on Telegram only; no page of our own",
+  "Chart Story": "sold on the Map Story page; no page of its own"
+ },
+ "jobs": {
+  "home": {
+   "name": "Kalpa Labs website",
+   "world": "hq",
+   "what": "look at Kalpa Labs website like a first-time customer",
+   "url": "https://kalpalabs.dpdns.org/",
+   "hosts": [
+    "kalpalabs.dpdns.org"
+   ],
+   "mode": "guide",
+   "max_seconds": 420,
+   "sells": true
+  },
+  "botbhai": {
+   "name": "BotBhai",
+   "world": "b1",
+   "what": "look at BotBhai like a first-time customer",
+   "url": "https://kalpalabs.dpdns.org/botbhai/",
+   "hosts": [
+    "kalpalabs.dpdns.org"
+   ],
+   "mode": "guide",
+   "max_seconds": 420,
+   "sells": true
+  },
+  "botbhai-demo": {
+   "name": "BotBhai demo bot",
+   "world": "b1",
+   "what": "look at BotBhai demo bot like a first-time customer",
+   "url": "https://kalpa-botbhai.netlify.app/",
+   "hosts": [
+    "kalpa-botbhai.netlify.app"
+   ],
+   "mode": "guide",
+   "max_seconds": 420,
+   "sells": false
+  },
+  "kits": {
+   "name": "Exam kits",
+   "world": "b3",
+   "what": "look at Exam kits like a first-time customer",
+   "url": "https://kalpalabs.dpdns.org/kits/",
+   "hosts": [
+    "kalpalabs.dpdns.org"
+   ],
+   "mode": "guide",
+   "max_seconds": 420,
+   "sells": true
+  },
+  "kits-tracker": {
+   "name": "Kit study tracker",
+   "world": "b3",
+   "what": "look at Kit study tracker like a first-time customer",
+   "url": "https://kalpalabs.dpdns.org/kits/app/",
+   "hosts": [
+    "kalpalabs.dpdns.org"
+   ],
+   "mode": "guide",
+   "max_seconds": 420,
+   "sells": false
+  },
+  "tab-lifeboat": {
+   "name": "Tab Lifeboat",
+   "world": "b4",
+   "what": "look at Tab Lifeboat like a first-time customer",
+   "url": "https://kalpalabs.dpdns.org/tab-lifeboat/",
+   "hosts": [
+    "kalpalabs.dpdns.org"
+   ],
+   "mode": "guide",
+   "max_seconds": 420,
+   "sells": true
+  },
+  "map-story": {
+   "name": "Map Story",
+   "world": "b8",
+   "what": "look at Map Story like a first-time customer",
+   "url": "https://kalpalabs.dpdns.org/map-story/",
+   "hosts": [
+    "kalpalabs.dpdns.org"
+   ],
+   "mode": "guide",
+   "max_seconds": 420,
+   "sells": true
+  }
+ }
+}

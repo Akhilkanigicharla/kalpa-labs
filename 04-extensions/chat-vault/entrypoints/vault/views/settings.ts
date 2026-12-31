@@ -13,7 +13,10 @@ export async function viewSettings() {
   pageBtn.addEventListener("change", async () => { await updateSettings({ pageButton: pageBtn.checked }); toast("Saved."); });
   const autos = SITE_IDS.map((s) => {
     const b = h("input", { type: "checkbox", checked: settings.autoSave.includes(s) }) as HTMLInputElement;
-    b.addEventListener("change", async () => { const set = new Set(settings.autoSave); b.checked ? set.add(s) : set.delete(s); await updateSettings({ autoSave: [...set] }); toast(b.checked ? `Auto-save on for ${SITE_NAMES[s]}.` : `Auto-save off for ${SITE_NAMES[s]}.`); });
+    b.addEventListener("change", async () => {
+      // Six of the seven sites' terms ban copying their pages automatically (CLAIMS-AUDIT.md, 23 Dec 2026): say so before it goes on.
+      if (b.checked && s !== "gemini" && !window.confirm(`Turn on auto-save for ${SITE_NAMES[s]}? ${SITE_NAMES[s]}'s terms of use ban copying its pages automatically. Saving with a click, the history list and its export file are the safer ways.`)) { b.checked = false; return; }
+      const set = new Set(settings.autoSave); b.checked ? set.add(s) : set.delete(s); await updateSettings({ autoSave: [...set] }); toast(b.checked ? `Auto-save on for ${SITE_NAMES[s]}.` : `Auto-save off for ${SITE_NAMES[s]}.`); });
     return h("label", { class: "check" }, b, h("span", {}, SITE_NAMES[s]));
   });
   const theme = h("select", { "aria-label": "Theme" }, ...(["system", "light", "dark"] as const).map((t) => h("option", { value: t, selected: settings.theme === t }, t === "system" ? "Match my computer" : t === "light" ? "Light" : "Dark")));

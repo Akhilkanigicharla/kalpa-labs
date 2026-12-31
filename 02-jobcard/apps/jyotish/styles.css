@@ -75,7 +75,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .check{flex-direction:row;align-items:center;gap:12px;font-weight:400;min-height:44px}
 .check input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;margin-top:4px;border-radius:999px;border:0;text-decoration:none;
-  background:var(--accent);color:var(--accent-fg);font:700 16px var(--f-body);cursor:pointer;width:100%}
+  background:var(--accent);color:var(--accent-fg);font:700 16px var(--f-body);cursor:pointer;width:100%;
+  touch-action:manipulation;transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .15s cubic-bezier(.2,.8,.2,1)}
+.btn:active{transform:scale(.98)}
 @media (hover:hover){.btn:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
 .btn.gold{background:var(--gold);color:#1E2A1F;margin-top:8px}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
@@ -113,7 +115,7 @@ dd{margin:0;font-weight:600}
 
 .rise{animation:rise .18s cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.rise{animation:none}.seg{transition:none}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.seg,.btn{transition:none}.btn:active{transform:none}}
 
 /* 404 page (A328) */
 .nf{max-width:32rem;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 16px 48px}

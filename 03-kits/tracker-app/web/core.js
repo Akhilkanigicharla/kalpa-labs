@@ -267,9 +267,9 @@
   }
 
   // "Getting started" (endowed progress, Nunes & Dreze 2006), true steps only: each one is read from what really happened.
-  // cal = the calendar file was made on this phone; ticked = the student ticked a topic (Today or Progress).
+  // cal = the calendar file was made on this phone; ticked = the student ticked a topic (Today or Progress). n = syllabus lines, a line split into study parts counts once, as on the kit's shop page (24 Dec 2026: 117 there, 126 here).
   function setupSteps(kit, state) {
-    var s = [{ k: 'unlock', done: true }, { k: 'syllabus', done: kit.topics.length > 0, n: kit.topics.length },
+    var s = [{ k: 'unlock', done: true }, { k: 'syllabus', done: kit.topics.length > 0, n: kit.topics.filter(function (t) { return !t.part || t.part[0] === 1; }).length },
       { k: 'cal', done: state.cal === true }, { k: 'first', done: state.ticked === true }];
     var n = s.filter(function (x) { return x.done; }).length;
     return { steps: s, done: n, all: n === s.length };

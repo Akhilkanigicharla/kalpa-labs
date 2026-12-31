@@ -16,8 +16,7 @@ BASE = "https://kits.example.org"
 
 @pytest.fixture(scope="module")
 def site(tmp_path_factory):
-    out, pages = S.build(tmp_path_factory.mktemp("shop") / "dist", BASE)
-    return out, pages
+    return S.build(tmp_path_factory.mktemp("shop") / "dist", BASE)   # (out, pages)
 
 
 def html(site, p):
@@ -37,7 +36,7 @@ def test_pitch_on_every_kit_page(site):
         assert "One payment, no expiry" in h
         if p in ("index.html", f"{S.TAX_ID}/index.html"):
             continue
-        for word in ("Study planner", "Tracker", "Exam-date alerts", "mini-kit", "We do not sell mock tests"):
+        for word in ("Study planner", "Tracker", "Exam-date alerts", "Telegram", "We do not sell mock tests"):
             assert word in h, (p, word)
         assert "₹199" in h and "₹499" in h and "₹99 a copy, at least 30" in h  # Akhil's prices, 11 Nov 2026
 
@@ -62,14 +61,15 @@ def test_no_dead_buttons_while_links_are_empty(site):
     for p in site[1]:
         h = html(site, p)
         assert not re.search(r'href="(#|)"', h), p
-        if not any(S.CFG["pay_url"].values()):
-            assert "Payment page opens soon" in h
-        if not S.CFG["telegram_url"] and p != f"{S.TAX_ID}/index.html":   # the tax planner has no exam channel
-            assert "Telegram channel opens soon" in h
+        if S.CFG["checkout"]:
+            assert 'class="btn pay" href="/pay/' in h, p   # 24 Dec 2026: checkout on, a Buy button on every page
+        elif not any(S.CFG["pay_url"].values()):
+            assert "Payment page opens soon" in h, p   # checkout off: no dead Buy button
+        assert "Telegram channel opens soon" not in h and ('href="https://t.me/kalpalabs"' in h or p == f"{S.TAX_ID}/index.html"), p   # the notes channel
 
 
 def test_pay_and_telegram_links_appear_once_set(monkeypatch, tmp_path):
-    monkeypatch.setitem(S.CFG, "pay_url", {"kit": "https://rzp.example/kit", "bundle": "https://rzp.example/b", "institute": "https://rzp.example/i"})
+    monkeypatch.setitem(S.CFG, "checkout", False); monkeypatch.setitem(S.CFG, "pay_url", {"kit": "https://rzp.example/kit", "bundle": "https://rzp.example/b", "institute": "https://rzp.example/i"})
     monkeypatch.setitem(S.CFG, "telegram_url", "https://t.me/example")
     out, _ = S.build(tmp_path / "d", BASE)
     h = (out / "tgpsc-group2" / "index.html").read_text(encoding="utf-8")
@@ -111,7 +111,7 @@ def test_hostile_text_is_escaped():
 
 
 def test_seo_checks_pass(site):
-    r = subprocess.run([sys.executable, str(ROOT / "00-hq/site/tests/test_seo.py"), str(site[0]), BASE], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(ROOT / "00-hq/site/tests/test_seo.py"), str(site[0]), BASE, "--elsewhere=/app/,/pay/"], capture_output=True, text=True)   # tracker + pay functions: not in dist
     assert r.returncode == 0, r.stdout[-800:]
 
 
@@ -176,7 +176,7 @@ def test_a175_age_tick_before_every_pay_link_and_privacy_line(monkeypatch, tmp_p
         h = html(site, p)
         assert "A parent or guardian buys for you" in h and 'href="https://kits.example.org/privacy#kits"' in h, p
         assert not re.search(r"gtag|googletagmanager|umami|plausible|facebook\.net|clarity\.ms", h, re.I), p
-    monkeypatch.setitem(S.CFG, "pay_url", {"kit": "https://rzp.example/kit", "bundle": "https://rzp.example/b", "institute": "https://rzp.example/i"})
+    monkeypatch.setitem(S.CFG, "checkout", False); monkeypatch.setitem(S.CFG, "pay_url", {"kit": "https://rzp.example/kit", "bundle": "https://rzp.example/b", "institute": "https://rzp.example/i"})
     out, pages = S.build(tmp_path / "d", "https://example.org/kits")
     for p in pages:
         h = (out / p).read_text(encoding="utf-8")
@@ -236,7 +236,7 @@ def test_telugu_uses_the_approved_noto_font_and_it_loads(site):
 
 
 def test_each_kit_can_have_its_own_payment_page(monkeypatch, tmp_path):
-    monkeypatch.setitem(S.CFG, "pay_url", {"kit:tgpsc-group2": "https://rzp.example/g2", "kit:ssc-cgl": "https://rzp.example/cgl", "bundle": "", "institute": ""})
+    monkeypatch.setitem(S.CFG, "checkout", False); monkeypatch.setitem(S.CFG, "pay_url", {"kit:tgpsc-group2": "https://rzp.example/g2", "kit:ssc-cgl": "https://rzp.example/cgl", "bundle": "", "institute": ""})
     out, _ = S.build(tmp_path / "d", BASE)
     g2, cgl, g3 = ((out / k / "index.html").read_text(encoding="utf-8") for k in ("tgpsc-group2", "ssc-cgl", "tgpsc-group3"))
     assert 'href="https://rzp.example/g2"' in g2 and "rzp.example/cgl" not in g2
@@ -255,7 +255,7 @@ def test_checkout_on_links_to_our_razorpay_pay_page(monkeypatch, tmp_path):
     monkeypatch.setitem(S.CFG, "checkout", True)
     out, _ = S.build(tmp_path / "d", "https://kalpalabs.dpdns.org/kits")
     g2, home = (out / "tgpsc-group2" / "index.html").read_text(encoding="utf-8"), (out / "index.html").read_text(encoding="utf-8")
-    assert 'href="/kits/pay/tgpsc-group2/"' in g2 and 'href="/kits/pay/bundle/"' in g2 and 'href="/kits/pay/bundle/"' in home
+    assert 'href="/kits/pay/tgpsc-group2/"' in g2 and 'href="/kits/pay/bundle/"' in g2 and 'href="/kits/pay/bundle/"' in home and 'href="/kits/app/"' in home
     assert "Payment page opens soon" in g2   # the institute card has no checkout yet
     if S.tax_on_sale():
         tax = (out / S.TAX_ID / "index.html").read_text(encoding="utf-8")

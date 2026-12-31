@@ -13,9 +13,14 @@ export async function startI18n(): Promise<string> {
   let pick: unknown; try { pick = (await browser.storage.local.get("lang")).lang; } catch { /* storage not ready: follow the browser */ }
   LANG = supported(typeof pick === "string" && pick !== "auto" ? pick : browser.i18n?.getUILanguage?.() ?? navigator.language);
   document.documentElement.lang = LANG;
-  if (LANG === "en") return LANG;
+  // v2.9: on Firefox, say Firefox. A few paragraphs carry their own Firefox wording (data-firefox); other text swaps the
+  // browser's name after translation, except where Firefox is already named (lists of browsers stay as written).
+  const fx = import.meta.env.BROWSER === "firefox";
+  if (fx) for (const el of document.querySelectorAll<HTMLElement>("[data-firefox]")) el.textContent = el.dataset.firefox ?? el.textContent;
+  if (LANG === "en" && !fx) return LANG;
   const done = new WeakMap<Node, string>();
-  const tr = (s: string) => { const out = translate(s, LANG); if (out === s && /[A-Za-z]{3}/.test(s) && !known(s, LANG) && misses.size < 2000) misses.add(s.trim()); return out; };
+  const tr = (s: string) => { const t = LANG === "en" ? s : translate(s, LANG); if (LANG !== "en" && t === s && /[A-Za-z]{3}/.test(s) && !known(s, LANG) && misses.size < 2000) misses.add(s.trim());
+    return fx && !t.includes("Firefox") ? t.replace(/\bChrome\b/g, "Firefox") : t; };
   const text = (n: Node) => {
     const v = n.nodeValue; if (!v?.trim() || done.get(n) === v) return;
     if (n.parentElement?.closest(SKIP)) return;

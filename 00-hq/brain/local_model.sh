@@ -95,7 +95,7 @@ UNIT
     ;;
   ci)
     D="${RUNNER_TEMP:-/tmp}/llama"; fetch_llama "$D"
-    (cd "$D" && LD_LIBRARY_PATH="$D" nohup ./llama-server -hf "$MODEL" --host 127.0.0.1 --port $PORT -c 8192 -t "$(nproc)" \
+    (cd "$D" && LD_LIBRARY_PATH="$D" nohup ./llama-server -hf "$MODEL" --host 127.0.0.1 --port $PORT -c 8192 -t "${KL_LOCAL_THREADS:-$(nproc)}" \
       --api-key local > "$D/server.log" 2>&1 &)
     wait_ready || { tail -20 "$D/server.log"; exit 1; }
     ;;

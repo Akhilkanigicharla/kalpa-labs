@@ -46,6 +46,11 @@ jobs:
         run: |
           [ -n "$RAZORPAY_KEY_ID" ] || { echo "no Razorpay key in GitHub secrets; checkouts skipped"; exit 0; }
           node 00-hq/tools/checkout_dropoff.mjs --days 1 > "$RUNNER_TEMP/dropoff.json" || rm -f "$RUNNER_TEMP/dropoff.json"
+      - name: Site visits read (pull requests; status codes and counts only, sends and saves nothing)
+        if: github.event_name == 'pull_request'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: python3 00-hq/marketing/scorecard/probe_visits.py
       - name: Dry run (pull requests; reads nothing outside, sends nothing)
         if: github.event_name == 'pull_request'
         run: python3 00-hq/marketing/scorecard/scorecard.py --offline

@@ -129,7 +129,7 @@ def lines_of(geom):
 def main(src, out):
     data = {"source": "Natural Earth (public domain), India POV boundaries", "q": Q,
             "countries": [], "states": [], "places": [], "lakes": [], "rivers": []}
-    countries = json.load(open(f"{src}/ne_10m_admin_0_countries_ind.geojson"))
+    countries = json.load(open(f"{src}/ne_10m_admin_0_countries_ind.geojson", encoding="utf-8"))
     for f in countries["features"]:
         p = f["properties"]
         fine = (p.get("ADM0_A3_IN") or p.get("ADM0_A3")) in FINE
@@ -142,7 +142,7 @@ def main(src, out):
             "label": p.get("NAME") or p.get("NAME_EN"),
             "alt": sorted(n for n in names if n), "lx": p.get("LABEL_X"), "ly": p.get("LABEL_Y"),
             "bbox": bbox(rings), "lbox": bbox(rings[:1]), "rings": rings})
-    states = json.load(open(f"{src}/ne_10m_admin_1_states_provinces.geojson"))
+    states = json.load(open(f"{src}/ne_10m_admin_1_states_provinces.geojson", encoding="utf-8"))
     for f in states["features"]:
         p = f["properties"]
         if p.get("adm0_a3") != "IND":
@@ -156,7 +156,7 @@ def main(src, out):
                                    "lx": lx, "ly": ly,
                                    "bbox": bbox(rings), "lbox": bbox(rings[:1]), "rings": rings})
     # 10m places (7,300+, 214 in India) so customers' towns resolve; other names (Nashik, Poona, Benares...) as "a".
-    places = json.load(open(f"{src}/ne_10m_populated_places_simple.geojson"))
+    places = json.load(open(f"{src}/ne_10m_populated_places_simple.geojson", encoding="utf-8"))
     for f in places["features"]:
         p = f["properties"]
         alt = sorted({a.strip() for a in str(p.get("namealt") or "").split("|") if a.strip() and a.strip() != p["name"]})
@@ -165,18 +165,18 @@ def main(src, out):
         if alt:
             row["a"] = alt
         data["places"].append(row)
-    lakes = json.load(open(f"{src}/ne_50m_lakes.geojson"))
+    lakes = json.load(open(f"{src}/ne_50m_lakes.geojson", encoding="utf-8"))
     for f in lakes["features"]:
         rings = simplify_rings(f["geometry"], 0.03, 0.3)
         if rings and area([(r[i] / Q, r[i + 1] / Q) for r in rings[:1] for i in range(0, len(r), 2)]) > 0.3:
             data["lakes"].append({"name": f["properties"].get("name"), "rings": rings})
-    rivers = json.load(open(f"{src}/ne_50m_rivers_lake_centerlines.geojson"))
+    rivers = json.load(open(f"{src}/ne_50m_rivers_lake_centerlines.geojson", encoding="utf-8"))
     for f in rivers["features"]:
         for line in lines_of(f["geometry"]):
             s = rdp([(c[0], c[1]) for c in line], 0.03)
             if len(s) >= 2:
                 data["rivers"].append({"name": f["properties"].get("name"), "line": pack(s)})
-    with open(out, "w") as fh:
+    with open(out, "w", encoding="utf-8") as fh:
         json.dump(data, fh, separators=(",", ":"))
     print(len(data["countries"]), "countries,", len(data["states"]), "Indian states,", len(data["places"]),
           "places,", len(data["lakes"]), "lakes,", len(data["rivers"]), "river lines")

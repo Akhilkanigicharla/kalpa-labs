@@ -1,0 +1,20 @@
+name: Facts vs live page
+# A622: daily guard so the marketing facts can't go stale while the live page sells. Compares the live Map Story /
+# Chart Story prices to the facts files the agents read; fails (and so flags) on a mismatch. No secrets, read-only.
+on:
+  schedule:
+    - cron: "35 3 * * *"   # 09:05 IST daily
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: { group: "facts-live-check", cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Compare the live page prices with the facts files
+        run: python3 00-hq/marketing/facts_live_check.py

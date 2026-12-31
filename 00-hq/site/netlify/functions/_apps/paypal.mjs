@@ -43,13 +43,17 @@ async function token(k, { fetchImpl = fetch, now = Date.now() } = {}) {
   } catch { return null; }
 }
 
-async function call(k, path, { method = "GET", body, requestId, fetchImpl = fetch } = {}) {
+async function call(k, path, { method = "GET", body, requestId, fetchImpl = fetch, again = true } = {}) {
   const t = await token(k, { fetchImpl });
   if (!t) return { ok: false, status: 0, j: {}, auth: false };
   try {
     const headers = { authorization: `Bearer ${t}`, "content-type": "application/json", prefer: "return=representation" };
     if (requestId) headers["paypal-request-id"] = requestId;
     const r = await fetchImpl(`${k.base}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(8000) });
+    if (r.status === 401 && again) { // PayPal ended our login early (it can, before its own end time): log in once more, not for hours of failed sales
+      tokenCache = null;
+      return call(k, path, { method, body, requestId, fetchImpl, again: false });
+    }
     const j = await r.json().catch(() => ({}));
     return { ok: r.ok, status: r.status, j };
   } catch { return { ok: false, status: 0, j: {} }; }
@@ -73,6 +77,9 @@ export async function createPaypalOrder(k, item, id, { origin, fetchImpl = fetch
   return href ? { ok: true, order_id: r.j.id, approve: href } : { ok: false, status: 502 };
 }
 
+// No capture on an order PayPal did not complete: a refused card or a closed PayPal page. Say so, or the buyer waits for ever.
+export const NOT_TAKEN = "PayPal did not take the payment, so nothing was charged. Please press the pay button to try again, with another card if this one was refused.";
+
 // The one capture of an order, after the buyer approved on PayPal. Safe to repeat: PayPal-Request-Id is the order ID,
 // and an order that was already captured is read back instead.
 export async function capturePaypalOrder(k, orderId, { fetchImpl = fetch } = {}) {
@@ -91,10 +98,11 @@ export async function getCapture(k, captureId, { fetchImpl = fetch } = {}) {
   return r.ok ? { ok: true, capture: r.j } : { ok: false, status: r.status };
 }
 
-// A capture counts only when PayPal says COMPLETED for the catalog's exact amount and currency.
+// A capture counts only when PayPal says COMPLETED for the catalog's exact amount and currency. "was" in catalog.json lists an
+// offer's earlier prices (add the old one with every price change), so people who paid it can still restore.
 export function captureMatches(c, item) {
   return !!(c && c.status === "COMPLETED" && CAPTURE.test(String(c.id || "")) && c.amount
-    && c.amount.currency_code === item.currency && c.amount.value === value(item.amount));
+    && c.amount.currency_code === item.currency && [item.amount, ...(item.was || [])].some((a) => c.amount.value === value(a)));
 }
 
 export const ENDED = new Set(["REFUNDED", "PARTIALLY_REFUNDED", "REVERSED"]);

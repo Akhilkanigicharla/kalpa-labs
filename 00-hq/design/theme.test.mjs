@@ -35,4 +35,15 @@ const files = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' })
 const left = files.filter((f) => OLD.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
 assert.deepEqual(left, [], 'old Kalamkari colours still in:\n' + left.join('\n'));
 console.log(`  ✓ no old Kalamkari colour left in ${files.length} source files`);
+// A620+: a served page must not ship the dark (black) theme as its default — the gate that a passing design check
+// still let a black home page through did not check this. Code-level: the rendered-colour check stays with slopcheck.
+const served = execFileSync('git', ['ls-files', '00-hq/site'], { cwd: ROOT, encoding: 'utf8' }).split('\n')
+  .filter((f) => f.endsWith('.html') && !f.includes('/netlify/'));
+const darkDefault = served.filter((f) => /<html[^>]*\bdata-theme=["']dark["']/i.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+assert.deepEqual(darkDefault, [], 'these pages ship the dark theme as default (Akhil: white only, no black):\n' + darkDefault.join('\n'));
+// and a content page must link the white Kalpa skin, so it is not left on some other default
+const skinned = served.filter((f) => /kalpa-v2\.css|kui\/kalpa-ui\.css/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+assert.ok(skinned.length >= 3, `only ${skinned.length} served pages link the white Kalpa skin`);
+console.log(`  \u2713 none of ${served.length} served pages ship the dark theme; ${skinned.length} link the white skin`);
+
 console.log('theme tests passed');

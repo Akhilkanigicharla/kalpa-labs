@@ -1,0 +1,80 @@
+# A593 (Akhil, 25 Dec 2026: "add everything in this final brain", "Install all"): trains and tests the final gold brain on public
+# OANDA prices and official macro data, then commits the model file and the result table to this branch.
+# Plan: 07-trading/research/final-brain-2026-12-25.md. Research only: no server, no orders, nothing is installed by it.
+name: Gold final brain A593
+on:
+  workflow_dispatch:
+  push:
+    branches: [gold-quant-brain]
+    paths: ["07-trading/research/fb_run.py"]
+permissions:
+  contents: write
+  actions: read
+concurrency: { group: gold-final-brain-a593, cancel-in-progress: true }
+defaults: { run: { working-directory: 07-trading } }
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Trade list of the finished A585 run
+        uses: actions/download-artifact@v4
+        with: { name: gq-prep, path: /tmp/fb, run-id: "51745759453", github-token: "${{ github.token }}" }
+      - name: OANDA gold 1-minute with tick volume, hourly EURUSD, USDJPY and silver (public datasets)
+        run: |
+          sed 's/range(2015, 2027)/range(2009, 2027)/' research/oanda_download.py > /tmp/dl.py
+          for i in 1 2 3 4; do if python3 /tmp/dl.py; then break; fi; sleep $((i * 60)); done
+          test -s /tmp/oanda_m1_vol.parquet
+          python3 - <<'PY'
+          import calendar, concurrent.futures as cf, pathlib, time, urllib.request
+          pathlib.Path("/tmp/fx").mkdir(exist_ok=True); jobs = []
+          for n in ("EURUSD_EURUSD", "USDJPY_USDJPY", "XAGUSD_Silver"):
+              for y in range(2009, 2027):
+                  for m in range(1, 13):
+                      jobs.append((n, f"OANDA_{n}_60_{y}-{m:02d}-01_to_{y}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}.parquet"))
+          def get(j):
+              for i in range(4):
+                  try:
+                      d = urllib.request.urlopen(f"https://huggingface.co/datasets/bunqi/OANDA_{j[0]}/resolve/main/60/{j[1]}", timeout=60).read()
+                      pathlib.Path("/tmp/fx", j[1]).write_bytes(d); return 1
+                  except Exception as x:
+                      if "404" in str(x): return 0
+                      time.sleep(5 * (i + 1))
+              return 0
+          with cf.ThreadPoolExecutor(6) as p:
+              print("FX files", sum(p.map(get, jobs)), "of", len(jobs))
+          PY
+      - name: FRED yields, dollar index and VIX
+        run: |
+          python3 - <<'PY'
+          import io, time, urllib.request, pandas as pd
+          def get(u):
+              for i in range(5):
+                  try:
+                      return urllib.request.urlopen(u, timeout=90).read()
+                  except Exception as x:
+                      print(x); time.sleep(30 * (i + 1))
+              raise SystemExit("FRED did not answer")
+          out = None
+          for sid, col in (("DTWEXBGS", "dxy"), ("DFII10", "ry"), ("DGS10", "us10"), ("VIXCLS", "vix")):
+              d = pd.read_csv(io.BytesIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")))
+              d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); out = d if out is None else out.merge(d, on="date", how="outer")
+          out.sort_values("date").to_csv("/tmp/macro.csv", index=False)
+          PY
+      - run: python3 -u research/fb_run.py inputs /tmp/fb /tmp/oanda_m1_vol.parquet /tmp/fx /tmp/macro.csv
+      - run: python3 -u research/fb_run.py test /tmp/fb
+      - run: python3 -u research/fb_run.py export /tmp/fb
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fb-a593, path: "/tmp/fb/fb_*", retention-days: 30, overwrite: true }
+      - name: Commit the model file and the result
+        run: |
+          cp /tmp/fb/fb_result.json reports/final-brain-a593.json
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reports/final-brain-a593.json ea/phase5/EA_XAUUSD/Execution/CFinalBrainModel.mqh research/validation/fb-parity-rows.npz
+          git commit -m "b7: A593 final brain model and result (workflow run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4 5; do if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi; sleep $((i * 7)); done; exit 1

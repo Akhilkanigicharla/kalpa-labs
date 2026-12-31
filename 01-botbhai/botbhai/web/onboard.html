@@ -12,7 +12,7 @@
 /* Salon onboarding (A133): owner fills the form; after the login invite the same page shows the 10 test chats and Go live.
    Kalpa design tokens (Kalpavruksha): copied from 00-hq/design/tokens.css; keep in sync. BotBhai page, so the world colour is --l1. */
 :root{
-  --bg:#F2EEE3; --panel:#FCFAF4; --fg:#1E2A1F; --muted:#5A6152; --rule:#DCD5C3; --soft:#E9E3D3;
+  --bg:#FAFAF8; --panel:#FFFFFF; --fg:#1E2A1F; --muted:#5A6152; --rule:#E5E5E1; --soft:#F1F1EE;
   --accent:#2F6A3A; --accent-fg:#FFFFFF; --madder:#8A4A28; --gold:#C38E12; --flame:#B35E26;
   --ok:#2C7A43; --warn:#A06400; --bad:#B13A2D;
   --hero:#1D3A25; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;
@@ -174,6 +174,7 @@ legend{font:600 11px var(--f-mono);color:var(--muted);padding:0;margin-bottom:4p
       <div class="field"><label for="open" data-t="open">Opens at</label><input id="open" name="open" type="time" value="10:00" required><p class="ferr" id="e-open"></p></div>
       <div class="field"><label for="close" data-t="close">Closes at</label><input id="close" name="close" type="time" value="21:00" required><p class="ferr" id="e-close"></p></div>
     </div>
+    <div class="field"><label for="chairs" data-t="chairs">How many customers can you serve at the same time?</label><input id="chairs" name="chairs" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" required><p class="ferr" id="e-chairs"></p></div>
     <p class="step" data-t="step2">Step 2 of 3: days and services</p>
     <fieldset><legend data-t="weekly_off">Weekly holiday (tap the days you are closed)</legend><div class="presets" id="days"></div><p class="ferr" id="e-weekly_off"></p></fieldset>
     <fieldset>

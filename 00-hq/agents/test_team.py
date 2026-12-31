@@ -150,7 +150,8 @@ t("advisory board shows each verdict", "RECOMMEND keep ₹199" in open(p).read()
 cl = open(os.path.join(ROOT, W.CHECKLIST), encoding="utf-8").read()
 t("checklist has all 30 checks", all(f"| L{i} |" in cl for i in range(1, 31)))
 for f in ("legal-reviewer", "legal-pages-keeper", "claims-checker", "sebi-data-guard", "decision-brief", "pricing-analyst",
-          "competitor-analyst", "unit-economics", "growth-analyst"):
+          "competitor-analyst", "unit-economics", "growth-analyst",
+          "first-visitor", "statistician", "store-listing", "tool-evaluator", "chart-checker", "ai-cost-advisor"):
     body = runner.playbook(f, ROOT)
     t(f"SOP {f} loads and fits the 2,500-character playbook window", 300 < len(body) < 2500 and "Fails if" in body)
 recipes = json.load(open(os.path.join(ROOT, "00-hq/agents/recurring.json"), encoding="utf-8"))["recipes"]

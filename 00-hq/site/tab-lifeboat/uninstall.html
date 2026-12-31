@@ -17,10 +17,12 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="vendor/kui/kalpa-ui.css">
 <script src="vendor/tap.js" defer></script>
+<script src="count.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="temple"></div>
-<main class="wrap">
+<main id="main" class="wrap">
   <h1 data-t="h1">Sorry to see you go</h1>
   <p data-t="lead">Tab Lifeboat has been removed. One tap below tells us what to fix. It's anonymous unless you leave an email.</p>
   <p class="muted"><b data-t="savedB">Your saved tabs:</b> <span data-t="saved">removing the extension deletes the sessions stored in this browser. If you downloaded a backup file, keep it: reinstalling and choosing “Restore from a backup file” brings everything back.</span></p>
@@ -49,6 +51,7 @@
     <p><span data-t="read">We read every answer. Changed your mind?</span> <a href="https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc" data-t="reinstall">Reinstall Tab Lifeboat</a>.</p>
   </section>
   <p class="muted"><span data-t="sent">Sent to Kalpa Labs' feedback inbox (PostHog, EU) only when you press Send.</span> <a id="policy" href="privacy.html#feedback" data-t="policy">Privacy policy</a>.</p>
+  <p class="muted legal"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a> · © 2026 Kalpa Labs</p>
 </main>
 <script src="uninstall-i18n.js"></script>
 <script src="uninstall.js"></script>

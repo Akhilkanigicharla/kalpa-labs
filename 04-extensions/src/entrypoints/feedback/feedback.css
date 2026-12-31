@@ -2,7 +2,7 @@
 .narrow { max-width: 600px; }
 .fb { display: grid; gap: 4px; }
 .fb fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
-.fb legend { font: 560 17px/1.3 var(--f-display); margin-bottom: 8px; padding: 0; }
+.fb legend { font: 560 18px/1.3 var(--f-display); margin-bottom: 8px; padding: 0; }
 .stars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .stars label, .chips label { position: relative; cursor: pointer; }
 .stars input, .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
@@ -24,3 +24,5 @@
 .privacy { text-align: center; }
 .privacy a { color: var(--accent-ink); }
 .stars input:focus-visible + span, .chips input:focus-visible + .c { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.fb p.hint.count { line-height: 1.5; }

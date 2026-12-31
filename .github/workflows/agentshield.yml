@@ -8,6 +8,9 @@ on:
     paths: ["**/CLAUDE.md", ".claude/**", ".mcp.json", ".github/workflows/agentshield.yml"]
 permissions:
   contents: read
+concurrency:  # a newer push stops this branch's older check (25 Dec 2026); a run someone started is never stopped
+  group: agentshield-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
 jobs:
   scan:
     runs-on: ubuntu-latest

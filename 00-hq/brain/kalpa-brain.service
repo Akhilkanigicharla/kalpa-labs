@@ -17,10 +17,18 @@ Environment=BRAIN_STATE_DIR=/var/lib/kalpa-brain PYTHONUNBUFFERED=1
 LoadCredential=gh_token:/etc/kalpa/gh_token
 Restart=always
 RestartSec=30
-# small box (1 GB shared with n8n): hard cap the brain
-MemoryMax=150M
-CPUQuota=50%
-Nice=5
+# 24 Dec 2026, Akhil: "configure in such a way that 50% resources can be used by our brain". The box is an Always Free
+# VM.Standard.E2.1.Micro: 2 vCPUs shown, 1 GB RAM, "1/8th of an OCPU with the ability to use additional CPU resources"
+# (docs.oracle.com Always Free page). Measured 24 Dec 13:47 UTC: 98% CPU idle, 446 MB free, n8n 173 MB, brain 25 MB but a
+# 149 MB peak against its old 150 MB cap (it was swapping). Half the box: 1 of 2 vCPUs and up to ~350 MB (37% of RAM, about
+# half of what n8n and the OS leave). MemoryLow keeps the brain's working set when the coder or n8n press on memory;
+# CPUWeight 200 wins CPU over n8n and the coder (both default 100 or lower) when they compete.
+MemoryLow=64M
+MemoryHigh=280M
+MemoryMax=350M
+CPUQuota=100%
+CPUWeight=200
+Nice=0
 # hardening: no new privileges, read-only system, only its state folder is writable
 NoNewPrivileges=yes
 ProtectSystem=strict

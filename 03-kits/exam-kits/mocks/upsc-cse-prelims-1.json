@@ -1,0 +1,277 @@
+{
+ "v": 1,
+ "exam": "upsc-cse",
+ "id": "prelims-1",
+ "paper": 1,
+ "minutes": 20,
+ "checked": "2026-12-26",
+ "title": {
+  "en": "Practice set 1: UPSC CSE Prelims GS Foundation"
+ },
+ "note": {
+  "en": "10-question syllabus-aligned starter set by Kalpa Labs (not an official UPSC paper)."
+ },
+ "sections": [
+  {
+   "en": "Polity, Supreme Court judgments, bills & constitutional bodies in news"
+  },
+  {
+   "en": "Economy, RBI policy, budget, schemes & international reports"
+  },
+  {
+   "en": "Indus Valley, Vedic period, Buddhism, Jainism, Mauryas & Guptas"
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "s": 0,
+   "q": {
+    "en": "Which Article of the Constitution of India empowers the Supreme Court to issue writs for the enforcement of Fundamental Rights?"
+   },
+   "o": [
+    {
+     "en": "Article 32"
+    },
+    {
+     "en": "Article 226"
+    },
+    {
+     "en": "Article 136"
+    },
+    {
+     "en": "Article 143"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Article 32 guarantees the right to constitutional remedies and empowers the Supreme Court to issue writs; Article 226 is for High Courts."
+   }
+  },
+  {
+   "n": 2,
+   "s": 0,
+   "q": {
+    "en": "The Finance Commission of India is constituted by the President every five years under which Article?"
+   },
+   "o": [
+    {
+     "en": "Article 263"
+    },
+    {
+     "en": "Article 280"
+    },
+    {
+     "en": "Article 315"
+    },
+    {
+     "en": "Article 324"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Article 280 provides for the Finance Commission as a quasi-judicial body constituted by the President."
+   }
+  },
+  {
+   "n": 3,
+   "s": 0,
+   "q": {
+    "en": "Which constitutional amendment lowered the voting age in India from 21 years to 18 years?"
+   },
+   "o": [
+    {
+     "en": "42nd Amendment"
+    },
+    {
+     "en": "44th Amendment"
+    },
+    {
+     "en": "61st Amendment"
+    },
+    {
+     "en": "73rd Amendment"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "The 61st Constitutional Amendment Act, 1988 amended Article 326 to lower the voting age from 21 to 18."
+   }
+  },
+  {
+   "n": 4,
+   "s": 1,
+   "q": {
+    "en": "In India, the Repo Rate is the rate at which:"
+   },
+   "o": [
+    {
+     "en": "Commercial banks lend to priority sectors"
+    },
+    {
+     "en": "The RBI lends short-term funds to commercial banks against government securities"
+    },
+    {
+     "en": "The RBI absorbs excess liquidity from banks without collateral"
+    },
+    {
+     "en": "The Central Government borrows via Treasury Bills"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Repo (Repurchase Option) rate is the policy rate at which the Reserve Bank of India provides short-term liquidity to banks against eligible collateral."
+   }
+  },
+  {
+   "n": 5,
+   "s": 1,
+   "q": {
+    "en": "Which of the following is included in Revenue Expenditure of the Union Budget?"
+   },
+   "o": [
+    {
+     "en": "Loans granted to State Governments"
+    },
+    {
+     "en": "Construction of national highways"
+    },
+    {
+     "en": "Interest payments on public debt and subsidies"
+    },
+    {
+     "en": "Purchase of defence aircraft"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Interest payments, subsidies, salaries, and grants that do not create physical or financial assets fall under Revenue Expenditure."
+   }
+  },
+  {
+   "n": 6,
+   "s": 1,
+   "q": {
+    "en": "The Fiscal Responsibility and Budget Management (FRBM) Act was enacted in which year?"
+   },
+   "o": [
+    {
+     "en": "1991"
+    },
+    {
+     "en": "2003"
+    },
+    {
+     "en": "2008"
+    },
+    {
+     "en": "2016"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The FRBM Act was enacted in August 2003 to institutionalise financial discipline and reduce fiscal deficit."
+   }
+  },
+  {
+   "n": 7,
+   "s": 2,
+   "q": {
+    "en": "The Great Bath has been excavated at which Indus Valley Civilization site?"
+   },
+   "o": [
+    {
+     "en": "Harappa"
+    },
+    {
+     "en": "Mohenjo-daro"
+    },
+    {
+     "en": "Lothal"
+    },
+    {
+     "en": "Kalibangan"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The Great Bath is one of the best-known structures excavated at Mohenjo-daro (Sindh)."
+   }
+  },
+  {
+   "n": 8,
+   "s": 2,
+   "q": {
+    "en": "Who presided over the Fourth Buddhist Council held in Kashmir during the reign of Kanishka?"
+   },
+   "o": [
+    {
+     "en": "Mahakassapa"
+    },
+    {
+     "en": "Moggaliputta Tissa"
+    },
+    {
+     "en": "Vasumitra"
+    },
+    {
+     "en": "Sabakami"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Vasumitra presided over the Fourth Buddhist Council in Kashmir, with Ashvaghosha as vice-president."
+   }
+  },
+  {
+   "n": 9,
+   "s": 2,
+   "q": {
+    "en": "Which Ashokan Rock Edict mentions the Kalinga War and Ashoka's remorse?"
+   },
+   "o": [
+    {
+     "en": "Rock Edict II"
+    },
+    {
+     "en": "Rock Edict VII"
+    },
+    {
+     "en": "Rock Edict XIII"
+    },
+    {
+     "en": "Pillar Edict VII"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Major Rock Edict XIII gives a detailed account of the Kalinga War and Ashoka's shift toward Dhamma Vijaya."
+   }
+  },
+  {
+   "n": 10,
+   "s": 2,
+   "q": {
+    "en": "The 'Navaratnas' (Nine Gems) of Sanskrit literature and science adorned the court of which Gupta ruler?"
+   },
+   "o": [
+    {
+     "en": "Samudragupta"
+    },
+    {
+     "en": "Chandragupta II"
+    },
+    {
+     "en": "Kumaragupta I"
+    },
+    {
+     "en": "Skandagupta"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Chandragupta II (Vikramaditya) is traditionally associated with the Navaratnas, including Kalidasa and Varahamihira."
+   }
+  }
+ ]
+}

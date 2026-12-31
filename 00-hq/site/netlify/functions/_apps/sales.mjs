@@ -29,6 +29,9 @@ const quick = (p, ms) => Promise.race([p, new Promise((r) => { const t = setTime
 
 export const money = (amount, currency) => currency === "INR" ? `₹${amount / 100}` : currency === "USD" ? `$${(amount / 100).toFixed(2)}` : `${amount / 100} ${currency}`;
 
+// The amount is checked against the order our own server made, not against today's price: a price change must not lock out earlier buyers.
+export const paidInFull = (p, o, item) => Number.isInteger(o.amount) && o.amount > 0 && p.amount === o.amount && p.currency === item.currency && (!o.currency || o.currency === p.currency);
+
 // Write a sale down (idempotent: the same payment seen by verify, restore and the webhook is one record), then tell Akhil
 // once. A refunded or disputed record is never turned back into "paid" by a late or repeated event.
 export async function recordSale({ pid, item, provider, amount, currency, mode }, { store = null, env = process.env, fetchImpl = fetch, now = Date.now(), alertMs = 4000 } = {}) {

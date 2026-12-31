@@ -24,8 +24,18 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 | Closing agent drafts | after every agents run | `closer.py` in the `agents.yml` editor job: code checks (missing file, stale repeat, invented claims, legal answer) plus a free judge from another model family; public copy still waits for legal and Akhil's Post/Skip | No | closer usage file, REVIEW-QUEUE.md |
 | Marketing | daily posts drafted, cards sent | `promo-autopilot.yml` | No (public posts still wait for his tap) | worlds-health |
 | Live robot rooms | CEO Room data | `live-rooms.yml` → Cloudflare D1 | No | worlds-health |
-| Night-shift coder | one queued fix → draft PR, twice a day | Claude Code **program** on Oracle 2, driven by free OpenRouter models, not Anthropic | No Claude usage | its own Telegram line |
+| **Free builder** (24 Dec 2026) | takes the most important task from `00-hq/autoship/build-tasks.json`, builds it, runs its tests, passes Kalpa quality and a second model's review, merges; writes new small tasks from the ROADMAP when fewer than 3 wait | `autoship.yml`, ten times a day from the Oracle timer; hosted free models, then gpt-oss-20b on the runner itself when every quota is used up | No, and no tap (going live still follows Akhil's live rules) | worlds-health, `night-report.yml` 08:15 IST |
+| **Open work list + stop note** (24 Dec 2026) | keeps every Claude job's next step on the branch `open-work`; when Claude stops, starts the free builder and tells Akhil what goes on | `heartbeat.yml` → `00-hq/tools/carry_on.py`, about twice an hour | No | heartbeat |
+| Night-shift coder (spare) | one queued fix → draft PR, twice a day | Claude Code **program** on Oracle 2, driven by free OpenRouter models, not Anthropic | No Claude usage | its own Telegram line |
 | On-time clock | starts agents, heartbeat, daily brief, worlds-health, live rooms, gold check | `kalpa-timer` on Oracle 2 | No | worlds-health "Backbone" |
+
+## What did not run without Claude, and what changed (24 Dec 2026)
+
+On 23-24 Dec Claude was out from 9 PM to 2:30 PM IST. The free jobs kept running (200 runs), but no build task was finished: building,
+fixing and merging only happened in Claude sessions, the midnight site deploy was a Claude routine, autoship had never merged a
+change, and the spare coder had one task it could not do. Green runs are not finished tasks. Since then the free builder above does
+the building, the teams leave part of the free quota for it (`00-hq/agents/quota_share.py`), and the morning report counts only finished
+work. Still only in Claude sessions: large rebuilds of a whole product. The builder does small steps (at most 4 files, 450 lines).
 
 ## Claude scheduled tasks (these DO use Claude usage)
 

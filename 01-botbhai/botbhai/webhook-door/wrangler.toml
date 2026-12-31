@@ -8,3 +8,15 @@ compatibility_date = "2026-11-01"
 DOOR_OPEN = "false"
 FORWARD_URL = ""
 RATE_PER_MIN = "120"
+
+# Optional fast-ack queue (Cloudflare Queues, Workers Free plan: 10,000 operations/day, 24 h retention).
+# Needs two queues created in Akhil's Cloudflare account first (an account action, so it stays commented out):
+#   npx wrangler queues create botbhai-events  &&  npx wrangler queues create botbhai-events-dlq
+# [[queues.producers]]
+# binding = "QUEUE"
+# queue = "botbhai-events"
+# [[queues.consumers]]
+# queue = "botbhai-events"
+# max_batch_size = 10
+# max_retries = 10
+# dead_letter_queue = "botbhai-events-dlq"

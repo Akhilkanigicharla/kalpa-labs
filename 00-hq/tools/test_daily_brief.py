@@ -22,6 +22,12 @@ class Classify(unittest.TestCase):
         self.assertIsNone(D.classify("Website", 200, "<title>Kalpa Labs</title>", want="Kalpa"))
 
 
+class LiveAddresses(unittest.TestCase):
+    def test_nothing_points_at_the_dead_n8n_cloud(self):  # 25 Dec 2026: a false "trial has ended" alert every night
+        self.assertNotIn("n8n.cloud", D.CHAT)
+        self.assertTrue(D.CHAT.endswith("/api/chat"))
+
+
 class Recipient(unittest.TestCase):
     def test_only_private_chats(self):
         self.assertTrue(D.private_chat("1905524851"))

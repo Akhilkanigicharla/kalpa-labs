@@ -104,6 +104,10 @@
     bars.setAttribute("aria-label", "Bookings per day for the last 14 days: " + days.map(function (x) { return nice(x[0]) + " " + x[1]; }).join(", "));
     var src = {}; (S.data.leads || []).forEach(function (l) { src[l.source || "whatsapp"] = (src[l.source || "whatsapp"] || 0) + 1; });
     $("sources").textContent = "Where leads came from: " + Object.keys(src).map(function (k) { return (SRC[k] || k) + " " + src[k]; }).join(" · ");
+    var r = S.data.reminders, rm = $("reminders"); rm.hidden = !(r && r.sent); // salon hardening: what the two reminders did (last 14 days)
+    if (r && r.sent) rm.textContent = T("Reminders, last 14 days: ", "రిమైండర్లు, గత 14 రోజులు: ") + [[r.sent, T("sent", "పంపినవి")], [r.read, T("read", "చదివినవి")], [r.confirmed, T("confirmed", "ఖాయం")],
+      [r.rescheduled, T("moved", "మార్చినవి")], [r.cancelled, T("cancelled (slot freed)", "రద్దు (సమయం ఖాళీ)")], [r.no_reply, T("no reply", "జవాబు లేదు")], [r.failed, T("failed", "విఫలం")]]
+      .filter(function (x, i) { return i < 6 || x[0]; }).map(function (x) { return x[0] + " " + x[1]; }).join(" · ");
   }
   function show(tab) {
     if (tab === "report") gstLoad();
@@ -236,7 +240,8 @@
     for (var dd = 1; dd <= 30; dd++) for (var j = 0; j < (dd * 7) % 5 + 2; j++) b.push({ contact: "9198481" + String(20000 + dd * 10 + j), name: names[(dd + j) % names.length], service: svc[(dd + j) % svc.length], date_iso: addDays(t, -dd), slot: slots[j % slots.length], status: (dd + j) % 9 === 0 ? "no_show" : (dd + j) % 11 === 0 ? "cancelled" : "completed", confirmed_at: null });
     b.push({ contact: "919848012345", name: "Sita", service: "Hair spa", date_iso: addDays(t, 1), slot: "11:00 AM", status: "confirmed", confirmed_at: null });
     var leads = names.map(function (n, i) { return { contact: i === 9 ? "web:visitor" + i : "9198480" + String(30000 + i * 41), name: n, score: ["hot", "warm", "cold"][i % 3], status: ["booked", "callback", "new"][i % 3], details: { service: svc[i % svc.length], date: i % 3 === 0 ? nice(t) : "", slot: i % 3 === 0 ? slots[i % slots.length] : "" }, source: ["whatsapp", "web", "meta_ads", "voice"][i % 4], updated_at: new Date(Date.now() - i * 5400e3).toISOString() }; });
-    return { client: { name: "Glow Studio", niche: "salon" }, today: t, leads: leads, messages: [], bookings: b, waiting: 2 };
+    return { client: { name: "Glow Studio", niche: "salon" }, today: t, leads: leads, messages: [], bookings: b, waiting: 2,
+      reminders: { sent: 46, delivered: 45, read: 41, failed: 1, confirmed: 29, rescheduled: 3, cancelled: 2, no_reply: 6 } };
   }
 
   OA.onLang(function () { if (S.data) render(); });

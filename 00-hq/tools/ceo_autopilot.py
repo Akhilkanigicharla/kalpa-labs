@@ -98,8 +98,8 @@ def page_state(stream, get=http_get):
         return f"unknown ({type(e).__name__})"
     if code != 200:
         return f"unknown (HTTP {code})"
-    marker = stream.get("closed_marker") or ""
-    return "closed" if marker and marker in body else "open"
+    marker = stream.get("closed_marker") or ""  # the pay page's own notice (id="off") also covers "This is not on sale yet."
+    return "closed" if (marker and marker in body) or 'id="off"' in body else "open"
 
 
 def queue_stats(root):

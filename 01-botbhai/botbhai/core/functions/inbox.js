@@ -103,7 +103,8 @@ exports.handler = async (event) => {
       console.error("inbox send", e.message.slice(0, 120)); await L.opsAlert("inbox", e); return L.json(502, { error: "send_failed", message: "WhatsApp didn't accept the message. Try again in a minute." }, false);
     }
     hold(); // a person is talking now: keep the bot out of the way
-    await L.db("messages", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, contact, direction: "out", author: "staff", body: text } });
+    // It has gone out. If only our own copy fails to save, don't say "not sent", or staff send it to the customer twice.
+    await L.db("messages", { method: "POST", prefer: "return=minimal", body: { client_id: client.id, contact, direction: "out", author: "staff", body: text } }).catch((e) => L.opsAlert("inbox copy", e));
   } else if (action === "take_over") hold();
   else if (action === "resume" || action === "resolve") delete state.humanUntil;
   else if (action === "assign") {
@@ -115,7 +116,7 @@ exports.handler = async (event) => {
     Object.assign(patch, { state }, L.inboxStatus(state, now));
     if (action === "resolve") patch.status = "resolved";
   }
-  await L.db(`sessions?client_id=eq.${client.id}&contact=eq.${L.enc(contact)}`, { method: "PATCH", prefer: "return=minimal", body: patch });
+  await L.db(`sessions?client_id=eq.${client.id}&contact=eq.${L.enc(contact)}`, { method: "PATCH", prefer: "return=minimal", body: patch }).catch(async (e) => { if (action !== "reply") throw e; await L.opsAlert("inbox copy", e); });
   const after = Object.assign({}, row, patch);
   return L.json(200, { ok: true, conversation: view(after, {}, null, now) }, false);
 };

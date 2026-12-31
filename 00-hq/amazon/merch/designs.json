@@ -1,0 +1,18 @@
+[
+ {"id": "space-it-out", "lines": ["TEST YOURSELF.", "SPACE IT OUT.", "REMEMBER IT."], "accent": 1, "color": [255, 196, 77],
+  "title": "Test Yourself Space It Out Remember It Study Tee", "bullets": ["A simple study motto for students preparing for big exams: test yourself, space out your reviews, remember more.", "Plain bold type that reads well across a classroom or library."]},
+ {"id": "revision-habit", "lines": ["REVISION IS", "A HABIT,", "NOT A MOOD"], "accent": 1, "color": [120, 190, 255],
+  "title": "Revision Is a Habit Not a Mood Student Motivation Tee", "bullets": ["For students who show up to revise every day, motivated or not.", "Clean three-line type design for exam season."]},
+ {"id": "one-more-card", "lines": ["ONE MORE", "FLASHCARD"], "accent": 0, "color": [255, 140, 110],
+  "title": "One More Flashcard Funny Study Tee for Students", "bullets": ["For the student who always says just one more card before bed.", "A light-hearted gift for exam season."]},
+ {"id": "hang-up-call-back", "lines": ["HANG UP.", "CALL BACK.", "STAY SAFE."], "accent": 1, "color": [120, 230, 200],
+  "title": "Hang Up Call Back Stay Safe Scam Awareness Tee", "bullets": ["The simplest scam-safety rule: if a call feels urgent, hang up and call back on a number you already know.", "A conversation starter for families and community groups."]},
+ {"id": "chai-and-code", "lines": ["RUNS ON", "CHAI", "AND CODE"], "accent": 1, "color": [255, 196, 77],
+  "title": "Runs on Chai and Code Programmer Tee", "bullets": ["For developers who write their best code with a cup of chai nearby.", "Bold type design for coders, students and tech teams."]},
+ {"id": "exam-survivor", "lines": ["EXAM SEASON", "SURVIVOR"], "accent": 0, "color": [190, 160, 255],
+  "title": "Exam Season Survivor Funny Student Tee", "bullets": ["Celebrate getting through exam season.", "A fun gift for students after the last paper."]},
+ {"id": "safe-word", "lines": ["OUR FAMILY", "HAS A", "SAFE WORD"], "accent": 2, "color": [120, 230, 200],
+  "title": "Our Family Has a Safe Word Scam Awareness Tee", "bullets": ["A reminder of the family safe word habit that helps stop fake emergency calls.", "Plain type design for families who look out for each other."]},
+ {"id": "cover-the-keypad", "lines": ["COVER THE", "KEYPAD"], "accent": 1, "color": [255, 196, 77],
+  "title": "Cover the Keypad PIN Safety Awareness Tee", "bullets": ["A simple safety habit: cover the keypad when you type your PIN.", "Bold two-line type for people who care about everyday security."]}
+]

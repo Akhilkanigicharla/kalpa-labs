@@ -10,7 +10,7 @@ import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
-VERSION = "Version 1.1 · 22 December 2026"
+VERSION = "Version 1.2 · 24 December 2026"
 EMAIL = "aakhiil51458@gmail.com"  # business and legal contact, grievance officer (Akhil, 13 Dec)
 SUPPORT = "hustlerlobo29@gmail.com"  # refunds, delivery and help (Akhil, 13 Dec)
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
@@ -57,7 +57,7 @@ TERMS = f"""
 <tr><td>Chart Story skill</td><td>₹299 or $9, one payment</td><td>An add-on skill for Claude that makes animated chart videos (bar chart races, line charts, columns), downloaded right after payment. It needs a paid Claude plan with code execution turned on.</td></tr>
 <tr><td>Map Story + Chart Story skills</td><td>₹499 or $15, one payment</td><td>Both add-on skills above together, each downloaded right after payment.</td></tr>
 <tr><td>Map Story video made for you</td><td>₹499 or $15 a video</td><td>One map video of 20 to 45 seconds made from the brief you write, on a private order page within 24 hours, with one free change</td></tr>
-<tr><td>Tab Lifeboat Pro</td><td>$4 (₹149) a month or $19 (₹599) a year, renewing until you cancel; or $36 (₹1,299) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>$4 (₹149) for 30 days, $19 (₹599) for 365 days, or $36 (₹1,299) once for life; one payment each time, never renewed by itself (in the EU and UK, €4, €19 or €36)</td><td>Pro features in the Tab Lifeboat browser extension for that time. When it ends, nothing you saved is deleted</td></tr>
 <tr><td>SearchMyAIChats Pro (opens soon)</td><td>₹199 or $4.99 for 30 days; ₹1,499 or $39 for 365 days; one payment each time, never renewed by itself</td><td>Pro features in the SearchMyAIChats browser extension for that time. When it ends, nothing you saved is deleted</td></tr>
 </tbody>
 </table>
@@ -106,12 +106,12 @@ REFUNDS = f"""
 <tr><td>Telugu naming kit</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Bhasha Kids family pack</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Kalpa QR shop stand</td><td>If it arrives damaged, with a code that doesn't scan, or with details different from what you approved, send us a photo within 7 days of delivery. We replace it free or refund in full, whichever you choose. If it arrives later than our stated delivery time, you can ask for a full refund instead.</td></tr>
-<tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: after the first 7 days, you can cancel any time and we refund the full months not yet started, after charging the months already started at the monthly price (for example, Lite paid yearly at ₹9,990 and cancelled in month 4: 4 months at ₹999 are kept and ₹5,994 is refunded).</td></tr>
+<tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: no refund after the first 7 days. You can tell us to stop at any time, and BotBhai keeps working until the end of the year you paid for. If the service doesn't work as agreed, the note below this table still protects you.</td></tr>
 <tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup guide and can't get a first run working. Setup-call version: book the call within 14 days of buying; if we can't hold it in that time, we refund the call part, or the full price if you ask.</td></tr>
 <tr><td>Map Story skill</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
 <tr><td>Chart Story skill, or both skills</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
 <tr><td>Map Story video made for you</td><td>If your video isn't ready within 24 hours of paying, you can ask for a full refund. One change after you see it is free, and we fix our own mistakes at no cost.</td></tr>
-<tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment, including a renewal, if you ask within 14 days of that payment.</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment if you ask within 14 days of that payment. Pro then switches off; your saved tabs stay on your computer.</td></tr>
 <tr><td>SearchMyAIChats Pro</td><td>Full refund if you ask within 14 days of paying. Pro then switches off; your saved chats stay on your computer.</td></tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ REFUNDS = f"""
 <p>Refunds to PayPal or Dodo Payments go back to the account or card you paid with, usually within 5 to 7 working days. EU, EEA and UK buyers also have the 14-day right to cancel set out in our <a href="/terms">terms</a>: a download or unlock you asked us to deliver straight away can't be cancelled once delivery has started, but the refund rules above still apply, and a subscription cancelled in its first 14 days is refunded for the unused part. Your own country's consumer law always applies on top of this policy.</p>
 <p>If something is wrong, please email us before opening a dispute with your bank or PayPal: we usually fix it or refund it faster, and a refund from us reaches you sooner than a dispute does.</p>
 <h2>Cancelling a subscription</h2>
-<p>Tab Lifeboat Pro monthly and yearly plans renew until you cancel. Cancel any time by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
+<p>Tab Lifeboat Pro is one payment for 30 days, 365 days or for life, and never renews by itself, so there is nothing to cancel. Pro stays on until the end of the time you paid for. Questions: <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <h2>Contact</h2>
 {CONTACT}
 """
@@ -221,7 +221,7 @@ def page(slug, title, desc, body):
 <title>{title} · Kalpa Labs, Hyderabad</title>
 <meta name="description" content="{html.escape(desc)}">
 {robots}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark) and (max-width: 0px)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

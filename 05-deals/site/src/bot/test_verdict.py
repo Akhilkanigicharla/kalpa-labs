@@ -109,8 +109,8 @@ class Gate(unittest.TestCase):
 class Ranking(unittest.TestCase):
     def test_rates_from_amazon_page_and_unknown_is_zero(self):
         r = v.load_rates()
-        self.assertEqual(r["checked"], "2026-11-14")
-        self.assertEqual(v.rate_for({"store": "Amazon", "category": "Beauty"}, r), 8)
+        self.assertEqual(r["checked"], "2026-12-26")
+        self.assertEqual(v.rate_for({"store": "Amazon", "category": "Beauty"}, r), 1.8)
         self.assertEqual(v.rate_for({"store": "Amazon", "category": "mobile phones"}, r), 1)
         self.assertEqual(v.rate_for({"store": "Amazon", "category": "weird"}, r), 5)
         self.assertEqual(v.rate_for({"store": "Flipkart", "category": "beauty"}, r), 7.2)  # Cuelinks ceiling, 13 Dec 2026

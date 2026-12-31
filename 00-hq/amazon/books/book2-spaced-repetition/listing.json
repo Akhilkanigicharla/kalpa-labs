@@ -1,0 +1,62 @@
+{
+ "title": "Remember What You Study",
+ "subtitle": "A Spaced Repetition and Active Recall System for Competitive Exams, with Worked Examples, Checklists and Quizzes",
+ "author": "Kalpa Labs",
+ "formats": [
+  "ebook",
+  "paperback"
+ ],
+ "keywords": [
+  "spaced repetition study method",
+  "active recall techniques for exams",
+  "how to remember what you study",
+  "flashcard study system for students",
+  "competitive exam preparation strategy",
+  "study plan for entrance exams",
+  "memory techniques for students"
+ ],
+ "categories": [
+  "Education & Teaching > Studying & Workbooks > Study Skills",
+  "Self-Help > Memory Improvement",
+  "Education & Teaching > Test Preparation"
+ ],
+ "description": "Most students spend their best hours rereading notes and highlighting textbooks, then forget most of it before the exam. Decades of learning research point to a better way: test yourself, and space your reviews out over time.\n\nRemember What You Study turns that research into a simple daily system you can run with paper cards or any free flashcard app, for any large competitive or entrance exam anywhere in the world.\n\nYou will learn:\n\n- What the forgetting curve really measured, and why rereading feels useful but fades\n- Which study techniques the major research reviews rate highest, and which they rate lowest\n- How active recall works, and simple ways to test yourself every day\n- How far apart to space your reviews, based on how long you have until the exam\n- How to write flashcards that actually stick: one idea per card, in your own words\n- Paper box methods, the classic review-interval rule, and how modern open-source schedulers work\n- Mixing topics (interleaving), trying questions before you study, and keeping a mistake log\n- How to turn a whole syllabus into a 90-day plan, and what to do when you fall behind\n- How to use mock tests in the final month\n\nEvery chapter has a worked example, a checklist you can use the same day, a short summary and a five-question quiz with answers. Every research finding carries a source number, and the full source list is at the back.\n\nFor education only. No book can promise a result; the method works only if you do the daily reviews.",
+ "prices": {
+  "USD": 4.99,
+  "GBP": 3.99,
+  "EUR": 4.49,
+  "CAD": 6.49,
+  "AUD": 7.49
+ },
+ "paperback_price": {
+  "USD": 12.99,
+  "GBP": 10.99,
+  "EUR": 12.49
+ },
+ "ai_disclosure": {
+  "text": "Yes: AI-generated text (free open models), fact-checked by a second model and by hand against the listed sources",
+  "images": "Yes: the cover was drawn by code an AI wrote (no image model)",
+  "translations": "No"
+ },
+ "cover": {
+  "label": "A plain-English study system",
+  "top": [
+   14,
+   40,
+   82
+  ],
+  "bottom": [
+   30,
+   86,
+   140
+  ],
+  "accent": [
+   255,
+   196,
+   77
+  ],
+  "motif": "cards",
+  "short_subtitle": "A spaced repetition and active recall system for competitive exams"
+ },
+ "back_cover": "Stop rereading. Start remembering.\n\nThis book turns the strongest findings in learning research into one simple daily routine: test yourself, then space your reviews.\n\nInside: how to write flashcards that stick, how far apart to review, how to turn a full syllabus into a 90-day plan, and how to use mock tests in the final month. Every chapter ends with a worked example, a checklist and a quiz.\n\nEvery research finding is numbered and listed with its source at the back."
+}

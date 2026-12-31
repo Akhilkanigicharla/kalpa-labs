@@ -51,3 +51,21 @@ helps the whole mix, so VP stays as it is.
   market (no H4 trend / no breakout) or a fault, once December prices are available.
 - The compounding replay grows to about $36K by Dec 2026 and then takes 0.01-lot trades the $9.8K demo skips; the
   fixed-$10K numbers above are the ones to compare with the demo.
+
+## 5. Reconciled with PR 129 (one replay, same data and costs, run 50440268533)
+
+PR 129's baseline is the compounding account (+$26,365); section 3 is the fixed $10K one. Same trade list, both ways:
+
+| Account model | Version | Trades | $ 2016-26 | PF | $ / PF at 2x costs | Worst drop $ | Worst drop % of peak | Last 12m $ |
+|---|---|---|---|---|---|---|---|---|
+| compounding | v1.7 | 14,828 | 26,365 | 1.19 | 18,386 / 1.13 | 4,492 | 27.6% | 10,443 |
+| compounding | no EMT | 14,091 | 27,998 | 1.21 | 21,239 / 1.15 | 4,813 | 27.4% | 10,437 |
+| fixed $10K | v1.7 | 14,096 | 13,484 | 1.15 | 7,256 / 1.08 | 3,018 | 23.9% | 3,341 |
+| fixed $10K | no EMT | 13,348 | 14,504 | 1.17 | 9,451 / 1.11 | 2,987 | 23.3% | 3,453 |
+
+- Both runs agree: EMT off adds $1,633 (compounding) or $1,020 (fixed) and raises the profit factor.
+- The deeper $ drop without EMT ($4,813 vs $4,492) is from the compounding account being bigger when that drop came;
+  as a share of the peak balance it is slightly smaller (27.4% vs 27.6%), and on the demo's fixed size it is smaller in $ too.
+- Not better everywhere: compounding last 12 months is equal ($10,437 vs $10,443), and some single years are a little lower
+  (fixed $10K 2022: $1,723 vs $1,747; compounding 2019: $1,063 vs $1,137).
+- Either way the worst drop is about a quarter of the peak balance; that is the size of loss this bot can have on the way.

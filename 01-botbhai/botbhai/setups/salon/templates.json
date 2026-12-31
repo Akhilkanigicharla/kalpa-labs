@@ -17,7 +17,7 @@
     "name": "bb_salon_reminder_day",
     "category": "UTILITY",
     "language": "en",
-    "body": "Hi {{1}}, reminder: your {{2}} at {{3}} is tomorrow ({{4}}) at {{5}}. Reply *1* to confirm or *2* to reschedule.",
+    "body": "Hi {{1}}, we're holding your {{2}} slot at {{3}} for you tomorrow ({{4}}) at {{5}}. Can you still make it? If not, tap Reschedule or Cancel so the slot can go to someone else.",
     "params": [
       "name",
       "service",
@@ -27,22 +27,118 @@
     ],
     "buttons": [
       "Confirm",
-      "Reschedule"
+      "Reschedule",
+      "Cancel"
     ],
-    "card": "salon-day_before.png"
+    "card": "salon-day_before.png",
+    "actions": [
+      "confirm",
+      "reschedule",
+      "cancel"
+    ],
+    "variants": {
+      "te": {
+        "language": "te",
+        "body": "నమస్తే {{1}} గారు 🙏 రేపు {{4}} నాడు {{5}}కి {{3}}లో మీ {{2}} కోసం ఈ సమయం మీ కోసమే ఉంచాము. మీరు వస్తున్నారా? రాలేకపోతే *సమయం మార్చండి* లేదా *రద్దు చేయండి* నొక్కండి, అప్పుడు ఆ సమయం వేరొకరికి ఇవ్వగలం.",
+        "buttons": [
+          "ఖాయం చేయండి",
+          "సమయం మార్చండి",
+          "రద్దు చేయండి"
+        ]
+      },
+      "hi": {
+        "language": "hi",
+        "body": "नमस्ते {{1}} जी 🙏 कल {{4}} को {{5}} पर {{3}} में {{2}} के लिए यह समय हमने आपके लिए रखा है. क्या आप आ पाएँगे? न आ सकें तो *समय बदलें* या *रद्द करें* दबाएँ, ताकि यह समय किसी और को मिल सके.",
+        "buttons": [
+          "पक्का करें",
+          "समय बदलें",
+          "रद्द करें"
+        ]
+      },
+      "tg": {
+        "name": "bb_salon_reminder_day_tg",
+        "language": "en",
+        "body": "Namaste {{1}} garu 🙏 Repu {{4}} na {{5}} ki {{3}} lo mee {{2}} kosam ee time meekosame unchamu. Vastunnara? Raalekapothe *Time marchandi* leda *Cancel cheyyandi* nokkandi, appudu aa slot inkokariki ivvagalam.",
+        "buttons": [
+          "Vastanu",
+          "Time marchandi",
+          "Cancel cheyyandi"
+        ]
+      },
+      "hg": {
+        "name": "bb_salon_reminder_day_hg",
+        "language": "en",
+        "body": "Namaste {{1}} ji 🙏 Kal {{4}} ko {{5}} par {{3}} mein {{2}} ke liye aapka time humne aapke liye rakha hai. Kya aap aa payenge? Na aa sakein toh *Time badlein* ya *Cancel karein* dabaiye, taaki yeh slot kisi aur ko mil sake.",
+        "buttons": [
+          "Haan, aa rahe hain",
+          "Time badlein",
+          "Cancel karein"
+        ]
+      }
+    }
   },
   "two_hours": {
     "name": "bb_salon_reminder_2h",
     "category": "UTILITY",
     "language": "en",
-    "body": "Hi {{1}}, see you at {{2}} today at {{3}}. 📍 {{4}}",
+    "body": "Hi {{1}}, your slot at {{2}} is held for you today at {{3}}. 📍 {{4}}. Running late or can't come? Tap Reschedule or Cancel so we can give it to someone who is waiting.",
     "params": [
       "name",
       "business",
       "slot",
       "address"
     ],
-    "card": "salon-two_hours.png"
+    "card": "salon-two_hours.png",
+    "buttons": [
+      "Confirm",
+      "Reschedule",
+      "Cancel"
+    ],
+    "actions": [
+      "confirm",
+      "reschedule",
+      "cancel"
+    ],
+    "variants": {
+      "te": {
+        "language": "te",
+        "body": "నమస్తే {{1}} గారు, ఈరోజు {{3}}కి {{2}}లో మీ కోసం సమయం ఉంచాము. 📍 {{4}}. ఆలస్యం అవుతుందా లేక రాలేరా? *సమయం మార్చండి* లేదా *రద్దు చేయండి* నొక్కండి, ఎదురుచూస్తున్న వేరొకరికి ఇవ్వగలం.",
+        "buttons": [
+          "ఖాయం చేయండి",
+          "సమయం మార్చండి",
+          "రద్దు చేయండి"
+        ]
+      },
+      "hi": {
+        "language": "hi",
+        "body": "नमस्ते {{1}} जी, आज {{3}} पर {{2}} में आपके लिए समय रखा है. 📍 {{4}}. देर हो रही है या नहीं आ पाएँगे? *समय बदलें* या *रद्द करें* दबाएँ, ताकि इंतज़ार कर रहे किसी और को यह समय मिल सके.",
+        "buttons": [
+          "पक्का करें",
+          "समय बदलें",
+          "रद्द करें"
+        ]
+      },
+      "tg": {
+        "name": "bb_salon_reminder_2h_tg",
+        "language": "en",
+        "body": "Namaste {{1}} garu, ivala {{3}} ki {{2}} lo meekosam time unchamu. 📍 {{4}}. Late avutunda leka raalera? *Time marchandi* leda *Cancel cheyyandi* nokkandi, wait chestunna inkokariki ivvagalam.",
+        "buttons": [
+          "Vastanu",
+          "Time marchandi",
+          "Cancel cheyyandi"
+        ]
+      },
+      "hg": {
+        "name": "bb_salon_reminder_2h_hg",
+        "language": "en",
+        "body": "Namaste {{1}} ji, aaj {{3}} par {{2}} mein aapke liye time rakha hai. 📍 {{4}}. Late ho rahe hain ya nahi aa payenge? *Time badlein* ya *Cancel karein* dabaiye, taaki wait kar rahe kisi aur ko yeh slot mil sake.",
+        "buttons": [
+          "Haan, aa rahe hain",
+          "Time badlein",
+          "Cancel karein"
+        ]
+      }
+    }
   },
   "after_visit": {
     "name": "bb_salon_review",

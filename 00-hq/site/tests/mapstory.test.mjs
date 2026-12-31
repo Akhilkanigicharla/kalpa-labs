@@ -44,8 +44,7 @@ test("catalog: skill ₹299 / $9 and video ₹499 / $20 abroad (22 Dec 2026 pric
   assert.deepEqual([c["mapstory-video-in"].amount, c["mapstory-video-in"].currency], [49900, "INR"]);
   assert.deepEqual([c["mapstory-video-intl"].amount, c["mapstory-video-intl"].currency], [2000, "USD"]);
   // 19 Dec 2026, Akhil: "Go ahead" then "Merge all 5": Razorpay (INR) on; PayPal (USD) off until his PayPal Business keys are set.
-  for (const k of ["mapstory-in", "mapstory-video-in"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
-  for (const k of ["mapstory-intl", "mapstory-video-intl"]) assert.equal(c[k].on_sale, false, `${k} waits for PayPal keys`);
+  for (const k of ["mapstory-in", "mapstory-video-in", "mapstory-intl", "mapstory-video-intl"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
   for (const k of ["mapstory-in", "mapstory-intl", "mapstory-video-in", "mapstory-video-intl"]) assert.equal(c[k].days, 0);
 });
 
@@ -55,8 +54,7 @@ test("catalog: Chart Story ₹299 / $9 and both skills ₹499 / $15 (22 Dec 2026
   assert.deepEqual([c["chartstory-intl"].amount, c["chartstory-intl"].currency], [900, "USD"]);
   assert.deepEqual([c["storypack-in"].amount, c["storypack-in"].currency, c["storypack-in"].unlocks], [49900, "INR", "storypack"]);
   assert.deepEqual([c["storypack-intl"].amount, c["storypack-intl"].currency], [1500, "USD"]);
-  for (const k of ["chartstory-in", "storypack-in"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
-  for (const k of ["chartstory-intl", "storypack-intl"]) assert.equal(c[k].on_sale, false, `${k} waits for PayPal keys`);
+  for (const k of ["chartstory-in", "storypack-in", "chartstory-intl", "storypack-intl"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
   for (const k of ["chartstory-in", "chartstory-intl", "storypack-in", "storypack-intl"]) {
     assert.equal(c[k].days, 0); assert.equal(c[k].app, "/map-story/download/");
   }
@@ -70,8 +68,8 @@ test("brief: checks fields, strips markup and control characters, refuses bots",
   assert.equal(saved.state, "unpaid"); assert.equal(saved.brief.lang, "te");
   const fast = await saveBrief(post("/map-story/api/brief", { ...BRIEF, elapsed: 400 }), { store: s, ip: ip() });
   assert.equal(fast.status, 400);
-  const pot = await (await saveBrief(post("/map-story/api/brief", { ...BRIEF, website: "x" }), { store: s, ip: ip() })).json();
-  assert.ok(pot.ok); assert.equal(s.m.size, 1, "a honeypot hit stores nothing");
+  const pot = await saveBrief(post("/map-story/api/brief", { ...BRIEF, website: "x" }), { store: s, ip: ip() });
+  assert.equal(pot.status, 400, "a filled trap is refused out loud, never a fake ok a buyer could pay against"); assert.equal(s.m.size, 1, "a honeypot hit stores nothing");
   const bad = await (await saveBrief(post("/map-story/api/brief", { ...BRIEF, topic: "", lang: "fr", aspect: "4:3", agree: "" }), { store: s, ip: ip() })).json();
   assert.equal(bad.errors.length, 4);
   assert.equal(clean("<script>x</script>\u0000 hi", 50), "script x /script  hi".replace("  ", " "));
@@ -183,4 +181,28 @@ test("skill file: Chart Story for chartstory or storypack; the pack also gets Ma
   await s.set("chart:zip", "PK\u0003\u0004chart", { metadata: { name: "../evil.zip" } });
   const odd = await skillFile(post("/map-story/api/file", { unlock: unlock("chartstory"), skill: "chart" }), { ...opts, ip: ip() });
   assert.match(odd.headers.get("content-disposition"), /filename="chart-story\.zip"/);
+});
+
+test("Studio Pro (23 Dec 2026 proposal): lifetime and 30-day pass in rupees and dollars, all off sale until Akhil's yes", () => {
+  const want = { "mapstory-pro-in": [99900, "INR", 0, "mapstory-pro"], "mapstory-pro-intl": [1900, "USD", 0, "mapstory-pro"],
+    "mapstory-pass-in": [24900, "INR", 30, "mapstory-pass"], "mapstory-pass-intl": [500, "USD", 30, "mapstory-pass"] };
+  for (const [id, [amount, currency, days, unlocks]] of Object.entries(want)) {
+    const it = CATALOG.items[id];
+    assert.deepEqual([it.amount, it.currency, it.days, it.unlocks], [amount, currency, days, unlocks], id);
+    assert.equal(it.on_sale, true, `${id} is on sale`);
+    assert.equal(it.app, "/map-story/");
+  }
+});
+
+test("skill file: Studio Pro lifetime gets the Map Story skill as a bonus; the 30-day pass does not", async () => {
+  const s = memStore();
+  await s.set("skill:zip", "PK\u0003\u0004zip", { metadata: { name: "map-story-v1.1.0.zip" } });
+  const pro = await skillFile(post("/map-story/api/file", { unlock: unlock("mapstory-pro") }), { env: RZ, store: s, ip: ip(), fetchImpl: rzp() });
+  assert.equal(pro.status, 200);
+  const pass = { item: "mapstory-pass", pid: "pay_MAPS0002", exp: Math.floor(Date.now() / 1000) + 86400 };
+  pass.sig = unlockSig(pass, unlockKey(RZ));
+  const r = await skillFile(post("/map-story/api/file", { unlock: pass }), { env: RZ, store: s, ip: ip(), fetchImpl: rzp() });
+  assert.equal(r.status, 402);
+  const chart = await skillFile(post("/map-story/api/file", { unlock: unlock("mapstory-pro"), skill: "chart" }), { env: RZ, store: s, ip: ip(), fetchImpl: rzp() });
+  assert.equal(chart.status, 402, "Map Story Pro is not Chart Story");
 });

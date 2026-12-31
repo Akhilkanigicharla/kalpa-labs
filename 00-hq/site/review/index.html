@@ -9,7 +9,7 @@
 <!-- the address holds the buyer's own review link: never send it to another page -->
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FCFAF4">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,7 +20,7 @@
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 /* tokens.css values (Kalpa design system), light and dark */
-:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--ok:#2C7A43;--bad:#B13A2D;--r-s:8px;--r-m:12px}
+:root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#1E2A1F;--muted:#5A6152;--rule:#E5E5E1;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--ok:#2C7A43;--bad:#B13A2D;--r-s:8px;--r-m:12px}
 @media (prefers-color-scheme:dark) and (max-width:0px){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--bad:#F07A6B;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-base,16px)/1.5 "Anek Latin",ui-sans-serif,system-ui,sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
@@ -112,7 +112,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:12p
 <p class="mute">Without this tick your review is kept but never shown. We show your rating, text, name (or "Verified buyer") and the date. <a href="/reviews-policy">How reviews work</a> · <a href="/privacy#kit-reviews">Privacy</a></p>
 </div>
 
-<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label for="leave-empty">Leave this empty</label><input type="text" id="leave-empty" name="leave-empty" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></div>
 
 <button class="btn" type="submit" id="save">Save my review</button>
 <div id="done" class="msg ok" role="status" hidden></div>

@@ -6,6 +6,9 @@ on:
     paths: ["05-deals/site/**", ".github/workflows/calculators.yml"]
 permissions:
   contents: read
+concurrency:  # a newer push stops this branch's older check (25 Dec 2026); a run someone started is never stopped
+  group: calculators-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
 jobs:
   test-build:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it

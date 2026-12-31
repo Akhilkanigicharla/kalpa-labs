@@ -1,0 +1,24 @@
+# The eye half of the 155 UI rules on pictures someone prepared: push a branch ui155-eye/<name> that holds the folder made by
+# "eye.py pack" as eye-pack/. Two free vision models of different families answer; the agreed answers are printed between the marks.
+name: UI standard, eye rules
+on:
+  push:
+    branches: ["ui155-eye/**"]
+permissions: { contents: read }
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  eyes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 00-hq/design/ui155/eye.py judge --pack eye-pack --save /tmp/eye.json --summary
+          echo EYE-BEGIN; (cd eye-pack && tar czf - ./*/votes.json) | base64 -w 200; echo EYE-END

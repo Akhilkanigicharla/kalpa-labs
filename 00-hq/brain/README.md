@@ -98,12 +98,22 @@ plus the merged pull requests.
 Built on the agent team's evidence (`00-hq/agents/runner.py` ROUTES, the 23 Dec bake-off, `00-hq/research/agent-quality-2026-12-22.md`).
 | Job | Best first | Then | Why |
 |---|---|---|---|
-| plan | Groq `qwen/qwen3.8-27b` | gpt-oss-120b (Groq), Gemma 4 31B, Gemini 3.8 Flash, Nemotron 3 Ultra, SambaNova, Cloudflare gpt-oss / GLM 4.7, Flash-Lite, local | reasoning: Qwen3.8 GPQA-Diamond 89.2 (vendor card); gpt-oss planned well live on 23 Dec |
-| check | OpenRouter Nemotron 3 Ultra | gpt-oss-120b, Gemini 3.8 Flash, GLM 4.7 (Chinese), Qwen, SambaNova, Cloudflare, local; **never the planner's family** | a second opinion; judges favour their own family |
-| ask | Google Gemini 3.8 Flash | Gemma 4 31B, Nemotron 3 Ultra (1M context), Flash-Lite, SambaNova, Cloudflare, Groq last, local | long reading with sources: largest free context first; Gemma 4 31B won the 23 Dec bake-off and has the biggest free daily allowance; Groq's free 8K tokens a minute is too small for long questions |
+| plan | Groq `qwen/qwen3.8-27b` | gpt-oss-120b (Groq), Gemma 4 31B, Gemini 3.8 Flash, Cloudflare GLM 4.7 / gpt-oss, Flash-Lite, Z.ai GLM-4.7-Flash, local | reasoning: Qwen3.8 GPQA-Diamond 89.2 (vendor card); gpt-oss planned well live on 23 Dec |
+| check | Gemma 4 31B | gpt-oss-120b, Gemini 3.8 Flash, Qwen, Z.ai GLM 4.7, Cloudflare, local (Nemotron 3 Ultra :free left OpenRouter, 24 Dec 2026); **never the planner's family** | a second opinion; judges favour their own family |
+| ask | Google Gemini 3.8 Flash | Gemma 4 31B, Flash-Lite, Groq, Cloudflare (GLM 4.7 before gpt-oss: ~4x the answers per free neuron), Z.ai, local | long reading with sources: largest free context first; Gemma 4 31B won the 23 Dec bake-off and has the biggest free daily allowance; Groq's free 8K tokens a minute is too small for long questions |
 A model whose context is too small is skipped, or its sources are cut from the least relevant end. Each model keeps its own
 daily cap (`day_cap`, under its free quota, shared with the agents) and cools for an hour after an error (a day after a
 daily-limit 429). Every route ends on the local Qwen3-4B (no quota) once the A1 box exists, then plain rules.
+
+## Fast answers and the council (24 Dec 2026)
+- Akhil: "getting very slow response". A timed question took 110 s: Gemma answered 503 (a wait and a retry), Z.ai a per-minute
+  429 (20 s wait and a retry), and answers ran to 1,600 tokens. Now a question in the chat is `quick` (30 s per model, no
+  second try, the next model at once), answers stop at 900 tokens, and Telegram is read every 3 s on its own thread while
+  the minute jobs (heal, watch, plan, report, Notion) run on another (`serve.py`), so a plan never makes a question wait.
+- Akhil: "setup andrew karpathy to our company brain". `/council <question>` runs Karpathy's llm-council method
+  (github.com/karpathy/llm-council; no licence file, so `council.py` is our own code for the same three steps): three free
+  models from three families answer, rank each other's answers with the authors hidden, and a chairman writes the final
+  answer with [n] sources. 7 calls a question, all free models; `config.json` `council.per_day` (15) caps it.
 
 ## Files
 `brain.py` (service, standard library only) · `util.py` (time, redaction, HTTP) · `models.py` (model routes) · `knowledge.py` (knowledge base search) · `talk.py` (answers, knowledge download, plan check, Notion hooks) · `notion.py` (wiki reader, its own page) · `config.json` (allowlists, schedule, limits, model chain) · `kb_build.py` (knowledge base) · `knowledge/owner-rules.md` · `test_brain.py` + `test_models.py` + `test_knowledge.py` (62 offline tests with `test_notion.py`; `python3 test_brain.py` runs all) · `testkit.py` (fakes) · `serverless/` (Telegram Serverless front + 6 node tests) · `kalpa-brain.service` (systemd: own user, 150 MB cap, read-only system, token via `LoadCredential`) ·
@@ -120,7 +130,7 @@ Merge cards need the GitHub token on the server (`GH_DISPATCH_TOKEN`) to have **
 requests: Read and write** as well as Actions (the same change the night-shift coder is waiting for). Until then a Yes tap
 answers "GitHub refused the merge" and nothing changes; healing and starting jobs only need Actions.
 
-Optional, for more free model room: `SAMBANOVA_API_KEY`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`.
+Optional, for more free model room: `ZAI_API_KEY` (Z.ai GLM-4.7-Flash, free), `CLOUDFLARE_D1_TOKEN` (needs Workers AI Read + Edit) + `CLOUDFLARE_ACCOUNT_ID`. SambaNova was dropped on 24 Dec 2026: it now needs a card.
 Next step, the brain's own server with the no-quota local model (Oracle's unused Ampere A1, 2 Arm cores + 12 GB):
 create the A1 (Ubuntu 24.04, 100 GB boot, same SSH key), set the GitHub **variable** `BRAIN_HOST` = its IP, then Actions →
 **brain** → Run workflow → `install`, and again with `local-model`. The install stops the copy on the n8n box, so only one

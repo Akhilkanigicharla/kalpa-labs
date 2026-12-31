@@ -1,0 +1,13 @@
+{
+ "name": "Kalpa study plan",
+ "short_name": "Study plan",
+ "description": "Daily study plan from the official syllabus, self-tests and spaced reviews. Telugu and English. Works offline.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FAFAF8",
+ "theme_color": "#FAFAF8",
+ "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

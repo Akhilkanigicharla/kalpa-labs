@@ -12,7 +12,7 @@
   var T = {
     en: { title: "Set up your BotBhai", sub: "Five minutes. Your bot is built from these answers, tested, and stays off until you tap Go live.",
       about: "Your salon", business: "Salon name", owner_name: "Your name", address: "Full address", owner_whatsapp: "Your WhatsApp number",
-      owner_email: "Email (your login link goes here)", open: "Opens at", close: "Closes at", weekly_off: "Weekly holiday (tap the days you are closed)",
+      owner_email: "Email (your login link goes here)", open: "Opens at", close: "Closes at", chairs: "How many customers can you serve at the same time?", weekly_off: "Weekly holiday (tap the days you are closed)",
       services: "Services and prices", s_name: "Service", s_price: "Price ₹", s_min: "Minutes", add: "+ Add a service", remove: "Remove",
       review_link: "Google review link (optional)", consent: "I agree to the", privacy: "privacy notice", submit: "Send to Kalpa", sending: "Sending…",
       step1: "Step 1 of 3: about you", step2: "Step 2 of 3: days and services", step3: "Step 3 of 3: review link and consent", saved: "Saved on this phone. You can close this page and finish later.",
@@ -24,7 +24,7 @@
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], signin: "Your login link has expired. Ask Kalpa for a new one." },
     te: { title: "మీ BotBhai సెటప్", sub: "ఐదు నిమిషాలు. ఈ జవాబులతో మీ బాట్ తయారై, టెస్ట్ అవుతుంది. మీరు Go live నొక్కే వరకు ఆఫ్‌లోనే ఉంటుంది.",
       about: "మీ సలూన్", business: "సలూన్ పేరు", owner_name: "మీ పేరు", address: "పూర్తి చిరునామా", owner_whatsapp: "మీ WhatsApp నంబర్",
-      owner_email: "ఈమెయిల్ (లాగిన్ లింక్ ఇక్కడికి వస్తుంది)", open: "తెరిచే సమయం", close: "మూసే సమయం", weekly_off: "వారపు సెలవు (మూసి ఉండే రోజులు నొక్కండి)",
+      owner_email: "ఈమెయిల్ (లాగిన్ లింక్ ఇక్కడికి వస్తుంది)", open: "తెరిచే సమయం", close: "మూసే సమయం", chairs: "ఒకేసారి ఎంతమంది కస్టమర్లకు సేవ చేయగలరు?", weekly_off: "వారపు సెలవు (మూసి ఉండే రోజులు నొక్కండి)",
       services: "సేవలు, ధరలు", s_name: "సేవ", s_price: "ధర ₹", s_min: "నిమిషాలు", add: "+ సేవ చేర్చండి", remove: "తీసేయండి",
       review_link: "Google రివ్యూ లింక్ (ఐచ్ఛికం)", consent: "నేను ఒప్పుకుంటున్నాను:", privacy: "ప్రైవసీ నోటీసు", submit: "Kalpaకు పంపండి", sending: "పంపుతున్నాం…",
       step1: "దశ 1 / 3: మీ వివరాలు", step2: "దశ 2 / 3: సెలవులు, సేవలు", step3: "దశ 3 / 3: రివ్యూ లింక్, అంగీకారం", saved: "ఈ ఫోన్‌లో సేవ్ అయింది. పేజీ మూసి, తర్వాత పూర్తి చేయవచ్చు.",
@@ -68,7 +68,7 @@
   }
   function read() {
     var f = { services: [] };
-    ["business", "owner_name", "address", "owner_whatsapp", "owner_email", "open", "close", "review_link"].forEach(function (k) { f[k] = $(k).value; });
+    ["business", "owner_name", "address", "owner_whatsapp", "owner_email", "open", "close", "chairs", "review_link"].forEach(function (k) { f[k] = $(k).value; });
     f.weekly_off = [].slice.call(document.querySelectorAll("#days [aria-pressed=true]")).map(function (b) { return +b.getAttribute("data-d"); });
     [].slice.call(document.querySelectorAll("#svcs .svc")).forEach(function (li) {
       var g = function (k) { return li.querySelector("[data-k=" + k + "]").value.trim(); };
@@ -199,14 +199,14 @@
     post({ action: "status", client_id: S.client }, S.token).then(function (d) { if (d._status === 200) { S.status = d; renderOwner(); } else toast(t("signin")); }).catch(function () { toast(t("net")); });
   }
   if (DEMO) {
-    var demo = { business: "Glow Studio Unisex Salon", owner_name: "Lakshmi", address: "Road No. 36, Jubilee Hills, Hyderabad", owner_whatsapp: "98490 12345", owner_email: "owner@example.com", open: "10:00", close: "21:00" };
+    var demo = { business: "Glow Studio Unisex Salon", owner_name: "Lakshmi", address: "Road No. 36, Jubilee Hills, Hyderabad", owner_whatsapp: "98490 12345", owner_email: "owner@example.com", open: "10:00", close: "21:00", chairs: "3" };
     Object.keys(demo).forEach(function (k) { $(k).value = demo[k]; });
     [{ name: "Haircut (men)", price: 250, minutes: 30 }, { name: "Threading", price: 50, minutes: 10 }, { name: "Bridal makeup", price: 15000, minutes: 180 }].forEach(addSvc);
     S.off = [2];
   } else {
     var draft = loadDraft();
     if (draft) {
-      ["business", "owner_name", "address", "owner_whatsapp", "owner_email", "open", "close", "review_link"].forEach(function (k) { if (typeof draft[k] === "string") $(k).value = draft[k].slice(0, 200); });
+      ["business", "owner_name", "address", "owner_whatsapp", "owner_email", "open", "close", "chairs", "review_link"].forEach(function (k) { if (typeof draft[k] === "string") $(k).value = draft[k].slice(0, 200); });
       (Array.isArray(draft.services) ? draft.services.slice(0, 60) : []).forEach(function (x) { addSvc({ name: String(x.name || ""), price: String(x.price || ""), minutes: x.minutes || "" }); });
       S.off = (Array.isArray(draft.weekly_off) ? draft.weekly_off : []).filter(function (d) { return d >= 0 && d <= 6; });
     }

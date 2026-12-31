@@ -56,7 +56,7 @@ class Base(unittest.TestCase):
         self.ap_prod, self.ap_state = swarm.autopilot.PRODUCTS, swarm.autopilot.STATE
         swarm.autopilot.STATE = self.tmp / "state.json"
         swarm.autopilot.STATE.write_text(json.dumps({"telegram_channel": {"id": "-1"}, "live_channels": ["bluesky", "telegram"]}))
-        db = json.loads((HERE.parent / "autopilot/products.json").read_text())
+        db = {**json.loads((HERE.parent / "autopilot/products.json").read_text()), "focus": []}  # focus mode: test_focus.py
         for prod in db["products"].values():  # start from "nothing passed"; the real gate file changes with each check
             prod.update(grade="unchecked", checked_at=None, evidence="")
             prod.pop("prelaunch", None)                  # launch campaigns are switched on per test (class Launch)

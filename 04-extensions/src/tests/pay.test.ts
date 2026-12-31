@@ -27,7 +27,7 @@ describe("proState: the life of a plan", () => {
     expect(proState(lic("month", NOW - 3 * D - 1), NOW).phase).toBe("ended");
   });
   it("plan words", () => expect(["week", "month", "year", "lifetime"].map((k) => planWord(k as Licence["kind"]))).toEqual(["weekly", "monthly", "yearly", "for life"]));
-  it("the unlock list is the Pro card's list (already translated), 12 items (v2.7 adds sharing, schedules, focus)", () => expect(UNLOCKS.length).toBe(12));
+  it("the unlock list is the Pro card's list, 14 items (v2.7 adds sharing, schedules, focus; v2.8 daily restore points, locked files)", () => expect(UNLOCKS.length).toBe(14));
 });
 
 describe("externalKey: only our own site, only a key", () => {

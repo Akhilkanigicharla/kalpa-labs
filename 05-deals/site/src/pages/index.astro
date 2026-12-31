@@ -6,7 +6,7 @@ const lang = "en";
 const site = Astro.site!.toString();
 const ld = [{ "@context": "https://schema.org", "@graph": [
   { "@type": "Organization", "@id": `${site}#org`, name: "Kalpa Labs", url: site, logo: new URL("/favicon.svg", site).toString() },
-  { "@type": "WebSite", name: lang === "en" ? "Money calculators" : "డబ్బు కాలిక్యులేటర్లు", url: new URL(lang === "en" ? "/" : "/te/", site).toString(), inLanguage: lang === "en" ? "en-IN" : "te", publisher: { "@id": `${site}#org` } },
+  { "@type": "WebSite", name: "Kalpa Labs", alternateName: lang === "en" ? "Money calculators" : "డబ్బు కాలిక్యులేటర్లు", url: new URL(lang === "en" ? "/" : "/te/", site).toString(), inLanguage: lang === "en" ? "en-IN" : "te", publisher: { "@id": `${site}#org` } },
 ] }];
 ---
 <Base title="Free money calculators for India: tax 2026-27, SIP, EMI" description="Income tax (new vs old regime, 2026-27), salary in hand, GST, gratuity, SIP, EMI, FD, RD, PPF and HRA calculators in English and Telugu." lang={lang} path="/" jsonld={ld}>

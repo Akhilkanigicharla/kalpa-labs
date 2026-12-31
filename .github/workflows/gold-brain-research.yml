@@ -1,0 +1,39 @@
+# A582/A587 research jobs, run by hand (workflow_dispatch) so they do not queue on every EA push.
+# A582/A583 (25 Dec 2026): Akhil's final gold brain (every idea he sent) and his rule "you can't close a trade in loss",
+# tested on public OANDA gold 1-minute prices. Read-only research: no secrets, no server, no orders, no push.
+name: Gold brain research (dispatch)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  untested:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: 07-trading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python3 research/oanda_download.py
+      - name: Never-tested ideas alone (A587)
+        run: python3 research/untested_ideas.py /tmp/oanda_m1.parquet
+      - name: Candle, chart-pattern and order-block filters, price mode (T0042-T0044)
+        run: python3 research/reel_patterns_ob.py /tmp/oanda_m1.parquet
+  final_brain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: 07-trading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python3 research/oanda_download.py
+      - name: Final brain from every idea (A582, walk-forward, untouched 2025-2026)
+        run: python3 research/final_brain.py /tmp/oanda_m1.parquet /tmp/oanda_m1_vol.parquet

@@ -43,7 +43,7 @@ test("390 px phone, light + dark: every type makes a code that scans", async () 
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), `${scheme}: page wider than 390 px`);
 
       const cases = [
-        ["url", async () => page.fill("[name=url]", "kalpalabs.in/menu"), "https://kalpalabs.in/menu"],
+        ["url", async () => page.fill("[name=url]", "example.com/menu"), "https://example.com/menu"],
         ["upi", async () => { await page.fill("[name=vpa]", "ravi.kirana@okaxis"); await page.fill("[name=name]", "Ravi Kirana"); await page.fill("[name=amount]", "120"); },
           "upi://pay?pa=ravi.kirana%40okaxis&pn=Ravi%20Kirana&am=120.00&cu=INR"],
         ["wifi", async () => { await page.fill("[name=ssid]", "Cafe Guest"); await page.fill("[name=pass]", "chai12345"); }, "WIFI:T:WPA;S:Cafe Guest;P:chai12345;;"],
@@ -79,7 +79,7 @@ test("390 px phone, light + dark: every type makes a code that scans", async () 
       // A127 (gstack /review): text that passes the form check but overflows the QR must not leave the
       // previous code on screen (a customer would print the old code). 900 Telugu letters = 2,700 bytes > max.
       await page.tap("[data-kind=url]");
-      await page.fill("[name=url]", "kalpalabs.in");
+      await page.fill("[name=url]", "example.com");
       await page.tap("button[type=submit]");
       await page.waitForSelector("#out:not(.hidden)");
       await page.tap("[data-kind=text]");
@@ -96,10 +96,12 @@ test("390 px phone, light + dark: every type makes a code that scans", async () 
       assert.match(await page.textContent("button[type=submit]"), /QR कोड/);
 
       // Every visible control is at least 44 px tall and inside the screen.
+      // offsetHeight = the laid-out size: tap.js briefly scales a just-tapped button to 97 %, which getBoundingClientRect would see.
+      await page.waitForTimeout(400);
       const small = await page.evaluate(() => Array.from(document.querySelectorAll("a,button,input,select,textarea")).filter((e) => {
         const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).visibility === "hidden") return false;
-        if (e.type === "checkbox") return e.closest("label").getBoundingClientRect().height < 44;
-        return r.height < 44 || r.left < 0 || r.right > 390; }).map((e) => e.outerHTML.slice(0, 60)));
+        if (e.type === "checkbox") return e.closest("label").offsetHeight < 44;
+        return e.offsetHeight < 44 || r.left < 0 || r.right > 390; }).map((e) => e.outerHTML.slice(0, 60)));
       assert.deepStrictEqual(small, [], `${scheme}: small or off-screen controls`);
       assert.deepStrictEqual(problems, [], `${scheme}: console errors`);
       await ctx.close();

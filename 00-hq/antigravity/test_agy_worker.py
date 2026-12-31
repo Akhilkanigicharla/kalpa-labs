@@ -15,6 +15,7 @@ import json, os, sys
 a, plan = sys.argv[1:], json.load(open(os.environ["HOME"] + "/plan.json"))
 open(os.environ["HOME"] + "/calls.jsonl", "a").write(json.dumps({"a": a, "env": dict(os.environ), "cwd": os.getcwd(), "in": os.listdir(".")}) + "\n")
 if a[0] == "--version": print(plan.get("version", "agy 1.5.30"))
+elif a[:2] == ["login", "--no-browser"]: print("Open https://accounts.google.com/o/oauth2?state=SECRETSTATE\nEnter the code:", flush=True); sys.stdin.read()
 elif a[0] == "login": sys.exit(0 if plan.get("signed_in", True) else 1)
 elif a[0] == "usage": print(json.dumps({"command": {"data": {"groups": [{"name": "Gemini Models", "buckets": [
     {"window": "weekly", "remaining_fraction": plan.get("weekly", 0.9), "reset_time": "2027-01-04T07:00:00Z"}]}]}}}))
@@ -268,6 +269,16 @@ class Worker(unittest.TestCase):
         before = dict(self.hub.files)
         self.run_it("status")
         self.assertEqual(before, self.hub.files)
+
+    def test_link_shows_the_host_and_never_the_link(self):
+        import agy_hand
+        with open(f"{self.home}/plan.json", "w") as f:
+            f.write("{}")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(agy_hand.link(W.agy_env(), W.AGY, lambda: None, wait=2), 0)
+        self.assertIn("version: agy 1.5.30 | link: accounts.google.com | asks for a code: yes", out.getvalue())
+        self.assertNotIn("SECRETSTATE", out.getvalue())
 
     def test_smoke(self):
         self.assertEqual(self.run_it("smoke", says="SMOKE OK"), 0)

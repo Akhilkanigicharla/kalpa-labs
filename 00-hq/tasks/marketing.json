@@ -10694,7 +10694,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "carousel",
@@ -10710,13 +10710,16 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
   ],
-  "updated": "2026-12-31T15:51:18Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "SLIDE 1: Stop guessing on airspace and Remote ID rules. | ALT: Text on a plain background about drone airspace rules.\nSLIDE 2: 1. Use the FAA Part 107 Remote Pilot Study Guide 2027 to clear complex rules. | ALT: Text explaining the study guide's purpose.\nSLIDE 3: 2. Review airspace sections and weather reports to understand flight paths. | ALT: Text about airspace and weather reports.\nSLIDE 4: 3. Study METARs and worked calculations for better exam preparation. | ALT: Text mentioning METARs and calculations.\nSLIDE 5: 4. Test your knowledge with a full 60-question practice exam. | ALT: Text about the practice exam.\nSLIDE 6: Meet the FAA Part 107 Remote Pilot Study Guide 2027 at LINK_HERE. | ALT: Call to action with a link placeholder.\n\nCAPTION: Check out the FAA Part 107 Remote Pilot Study Guide 2027.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T15:57:03Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-carousel-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-reel-r2",
@@ -10727,7 +10730,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "reel",
@@ -10743,8 +10746,17 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
   ],
-  "updated": "2026-12-31T15:53:08Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T15:59:03Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-video",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-reel-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-image-r2",

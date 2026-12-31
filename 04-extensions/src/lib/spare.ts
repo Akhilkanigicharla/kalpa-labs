@@ -24,6 +24,7 @@ export async function syncSpare(d: SpareDeps): Promise<number> {
   for (const [id, at] of Object.entries(st.spareGone && typeof st.spareGone === "object" ? (st.spareGone as Record<string, unknown>) : {}))
     if (typeof at === "number" && now - at < GONE_DAYS * 864e5) gone[id] = at;
   for (const s of trash) gone[s.id] ??= now;   // seen in Recently deleted: the person deleted it
+  for (const s of live) delete gone[s.id];       // v2.8.1: an Undo brought it back, so it is protected again
   let healed = 0;
   if (typeof st.spare === "string") {
     let saved: Session[] = [];

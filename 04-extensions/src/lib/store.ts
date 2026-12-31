@@ -117,7 +117,8 @@ export async function trashSession(id: string, now = Date.now()) {
 export async function undeleteSession(id: string) {
   const tx = (await db()).transaction(["sessions", "trash"], "readwrite");
   const t = (await tx.objectStore("trash").get(id)) as Trashed | undefined;
-  if (t) { const { deletedAt: _, ...s } = t; await tx.objectStore("sessions").put(s); await tx.objectStore("trash").delete(id); }
+  // v2.8.1: if a session with this id is live again (restored from a file and edited), both are kept: the deleted one comes back as a copy
+  if (t) { const { deletedAt: _, ...s } = t; const live = await tx.objectStore("sessions").get(id); await tx.objectStore("sessions").put(live ? { ...s, id: `${id}-${Date.now().toString(36)}` } : s); await tx.objectStore("trash").delete(id); }
   await tx.done; return !!t;
 }
 /** v2.8.1: keeps a copy in Recently deleted (7 days) without touching the session list: a space's tabs before a switch. */

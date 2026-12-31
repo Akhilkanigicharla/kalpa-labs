@@ -33,5 +33,5 @@ export function closedToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind"
 /** A schedule's "save and close": every window it opened goes back into the session together (it used to save each
  *  window over the last, so a 2-window session came back with 1). Windows with nothing to save are left out. */
 export function mergeWindows(caps: SavedWindow[][]): SavedWindow[] {
-  return caps.flat().filter((w) => w.tabs.length > 0);
+  return caps.flat().filter((w) => w.tabs.some((t) => restorable(t.url)));   // v2.8.1: a window of only a new tab saves nothing over the session
 }

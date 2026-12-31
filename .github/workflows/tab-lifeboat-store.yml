@@ -59,6 +59,8 @@ jobs:
       - run: OLD_EXT="$RUNNER_TEMP/old-0.7/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
       # v2.8.1: trial days 1 to 30, copies made during the trial, future dates, exports and imports, a killed browser
       - run: PKG=.output/chrome-mv3 node tests/e2e/release.e2e.mjs
+      # third check (31 Dec 2026): each fault checked on the built worker with a virtual clock
+      - run: node tests/worker/third-check.mjs
       - name: Every screen in all 6 languages
         run: |
           bad=""

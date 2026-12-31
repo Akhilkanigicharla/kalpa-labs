@@ -10,7 +10,7 @@ import { markDone, pickSomeday } from "./someday";
 import { dropAutos, getSession, listSessions, putSession } from "./store";
 import { bannerSession } from "./tools";
 
-export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro">; proEnded?: () => Promise<number> }   // proEnded: lib/points.ts proEndedAt (points made before it stay)
+export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro">; proEnded?: () => Promise<number>; boot?: () => Promise<number> }   // boot: when this browser run started   // proEnded: lib/points.ts proEndedAt (points made before it stay)
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 let lock: Promise<unknown> = Promise.resolve();
 const serial = <T>(f: () => Promise<T>): Promise<T> => { const r = lock.then(f, f); lock = r.catch(() => {}); return r; };
@@ -117,7 +117,7 @@ async function somedayMsg(d: PointDeps, msg: Msg): Promise<Record<string, unknow
 /** Called once from the background's top level (listeners must be added before the worker's first event finishes). */
 export function installPoints(d: PointDeps) {
   const br = d.br;
-  br.runtime.onStartup.addListener(() => { void startPoint(d).catch(() => {}); void armDaily(d).catch(() => {}); });
+  br.runtime.onStartup.addListener(() => { void (d.boot?.() ?? Promise.resolve(Date.now())).then((b) => startPoint(d, b)).catch(() => {}); void armDaily(d).catch(() => {}); });   // v2.8.1: the tabs from before this run, even if a snapshot ran first
   br.runtime.onInstalled.addListener(() => { void armDaily(d).catch(() => {}); });
   br.alarms.onAlarm.addListener((a) => { if (a.name === "point-daily") void takePoint(d, "daily").catch(() => {}).finally(() => void armDaily(d, Date.now() + 60_000).catch(() => {})); });
   br.tabs.onCreated.addListener(() => { clearTimeout(countT); countT = setTimeout(() => void checkLimit(d).catch(() => {}), 2000); });

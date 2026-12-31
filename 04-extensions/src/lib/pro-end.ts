@@ -8,13 +8,23 @@ import { proEndedAt } from "./points";
 type Store = { get(k: string | string[]): Promise<Record<string, unknown>>; set(o: Record<string, unknown>): Promise<void> };
 const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
-/** Call with whether paid Pro is on now. Returns when the last paid Pro period that is over ended (0 if none). */
+/** Call with whether paid Pro is on now. Returns when the last paid Pro period that is over ended (0 if none).
+ *  v2.8.1 (third check): a refund or a revoked key seen before any run noted Pro as on (straight after the update) still
+ *  counts: the refunded app record says when it was checked, and a revoked key leaves licenceRevokedAt. */
 export async function notePaid(store: Store, paidOn: boolean, now: number): Promise<number> {
-  const st = await store.get(["paidOnAt", "paidEndedAt"]);
-  const on = n(st.paidOnAt), ended = n(st.paidEndedAt);
+  const st = await store.get(["paidOnAt", "paidEndedAt", "appPro", "licenceRevokedAt"]);
+  const app = st.appPro as { ok?: unknown; checkedAt?: unknown } | undefined;
+  const on = Math.max(n(st.paidOnAt), app && app.ok === false ? n(app.checkedAt) : 0, n(st.licenceRevokedAt)), ended = n(st.paidEndedAt);
   if (paidOn) { if (now - on > 60_000 || on > now) await store.set({ paidOnAt: now }); return ended; }
   if (on > ended) { await store.set({ paidEndedAt: on }); return on; }
   return ended;
+}
+
+/** v2.8.1 (third check): a Pro period that ends early by another route (a friend's invite moving an ended trial's date)
+ *  is noted as ended, so copies made during it stay. */
+export async function notePastEnd(store: Store, end: number | null, now: number): Promise<void> {
+  if (end === null || end > now) return;
+  const { paidEndedAt } = await store.get(["paidEndedAt"]); if (end > n(paidEndedAt)) await store.set({ paidEndedAt: end });
 }
 
 /** The end of the last Pro period that is over: the trial's end, a paid plan's end (its grace date, or its end date

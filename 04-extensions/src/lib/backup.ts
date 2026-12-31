@@ -99,3 +99,6 @@ export function backupSet<T extends Pick<Session, "kind" | "createdAt" | "closed
   const keep = new Set([...sessions].filter((s) => s.kind === "auto" && !s.closed && !s.point).sort((a, b) => b.createdAt - a.createdAt).slice(0, autos));
   return sessions.filter((s) => s.kind !== "auto" || s.closed || s.point || keep.has(s));   // v2.8: restore points always go in
 }
+/** v2.8.1 (third check): copies the person restores from a file are theirs: starred, so no automatic limit drops them
+ *  (they came back as 16 and were gone 5 minutes later on Free). Snapshot, closed-window and restore-point kinds stay. */
+export const keepRestored = (sessions: Session[]): Session[] => sessions.map((s) => (s.kind === "auto" ? { ...s, starred: true } : s));

@@ -2980,7 +2980,7 @@
   "owner": "Satya",
   "title": "Claims and dark-patterns check: BotBhai add-on pages (Thursday)",
   "details": "Follow your SOP. Check the add-on pages for unbacked results, WhatsApp claims (the number is parked), price and renewal wording.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "00-hq/site/botbhai/add-ons/index.html",
@@ -2991,17 +2991,14 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-31T00:58:44Z",
-  "model": "@cf/openai/gpt-oss-120b",
+  "updated": "2026-12-31T01:27:37Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 13: the quoted words \"*Details*\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 21: the quoted words \"*Ask Akhil*\" are not in the file reviewed; copy them exactly or drop the finding"
+   "line 25: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- line 13: the quoted words \"*Details*\" are not in the file reviewed; copy them exactly or drop the finding\n- line 21: the quoted words \"*Ask Akhil*\" are not in the file reviewed; copy them exactly or drop the finding",
-  "draft_prev": "**Scope:** `00-hq/site/botbhai/add-ons/index.html` · Add‑on overview page for BotBhai (Starter pack, Win‑back, Annual plan, Website glow‑up)\n\n**Findings (max 10, P0 first):**\n\n1. **P0 · L3 · “₹4,999 one time, per website”**  \n   *Rule:* L3 – Total price must be a single final price with a clear billing interval.  \n   *Fix:* State “One‑time payment of ₹4,999 per website. No recurring fees.”\n\n2. **P0 · L8 · “Pay for 10 months, use BotBhai for 12”**  \n   *Rule:* L8 – Subscription auto‑renewal must be shown at the renewal price and cancellation must be easy. The text does not disclose renewal price or cancellation steps.  \n   *Fix:* Add “The plan renews automatically at ₹ X per month after 12 months. Cancel anytime in your account settings.”\n\n3. **P0 · L6 · “*Details*” button that directly adds the add‑on to the cart**  \n   *Rule:* L6 – No pre‑ticked consent or add‑on activation. Clicking the card should not add the item without a separate confirmation.  \n   *Fix:* Require an explicit “Add to cart” step after the user reviews the add‑on details.\n\n4. **P0 · L7 · “Every BotBhai plan starts with a free 14-day pilot, and nothing is billed before you say yes”**  \n   *Rule:* L5 – Delivery must explain how and when the digital item arrives. The note does not describe delivery.  \n   *Fix:* Add: “The pilot is delivered via email with a setup link; you will receive access within 24 hours of sign‑up.”\n\n5. **P0 · L12 · “*Ask Akhil*” button linking to a generic sign‑up form**  \n   *Rule:* L11 – Disguised ads must be labelled. The button appears as a sales prompt but is not marked as an advertisement.  \n   *Fix:* Label the button “*Contact Akhil*” or move it to a neutral “Contact us” section without promotional styling.\n\n6. **P0 · L23 · “₹4,999 one time, per website” (Website glow‑up) – no GST wording**  \n   *Rule:* L23 – GST text must not appear without a GSTIN. The page correctly omits GST wording.  \n   *Fix:* No change needed now; ensure any future “incl. GST” addition is accompanied by a valid GSTIN.\n\n7. **P0 · L27 · “We use your number only to reply to your request”**  \n   *Rule:* L27 – Marketing and WhatsApp opt‑in must be separate. The statement implies the number may be used for marketing without an explicit opt‑in.  \n   *Fix:* Add a clear opt‑in checkbox: “I agree to receive marketing messages via WhatsApp” (unchecked by default).\n\n**Claims backed by the files:** None – all highlighted statements are either missing from COMPANY FACTS or contradict it (e.g., WhatsApp claim, urgency, refund timeline).\n\n**Not legal advice:** checked against Kalpa checks L1‑L30 only.  \n\n**Lawyer read:** NEEDS LAWYER – Refund wording, GST implications, and any future subscription‑price changes should be reviewed by counsel.",
-  "best_rank": -2
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 25: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
  },
  {
   "id": "L-M-b3-tracker-2026w52-pack-r3",
@@ -3020,7 +3017,20 @@
   "status": "todo",
   "created": "2026-12-31T00:00:00Z",
   "source_task": "M-b3-tracker-2026w52-pack-r3",
-  "pack": true
+  "pack": true,
+  "updated": "2026-12-31T01:32:11Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 10: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 11: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 9: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 10: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 11: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 13: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+  "draft_prev": "Scope: 00-hq/knowledge/marketing/packs/M-b3-tracker-2026w52-r3.md · Marketing pack (posts, carousel, reel, page FAQ, outreach) for free exam study tracker on Kalpa Labs' Telegram channel\n\nFindings (max 10, P0 first):\n1. P0 · L3 · \"policy pages 1.0, merged 19 Dec 2026\" · Rule: Terms/Refund/Shipping pages are drafts, not live per COMPANY FACTS · Fix: Change to \"policy pages drafted; not live yet\" or remove the \"merged\" claim\n2. P0 · L12 · \"Carousel script\" and \"Reel script\" sections exist · Rule: Only Telegram channel permitted; carousel/reel are Instagram formats · Fix: Remove carousel and reel assets or re-label as Telegram-compatible formats (e.g., multi-message thread, video file for Telegram)\n3. P0 · L8 · \"Reply STOP and we won't write again\" in outreach · Rule: TRAI prohibits unsolicited SMS/calls; no consent mechanism shown · Fix: Add \"Sent only to users who opted in via Telegram channel\" or restrict outreach to Telegram broadcast with opt-in\n4. P1 · L13 · \"Free exam study tracker\" appears in all posts · Rule: COMPANY FACTS confirms \"exam study tracker\" is free today · Fix: Match (verified)\n5. P1 · L5 · No guaranteed results, best app, prices, WhatsApp, AI build claims · Rule: Banned claims absent · Fix: Match (clean)\n6. P2 · L1 · Seller identity and grievance officer only on terms page (not in posts) · Rule: SITE-WIDE block says \"a post that lacks these is not a finding\" · Fix: Match (site-wide covered)\n7. P2 · L22 · Posts link to /kits/app/ not terms page · Rule: Channel description should link terms; post links to app OK · Fix: Ensure Telegram channel description has terms link (Akhil action)\n8. P2 · L12 · Kavach queue: 6 posts have hook >16 words · Rule: Quality flag, not legal · Fix: Shorten first line to ≤16 words naming reader's problem\n9. P2 · L3 · FAQ says \"tracker is free today\" · Rule: COMPANY FACTS uses \"free today\" language · Fix: Match (consistent with company facts)\n10. P2 · L11 · Exam prep claims (daily topics, streak, offline) · Rule: Education service, not health/finance advice · Fix: Match (allowed)\n\nFacts check: \"Free exam study tracker\" matches COMPANY FACTS (free today); no prices in pack; no refund claims; \"policy pages merged 19 Dec 2026\" contradicts COMPANY FACTS (drafts, not live); outreach channel unspecified\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - outreach message may constitute unsolicited commercial communication under TRAI if sent without verifiable opt-in consent; terms/refund/shipping page status affects consumer law disclosures",
+  "best_rank": -4
  },
  {
   "id": "L-OW-first-legal-compliance",

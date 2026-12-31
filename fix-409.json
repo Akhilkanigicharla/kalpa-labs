@@ -1,0 +1,14 @@
+{
+ "id": "fix-409",
+ "title": "Free builder and n8n morning note work again (PR 409)",
+ "next": [
+  "PR 410 first (main's own page checks are red), then on Akhil's yes merge 409 when green and see the next builder run on main take a T- task",
+  "Stop handing out the same team job twice: feeder.py adds W-<id> and the brain's task_intake.py adds OW-<id>",
+  "n8n: let the Telegram send step try again after a dropped connection (29 Dec's 9 PM note was lost that way)"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-31T10:06:29+00:00",
+ "pr": 409,
+ "at": "2026-12-31T10:06:29+00:00"
+}

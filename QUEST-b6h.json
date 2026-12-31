@@ -1,0 +1,20 @@
+{
+ "id": "QUEST-b6h",
+ "title": "Quest b6h: Ledger Peaks: draft data processing agreement and privacy terms",
+ "next": [
+  "A draft for review, not legal advice: say so in the first line. Cover the processor's duties, breach notice, deletion on request, data region and a table of outside services named in the files. Write UNKNOWN where the files give no answer."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-31T09:17:17+00:00",
+ "world": "legal",
+ "role": "legal-privacy",
+ "checker": "legal-compliance",
+ "proof": "all five parts are there and every service named is in the files",
+ "read": [
+  "06-finops/README.md",
+  "06-finops/PLAN.md",
+  "01-botbhai/botbhai/web/legal/dpa.html"
+ ],
+ "at": "2026-12-31T09:17:17+00:00"
+}

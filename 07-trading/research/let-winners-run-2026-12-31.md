@@ -21,3 +21,15 @@ That split is made after the fact: nobody knows at entry how long a trade will l
 - The setups themselves were picked over the years by looking at this same price history, so 2018 to 2024 is not fully unseen.
 - Gold rose from about $1,100 to over $3,500 in these years. Holding buys longer earns from that rise, so buys and sells are shown apart.
 - A loose stop breaks his rule that a trade in profit must not close at a loss. How often that happens is counted. It could only go to the demo on his own yes.
+
+## Result (run 52953717599, 31 Dec 2026, simulated)
+
+Chosen on 2010 to 2017: every setup, only with the 12-month trend, the stop left alone for one week (+$9,834, 4,651 trades, t 1.96; luck line for 72 tries 2.41).
+
+| 2018 to 2024, $10,000, double costs | Trades | Wins (a quarter of the risk or more) | Tiny wins | Losers | Result | Worst drop | Profit factor | Good years |
+|---|---|---|---|---|---|---|---|---|
+| Let it run a week | 3,911 | 524 (13%) | 17 | 3,370 | +$1,982 | $5,054 | 1.07 | 4 of 7 |
+| His exact steps, same trades | 4,602 | 756 (16%) | 2,147 | 1,699 | -$1,492 | $2,095 | 0.88 | 2 of 7 |
+
+At normal costs: +$3,177 against -$106. **Failed**: profit factor under 1.10, four good years, the best 1% of trades carry it (without them -$6,510), and the same trades on
+random days do as well (it beats 42 of 100). So holding longer earns from gold's long trend and not from the entries. The longest run of losers was 174. 2025 to 2026 was not opened.

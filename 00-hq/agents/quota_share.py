@@ -51,3 +51,13 @@ def skip_name(key, model, err):
     """What to leave alone for the rest of this run. 24 Dec 2026: one busy free model ("rate-limited upstream") made us skip all
     of OpenRouter for the run, while its other free models still answered."""
     return f"{key}|{model}" if "upstream" in err_text(err) else key
+
+
+def refused(usage, key, model, err, why=""):
+    """Count one refused or failed call by its code (31 Dec 2026: the usage files counted calls but not why they failed, so
+    a model that answered 503 all day looked like one that answered). Kept as usage["refused"]["KEY|model|code"].
+    Returns the log line."""
+    code = getattr(err, "code", None) or ("timeout" if isinstance(err, TimeoutError) else type(err).__name__)
+    k = f"{key}|{model}|{code}"
+    usage.setdefault("refused", {})[k] = usage.setdefault("refused", {}).get(k, 0) + 1
+    return f"  model {model} failed: {type(err).__name__} {str(err)[:80]} {why}"

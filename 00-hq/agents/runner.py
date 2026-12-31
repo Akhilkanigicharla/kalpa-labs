@@ -318,7 +318,7 @@ def load_usage(world, folder=USAGE_DIR):
 def save_usage(world, folder=USAGE_DIR):
     os.makedirs(folder, exist_ok=True)
     out = {"date": USAGE.get("date", today()), "google_date": quota_clock.day(quota_clock.GEMINI), "calls": USAGE.get("calls", {}),
-           "spent": USAGE.get("spent", []), "tokens": USAGE.get("tokens", {}), "spent_models": quota_clock.closed(USAGE)}
+           "spent": USAGE.get("spent", []), "tokens": USAGE.get("tokens", {}), "spent_models": quota_clock.closed(USAGE), "refused": USAGE.get("refused", {})}
     with open(os.path.join(folder, world + ".json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -477,7 +477,7 @@ def call(models, messages, env, post):
         except Exception as e:  # next model; never print keys. Busy (5xx), slow or still-429 models sit out the rest of the run:
             if getattr(e, "code", 0) in (429, 500, 502, 503, 504) or isinstance(e, TimeoutError):  # 24 Dec: 568x 503, 175 timeouts a day
                 RUN_SKIP.add(f"{key}|{model}")
-            print(f"  model {model} failed: {type(e).__name__} {str(e)[:80]} {quota_clock.why(quota_share.err_text(e))}", file=sys.stderr)
+            print(quota_share.refused(USAGE, key, model, e, quota_clock.why(quota_share.err_text(e))), file=sys.stderr)  # 31 Dec: every refusal counted
     return None, None
 
 

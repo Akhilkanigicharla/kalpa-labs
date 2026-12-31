@@ -1143,7 +1143,7 @@
    "created": "2026-12-28T04:28:39Z",
    "tries": 0,
    "coder_model": null,
-   "last_try": "2026-12-31T02:15:06Z"
+   "last_try": "2026-12-31T04:32:59Z"
   },
   {
    "id": "S9cfd5cc5",
@@ -1212,6 +1212,23 @@
    "check": "Run Lighthouse performance audit. The 'Render blocking requests' score should improve, and motion.css should no longer appear in the list of render-blocking resources for users with prefers-reduced-motion: reduce.",
    "model": "qwen/qwen3.8-27b",
    "created": "2026-12-30T04:26:51Z",
+   "tries": 0
+  },
+  {
+   "id": "Sd335a0c8",
+   "product": "hq-site",
+   "status": "needs_sir",
+   "why_status": "touches a protected subject",
+   "title": "Defer tap.css to unblock first paint",
+   "why": "Lighthouse flags tap.css as a render-blocking request. It only adds a small tap-ripple animation and a footer link width rule, neither of which is needed for the initial text and layout to appear. Deferring it removes it from the critical path.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/motion.css ; https://kalpalabs.dpdns.org/tap.css",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "In the <head> of index.html, change the tap.css link tag from <link rel=\"stylesheet\" href=\"/tap.css\"> to <link rel=\"preload\" href=\"/tap.css\" as=\"style\" onload=\"this.onload=null;this.rel='stylesheet'\"> and add a <noscript><link rel=\"stylesheet\" href=\"/tap.css\"></noscript> fallback immediately after it.",
+   "check": "Run Lighthouse on the home page and confirm tap.css no longer appears in the 'Render blocking requests' audit.",
+   "model": "qwen/qwen3.8-27b",
+   "created": "2026-12-31T04:27:16Z",
    "tries": 0
   }
  ]

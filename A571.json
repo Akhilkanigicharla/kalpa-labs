@@ -1,0 +1,12 @@
+{
+ "id": "A571",
+ "title": "Skill distill before/after (reel)",
+ "next": [
+  "PR 400 stays draft until main's design, gate, engineering and slopcheck checks are green; then re-run PR 400's checks and report once to the coordinator. After Sir merges it, read the 5:32 AM IST run's results on PR 238's branch and report before vs after."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:21:52+00:00",
+ "pr": 400,
+ "at": "2026-12-31T09:21:52+00:00"
+}

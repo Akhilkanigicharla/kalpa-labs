@@ -22,6 +22,10 @@ CSP = None
 # Init scripts run before the parser makes <html>, so document.documentElement is still null there: wait for it.
 DARK = """(()=>{const set=()=>{const d=document.documentElement;if(d){d.dataset.theme='dark';return true}return false};
 if(!set())new MutationObserver((_,o)=>{if(set())o.disconnect()}).observe(document,{childList:true})})()"""
+# Record Blob sizes as download links are created so the test does not fetch(blob:...), which connect-src 'self' blocks.
+BLOB_SIZES = """(()=>{const m=new Map();window.__blobSizes=m;const mk=URL.createObjectURL.bind(URL),rm=URL.revokeObjectURL.bind(URL);
+URL.createObjectURL=o=>{const u=mk(o);if(o&&typeof o.size==='number')m.set(u,o.size);return u};
+URL.revokeObjectURL=u=>{m.delete(u);return rm(u)}})()"""
 
 
 def csp_from_toml():
@@ -136,7 +140,7 @@ def run(pg, base, scheme, shots):
     pg.wait_for_selector("#x-done:not([hidden])", timeout=90000)
     href = pg.get_attribute("#x-dl", "href") or ""
     ok(href.startswith("blob:"), "no download link after export")
-    size = pg.evaluate("fetch(document.getElementById('x-dl').href).then(r=>r.blob()).then(b=>b.size)")
+    size = pg.evaluate("window.__blobSizes.get(document.getElementById('x-dl').href) || 0")
     ok(size > 20000, f"video file is only {size} bytes")
     if shots:
         pg.screenshot(path=f"{shots}/mapstory-{scheme}-exported.png")
@@ -155,6 +159,7 @@ def main():
         b = p.chromium.launch()
         for scheme in ("light", "dark"):
             ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme)
+            ctx.add_init_script(BLOB_SIZES)
             if scheme == "dark":
                 ctx.add_init_script(DARK)
             pg = ctx.new_page()

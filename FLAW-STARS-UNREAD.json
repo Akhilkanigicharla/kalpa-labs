@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-STARS-UNREAD",
+ "title": "Agent ratings: count only work that was read, and flag a role that fails",
+ "next": [
+  "00-hq/agents/org/performance.py counts status 'review' as finished, so five roles show 4.5 stars with 25 unread drafts each and no used job; a role with 8 of 8 rejected shows 3 stars and 'keep'. Change: only done, approved, published and rejected count; a role with 8 or more judged jobs and under half accepted is marked retrain whatever the company mean. Tests in test_org.py: unread jobs give no stars; 0 of 8 accepted is never 'keep'; leaderboard prints 'not judged yet' for roles with only unread work."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T14:10:42+00:00",
+ "at": "2026-12-31T14:10:42+00:00"
+}

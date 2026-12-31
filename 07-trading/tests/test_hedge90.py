@@ -37,3 +37,11 @@ def test_reel_basket_wins_on_a_pullback_and_dies_in_a_trend():
 
 def test_two_equal_legs_cancel():
     p = path(100, 101, 103, 102, 104); o = p[0]; buy = o[4] - (o[0] + .2); sell = o[0] - (o[4] + .2); assert buy + sell == pytest.approx(-0.4)
+
+
+def test_one_formula_walk():
+    O = pytest.importorskip("one_formula"); p = path(100, 102, 104, 101, 95); z = np.zeros(5, bool); a = lambda v, x=-1, g=np.inf: O.walk(*p, np.array([0]), np.array([x]), np.array([1]), np.array([4.0]), np.array([g]), v, .2, z, True)  # noqa: E731
+    assert a(O.PLAIN)[1][0] == pytest.approx(-1.0)                                     # no steps: back to the first stop at 96.2
+    assert a(O.STEPS)[1][0] == pytest.approx(0.05)                                     # best +0.95R: the stop had moved to the entry plus costs
+    assert a(O.PLAIN, 3)[1][0] == pytest.approx((104 - 100.2) / 4)                     # closed by time at the open of minute 3
+    assert a(O.PLAIN, -1, .5)[1][0] == pytest.approx(.5)

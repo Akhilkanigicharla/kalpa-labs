@@ -57,7 +57,11 @@ def _norm(t: pd.DataFrame, name: str, cfg: str = "") -> pd.DataFrame:
 def sim_lists(m: pd.DataFrame) -> pd.DataFrame:
     """Every setup's trades from the test's own generators (the functions behind the research lists), on prices m."""
     import exhaustion_mean as EM, live_gates as L, new_families as N, stack_hours_v17 as SH, volume_profile as VP, world_cup as WC
-    gs, ge = L.gates(m, events_csv=SH.events_file(m), extended=True); closed = N.closed_mask(m, gs, ge); out = []
+    import demo_audit_why as W
+    gs, ge = L.gates(m, events_csv=SH.events_file(m), extended=True); closed = N.closed_mask(m, gs, ge); out = []; late = {}
+
+    def clip(name, sig):                                    # the builders skip a trade whose exit has not come by the last bar
+        sig, late[name] = W.clip_exit(sig, len(m)); return sig
 
     def add(what, fn):
         try:
@@ -66,7 +70,7 @@ def sim_lists(m: pd.DataFrame) -> pd.DataFrame:
             print("GENFAIL", what, repr(e)[:300], flush=True)
 
     def lower():
-        sigs = SH.lower_signals(m); res = []
+        sigs = {n: clip(n, g) for n, g in SH.lower_signals(m).items()}; res = []
         for cfg, k, hr in (("k1h15", 1, 15), ("k2h23", 2, 23)):
             low = SH.lower_list(m, closed, sigs, k, hr)
             res += [_norm(g, n, cfg) for n, g in low.groupby("name")]
@@ -74,10 +78,11 @@ def sim_lists(m: pd.DataFrame) -> pd.DataFrame:
     add("lower four", lower)
     for name, sig in (("Donchian H4", lambda: N.donchian(m, "4h")), ("Volume profile H1", lambda: VP.signals(m, np.ones(len(m)))),
                       ("Williams breakout", lambda: WC.williams(m)), ("EMT M5", lambda: EM.signals(m))):
-        add(name, lambda name=name, sig=sig: [_norm(N.trades(m, closed, sig(), N.SPREAD), name)])
+        add(name, lambda name=name, sig=sig: [_norm(N.trades(m, closed, clip(name, sig()), N.SPREAD), name)])
     for k, w in L.WEIGHTS.items():
         setup, side, tf = k.split()
         add(k, lambda k=k, w=w, setup=setup, side=side, tf=tf: [_norm(L.run(m, gs, ge, setup, side, tf, max_stop=1.5 * L.BUDGET * w, spread=L.SPREAD, cost=0.0), k)])
+    print("UNENDED entries whose exit signal had not come by the last bar (the builders drop these):", late, flush=True)
     return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
 
 
@@ -166,6 +171,9 @@ def main(oanda: str, gc1: str | None = None, gc5: str | None = None) -> int:
         print("MATCH both | real:", tally(both, "real_usd"), "| test:", tally(both, "test_usd"), flush=True)
         print("MATCH only real | ", tally(mt[mt.in_test == "no"], "real_usd"), flush=True)
         print("MATCH only test | ", tally(extra, "usd"), "| trades still open at the last price:", int((extra.t_out >= m2.index[-1]).sum()), flush=True)
+        import demo_audit_why as W, new_families as N, stack_hours_v17 as SH
+        mm = m2[m2.index >= "2026-03-01"]; gs, ge = L.gates(mm, events_csv=SH.events_file(mm), extended=True)
+        W.show(mm, real, mt, N.closed_mask(mm, gs, ge), TOL)
         print("ONLYTEST table\n" + extra[["t_in_utc", "name", "cfg", "ran_on", "side", "entry", "stop", "exit", "t_out", "r", "lot", "usd"]].assign(r=extra.r.round(2)).to_string(), flush=True)
         for v, g in sim.sort_values("t_in").groupby("ran_on", sort=False):
             print("TESTV", v, "| test, same weeks:", tally(g, "usd"), flush=True)

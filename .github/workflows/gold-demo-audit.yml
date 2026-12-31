@@ -12,6 +12,7 @@ on:
       - 07-trading/research/demo_audit_data.py
       - 07-trading/research/demo_audit_guards.py
       - 07-trading/research/demo_audit_more.py
+      - 07-trading/research/demo_audit_why.py
       - 07-trading/research/validation/demo-real-trades-2026-12-31.csv
       - .github/workflows/gold-demo-audit.yml
 permissions:

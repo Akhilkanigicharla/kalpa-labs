@@ -102,3 +102,19 @@ def test_win_rate_split_tells_scratch_wins_from_real_ones():
     d = M.split(usd, r, np.full(6, 0.01))
     assert d["win_pct"] == 66.7 and d["real_win_pct"] == 16.7 and d["scratch_win_pct"] == 50.0
     assert d["avg_scratch_win"] == 0.4 and d["avg_loss"] == -10.0 and d["usd"] == 11 and d["usd_from_scratch_wins"] == 1
+
+
+def test_clip_exit_keeps_trades_whose_exit_is_past_the_file():
+    import demo_audit_why as W
+    sig = pd.DataFrame(dict(ei=[1, 5, 8], side=[1, -1, 1], xi=[4, 10, 25]))
+    out, late = W.clip_exit(sig, 10)
+    assert late == 2 and list(out.xi) == [4, 9, 9] and list(sig.xi) == [4, 10, 25]
+
+
+def test_day_gaps_runs_through_each_days_fills():
+    idx = pd.to_datetime(["2026-12-10 10:00", "2026-12-14 09:00", "2026-12-14 15:00", "2026-12-16 11:00"])
+    p = pd.DataFrame(dict(gap=[3.0, 10.0, 12.0, 20.0], src=["oanda", "fill", "fill", "fill"]), index=idx)
+    xs, ys = D.day_gaps(p, pd.Timestamp("2026-12-11 20:00"), 4.0)
+    assert list(ys) == [4.0, 11.0, 20.0] and len(xs) == 3
+    at = lambda t: float(np.interp(pd.DatetimeIndex([t]).as_unit("ns").asi8.astype(float), xs, ys)[0])
+    assert at("2026-12-14 12:00") == 11.0 and 11.0 < at("2026-12-15 12:00") < 20.0 and at("2026-12-30 00:00") == 20.0

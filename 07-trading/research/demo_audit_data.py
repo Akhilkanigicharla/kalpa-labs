@@ -3,8 +3,8 @@
 Akhil: "you are giving wrong backtest numbers that's why bot is losing the trades in the live". This file only loads
 things: the real demo trades (research/validation/demo-real-trades-2026-12-31.csv, read from the broker's deal lines on
 the demo server, times UTC), the test's OANDA 1-minute prices, and Yahoo GC=F futures minutes for the days OANDA's public
-file does not reach. Futures are moved onto spot by the gap seen where both exist and at the real fills (a straight line
-in time), so every figure after OANDA's last bar is marked "futures prices" in the report.
+file does not reach. Futures are moved onto spot by the gap seen where both exist (a straight line) and, after OANDA
+ends, by each day's gap at the real fills, so every figure after OANDA's last bar is marked "futures prices".
 Research only: no secrets, no server, no orders."""
 from __future__ import annotations
 
@@ -87,8 +87,17 @@ def basis_points(m: pd.DataFrame, gc: pd.DataFrame, real: pd.DataFrame, spread: 
     return pd.concat(pts).sort_index()
 
 
+def day_gaps(p: pd.DataFrame, t0, g0: float) -> tuple[np.ndarray, np.ndarray]:
+    """Knots for the gap after OANDA ends: the line's value at OANDA's last bar, then each day's median gap at the real fills."""
+    f = p[p.src == "fill"]; d = f.groupby(f.index.normalize()).gap.median()
+    xs = [pd.Timestamp(t0).value] + [(k + pd.Timedelta("12h")).value for k in d.index]
+    return np.array(xs, float), np.array([g0] + list(d.values), float)
+
+
 def splice(m: pd.DataFrame, gc: pd.DataFrame | None, real: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
-    """OANDA to its last bar, then futures minus a straight-line gap. info says how good the join is."""
+    """OANDA to its last bar, then futures minus the gap to spot. The gap is a straight line where both exist; after
+    OANDA ends it runs through each day's median gap at the real fills (a line alone drifted $2 to $17 off those fills).
+    info says how good the join is; miss_left_out = each fill day predicted from the other days only."""
     info = dict(oanda_first=str(m.index[0]), oanda_last=str(m.index[-1]), futures=None)
     if gc is None or gc.index[-1] <= m.index[-1]:
         return m, info
@@ -100,13 +109,23 @@ def splice(m: pd.DataFrame, gc: pd.DataFrame | None, real: pd.DataFrame) -> tupl
     k, c = line(np.ones(len(p), bool)); res = p.gap.values - (c + k * days)
     k, c = line(np.abs(res) <= max(3 * np.median(np.abs(res)), 0.5))          # second pass without the far points
     fit = lambda idx: c + k * ((idx - p.index[0]).total_seconds().values / 86400.0)
-    res = p.gap.values - fit(p.index)
-    tail = gc[gc.index > m.index[-1]]
-    out = pd.concat([m, tail.sub(fit(tail.index), axis=0)])
-    info.update(futures=f"{tail.index[0]} to {tail.index[-1]}", rows=int(len(tail)), gap_first=round(float(fit(p.index[:1])[0]), 2),
-                gap_last=round(float(fit(tail.index[-1:])[0]), 2), gap_per_day=round(float(k), 3), points=int(len(p)),
-                fills_used=int((p.src == "fill").sum()), miss_median=round(float(np.median(np.abs(res))), 2),
-                miss_p95=round(float(np.quantile(np.abs(res), 0.95)), 2), miss_at_fills=round(float(np.median(np.abs(res[(p.src == "fill").values]))), 2) if (p.src == "fill").any() else None)
+    tail = gc[gc.index > m.index[-1]]; fills = p[p.src == "fill"]; g0 = float(fit(m.index[-1:])[0])
+    if len(fills):
+        xs, ys = day_gaps(p, m.index[-1], g0); gap = lambda idx: np.interp(idx.as_unit("ns").asi8.astype(float), xs, ys)
+    else:
+        gap = fit
+    out = pd.concat([m, tail.sub(gap(tail.index), axis=0)])
+    info.update(futures=f"{tail.index[0]} to {tail.index[-1]}", rows=int(len(tail)), gap_at_join=round(g0, 2), gap_last=round(float(gap(tail.index[-1:])[0]), 2),
+                line_per_day=round(float(k), 3), points=int(len(p)), fills_used=int(len(fills)),
+                miss_overlap=round(float(np.median(np.abs((p.gap.values - fit(p.index))[(p.src == "oanda").values]))), 2))
+    if len(fills):
+        info["miss_at_fills"] = round(float(np.median(np.abs(fills.gap.values - gap(fills.index)))), 2); left = []
+        for d, g in fills.groupby(fills.index.normalize()):                     # honest check: predict a day from the others
+            q = p[~((p.src == "fill") & (p.index.normalize() == d))]
+            if (q.src == "fill").any():
+                x2, y2 = day_gaps(q, m.index[-1], g0); left += list(np.abs(g.gap.values - np.interp(g.index.as_unit("ns").asi8.astype(float), x2, y2)))
+        info["miss_left_out"] = round(float(np.median(left)), 2) if left else None
+        info["gap_by_day"] = {str(pd.Timestamp(int(x)).date()): round(float(y), 1) for x, y in zip(xs[1:], ys[1:])}
     return out, info
 
 

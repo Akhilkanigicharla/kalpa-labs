@@ -12,7 +12,8 @@
     offline: "You seem to be offline. Connect to the internet and try again.",
     net: "We could not check just now. Your payment is safe. Try again in a minute, or write to {support} with your payment ID.",
     wait: "Checking your payment…",
-    back: "Found it. Opening your purchase…"
+    back: "Found it. Opening your purchase…",
+    nosave: "We found your payment, but this browser would not save it (private window, or its storage is full or switched off). Open this page in a normal browser window and paste the ID again, or write to {support} with your payment ID."
   };
   // Emails wrap and add spaces; a payment ID has none.
   function tidy(text) { return String(text == null ? "" : text).replace(/\s+/g, ""); }
@@ -30,7 +31,14 @@
     return last || { ok: false, status: 0, message: "" };
   }
 
-  if (typeof module !== "undefined" && module.exports) { module.exports = { tidy: tidy, bringBack: bringBack, PID: PID, WORDS: WORDS }; return; }
+  // Save the signed purchase record and read it back. In: the browser's store and the record. Out: true only when it is really there,
+  // because a blocked or full store either throws or quietly keeps nothing, and a reload would then show the same empty box.
+  function keep(store, unlock) {
+    var key = "kalpa-unlock:" + unlock.item, text = JSON.stringify(unlock);
+    try { store.setItem(key, text); return store.getItem(key) === text; } catch (e) { return false; }
+  }
+
+  if (typeof module !== "undefined" && module.exports) { module.exports = { tidy: tidy, bringBack: bringBack, keep: keep, PID: PID, WORDS: WORDS }; return; }
   if (typeof document === "undefined") return;
 
   var box = document.getElementById("restoreBox"); if (!box) return;
@@ -54,7 +62,8 @@
     busy = true; go.disabled = true; go.textContent = WORDS.wait; say("");
     bringBack(pid, unlocks, post).then(function (r) {
       if (r.ok) {
-        try { localStorage.setItem("kalpa-unlock:" + r.unlock.item, JSON.stringify(r.unlock)); } catch (e) { /* private mode: the reload below shows the same box */ }
+        var store = null; try { store = localStorage; } catch (e) { /* storage switched off: even reading it throws */ }
+        if (!store || !keep(store, r.unlock)) { done(); say(WORDS.nosave.replace("{support}", support), true); return; } // no reload: it would only show this box again
         say(WORDS.back); location.reload(); return;
       }
       done(); say(r.message || WORDS.net.replace("{support}", support), true);

@@ -10,7 +10,7 @@ const site = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const SRC = site("restore-box.js");
 const m = { exports: {} };
 new Function("module", SRC)(m);
-const { tidy, bringBack, PID, WORDS } = m.exports;
+const { tidy, bringBack, keep, PID, WORDS } = m.exports;
 const PAGES = { "agent-team/download/index.html": ["agentteam-setup", "agentteam"], "map-story/download/index.html": ["storypack", "mapstory", "chartstory", "mapstory-pro"], "map-story/order/index.html": ["mapstory-video"] };
 const UNLOCK = (item) => ({ item, pid: "pay_ABC1234567", exp: 0, sig: "s".repeat(64) });
 // A stand-in for /apps/api/restore: one payment, bought as `bought`.
@@ -67,14 +67,27 @@ test("nothing that was on the pages before is gone: the older ways to restore ar
 test("the script talks only to this site, keeps only the signed record, and follows the pages' no-inline rule", () => {
   assert.equal((SRC.match(/fetch\(/g) || []).length, 1); assert.match(SRC, /post\("\/apps\/api\/restore"/);
   assert.ok(!/https?:\/\//.test(SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "no outside address");
-  assert.equal((SRC.match(/localStorage\.setItem/g) || []).length, 1); assert.match(SRC, /"kalpa-unlock:" \+ r\.unlock\.item/);
+  assert.equal((SRC.match(/\.setItem\(/g) || []).length, 1); assert.match(SRC, /"kalpa-unlock:" \+ unlock\.item/);
   assert.ok(!/innerHTML|document\.write|eval\(/.test(SRC));
   for (const page of Object.keys(PAGES)) assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>|style="/.test(site(page).split('id="restoreBox"')[1].split("</div>")[0]), page);
   for (const w of Object.values(WORDS)) assert.ok(!/—|–/.test(w));
 });
 
+// Browser stores a buyer can really have: a working one, one that refuses (private window, full), one that quietly keeps nothing.
+const STORES = {
+  ok: (saved) => ({ setItem: (k, v) => { saved[k] = v; }, getItem: (k) => saved[k] ?? null }),
+  refuses: () => ({ setItem: () => { throw new Error("QuotaExceededError"); }, getItem: () => null }),
+  forgets: () => ({ setItem: () => {}, getItem: () => null }),
+};
+
+test("the purchase counts as saved only when it can be read back", () => {
+  const saved = {}; assert.equal(keep(STORES.ok(saved), UNLOCK("agentteam")), true); assert.ok(saved["kalpa-unlock:agentteam"]);
+  assert.equal(keep(STORES.refuses(), UNLOCK("agentteam")), false);
+  assert.equal(keep(STORES.forgets(), UNLOCK("agentteam")), false);
+});
+
 // The page wiring on a stand-in page.
-function page(bought, { online = true } = {}) {
+function page(bought, { online = true, store = "ok" } = {}) {
   const mk = () => ({ value: "", textContent: "", className: "", disabled: false, attrs: {}, on: {}, focused: 0,
     getAttribute(k) { return this.attrs[k] ?? null; }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; },
     addEventListener(k, f) { this.on[k] = f; }, focus() { this.focused++; } });
@@ -85,7 +98,7 @@ function page(bought, { online = true } = {}) {
     if (bought === "down") throw new Error("offline");
     const ok = b.unlocks === bought; return { status: ok ? 200 : 409, json: async () => (ok ? { paid: true, unlock: UNLOCK(bought) } : { error: "That payment was not for this app." }) }; };
   new Function("document", "fetch", "localStorage", "location", "navigator", "AbortSignal", "module", SRC)(
-    { getElementById: (id) => els[id] || null }, fetchFn, { setItem: (k, v) => { saved[k] = v; } }, { reload: () => { state.reloads++; } }, { onLine: online }, {}, undefined);
+    { getElementById: (id) => els[id] || null }, fetchFn, STORES[store](saved), { reload: () => { state.reloads++; } }, { onLine: online }, {}, undefined);
   return { els, saved, state, tap: async () => { els.rbGo.on.click(); await new Promise((r) => setTimeout(r, 5)); } };
 }
 
@@ -105,3 +118,13 @@ test("on the page: a failed check gives the button back and says the payment is 
   const wrong = page("tlb"); wrong.els.rbPid.value = "pay_ABC1234567"; await wrong.tap();
   assert.match(wrong.els.rbMsg.textContent, /not for this app/); assert.equal(wrong.state.reloads, 0);
 });
+
+test("on the page: when the browser cannot save the purchase it says so and does not reload into the same empty box", async () => {
+  for (const store of ["refuses", "forgets"]) {
+    const p = page("agentteam", { store }); p.els.rbPid.value = "pay_ABC1234567"; await p.tap();
+    assert.equal(p.state.reloads, 0, store); assert.equal(p.els.rbGo.disabled, false, store); assert.equal(p.els.rbGo.textContent, "Bring back my purchase");
+    assert.match(p.els.rbMsg.textContent, /found your payment.*would not save it.*help@example\.com/); assert.match(p.els.rbMsg.className, /err/);
+  }
+  assert.match(SRC, /store = localStorage; \} catch/, "a browser that throws on reading its storage is caught too");
+});
+

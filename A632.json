@@ -1,0 +1,11 @@
+{
+ "id": "A632",
+ "title": "BotBhai page in the order that sells (drafts 413 and 414)",
+ "next": [
+  "Drafts 413 (owner's own sum, three answers, demo card) and 414 (which promises need WhatsApp) wait for Akhil. After his yes: merge 413, then decide 414; the site deploy needs his go. Check: node --test 00-hq/site/tests/botbhai-loss.test.mjs; python3 00-hq/sales/desk/test_demo_prep.py"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:50:11+00:00",
+ "at": "2026-12-31T09:50:11+00:00"
+}

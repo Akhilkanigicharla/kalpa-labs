@@ -75,3 +75,10 @@ so it stays a weak proof.) Double costs, night fees, 0.01 lot steps, $10,000, 0.
 - Leak checks: 200 moments with every later price replaced by rubbish must give the same inputs; a brain trained on shuffled answers must score like a coin
   (AUC 0.48 to 0.52); entries one minute later must not turn the result over.
 - Whatever comes out goes in the ledger with its losers, passed or not. Nothing goes on the demo without his yes.
+
+## 7. One candidate added at 5:35 PM, before any run of this file
+
+The run of A640 (72 ways to let trades run, 52953717599) is in: letting every trade run a week with the 12-month trend made +$1,982 in 2018 to 2024 at double costs
+where his steps lost $1,492 on the same trades, but random days did as well (42 of 100), so it failed. Its choosing years (2010 to 2017) show one thing that fits his own
+rule: with his exact steps, only the H1 and H4 breakouts earn, and with the daily trend they had +$836, profit factor 1.32, worst drop $233. That one setting gets
+one check on 2018 to 2024, same marks, with the luck line for 34 + 1 + 72 tries. Its later years had not been looked at in this form when this was written.

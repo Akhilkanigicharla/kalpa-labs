@@ -2,6 +2,7 @@
 research/hedge-walls-formula-2026-12-31.md.
   python3 research/hedge90.py prep WORK FB_DIR M1_VOL.parquet FX_DIR MACRO.csv OUTSIDE.csv
   python3 research/hedge90.py test WORK M1_VOL.parquet OUTSIDE.csv
+  python3 research/hedge90.py slow FB_DIR M1_VOL.parquet
   python3 research/hedge90.py chronos WORK M1_VOL.parquet          comparison only
 Research only: no server, no orders. Simulated, not investment advice."""
 from __future__ import annotations
@@ -23,7 +24,7 @@ import gq_models as MD  # noqa: E402
 import gq_sim as Q  # noqa: E402
 from learn.luckbar import luck_bar  # noqa: E402
 
-CHOOSE, CHECK, LAST, TRIES = (2013, 2017), (2018, 2024), (2025, 2026), 34
+CHOOSE, CHECK, LAST, TRIES = (2013, 2017), (2018, 2024), (2025, 2026), 34          # the slow breakouts count on top, with the 72 settings they came from
 STOPS, BEST, HOURS = (0.5, 1.0), (0.10, 0.03, 0.01), (2, 6, 10, 14, 18)
 FEE = {1: 3 * Q.SWAP_LONG / 100, -1: 3 * Q.SWAP_SHORT / 100}                 # three nights, $ an ounce
 GB = dict(n_estimators=250, learning_rate=0.03, num_leaves=11, min_child_samples=150, colsample_bytree=0.4, subsample=0.7, subsample_freq=1, reg_lambda=5.0, random_state=0, n_jobs=-1, verbose=-1)
@@ -317,6 +318,25 @@ def test(work, price, ext_csv):
     (work / "hedge90.json").write_text(json.dumps(res, indent=1, default=str))
 
 
+def slow(fb, price):
+    """One more candidate, taken from the 72 settings of A640 (run 52953717599) on their choosing years alone: only the H1 and H4 breakouts, only with the daily trend,
+    his exact trailing steps. Its later years had not been looked at when this was written."""
+    t, _, _ = B.load(fb); tp = Tape(B.prices(price)); t = t[t.t_in.values.astype("datetime64[ns]") <= tp.ns[-1]].reset_index(drop=True); t = t[X.picks(t, tp.day)[("H1 and H4 breakouts", "with the daily trend")]].reset_index(drop=True); a = tp.at(t.t_in.values); x = np.minimum(np.searchsorted(tp.ns, t.t_out.values.astype("datetime64[ns]")), len(tp.o) - 1); s = t.side.values.astype(np.int64); fr = np.zeros(len(tp.o), bool); A = np.array(Q.EXITS["A"], float); lt = luck_bar(TRIES + 1 + 72, 7)["best_t_by_luck"]
+
+    def acc(a, x, q, ent, st, dbl=True):
+        r, e, pk, _, sf = Q.manage_all(tp.o, tp.h, tp.l, tp.slip, fr, a, x, s[q.index.values], ent, st, A, Q.SPREAD, Q.BUF, False); q = q.assign(e=tp.ns[e], r=r, pk=pk, sf=tp.ns[sf]).sort_values("t_in", kind="stable").reset_index(drop=True); z = Q.account(q, q.r.values, q.e.values, q.sf.values, np.ones(len(q)), True, dbl); z["risk_px"] = q.risk_px.values; return z, q.pk.values
+    for dbl in (True, False):
+        w = acc(a, x, t, t.entry.values, t.stop.values, dbl)
+        for yy in ((2010, 2017), CHECK): v = X.report(*w, *yy); say(f"SLOW his steps, H1 and H4 breakouts with the daily trend | {yy} | {'double' if dbl else 'normal'} costs", v)
+        if dbl: c = v
+    rng = np.random.default_rng(11); i = np.flatnonzero((t.t_in >= "2018").values & (t.t_in < "2025").values); ti = pd.DatetimeIndex(t.t_in.values[i]); days = pd.DatetimeIndex(tp.m.index.normalize().unique()); days = days[days.weekday < 5]; dy = days.year.values; mi = (ti - ti.normalize()).values; b = 0
+    for _ in range(100):
+        w = tp.at(np.array([rng.choice(days.values[dy == y]) for y in ti.year]).astype("datetime64[ns]") + mi); q = t.iloc[i].assign(t_in=tp.ns[w]); e = tp.o[w] + np.where(s[i] > 0, Q.SPREAD, 0.0); b += X.report(*acc(w, np.minimum(w + (x[i] - a[i]), len(tp.o) - 1), q, e, e - s[i] * q.risk_px.values), *CHECK)["profit"] < c["profit"]
+    why = [x for bad, x in ((c["trades"] < 100, "too few trades"), (c["profit"] <= 0, "loses after costs"), ((c["pf"] or 0) < 1.10, "wins too small for its losses"), (c["good_years"] < 5, "too many losing years"), (b < 95, f"beats only {b} of 100 random copies"), (c["t"] < lt, f"could be luck (t {c['t']}, needs {lt})")) if bad]
+    say(f"VERDICT slow breakouts, his steps: beats {b} of 100;", "PASSED" if not why else "failed: " + "; ".join(why))
+    if not why: say("LAST slow breakouts 2025-2026 double", X.report(*acc(a, x, t, t.entry.values, t.stop.values), *LAST))
+
+
 def chronos(work, price):
     """Amazon's Chronos-Bolt on daily closes, as a second opinion on the same 02:00 moments. It never chooses anything."""
     import torch
@@ -331,4 +351,4 @@ def chronos(work, price):
 
 
 if __name__ == "__main__":
-    dict(prep=prep, test=test, chronos=chronos)[sys.argv[1]](*sys.argv[2:])
+    dict(prep=prep, test=test, slow=slow, chronos=chronos)[sys.argv[1]](*sys.argv[2:])

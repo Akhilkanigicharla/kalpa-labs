@@ -83,6 +83,8 @@ jobs:
         run: python3 -u -W ignore research/hedge90.py prep /tmp/h90 /tmp/fb /tmp/oanda_m1_vol.parquet /tmp/fx /tmp/macro.csv /tmp/outside.csv
       - name: Hedge, walls and the new formula, 34 tries
         run: python3 -u -W ignore research/hedge90.py test /tmp/h90 /tmp/oanda_m1_vol.parquet /tmp/outside.csv
+      - name: Slow breakouts with the daily trend, his exact steps
+        run: python3 -u -W ignore research/hedge90.py slow /tmp/fb /tmp/oanda_m1_vol.parquet
       - name: Chronos beside it, comparison only
         continue-on-error: true
         run: |

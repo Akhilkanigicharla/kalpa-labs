@@ -52,9 +52,11 @@ export function limitStep(armed: boolean, count: number, limit: number | null): 
   return { fire: false, armed };
 }
 
-/** The restore points to delete: unstarred ones past the newest `keep`. Starred ones became the person's own. */
-export function pointsToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "point" | "starred">[], keep: number): string[] {
-  return sessions.filter((s) => s.kind === "auto" && s.point && !s.starred).sort((a, b) => b.createdAt - a.createdAt).slice(Math.max(0, keep)).map((s) => s.id);
+/** The restore points to delete: unstarred ones past the newest `keep`. Starred ones became the person's own.
+ *  `proUntil` (passed only once Pro or the trial has ended): points made while Pro was on are kept and don't count
+ *  toward the Free 3, so the trial ending deletes nothing (the Pro card promises it; 25 Dec 2026 review). */
+export function pointsToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "point" | "starred">[], keep: number, proUntil = 0): string[] {
+  return sessions.filter((s) => s.kind === "auto" && s.point && !s.starred && !(proUntil && s.createdAt <= proUntil)).sort((a, b) => b.createdAt - a.createdAt).slice(Math.max(0, keep)).map((s) => s.id);
 }
 /** True when the newest restore point already holds exactly these tabs (a second copy would add nothing). */
 export function samePoint(sessions: Session[], s: Pick<Session, "windows">): boolean {

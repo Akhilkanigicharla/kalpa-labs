@@ -10,7 +10,7 @@ import { markDone, pickSomeday } from "./someday";
 import { dropAutos, getSession, listSessions, putSession } from "./store";
 import { bannerSession } from "./tools";
 
-export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro"> }
+export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro">; proUntil?: () => Promise<number> }   // proUntil: when Pro or the trial ended (points made before stay)
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 let lock: Promise<unknown> = Promise.resolve();
 const serial = <T>(f: () => Promise<T>): Promise<T> => { const r = lock.then(f, f); lock = r.catch(() => {}); return r; };
@@ -28,7 +28,8 @@ async function keepPoint(d: PointDeps, s: Session, why: PointWhy): Promise<Sessi
   const back = await getSession(sealed.id);   // write, then read back: a point that can't be read is reported now, not on the bad day
   const check: PointCheck = back ? await checkPoint(back) : { id: sealed.id, state: "damaged", tabs: countTabs(sealed).tabs, reopen: 0 };
   await d.br.storage.local.set({ pointLast: { at: sealed.createdAt, id: sealed.id, why, state: check.state, tabs: check.tabs } });
-  await dropAutos(pointsToDrop(await listSessions(), (await cfg(d)).keep));
+  const ended = (await d.plan()) === "free" ? ((await d.proUntil?.()) ?? 0) : 0;
+  await dropAutos(pointsToDrop(await listSessions(), (await cfg(d)).keep, ended));
   return back ?? null;
 }
 

@@ -58,7 +58,7 @@ const appDeps = { get store() { return browser.storage.local as never; }, thanks
 const spareNow = () => syncSpare({ get store() { return browser.storage.local as never; }, list: listSessions, trash: () => listTrash(), restoreAll }).catch(() => 0);   // before a forever-delete too
 let spareT: ReturnType<typeof setTimeout> | undefined; const spareSoon = () => { spareT ??= setTimeout(() => { spareT = undefined; void spareNow(); }, 3000); };   // at most one run per 3 s
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
-const pointDeps = { br: browser, plan };
+const pointDeps = { br: browser, plan, proUntil: () => proUntil() };
 /** v2.4 payments: where the stored licence stands (lib/pay.ts). An expired key still says when it ended. */
 async function licenceStatus(now = Date.now()) {
   const { licence } = await browser.storage.local.get("licence");

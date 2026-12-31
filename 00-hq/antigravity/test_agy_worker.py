@@ -126,7 +126,13 @@ class Worker(unittest.TestCase):
         job, pr = self.hub.job(), self.hub.prs[0]
         self.assertEqual((job["pr"], pr["draft"], pr["base"], pr["head"]), (501, True, "main", "agy/j1"), self.out)
         got = subprocess.run(["git", "-C", f"{self.t}/hub.git", "diff", "--name-only", "main", "agy/j1"], capture_output=True, text=True).stdout.split()
-        self.assertEqual(sorted(got), sorted(SPEC["new_files"]))
+        entry = [f for f in got if f.startswith("00-hq/record/entries/")]
+        self.assertEqual(sorted(set(got) - set(entry)), sorted(SPEC["new_files"]))
+        show = lambda *a: subprocess.run(["git", "-C", f"{self.t}/hub.git", *a], capture_output=True, text=True).stdout
+        e = json.loads(show("show", f"agy/j1:{entry[0]}"))
+        self.assertEqual(list(e), ["id", "at", "who", "how_known", "asked", "changed", "where", "cause", "proof", "checked_by", "result", "replaces", "next", "known"])
+        self.assertEqual((e["who"]["kind"], e["checked_by"], entry[0]), ("antigravity", "not checked yet", f"00-hq/record/entries/{e['at'][:10]}/{e['id']}.json"))
+        self.assertTrue(show("log", "-1", "--format=%B", "agy/j1").strip().endswith("Worked-by: antigravity"))
         self.assertEqual(self.hub.door()["state"], "open")
         self.run_it(write=CODE)
         self.assertEqual(len(self.calls()), 1)      # answered: not taken twice

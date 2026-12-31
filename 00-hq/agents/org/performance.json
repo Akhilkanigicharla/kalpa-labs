@@ -1,13 +1,13 @@
 {
- "at": "2026-12-31T04:58:09Z",
+ "at": "2026-12-31T05:32:26Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 4.0,
-   "n": 44,
-   "rejected": 14
+   "n": 46,
+   "rejected": 16
   },
   {
    "agent": "Chief of staff",
@@ -406,7 +406,7 @@
    "role": "design-ui",
    "dept": "design",
    "stars": 4.5,
-   "n": 24,
+   "n": 25,
    "rejected": 0
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-31T04:58:09Z",
+ "updated": "2026-12-31T05:32:26Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 44,
+   "tasks": 46,
    "good": 30,
    "stars": 4.0,
-   "score": 3.86,
-   "rank_score": 0.5344,
+   "score": 3.81,
+   "rank_score": 0.5077,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -891,7 +891,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.55,
+   "score": 3.54,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -1464,11 +1464,11 @@
   "design-ui": {
    "name": "Product and UI designer",
    "dept": "design",
-   "tasks": 24,
-   "good": 24,
+   "tasks": 25,
+   "good": 25,
    "stars": 4.5,
-   "score": 4.52,
-   "rank_score": 0.862,
+   "score": 4.53,
+   "rank_score": 0.8668,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1935,7 +1935,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.21,
+   "score": 3.2,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2257,13 +2257,13 @@
  },
  "company_mean": 0.627,
  "dept_mean": {
-  "exec": 0.658,
+  "exec": 0.649,
   "product": 0.398,
   "rnd": 0.517,
   "eng": 0.425,
   "quality": 0.439,
   "security": 0.439,
-  "design": 0.912,
+  "design": 0.913,
   "content": 0.654,
   "marketing": 0.654,
   "sales": 0.653,

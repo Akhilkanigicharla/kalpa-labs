@@ -7777,6 +7777,38 @@
    "rice": 0.0,
    "id": "IDEA0485",
    "at": "2026-12-31T04:34:26Z"
+  },
+  {
+   "title": "Launch 'Campaign Strategist' API for B2B Marketing Automation",
+   "kind": "api",
+   "why": "The Campaign Strategist role has the highest task volume (34) with a 91% success rate (31 good) and a 4.0-star rating, indicating a proven, high-quality capability. Packaging this as a sellable API allows Kalpa Labs to monetize this specific strength directly, moving beyond internal use to a revenue-generating product for other businesses.",
+   "by": "mkt-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0486",
+   "at": "2026-12-31T05:32:58Z"
+  },
+  {
+   "title": "Develop 'X Manager' Browser Extension for Social Proof",
+   "kind": "extension",
+   "why": "The X manager role achieved a 100% success rate (9/9 good) with the highest star rating (4.0) among active roles. Creating a lightweight browser extension that leverages this high-reliability data to provide real-time social proof or engagement metrics can drive trust and conversions for Kalpa's existing exam kits and apps, fixing potential trust gaps in the sales funnel.",
+   "by": "mkt-gate",
+   "reach": 10000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0487",
+   "at": "2026-12-31T05:32:58Z"
   }
  ]
 }

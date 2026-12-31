@@ -1370,7 +1370,7 @@
   "owner": "Kalpa",
   "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents a price (₹299) not verified in the provided files, violating the no‑invented‑prices rule.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:18+00:00",
   "updated": "2026-12-31T04:51:25Z",
   "kind": "extract",
@@ -1383,7 +1383,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-31T05:29:06Z",
+  "review_note": "free editor (gemma-4-31b-it): The draft invents specific dates (31 Dec 2026 and 25 Dec 2026), violating the rule against inventing dates.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-product-pm-apps",
@@ -1392,7 +1395,7 @@
   "owner": "Kalpa",
   "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:20+00:00",
   "updated": "2026-12-31T05:21:14Z",
   "kind": "reasoning",
@@ -1406,7 +1409,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-first-product-pm-apps.md"
+  "output": "00-hq/knowledge/OW-first-product-pm-apps.md",
+  "reviewed": "2026-12-31T05:29:06Z",
+  "review_note": "free editor dropped (gemma-4-31b-it): The agent claims to have verified prices while simultaneously admitting it did not inspect the required repository files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-qa-exploratory",

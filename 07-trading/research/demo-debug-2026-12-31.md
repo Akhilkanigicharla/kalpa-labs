@@ -50,6 +50,6 @@ same 12 end at -$9.30.
 of the 14; the smallest lot is too big for the other 13.
 
 **Rules, SIMULATED.** Helps the formula in both periods: half size against the trend (+$1,417, drop $808) and half size outside London and New York hours (+$1,117, drop $551; formula +$1,337, drop $831). Helps today's bot in
-both: half size against the trend, half size after the same idea lost, no stop under $5, stops twice as wide. Today's bot still loses with every one of them (-$3,879 as it is, -$2,114 at best). No help: news, late entry.
+both: half size against the trend, half size after the same idea lost, no stop under $5, stops twice as wide. Today's bot still loses with every one of them (-$3,879 as it is, -$1,073 at best, with no stop under $5). No help: news, late entry.
 
 **Not in the bot's log:** the input values behind its scores (one trade only), and any score before 10 December. The report lists what it should write down.

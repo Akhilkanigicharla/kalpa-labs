@@ -1,0 +1,75 @@
+PASS an empty brief is not sent, and says why
+PASS a brief of spaces is not sent
+PASS the box must be ticked
+PASS the draft is still there after a reload
+PASS 1-brief: nothing is wider than the phone
+PASS 2-brief-saved: nothing is wider than the phone
+PASS a refused payment says nothing was charged
+PASS 3-payment-refused: nothing is wider than the phone
+PASS three quick presses open one payment window
+PASS 4-paid: nothing is wider than the phone
+PASS coming back after closing the tab opens the paid order
+PASS odd text is shown as text, never run
+PASS 5-order-waiting: nothing is wider than the phone
+PASS the finished video downloads
+PASS 6-ready: nothing is wider than the phone
+PASS an empty change is not sent
+PASS a double press asks for one change
+PASS the first video can still be downloaded while the change is made
+PASS a second visit offers a new brief and the last order
+PASS 7-second-visit: nothing is wider than the phone
+PASS a second video can be ordered in the same browser
+PASS the other tab leads to the same order
+PASS the order page goes on by itself after a busy answer
+PASS 8-refunded: nothing is wider than the phone
+PASS a wrong payment ID is explained
+PASS another phone reaches the same order with the payment ID
+PASS one payment is never used for two videos
+PASS no page errors on either phone
+
+PASS: Map Story order on a phone (0 failed)
+PASS [light] preview canvas draws the example
+PASS [light] example table loaded
+PASS [light] nothing scrolls sideways at 390 px
+PASS [light] paste is read as typed
+PASS [light] one-tap fix and Ctrl+Z undo
+PASS [light] bad cell flagged in words, then accepted
+PASS [light] design edits reach the preview
+PASS [light] scenes add, delete and undo
+PASS [light] live data credits the source
+PASS [light] Pro sizes locked on the free version
+PASS [light] free export downloads a video
+PASS [light] project restored after reload
+PASS [light] every control is at least 44 px tall
+PASS [light] no page errors
+PASS [dark] page switches to dark on request
+PASS [dark] preview canvas draws the example
+PASS [dark] example table loaded
+PASS [dark] nothing scrolls sideways at 390 px
+PASS [dark] paste is read as typed
+PASS [dark] one-tap fix and Ctrl+Z undo
+PASS [dark] bad cell flagged in words, then accepted
+PASS [dark] design edits reach the preview
+PASS [dark] scenes add, delete and undo
+PASS [dark] live data credits the source
+PASS [dark] Pro sizes locked on the free version
+PASS [dark] free export downloads a video
+PASS [dark] project restored after reload
+PASS [dark] every control is at least 44 px tall
+PASS [dark] no page errors
+PASS [titles] the example's title is replaced by the years
+PASS [titles] an added year moves the title
+PASS [titles] a renamed year moves the title
+PASS [titles] a typed title stays with new numbers
+PASS [titles] an emptied title is filled again, one year alone
+PASS [titles] no page errors
+PASS [pro] 1080p and 4K open after the server says yes
+PASS [pro] Pro panel shows it is on
+PASS [pro] no watermark in the plan
+PASS [pro] a refunded unlock stays on the free version
+
+PASS: Chart Story browser flows (0 failed)
+
+real	0m28.837s
+user	0m1.829s
+sys	0m0.405s

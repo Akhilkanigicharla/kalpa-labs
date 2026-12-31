@@ -2,6 +2,8 @@ name: record-eval
 # The work record's question test (31 Dec 2026): a free model picks records, another family checks, code prints.
 # Questions are written by Claude in Akhil's style (no private words); answers come from the public record. Free keys only.
 on:
+  push:  # a branch record-eval/<set> runs that set (a workflow new to a branch can't be started by hand until it is on main)
+    branches: ["record-eval/**"]
   workflow_dispatch:
     inputs:
       set: { description: "tune | unseen | all", default: "tune" }
@@ -20,7 +22,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
-          SET: ${{ inputs.set }}
+          SET: ${{ inputs.set || github.ref_name }}
         run: |
+          SET="${SET#record-eval/}"
           case "$SET" in tune|unseen|all) ;; *) echo "set must be tune, unseen or all"; exit 1;; esac
           cd 00-hq/record && python3 evalrun.py "$SET"

@@ -7180,6 +7180,131 @@
     ]
    },
    "started": "2026-12-30T01:58:51Z"
+  },
+  {
+   "id": "AR065",
+   "agent": "Bhasha",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mandatory check: Have a native Telugu speaker verify the wording for naturalness in all drafted posts before finalizing."
+   },
+   "baseline": {
+    "rate": 0.9,
+    "n": 10,
+    "passes": 9
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-telugu": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu-r2": [
+     1,
+     true
+    ],
+    "M-b8-map-story-launch-telugu-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-telugu-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-telugu": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-telugu": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-telugu-r2": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-telugu-r3": [
+     0,
+     true
+    ],
+    "M-hq-book1-part107-launch-telugu": [
+     0,
+     true
+    ],
+    "M-hq-site-2026w53-telugu": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-31T04:01:01Z"
   }
  ],
  "log": [
@@ -8271,6 +8396,15 @@
    "rate": 0.6,
    "n": 5,
    "baseline": 0.6
+  },
+  {
+   "at": "2026-12-31T04:01:01Z",
+   "event": "started",
+   "id": "AR065",
+   "agent": "Bhasha",
+   "line": "Mandatory check: Have a native Telugu speaker verify the wording for naturalness in all drafted posts before finalizing.",
+   "baseline_rate": 0.9,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

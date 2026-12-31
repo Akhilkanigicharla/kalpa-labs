@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-31T03:27:10Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-31T04:01:05Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -46,7 +46,7 @@ _Updated 2026-12-31T03:27:10Z. Stars from reviewer scores, real outcomes and Sir
 | 40 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 41 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
 | 42 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 43 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 26 (4) | keep |
+| 43 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 27 (4) | keep |
 | 44 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 28 (4) | keep |
 | 45 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 46 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 24 (3) | keep |

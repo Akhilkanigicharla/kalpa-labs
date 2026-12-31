@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T03:27:10Z",
+ "at": "2026-12-31T04:01:05Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -350,8 +350,8 @@
    "role": "sec-appsec",
    "dept": "security",
    "stars": 3.0,
-   "n": 26,
-   "rejected": 20
+   "n": 27,
+   "rejected": 21
   },
   {
    "agent": "Vulnerability researcher",
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2026-12-31T03:27:10Z",
+ "updated": "2026-12-31T04:01:05Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1239,7 +1239,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1251,7 +1251,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.5,
+   "score": 3.49,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1380,11 +1380,11 @@
   "sec-appsec": {
    "name": "Application security reviewer",
    "dept": "security",
-   "tasks": 26,
+   "tasks": 27,
    "good": 4,
    "stars": 3.0,
    "score": 2.91,
-   "rank_score": 0.0615,
+   "rank_score": 0.0592,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1779,7 +1779,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2262,7 +2262,7 @@
   "rnd": 0.517,
   "eng": 0.425,
   "quality": 0.439,
-  "security": 0.437,
+  "security": 0.439,
   "design": 0.912,
   "content": 0.653,
   "marketing": 0.653,

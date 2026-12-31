@@ -3205,7 +3205,7 @@
   "role": "legal-privacy",
   "checker": "legal-compliance",
   "proof": "all five parts are there and every service named is in the files",
-  "updated": "2026-12-31T23:31:31Z",
+  "updated": "2026-12-31T23:55:32Z",
   "kind": "legal",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
@@ -3215,7 +3215,8 @@
   "tries": 2,
   "vigil_notes": "FIX:\n- line 43: the quoted words \"Deletion method/route: UNKNOWN\" are not in the file reviewed; copy them exactly or drop the finding",
   "draft_prev": "This is a draft for review, not legal advice.\n\n### Data Processing Agreement (DPA)\n\n**Processor Duties**\n*   Process metadata from usage exports only.\n*   Never collect or store AI prompts.\n*   Perform \"LLM Bill X-ray\" processing locally via Web Workers on the user's device.\n*   Generate DPDP, ISO 42001, and EU AI Act evidence packs from metadata.\n\n**Breach Notice**\n*   Timeline for notification: UNKNOWN.\n\n**Data Deletion**\n*   Users may request deletion of all processed metadata and audit packs.\n*   Deletion method/route: UNKNOWN.\n\n**Data Region**\n*   Primary storage location: UNKNOWN.\n\n### Privacy Terms\n\n**Data Collected**\n*   Usage metadata from uploaded exports.\n\n**Purpose of Processing**\n*   Calculating AI cost per customer and feature.\n*   Providing governance evidence packs.\n\n**Outside Services (Sub-processors)**\n| Service | Purpose |\n| :--- | :--- |\n| Cloudflare | Infrastructure and Workers |\n| Razorpay | Payments (India) |\n| Dodo Payments | Payments (Abroad) |\n\n### Product Status\n*   Ledger Peaks Audit: opens soon.\n*   Ledger Peaks Monthly Plans: opens soon.\n\n1. P0 · L1 · [Missing legal name, address, and grievance officer] · L1/L2 · Add Kalpa Labs legal entity details.\n2. P0 · L7 · \"opens soon\" · L7 · Add a target date for \"opens soon\" or remove the phrase.\n3. P0 · L26 · \"Deletion method/route: UNKNOWN\" · L26 · Provide a specific deletion route/contact.\n\nLawyer read: NEEDS LAWYER - Missing legal entity details, breach notification timelines, deletion routes, and data region.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "R-legal-claims-lifeboat-20270101",

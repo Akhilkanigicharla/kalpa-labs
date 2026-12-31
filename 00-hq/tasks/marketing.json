@@ -10171,7 +10171,7 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md"
   ],
-  "updated": "2026-12-31T00:24:49Z",
+  "updated": "2026-12-31T00:56:30Z",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-120b",
   "role": "sales-sdr",
@@ -10184,7 +10184,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Start with a single short line (≤16 words) that states the reader’s problem.\n- Add three numbered steps (1., 2., 3.) each ≤18 words, describing actions the reader can take today.\n- Keep total word count under 80 words, including STOP line.\n- Ensure only the placeholder LINK_HERE is used for the product link; no other URLs.\n- Remove the “Who it suits” line; the audience is implied by the problem statement.",
   "draft_prev": "Subject: FAA Part 107 study resource\n\nMessage:\nHello, we are Kalpa Labs. We are introducing the FAA Part 107 Remote Pilot Study Guide 2027. This 19,596-word guide covers Remote ID, airspace, METARs, and worked calculations, and includes a 60-question practice exam. It may be a helpful tool for your drone license aspirants.\n\nDetails here: LINK_HERE\n\nReply STOP and we won't write again.\n\nWho it suits: Drone flight schools or commercial drone training institutes.",
-  "best_rank": 14
+  "best_rank": 14,
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-site-2026w53-carousel",

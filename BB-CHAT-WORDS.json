@@ -1,0 +1,11 @@
+{
+ "id": "BB-CHAT-WORDS",
+ "title": "BotBhai chat: three small answers to fix",
+ "next": [
+  "1) After 'hair spa tomorrow evening', a tap on 7:00 PM can be asked again as 'Just to check: 4:00 PM or 7:00 PM'. 2) A question typed at the name step becomes the name. 3) A Telugu script price question starts a booking. Add each as a test first"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:39:22+00:00",
+ "at": "2026-12-31T09:39:22+00:00"
+}

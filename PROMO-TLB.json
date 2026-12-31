@@ -2,10 +2,10 @@
  "id": "PROMO-TLB",
  "title": "Tab Lifeboat promo pack: 4 videos, 10 texts, 10 pictures, one note",
  "next": [
-  "Finished and checked on 31 Dec. After Akhil says yes: the marketing team posts it. Update the Chrome store text first"
+  "Order: merge the restore points fix (PR 405), send a new version with the new store text and our own privacy and terms addresses, compare the live version with the videos, then post after Akhil's yes"
  ],
  "waits": "akhil",
  "status": "open",
- "touched": "2026-12-31T09:38:34+00:00",
+ "touched": "2026-12-31T09:42:22+00:00",
  "at": "2026-12-25T13:16:54+00:00"
 }

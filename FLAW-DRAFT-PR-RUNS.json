@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-DRAFT-PR-RUNS",
+ "title": "Draft pull requests start too many jobs",
+ "next": [
+  "300 runs in 2 hours on 31 Dec, 223 from pull requests; 62 pull requests are open, 53 drafts. Make the heavy workflows skip drafts (run on ready_for_review and on a label), keep secrets scan and the world's own tests. Close or merge the 22 drafts from 24 Dec and earlier after reading each (old-drafts job). Test: a push to a draft starts at most 3 workflows; weekly count of cancelled runs is printed in the morning note."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T14:10:24+00:00",
+ "at": "2026-12-31T14:10:24+00:00"
+}

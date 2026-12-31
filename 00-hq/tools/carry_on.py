@@ -11,7 +11,7 @@ import datetime as dt, json, os, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path[:0] = [os.path.join(ROOT, "00-hq", d) for d in ("tools", "crew", "autoship")]
 import autoship as A  # noqa: E402
-import open_work  # noqa: E402
+import agy_jobs, open_work  # noqa: E402
 from daily_brief import IST, private_chat  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
@@ -80,6 +80,12 @@ def main(argv):
     if dry:
         print(text)
         return 0
+    try:   # Antigravity takes a few of the builder's jobs while it has room, and gives them back when it hasn't (agy_jobs.py)
+        queue = {i["id"]: i["status"] for i in A.load(A.QUEUE, {"items": []})["items"]}
+        print("Antigravity: " + ("; ".join(agy_jobs.run_route(
+            ROOT, open_work, now, queue, lambda n: api(f"pulls/{int(n)}", token), A.control()["paused"])) or "nothing to move"))
+    except (Exception, SystemExit) as e:   # a help, never a reason to stop the rest
+        print(f"Antigravity: jobs not moved: {str(e)[:120]}")
     key, new = last.isoformat() if last else "", {}
     if start and not A.control()["paused"]:
         busy = [r for s in ("queued", "in_progress") for r in api(f"actions/workflows/autoship.yml/runs?branch=main&status={s}", token)["workflow_runs"]]

@@ -1,47 +1,79 @@
-"""Review-queue brake (31 Dec 2026). Measured that day: the 12 queues held 1,276 jobs and 383 of them were drafts in
-status `review` (passed the automatic checker, waiting unread for a reviewer), 282 in marketing.json alone, while the
-team drafted 8 to 25 more a day. A draft nobody reads costs tokens for nothing.
+"""Repeat-draft brake (31 Dec 2026, second design). Measured that day: 383 drafts sat in status `review` (passed the
+automatic checker, never read), and they were only 230 different jobs: 153 were one more draft of a job that already
+had an unread draft (marketing 142, legal 9, advisory 2), mostly new rounds (-r2, -r3) of the same week's post.
 
-So: when a world's queue has more than KL_REVIEW_BRAKE drafts waiting (default 10; 0 = off), the runner starts no NEW
-job for that world in this run. P0 jobs still run, and so does a job that is already mid-way (a retry of a draft the
-checker sent back, or a draft held for a judge). Pure functions: no network, no file writes, the queue is never changed."""
+It never pauses a team. With KL_REVIEW_BRAKE=1 the runner skips ONE fresh job, for this run only, when that same job
+  1. already has a draft waiting unread (reason "unread"), or
+  2. came back rejected the last two times it was finished (reason "failing"), or
+  3. has a newest draft that is empty: under 500 characters, or it says twice that its files were not found ("empty").
+Every other job of the team runs as before. P0 jobs always run, and so does a job already mid-way (a retry the checker
+sent back, a draft held for a judge). Off by default: blank or 0 = off. No network, no writes, the queue is not changed.
+"Same job" = the same id once a round (-r2) and a run date (-20261231) are taken off; a new week is a new job."""
 import os
+import re
 
-DEFAULT = 10
+KNOWLEDGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "knowledge")
+MISSING = re.compile(r"not found|could not find|no such file|not provided|cannot access|unable to (?:find|locate|access)", re.I)
 
 
-def limit(env=None):
-    """How many unread drafts a world may have before fresh jobs wait. 0 = brake off. A bad value means the default."""
+def on(env=None):
     raw = str((os.environ if env is None else env).get("KL_REVIEW_BRAKE", "")).strip()
-    return int(raw) if raw.isdigit() else DEFAULT  # isdigit: "", "-1", "ten", "1.5" all fall back to the default
+    return raw.isdigit() and int(raw) > 0  # "", "0", "off", "-1" are all off: the safe side is to keep drafting
 
 
-def waiting(queue):
-    return sum(1 for t in queue if t.get("status") == "review")
+def job(tid):
+    """The job an id belongs to: M-b3-tracker-2026w52-reel-r3 -> M-b3-tracker-2026w52-reel; R-x-20261231 -> R-x."""
+    return re.sub(r"-20\d{6}(?=$|-)", "", re.sub(r"-r\d+$", "", str(tid)))
+
+
+def read_draft(task):
+    try:
+        with open(os.path.join(KNOWLEDGE, f"{task['id']}.md"), encoding="utf-8", errors="ignore") as fh:
+            return fh.read()
+    except OSError:
+        return None  # no file to judge: say nothing about it
+
+
+def empty(text):
+    return text is not None and (len(text.strip()) < 500 or len(MISSING.findall(text)) >= 2)
 
 
 def fresh(task):
-    """A `todo` job nobody has started: the only kind the brake holds."""
+    """A `todo` job nobody has started: the only kind the brake may skip."""
     return (task.get("status") == "todo" and task.get("priority") != "P0"
             and not task.get("tries") and not task.get("vigil_notes") and not task.get("held_draft"))
 
 
-def held(queue, env=None):
-    """The jobs that wait this run ([] when the brake is off or the unread pile is within the limit)."""
-    n = limit(env)
-    return [t for t in queue if fresh(t)] if n and waiting(queue) > n else []
+def why(task, queue, read=read_draft):
+    """Why this fresh job is skipped this run: "unread", "failing", "empty", or None when it should run."""
+    same = [t for t in queue if t is not task and job(t.get("id")) == job(task.get("id"))]
+    if any(t.get("status") == "review" for t in same):
+        return "unread"
+    closed = sorted((t for t in same if t.get("status") in ("done", "rejected")), key=lambda t: t.get("updated") or "")
+    if len(closed) >= 2 and all(t["status"] == "rejected" for t in closed[-2:]):
+        return "failing"
+    return "empty" if closed and empty(read(closed[-1])) else None
 
 
-def runnable(queue, env=None):
-    """The queue the runner may pick from this run: everything except the held jobs (same task objects, same order)."""
-    stop = {id(t) for t in held(queue, env)}
+def held(queue, env=None, read=read_draft):
+    """[(task, reason)] for the jobs skipped this run; [] when the brake is off."""
+    if not on(env):
+        return []
+    return [(t, r) for t, r in ((t, why(t, queue, read)) for t in queue if fresh(t)) if r]
+
+
+def runnable(queue, env=None, read=read_draft):
+    """The queue the runner may pick from this run: everything except the skipped jobs (same objects, same order)."""
+    stop = {id(t) for t, _ in held(queue, env, read)}
     return [t for t in queue if id(t) not in stop]
 
 
-def hold_line(queue, world, env=None):
-    """One plain line saying why new jobs wait, or None when nothing is held."""
-    n = len(held(queue, env))
-    if not n:
+def hold_line(queue, world, env=None, read=read_draft):
+    """One plain line naming the skipped jobs and why, or None when nothing is skipped."""
+    out = held(queue, env, read)
+    if not out:
         return None
-    return (f"{world}: review brake on: {waiting(queue)} drafts wait for a reviewer (limit {limit(env)}), "
-            f"so {n} new job(s) wait this run; P0 and retries still run (KL_REVIEW_BRAKE=0 switches this off)")
+    names = ", ".join(f"{t['id']} ({r})" for t, r in out[:5]) + (f" and {len(out) - 5} more" if len(out) > 5 else "")
+    return (f"{world}: repeat-draft brake skipped {len(out)} job(s) this run: {names}. unread = the same job already "
+            f"has an unread draft; failing = its last two drafts were rejected; empty = its last draft was empty. "
+            f"Every other job runs (KL_REVIEW_BRAKE=0 switches this off)")

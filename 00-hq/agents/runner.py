@@ -723,7 +723,7 @@ def main(argv):
         print(world, "queue empty")
         return 0
     queue = json.load(open(path, encoding="utf-8"))
-    picked, held = pick(review_brake.runnable(queue), n), review_brake.hold_line(queue, world)  # 31 Dec 2026: no fresh job while too many drafts wait unread
+    picked, held = pick(review_brake.runnable(queue), n), review_brake.hold_line(queue, world)  # 31 Dec 2026: with KL_REVIEW_BRAKE=1 a repeat of a job that already has an unread draft is skipped; off by default
     if held or not picked:
         print(held or f"{world} queue empty")
     if not picked: return 0  # one line: this file may not grow (file_size_check.py)

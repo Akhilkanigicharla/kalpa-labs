@@ -75,7 +75,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}  # 24 Dec: Z.ai GLM-4.7-Flash, a council judge (SambaNova needs a card since Aug)
           KL_PREFER: ${{ matrix.prefer }}
-          KL_REVIEW_BRAKE: ${{ vars.KL_REVIEW_BRAKE || '10' }}  # more than this many unread drafts in a team's queue: no new job this run; 0 = off (review_brake.py)
+          KL_REVIEW_BRAKE: ${{ vars.KL_REVIEW_BRAKE || '0' }}  # off by default; 1 = skip a fresh job whose same job already has an unread draft, was rejected twice running or came back empty; never pauses a team (review_brake.py)
           MAX: ${{ github.event.inputs.max || '2' }}  # hacker checklist 12 Dec 2026: input via env, never pasted into the shell line
         run: |
           case "$MAX" in ''|*[!0-9]*) echo "max must be a whole number, got: $MAX"; exit 1;; esac

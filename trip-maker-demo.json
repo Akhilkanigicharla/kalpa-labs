@@ -1,14 +1,11 @@
 {
  "id": "trip-maker-demo",
- "title": "Trip maker demo video, upright and wide",
+ "title": "Trip video demo",
  "next": [
-  "test Kokoro voice and faster-whisper captions on one line first",
-  "record the real screen: result, typing stops, vehicles, styles, export, price, what you get, steps after paying",
-  "show Akhil before anything is published"
+  "Demo cut in both shapes with captions and music, no voice yet. Put in the voice Sir picks (three samples are with him), add the save, undo and second trip features, then cut again with tools/trip/demo."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T09:11:09+00:00",
- "pr": 407,
+ "touched": "2026-12-31T11:11:57+00:00",
  "at": "2026-12-31T09:11:09+00:00"
 }

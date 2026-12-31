@@ -68,9 +68,9 @@ jobs:
           WEBCALL_ENGINE=live python3 -m uvicorn webcall:app --port 8080 --log-level warning > "$RUNNER_TEMP/server-logs/live.log" 2>&1 &
           WEBCALL_ENGINE=trio python3 -m uvicorn webcall:app --port 8081 --log-level warning > "$RUNNER_TEMP/server-logs/trio.log" 2>&1 &
           sleep 15
-          timeout 600 python3 evals/selfcall.py --url ws://127.0.0.1:8080 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label live 02-te-book 11-en-slot-taken || true
-          timeout 400 python3 evals/selfcall.py --url ws://127.0.0.1:8081 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label trio 05-hinglish-book || true
-          for f in live trio; do echo "--- $f server: warnings and errors"; grep -E "WARNING|ERROR|Error|Exception|refused|denied|quota|not found" "$RUNNER_TEMP/server-logs/$f.log" | cut -c1-400 | tail -25 || true; done
+          timeout 600 python3 evals/selfcall.py --url ws://127.0.0.1:8080 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label live 02-te-book || true
+          timeout 400 python3 evals/selfcall.py --url ws://127.0.0.1:8081 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label trio 06-en-one-line || true
+          for f in live trio; do echo "--- $f server: warnings and errors"; grep -E "WARNING|ERROR|Error|Exception|refused|denied|quota|not found" "$RUNNER_TEMP/server-logs/$f.log" | sed -E 's/(key=)[A-Za-z0-9_-]+/\1[hidden]/g' | cut -c1-400 | tail -25 || true; done
       - name: Report
         if: always()
         run: |

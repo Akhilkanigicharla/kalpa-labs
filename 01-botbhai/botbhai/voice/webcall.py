@@ -18,6 +18,7 @@ import json
 import logging
 import os
 import pathlib
+from urllib.parse import urlparse
 
 from fastapi import FastAPI, WebSocket
 from fastapi.responses import JSONResponse, Response
@@ -86,10 +87,14 @@ class Echo(FrameProcessor):
         await self.push_frame(frame, direction)
 
 
-def practice_backend(call: C.CallLog, tell):
+def practice_backend(call: C.CallLog, tell, messages, cfg: dict):
     """Bookings for the test: kept in memory, first come first served, nothing sent to anyone."""
+    guard = K.guard(cfg)
+
     async def book(params):
         a = dict(params.arguments)
+        if await K.stopped(guard, a, messages(), call, params):
+            return
         slot = (a.get("date"), a.get("slot"))
         if slot in state["taken"]:
             call.event("slot_taken")
@@ -98,7 +103,9 @@ def practice_backend(call: C.CallLog, tell):
         state["taken"].add(slot)
         call.event("booked", **{k: v for k, v in a.items()})
         await tell({"type": "booked", "details": a})
-        await params.result_callback({"status": "booked", "confirmation": ", ".join(f"{k}: {v}" for k, v in a.items())})
+        result = {"status": "booked", "confirmation": ", ".join(f"{k}: {v}" for k, v in a.items())}
+        guard.record(a, result)
+        await params.result_callback(result)
 
     async def request_callback(params):
         call.event("callback", reason=params.arguments.get("reason"))
@@ -132,9 +139,15 @@ def build(transport, cfg: dict, call: C.CallLog, engine: str):
     return [transport.input(), stt, K.LangFollow(call, T.tts_language(cfg)), agg.user(), llm, tts, transport.output(), agg.assistant()], context, llm
 
 
+def same_origin(websocket: WebSocket) -> bool:
+    """A browser says which page opened the socket. Only our own page may; a tool that sends no Origin still needs the key."""
+    origin = websocket.headers.get("origin")
+    return not origin or urlparse(origin).netloc == websocket.headers.get("host")
+
+
 @app.websocket("/talk")
 async def talk(websocket: WebSocket):
-    if not key_ok(websocket.query_params.get("k")):
+    if not same_origin(websocket) or not key_ok(websocket.query_params.get("k")):  # origin first, then the key (hmac.compare_digest)
         await websocket.close(code=4403)
         return
     await websocket.accept()
@@ -162,7 +175,7 @@ async def talk(websocket: WebSocket):
             await tell({"type": "reply_ms", "ms": int(seconds * 1000)})
 
         if llm:
-            for name, fn in practice_backend(call, tell).items():
+            for name, fn in practice_backend(call, tell, context.get_messages, cfg).items():
                 llm.register_function(name, fn)
 
         @transport.event_handler("on_client_connected")

@@ -98,6 +98,26 @@ with tempfile.TemporaryDirectory() as tmp:
     saved = json.loads((pathlib.Path(tmp) / "results.json").read_text(encoding="utf-8"))
     assert saved["records"][0]["mistakes"] == [] and saved["requests"] == 1
 print("  ✓ runner: taken slot then a second booking, waits out a rate limit, a dead model is a marked failure, report written")
+
+# A badly behaved model, as the smaller model was on 31 Dec 2026: books with no name, books before a yes, then books twice.
+first = calls[0]  # 01-en-book: "Hi, I'd like to book a hair spa." / "Tomorrow." / "Four in the evening." / "My name is Priya." / "Yes, please book it."
+args = dict(service="Hair spa", date="2026-12-29", slot="4:00 PM")
+wild = [tool("book", **args, name=""), {"content": "Sure. Which day?"},                       # turn 1: no name
+        {"content": "And what time?"},                                                        # turn 2
+        tool("book", **args, name="[unknown]"), {"content": "May I have your name?"},         # turn 3: made-up name
+        tool("book", **args, name="Priya"), {"content": "Hair spa tomorrow at four for Priya. Shall I book it?"},  # turn 4: no yes yet
+        tool("book", **args, name="Priya"), tool("book", **args, name="Priya"), {"content": "Done! A WhatsApp confirmation is on its way."}]  # turn 5: twice
+rec3 = R.run_call(first, R.Caller(chat=scripted(wild), key="k", sleep=lambda s: None), now)
+assert [t["why"] for t in rec3["stopped"]] == ["no name yet", "no name yet", "the caller has not said yes", "same booking sent again"], rec3["stopped"]
+assert len(rec3["tools"]) == 1 and rec3["tools"][0]["args"]["name"] == "Priya" and S.score(first, rec3) == [], S.score(first, rec3)
+hindi = next(c for c in calls if c["id"] == "03-hi-book")
+seen = []
+def spy(messages, tools, model, key):
+    seen.append([m["content"] for m in messages if m["role"] == "system"][1:])
+    return {"content": "जी, किस दिन आना चाहेंगे?"}
+R.run_call({**hindi, "turns": hindi["turns"][:1]}, R.Caller(chat=spy, key="k", sleep=lambda s: None), now)
+assert seen[0] and "Devanagari" in seen[0][0], "a Hindi caller makes the runner tell the model to answer in Hindi script, as the phone agent does"
+print("  ✓ booking guard in the runner: four wrong bookings held back, one right booking through; language note sent on a Hindi turn")
 # ---- sound files for listening (no network: a fake speech service)
 import base64  # noqa: E402
 import listen as LS  # noqa: E402
@@ -105,11 +125,16 @@ import listen as LS  # noqa: E402
 spoken = LS.lines(slot_call, rec)
 assert spoken[0][0] == "Agent" and spoken[1] == ("Caller", slot_call["turns"][0]) and len(spoken) == 9, spoken
 body = LS.request_body(spoken)
-assert body["generation_config"]["speech_config"]["speakers"] == [{"speaker": "Caller", "voice": "Puck"}, {"speaker": "Agent", "voice": "Kore"}]
-assert [c["annotations"][0]["speaker"] for c in body["input"][0]["content"]][:2] == ["Agent", "Caller"]
-assert len(LS.request_body([("Agent", "x" * 2000), ("Caller", "y" * 2000)])["input"][0]["content"]) == 1, "long calls are cut, not sent whole"
+two = body["generationConfig"]["speechConfig"]["multiSpeakerVoiceConfig"]["speakerVoiceConfigs"]
+assert [(v["speaker"], v["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"]) for v in two] == [("Caller", "Puck"), ("Agent", "Kore")]
+assert body["generationConfig"]["responseModalities"] == ["AUDIO"] and body["contents"][0]["parts"][0]["text"].startswith("Agent: ")
+one = LS.request_body([("Caller", "Hello, one haircut please.")])
+assert one["generationConfig"]["speechConfig"] == {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Puck"}}} and one["contents"][0]["parts"][0]["text"] == "Hello, one haircut please."
+assert LS.as_wav(b"\x01\x00" * 100)[:4] == b"RIFF" and LS.as_wav(b"RIFFxxxx") == b"RIFFxxxx", "bare samples become a playable file"
+assert body["contents"][0]["parts"][0]["text"].split("\n")[1].startswith("Caller: ")
+assert "y" * 50 not in LS.request_body([("Agent", "x" * 2000), ("Caller", "y" * 2000)])["contents"][0]["parts"][0]["text"], "long calls are cut, not sent whole"
 wav = b"RIFF....WAVE"
-assert LS.find_audio({"outputs": [{"content": [{"type": "audio", "mime_type": "audio/wav", "data": base64.b64encode(wav).decode()}]}]}) == wav
+assert LS.find_audio({"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "audio/L16;rate=24000", "data": base64.b64encode(wav).decode()}}]}}]}) == wav
 assert LS.find_audio({"text": "no sound"}) is None and LS.find_audio([]) is None
 with tempfile.TemporaryDirectory() as tmp:
     results = pathlib.Path(tmp) / "results.json"

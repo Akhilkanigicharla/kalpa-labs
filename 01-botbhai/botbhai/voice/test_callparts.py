@@ -112,4 +112,38 @@ for args in [("MA/..", "a", "h.com", "c", "k"), ("MA", "a b", "h.com", "c", "k")
     except ValueError:
         pass
 print("  ✓ hand-over: plan per business, two faults in a row, safe phone XML, transfer request refuses odd input")
+# ---- bookguard: found by the 20 test calls, a model sent bookings with no name, before a yes, and twice
+from datetime import datetime as _dt
+import bookguard as B
+import langfollow as _L
+g = B.BookGuard(_dt(2026, 12, 28, 10, 0))
+ok = {"service": "Hair spa", "date": "2026-12-29", "slot": "4:00 PM", "name": "Priya"}
+for bad in ("", "Unknown", "[unknown]", "User", "[name]", "Andi", "garu", " n/a ", "Customer"):
+    assert g.check({**ok, "name": bad}, "Yes, book it")["why"] == "no name yet", bad
+for good in ("Priya", "లక్ష్మి", "राहुल", "Kiran Rao", "Andi Reddy", "Ji-woo"):
+    assert B.real_name(good), good
+assert g.check(ok, "Tomorrow at four")["why"] == "the caller has not said yes"
+assert g.check({**ok, "date": "next week"}, "yes")["why"] == "date not understood"
+assert g.check({**ok, "date": "2026-12-27"}, "yes")["why"] == "date out of range" and g.check({**ok, "date": "2027-06-01"}, "yes")["why"] == "date out of range"
+for yes in ("Yes, please book it.", "అవును, బుక్ చేయండి.", "हाँ, बुक कर दीजिए।", "Haan, book kar dijiye.", "Avunu andi, book cheyyandi.", "Okay, seven in the evening then.", "ok", "Sare"):
+    assert B.said_yes(yes), yes
+for no in ("Tomorrow.", "My name is Priya.", "రేపు సాయంత్రం ఆరు గంటలకు వస్తాను.", "Monthly fee entha andi, cheppandi?", "What time do you close today?", ""):
+    assert not B.said_yes(no), no
+assert g.check(ok, "Yes, please book it.") is None
+g.record(ok, {"status": "booked", "confirmation": "x"})
+again = g.check({**ok, "name": "priya "}, "thanks")
+assert again["status"] == "booked" and "already booked" in again["note"].lower(), "the same booking again is answered, not booked twice"
+g.record(ok, {"status": "slot_taken"})
+assert len(g.done) == 1 and [x["why"] for x in g.stopped].count("no name yet") == 9
+assert g.check({"goal": "Weight loss", "date": "2026-12-29", "slot": "6:00 AM", "name": "Sandeep"}, "Haan") is None, "a different booking is its own booking"
+assert B.last_caller([{"role": "system", "content": "s"}, {"role": "user", "content": "one"}, {"role": "assistant", "content": "a"},
+                      {"role": "user", "content": [{"type": "text", "text": "yes"}, {"type": "text", "text": "please"}]}]) == "yes please"
+assert B.last_caller([]) == "" and B.last_caller(None) == ""
+offered = B.BookGuard(_dt(2026, 12, 28, 10, 0), {"service": ["Hair spa", "Haircut (men)"], "slot": ["11:00 AM", "1:00 PM", "4:00 PM", "7:00 PM"]})
+loose = {"service": "hair  spa", "date": "2026-12-29", "slot": "4 pm", "name": "Priya"}
+assert offered.check(loose, "yes") is None and loose["slot"] == "4:00 PM" and loose["service"] == "Hair spa", "what the model meant is put in the offered form"
+assert offered.check({**loose, "slot": "12:00 PM"}, "yes")["why"] == "slot not offered" and offered.check({**loose, "service": "Tattoo removal"}, "yes")["why"] == "service not offered"
+assert B.canon("7.00 p.m.", ["7:00 PM"]) == "7:00 PM" and B.canon("7:30 PM", ["7:00 PM"]) is None and B.canon("", ["7:00 PM"]) is None
+assert set(_L.HINT) == {"te", "hi", "en"} and "Telugu script" in _L.HINT["te"] and "Devanagari" in _L.HINT["hi"]
+print("  ✓ booking guard: no name, no yes, bad date, a time not offered and a repeat are all held back; a yes in three languages goes through")
 print("voice call parts tests passed")

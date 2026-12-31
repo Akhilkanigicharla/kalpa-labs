@@ -12,17 +12,20 @@ from __future__ import annotations
 
 import argparse
 import base64
+import io
 import json
 import os
 import pathlib
 import sys
+import time
+import wave
 import urllib.error
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
-URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts")  # ai.google.dev speech-generation page, read 31 Dec 2026
-DEFAULT_CALLS = ["02-te-book", "05-hinglish-book", "11-en-slot-taken"]
+URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+DEFAULT_CALLS = ["02-te-book", "11-en-slot-taken"]  # two, to stay inside the free daily allowance
 VOICES = {"Caller": "Puck", "Agent": "Kore"}
 MAX_CHARS = 2400
 
@@ -38,16 +41,34 @@ def lines(call: dict, record: dict) -> list[tuple[str, str]]:
 
 
 def request_body(spoken: list[tuple[str, str]]) -> dict:
-    content, used = [], 0
+    """The request Google's voice models take (the same shape Pipecat 1.13 sends them): one voice for one
+    speaker, two named voices for a two-sided call. The first request shape tried here was refused on
+    31 Dec 2026 ("Unknown parameter 'mode'"), so this one copies a caller that is known to work."""
+    kept, used = [], 0
     for who, text in spoken:
         if used + len(text) > MAX_CHARS:
             break
         used += len(text)
-        content.append({"type": "text", "text": text, "annotations": [
-            {"type": "speech_metadata", "speaker": who, "style": "warm phone voice" if who == "Agent" else "everyday phone voice"}]})
-    return {"model": MODEL, "input": [{"type": "user_input", "content": content}], "response_format": {"type": "audio"},
-            "generation_config": {"speech_config": {"mode": "conversational",
-                                                    "speakers": [{"speaker": s, "voice": v} for s, v in VOICES.items()]}}}
+        kept.append((who, text))
+    voice = lambda name: {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICES[name]}}}  # noqa: E731
+    who_spoke = [w for w in VOICES if any(w == k for k, _ in kept)]
+    if len(who_spoke) <= 1:
+        text, speech = " ".join(t for _, t in kept), voice(who_spoke[0] if who_spoke else "Agent")
+    else:
+        text = "\n".join(f"{w}: {t}" for w, t in kept)
+        speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [{"speaker": w, **voice(w)} for w in who_spoke]}}
+    return {"contents": [{"role": "user", "parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech}}
+
+
+def as_wav(audio: bytes, rate: int = 24000) -> bytes:
+    """A playable file: the service sends either a WAV file or bare 24 kHz samples."""
+    if audio[:4] == b"RIFF":
+        return audio
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(audio)
+    return buf.getvalue()
 
 
 def find_audio(node) -> bytes | None:
@@ -70,14 +91,20 @@ def speak(spoken: list[tuple[str, str]], key: str, post=None) -> bytes:
         return post(request_body(spoken))
     req = urllib.request.Request(URL, data=json.dumps(request_body(spoken)).encode(), method="POST",
                                  headers={"x-goog-api-key": key, "Content-Type": "application/json", "User-Agent": "voice-test-calls/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            audio = find_audio(json.loads(r.read()))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"speech service said {e.code}: {e.read()[:300].decode('utf-8', 'replace')}") from None
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                audio = find_audio(json.loads(r.read()))
+            break
+        except urllib.error.HTTPError as e:
+            said = e.read()[:300].decode("utf-8", "replace")
+            if e.code == 429 and attempt == 1:  # the free allowance is per minute: wait once, then try again
+                time.sleep(float(os.getenv("VOICE_TTS_WAIT", "25")))
+                continue
+            raise RuntimeError(f"speech service said {e.code}: {said}") from None
     if not audio:
         raise RuntimeError("speech service answered without audio")
-    return audio
+    return as_wav(audio)
 
 
 def main(argv=None, post=None) -> int:
@@ -100,7 +127,7 @@ def main(argv=None, post=None) -> int:
         try:
             if not key and not post:
                 raise RuntimeError("GEMINI_API_KEY is not set")
-            audio = speak(lines(calls[call_id], records[call_id]), key, post)
+            audio = as_wav(speak(lines(calls[call_id], records[call_id]), key, post))
             (out / f"call-{call_id}.wav").write_bytes(audio)
             notes.append(f"{call_id}: call-{call_id}.wav, {len(audio)} bytes")
         except RuntimeError as e:  # a missing sound file is reported, never hidden

@@ -74,7 +74,9 @@
   async function start() {
     problem('');
     if (!key) return problem('This link is missing its key. Open the full link you were sent.');
-    if (!navigator.mediaDevices || !window.AudioWorkletNode) return problem('This browser cannot make the call. Chrome or Safari from the last two years will work.');
+    if (!navigator.mediaDevices || !window.AudioWorkletNode) {
+      return problem('This browser cannot make the call. Chrome or Safari from the last two years will work.');
+    }
     el.start.disabled = true;
     el.start.textContent = 'Asking for the microphone…';
     try {
@@ -127,37 +129,39 @@
     stopSound();
     if (node) { node.port.onmessage = null; node.disconnect(); node = null; }
     if (mic) { mic.getTracks().forEach((t) => t.stop()); mic = null; }
-    if (ctx) { ctx.close().catch(() => {}); ctx = null; }
+    if (ctx) { ctx.close().catch(() => { /* closing a sound engine that is already closed is harmless */ }); ctx = null; }
     el.start.disabled = false;
     el.start.textContent = 'Start the call';
   }
 
-  async function hangUp(showRecord) {
-    if (ended) return;
-    ended = true;
-    if (ws && ws.readyState <= 1) ws.close();
-    cleanup();
-    if (!showRecord) return show('before');
-    show('after');
-    el.loading.hidden = false; el.summary.textContent = ''; el.talk.textContent = ''; el.talkTitle.hidden = true;
-    el.afterTitle.focus();
-    let data = null;
-    for (let i = 0; i < 6 && !(data && data.summary); i++) { // the record is written a moment after the line drops
+  const OUTCOMES = { booked: 'A booking was made', callback: 'A callback was noted', handed_over: 'Handed to a person',
+    failed: 'The call hit a problem', info: 'Questions answered, nothing booked' };
+
+  async function fetchRecord() {
+    // The record is written a moment after the line drops, so ask a few times, each with its own time limit.
+    for (let i = 0; i < 6; i++) {
       await new Promise((r) => setTimeout(r, 700 + i * 400));
-      try { const r = await fetch('/summary?k=' + encodeURIComponent(key), { cache: 'no-store' }); if (r.ok) data = await r.json(); } catch (_) { /* try again */ }
+      try {
+        const r = await fetch('/summary?k=' + encodeURIComponent(key), { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+        const data = r.ok ? await r.json() : null;
+        if (data && data.summary) return data;
+      } catch (_) { /* not written yet, or the network blinked: the loop asks again */ }
     }
-    el.loading.hidden = true;
-    if (!data || !data.summary) return el.summary.append(card('bad', 'The call record did not arrive', ['The call itself may have worked. Make another call to try again.']));
+    return null;
+  }
+
+  function summaryLines(data) {
     const s = data.summary;
-    const outcome = { booked: 'A booking was made', callback: 'A callback was noted', handed_over: 'Handed to a person', failed: 'The call hit a problem', info: 'Questions answered, nothing booked' }[s.outcome] || String(s.outcome);
-    el.summary.append(card(s.outcome === 'failed' ? 'bad' : 'ok', outcome, [
-      'Length: ' + s.seconds + ' seconds · your turns: ' + s.caller_turns,
-      s.reply_ms_p50 != null ? 'Reply began after ' + seconds(s.reply_ms_p50) + ' in the middle case and ' + seconds(s.reply_ms_p95) + ' in the slow case, over ' + s.replies + ' replies.' : 'No reply time was measured on this call.',
+    const timing = s.reply_ms_p50 == null ? 'No reply time was measured on this call.'
+      : 'Reply began after ' + seconds(s.reply_ms_p50) + ' in the middle case and ' + seconds(s.reply_ms_p95)
+        + ' in the slow case, over ' + s.replies + ' replies.';
+    return ['Length: ' + s.seconds + ' seconds · your turns: ' + s.caller_turns, timing,
       'Languages: ' + ((s.languages || []).join(', ') || 'not recorded'),
       s.reason ? 'Reason noted: ' + s.reason : '',
-      data.owner_note ? 'Note the owner would get: ' + data.owner_note.replace(/\n/g, ' · ') : '']
-      .filter(Boolean)));
-    const lines = data.transcript || [];
+      data.owner_note ? 'Note the owner would get: ' + data.owner_note.replace(/\n/g, ' · ') : ''].filter(Boolean);
+  }
+
+  function showTalk(lines) {
     el.talkTitle.hidden = !lines.length;
     for (const line of lines) {
       const li = document.createElement('li');
@@ -167,6 +171,29 @@
       li.append(who, document.createTextNode(line.text));
       el.talk.append(li);
     }
+  }
+
+  async function showRecord() {
+    show('after');
+    el.loading.hidden = false; el.summary.textContent = ''; el.talk.textContent = ''; el.talkTitle.hidden = true;
+    el.afterTitle.focus();
+    const data = await fetchRecord();
+    el.loading.hidden = true;
+    if (!data) {
+      el.summary.append(card('bad', 'The call record did not arrive', ['The call itself may have worked. Make another call to try again.']));
+      return;
+    }
+    const outcome = data.summary.outcome;
+    el.summary.append(card(outcome === 'failed' ? 'bad' : 'ok', OUTCOMES[outcome] || String(outcome), summaryLines(data)));
+    showTalk(data.transcript || []);
+  }
+
+  function hangUp(withRecord) {
+    if (ended) return;
+    ended = true;
+    if (ws && ws.readyState <= 1) ws.close();
+    cleanup();
+    if (withRecord) showRecord(); else show('before');
   }
 
   el.start.addEventListener('click', start);

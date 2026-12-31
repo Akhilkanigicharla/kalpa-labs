@@ -5,7 +5,7 @@ import os
 os.environ.setdefault("VOICE_SERVER_KEY", "test-key")
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from pipecat.frames.frames import TranscriptionFrame, TTSUpdateSettingsFrame
+from pipecat.frames.frames import LLMMessagesAppendFrame, TranscriptionFrame, TTSUpdateSettingsFrame
 from pipecat.services.sarvam.tts import SarvamTTSService
 from pipecat.tests.utils import run_test
 from pipecat.transcriptions.language import Language
@@ -23,12 +23,13 @@ async def follow():
     call = C.CallLog("c-1", "919876543210", "en")
     stage = K.LangFollow(call, "en", SarvamTTSService.Settings)
     down, _ = await run_test(stage, frames_to_send=[heard("I want a haircut tomorrow please"), heard("నాకు రేపు హెయిర్ స్పా కావాలి"), heard("ok")],
-                             expected_down_frames=[TranscriptionFrame, TTSUpdateSettingsFrame, TranscriptionFrame, TranscriptionFrame])
+                             expected_down_frames=[TranscriptionFrame, TTSUpdateSettingsFrame, LLMMessagesAppendFrame, TranscriptionFrame, TranscriptionFrame])
     switch = down[1]
     assert switch.delta.language == Language.TE, switch.delta
     assert call.lang == "te" and call.langs == ["en", "te"] and call.events == [{"kind": "language", "from": "en", "to": "te"}]
     quiet = K.LangFollow(C.CallLog("c-1"), "te", None)  # speech-to-speech engine: record the switch, send no voice setting
-    await run_test(quiet, frames_to_send=[heard("मुझे कल बाल कटवाने हैं")], expected_down_frames=[TranscriptionFrame])
+    down, _ = await run_test(quiet, frames_to_send=[heard("मुझे कल बाल कटवाने हैं")], expected_down_frames=[LLMMessagesAppendFrame, TranscriptionFrame])
+    assert "Devanagari" in down[0].messages[0]["content"] and down[0].run_llm is False, "the model is told the new language and its script"
     print("  ✓ language follow: a Telugu turn sends the new voice language ahead of the turn; English and 'ok' send nothing")
 
 

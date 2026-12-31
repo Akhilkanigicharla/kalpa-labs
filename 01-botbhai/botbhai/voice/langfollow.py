@@ -79,3 +79,11 @@ class LanguageFollower:
         self.switches.append((self._turn, self.lang, lang))
         self.lang, self._pending, self._count = lang, None, 0
         return lang
+
+
+# What the model is told when the caller's language changes (the voice needs the right script to read).
+HINT = {
+    "te": "The caller is speaking Telugu. From now on reply in Telugu, written in Telugu script. Keep service names in English.",
+    "hi": "The caller is speaking Hindi. From now on reply in Hindi, written in Devanagari script. Keep service names in English.",
+    "en": "The caller is speaking English. From now on reply in English.",
+}

@@ -90,9 +90,8 @@ async def ws(websocket: WebSocket):
         if not rows:
             await websocket.close()
             return
-        client = rows[0]
-        cfg = P.load_setup(client["niche"], client.get("config") or {})
-        await run_call(websocket, transport_type, call_data, http, client, cfg, caller)
+        cfg = P.load_setup(rows[0]["niche"], rows[0].get("config") or {})
+        await run_call(websocket, transport_type, call_data, http, rows[0], cfg, caller)
 
 
 async def run_call(websocket, transport_type, call_data, http, client, cfg, caller):
@@ -101,7 +100,7 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
         FastAPIWebsocketParams(audio_in_enabled=True, audio_out_enabled=True),  # VAD lives in the user aggregator (turns.py)
         transport_type, call_data)
     vp = P.voice_profile(cfg)
-    call, call_uuid = C.CallLog(client["id"], caller, T.tts_language(cfg)), str(call_data.get("call_id") or "")
+    call, call_uuid, guard = C.CallLog(client["id"], caller, T.tts_language(cfg)), str(call_data.get("call_id") or ""), K.guard(cfg)  # guard: bookguard.py
     specs = P.tools(cfg)
     schemas = [FunctionSchema(name=t["name"], description=t["description"], properties=t["properties"], required=t["required"]) for t in specs]
     gemini = P.voice_engine() == "gemini_live"
@@ -111,8 +110,7 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
         llm = GeminiLiveLLMService(api_key=os.getenv("GOOGLE_API_KEY"), voice_id=os.getenv("GEMINI_VOICE", "Aoede"),
                                    system_instruction=P.system_prompt(cfg), tools=ToolsSchema(standard_tools=schemas))
     else:
-        # codemix: understands Tenglish/Hinglish the way people actually speak. saaras:v4 + keyterms (Pipecat 1.13):
-        # the business name, services and areas are biased so "Glow Studio" / "hair spa" are heard right.
+        # codemix: understands Tenglish/Hinglish as people speak. saaras:v4 + keyterms (Pipecat 1.13) bias the business name, services and areas.
         stt = SarvamSTTService(api_key=os.getenv("SARVAM_API_KEY"), mode="codemix", keyterms=T.stt_keyterms(cfg),
                                settings=SarvamSTTService.Settings(model=T.STT_MODEL))
         tts = SarvamTTSService(api_key=os.getenv("SARVAM_API_KEY"), settings=SarvamTTSService.Settings(model="bulbul:v3", voice=vp["voice"], language=T.pipecat_language(cfg), pace=vp["pace"], temperature=vp["temperature"]))
@@ -123,6 +121,8 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
 
     async def book(params):
         a = dict(params.arguments)
+        if await K.stopped(guard, a, context.get_messages(), call, params):
+            return
         details = {k: v for k, v in a.items() if k != "name"}
         date_iso = details.get("date")
         if date_iso:
@@ -145,6 +145,7 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
         call.event("booked", name=a.get("name"), **{k: v for k, v in details.items() if k != "date_iso"})
         await whatsapp(http, client.get("phone_number_id"), caller, f"✅ Booked with {cfg['business']} — {summary}. Reply here if anything changes.")
         await whatsapp(http, client.get("phone_number_id"), client.get("owner_whatsapp"), f"📞 Voice booking: {a.get('name')} ({caller}) — {summary}")
+        guard.record(a, {"status": "booked", "confirmation": summary})
         await params.result_callback({"status": "booked", "confirmation": summary})
 
     async def request_callback(params):
@@ -157,12 +158,11 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
         await whatsapp(http, client.get("phone_number_id"), client.get("owner_whatsapp"), f"🙋 Call back {caller}: {params.arguments.get('reason')}")
         await params.result_callback({"status": "connecting the caller to the team now" if moved else "team will call back"})
 
-    llm.register_function("book", book)
-    llm.register_function("request_callback", request_callback)
+    for name, fn in (("book", book), ("request_callback", request_callback)):
+        llm.register_function(name, fn)
 
     stages = [transport.input(), agg.user(), llm, transport.output(), agg.assistant()] if gemini else [transport.input(), stt, K.LangFollow(call, T.tts_language(cfg), SarvamTTSService.Settings), agg.user(), llm, tts, transport.output(), agg.assistant()]
-    pipeline = Pipeline(stages)
-    task = PipelineWorker(pipeline, params=PipelineParams(audio_in_sample_rate=8000, audio_out_sample_rate=8000, enable_metrics=True),
+    task = PipelineWorker(Pipeline(stages), params=PipelineParams(audio_in_sample_rate=8000, audio_out_sample_rate=8000, enable_metrics=True),
                           observers=[K.latency_observer(call)])  # reply time of every turn goes on the call record
 
     @transport.event_handler("on_client_connected")

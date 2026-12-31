@@ -11,14 +11,16 @@ from urllib.parse import parse_qs
 import aiohttp
 from fastapi import Request
 from fastapi.responses import Response
-from pipecat.frames.frames import TranscriptionFrame, TTSUpdateSettingsFrame
+from pipecat.frames.frames import LLMMessagesAppendFrame, TranscriptionFrame, TTSUpdateSettingsFrame
 from pipecat.observers.user_bot_latency_observer import UserBotLatencyObserver
 from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
 from pipecat.transcriptions.language import Language
 
 import calllog as C
+import bookguard as B
 import handover as H
 import langfollow as L
+import prompt as P
 
 PIPECAT_LANG = {"te": Language.TE, "hi": Language.HI, "en": Language.EN}
 log = logging.getLogger("botbhai.voice")
@@ -41,7 +43,21 @@ class LangFollow(FrameProcessor):
                 self._call.event("language", **{"from": before, "to": new})
                 if self._settings_cls:
                     await self.push_frame(TTSUpdateSettingsFrame(delta=self._settings_cls(language=PIPECAT_LANG[new])), direction)
+                await self.push_frame(LLMMessagesAppendFrame(messages=[{"role": "system", "content": L.HINT[new]}], run_llm=False), direction)
         await self.push_frame(frame, direction)
+
+
+def guard(cfg: dict | None = None, now=None) -> B.BookGuard:
+    return B.BookGuard(now, {f["field"]: f["choices"] for f in P.booking_fields(cfg) if f["choices"]} if cfg else None)
+
+
+async def stopped(guard_: B.BookGuard, args: dict, messages: list, call: C.CallLog, params) -> bool:
+    """True when the guard held a booking back; the model has then already been told why."""
+    stop = guard_.check(args, B.last_caller(messages))
+    if stop:
+        call.event("book_stopped", why=stop.get("why") or "same booking sent again")
+        await params.result_callback(stop)
+    return bool(stop)
 
 
 def latency_observer(call: C.CallLog) -> UserBotLatencyObserver:

@@ -16,7 +16,7 @@ import webcall as W
 KEY = os.environ["WEBCALL_KEY"]
 
 
-def test_key():
+def test_wrong_short_or_missing_key_is_refused():
     assert W.key_ok(KEY) and not W.key_ok("") and not W.key_ok(KEY[:-1]) and not W.key_ok(None)
     os.environ["WEBCALL_KEY"] = "short"
     assert not W.key_ok("short"), "a short key must never open the page"
@@ -25,7 +25,7 @@ def test_key():
     os.environ["WEBCALL_KEY"] = KEY
 
 
-def test_sound_format():
+def test_sound_format_and_odd_messages_are_rejected():
     s = W.PcmSerializer()
     run = asyncio.new_event_loop().run_until_complete
     assert json.loads(run(s.serialize(InterruptionFrame()))) == {"type": "interrupt"}
@@ -37,7 +37,7 @@ def test_sound_format():
         assert run(s.deserialize(bad)) is None, bad[:10]
 
 
-def test_pages_and_call():
+def test_closed_without_key_then_echo_call_then_call_limit():
     c = TestClient(W.app)
     assert c.get("/").status_code == 404 and c.get("/?k=wrong").status_code == 404
     page = c.get(f"/?k={KEY}")
@@ -56,6 +56,14 @@ def test_pages_and_call():
     except Exception:
         pass
     assert W.state["calls"] == 0
+    try:  # right key, but opened by a page on another site: refused
+        with c.websocket_connect(f"/talk?k={KEY}", headers={"origin": "https://elsewhere.example"}):
+            raise AssertionError("opened from another site")
+    except AssertionError:
+        raise
+    except Exception:
+        pass
+    assert W.state["calls"] == 0, "a refused socket must not use up a call"
 
     sound = b"\x10\x20" * 320  # 20 ms of sound
     with c.websocket_connect(f"/talk?k={KEY}&setup=salon") as ws:
@@ -84,7 +92,7 @@ def test_pages_and_call():
         assert json.loads(ws.receive_text()) == {"type": "busy"}
 
 
-def test_robot_parts():
+def test_robot_parts_resample_and_never_overlap_the_assistant():
     import io, sys, wave
     import numpy as np
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "evals"))
@@ -101,5 +109,6 @@ def test_robot_parts():
 
 
 if __name__ == "__main__":
-    test_key(); test_sound_format(); test_pages_and_call(); test_robot_parts()
+    test_wrong_short_or_missing_key_is_refused(); test_sound_format_and_odd_messages_are_rejected()
+    test_closed_without_key_then_echo_call_then_call_limit(); test_robot_parts_resample_and_never_overlap_the_assistant()
     print("PASS web practice call: key gate, sound format, echo call, limits")

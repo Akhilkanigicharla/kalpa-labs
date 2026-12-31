@@ -23,6 +23,8 @@ from datetime import datetime
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import bookguard as B  # noqa: E402
+import langfollow as L  # noqa: E402
 import prompt as P  # noqa: E402
 import score as S  # noqa: E402
 
@@ -108,10 +110,14 @@ def run_call(call: dict, caller: Caller, now: datetime) -> dict:
     tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
               "parameters": {"type": "object", "properties": t["properties"], "required": t["required"]}}} for t in P.tools(cfg)]
     messages = [{"role": "system", "content": P.system_prompt(cfg, now)}, {"role": "assistant", "content": P.opening(cfg, now)}]
-    record = {"id": call["id"], "opening": messages[1]["content"], "replies": [], "tools": [], "ms": []}
+    record = {"id": call["id"], "opening": messages[1]["content"], "replies": [], "tools": [], "ms": [], "stopped": []}
     state: dict = {}
+    guard, follower = B.BookGuard(now, {f["field"]: f["choices"] for f in P.booking_fields(cfg) if f["choices"]}), L.LanguageFollower(str(cfg.get("voice_language") or cfg.get("language") or "en")[:2])
     try:
         for said in call["turns"]:
+            switched = follower.update(said)  # the phone agent does the same on every caller turn (callhooks.LangFollow)
+            if switched:
+                messages.append({"role": "system", "content": L.HINT[switched]})
             messages.append({"role": "user", "content": said})
             spent, reply = 0.0, ""
             for _ in range(MAX_TOOL_ROUNDS + 1):
@@ -127,8 +133,16 @@ def run_call(call: dict, caller: Caller, now: datetime) -> dict:
                         args = json.loads(tc["function"].get("arguments") or "{}")
                     except json.JSONDecodeError:
                         args = {}
-                    record["tools"].append({"name": tc["function"]["name"], "args": args})
-                    result = fake_backend(call, state, tc["function"]["name"], args)
+                    name = tc["function"]["name"]
+                    stop = guard.check(args, said) if name == "book" else None
+                    if stop:  # held back in code: it never reached the booking system
+                        record["stopped"].append({"why": stop.get("why") or "same booking sent again", "args": args})
+                        result = stop
+                    else:
+                        record["tools"].append({"name": name, "args": args})
+                        result = fake_backend(call, state, name, args)
+                        if name == "book":
+                            guard.record(args, result)
                     messages.append({"role": "tool", "tool_call_id": tc.get("id", ""), "content": json.dumps(result)})
             record["replies"].append(reply)
             record["ms"].append(int(spent * 1000))
@@ -157,6 +171,8 @@ def report(calls: list, records: list, caller: Caller, when: str) -> str:
            f"slowest {'' if worst is None else f'{worst / 1000:.1f} s'}, over {len(all_ms)} replies.", "",
            f"Free limit: the model service said slow down {len(caller.limits)} times and the run waited {caller.waited / 60:.1f} minutes for it"
            + (f" (last message: {caller.limits[-1]['said']})." if caller.limits else "."), "",
+           f"Booking guard: {sum(len(r.get('stopped', [])) for r in records)} bookings were held back in code before they reached the booking system "
+           "(no name yet, no yes from the caller, or the same booking sent again).", "",
            "| Call | Language | What the caller wanted | Result | Median time | Mistakes |", "|---|---|---|---|---|---|", *rows, "",
            "## Every call, word for word", ""]
     for call, rec in zip(calls, records):
@@ -167,6 +183,8 @@ def report(calls: list, records: list, caller: Caller, when: str) -> str:
                 out.append(f"- Agent ({rec['ms'][i] / 1000:.1f} s): {rec['replies'][i]}")
         for t in rec["tools"]:
             out.append(f"- Did: {t['name']} {json.dumps(t['args'], ensure_ascii=False)}")
+        for t in rec.get("stopped", []):
+            out.append(f"- Tried to book and was stopped by the guard ({t['why']}): {json.dumps(t['args'], ensure_ascii=False)}")
         out += [f"- Mistakes: {'; '.join(rec['mistakes']) or 'none'}", ""]
     return "\n".join(out)
 
@@ -198,6 +216,8 @@ def main(argv=None, caller: Caller | None = None) -> int:
             print(f"    caller: {said}\n    agent : {rec['replies'][i]}", flush=True)
         for t in rec["tools"]:
             print(f"    did   : {t['name']} {json.dumps(t['args'], ensure_ascii=False)}", flush=True)
+        for t in rec.get("stopped", []):
+            print(f"    held  : {t['why']} {json.dumps(t['args'], ensure_ascii=False)}", flush=True)
         # saved after every call, so a run that is stopped early still leaves what it found
         when = datetime.now(P.IST).strftime("%d %b %Y, %I:%M %p IST")
         (out / "results.json").write_text(json.dumps({"when": when, "models": caller.used, "requests": caller.requests, "limits": caller.limits,

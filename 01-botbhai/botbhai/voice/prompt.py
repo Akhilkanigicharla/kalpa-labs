@@ -131,8 +131,8 @@ def tools(cfg: dict) -> list[dict]:
     props = {}
     for f in booking_fields(cfg):
         p = {"type": "string", "description": f["field"]}
-        if f["choices"]:
-            p["enum"] = f["choices"]
+        if f["choices"]:  # said in words, checked in bookguard.py: a strict list here makes the model service refuse the whole turn on one slip
+            p["description"] = f"{f['field']}, exactly one of: {', '.join(f['choices'])}"
         if f["type"] == "date":
             p["description"] = "date in YYYY-MM-DD"
         props[f["field"]] = p

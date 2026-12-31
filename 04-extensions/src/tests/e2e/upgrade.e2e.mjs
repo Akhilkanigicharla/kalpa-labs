@@ -113,7 +113,8 @@ if (lockedFile) {
   await op.waitForFunction(() => /session/.test(document.getElementById("restore-preview")?.textContent ?? ""), null, { timeout: 30000 }).catch(() => {});
   check(/\d+ sessions?/.test((await op.textContent("#restore-preview")) ?? ""), `the locked backup file from 2.8.0 opens with its passphrase: "${((await op.textContent("#restore-preview")) ?? "").trim().slice(0, 60)}"`);
   await op.close();
-} else check(false, "a locked backup file could be made in 2.8.0");
+} else if (OLDVER.localeCompare("2.8.0", undefined, { numeric: true }) >= 0) check(false, "a locked backup file could be made in 2.8.0");
+else console.log(`  · old version ${OLDVER} has no locked backup file (2.8.0 is checked by the store workflow)`);
 // ---- v2.8.1 second check (31 Dec 2026): the trial ending, a paid plan ending and restoring a file delete nothing
 const DAY = 864e5, t0 = Date.now();
 const idb = (op, rows) => sw.evaluate(([op, rows]) => new Promise((res, rej) => { const q = indexedDB.open("tab-lifeboat"); q.onerror = () => rej(q.error); q.onsuccess = () => { const tx = q.result.transaction("sessions", "readwrite"); for (const r of rows) op === "put" ? tx.objectStore("sessions").put(r) : tx.objectStore("sessions").delete(r); tx.oncomplete = () => { q.result.close(); res(); }; tx.onerror = () => rej(tx.error); }; }), [op, rows]);

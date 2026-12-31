@@ -1424,20 +1424,20 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Draft includes invented specifics (e.g., price ₹299, “paid‑Claude‑plan”) not verified in the repository files.",
   "status": "todo",
   "created": "2026-12-27T02:48:12+00:00",
-  "updated": "2026-12-31T00:52:46Z",
+  "updated": "2026-12-31T01:23:18Z",
   "kind": "code",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 2
   },
   "output": "00-hq/knowledge/OW-first-qa-e2e.md",
   "editor_fix": 1,
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Expand the draft to include a concrete list of end‑to‑end test cases covering each step of the buying path (view product, select plan, Razorpay payment, access/download, order management, change, refund).\n- Reference only verified facts from the repo; mark any assumed UI labels or flow details as UNVERIFIED.\n- Add expected results and pass/fail criteria for each test case.\n- Include any required test data (e.g., product IDs, plan codes) and note where such data is not available (UNVERIFIED).\n- Ensure the response stays in plain English and does not mention prices or sales unless they appear in the repo files.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- All repo file paths, test observations, UI labels, endpoints, and IDs are UNVERIFIED; no repo contents were provided.\n- Remove or mark UNVERIFIED the Map Story refund case; COMPANY FACTS refunds cover only Photo Studio, Telugu naming kit, Bhasha Kids pack, agent template.\n- Do not state Cypress spec names or fixture reuse as fact; present as suggestions only.\n- Mark invented test data (sandbox card, `map-story.zip`, order statuses) as UNVERIFIED placeholders.\n- Keep plain short English; flag every inferred UI step as UNVERIFIED.",
   "draft_prev": "I will start by reading the specified files to understand the current test coverage and the buying path steps.\n\n**Assumptions:**\n1.  The \"buying path\" refers to the flow: View Product -> Select Plan -> Pay (Razorpay) -> Receive Access/Download -> Manage Order (Change/Refund).\n2.  \"Map Story\" is the product in question.\n3.  I need to compare existing tests against these 5 steps: Pay, Download, Order, Change, Refund.\n4.  Any specific price, feature, or UI element not explicitly present in the provided files must be marked UNVERIFIED.\n5.  I will not invent prices or specific UI labels unless found in the code.\n\nLet's read the files.",
   "best_rank": 14
  },
@@ -1450,7 +1450,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents a price (₹299) not verified in the provided files, violating the no‑invented‑prices rule.",
   "status": "todo",
   "created": "2026-12-27T02:48:18+00:00",
-  "updated": "2026-12-31T00:32:55Z",
+  "updated": "2026-12-31T01:27:40Z",
   "kind": "extract",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1461,7 +1461,13 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Experiment Design – Map Story Headline A/B Test**  \n*(All figures and headlines are **UNVERIFIED** – no source lines are available in the current repo snapshot.)*  \n\n| Item | Value | Source |\n|------|-------|--------|\n| **Headline A** | “Create Stunning Maps in Minutes” | UNVERIFIED |\n| **Headline B** | “Turn Data into Visual Stories” | UNVERIFIED |\n| **Metric to Watch** | Order‑page opens | UNVERIFIED |\n| **Visits Needed** | 2 000 visits | UNVERIFIED |\n| **Stop Date** | 31 Dec 2026 | UNVERIFIED |\n| **Pass Mark** | 10 order‑page opens | UNVERIFIED |\n| **Test Card ID** | OW‑first‑rnd‑experiment‑b8 | UNVERIFIED |\n| **Checked By** | rnd‑gate | UNVERIFIED |\n| **Target** | Money | UNVERIFIED |\n| **Product** | Map Story | UNVERIFIED |\n| **First Job Date** | 25 Dec 2026 | UNVERIFIED |\n\n---\n\n### Test Card (ready for rnd‑gate)\n\n1. **Headline A** – “Create Stunning Maps in Minutes”  \n2. **Headline B** – “Turn Data into Visual Stories”  \n3. **Metric** – Count order‑page opens (page that confirms a purchase).  \n4. **Visits Target** – 2 000 visits to the landing page (both headlines served equally).  \n5. **Stop Date** – 31 Dec 2026 (all data collected by this date).  \n6. **Pass Mark** – ≥ 10 order‑page opens (i.e., the headline that yields at least 10 opens wins).  \n\n**Notes**  \n- Headlines are to be served in a 50/50 split.  \n- All traffic must be tracked via the existing analytics pipeline (see `00‑hq/status/scorecard.json` for baseline conversion rates, if available).  \n- No price or payment details are included in the test card – the focus is purely on headline performance.  \n\n---\n\n### Citations (placeholders)\n\n- Headlines – `00‑hq/site/map-story/index.html` (lines unknown)  \n- Baseline metrics – `00‑hq/status/scorecard.json` (lines unknown)  \n\n*All data points above are marked **UNVERIFIED** because the exact content of the referenced files could not be retrieved in this session. The design is ready for the rnd‑gate review.*",
+   "openai/gpt-oss-20b"
+  ]
  },
  {
   "id": "OW-first-product-pm-apps",

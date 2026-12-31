@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Tests for brain speed & reliability upgrades: parallel non-blocking quota refresh,
+empty-reply cooldown, 5xx total-cap refund, and EMA latency-aware routing."""
+import json, os, sys, time, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import models  # noqa: E402
+import shared_quota as S  # noqa: E402
+from testkit import Fake, make  # noqa: E402
+from util import now_utc, parse_ts  # noqa: E402
+
+
+class BrainSpeedTests(unittest.TestCase):
+    def test_parallel_usage_refresh_and_nonblocking_quick_path(self):
+        listing = [{"name": f"w{i}.json", "sha": f"s{i}", "download_url": f"https://dl/{i}"} for i in range(6)]
+        def call(method, url, hdr, **kw):
+            if url == S.LIST:
+                return 200, listing
+            time.sleep(0.15)
+            return 200, json.dumps({"date": now_utc().strftime("%Y-%m-%d"), "calls": {"GROQ_API_KEY|qwen/qwen3.8-27b": 1}})
+        sh = S.Shared({}, call=call)
+        t0 = time.monotonic()
+        day = sh.refresh(force=True, block=True)
+        elapsed = time.monotonic() - t0
+        self.assertEqual(day["calls"]["GROQ_API_KEY|qwen/qwen3.8-27b"], 6)
+        self.assertLess(elapsed, 0.55)  # 6 x 0.15s = 0.90s sequential; parallel is ~0.15-0.30s
+        sh.read_at = None
+        def slow_list(method, url, hdr, **kw):
+            time.sleep(0.4)
+            return 200, []
+        sh.call = slow_list
+        t1 = time.monotonic()
+        sh.refresh(force=True, block=False)
+        self.assertLess(time.monotonic() - t1, 0.15)  # quick chat never blocks on GitHub
+
+    def test_empty_reply_cools_model_for_three_minutes(self):
+        b, _, _ = make(env={"GEMINI_API_KEY": "m"}, models_call=Fake([
+            ("POST", r".", (200, {"choices": [{"message": {"content": ""}, "finish_reason": "stop"}]}))]))
+        b.models.sleep = lambda *_: None
+        text, _ = b.models.ask([{"role": "user", "content": "hi"}], only=["gemini-flash"])
+        self.assertIsNone(text)
+        cool = b.models._day()["cool"].get("gemini-3.8-flash")
+        self.assertTrue(cool and parse_ts(cool) > now_utc())
+
+    def test_5xx_does_not_burn_total_daily_cap(self):
+        b, _, _ = make(env={"GEMINI_API_KEY": "m"}, models_call=Fake([
+            ("POST", r".", (503, {"error": "overloaded"}))]))
+        b.models.sleep = lambda *_: None
+        b.models.ask([{"role": "user", "content": "hi"}], only=["gemini-flash"])
+        self.assertEqual(b.models._day()["total"], 0)
+        self.assertTrue(b.models._day()["cool"].get("gemini-3.8-flash"))
+
+    def test_quick_chat_prefers_faster_measured_models(self):
+        b, _, _ = make(env={"GEMINI_API_KEY": "m", "ZAI_API_KEY": "z", "GROQ_API_KEY": "g"}, models_call=Fake([
+            ("POST", r".", (200, {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]}))]))
+        lat = b.models._day()["lat"]
+        lat["gemini-3.8-flash"] = 9000.0
+        lat["glm-4.7-flash"] = 1200.0
+        lat["gemini-3.5-flash-lite"] = 400.0
+        lat["gemma-4-31b-it"] = 300.0
+        lat["openai/gpt-oss-120b"] = 5000.0
+        lat["qwen/qwen3.8-27b"] = 4000.0
+        ordered = b.models._sort_quick(["gemini-flash", "glm-zai", "flash-lite", "gemma31", "gptoss-groq", "qwen-groq"])
+        self.assertEqual(ordered[:2], ["gemma31", "flash-lite"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

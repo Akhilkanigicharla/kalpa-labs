@@ -126,7 +126,8 @@ class InTheBrain(unittest.TestCase):
                 self.assertEqual(cool.get(name), "2026-12-26T00:01:00Z", name)  # 05:31 IST, not 24 hours later
 
     def test_a_model_on_this_machine_spends_no_cloudflare_day(self):  # CI's llama-server; the server's slot is Workers AI
-        cfg = json.load(open("config.json"))
+        import os
+        cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")))
         on_box = models.Models(cfg, {"KL_LOCAL_URL": "http://127.0.0.1:8088"}, {}, call=lambda *a, **k: None)
         backup = models.Models(cfg, {"KL_LOCAL_URL": "https://brain-watch.example.workers.dev"}, {}, call=lambda *a, **k: None)
         self.assertEqual(S.bills(on_box.models["local"]), "KL_LOCAL_URL")

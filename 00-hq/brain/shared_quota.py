@@ -16,7 +16,8 @@ Free limits used (read 25 Dec 2026):
   * OpenRouter: 50 free-model requests a day under 10 dollars of credit, reset 00:00 UTC.
 Gemini publishes no free numbers; a model's own "real_cap" in config.json is used where one is set.
 Read-only: the brain never writes to the repo (brain.py Policy). Standard library only."""
-import json
+import json, threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 from util import http, now_utc, parse_ts
@@ -86,47 +87,82 @@ def team_day(files, now=None):
 
 
 class Shared:
-    """The teams' side of the count, read from GitHub at most every 10 minutes (only files whose sha changed are
-    fetched again). A failed read keeps the last good count; with none yet the brain goes by its own count alone."""
+    """The teams' side of the count, read from GitHub at most every 10 minutes (changed files fetched in parallel).
+    Quick chat calls never block on GitHub: they use the cached count and trigger a background refresh."""
 
     def __init__(self, env, call=http, clock=now_utc):
         self.env, self.call, self.clock = env, call, clock
         self.files, self.shas, self.read_at, self.day = {}, {}, None, team_day({})
+        self._lock = threading.Lock()
+        self._refreshing = False
 
-    def refresh(self, force=False):
+    def _fetch_one(self, item):
+        name, sha, url = item
+        st, text = self.call("GET", url, {}, timeout=8, tries=1, raw=True)
+        if st == 200:
+            try:
+                return name, sha, json.loads(text)
+            except ValueError:
+                pass
+        return name, sha, None
+
+    def _do_refresh(self, now):
+        try:
+            tok = self.env.get("GH_TOKEN") or self.env.get("GITHUB_TOKEN")
+            hdr = {"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {tok}"} if tok else {})}
+            st, listing = self.call("GET", LIST, hdr, timeout=8, tries=1)
+            if st != 200 or not isinstance(listing, list):
+                return
+            names, todo = set(), []
+            with self._lock:
+                old_shas = dict(self.shas)
+            for f in listing:
+                name = f.get("name", "")
+                if not name.endswith(".json") or not f.get("download_url"):
+                    continue
+                names.add(name)
+                if old_shas.get(name) != f.get("sha"):
+                    todo.append((name, f.get("sha"), f["download_url"]))
+            fetched = []
+            if len(todo) == 1:
+                fetched = [self._fetch_one(todo[0])]
+            elif todo:
+                with ThreadPoolExecutor(max_workers=min(6, len(todo))) as pool:
+                    fetched = list(pool.map(self._fetch_one, todo))
+            with self._lock:
+                for name, sha, data in fetched:
+                    if data is not None:
+                        self.files[name], self.shas[name] = data, sha
+                for gone in set(self.files) - names:
+                    self.files.pop(gone, None)
+                    self.shas.pop(gone, None)
+                self.day = team_day(self.files, now)
+        finally:
+            with self._lock:
+                self._refreshing = False
+
+    def refresh(self, force=False, block=True):
         now = self.clock()
-        if not force and self.read_at and now - self.read_at < EVERY:
+        with self._lock:
+            stale = force or not self.read_at or now - self.read_at >= EVERY
+            if not stale:
+                return self.day
+            if self._refreshing:
+                return self.day
+            self._refreshing = True
+            self.read_at = now
+            cached = self.day
+        if not block:
+            threading.Thread(target=self._do_refresh, args=(now,), daemon=True).start()
+            return cached
+        self._do_refresh(now)
+        with self._lock:
             return self.day
-        self.read_at = now
-        tok = self.env.get("GH_TOKEN") or self.env.get("GITHUB_TOKEN")
-        hdr = {"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {tok}"} if tok else {})}
-        st, listing = self.call("GET", LIST, hdr, timeout=8, tries=1)
-        if st != 200 or not isinstance(listing, list):
-            return self.day
-        names = set()
-        for f in listing:
-            name = f.get("name", "")
-            if not name.endswith(".json") or not f.get("download_url"):
-                continue
-            names.add(name)
-            if self.shas.get(name) == f.get("sha"):
-                continue
-            st, text = self.call("GET", f["download_url"], {}, timeout=8, tries=1, raw=True)
-            if st == 200:
-                try:
-                    self.files[name], self.shas[name] = json.loads(text), f.get("sha")
-                except ValueError:
-                    pass
-        for gone in set(self.files) - names:
-            self.files.pop(gone, None)
-            self.shas.pop(gone, None)
-        self.day = team_day(self.files, now)
-        return self.day
 
     def room(self, m, own, quick):
         """May the brain ask model m now? own = the brain's own day: {"calls": {model: n}, "tok": {model: [in, out]},
         "cf_neurons": n, "or_calls": n} (models.Models.own). quick = Akhil is waiting in the chat."""
-        day, share = self.refresh(), (1.0 if quick else BACKGROUND)
+        day, share = self.refresh(block=not quick), (1.0 if quick else BACKGROUND)
         key, name, prov = m["key"], m["model"], bills(m)
         until = day["closed"].get(f"{key}|{name}")
         if until:

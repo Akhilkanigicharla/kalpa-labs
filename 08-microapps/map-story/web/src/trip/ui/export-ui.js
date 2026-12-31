@@ -11,6 +11,7 @@ import { flagNow, country } from "../flags.js";
 import { $, clear, clock, on, show, text, toast } from "../../ui/dom.js";
 import { play } from "./preview.js";
 import { openPro } from "../../studio/pro-sheet.js";
+import { pay } from "../../studio/pay.js";
 import { app, trip } from "./ctx.js";
 
 const xs = (n) => {
@@ -25,7 +26,7 @@ function qualityRow(o) {
   const l = document.createElement("label"),
     r = document.createElement("input"),
     s = document.createElement("span");
-  Object.assign(r, { type: "radio", name: "quality", value: o.id, checked: o.id === wanted, disabled: o.locked });
+  Object.assign(r, { type: "radio", name: "quality", value: o.id, checked: o.id === wanted });
   s.textContent = o.label;
   if (o.locked) {
     const k = document.createElement("small");
@@ -40,13 +41,14 @@ function qualityRow(o) {
   l.append(r, s);
   return l;
 }
-export async function openExport() {
+export async function openExport(want) {
   if (!app.plan) return;
   play(false);
   app.autosave.flush();
   const box = clear($("x-q")),
     opts = qualityOptions(app.pro.pro);
-  if (!app.pro.pro) wanted = "720p";
+  if (QUALITIES[want]) wanted = want;
+  else if (!app.pro.pro) wanted = "720p";
   else if (wanted === "720p") wanted = "1080p";
   for (const o of opts) box.appendChild(qualityRow(o));
   if (!app.pro.pro) {
@@ -67,7 +69,7 @@ export async function openExport() {
   show($("x-issues"), !!plain);
   xs("pick");
   $("d-export").showModal();
-  planNow();
+  await planNow();
 }
 async function planNow() {
   $("x-go").disabled = true;
@@ -81,7 +83,19 @@ async function planNow() {
   audio = parts.length && planned.kind === "webcodecs" ? await pickAudio(window.AudioEncoder) : null;
   text($("x-plan"), `${describePlan(planned, app.plan.total)}${soundNote(parts, audio)}`);
   $("x-go").disabled = planned.kind === "none";
+  show($("x-pay"), needsPro(planned));
 }
+const needsPro = (p) => p.kind !== "none" && QUALITIES[p.quality].pro && !app.pro.pro;
+// Carries on after paying, here or on the next visit: the size that was asked for, straight to the finished file.
+export async function carryOn({ quality }) {
+  if (!QUALITIES[quality]) return;
+  for (let i = 0; i < 150 && !settled(); i++) await new Promise((ok) => setTimeout(ok, 200));
+  if (!settled() || app.exporting) return;
+  if ($("d-export").open) $("d-export").close();
+  await openExport(quality);
+  await run();
+}
+const settled = () => !!app.plan && app.legs.every((l) => !l || !l.stale);
 // What will be heard, in words.
 function soundParts(t) {
   const own = t.track === "own",
@@ -214,7 +228,10 @@ function failed(e, plan) {
 async function run() {
   const plan = planned;
   if (!plan || plan.kind === "none") return;
-  if (!app.pro.pro && QUALITIES[plan.quality].pro) return;
+  if (needsPro(plan)) {
+    if (!pay({ want: { quality: wanted, trip: app.id }, then: carryOn })) openPro();
+    return;
+  }
   app.exporting = new AbortController();
   app.locked = true;
   xs("run");
@@ -251,7 +268,7 @@ function finish(blob, plan, total) {
   a.focus();
 }
 export function bindExport() {
-  on($("ms-export-open"), "click", openExport);
+  on($("ms-export-open"), "click", () => openExport());
   on($("x-go"), "click", run);
   on($("x-cancel"), "click", () => app.exporting && app.exporting.abort());
   on($("x-retry"), "click", () => {

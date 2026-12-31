@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="/map-story/tokens.css">
 <link rel="stylesheet" href="/map-story/ms.css">
 <link rel="stylesheet" href="/tap.css">
+<link rel="stylesheet" href="/pay/sheet.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Kalpa Map Story: trip video maker","url":"https://kalpalabs.dpdns.org/map-story/trip/","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","browserRequirements":"Chrome, Edge, Safari 17+ or Firefox with 3D graphics on","description":"Turns a list of places into a satellite map video: a vehicle follows the real road or railway between them while the distance counts up. Exports MP4 on your own device.","image":"https://kalpalabs.dpdns.org/map-story/media/trip-og.jpg","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free: every feature, 720p MP4 with a small Kalpa mark"},"publisher":{"@type":"Organization","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/"}},
 {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the route follow real roads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cars, buses and bikes follow roads and trains follow railways from OpenStreetMap. Planes and boats fly or sail a curve. If no road joins two stops, the line is drawn plain and the maker tells you."}},{"@type":"Question","name":"Are my trips, photos or music uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Trips, photos and your own audio stay in your own browser and the video is made on your own device. The page only downloads map files."}}]}]}</script>
 <link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/map-story/studio.css"><link rel="stylesheet" href="/map-story/trip/trip.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
@@ -157,6 +158,7 @@
       <p class="note" id="x-plan">Checking what this device can make…</p>
       <p class="fwarn" id="x-issues" hidden></p>
       <div class="row"><button type="button" class="btn primary" id="x-go">Make the video</button></div>
+      <p class="small muted" id="x-pay" hidden>This size is part of Pro. You pay once, right here, and your video starts.</p>
     </div>
     <div id="x-run" hidden>
       <p id="x-run-h"><b>Making your video…</b> Keep this tab open.</p>
@@ -192,6 +194,8 @@
     </div>
     <p class="small muted" data-hold-show hidden>Buying from the EU or UK opens soon.</p>
     <p class="small muted">UPI and cards in India through Razorpay; PayPal from other countries. The pay page shows the final price before you pay. <button type="button" data-region-switch class="link"></button></p>
+    <div id="d-pro-move" hidden></div>
+    <p class="small muted" id="d-pro-id" hidden></p>
     <details id="d-pro-restore"><summary>Paid already? Restore Pro</summary>
       <label for="d-pro-pid">Payment ID <span class="hint">From your receipt: starts with pay_, pp_ or dd_</span></label>
       <input type="text" id="d-pro-pid" maxlength="44" autocapitalize="off" spellcheck="false" aria-describedby="d-pro-msg">
@@ -213,6 +217,9 @@
 <footer><a href="/">Kalpa Labs</a><a href="/map-story/">Map Story</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><a href="/cookies">Cookies and storage</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>Map pictures: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Roads, railways and places: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation (ODbL). Sea depth: ETOPO1, NOAA. Flags: flag-icons (MIT). Music: Inspiration, City Sunshine (Kevin MacLeod) and Adventure (Rafael Krux) from FreePD (CC0). Trip sounds: The Designer's Choice, Nicholas A. Judy, and OpenGameArt (CC0).<br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
 <script src="/tap.js" defer></script>
 <script src="/region.js" defer></script>
+<script src="/pay/orders.js" defer></script>
+<script src="/pay/sheet.js" defer></script>
+<script src="/pay/move.js" defer></script>
 <script src="/map-story/trip/trip.min.js" defer></script>
 </body>
 </html>

@@ -21,7 +21,7 @@ import CATALOG from "./catalog.json" with { type: "json" };
 export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
 import { PID, paidInFull, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
 import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED, NOT_TAKEN } from "./paypal.mjs";
-import { dodoKeys, dodoProduct, viaDodoCountry, createDodoCheckout, getDodoPayment, dodoState, toPid, fromPid, DODO_PAY_ID } from "./dodo.mjs";
+import { makeClaim } from "./claim.mjs"; import { dodoKeys, dodoProduct, viaDodoCountry, createDodoCheckout, getDodoPayment, dodoState, toPid, fromPid, DODO_PAY_ID } from "./dodo.mjs";
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // the support email Akhil chose for buyers (4 Dec 2026)
@@ -83,7 +83,7 @@ export function unlockSig(u, key) {
 }
 
 // Catalog item that gives this unlock (several offers can unlock the same thing, e.g. photo-in and photo-intl).
-const byUnlock = (unlocks) => Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
+export const byUnlock = (unlocks) => Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
 
 // One JSON line per checkout event, for the Netlify function log: no email, phone or card, only what links a payment to an unlock.
 export function log(evt, f = {}) {
@@ -95,7 +95,7 @@ function same(a, b) {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-async function rzp(path, k, { method = "GET", body, fetchImpl = fetch, timeoutMs = 8000 } = {}) {
+export async function rzp(path, k, { method = "GET", body, fetchImpl = fetch, timeoutMs = 8000 } = {}) {
   try {
     const r = await fetchImpl(`${API}${path}`, {
       method, signal: AbortSignal.timeout(timeoutMs),
@@ -109,10 +109,10 @@ async function rzp(path, k, { method = "GET", body, fetchImpl = fetch, timeoutMs
   }
 }
 
-const json = (status, obj) => new Response(JSON.stringify(obj), {
+export const json = (status, obj) => new Response(JSON.stringify(obj), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 
-async function readJson(req) {
+export async function readJson(req) {
   if (!(req.headers.get("content-type") || "").includes("application/json")) return null;
   const t = await req.text();
   if (t.length > 2000) return null;
@@ -140,14 +140,14 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
     return json(502, { error: "We could not start the payment. Nothing was charged. Please try again in a minute." });
   }
   log("order", { item: id, status: 200 });
-  return json(200, { order_id: r.j.id, amount: p.amount, currency: p.currency, key: k.id, name: "Kalpa Labs", description: p.name });
+  return json(200, { order_id: r.j.id, claim: makeClaim(unlockKey(env), "razorpay", r.j.id), amount: p.amount, currency: p.currency, key: k.id, name: "Kalpa Labs", description: p.name });
 }
 
-const day = (ms) => new Date(ms).toISOString().slice(0, 10);
+export const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 // The signed unlock for a captured payment. The days count from when the buyer paid (Razorpay's created_at, unix seconds),
 // not from this check, so sending the same payment reply (or restoring) later can't stretch a 30-day unlock for ever.
-function issue(item, pid, payment, now, key) {
+export function issue(item, pid, payment, now, key) {
   const paidAt = Number.isFinite(payment.created_at) && payment.created_at > 0 ? payment.created_at * 1000 : now;
   const unlock = { item: item.unlocks, pid, exp: item.days ? paidAt + item.days * DAY : 0 };
   if (unlock.exp && unlock.exp <= now) return { expired: true, exp: unlock.exp };
@@ -155,7 +155,7 @@ function issue(item, pid, payment, now, key) {
   return { unlock };
 }
 
-function paidBody(item, pid, unlock, how) {
+export function paidBody(item, pid, unlock, how) {
   const until = unlock.exp ? day(unlock.exp) : "";
   return { paid: true, payment_id: pid, unlock, back: item.app, app_name: item.app_name, item_name: item.name, until,
     message: `${how} for ${item.name}. Payment ID: ${pid}. Keep it in case you change phones.` };
@@ -315,13 +315,13 @@ export async function createPaypal(req, { env = process.env, fetchImpl = fetch, 
   if (!k || !unlockKey(env)) return json(503, { error: p.off || "Payments are not switched on yet. Please try again later." });
   if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+, and the terms)." });
   const invoice = `app-${id}-${Date.now().toString(36)}-${randomBytes(3).toString("hex")}`.slice(0, 120);
-  const r = await createPaypalOrder(k, p, id, { origin, fetchImpl, invoice });
+  const r = await createPaypalOrder(k, p, id, { origin, fetchImpl, invoice, sheet: b.sheet === true });
   if (!r.ok) {
     log("paypal_order_failed", { item: id, status: r.status });
     return json(502, { error: "We could not start the PayPal payment. Nothing was charged. Please try again in a minute." });
   }
   log("paypal_order", { item: id, status: 200 });
-  return json(200, { order_id: r.order_id, approve: r.approve });
+  return json(200, { order_id: r.order_id, claim: makeClaim(unlockKey(env), "paypal", r.order_id), approve: r.approve });
 }
 
 // POST /apps/api/paypal-capture {order_id}: after the buyer approved on PayPal and came back. Captures once, checks the

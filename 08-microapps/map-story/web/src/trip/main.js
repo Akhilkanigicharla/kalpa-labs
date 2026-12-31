@@ -18,7 +18,8 @@ import { bindRoute, fillNotes, fillRoute } from "./ui/route-ui.js";
 import { loadPhotos } from "./ui/photos.js";
 import { buildLook, fillLook } from "./ui/look-ui.js";
 import { bindSound } from "./ui/sound-ui.js";
-import { bindExport } from "./ui/export-ui.js";
+import { bindExport, carryOn } from "./ui/export-ui.js";
+import { bindPay, finishPayment } from "../studio/pay.js";
 
 const meta = (n, d) => {
   const m = document.querySelector(`meta[name="${n}"]`);
@@ -82,6 +83,14 @@ export async function open(rec) {
   } catch {
     /* private window */
   }
+}
+// After paying on a page that closed: back to the trip that was being exported, then the export itself.
+async function resumeTrip(want) {
+  if (want.trip && want.trip !== app.id) {
+    const rec = await app.store.get(want.trip).catch(() => null);
+    if (rec) await open(rec);
+  }
+  await carryOn(want);
 }
 const start = (story) => open({ id: newId(), story });
 
@@ -151,6 +160,7 @@ function bindPage() {
   bindSound({ play });
   bindList({ open, start });
   bindPro();
+  bindPay(resumeTrip);
   onPro((s) => {
     app.pro = s;
     draw();
@@ -216,7 +226,7 @@ async function boot() {
   else await start(Object.values(SAMPLES)[0].trip);
   $("ms-stage").setAttribute("aria-busy", "false");
   persist();
-  refreshPro();
+  refreshPro().then((s) => finishPayment(s, resumeTrip));
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const go = () => {
     if (app.plan && !app.playing && app.t === 0) play(true, { quiet: true });

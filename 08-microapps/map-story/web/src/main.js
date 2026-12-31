@@ -14,7 +14,8 @@ import { fromTemplate } from "./story/templates.js";
 import { $, clock, isTyping, on, option, show, text } from "./ui/dom.js";
 import { LAST, app, ls, stage } from "./studio/ctx.js";
 import { bindScene, fillEditor, updateSceneMeta } from "./studio/editor.js";
-import { bindExport } from "./studio/export.js";
+import { bindExport, carryOn } from "./studio/export.js";
+import { bindPay, finishPayment } from "./studio/pay.js";
 import { addScene, draw, play, redo, renderIssues, renderTimeline, select, sizeCanvas, tab, undo } from "./studio/preview.js";
 import { bindPro, openPro, refreshPro } from "./studio/pro.js";
 import { newProject, openProject, saveState } from "./studio/projects.js";
@@ -62,7 +63,7 @@ async function boot() {
   for (const id of ["ms-play", "ms-scrub", "ms-export-open", "ms-add-scene"]) $(id).disabled = false;
   stage.setAttribute("aria-busy", "false");
   new ResizeObserver(() => { sizeCanvas(); draw(); }).observe(stage);
-  refreshPro();
+  refreshPro().then((s) => finishPayment(s, carryOn));
 }
 
 function fillDatalists() {
@@ -129,6 +130,7 @@ function bindTransport() {
 
 bindDialogs();
 bindPro();
+bindPay(carryOn);
 bindExport();
 bindTransport();
 bindScene();

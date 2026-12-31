@@ -166,15 +166,25 @@ test("live data: the latest World Bank figure fills the number and its source ye
   assert.equal(p.$("f-live-status").dataset.state, "error");
 });
 
-test("free export: 720p only (1080p and 4K locked), the Kalpa mark is drawn, and the MP4 is offered for download", async () => {
+test("free export: only 720p is made (1080p and 4K ask to pay first), the Kalpa mark is drawn, and the MP4 is offered for download", async () => {
   const p = open({ encoder: true });
   await p.ready();
   p.$("d-start").close();
   p.click(p.$("ms-export-open"));
   assert.ok(p.$("d-export").hasAttribute("open"));
   const radios = [...p.$("x-q").querySelectorAll("input")];
-  assert.deepEqual(radios.map((r) => [r.value, r.disabled]), [["720p", false], ["1080p", true], ["4k", true]]);
+  assert.deepEqual(radios.map((r) => [r.value, !!r.parentElement.querySelector(".lock")]), [["720p", false], ["1080p", true], ["4k", true]]);
   await until(() => !p.$("x-go").disabled);
+  const choose = async (r) => { r.checked = true; r.dispatchEvent(new p.w.Event("change", { bubbles: true })); await wait(40); await until(() => !p.$("x-go").disabled); };
+  await choose(radios[1]);
+  assert.equal(p.$("x-pay").hidden, false);
+  p.click(p.$("x-go"));
+  await wait(60);
+  assert.ok(p.$("d-pro").hasAttribute("open"), "with no pay sheet the Pro prices open");
+  assert.equal(p.$("x-run").hidden && p.$("x-done").hidden, true, "nothing is made before paying");
+  p.$("d-pro").close();
+  await choose(radios[0]);
+  assert.equal(p.$("x-pay").hidden, true);
   assert.match(p.$("x-plan").textContent, /MP4 \(H\.264\), 720 × 1280/);
   p.click(p.$("x-go"));
   await until(() => !p.$("x-done").hidden, 20000);

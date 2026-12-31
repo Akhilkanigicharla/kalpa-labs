@@ -10,9 +10,9 @@ export async function pickAudio(AE) {
 }
 export async function addSound(muxer, pcm, { mux, ...config }, AudioEncoder, AudioData) {
   let bad = null; const enc = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: (e) => { bad = e; } }); enc.configure(config);
-  const L = pcm.getChannelData(0), R = pcm.getChannelData(1);
-  for (let i = 0; i < pcm.length && !bad; i += FRAMES) {
-    const n = Math.min(FRAMES, pcm.length - i), data = new Float32Array(n * 2); data.set(L.subarray(i, i + n), 0); data.set(R.subarray(i, i + n), n);
+  const [L, R] = pcm;
+  for (let i = 0; i < L.length && !bad; i += FRAMES) {
+    const n = Math.min(FRAMES, L.length - i), data = new Float32Array(n * 2); data.set(L.subarray(i, i + n), 0); data.set(R.subarray(i, i + n), n);
     const a = new AudioData({ format: "f32-planar", sampleRate: RATE, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / RATE * 1e6), data }); enc.encode(a); a.close();
     if (enc.encodeQueueSize > 20) await new Promise((r) => setTimeout(r, 0));
   }

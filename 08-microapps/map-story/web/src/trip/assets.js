@@ -29,6 +29,7 @@ export function createAssets({ data, sat, fetchImpl } = {}) {
   return {
     road: async (path) => { const r = await get(`${data}/roads/${path}.bin`, o); return r && unzip(await r.arrayBuffer()); },
     json: async (path) => { const r = await get(`${data}/${path}`, o); return r && JSON.parse(new TextDecoder().decode(await unzip(await r.arrayBuffer()))); },
+    bytes: async (url) => { const r = await get(url, { ...o, timeoutMs: 60000 }); return r && r.arrayBuffer(); },
     tile: async (z, x, y) => { const r = await get(`${sat}/${z}/${x}/${y}.webp`, o); return r && createImageBitmap(await r.blob()); },
     flag: (cc) => decodeFlag(cc, async () => { const r = await get(`${data}/flags/${cc.toLowerCase()}.svg`, o); return r && r.text(); }),
   };

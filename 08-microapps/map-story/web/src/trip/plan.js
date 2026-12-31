@@ -20,7 +20,7 @@ export function makePlan(trip, legs, { aspect = 9 / 16 } = {}) {
   if (trip.intro !== false) push({ kind: "intro" }, 2.1);
   legs.forEach((leg, i) => {
     if (!leg) return push({ kind: "jump", leg: i }, 1.15 * Math.max(0.8, pace));
-    push({ kind: "move", leg: i }, legSeconds(leg.line.length) * pace);
+    push({ kind: "move", leg: i, mode: leg.mode }, legSeconds(leg.line.length) * pace);
     push({ kind: "stay", leg: i }, trip.stops[i + 1].photo ? 2.4 : 0.55 * pace);
   });
   if (trip.recap !== false) push({ kind: "recap" }, 5);

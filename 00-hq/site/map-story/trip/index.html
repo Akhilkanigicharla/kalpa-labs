@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#FAFAF8">
 <meta name="trip-data" content="/map-story/trip/data">
 <meta name="trip-sat" content="/map-story/trip/sat">
+<meta name="trip-audio" content="/map-story/trip/audio">
 <meta name="trip-zoom" content="10">
 <link rel="canonical" href="https://kalpalabs.dpdns.org/map-story/trip/">
 <meta property="og:type" content="website">
@@ -27,7 +28,7 @@
 <link rel="stylesheet" href="/map-story/ms.css">
 <link rel="stylesheet" href="/tap.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Kalpa Map Story: trip video maker","url":"https://kalpalabs.dpdns.org/map-story/trip/","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","browserRequirements":"Chrome, Edge, Safari 17+ or Firefox with 3D graphics on","description":"Turns a list of places into a satellite map video: a vehicle follows the real road or railway between them while the distance counts up. Exports MP4 on your own device.","image":"https://kalpalabs.dpdns.org/map-story/media/trip-og.jpg","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free: every feature, 720p MP4 with a small Kalpa mark"},"publisher":{"@type":"Organization","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/"}},
-{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the route follow real roads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cars, buses and bikes follow roads and trains follow railways from OpenStreetMap. Planes and boats fly or sail a curve. If no road joins two stops, the line is drawn plain and the maker tells you."}},{"@type":"Question","name":"Are my trips or photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Trips and photos stay in your own browser and the video is made on your own device. The page only downloads map files."}}]}]}</script>
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the route follow real roads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cars, buses and bikes follow roads and trains follow railways from OpenStreetMap. Planes and boats fly or sail a curve. If no road joins two stops, the line is drawn plain and the maker tells you."}},{"@type":"Question","name":"Are my trips, photos or music uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Trips, photos and your own audio stay in your own browser and the video is made on your own device. The page only downloads map files."}}]}]}</script>
 <link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/map-story/studio.css"><link rel="stylesheet" href="/map-story/trip/trip.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
 <body data-page="studio">
 <a class="skip" href="#ms-editor">Skip to the stops</a>
@@ -64,6 +65,7 @@
         <label class="sr" for="ms-scrub">Position in the video</label>
         <input type="range" id="ms-scrub" min="0" max="10" step="0.05" value="0" disabled>
         <output id="ms-time" for="ms-scrub" aria-live="off">0:00 / 0:00</output>
+        <button type="button" class="ib" id="ms-sound" aria-label="Sound off" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="i-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="i-off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
         <button type="button" class="ib" id="ms-loop" aria-label="Loop" aria-pressed="true" title="Loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
       </div>
     </div>
@@ -104,8 +106,27 @@
         <label class="check"><input type="checkbox" id="c-recap"> Closing map with the total distance</label>
         <label for="w-endTitle">Closing title <span class="hint">Leave empty to use the title</span></label><input type="text" id="w-endTitle" maxlength="60" placeholder="e.g. My 2026 trips">
         <p class="label" id="l-track">Music</p><div class="seg" role="radiogroup" aria-labelledby="l-track" id="g-track"></div>
-        <div class="row"><button type="button" class="btn" id="s-play">Hear it</button></div>
-        <label class="check"><input type="checkbox" id="c-chimes"> Trip sounds (leaving and arriving)</label>
+        <div class="own" id="o-box" hidden>
+          <label for="o-file">Your audio file <span class="hint">MP3, M4A or WAV, up to 10 minutes and 40 MB</span></label>
+          <input type="file" id="o-file" aria-describedby="o-msg o-right">
+          <p class="live-status" id="o-msg" role="status" aria-live="polite"></p>
+          <div id="o-set" hidden>
+            <p class="own-name"><b id="o-name"></b> <span class="leg-km" id="o-len"></span></p>
+            <canvas id="o-wave" height="56" aria-hidden="true" hidden></canvas>
+            <label for="o-from">Start the audio at <output class="leg-km" id="o-from-t" for="o-from">0:00</output></label><input type="range" id="o-from" min="0" max="10" step="0.1" value="0" aria-describedby="o-fit">
+            <p class="small muted" id="o-fit"></p>
+            <div class="row"><button type="button" class="btn" id="o-x">Remove this file</button></div>
+          </div>
+          <p class="small muted" id="o-right">Only use audio you have the right to use. The file stays on this device.</p>
+        </div>
+        <div id="m-set">
+          <label for="v-music">Music volume <output class="leg-km" id="v-music-t" for="v-music">80%</output></label><input type="range" id="v-music" min="0" max="100" step="5" value="80">
+          <label class="check"><input type="checkbox" id="c-fadeIn"> Fade the music in</label>
+          <label class="check"><input type="checkbox" id="c-fadeOut"> Fade the music out</label>
+        </div>
+        <label class="check"><input type="checkbox" id="c-chimes"> Trip sounds: engine, train, plane, sea and arrivals</label>
+        <div id="v-trip-box"><label for="v-trip">Trip sound volume <output class="leg-km" id="v-trip-t" for="v-trip">60%</output></label><input type="range" id="v-trip" min="0" max="100" step="5" value="60"></div>
+        <div class="row"><button type="button" class="btn" id="s-play">Hear it with the video</button></div>
       </div>
     </div>
   </div>
@@ -188,7 +209,7 @@
 <template id="tpl-leg"><li class="leg"><label class="sr"></label><select></select><span class="leg-km"></span><p class="leg-note"></p></li></template>
 <template id="tpl-trip"><li class="st-row"><div class="st-main"><b></b><small class="muted"></small></div><div class="row st-act"><button type="button" class="btn a-open">Open</button><button type="button" class="btn a-copy">Copy</button><button type="button" class="btn danger a-del">Delete</button></div></li></template>
 <template id="tpl-sample"><button type="button"><b></b><small></small></button></template>
-<footer><a href="/">Kalpa Labs</a><a href="/map-story/">Map Story</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><a href="/cookies">Cookies and storage</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>Map pictures: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Roads, railways and places: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation (ODbL). Sea depth: ETOPO1, NOAA. Flags: flag-icons (MIT).<br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
+<footer><a href="/">Kalpa Labs</a><a href="/map-story/">Map Story</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><a href="/cookies">Cookies and storage</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>Map pictures: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Roads, railways and places: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation (ODbL). Sea depth: ETOPO1, NOAA. Flags: flag-icons (MIT). Music: Inspiration, City Sunshine (Kevin MacLeod) and Adventure (Rafael Krux) from FreePD (CC0). Trip sounds: The Designer's Choice, Nicholas A. Judy, and OpenGameArt (CC0).<br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
 <script src="/tap.js" defer></script>
 <script src="/region.js" defer></script>
 <script src="/map-story/trip/trip.min.js" defer></script>

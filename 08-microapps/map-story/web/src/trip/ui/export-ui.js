@@ -5,7 +5,7 @@ import { Cancelled, encodeRecorder, encodeWebCodecs, sizeLabel } from "../../exp
 import { QUALITIES, describePlan, eta, fileName, pickEncoder, qualityOptions } from "../../export/plan.js";
 import { TripScene } from "../scene.js";
 import { addSound, pickAudio } from "../audio-track.js";
-import { renderSound } from "../sound.js";
+import { soundFor } from "./sound-ui.js";
 import { ASPECTS, summary } from "../model.js";
 import { flagNow, country } from "../flags.js";
 import { $, clear, clock, on, show, text, toast } from "../../ui/dom.js";
@@ -33,8 +33,8 @@ export async function openExport() {
 async function planNow() {
   $("x-go").disabled = true; text($("x-plan"), "Checking what this device can make…");
   const canvasStream = "captureStream" in HTMLCanvasElement.prototype; planned = await pickEncoder({ VideoEncoder: window.VideoEncoder, MediaRecorder: window.MediaRecorder, canvasStream }, { aspect: trip().aspect, quality: wanted, fps: 30 });
-  const sound = trip().track !== "none" || trip().chimes; audio = sound && planned.kind === "webcodecs" ? await pickAudio(window.AudioEncoder) : null;
-  text($("x-plan"), `${describePlan(planned, app.plan.total)}${sound ? (audio ? " With music and sounds." : " This browser can't add sound to the file, so the video is silent; add music in your editing app.") : ""}`);
+  const t = trip(), music = t.track === "own" ? !!t.own && t.musicVol > 0 : t.track !== "none" && t.musicVol > 0, sfx = t.chimes && t.tripVol > 0, sound = music || sfx; audio = sound && planned.kind === "webcodecs" ? await pickAudio(window.AudioEncoder) : null;
+  text($("x-plan"), `${describePlan(planned, app.plan.total)}${sound ? (audio ? ` With ${[music && (t.track === "own" ? "your audio" : "music"), sfx && "trip sounds"].filter(Boolean).join(" and ")}.` : " This browser can't add sound to the file, so the video is silent; add music in your editing app.") : ""}`);
   $("x-go").disabled = planned.kind === "none";
 }
 async function run() {
@@ -48,7 +48,7 @@ async function run() {
     const c = Object.assign(document.createElement("canvas"), { width: plan.W, height: plan.H }); scene = new TripScene({ canvas: c, loadTile: app.assets.tile, flags: flagNow, countries: country, photos: (id) => app.photos.get(id) || null, maxZoom: app.maxZoom }); scene.set(t, app.legs);
     const total = scene.plan.total, sharp = plan.H * plan.W > 3e6 ? 1.5 : 1.15; let blob;
     if (plan.kind === "webcodecs") {
-      const pcm = audio ? await renderSound(scene.plan, { track: t.track, chimes: t.chimes }).catch(() => null) : null;
+      const pcm = audio ? await soundFor(scene.plan, t).catch((e) => { throw Object.assign(new Error("sound"), { say: e && e.name === "AudioProblem" ? e.message : "" }); }) : null;
       blob = await encodeWebCodecs({ plan, canvas: c, frames: Math.max(1, Math.ceil(total * plan.fps)), prepare: (i) => scene.ready(i / plan.fps, sharp), draw: (i) => scene.draw(i / plan.fps, { mark, sharp }), VideoEncoder: window.VideoEncoder, VideoFrame: window.VideoFrame, Muxer, ArrayBufferTarget, audio: pcm && audio ? { config: audio, write: (muxer) => addSound(muxer, pcm, audio, window.AudioEncoder, window.AudioData) } : null, onProgress: progress, signal: ac.signal });
     } else {
       // a recorder films in real time, so all pictures are fetched before it starts
@@ -58,7 +58,7 @@ async function run() {
     finish(blob, plan, total);
   } catch (e) {
     if (e && e.name === "AbortError") { xs("pick"); toast("Export cancelled."); }
-    else { const m = String((e && e.message) || ""); text($("x-fail-h"), /memory|allocation|quota/i.test(m) ? "Your device ran out of memory making this video." : /fetch|network|HTTP|load/i.test(m) ? "The map pictures stopped loading. Check your connection and try again; your trip is safe." : "The video could not be made on this device."); show($("x-lower"), plan.quality !== "720p"); xs("fail"); }
+    else { const m = String((e && e.message) || ""); text($("x-fail-h"), m === "sound" ? e.say || "The music did not load. Check your connection and try again, or pick “No music”; your trip is safe." : /memory|allocation|quota/i.test(m) ? "Your device ran out of memory making this video." : /fetch|network|HTTP|load/i.test(m) ? "The map pictures stopped loading. Check your connection and try again; your trip is safe." : "The video could not be made on this device."); show($("x-lower"), plan.quality !== "720p"); xs("fail"); }
   } finally { if (scene) scene.dispose(); if (lock) lock.release().catch(() => {}); app.exporting = null; app.locked = false; removeEventListener("beforeunload", guard); }
 }
 function finish(blob, plan, total) {

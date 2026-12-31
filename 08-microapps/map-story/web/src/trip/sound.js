@@ -1,50 +1,68 @@
-// Music and trip sounds, played by code. Nothing is sampled or downloaded, so a buyer can post the video anywhere without a
-// music claim. Notes are plain triads and a pentatonic pattern; timing follows the film plan (a chime at each arrival).
-const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+// The soundtrack: lays music and trip sounds under the film and keeps the level clean. Plain arrays in, plain arrays out, so
+// the preview, the export and the tests all get the very same sound. Files and licences: tools/trip/SOUND.md.
+export const RATE = 48000;
+// end = second of the track's last hit; it is lined up with the closing map, so the music finishes with the film.
 export const TRACKS = Object.freeze({
-  road: { label: "Open road", bpm: 108, chords: [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], scale: [0, 1, 2, 1, 2, 0, 2, 1], drums: 1, pluck: "triangle", pad: 0.05 },
-  golden: { label: "Golden hour", bpm: 84, chords: [[50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59], [57, 60, 64, 67]], scale: [0, 2, 1, 3, 2, 1, 3, 2], drums: 0.55, pluck: "sine", pad: 0.075 },
-  sky: { label: "Big sky", bpm: 96, chords: [[48, 55, 64], [45, 52, 60], [53, 60, 69], [55, 62, 71]], scale: [0, 1, 2, 2, 1, 0, 1, 2], drums: 0.25, pluck: "sine", pad: 0.11 },
-  none: { label: "No music" },
+  upbeat: { label: "Upbeat", file: "upbeat", end: 130.4 }, relaxed: { label: "Relaxed", file: "relaxed", end: 181 }, cinematic: { label: "Cinematic", file: "cinematic", end: 81.3 },
+  own: { label: "Your own audio" }, none: { label: "No music" },
 });
+export const TRIP_SOUND = Object.freeze({ car: "s-car", suv: "s-car", camper: "s-car", bus: "s-bus", motorbike: "s-bike", auto: "s-bike", bicycle: "s-bicycle", walk: "s-walk", train: "s-train", plane: "s-plane", boat: "s-boat" });
+const JOIN = 1.2, TAIL = 2.1, MUSIC_RMS = 0.14; // seconds, seconds, about -17 dB
 
-function noise(ctx) { const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); let s = 1234567; for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = s / 1073741823.5 - 1; } return b; }
-
-// ctx: OfflineAudioContext (export, preview). plan: from makePlan. Schedules everything into ctx.destination.
-export function score(ctx, plan, { track = "road", chimes = true, volume = 0.8 } = {}) {
-  const end = plan.total, out = ctx.createGain(), t = TRACKS[track] || TRACKS.none, comp = ctx.createDynamicsCompressor();
-  out.gain.setValueAtTime(volume, 0); out.gain.setValueAtTime(volume, Math.max(0, end - 2.2)); out.gain.linearRampToValueAtTime(0.0001, end); out.connect(comp); comp.connect(ctx.destination);
-  const echo = ctx.createDelay(1), back = ctx.createGain(), wet = ctx.createGain(); echo.delayTime.value = t.bpm ? 45 / t.bpm : 0.4; back.gain.value = 0.32; wet.gain.value = 0.26; echo.connect(back); back.connect(echo); echo.connect(wet); wet.connect(out);
-  const hiss = noise(ctx);
-  const tone = (f, at, dur, gain, type = "sine", { send = 0, cut = 0, attack = 0.005 } = {}) => {
-    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, at);
-    g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(gain, at + attack); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-    let last = o; if (cut) { const l = ctx.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = cut; o.connect(l); last = l; } last.connect(g); g.connect(out); if (send) g.connect(echo); o.start(at); o.stop(at + dur + 0.02); return o;
-  };
-  const puff = (at, dur, gain, type, f, f2 = f) => { const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = hiss; s.loop = true; b.type = type; b.frequency.setValueAtTime(f, at); b.frequency.exponentialRampToValueAtTime(f2, at + dur); g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(gain, at + dur * 0.25); g.gain.exponentialRampToValueAtTime(0.0001, at + dur); s.connect(b); b.connect(g); g.connect(out); s.start(at); s.stop(at + dur + 0.02); };
-  if (t.bpm) {
-    const beat = 60 / t.bpm, bars = Math.ceil(end / (beat * 4));
-    for (let b = 0; b < bars; b++) {
-      const at = b * beat * 4, ch = t.chords[b % 4], full = b >= 2 && (b + 1) * beat * 4 < end - 1;
-      ch.forEach((m, i) => { tone(hz(m), at, beat * 4.2, t.pad, "triangle", { attack: 0.5, cut: 900 + i * 200 }); tone(hz(m) * 1.004, at, beat * 4.2, t.pad * 0.7, "sawtooth", { attack: 0.7, cut: 620 }); });
-      for (let k = 0; k < 4; k++) if (full || k === 0) tone(hz(ch[0] - 12), at + k * beat, beat * 0.9, 0.26, "sine", { attack: 0.012 });
-      for (let k = 0; k < 8; k++) { const n = ch[t.scale[(k + b) % 8] % ch.length] + (k % 3 === 2 ? 24 : 12); if (b || k % 2 === 0) tone(hz(n), at + k * beat / 2, 0.42, k % 4 ? 0.1 : 0.14, t.pluck, { send: 1 }); }
-      if (full) for (let k = 0; k < 4; k++) {
-        const o = tone(118, at + k * beat, 0.26, 0.55 * t.drums, "sine"); o.frequency.exponentialRampToValueAtTime(44, at + k * beat + 0.12);
-        if (k % 2) puff(at + k * beat, 0.16, 0.2 * t.drums, "bandpass", 1700);
-        puff(at + (k + 0.5) * beat, 0.05, 0.1 * t.drums, "highpass", 7600);
-      }
-    }
-  }
-  if (chimes) for (const s of plan.segs) {
-    if (s.kind === "move") puff(s.t0, Math.min(1.4, s.t1 - s.t0), 0.05, "bandpass", 320, 1500);
-    if (s.kind === "stay") { tone(1318.5, s.t0, 0.7, 0.12, "sine", { send: 1 }); tone(1975.5, s.t0 + 0.07, 0.8, 0.08, "sine", { send: 1 }); }
-    if (s.kind === "recap") [72, 76, 79, 84].forEach((m, i) => tone(hz(m), s.t0 + 0.9 + i * 0.09, 1.6, 0.1, "sine", { send: 1 }));
+// Which part of a track plays when: [{from, at, dur}], each piece overlapping the next by JOIN so a repeat has no gap.
+export function builtInPieces(length, end, total) {
+  const out = []; let left = Math.max(0.5, total - TAIL), stop = end, tail = Math.min(length - end, TAIL);
+  for (;;) {
+    const play = Math.min(stop, left + (stop < end ? JOIN : 0)); out.unshift({ from: stop - play, at: Math.max(0, left - play + (stop < end ? JOIN : 0)), dur: play + tail });
+    left -= play - (stop < end ? JOIN : 0); if (left <= 0.01) return out; stop = Math.max(JOIN * 3, end - 6); tail = 0;
   }
 }
-// -> AudioBuffer, stereo, 48 kHz.
-export async function renderSound(plan, opts, OAC = globalThis.OfflineAudioContext) {
-  if (!OAC) return null;
-  const ctx = new OAC(2, Math.ceil(plan.total * 48000), 48000); score(ctx, plan, opts);
-  return ctx.startRendering();
+export function ownPieces(length, from, total) {
+  from = Math.max(0, Math.min(from, Math.max(0, length - 0.5))); const span = length - from;
+  if (span >= total) return [{ from, at: 0, dur: total }];
+  const join = Math.min(JOIN, span / 4), out = []; for (let at = 0; at < total; at += span - join) out.push({ from, at, dur: Math.min(span, total - at) }); return out;
+}
+const smooth = (x) => Math.sin(Math.max(0, Math.min(1, x)) * Math.PI / 2);
+// Adds a stereo sound to the mix. fi and fo are fade times in seconds.
+function lay(mix, src, { from = 0, at = 0, dur, gain = 1, fi = 0.01, fo = 0.05 }) {
+  const a = Math.round(from * RATE), i0 = Math.round(at * RATE), n = Math.min(Math.round(dur * RATE), src[0].length - a, mix[0].length - i0); if (n <= 0) return;
+  const FI = Math.max(1, Math.min(n / 2, fi * RATE)), FO = Math.max(1, Math.min(n / 2, fo * RATE));
+  for (let c = 0; c < 2; c++) { const s = src[c] || src[0], m = mix[c]; for (let i = 0; i < n; i++) { let g = gain; if (i < FI) g *= smooth(i / FI); if (n - i < FO) g *= smooth((n - i) / FO); m[i0 + i] += s[a + i] * g; } }
+}
+export function rms(src, from = 0, dur = Infinity) { const a = Math.round(from * RATE), b = Math.min(src[0].length, a + dur * RATE), k = 7; let s = 0, n = 0; for (let i = a; i < b; i += k) { s += src[0][i] ** 2; n++; } return n ? Math.sqrt(s / n) : 0; }
+
+// Holds peaks under `top` by turning the level down just before a loud moment and back up slowly. No clipping, no pumping.
+export function limit(mix, top = 0.8) {
+  const n = mix[0].length, B = 96, m = Math.ceil(n / B), g = new Float32Array(m + 1).fill(1);
+  for (let b = 0; b < m; b++) { let p = 0; for (let i = b * B, e = Math.min(n, i + B); i < e; i++) p = Math.max(p, Math.abs(mix[0][i]), Math.abs(mix[1][i])); g[b] = p > top ? top / p : 1; }
+  g[m] = g[m - 1] ?? 1; const h = g.slice(); // the neighbours of a loud block come down with it
+  for (let b = 0; b <= m; b++) for (let j = -2; j <= 2; j++) if (g[b + j] < h[b]) h[b] = g[b + j];
+  for (let b = 1; b <= m; b++) h[b] = Math.min(h[b], h[b - 1] + 0.012);
+  for (let b = m - 1; b >= 0; b--) h[b] = Math.min(h[b], h[b + 1] + 0.12);
+  for (let i = 0; i < n; i++) { const b = Math.floor(i / B), f = (i - b * B) / B, k = Math.min(h[b] + (h[b + 1] - h[b]) * f, 1); mix[0][i] = Math.max(-top, Math.min(top, mix[0][i] * k)); mix[1][i] = Math.max(-top, Math.min(top, mix[1][i] * k)); }
+  return mix;
+}
+// Names of the sound files this film needs.
+export function needs(plan, opts) {
+  const out = new Set(); if (TRACKS[opts.track]?.file && opts.musicVol > 0) out.add(TRACKS[opts.track].file);
+  if (opts.chimes && opts.tripVol > 0) { for (const s of plan.segs) if (s.kind === "move") out.add(TRIP_SOUND[s.mode] || "s-car"); out.add("s-arrive"); }
+  return [...out];
+}
+// plan: {total, segs}, each move with its vehicle in .mode. bank: name -> [left, right]. own: [left, right] or null.
+export function mix(plan, opts, bank, own = null) {
+  const total = plan.total, out = [new Float32Array(Math.ceil(total * RATE)), new Float32Array(Math.ceil(total * RATE))], t = TRACKS[opts.track] || TRACKS.none, music = t.file ? bank[t.file] : opts.track === "own" ? own : null;
+  if (music && opts.musicVol > 0) {
+    const len = music[0].length / RATE, pieces = t.file ? builtInPieces(len, t.end, total) : ownPieces(len, opts.from || 0, total), even = t.file ? 1 : Math.max(0.2, Math.min(5, MUSIC_RMS / (rms(music, pieces[0].from, pieces[0].dur) || MUSIC_RMS)));
+    const gain = even * (opts.musicVol / 80) ** 2, bed = [new Float32Array(out[0].length), new Float32Array(out[0].length)];
+    pieces.forEach((p, i) => lay(bed, music, { ...p, gain, fi: i ? JOIN : 0.02, fo: i < pieces.length - 1 ? JOIN : 0.05 }));
+    lay(out, bed, { dur: total, fi: opts.fadeIn ? 1.2 : 0.05, fo: opts.fadeOut ? 2 : 0.08 });
+  }
+  if (opts.chimes && opts.tripVol > 0) {
+    const g = 0.36 * (opts.tripVol / 60) ** 2 * (music && opts.musicVol > 0 ? 1 : 2);
+    plan.segs.forEach((s, i) => {
+      if (s.kind === "move") { const src = bank[TRIP_SOUND[s.mode] || "s-car"]; if (!src) return; const L = src[0].length / RATE, dur = s.t1 - s.t0 + 0.4; for (let at = 0; at < dur; at += L - 0.8) lay(out, src, { at: s.t0 + at, dur: Math.min(L, dur - at), gain: g, fi: at ? 0.8 : 0.35, fo: 0.8 }); }
+      if (s.kind === "stay" && bank["s-arrive"]) lay(out, bank["s-arrive"], { at: Math.max(0, s.t0 - 0.35), dur: 0.8, gain: g * 0.8, fi: 0.05, fo: 0.3 });
+    });
+  }
+  return limit(out);
 }

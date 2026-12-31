@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2026-12-31
 
-Read 10 papers, 6 books, 4 Hugging Face pages; 17 new rules from them, 3017 rules tested in all, 1 reached the unseen years, 0 passed.
+Read 15 papers, 9 books, 6 Hugging Face pages, 2 GitHub projects; 20 new rules from them, 4519 rules tested in all, 1 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 25657 rules, 1 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 27159 rules, 1 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -28,6 +28,18 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [reminiscences of a stock operator (1923), 70% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
 - [THULab/xauusd 1m](https://huggingface.co/datasets/THULab/xauusd_1m) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
 - [tekkick/xauusd-session-breakout](https://huggingface.co/datasets/tekkick/xauusd-session-breakout) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
+- [Do Candlestick Charts Suffice? The Incremental Economic Value of Technical Indicators in Stock Return Prediction](https://arxiv.org/abs/2611.30584) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Hard to Fool: A Bounded LLM Research Loop for Quantitative Finance, and What Two Dozen Campaigns Found](https://arxiv.org/abs/2611.06607) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Is an investor stolen their profits by mimic investors? Investigated by an agent-based model](https://arxiv.org/abs/2603.03671) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Algorithmic Trading Using Continuous Action Space Deep Reinforcement Learning](https://arxiv.org/abs/2210.03469) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Neural Network and Order Flow, Technical Analysis: Predicting short-term direction of futures contract](https://arxiv.org/abs/2203.12457) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 72% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 3 rules, 3 new
+- [reminiscences of a stock operator (1923), 75% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 77% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [alexcolls/z-trading  23 stars](https://github.com/alexcolls/z-trading) (GitHub project, apache-2.0, readme and 0 strategy files): 0 rules, 0 new
+- [0x596173736972/MarketRegimeTrader  22 stars](https://github.com/0x596173736972/MarketRegimeTrader) (GitHub project, mit, readme and 3 strategy files): 0 rules, 0 new
+- [JonusNattapong/xauusd-trading-v4-quantum-15m](https://huggingface.co/JonusNattapong/xauusd-trading-v4-quantum-15m) (Hugging Face page, mit, its page): 0 rules, 0 new
+- [JonusNattapong/xauusd-trading-v4-quantum-30m](https://huggingface.co/JonusNattapong/xauusd-trading-v4-quantum-30m) (Hugging Face page, mit, its page): 0 rules, 0 new
 
 ## Tested from what was read
 
@@ -50,6 +62,9 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 | H4 both: ma cross fast 10 slow 50; only if momentum n 20 tf H4; stop 2.0x ATR; lock D; exit channel n 10 | MOHDMUBASHIR/qwen2.5-1.5b-trading-agent-lora | -7.3R in 219 trades | dropped: loses after costs; too many losing years; could be luck |
 | H1 both: breakout n 55; only if trend n 100 tf D1; stop 2.5x ATR; lock C; exit time bars 24 | MOHDMUBASHIR/qwen2.5-1.5b-trading-agent-lora | +24.1R in 625 trades | dropped: could be luck |
 | M30 both: momentum n 40; only if adx level 20 side above tf H1; stop 1.5x ATR; lock A; exit none | MOHDMUBASHIR/qwen2.5-1.5b-trading-agent-lora | -351.6R in 2248 trades | dropped: loses after costs; too many losing years; could be luck |
+| H4 sell: prior level mode fade period day; only if trend n 50 tf D1; stop 2.0x ATR; lock D; exit none | reminiscences of a stock operator (1923), 72% read | -5.7R in 195 trades | dropped: loses after costs; too many losing years; could be luck |
+| H1 sell: breakout n 55; only if momentum n 20 tf H1; stop 1.5x ATR; lock C; exit time bars 12 | reminiscences of a stock operator (1923), 72% read | -25.6R in 648 trades | dropped: loses after costs; too many losing years; could be luck |
+| M30 sell: big bar k 2.0 mode fade; only if against trend n 100 tf H4; stop 1.0x ATR; lock A; exit channel n 10 | reminiscences of a stock operator (1923), 72% read | -99.9R in 589 trades | dropped: loses after costs; too many losing years; could be luck |
 
 ## Looks at the unseen years 2018-2024 (one each)
 
@@ -67,18 +82,18 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Why rules fail most
 
-- could be luck: 165
-- too many losing years: 141
-- loses after costs: 106
+- could be luck: 168
+- too many losing years: 144
+- loses after costs: 109
 - too few trades: 50
 - wins too small for its losses: 11
 - worst losing stretch too deep: 1
 
 ## Demo trades (real demo record)
 
-19 closed trades since 2026-12-22: 5 winners, 14 losers, net -8.20R. Few trades: a hint, not a proof.
+21 closed trades since 2026-12-22: 7 winners, 14 losers, net -7.10R. Few trades: a hint, not a proof.
 
-- Lost most: sell, -8.85R in 15 trades, 13 losers
-- Lost most: with the 4-hour trend, -8.85R in 15 trades, 13 losers
-- Lost most: calm market, -8.20R in 19 trades, 14 losers
-- Lost most: setup Pullback M5, -6.81R in 9 trades, 8 losers
+- Lost most: with the 4-hour trend, -7.80R in 16 trades, 13 losers
+- Lost most: sell, -7.80R in 16 trades, 13 losers
+- Lost most: calm market, -7.10R in 21 trades, 14 losers
+- Lost most: Wed, -6.13R in 8 trades, 7 losers

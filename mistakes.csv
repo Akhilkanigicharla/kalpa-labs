@@ -18,3 +18,5 @@ t_in,t_out,setup,side,r,result,why
 2026-12-24 06:06:00,2026-12-24 11:30:14,Williams breakout,buy,-0.19,lost,buy; Thu; Asia hours; against the 4-hour trend; forecast disagreed; calm market
 2026-12-28 10:45:02,2026-12-28 10:56:39,EMT M5,buy,0.29,won,buy; Mon; London hours; against the 4-hour trend; forecast disagreed; calm market
 2026-12-31 10:00:00,2026-12-31 15:57:38,MSNR fresh_v long H1,buy,0.5,won,buy; Thu; London hours; against the 4-hour trend; forecast disagreed; calm market
+2026-12-31 17:00:00,2026-12-31 18:48:57,MSNR fresh_v long H1,buy,0.05,won,buy; Thu; New York hours; against the 4-hour trend; forecast disagreed; calm market
+2026-12-31 18:35:08,2026-12-31 19:00:00,Pullback M5,sell,1.05,won,sell; Thu; New York hours; with the 4-hour trend; forecast agreed; calm market

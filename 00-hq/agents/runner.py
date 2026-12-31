@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org
 import org  # noqa: E402  A530 the specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  council + quota + A622 craft skills
+import context_read, judge_council, quota_clock, quota_share, review_brake; from craft import craft_rules  # noqa: E401,E402  council + quota + A622 craft skills
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -723,10 +723,10 @@ def main(argv):
         print(world, "queue empty")
         return 0
     queue = json.load(open(path, encoding="utf-8"))
-    picked = pick(queue, n)
-    if not picked:
-        print(world, "queue empty")
-        return 0
+    picked, held = pick(review_brake.runnable(queue), n), review_brake.hold_line(queue, world)  # 31 Dec 2026: no fresh job while too many drafts wait unread
+    if held or not picked:
+        print(held or f"{world} queue empty")
+    if not picked: return 0  # one line: this file may not grow (file_size_check.py)
     for i, t in enumerate(picked):
         if "--dry-run" in argv:
             print("would run", t["id"], t["title"][:60])

@@ -10484,7 +10484,18 @@
    "00-hq/marketing/launch/map-story-facts.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "08-microapps/README.md"
-  ]
+  ],
+  "updated": "2026-12-31T06:54:52Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "role": "rnd-trend-scout",
+  "lint_last": [
+   "needs at least 2 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
+  "draft_prev": "Proof points:\n1. \"Works inside the Claude app with nothing to install\" · 00-hq/marketing/launch/map-story-facts.md\n2. \"none does Telugu or Hindi or India's own map view\" · 00-hq/marketing/launch/map-story-facts.md\n3. \"subtitles appear word by word, in English, Telugu or Hindi\" · 00-hq/marketing/launch/map-story-facts.md\n4. \"Demos made with it: the Salt March, 1930\" · 00-hq/marketing/launch/map-story-facts.md\n\nDoubts and honest answers:\n- Can I use my own photos? → \"Never say... turns your photos into a map\" · 00-hq/marketing/launch/map-story-facts.md\n- Is it free? → \"Needs a paid Claude plan with code execution turned on\" · 00-hq/marketing/launch/map-story-facts.md\n- Is it available outside India? → \"paying from outside India opens soon\" · 00-hq/marketing/launch/map-story-facts.md\n- How long does a custom video take? → \"Usually ready in a few hours, at most 24 hours\" · 00-hq/marketing/launch/map-story-facts.md\n\nRivals (from files): \n- doorlessai/explainer-video, cth9191/animate, claude-shorts-skills · need Claude Code on a computer; no Telugu, Hindi or India map view · 00-hq/marketing/launch/map-story-facts.md\n- Fiverr map-animation gigs · start at $5 for 10 s and $50 for 20 s · 00-hq/marketing/launch/map-story-facts.md\n\nUnverified: \n- \"Hyderabad State fits because it is a historical map topic\" (cited in brief from a file not provided).",
+  "best_rank": -1
  },
  {
   "id": "M-hq-book1-part107-launch-backcheck",
@@ -10509,7 +10520,9 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-telugu.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-hindi.md"
-  ]
+  ],
+  "updated": "2026-12-31T06:57:38Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-site-2026w53-backcheck",

@@ -8273,6 +8273,38 @@
    "rice": 0.0,
    "id": "IDEA0516",
    "at": "2026-12-31T21:00:48Z"
+  },
+  {
+   "title": "Launch a 'GEO-Optimized' Exam Kit Add-on",
+   "kind": "kit",
+   "why": "The AI search (GEO) specialist has 0 tasks and 0 good results, indicating a complete gap in optimizing for AI-driven search engines. Given Kalpa's product mix (exam kits), creating a specific offer that ensures content is structured for AI retrieval (GEO) addresses a high-value, unmet need in the current marketing stack.",
+   "by": "mkt-gate",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0517",
+   "at": "2026-12-31T21:30:27Z"
+  },
+  {
+   "title": "Automate Community Engagement via BotBhai API",
+   "kind": "api",
+   "why": "The Community manager has a low rating (2.5 stars) with only 4 out of 28 tasks marked good, suggesting manual community management is inefficient or unreliable. Kalpa already sells BotBhai chatbots; exposing a public API for community moderation or automated responses leverages existing infrastructure to fix a low-performing area and create a new sellable product.",
+   "by": "mkt-gate",
+   "reach": 10000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0518",
+   "at": "2026-12-31T21:30:27Z"
   }
  ]
 }

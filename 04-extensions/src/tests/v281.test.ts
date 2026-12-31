@@ -1,6 +1,6 @@
 // v2.8.1 second check (31 Dec 2026, reviewers' findings 2, 3, 4, 7, 8, 9, 10). Each test failed before its fix.
 import "fake-indexeddb/auto";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ageNow } from "../lib/age-clock";
 import { parseBackup, toBackup } from "../lib/backup";
 import type { SavedWindow, Session } from "../lib/model";
@@ -114,19 +114,40 @@ describe("8. a clock that was ahead can't make new copies vanish", () => {
 
 describe("9. a clock that jumps a year ahead can't wipe history or Recently deleted", () => {
   beforeEach(async () => { await _clearForTests(); });
-  it("the age clock moves at most one day per run, and follows the clock back", async () => {
+  afterEach(() => { vi.useRealTimers(); });
+  it("a big jump is held however often it runs, and followed once it has run on for 3 days", async () => {
     const st = mem(), t0 = Date.now();
     expect(await ageNow(st, t0)).toBe(t0);
-    expect(await ageNow(st, t0 + 365 * D)).toBe(t0 + D);
-    expect(await ageNow(st, t0 + 5 * 60_000)).toBe(t0 + 5 * 60_000);   // clock put right
+    const jumped = t0 + 365 * D;
+    for (let i = 0; i < 860; i++) expect(await ageNow(st, jumped + i * 300_000)).toBe(t0);   // 860 runs, 5 minutes apart (just under 3 days): held
+    expect(await ageNow(st, jumped + 3 * D)).toBe(jumped + 3 * D);   // the new time has run on for 3 days: follow it
   });
-  it("30 Pro snapshots and Recently deleted survive the jump (all went)", async () => {
+  it("put right during the hold: it carries on from the real time, nothing was deleted by age", async () => {
+    const st = mem(), t0 = Date.now();
+    await ageNow(st, t0); expect(await ageNow(st, t0 + 365 * D)).toBe(t0);
+    expect(await ageNow(st, t0 + 3_600_000)).toBe(t0 + 3_600_000);
+    expect(await ageNow(st, t0 + 365 * D + 3 * D)).toBe(t0 + 3_600_000);   // a new jump starts a new hold
+  });
+  it("ordinary time and a weekend away are followed at once; a month away gets the clean-up 3 days later", async () => {
+    const st = mem(), t0 = Date.now();
+    await ageNow(st, t0);
+    expect(await ageNow(st, t0 + 300_000)).toBe(t0 + 300_000);
+    expect(await ageNow(st, t0 + 2 * D)).toBe(t0 + 2 * D);
+    const back = t0 + 32 * D;
+    expect(await ageNow(st, back)).toBe(t0 + 2 * D);
+    expect(await ageNow(st, back + 3 * D)).toBe(back + 3 * D);
+  });
+  it("30 Pro snapshots and Recently deleted survive the jump, even when the list is read (all went)", async () => {
     const t0 = Date.now(), st = mem(); await ageNow(st, t0);
     for (let i = 0; i < 30; i++) await putSession(sess(`h${i}`, { createdAt: t0 - i * D - H }));
     await putSession(sess("mine", { kind: "manual" })); await trashSession("mine", t0);
     const jumped = t0 + 365 * D, age = await ageNow(st, jumped);
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(jumped);   // the computer's clock is now a year ahead
+    const w = { store: mem(), list: listSessions, trash: () => listTrash(), restoreAll, now: () => jumped };
+    await syncSpare(w);   // the spare copy reads Recently deleted seconds after every snapshot
     await pruneAuto("pro", jumped, [], 0, age); await purgeTrash(age);
-    expect((await listSessions()).length).toBe(30);
+    expect((await listSessions()).filter((s) => s.id.startsWith("h")).length).toBe(30);
     expect((await listTrash()).map((s) => s.id)).toEqual(["mine"]);
+    expect((await listTrash(age)).map((s) => s.id)).toEqual(["mine"]);   // shown, by the age clock
   });
 });

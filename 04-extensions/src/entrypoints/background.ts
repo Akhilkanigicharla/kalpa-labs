@@ -982,7 +982,7 @@ export default defineBackground(() => {
           return { ok: true };
         }
         case "delete": await markGone(msg.id ?? "", true).catch(() => {}); return (await trashSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };   // A231: 7 days in Recently deleted
-        case "trash-list": return { ok: true, sessions: (await listTrash()).map((s) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, deletedAt: s.deletedAt, ...countTabs(s) })) };
+        case "trash-list": return { ok: true, sessions: (await listTrash(await ageClock())).map((s) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, deletedAt: s.deletedAt, ...countTabs(s) })) };
         case "undelete": await markGone(msg.id ?? "", false).catch(() => {}); return (await undeleteSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is no longer in Recently deleted." };
         case "delete-all": { const ids = await trashAll(); await markGone(ids, true).catch(() => {}); return { ok: true, n: ids.length }; }
         case "trash-empty": await spareNow(); return { ok: true, n: await emptyTrash() };

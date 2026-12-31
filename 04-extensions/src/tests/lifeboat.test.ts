@@ -188,8 +188,8 @@ describe("A231 undo delete: Recently deleted keeps a session 7 days", () => {
     await putSession(mk("a", "A")); await putSession(mk("b", "B"));
     await trashSession("a", 0); await trashSession("b", 1000);
     expect((await listTrash(7 * 864e5 - 1)).map((t) => t.id)).toEqual(["b", "a"]);
-    expect((await listTrash(7 * 864e5 + 1)).map((t) => t.id)).toEqual(["b"]);   // a expired and purged
-    expect(await purgeTrash(7 * 864e5 + 2000)).toBe(1);
+    expect((await listTrash(7 * 864e5 + 1)).map((t) => t.id)).toEqual(["b"]);   // a expired: hidden; v2.8.1 reading deletes nothing
+    expect(await purgeTrash(7 * 864e5 + 2000)).toBe(2);   // the one place that deletes
     expect(await listTrash(0)).toEqual([]);
   });
   it("delete forever skips the 7 days", async () => {

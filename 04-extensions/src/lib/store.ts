@@ -80,7 +80,8 @@ export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: st
   const autos = every.filter((s) => s.kind === "auto" && !s.closed && !s.point && !keep.includes(s.id));   // v2.8: restore points have their own limit (lib/points.ts)
   // Free: the newest 3. Pro/trial: thinned history (above). v0.5: snapshots taken during the Pro trial
   // (createdAt <= graceUntil) keep the thinned Pro history even after it ends, so the trial ending deletes nothing new.
-  const thinned = thinHistory(plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil), Math.min(now, ageNow));
+  const thin = plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil);
+  const thinned = new Set([...thinHistory(thin, now), ...thinHistory(thin, Math.min(now, ageNow))]);   // new copies thin by the real clock; nothing older goes until the age clock says so
   const newest = new Set(autos.slice(0, LIMITS.freeAutoSnapshots).map((s) => s.id));
   const drop = autos.filter((s) => !thinned.has(s.id) && (plan === "pro" || !newest.has(s.id)));
   return dropAutos([...drop.map((s) => s.id), ...closedToDrop(every.filter((s) => !keep.includes(s.id)))]);
@@ -140,8 +141,9 @@ export async function purgeTrash(now = Date.now()) {
   for (const t of (await d.getAll("trash")) as Trashed[]) if (now - t.deletedAt > TRASH_DAYS * 864e5) { await d.delete("trash", t.id); n++; }
   return n;
 }
-/** Recently deleted, newest first (expired ones are purged first). */
-export async function listTrash(now = Date.now()): Promise<Trashed[]> {
-  await purgeTrash(now);
-  return ((await (await db()).getAll("trash")) as Trashed[]).sort((a, b) => b.deletedAt - a.deletedAt);
+/** Recently deleted, newest first. Reading never deletes (v2.8.1: purgeTrash, on the age clock, is the one place
+ *  that does). With `ageNow`, items past 7 days by that clock are hidden, as the popup shows them. */
+export async function listTrash(ageNow?: number): Promise<Trashed[]> {
+  const all = ((await (await db()).getAll("trash")) as Trashed[]).sort((a, b) => b.deletedAt - a.deletedAt);
+  return ageNow === undefined ? all : all.filter((t) => ageNow - t.deletedAt <= TRASH_DAYS * 864e5);
 }

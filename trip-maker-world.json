@@ -1,11 +1,11 @@
 {
  "id": "trip-maker-world",
- "title": "World maps for the trip maker",
+ "title": "Map Story: world maps online",
  "next": [
-  "Run trip-map-data builds roads and pictures for the world. When all parts are done: check sizes, propose the Oracle server as home, set trip-data and trip-sat and the page security rules."
+  "All 29 parts are built. Waits for the owner's choice of host; then upload, set the two page tags and the security rule"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T11:12:11+00:00",
+ "touched": "2026-12-31T15:05:28+00:00",
  "at": "2026-12-31T09:10:56+00:00"
 }

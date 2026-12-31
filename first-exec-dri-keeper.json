@@ -3,7 +3,7 @@
  "title": "Owner registry keeper (Executive and PMO): One named owner for each product",
  "waits": "team",
  "world": "hq",
- "status": "open",
+ "status": "done",
  "next": [
   "From the role list: who owns each live product, who checks it, and which has nobody.",
   "read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json",
@@ -11,13 +11,13 @@
   "checked by: exec-gatekeeper",
   "target: quality; product: Company; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:28+00:00",
+ "touched": "2026-12-31T02:47:06+00:00",
  "role": "exec-dri-keeper",
  "read": [
   "00-hq/agents/org/roles.json#L1-L60",
   "00-hq/status/money-loop.json"
  ],
- "proof": "no product without an owner or a clear gap",
+ "proof": "file 00-hq/knowledge/OW-first-exec-dri-keeper.md (judges passed it)",
  "checker": "exec-gatekeeper",
  "rank": 48,
  "product": "Company",

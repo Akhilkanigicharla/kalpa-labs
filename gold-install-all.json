@@ -1,15 +1,11 @@
 {
  "id": "gold-install-all",
- "title": "Gold demo: the other 12 asks, group by group",
+ "title": "Gold: rest of Install all, and Critical Trading's 13 rules",
  "next": [
-  "Tue 29 Dec: quick 2 to 3 dollar trades and the grid (3 legs sharing one trade's risk, no martingale)",
-  "Wed 30 Dec: KalpaGRStyle and 5 trades a day, smallest size",
-  "Fri 1 Jan: reel setups; Sat 2 Jan: Critical Trading's 13 rules, big AI models' forecast, first weekly retrain",
-  "rules for each step: 07-trading/research/final-brain-2026-12-25.md on branch gold-quant-brain, section 'Carry on from here'"
+  "Reel ideas of 21 to 31 Dec are tested, none passed (draft PR 424). Next: Critical Trading's 13 rules by Sat 2 Jan with research/reels_dec31b.py as the pattern, then the big AI models' forecast and the weekly retrain. Demo only, results shown first."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T13:32:59+00:00",
- "world": "b7",
+ "touched": "2026-12-31T11:03:25+00:00",
  "at": "2026-12-25T13:32:59+00:00"
 }

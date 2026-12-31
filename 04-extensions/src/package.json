@@ -1,6 +1,6 @@
 {
   "name": "tab-lifeboat",
-  "description": "Save all tabs and tab groups in one click, with automatic snapshots so a crash, update or reinstall never wipes them.",
+  "description": "Save all tabs and tab groups in one click, with automatic snapshots so a crash or an update never wipes them. Keep the backup file for a reinstall.",
   "private": true,
   "version": "2.8.1",
   "type": "module",

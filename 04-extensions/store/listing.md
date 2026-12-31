@@ -47,7 +47,7 @@ Moving from another tab saver? Step-by-step guides: https://kalpalabs.dpdns.org/
 
 1. Never lose your tabs.
 2. Your tabs, saved every few minutes, on your own computer.
-3. One click saves every tab and group. Your tabs never leave your PC.
+3. One click saves every tab and group. Your tabs stay on your computer unless you share them.
 
 ## FAQ (for the site and replies)
 

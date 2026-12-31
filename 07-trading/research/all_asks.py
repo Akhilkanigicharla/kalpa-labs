@@ -24,7 +24,7 @@ import gq_sim as Q  # noqa: E402
 import one_formula as O  # noqa: E402
 from learn.luckbar import luck_bar  # noqa: E402
 
-say = O.say; T = pd.Timedelta; STEPS = O.STEPS; CORE = ["ASIA", "H4", "MS", "FIVE"]; PERIODS = ((2013, 2017), (2018, 2024), (2025, 2026)); SP, SLIP, EXTRA = 0.20, 0.05, 0.20; V = HERE / "validation"; INF = np.inf; DAYS = pd.DatetimeIndex([])
+say = O.say; T = pd.Timedelta; STEPS = O.STEPS; CORE = ["ASIA", "H4", "MS", "FIVE"]; PERIODS = ((2013, 2017), (2018, 2024), (2025, 2026)); SP, SLIP, EXTRA = 0.20, 0.05, 0.20; V = HERE / "validation"; INF = np.inf; DAYS = pd.DatetimeIndex([]); ENTRY = []
 
 
 @Q.njit(cache=True)
@@ -58,16 +58,17 @@ def leg(o, h, l, sp, slip, i0, x, sd, ent, R, v, goal, hold, touch):
 
 
 @Q.njit(cache=True)
-def run(o, h, l, sp, slip, a, x, s, dist, stop, v, goal, hold, N, way, one):
+def run(o, h, l, sp, slip, a, x, s, dist, stop, v, goal, hold, N, way, one, px):
     """N orders for each signal. way -1: waiting orders on the way to the stop, every one with the same stop price. +1: orders added as the price moves
-    the right way, each with a stop of the first distance. All of them share one trade's risk. -> taken, sums in dollars an ounce for each lot unit, ..."""
+    the right way, each with a stop of the first distance. All of them share one trade's risk. px: the price a waiting order of the setup itself was filled at inside
+    minute a (the open of that minute came before anybody could know), nan = in at the open. -> taken, sums in dollars an ounce for each lot unit, ..."""
     m = len(a); n = len(o); ok = np.zeros(m, np.bool_); gain = np.zeros(m); risk = np.ones(m); e = np.zeros(m, np.int64); sf = np.zeros(m, np.int64); pk = np.zeros(m); used = np.zeros(m, np.int64); en = np.zeros(m); free = -1; LI = np.zeros((m, N), np.int64); LE = np.zeros((m, N), np.int64); LG = np.zeros((m, N)); LR = np.zeros((m, N))
     for j in range(m):
         i0 = a[j]
         if (one and i0 <= free) or i0 >= n - 2: continue
-        sd = s[j]; ent = o[i0] + (sp[i0] if sd > 0 else 0.0) + sd * slip; st = stop[j] if stop[j] == stop[j] else ent - sd * dist[j]; R = sd * (ent - st)
+        sd = s[j]; wait = px[j] == px[j]; ent = (px[j] if wait else o[i0] + (sp[i0] if sd > 0 else 0.0)) + sd * slip; st = stop[j] if stop[j] == stop[j] else ent - sd * dist[j]; R = sd * (ent - st)
         if R < 1.5: continue
-        r, z, b, q = leg(o, h, l, sp, slip, i0, x[j], sd, ent, R, v, goal[j], hold, False); ok[j] = True; en[j] = ent; gain[j] = r * R; risk[j] = R; pk[j] = b; LI[j, 0], LE[j, 0], LG[j, 0], LR[j, 0] = i0, z, r * R, R; end = z; sfe = q; used[j] = 1; i = i0; z0 = z
+        r, z, b, q = leg(o, h, l, sp, slip, i0, x[j], sd, ent, R, v, goal[j], hold, wait); ok[j] = True; en[j] = ent; gain[j] = r * R; risk[j] = R; pk[j] = b; LI[j, 0], LE[j, 0], LG[j, 0], LR[j, 0] = i0, z, r * R, R; end = z; sfe = q; used[j] = 1; i = i0; z0 = z
         for k in range(1, N):
             step = R * k / N; Rk = R - step if way < 0 else R
             if Rk < 1.5: break
@@ -92,7 +93,7 @@ class Test:
 
     def play(self, f, v=STEPS, hold=True, N=1, way=-1, one=True, name=None):
         """-> one row a signal. r and net in units of the whole risk; legs: how many of its orders were filled."""
-        g = self.g; f = f.sort_values("a", kind="stable").reset_index(drop=True); goal = f.goal.fillna(INF).values.astype(float) if "goal" in f else np.full(len(f), INF); ok, gain, risk, e, sf, pk, used, en, LI, LE, LG, LR = run(g.o, g.h, g.l, self.sp, SLIP, f.a.values.astype(np.int64), f.x.values.astype(np.int64), f.s.values.astype(np.int64), f.dist.values.astype(float), f.stop.values.astype(float), v, goal, hold, N, way, one)
+        g = self.g; f = f.sort_values("a", kind="stable").reset_index(drop=True); goal = f.goal.fillna(INF).values.astype(float) if "goal" in f else np.full(len(f), INF); ok, gain, risk, e, sf, pk, used, en, LI, LE, LG, LR = run(g.o, g.h, g.l, self.sp, SLIP, f.a.values.astype(np.int64), f.x.values.astype(np.int64), f.s.values.astype(np.int64), f.dist.values.astype(float), f.stop.values.astype(float), v, goal, hold, N, way, one, f.px.values.astype(float) if "px" in f else np.full(len(f), np.nan))
         q = pd.DataFrame(dict(name=name or f.name.values, side=f.s.values, t_in=g.ns[f.a.values.astype(np.int64)], end=g.ns[e], risk_px=risk, r=gain / risk, peak=pk, safe=g.ns[sf], legs=used))[ok].reset_index(drop=True); LI, LE, LG, LR = (z[ok] for z in (LI, LE, LG, LR)); cost = np.zeros(len(q)); wins = np.zeros((len(q), 3), int); sw = np.where(q.side > 0, Q.SWAP_LONG, Q.SWAP_SHORT) / 100
         for k in range(N):
             on = LR[:, k] > 0; c = np.where(on, Q.nights(g.ns[LI[:, k]], g.ns[LE[:, k]]) * sw + EXTRA, 0.0); cost += c; rr = np.where(on, (LG[:, k] - c) / np.where(on, LR[:, k], 1), 0.0); wins[:, 0] += on & (rr >= .25); wins[:, 1] += on & (rr > 0) & (rr < .25); wins[:, 2] += on & (rr <= 0)
@@ -151,10 +152,11 @@ def votes(q, F, plus, big_day):
 
 def more_parts(tp, fb, silver, vol):
     """Every setup, reel rule, pattern and course rule he sent, as one more part beside the four. name -> signals"""
-    g = tp.g; P = {}; mk = lambda a, s, dist, x, goal=INF, stop=np.nan: pd.DataFrame(dict(a=np.asarray(a, np.int64), s=np.asarray(s, np.int64), dist=np.asarray(dist, float), stop=stop, x=np.minimum(np.asarray(x, np.int64), g.last), goal=goal))  # noqa: E731
+    g = tp.g; P = {}; mk = lambda a, s, dist, x, goal=INF, stop=np.nan, px=np.nan: pd.DataFrame(dict(px=px, a=np.asarray(a, np.int64), s=np.asarray(s, np.int64), dist=np.asarray(dist, float), stop=stop, x=np.minimum(np.asarray(x, np.int64), g.last), goal=goal))  # noqa: E731
 
     def lists(t):
-        t = t[(t.t_in >= tp.m.index[0]) & (t.t_in <= tp.m.index[-1]) & ((t.entry - t.stop).abs() >= 1.5)]; s = t.side.values if pd.api.types.is_numeric_dtype(t.side) else np.where(t.side == "buy", 1, -1); a = g.at(t.t_in.values); return mk(a, s, (t.entry - t.stop).abs().values, np.maximum(g.at(t.t_out.values), a + 1))
+        t = t[(t.t_in >= tp.m.index[0]) & (t.t_in <= tp.m.index[-1]) & ((t.entry - t.stop).abs() >= 1.5)]; s = t.side.values if pd.api.types.is_numeric_dtype(t.side) else np.where(t.side == "buy", 1, -1); a = np.minimum(g.at(t.t_in.values), g.last); e = t.entry.values.astype(float); at_open = g.o[a] + np.where(s > 0, SP, 0.0)
+        wait = np.abs(e - at_open) > .05; ENTRY.append([len(t), round(float(wait.mean()), 3), round(float((s * (e - at_open))[wait].mean()), 3) if wait.any() else 0.0]); return mk(a, s, (t.entry - t.stop).abs().values, np.maximum(g.at(t.t_out.values) + 1, a + 1), px=np.where(wait, e + np.where(s > 0, tp.sp[a] - SP, 0.0), np.nan))     # a setup that waits with an order is in at that order's price, never at the open of its minute
     def csv(n): return pd.read_csv(V / f"{n}.csv", parse_dates=["t_in", "t_out"])  # noqa: E704
     b = pd.read_parquet(Path(fb) / "fb_trades.parquet")
     for n, t in b.groupby("name"):
@@ -216,7 +218,7 @@ def main(fb, price, fx_dir, ext_csv, macro, vol, out):
             q = tp.book([tp.play(tp.F[n], name=n, N=N, way=way) for n in CORE]); w = tp.size(q, CORE)[0]; z = line("grid", f"Grid of {N}, {wn}", q, w); yr = pd.DatetimeIndex(q.end).year; k = (w > 0) & (yr >= 2018) & (yr <= 2024); say(f"GRID ORDERS {N} {wn}", dict(signals=int(k.sum()), orders=int(q.legs[k].sum()), wins=int(q.o_win[k].sum()), tiny=int(q.o_tiny[k].sum()), losers=int(q.o_loss[k].sum()), all_filled=round(float((q.legs[k] == N).mean()), 3)))
             q2 = q.copy(); z2 = judge(q2, w, 100000.0); say(f"GRID ON $100,000 {N} {wn}", z2); z["at_100000"] = z2
     # every idea as an opinion on the size of each trade: agree 1.5x, disagree 0.5x, never skipped
-    h1 = C.hourly(m); P = more_parts(tp, fb, fx_dir, vol); say("PARTS", {n: len(f) for n, f in P.items()}); play = {n: tp.play(f, name=n) for n, f in P.items()}; big = g.d.high - g.d.low; big = (big >= 1.5 * big.rolling(20).mean().shift()).shift(fill_value=False)
+    h1 = C.hourly(m); P = more_parts(tp, fb, fx_dir, vol); say("PARTS", {n: len(f) for n, f in P.items()}); say("ENTRY_CHECK signals, share filled by a waiting order, dollars an ounce worse than the open of that minute", ENTRY); play = {n: tp.play(f, name=n) for n, f in P.items()}; big = g.d.high - g.d.low; big = (big >= 1.5 * big.rolling(20).mean().shift()).shift(fill_value=False)
     def read(q, plus=True):  # noqa: E306
         c = ctx_for(q, fx_dir, macro); F = C.inputs(m, h1, q.t_in, q.side.values, q.risk_px.values, c); A = None; ti = pd.DatetimeIndex(q.t_in)
         if plus:
@@ -240,9 +242,9 @@ def main(fb, price, fx_dir, ext_csv, macro, vol, out):
     for nm, only in (("all", False), ("winners", True)):
         p = np.full(len(y), np.nan)
         for _, tr, te in MD.folds(tin, ten, range(2012, 2027)):
-            tr = tr[np.isfinite(y[tr]) & (~only | (y[tr] > 0))]
+            tr = tr[np.isfinite(y[tr]) & ((y[tr] > 0) | (not only))]
             if len(tr) >= 300: p[te] = B.fit(big_x[tr], y[tr]).predict(big_x[te])
-        S[nm] = p[:nb]
+        S[nm] = p[:nb]; assert np.nanstd(S[nm]) > 1e-6, "the brain gives every trade the same score"
     yr0 = ti0.year.values
     def tiers(p, big):  # noqa: E306
         s = np.ones(nb)
@@ -252,23 +254,26 @@ def main(fb, price, fx_dir, ext_csv, macro, vol, out):
         return s
     k = np.isfinite(S["all"]); say("BRAIN rank correlation with the result", {f"{a}-{b}": round(float(pd.Series(S["all"][z]).corr(pd.Series(base.net.values[z]), method="spearman")), 3) for a, b in PERIODS for z in [k & (yr0 >= a) & (yr0 <= b)]}); s1 = tiers(S["all"], False)
     line("brain", "ML brain picks the lot of each trade, 0.5x to 1.5x", base, w0 * s1); line("brain", "2x and 3x size on its best 5% and 1%", base, w0 * tiers(S["all"], True)); line("brain", "ML brain must approve: its weakest third is not taken", base, w0 * (s1 > .5)); line("brain", "ML brain trained only on winning trades", base, w0 * tiers(S["winners"], False))
+    # what the demo's losses taught (A645): half the lot against the trend, half the lot outside London and New York hours
+    def lessons(F): return np.where((F.ema_h4_stack < 0) & (F.mom_5day < 0), .5, 1.0) * np.where((F.hour >= 10) & (F.hour < 20), 1.0, .5)  # noqa: E704
+    line("demo lesson", "Both rules from the demo's losses: half size against the trend, half size outside London and New York hours", base, w0 * lessons(F0))
     # every setup, reel and course rule as one more part, total risk unchanged
     for n, q in play.items(): z = tp.book([base, q]); line("part", n, z, tp.size(z, [*CORE, n])[0], part=n)
     b5 = pd.concat([q for n, q in play.items() if n.startswith("Setup: ")]).sort_values("t_in", kind="stable"); cnt = pd.Series(ti0[w0 > 0].normalize()).value_counts().to_dict(); day_in = {}; keep = []; bt = {d: np.sort(v.values) for d, v in pd.Series(ti0[w0 > 0], index=ti0[w0 > 0].normalize()).groupby(level=0)}
     for t in pd.DatetimeIndex(b5.t_in): d = t.normalize(); had = int(np.searchsorted(bt.get(d, np.array([], "datetime64[ns]")), t.to_datetime64(), "right")) + day_in.get(d, 0); take = had < 5; keep.append(take); day_in[d] = day_in.get(d, 0) + take
     five = b5[keep].assign(name="Fill to 5"); z = tp.book([base, five]); w = tp.size(z, CORE)[0]; w[(z.name == "Fill to 5").values & (pd.DatetimeIndex(z.t_in).year >= 2013)] = .25; line("part", "At least 5 trades a day, up to 15: filled up with the bot's own setups at the smallest size", z, w, most=15, part="Fill to 5"); del cnt
     # everything together
-    def together(tag, parts, asks, brain, grid):  # noqa: E306
+    def together(tag, parts, asks, brain, grid, taught=False):  # noqa: E306
         src = {n: (tp.play({**tp.F, **P}[n], name=n, N=grid, way=-1) if grid > 1 else (base[base.name == n] if n in CORE else play[n])) for n in [*CORE, *parts]}; z = tp.book(list(src.values())); w = tp.size(z, [*CORE, *parts], total=.75 * (4 + len(parts)))[0]; mult = np.ones(len(z))
-        if asks:
+        if asks or taught:
             _, F, A = read(z); A = {n: v for n, v in A.items() if n in asks}
             if "Big AI model's forecast (Chronos)" in asks and "Big AI model's forecast (Chronos)" in VO: A["Big AI model's forecast (Chronos)"] = chronos_vote(z, g.d)
-            mult = np.clip(1 + 1.5 * np.mean(list(A.values()), axis=0), .5, 1.5) if A else mult
+            mult = np.clip(1 + 1.5 * np.mean(list(A.values()), axis=0), .5, 1.5) if A else mult; mult = mult * lessons(F) if taught else mult
         r = line("together", tag, z, w * mult, most=15); r["at_100000"] = judge(z, w * mult, 100000.0, 15); say(f"TOGETHER ON $100,000 {tag}", r["at_100000"]); return z, w * mult
     ops, prt = list(VO), list(P); together("Everything: all setups, all opinions", prt, ops, True, 1); together("Everything with a grid of 3 on every signal", prt, ops, True, 3)
     low = [n for n in prt if n.startswith("Lower time frame")]; together("The four parts and the lower time frames, no grid", low, [], True, 1); together("The four parts and the lower time frames, grid of 3", low, [], True, 3); together("The four parts with all opinions", [], ops, True, 1)
     good = lambda kind: [n for n, z in LINES.items() if z["kind"] == kind and z.get("helps_first") and n in (*VO, *P)]  # noqa: E731
-    go, gp = good("opinion"), good("part"); say("CHOSEN on 2013-2017 only", dict(opinions=go, parts=gp)); z, w = together("Only what helped in 2013 to 2017", gp, go, True, 1); z.assign(w=w).to_csv(out / "together-trades.csv", index=False); base.assign(w=w0).to_csv(out / "formula-trades.csv", index=False); tries = len(LINES); lt = luck_bar(223 + tries, tries)["best_t_by_luck"]
+    go, gp = good("opinion"), good("part"); say("CHOSEN on 2013-2017 only", dict(opinions=go, parts=gp)); z, w = together("Only what helped in 2013 to 2017", gp, go, True, 1); together("Only what helped in 2013 to 2017, with both rules from the demo's losses", gp, go, True, 1, True); together("Only what helped in 2013 to 2017, with a grid of 3", gp, go, True, 3); z.assign(w=w).to_csv(out / "together-trades.csv", index=False); base.assign(w=w0).to_csv(out / "formula-trades.csv", index=False); tries = len(LINES); lt = luck_bar(223 + tries, tries)["best_t_by_luck"]
     for n, r in LINES.items():
         c = r["2018-2024"]; why = [s for bad, s in ((c["profit"] <= 0, "loses after costs"), ((c["pf"] or 0) < 1.1, "wins too small for its losses"), (c["good_years"] < 5, "too many losing years"), (c["worst_drop"] >= 1500, "drop too deep"), (c["t"] < lt, f"could be luck (t {c['t']}, needs {lt})")) if bad]; r["missed"] = why
     say("TRIES", dict(here=tries, all=223 + tries, luck=lt)); (out / "all_asks.json").write_text(json.dumps(LINES, indent=1, default=str))

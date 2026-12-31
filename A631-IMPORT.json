@@ -1,0 +1,13 @@
+{
+ "id": "A631-IMPORT",
+ "title": "Private office page: bring in the game's history and check both pages on a phone (pull request 402)",
+ "next": [
+  "Only after the page is up: import the saved rows into office_docs and office_datasets, run office with action refresh, open both pages on a phone and a computer",
+  "Prove one full day: the refresh and the brain's turn ran on the timer with no Claude session, log saved"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:17:17+00:00",
+ "pr": 402,
+ "at": "2026-12-31T09:17:17+00:00"
+}

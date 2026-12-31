@@ -86,20 +86,23 @@ test("the purchase counts as saved only when it can be read back", () => {
   assert.equal(keep(STORES.forgets(), UNLOCK("agentteam")), false);
 });
 
-// The page wiring on a stand-in page.
-function page(bought, { online = true, store = "ok" } = {}) {
+// The page wiring on a stand-in page. opens: the page's own script takes the record handed over when the browser will not save.
+function page(bought, { online = true, store = "ok", opens = false } = {}) {
   const mk = () => ({ value: "", textContent: "", className: "", disabled: false, attrs: {}, on: {}, focused: 0,
     getAttribute(k) { return this.attrs[k] ?? null; }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; },
     addEventListener(k, f) { this.on[k] = f; }, focus() { this.focused++; } });
   const els = { restoreBox: mk(), rbPid: mk(), rbGo: mk(), rbMsg: mk() };
   els.restoreBox.attrs = { "data-unlocks": "agentteam-setup,agentteam", "data-support": "help@example.com" }; els.rbGo.textContent = "Bring back my purchase";
-  const saved = {}, state = { reloads: 0, calls: 0 };
+  const saved = {}, state = { reloads: 0, calls: 0, events: [], moved: null };
+  const section = { parentNode: { insertBefore: (el, before) => { state.moved = [el, before]; } } }; els.restoreBox.closest = (sel) => (sel === "section" ? section : null);
+  class Ev { constructor(type, o) { this.type = type; this.detail = o.detail; this.cancelable = o.cancelable; this.taken = false; } preventDefault() { this.taken = true; } }
+  const dispatchEvent = (e) => { state.events.push(e); if (opens) e.preventDefault(); return !e.taken; };
   const fetchFn = async (url, init) => { state.calls++; const b = JSON.parse(init.body);
     if (bought === "down") throw new Error("offline");
     const ok = b.unlocks === bought; return { status: ok ? 200 : 409, json: async () => (ok ? { paid: true, unlock: UNLOCK(bought) } : { error: "That payment was not for this app." }) }; };
-  new Function("document", "fetch", "localStorage", "location", "navigator", "AbortSignal", "module", SRC)(
-    { getElementById: (id) => els[id] || null }, fetchFn, STORES[store](saved), { reload: () => { state.reloads++; } }, { onLine: online }, {}, undefined);
-  return { els, saved, state, tap: async () => { els.rbGo.on.click(); await new Promise((r) => setTimeout(r, 5)); } };
+  new Function("document", "fetch", "localStorage", "location", "navigator", "AbortSignal", "module", "CustomEvent", SRC)(
+    { getElementById: (id) => els[id] || null, dispatchEvent }, fetchFn, STORES[store](saved), { reload: () => { state.reloads++; } }, { onLine: online }, {}, undefined, Ev);
+  return { els, saved, state, section, tap: async () => { els.rbGo.on.click(); await new Promise((r) => setTimeout(r, 5)); } };
 }
 
 test("on the page: a good ID saves the purchase the way the checkout does and reloads; a bad one says why and asks nobody", async () => {
@@ -119,12 +122,32 @@ test("on the page: a failed check gives the button back and says the payment is 
   assert.match(wrong.els.rbMsg.textContent, /not for this app/); assert.equal(wrong.state.reloads, 0);
 });
 
-test("on the page: when the browser cannot save the purchase it says so and does not reload into the same empty box", async () => {
+test("on the page: when the browser cannot save, the purchase opens right here, with no reload, and the buyer is told why", async () => {
+  for (const store of ["refuses", "forgets"]) {
+    const p = page("agentteam", { store, opens: true }); p.els.rbPid.value = "pay_ABC1234567"; await p.tap();
+    assert.equal(p.state.reloads, 0, store); assert.equal(p.state.events.length, 1, store);
+    const e = p.state.events[0]; assert.deepEqual([e.type, e.cancelable, e.detail], ["kalpa:restored", true, UNLOCK("agentteam")]);
+    assert.equal(p.els.rbMsg.textContent, WORDS.kept); assert.doesNotMatch(p.els.rbMsg.className, /err/);
+    assert.match(WORDS.kept, /payment is safe.*open.*did not save.*private window.*before you close or reload.*same payment ID/);
+    assert.deepEqual(p.state.moved, [p.els.rbMsg, p.section], "the box's own card may be hidden now, so its message moves out in front of it");
+    assert.equal(p.els.rbMsg.focused, 1); assert.equal(p.els.rbGo.disabled, false, store); assert.equal(p.els.rbGo.textContent, "Bring back my purchase");
+  }
+});
+
+test("on the page: when the browser cannot save and the page cannot open it either, it says so and does not reload into the same empty box", async () => {
   for (const store of ["refuses", "forgets"]) {
     const p = page("agentteam", { store }); p.els.rbPid.value = "pay_ABC1234567"; await p.tap();
     assert.equal(p.state.reloads, 0, store); assert.equal(p.els.rbGo.disabled, false, store); assert.equal(p.els.rbGo.textContent, "Bring back my purchase");
     assert.match(p.els.rbMsg.textContent, /found your payment.*would not save it.*help@example\.com/); assert.match(p.els.rbMsg.className, /err/);
+    assert.equal(p.state.moved, null);
   }
   assert.match(SRC, /store = localStorage; \} catch/, "a browser that throws on reading its storage is caught too");
 });
 
+test("each page's own script takes the record only for what that page sells", () => {
+  assert.match(site("agent-team/at-download.js"), /addEventListener\("kalpa:restored"/); assert.match(site("map-story/ms.js"), /addEventListener\("kalpa:restored"/);
+  for (const [page, unlocks] of Object.entries(PAGES)) {
+    const src = site(page.startsWith("agent") ? "agent-team/at-download.js" : "map-story/ms.js");
+    for (const u of unlocks) assert.ok(src.includes(`"${u}"`), `${page} names ${u}`);
+  }
+});

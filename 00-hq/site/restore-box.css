@@ -8,6 +8,8 @@
 .restore-box input[aria-invalid=true]{border-color:#b3261e}
 .restore-box p{margin:0}
 .restore-box .btn{justify-self:start}
-.restore-box .rb-msg{min-height:1.4em;font-weight:600}
-.restore-box .rb-msg.err{color:#b3261e}
+.rb-msg{min-height:1.4em;margin:0;font-weight:600}
+.rb-msg.err{color:#b3261e}
+/* the purchase opened on this page without being saved: the message leaves the box, which may be hidden now, and stands above it */
+.rb-msg.rb-kept{margin:0 0 16px;padding:12px 16px;border:1px solid var(--rule);border-radius:var(--r-m,12px);line-height:1.5}
 @media (max-width:480px){.restore-box .btn{justify-self:stretch}}

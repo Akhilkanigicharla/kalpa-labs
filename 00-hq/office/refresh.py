@@ -117,6 +117,18 @@ def report(all_jobs, org, day):
     return dict(agent_log=log, handoffs=[], ceo_note=f"{plural(len(good), 'job')} finished and checked, {plural(len(back), 'job')} sent back.")
 
 
+def forge(road, old):
+    """Everything the agents built or still have to build. The plain names Akhil already saw (builds.json) stay; new work takes its roadmap name."""
+    world = lambda w: u if (u := w.lower().split("+")[0].split("/")[0]) in WORLDS else "hq"
+    out = {i: dict(b) for i, b in old.items()}
+    for r in road:
+        if r["queue"] == "Agents" or r["id"] in out:
+            b = out.setdefault(r["id"], dict(u=world(r["world"]), t=facts.tidy(r["title"])))
+            if r["status"] == "done":
+                b |= dict(done=True, at=b.get("at") or r["done_on"] or None)
+    return [dict(id=i, body=dict(b, done=bool(b.get("done")))) for i, b in out.items()]
+
+
 def quiet(f, *a):
     """A check that can't run leaves the page's last good copy in place, and says so in the log."""
     try:
@@ -135,9 +147,9 @@ def collect(out, root=ROOT, now=None, waiting=None, shops=False):
     sets |= dict(roadmap=road, registry=load(out / "registry.json"), workers=workers(root, load(out / "wf.json", {}), load(out / "last.json", {})),
                  agents_now=agents_now(alljobs, open_work(root) if waiting is None else waiting, org), numbers=numbers(root, alljobs, now),
                  steps=quiet(facts.steps, road), shops=quiet(facts.shops) if shops else None)
-    builds = [dict(id=r["id"], body=dict(u=u if (u := r["world"].lower().split("+")[0]) in WORLDS else "hq", t=r["title"], done=True, at=r["done_on"])) for r in road if r["queue"] == "Agents" and r["status"] == "done" and r["done_on"]]
+    builds = forge(road, load(root / "00-hq/office/builds.json", {}))
     today = now.astimezone(IST).date()
-    reports = [dict(id=str(d), body=b) for d in (today - dt.timedelta(days=1), today) if (b := report(alljobs, org, d))]
+    reports = [dict(id=str(d), body=b) for d in (today - dt.timedelta(days=n) for n in range(14)) if (b := report(alljobs, org, d))]
     roles = load(root / "00-hq/status/company-map.json")
     return {k: v for k, v in sets.items() if v}, dict(builds=builds, reports=reports, map=[dict(id="today", body=roles)] if roles else [],
                                                          launch=[dict(id="readiness", body=board)] if (board := quiet(facts.readiness)) else [])

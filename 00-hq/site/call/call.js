@@ -208,7 +208,7 @@
       $("leadMsg").textContent = data.ok ? data.message : (data.error || "Could not save. Please check the fields.");
       if (data.ok) $("leadForm").reset();
     } catch {
-      $("leadMsg").textContent = "Network error. Please try again.";
+      $("leadMsg").textContent = "We could not send your enquiry. Please check your internet and try again, or write to hustlerlobo29@gmail.com.";
     }
   });
 })();

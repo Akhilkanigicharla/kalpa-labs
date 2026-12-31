@@ -228,9 +228,6 @@ export async function handleVoiceCall(body, ip = "anon") {
   const topic = PRODUCT_GUIDES[body?.product || body?.business] ? (body?.product || body?.business) : "kalpa";
 
   if (action === "lead") {
-    if (!allowRate(LEAD_HITS, ip, 3, 86_400_000)) {
-      return json(429, { ok: false, error: "Too many enquiries today. We already have your earlier request." });
-    }
     const name = String(body?.name || "").trim().slice(0, 80);
     const email = String(body?.email || "").trim().toLowerCase().slice(0, 120);
     const phone = String(body?.phone || "").replace(/[^\d+]/g, "").slice(0, 16);
@@ -242,15 +239,26 @@ export async function handleVoiceCall(body, ip = "anon") {
     if (!EMAIL_RE.test(email)) return json(400, { ok: false, error: "Please enter a valid email address so we can send your guide." });
     if (phone.replace(/\D/g, "").length < 10) return json(400, { ok: false, error: "Please enter a valid 10-digit phone or WhatsApp number." });
     if (need.length < 3) return json(400, { ok: false, error: "Please share briefly what you need." });
+    if (!allowRate(LEAD_HITS, ip, 3, 86_400_000)) { // only enquiries that reached us count, so this sentence is true
+      return json(429, { ok: false, error: "Too many enquiries today. We already have your earlier request." });
+    }
 
     const lead = { name, email, phone, need, product: topic, bestTime, summary };
     const followupEmail = buildFollowupEmail(lead);
     const routed = await routeThroughBrain(lead, followupEmail);
+    let formSaved = false;
     try {
       const form = new URLSearchParams({ "form-name": "contact", name, email, phone, product: topic, message: `[BRAIN VOICE] ${need} | ${summary}` });
-      await fetch(`${SITE}/`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString(), signal: AbortSignal.timeout(6000) });
-    } catch { /* non-fatal */ }
-    return json(200, { ok: true, routed, followupSubject: followupEmail.subject, message: "Sent! Your guide is queued and Akhil will follow up within 1 working day." });
+      const res = await fetch(`${SITE}/`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString(), signal: AbortSignal.timeout(6000) });
+      formSaved = res.ok;
+    } catch { /* counted below */ }
+    if (!routed.brainAccepted && !routed.telegramSent && !formSaved) { // nobody at Kalpa Labs would ever read it: say so
+      LEAD_HITS.get(ip)?.pop();
+      console.error(JSON.stringify({ at: "voice-call", event: "lead_not_delivered", product: topic })); // no personal details in the log
+      return json(503, { ok: false, error: "Sorry, we could not send your enquiry. Your answers are still here: please try again in a minute, or write to hustlerlobo29@gmail.com." });
+    }
+    const guide = routed.emailSent ? "Your guide is in your mail and " : "";
+    return json(200, { ok: true, routed, followupSubject: followupEmail.subject, message: `Sent! ${guide}Akhil will follow up within 1 working day.` });
   }
 
   if (!allowRate(RATE_HITS, ip, 20, 60_000)) return json(429, { ok: false, error: "Please wait a few seconds before speaking again." });

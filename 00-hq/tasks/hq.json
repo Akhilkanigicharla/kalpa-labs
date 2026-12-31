@@ -3582,28 +3582,20 @@
   "owner": "Kalpa",
   "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T02:47:14+00:00",
-  "updated": "2026-12-31T08:51:51Z",
+  "updated": "2026-12-31T09:55:42Z",
   "kind": "extract",
-  "model": "openai/gpt-oss-20b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
   "tries": 2,
-  "vigil_notes": "FIX:\n- Replace UNVERIFIED gate evidence or remove it if not in repo.\n- Ensure all facts strictly match COMPANY FACTS (e.g., Map Story ₹299, Chart Story ₹299, both ₹499).\n- Keep lists to 5 items at most.\n- Plain short English.\n\nPASS",
-  "draft_prev": "```json\n{\n  \"plan\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": \"₹299\",\n      \"quantity\": 1,\n      \"total\": \"₹299\"\n    },\n    {\n      \"product\": \"BotBhai 14‑day pilot\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Exam study tracker\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    },\n    {\n      \"product\": \"Tab Lifeboat free plan\",\n      \"price\": \"free\",\n      \"quantity\": 1,\n      \"total\": \"₹0\"\n    }\n  ],\n  \"cost_choice\": \"Option 1: ₹598 on Map + Chart; Option 2: ₹499 on both-skills; remaining budget unallocated\",\n  \"stop_rule\": \"Stop if total spend > ₹1,000 or if CTR < 5 %\",\n  \"verdict\": \"hold\",\n  \"verdict_reason\": \"Gate evidence: mkt‑gate pending; money‑loop.json shows no budget allocation; REACH‑PLAN‑2026‑12‑17.md indicates no approved spend yet\",\n  \"gate_evidence\": \"UNVERIFIED\",\n  \"legal\": \"Not legal advice: checked against Kalpa checks L1‑L30 only. Lawyer read: none needed for these findings.\"\n}\n```",
-  "best_rank": 13,
   "scores": {
-   "accuracy": 3,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "```json\n{\n  \"plan\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": \"₹299\",\n      \"requirement\": \"Paid Claude plan with code execution\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": \"₹299\",\n      \"requirement\": \"Paid Claude plan with code execution\"\n    },\n    {\n      \"product\": \"Both skills together\",\n      \"price\": \"₹499\",\n      \"requirement\": \"Paid Claude plan with code execution\"\n    },\n    {\n      \"product\": \"Made-for-you video\",\n      \"price\": \"₹499\",\n      \"requirement\": \"No Claude plan needed\"\n    },\n    {\n      \"product\": \"BotBhai 14-day pilot\",\n      \"price\": \"free\",\n      \"requirement\": \"Pilot first\"\n    }\n  ],\n  \"cost_choice\": \"Option 1: Spend ₹499 on both skills together. Option 2: Spend ₹299 on Map Story and ₹299 on Chart Story. Remaining balance unallocated until Sir says yes.\",\n  \"stop_rule\": \"Stop immediately if total spend reaches ₹1,000 or if click-through rate drops below 2 percent.\",\n  \"verdict\": \"hold\",\n  \"verdict_reason\": \"Gate evidence: mkt-gate pending; money-loop.json shows zero actual spend; REACH-PLAN-2026-12-17.md requires Sir's approval before any ad spend.\",\n  \"gate_evidence\": \"00-hq/status/money-loop.json\",\n  \"legal\": \"Not legal advice: checked against Kalpa checks L1-L30 only. Lawyer read: none needed for these findings.\"\n}\n```",
-   "gemini-3.5-flash-lite"
-  ]
+  "output": "00-hq/knowledge/OW-first-mkt-ads.md"
  },
  {
   "id": "OW-first-product-gate",
@@ -3634,15 +3626,20 @@
   "owner": "Kalpa",
   "title": "Ready replies for the eight questions buyers ask most",
   "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T02:47:25+00:00",
-  "updated": "2026-12-31T08:59:09Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Here are draft replies for the eight common buyer questions. A team member can review and send these as needed.\n\n### 1. Is it free?\nWe offer free tools including the BotBhai pilot, exam study tracker, Telugu Deals calculators, and Tab Lifeboat free plan. Other skills require paid plans or individual purchases (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 2. Does it work outside India?\nOur live map and chart tools are currently available for purchase inside India. International payments open soon (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 3. How do I get a refund?\nOur draft policy offers a full refund within 7 days of payment if a tool does not work as described. Note that official policy pages are still being updated (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 4. Is my data safe?\nWe follow DPDP guidelines by collecting data only with your consent and deleting it upon request. Full automated backup details remain UNVERIFIED (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 5. Can I use it on my phone?\nYou can access our tools via website chat and Telegram today. Specific mobile application features remain UNVERIFIED (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 6. How do I get help?\nYou can reach our team for assistance directly through website chat or on Telegram (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 7. Do you make custom versions?\nWe offer made-for-you options and setup support for select tools. Custom business features can be discussed directly with Akhil (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 8. Who is behind this?\nKalpa Labs is founded and operated by Akhil, based in Hyderabad (source: `COMPANY FACTS`). Owner: Akhil.",
-   "gemini-3.6-flash"
-  ]
+  "updated": "2026-12-31T09:56:28Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-reply-set.md"
  },
  {
   "id": "OW-first-rnd-idea-generator",
@@ -3683,5 +3680,45 @@
   "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:34+00:00"
+ },
+ {
+  "id": "W-QUEST-hq11",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Quest hq11: Foundation audit of the company's own setup",
+  "details": "From the files only: a table with one row for each setup step (what it is, the file that proves it is done, done or missing), then the three missing steps that matter most, each with the one next action. No guesses: a step with no file is marked missing.",
+  "status": "todo",
+  "read": [
+   "00-hq/SOFT-LAUNCH.md",
+   "00-hq/README.md",
+   "00-hq/TEAM.md"
+  ],
+  "created": "2026-12-31T09:17:17+00:00",
+  "role": "exec-gatekeeper",
+  "checker": "qa-regression-gate",
+  "proof": "every row names the file it was read from"
+ },
+ {
+  "id": "W-SITE-DESIGN-CLEAN",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "HQ site: design check red on main (badge above headline, spacing, em dashes)",
+  "details": "Kalpa quality 'design' job fails on main since 28 Dec: 'every Kalpa site must be clean' lists the HQ site for: badge above the headline, inconsistent spacing, em dashes everywhere. Fix on the HQ site pages (keep the content Sir approved; improve, don't replace), then re-run the design job.",
+  "status": "todo",
+  "read": [],
+  "created": "2026-12-31T09:22:07+00:00"
+ },
+ {
+  "id": "W-SITE-SLOP-CALL-MAPROUTE",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Site /call/ and /map-story/route/: slopcheck + engineering red on main",
+  "details": "On main since 28 Dec. slopcheck (6 hits): /call/ border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font; /map-story/route/ nested-cards, overused-font. engineering launch20 (5 fails): /call/ needs terms link, contact link and '© 2026 Kalpa Labs' line; /map-story/route/ needs refunds link and contact link (both: add skip link too). Modify only, keep approved content, no street address or repo link. Re-run Kalpa quality.",
+  "status": "todo",
+  "read": [],
+  "created": "2026-12-31T09:28:24+00:00"
  }
 ]

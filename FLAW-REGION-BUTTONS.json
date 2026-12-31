@@ -1,0 +1,11 @@
+{
+ "id": "FLAW-REGION-BUTTONS",
+ "title": "Agent Team page: show one price button, the visitor's own",
+ "next": [
+  "00-hq/site/agent-team/index.html has a rupee and a dollar button with data-region-only; both show on the live page. Make a hidden element stay hidden whatever the button style says (one rule for [hidden] in the page's own stylesheet), same for map-story and chart-story which use the same switch. Test: 00-hq/site/tests/test_agentteam_demo.py must pass for India and for abroad, and is added to the quality gate for changes to region.js or these three pages."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T14:09:13+00:00",
+ "at": "2026-12-31T14:09:13+00:00"
+}

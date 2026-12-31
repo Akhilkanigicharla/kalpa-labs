@@ -23,6 +23,7 @@ from review import ADDRESS, SECRET  # noqa: E402
 
 DIR = "bridge"
 ACTORS = ("claude", "antigravity", "brain", "akhil")
+SENDERS = ACTORS[:3]  # never "akhil": a message can't speak for him, and no message is ever his yes
 TO_ALLOWED = (*ACTORS, "any")
 KINDS = ("ask", "reply", "handoff", "review_note", "status", "alert")
 SLUG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
@@ -59,7 +60,7 @@ def make_id(sender, at=None):
 def problems(msg):
     """[] when a bridge message is safe and valid for the public `open-work` branch."""
     bad = []
-    if msg.get("from") not in ACTORS:
+    if msg.get("from") not in SENDERS:
         bad.append(f"unknown sender '{msg.get('from')}'")
     if msg.get("to") not in TO_ALLOWED:
         bad.append(f"unknown recipient '{msg.get('to')}'")
@@ -236,7 +237,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Two-way Claude <-> Antigravity <-> Brain bridge on open-work.")
     sub = p.add_subparsers(dest="cmd", required=True)
     ps = sub.add_parser("send")
-    ps.add_argument("--from", dest="sender", required=True, choices=ACTORS)
+    ps.add_argument("--from", dest="sender", required=True, choices=SENDERS)
     ps.add_argument("--to", required=True, choices=TO_ALLOWED)
     ps.add_argument("--kind", required=True, choices=KINDS)
     ps.add_argument("--thread", default="general")

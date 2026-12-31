@@ -1,14 +1,12 @@
 {
  "id": "trip-maker-sound",
- "title": "Trip maker: put the chosen real music and trip sounds in",
+ "title": "Trip maker: real music, trip sounds and own audio (built)",
  "next": [
-  "Akhil picks one of three CC0 tracks on the task",
-  "replace web/src/trip/sound.js music with the picked CC0 file and real engine, train and sea sounds, peak at or under -1 dB",
-  "let buyers add their own music file"
+  "Akhil hears it in the maker; swap the default track if he picks another"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T09:10:43+00:00",
+ "touched": "2026-12-31T09:24:05+00:00",
  "pr": 407,
  "at": "2026-12-31T09:10:43+00:00"
 }

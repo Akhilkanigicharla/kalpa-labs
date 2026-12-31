@@ -293,8 +293,8 @@
   "key": "await d.store.set({ spare: JSON.stringify(toBackup(keep, now)), spareAt: now, spareGone: gone });",
   "count": 1,
   "what": "Rewrites the spare copy",
-  "rule": "Written from the current sessions after any repair",
-  "test": "v281-third.test.ts"
+  "rule": "Written from the current sessions after any repair; starred (restored) copies are in it (fourth check)",
+  "test": "v281-fourth.test.ts"
  },
  {
   "id": "B1",
@@ -515,11 +515,11 @@
  {
   "id": "B24",
   "file": "entrypoints/background.ts",
-  "key": "await browser.storage.session.set({ liveWins: live });",
+  "key": "delete live[String(windowId)]; delete sh[String(windowId)]; await browser.storage.session.set({ liveWins: live, liveShrink: sh });",
   "count": 1,
   "what": "Live record on window close",
-  "rule": "The closed window is saved before its entry leaves",
-  "test": "v281-third.test.ts"
+  "rule": "The closed window is saved before its entry leaves; if its tabs were being closed one by one until it closed, the fuller record from before that run is saved (fourth check)",
+  "test": "v281-fourth.test.ts"
  },
  {
   "id": "B25",
@@ -632,10 +632,10 @@
  {
   "id": "B37",
   "file": "entrypoints/background.ts",
-  "key": "await restoreAll(p.sessions) : p.sessions.length;",
+  "key": "await restoreAll(keepRestored(p.sessions)) : p.sessions.length;",
   "count": 1,
   "what": "Drive restore",
-  "rule": "S12 rules",
+  "rule": "S12 rules; restored automatic copies are starred, as for a file (fourth check)",
   "test": "lifeboat.test.ts"
  },
  {
@@ -668,7 +668,7 @@
  {
   "id": "B41",
   "file": "entrypoints/background.ts",
-  "key": "restoreAll(keepRestored(p.sessions))",
+  "key": "sessions: await restoreAll(keepRestored(p.sessions)), tabs: p.tabs",
   "count": 1,
   "what": "Restore a backup file",
   "rule": "S12 rules; restored automatic copies are starred so thinning can't remove them",

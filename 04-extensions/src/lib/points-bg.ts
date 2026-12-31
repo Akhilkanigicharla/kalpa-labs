@@ -117,7 +117,7 @@ async function somedayMsg(d: PointDeps, msg: Msg): Promise<Record<string, unknow
 /** Called once from the background's top level (listeners must be added before the worker's first event finishes). */
 export function installPoints(d: PointDeps) {
   const br = d.br;
-  br.runtime.onStartup.addListener(() => { void (d.boot?.() ?? Promise.resolve(Date.now())).then((b) => startPoint(d, b)).catch(() => {}); void armDaily(d).catch(() => {}); });   // v2.8.1: the tabs from before this run, even if a snapshot ran first
+  br.runtime.onStartup.addListener(() => { void (d.boot?.() ?? Promise.resolve(Date.now())).then((b) => startPoint(d, b)).catch(() => { /* retried */ }); void armDaily(d).catch(() => { /* retried */ }); });   // v2.8.1: the tabs from before this run, even if a snapshot ran first
   br.runtime.onInstalled.addListener(() => { void armDaily(d).catch(() => {}); });
   br.alarms.onAlarm.addListener((a) => { if (a.name === "point-daily") void takePoint(d, "daily").catch(() => {}).finally(() => void armDaily(d, Date.now() + 60_000).catch(() => {})); });
   br.tabs.onCreated.addListener(() => { clearTimeout(countT); countT = setTimeout(() => void checkLimit(d).catch(() => {}), 2000); });

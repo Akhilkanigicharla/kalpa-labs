@@ -10,12 +10,16 @@ const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
 /** Call with whether paid Pro is on now. Returns when the last paid Pro period that is over ended (0 if none).
  *  v2.8.1 (third check): a refund or a revoked key seen before any run noted Pro as on (straight after the update) still
- *  counts: the refunded app record says when it was checked, and a revoked key leaves licenceRevokedAt. */
+ *  counts: the refunded app record says when it was checked, and a revoked key leaves licenceRevokedAt.
+ *  v2.8.1 (fourth check): the refund's date is noted ONCE (refundAt). The app record is checked again every day, so
+ *  using its newest check date kept moving the end of Pro forward, and history never shortened as it does on Free. */
 export async function notePaid(store: Store, paidOn: boolean, now: number): Promise<number> {
-  const st = await store.get(["paidOnAt", "paidEndedAt", "appPro", "licenceRevokedAt"]);
+  const st = await store.get(["paidOnAt", "paidEndedAt", "appPro", "licenceRevokedAt", "refundAt"]);
   const app = st.appPro as { ok?: unknown; checkedAt?: unknown } | undefined;
-  const on = Math.max(n(st.paidOnAt), app && app.ok === false ? n(app.checkedAt) : 0, n(st.licenceRevokedAt)), ended = n(st.paidEndedAt);
-  if (paidOn) { if (now - on > 60_000 || on > now) await store.set({ paidOnAt: now }); return ended; }
+  let refund = paidOn ? 0 : n(st.refundAt);
+  if (!paidOn && !refund && app?.ok === false && n(app.checkedAt)) { refund = n(app.checkedAt); await store.set({ refundAt: refund }); }
+  const on = Math.max(n(st.paidOnAt), refund, n(st.licenceRevokedAt)), ended = n(st.paidEndedAt);
+  if (paidOn) { if (now - n(st.paidOnAt) > 60_000 || n(st.paidOnAt) > now || n(st.refundAt)) await store.set({ paidOnAt: now, refundAt: 0 }); return ended; }
   if (on > ended) { await store.set({ paidEndedAt: on }); return on; }
   return ended;
 }

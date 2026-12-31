@@ -94,10 +94,11 @@ export function restorePlan(stored: Session | undefined, b: Session): Session[] 
 
 /** v2.7 review: what the daily backup file holds. It is written through a data: URL, which Chrome caps at 2 MB; 90 days
  *  of automatic snapshots went past that and the file failed. Every saved, imported, starred and closed-window session
- *  stays in; of the 5-minute snapshots, only the newest `autos`. */
-export function backupSet<T extends Pick<Session, "kind" | "createdAt" | "closed" | "point">>(sessions: T[], autos = 3): T[] {
+ *  stays in, and (v2.8.1, fourth check) every starred one, such as copies restored from a file; of the other 5-minute
+ *  snapshots, only the newest `autos`. */
+export function backupSet<T extends Pick<Session, "kind" | "createdAt" | "closed" | "point" | "starred">>(sessions: T[], autos = 3): T[] {
   const keep = new Set([...sessions].filter((s) => s.kind === "auto" && !s.closed && !s.point).sort((a, b) => b.createdAt - a.createdAt).slice(0, autos));
-  return sessions.filter((s) => s.kind !== "auto" || s.closed || s.point || keep.has(s));   // v2.8: restore points always go in
+  return sessions.filter((s) => s.kind !== "auto" || s.closed || s.point || s.starred || keep.has(s));   // v2.8.1: starred (restored) copies too   // v2.8: restore points always go in
 }
 /** v2.8.1 (third check): copies the person restores from a file are theirs: starred, so no automatic limit drops them
  *  (they came back as 16 and were gone 5 minutes later on Free). Snapshot, closed-window and restore-point kinds stay. */

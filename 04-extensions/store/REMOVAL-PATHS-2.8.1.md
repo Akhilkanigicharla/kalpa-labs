@@ -37,7 +37,7 @@ overwrites saved tabs fails it until a row is added here and in `tests/fixtures/
 | P4 | lib/points-bg.ts | After a new point | Part of P1 | v28-points.test.ts |
 | P5 | lib/points-bg.ts | After settings are saved | Part of P1; Pro-period points stay | v28-points.test.ts |
 | SP1 | lib/spare.ts | Self-repair from the spare copy | Only lost sessions; deleted ones are skipped by tombstone; Undo clears the tombstone | v281-third.test.ts |
-| SP2 | lib/spare.ts | Rewrites the spare copy | Written from the current sessions after any repair | v281-third.test.ts |
+| SP2 | lib/spare.ts | Rewrites the spare copy | Written from the current sessions after any repair; starred (restored) copies are in it (fourth check) | v281-fourth.test.ts |
 | B1 | entrypoints/background.ts | Snapshot unchanged: thin | S8 rules; last copy kept | v281.test.ts |
 | B2 | entrypoints/background.ts | New automatic copy | New id | removal-paths.test.ts |
 | B3 | entrypoints/background.ts | Snapshot: thin | S8 rules; copy just made kept | v281.test.ts |
@@ -62,7 +62,7 @@ overwrites saved tabs fails it until a row is added here and in `tests/fixtures/
 | B21 | entrypoints/background.ts | Merge close | B6 rules | removal-paths.test.ts |
 | B22 | entrypoints/background.ts | Focus end | Saved, read back, then closed | removal-paths.test.ts |
 | B23 | entrypoints/background.ts | Live window record | Kept for the browser run only; written every few seconds even while a page keeps changing | v281-third.test.ts |
-| B24 | entrypoints/background.ts | Live record on window close | The closed window is saved before its entry leaves | v281-third.test.ts |
+| B24 | entrypoints/background.ts | Live record on window close | The closed window is saved before its entry leaves; if its tabs were being closed one by one until it closed, the fuller record from before that run is saved (fourth check) | v281-fourth.test.ts |
 | B25 | entrypoints/background.ts | Closed window copy | New id; S8 rules; the copy just made kept | v281-third.test.ts |
 | B26 | entrypoints/background.ts | Snooze from the menu | B12 rules | v281-third.test.ts |
 | B27 | entrypoints/background.ts | Daily purge | S25 rules; spare refreshed first | v281.test.ts |
@@ -75,7 +75,7 @@ overwrites saved tabs fails it until a row is added here and in `tests/fixtures/
 | B34 | entrypoints/background.ts | Import | New ids only | lifeboat.test.ts |
 | B35 | entrypoints/background.ts | Cleanup | Everything saved first | removal-paths.test.ts |
 | B36 | entrypoints/background.ts | Cleanup close | Only after B35 | removal-paths.test.ts |
-| B37 | entrypoints/background.ts | Drive restore | S12 rules | lifeboat.test.ts |
+| B37 | entrypoints/background.ts | Drive restore | S12 rules; restored automatic copies are starred, as for a file (fourth check) | lifeboat.test.ts |
 | B38 | entrypoints/background.ts | Snooze list read | Reads only | removal-paths.test.ts |
 | B39 | entrypoints/background.ts | Open one snoozed tab now | Leaves the list only if the tab opened | v281-third.test.ts |
 | B40 | entrypoints/background.ts | Open a share | New id | removal-paths.test.ts |

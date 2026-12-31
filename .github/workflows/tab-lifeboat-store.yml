@@ -61,6 +61,8 @@ jobs:
       - run: PKG=.output/chrome-mv3 node tests/e2e/release.e2e.mjs
       # third check (31 Dec 2026): each fault checked on the built worker with a virtual clock
       - run: node tests/worker/third-check.mjs
+      # fourth check: a window's tabs closed one by one in a real Chromium, then the window
+      - run: PKG=.output/chrome-mv3 node tests/e2e/closetabs.e2e.mjs
       - name: Every screen in all 6 languages
         run: |
           bad=""

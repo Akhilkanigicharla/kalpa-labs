@@ -3,6 +3,7 @@
 // Each check failed on the build before the third-round fixes (5135c40a); see store/THIRD-CHECK-2.8.1.md.
 import { D, H, World } from "./h.mjs";
 import { OUT, T } from "./scenarios.mjs";
+import { OUT as OUT4, T as T4 } from "./scenarios4.mjs";
 
 const T0 = Date.parse("2026-12-31T06:00:00Z");
 const fails = [];
@@ -46,6 +47,18 @@ check("fault 8: Undelete keeps edits made to a restored copy", /after undelete e
 check("likely 1: crash start with the snapshot first, the banner and start point have the tabs", /alarm first: banner offers 30 tabs; start point: 30/.test(seen("N9")[2] ?? ""), seen("N9")[2]);
 check("likely 2: clock put right, no stuck alarm and no false warning", /stale=null badge="" lastAutoRun in future=false/.test(seen("N14")[0] ?? ""), seen("N14")[0]);
 check("held N21 worker killed mid-run loses nothing", /copies lost 0/.test(seen("N21")[0] ?? ""), seen("N21")[0]);
-const errs = OUT.filter(([, v]) => v.startsWith("ERR")); check("no scenario threw", errs.length === 0, JSON.stringify(errs));
+// Fourth check (31 Dec 2026): tabs closed one by one, a refund seen every day after, starred restored copies.
+for (const pace of [200, 400, 1000, 1400, 3000]) {
+  OUT4.length = 0; try { await T4.L1(pace); } catch (e) { OUT4.push(["L1", `ERR ${e}`]); }
+  check(`fourth L1: tabs closed one by one ${pace} ms apart, then the window: 10 of 10 kept`, /closed copy tabs 10$/.test(OUT4[0]?.[1] ?? ""), OUT4[0]?.[1]);
+}
+OUT4.length = 0; for (const k of ["F1", "R1"]) { try { await T4[k](); } catch (e) { OUT4.push([k, `ERR ${e}`]); } }
+const f1 = OUT4.find(([k]) => k === "F1")?.[1] ?? ""; const m1 = f1.match(/points (\d+) .*snapshots (\d+) .*kept (\d+) \(9\)/);
+check("fourth F1: 20 days after a refund, history shortens as on Free and copies made in Pro stay", !!m1 && +m1[1] <= 4 && +m1[2] <= 4 && m1[3] === "9", f1);
+const r1 = OUT4.filter(([k]) => k === "R1").map(([, v]) => v);
+check("fourth R1: restored copies are in the export and the spare copy", /kept: 14; new export holds 14; spare holds 14/.test(r1[1] ?? ""), r1[1]);
+check("fourth R1: database emptied, restored copies come back", /repaired: 14 restored autos, manual 1/.test(r1[2] ?? ""), r1[2]);
+check("fourth R1: the daily file holds the restored copies", /daily file has restored autos: 14/.test(r1[3] ?? ""), r1[3]);
+const errs = [...OUT, ...OUT4].filter(([, v]) => v.startsWith("ERR")); check("no scenario threw", errs.length === 0, JSON.stringify(errs));
 console.log(fails.length ? `\n${fails.length} failed` : "\nall passed");
 process.exit(fails.length ? 1 : 0);

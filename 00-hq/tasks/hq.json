@@ -3510,7 +3510,7 @@
   "owner": "Kalpa",
   "title": "Database engineer (Engineering): Which stored data has no backup",
   "details": "From the open-work list (the brain handed it out). Steps: From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose.; read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md; proof: one row per database; checked by: eng-code-reviewer; target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft does not extract concrete backup information from the referenced workflow and README files, leaving all entries UNVERIFIED.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-30T02:47:41+00:00",
   "updated": "2026-12-31T07:24:07Z",
   "kind": "code",
@@ -3524,7 +3524,10 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/OW-first-eng-database.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-31T07:25:24Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft fails to extract concrete backup information from the referenced workflow and README files, leaving all entries UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-youtube-20261231",

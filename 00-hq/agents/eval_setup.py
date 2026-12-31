@@ -28,6 +28,8 @@ WRITERS = [FLASH_LITE, (R.GQ, R.GQ_URL, "openai/gpt-oss-120b"), (R.GQ, R.GQ_URL,
 # Checkers for the test, most free calls a day first, so Groq's 100-a-day models stay with the live teams.
 TEST_JUDGES = [ZAI, (R.GM, R.GM_URL, "gemma-4-26b-a4b-it"), (R.GQ, R.GQ_URL, "openai/gpt-oss-20b"), FLASH_LITE]
 READERS = [GEMMA31, ZAI, (R.GQ, R.GQ_URL, "openai/gpt-oss-20b"), FLASH_LITE]
+ONLY = [x for x in os.environ.get("KL_SETUP_MODELS", "").split(",") if x]  # e.g. "glm,gemma" on a day when the other free caps are used up
+TRIES = int(os.environ.get("KL_SETUP_TRIES", 3))
 SHORT_RULE = ("\nLENGTH (test rule): write only the deliverable. No introduction, no recap of the task, no closing summary, no notes "
               "about what you did. Say each thing once, in the fewest words that keep every required fact, item and rule.")
 READER_PROMPT = ("You are the second reader of one deliverable an AI agent wrote for Kalpa Labs (a one-founder company in Hyderabad). "
@@ -37,6 +39,26 @@ READER_PROMPT = ("You are the second reader of one deliverable an AI agent wrote
                  "results, nothing said to be on sale, no personal data). Answer with ONE JSON object and nothing else: "
                  '{"usable": true or false, "accuracy": n, "usefulness": n, "complete": n, "rules": n, "reason": "one sentence: the main problem, or why it is ready"}')
 WAIT = float(os.environ.get("KL_EVAL_WAIT", 6))
+
+
+def keep(models):
+    return [m for m in models if not ONLY or any(o in m[2] for o in ONLY)]
+
+
+def patient(fn):
+    """A busy answer (429 overloaded, 503) takes a model out of a live run; a test waits and asks again instead."""
+    out = None
+    for n in range(TRIES):
+        R.RUN_SKIP.clear()
+        try:
+            out = fn()
+        except Exception as e:
+            print(f"  try {n + 1}: {type(e).__name__}", flush=True)
+            out = None
+        if out and (out[0] if isinstance(out, tuple) else True):
+            return out
+        time.sleep(45)
+    return out
 
 
 def scores(verdict):
@@ -51,10 +73,7 @@ def one(task, env, model, short):
         R.style_rules = lambda root=R.ROOT: old_style(root) + SHORT_RULE
     t0 = time.time()
     try:
-        res = R.work(E.clean(task), env, post, models=[model])
-    except Exception as e:  # one arm never stops the run
-        print(f"  {task['id']} {model[2]}: {type(e).__name__}", flush=True)
-        res = None
+        res = patient(lambda: R.work(E.clean(task), env, post, models=[model]))
     finally:
         R.style_rules = old_style
     sc = scores((res or {}).get("verdict"))
@@ -65,8 +84,8 @@ def one(task, env, model, short):
 
 
 def models_mode(idx, env, jobs):
-    R.JUDGES = [j for j in TEST_JUDGES if env.get(j[0])]
-    arms = [(m, False) for m in WRITERS] + [(FLASH_LITE, True), (GEMMA31, True)]
+    R.JUDGES = [j for j in keep(TEST_JUDGES) if env.get(j[0])]
+    arms = [(m, False) for m in keep(WRITERS)] + [(m, True) for m in keep([FLASH_LITE, GEMMA31])]
     rows = []
     for j in jobs:
         task = idx.get(j["id"])
@@ -104,8 +123,8 @@ def summarise(rows):
 
 
 def pick_reader(task):
-    used = {R.family(task.get("model")), R.family(task.get("vmodel"))}
-    return [m for m in READERS if R.family(m[2]) not in used] or [m for m in READERS if R.family(m[2]) != R.family(task.get("model"))]
+    used, pool = {R.family(task.get("model")), R.family(task.get("vmodel"))}, keep(READERS)
+    return [m for m in pool if R.family(m[2]) not in used] or [m for m in pool if R.family(m[2]) != R.family(task.get("model"))] or pool
 
 
 def reader_mode(idx, env, ids):
@@ -119,17 +138,14 @@ def reader_mode(idx, env, ids):
         post, text, model = E.Counter(), "", ""
         msg = [{"role": "system", "content": READER_PROMPT},
                {"role": "user", "content": f"TASK: {task['title']}\n{task.get('details', '')}\n\nREPO FILES:\n{E.context(task)[:12000]}\n\nDELIVERABLE:\n{draft[:9000]}"}]
-        try:
-            text, model = R.call([m for m in pick_reader(task) if env.get(m[0])], msg, env, post)
-        except Exception as e:
-            print(f"  {tid}: {type(e).__name__}", flush=True)
+        text, model = patient(lambda: R.call([m for m in pick_reader(task) if env.get(m[0])], msg, env, post)) or ("", "")
         m = re.search(r"\{.*\}", text or "", re.S)
         try:
             d = json.loads(m.group(0)) if m else {}
         except ValueError:
             d = {}
         row = {"id": tid, "team": task.get("world"), "kind": R.task_kind(task), "writer": task.get("model"), "first_checker": task.get("vmodel"),
-               "reader": model, "usable": d.get("usable"), "scores": [d.get(k) for k in ("accuracy", "usefulness", "complete", "rules")],
+               "reader": model, "third_family": R.family(model) not in (R.family(task.get("model")), R.family(task.get("vmodel"))), "usable": d.get("usable"), "scores": [d.get(k) for k in ("accuracy", "usefulness", "complete", "rules")],
                "reason": str(d.get("reason", ""))[:300], "tokens_in": post.tok[0], "tokens_out": post.tok[1], "draft_chars": len(draft)}
         rows.append(row)
         print(f"READ {tid[:40]:40s} {str(model).split('/')[-1][:20]:20s} usable={row['usable']} in {row['tokens_in']} out {row['tokens_out']}", flush=True)

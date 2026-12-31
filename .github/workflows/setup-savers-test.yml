@@ -24,7 +24,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
           KL_RETRY_WAIT: "20"
-          KL_EVAL_WAIT: "6"
+          KL_EVAL_WAIT: "15"
+          KL_SETUP_MODELS: "glm,gemma"  # 31 Dec: the other free caps were used up by 5 PM IST; empty = all five models
           MODE: ${{ matrix.mode }}
         run: python3 00-hq/agents/eval_setup.py "$MODE"
       - uses: actions/upload-artifact@v4

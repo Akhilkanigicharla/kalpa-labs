@@ -127,12 +127,12 @@ assert spoken[0][0] == "Agent" and spoken[1] == ("Caller", slot_call["turns"][0]
 body = LS.request_body(spoken)
 two = body["generationConfig"]["speechConfig"]["multiSpeakerVoiceConfig"]["speakerVoiceConfigs"]
 assert [(v["speaker"], v["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"]) for v in two] == [("Caller", "Puck"), ("Agent", "Kore")]
-assert body["generationConfig"]["responseModalities"] == ["AUDIO"] and body["contents"][0]["parts"][0]["text"].startswith("Agent: ")
+assert body["generationConfig"]["responseModalities"] == ["AUDIO"] and body["contents"][0]["parts"][0]["speechMetadata"] == {"speaker": "Agent"}
 one = LS.request_body([("Caller", "Hello, one haircut please.")])
 assert one["generationConfig"]["speechConfig"] == {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Puck"}}} and one["contents"][0]["parts"][0]["text"] == "Hello, one haircut please."
 assert LS.as_wav(b"\x01\x00" * 100)[:4] == b"RIFF" and LS.as_wav(b"RIFFxxxx") == b"RIFFxxxx", "bare samples become a playable file"
-assert body["contents"][0]["parts"][0]["text"].split("\n")[1].startswith("Caller: ")
-assert "y" * 50 not in LS.request_body([("Agent", "x" * 2000), ("Caller", "y" * 2000)])["contents"][0]["parts"][0]["text"], "long calls are cut, not sent whole"
+assert [p["speechMetadata"]["speaker"] for p in body["contents"][0]["parts"]][:2] == ["Agent", "Caller"]
+assert len(LS.request_body([("Agent", "x" * 2000), ("Caller", "y" * 2000)])["contents"][0]["parts"]) == 1, "long calls are cut, not sent whole"
 wav = b"RIFF....WAVE"
 assert LS.find_audio({"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "audio/L16;rate=24000", "data": base64.b64encode(wav).decode()}}]}}]}) == wav
 assert LS.find_audio({"text": "no sound"}) is None and LS.find_audio([]) is None

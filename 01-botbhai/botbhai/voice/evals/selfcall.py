@@ -164,6 +164,10 @@ def main(argv=None, voice=None) -> int:
                          f"outcome in its own record: {s.get('outcome', 'no record')}")
             for line in rec.get("transcript") or []:
                 lines.append(f"    {line['who']}: {line['text']}")
+            for ev in rec.get("events") or []:
+                lines.append(f"    record: {json.dumps(ev, ensure_ascii=False)}")
+            shown = [n for n in got["notes"] if n.get("type") in ("booked", "callback")]
+            lines.append(f"    the page was shown: {json.dumps(shown, ensure_ascii=False) if shown else 'no booking or callback card'}")
         except Exception as e:  # a call that could not be made is reported, never hidden
             lines.append(f"{name}: the robot call could not be made ({type(e).__name__}: {str(e)[:300]})")
     note = "\n".join(lines) + "\nThe caller in these files is a Google computer voice reading invented test text, not a person.\n"

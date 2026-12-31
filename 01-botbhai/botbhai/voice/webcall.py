@@ -50,6 +50,7 @@ HEADERS = {"Content-Security-Policy": "default-src 'none'; script-src 'self'; st
 log = logging.getLogger("botbhai.webcall")
 app = FastAPI(title="BotBhai voice test call", docs_url=None, redoc_url=None, openapi_url=None)
 state = {"busy": False, "calls": 0, "taken": set(), "last": None}
+SEED = "The call has just connected."  # our own first line to the speech-to-speech model; never shown as something the caller said
 
 
 def key_ok(given: str) -> bool:
@@ -124,7 +125,7 @@ def build(transport, cfg: dict, call: C.CallLog, engine: str):
     if engine == "live":
         from pipecat.services.google.gemini_live.llm import GeminiLiveLLMService
         llm = GeminiLiveLLMService(api_key=google, voice_id=os.getenv("GEMINI_VOICE", "Aoede"), system_instruction=P.system_prompt(cfg), tools=tools)
-        context = LLMContext(messages=[{"role": "user", "content": "The call has just connected. Greet the caller with your opening line."}], tools=tools)
+        context = LLMContext(messages=[{"role": "user", "content": f'{SEED} Greet the caller by saying exactly: "{P.opening(cfg)}"'}], tools=tools)
         agg = LLMContextAggregatorPair(context, user_params=T.user_params())
         return [transport.input(), agg.user(), llm, transport.output(), agg.assistant()], context, llm
     from pipecat.services.google.tts import GeminiTTSService
@@ -198,7 +199,7 @@ async def talk(websocket: WebSocket):
     finally:
         try:
             summary = await K.finish(call, context.get_messages() if "context" in locals() else [], cfg["business"])
-            state["last"] = {"summary": summary, "transcript": [{"who": w, "text": t} for w, t in call.lines],
+            state["last"] = {"summary": summary, "transcript": [{"who": w, "text": t} for w, t in call.lines if not t.startswith(SEED)], "events": call.events,
                              "owner_note": call.owner_note(cfg["business"]), "engine": engine, "reply_ms": call.reply_ms}
         finally:
             state["busy"] = False

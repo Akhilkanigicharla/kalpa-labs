@@ -53,11 +53,11 @@ def request_body(spoken: list[tuple[str, str]]) -> dict:
     voice = lambda name: {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICES[name]}}}  # noqa: E731
     who_spoke = [w for w in VOICES if any(w == k for k, _ in kept)]
     if len(who_spoke) <= 1:
-        text, speech = " ".join(t for _, t in kept), voice(who_spoke[0] if who_spoke else "Agent")
-    else:
-        text = "\n".join(f"{w}: {t}" for w, t in kept)
+        parts, speech = [{"text": " ".join(t for _, t in kept)}], voice(who_spoke[0] if who_spoke else "Agent")
+    else:  # two voices: the service wants the speaker named on every part (its own error message, 31 Dec 2026)
+        parts = [{"text": t, "speechMetadata": {"speaker": w}} for w, t in kept]
         speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [{"speaker": w, **voice(w)} for w in who_spoke]}}
-    return {"contents": [{"role": "user", "parts": [{"text": text}]}],
+    return {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech}}
 
 

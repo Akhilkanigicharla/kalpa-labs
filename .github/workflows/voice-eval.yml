@@ -12,6 +12,7 @@ on:
       - ".github/workflows/voice-eval.yml"
 permissions:
   contents: read
+  actions: read   # to fetch an earlier run's recorded calls
 concurrency:
   group: voice-eval-${{ github.ref }}
   cancel-in-progress: true
@@ -71,6 +72,41 @@ jobs:
           timeout 600 python3 evals/selfcall.py --url ws://127.0.0.1:8080 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label live 02-te-book || true
           timeout 400 python3 evals/selfcall.py --url ws://127.0.0.1:8081 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label trio 06-en-one-line || true
           for f in live trio; do echo "--- $f server: warnings and errors"; grep -E "WARNING|ERROR|Error|Exception|refused|denied|quota|not found" "$RUNNER_TEMP/server-logs/$f.log" | sed -E 's/(key=)[A-Za-z0-9_-]+/\1[hidden]/g' | cut -c1-400 | tail -25 || true; done
+      # The recorded robot calls go to the owner's own private chat only (never the public deals channel), so he can
+      # hear the assistant on his phone. The files hold a computer voice reading invented test text: no real person.
+      - name: Fetch the robot call recorded by the earlier run
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: voice-test-calls
+          run-id: "52983033729"
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/earlier
+      - name: Send the recorded calls to the owner's private chat
+        if: always()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ vars.CEO_CHAT_ID || secrets.CEO_CHAT_ID }}
+        run: |
+          shopt -s nullglob
+          for j in "$RUNNER_TEMP"/earlier/webcall-*.json "$RUNNER_TEMP"/voice-calls/webcall-*.json; do
+            echo "--- $(basename "$j")"
+            python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('gaps', d['gaps_ms'], '| page notes', [n for n in d['notes'] if n.get('type') != 'reply_ms'], '| reply_ms', [n['ms'] for n in d['notes'] if n.get('type') == 'reply_ms'], '| record', d['record'].get('summary'), d['record'].get('events'))" "$j" || true
+          done
+          if [ -z "$TOKEN" ] || [ -z "$CHAT" ]; then echo "no private chat settings: nothing sent"; exit 0; fi
+          sent=0
+          for f in "$RUNNER_TEMP"/earlier/webcall-*.wav "$RUNNER_TEMP"/voice-calls/webcall-*.wav; do
+            [ "$(stat -c %s "$f")" -gt 400000 ] || { echo "skipped $(basename "$f"): under about 12 seconds"; continue; }
+            out="$f"; kind=sendDocument; field=document
+            if command -v ffmpeg >/dev/null && ffmpeg -loglevel error -y -i "$f" -codec:a libmp3lame -q:a 4 "${f%.wav}.mp3"; then out="${f%.wav}.mp3"; kind=sendAudio; field=audio; fi
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 90 "https://api.telegram.org/bot${TOKEN}/${kind}" \
+              -F "chat_id=${CHAT}" -F "title=BotBhai voice test call" \
+              -F "caption=BotBhai voice test call ($(basename "${f%.wav}")). A robot caller with a computer voice speaks to the practice web call. Not a real customer; bookings are practice only." \
+              -F "${field}=@${out}") || code="curl failed"
+            echo "sent $(basename "$out") as ${kind}: ${code}"; sent=$((sent+1))
+          done
+          echo "files tried: $sent"
       - name: Report
         if: always()
         run: |

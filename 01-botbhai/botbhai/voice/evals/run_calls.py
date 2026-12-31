@@ -60,11 +60,14 @@ class Caller:
     def __init__(self, chat=groq_chat, key: str = "", gap: float = 0.0, sleep=time.sleep):
         self.chat, self.key, self.gap, self.sleep = chat, key, gap, sleep
         self.models, self.used, self.requests = models(), {}, 0
+        self.spent = ""
         self.limits, self.waited = [], 0.0  # every "slow down" the service sent, and the seconds we waited for them
 
     def ask(self, messages: list, tools: list) -> tuple[dict, float]:
         """(assistant message, seconds the model took). The polite gap between requests is not counted."""
         last = "no model answered"
+        if self.spent:
+            raise RuntimeError(self.spent)
         for model in list(self.models):
             for attempt in range(3):
                 self.sleep(self.gap)
@@ -81,9 +84,12 @@ class Caller:
                     wait = last.split("retry-after=")[1].split(" ")[0] if "retry-after=" in last else ""
                     secs = float(wait) if wait.replace(".", "", 1).isdigit() else 20.0
                     self.limits.append({"model": model, "wait_s": secs, "said": last[:160]})
-                    if secs > 90 and len(self.models) > 1:  # out for the day or the hour: stop asking it in this run
+                    if secs > 90:  # out for the day or the hour: stop asking it in this run
                         self.models.remove(model)
                         print(f"note: {model} is over its free limit (asked to wait {secs:.0f} s); the rest of the run uses {self.models}", flush=True)
+                        if not self.models:
+                            self.spent = "the free allowance of every model is used up for now, so this call was not run"
+                            raise RuntimeError(self.spent) from None
                         break
                     self.waited += min(45.0, secs)
                     self.sleep(min(45.0, secs))

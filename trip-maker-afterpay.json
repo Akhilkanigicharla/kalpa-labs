@@ -1,0 +1,14 @@
+{
+ "id": "trip-maker-afterpay",
+ "title": "Map Story: walk every step after payment",
+ "next": [
+  "follow pay page, unlock, restore on another phone and any email in code and by test",
+  "write what works and what doesn't",
+  "add what you get, how it works, after you pay to the sales page draft"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:11:21+00:00",
+ "pr": 407,
+ "at": "2026-12-31T09:11:21+00:00"
+}

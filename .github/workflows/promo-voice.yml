@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["promo/**"]
-    paths: ["00-hq/marketing/promo/*.script.json", "00-hq/marketing/promo/*.py", ".github/workflows/promo-voice.yml"]
+    paths: ["00-hq/marketing/promo/*.script.json"]
 permissions:
   contents: write
 concurrency:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -e
           cd 00-hq/marketing/promo
-          todo=$(git diff --name-only --relative HEAD~1 -- '*.script.json' || true); [ -n "$todo" ] || todo=$(ls *.script.json)  # only the scripts this push changed
+          todo=$(git diff --name-only --relative HEAD~1 -- '*.script.json' || true); [ -n "$todo" ] || todo=$(ls ./*.script.json)  # only the scripts this push changed
           for s in $todo; do
             out="$RUNNER_TEMP/voice/${s%.script.json}"
             /tmp/say/bin/python voice_kokoro.py "$s" "$out" af_heart am_michael bf_emma

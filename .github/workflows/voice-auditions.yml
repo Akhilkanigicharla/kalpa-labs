@@ -23,7 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Is this voice asked for in run.txt?
-        run: grep -qx ${{ matrix.who }} 00-hq/marketing/promo/auditions/run.txt && echo "GO=1" >> "$GITHUB_ENV" || true
+        env: { WHO: "${{ matrix.who }}" }
+        run: |
+          if grep -qx "$WHO" 00-hq/marketing/promo/auditions/run.txt; then echo "GO=1" >> "$GITHUB_ENV"; fi
       - uses: actions/setup-python@v5
         if: env.GO
         with: { python-version: "3.12" }
@@ -38,14 +40,21 @@ jobs:
       - name: Read the lines
         if: env.GO
         timeout-minutes: 140
+        env: { WHO: "${{ matrix.who }}" }
         run: |
-          mkdir -p "$RUNNER_TEMP/out"; git fetch -q --depth 1 origin "shots/voice-${{ matrix.who }}" && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/out" || true; cd 00-hq/marketing/promo/auditions
-          if [[ "${{ matrix.who }}" == caramel* ]]; then python space.py "$RUNNER_TEMP/out"; else timeout 7800 python local.py ${{ matrix.who }} "$RUNNER_TEMP/out" || echo "stopped early"; fi
+          mkdir -p "$RUNNER_TEMP/out"
+          if git fetch -q --depth 1 origin "shots/voice-$WHO"; then git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/out"; fi  # keep earlier takes
+          cd 00-hq/marketing/promo/auditions
+          case "$WHO" in
+            caramel*) python space.py "$RUNNER_TEMP/out" ;;
+            *) timeout 7800 python local.py "$WHO" "$RUNNER_TEMP/out" || echo "stopped early" ;;
+          esac
       - name: Keep the takes on their own branch
         if: always() && env.GO
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          cd "$RUNNER_TEMP/out" && [ -n "$(ls)" ] || exit 0
+          cd "$RUNNER_TEMP/out"
+          if [ -z "$(ls)" ]; then exit 0; fi
           git init -q -b "shots/voice-${{ matrix.who }}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "voice auditions $GITHUB_RUN_ID"
@@ -59,8 +68,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          which ffmpeg || brew install -q ffmpeg
-          pip -q install faster-whisper librosa soundfile
+          if ! which ffmpeg; then brew install -q ffmpeg; fi
+          pip -q install faster-whisper 'av<14' librosa soundfile
           mkdir -p "$RUNNER_TEMP/all"
           for b in $(git ls-remote origin 'refs/heads/shots/voice-*' | awk '{print $2}' | grep -v heard); do n=${b##*voice-}; git fetch -q --depth 1 origin "$b"; mkdir -p "$RUNNER_TEMP/all/$n"; git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/all/$n"; done
           python 00-hq/marketing/promo/auditions/hear.py "$RUNNER_TEMP/all"

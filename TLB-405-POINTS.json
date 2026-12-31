@@ -1,0 +1,11 @@
+{
+ "id": "TLB-405-POINTS",
+ "title": "Tab Lifeboat: merge PR 405 (trial restore points kept) after its checks pass",
+ "next": [
+  "PR 405 keeps restore points made during the Pro trial after it ends (data-loss fix). Merging needs Sir's yes once checks are green. Then re-pack 2.8.0 from main. Day-15 choice still open (TLB-TRIAL-END)."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:08:18+00:00",
+ "at": "2026-12-31T09:08:18+00:00"
+}

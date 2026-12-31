@@ -26,7 +26,7 @@ def groups(s):
 def tidy(title):
     """A roadmap line cut to size: no e-mail address, and never cut in the middle of a word."""
     t = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "your business email", title)
-    return t if len(title) < 150 else t.rsplit(" ", 1)[0].rstrip(" ,(;:·") + "…"
+    return t if len(title) < 138 else t.rsplit(" ", 1)[0].rstrip(" ,(;:·") + "…"
 
 
 def steps(road, root=ROOT):

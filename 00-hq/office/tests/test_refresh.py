@@ -40,6 +40,12 @@ class Refresh(unittest.TestCase):
         self.assertEqual(db.execute("SELECT id FROM office_docs WHERE coll='map'").fetchone()[0], "today")
         self.assertEqual(db.execute("SELECT body FROM office_datasets WHERE id='book'").fetchone()[0], "[1]")
 
+    def test_the_forge_keeps_the_names_he_knows_and_marks_new_work_done(self):
+        road = [dict(id="A1", queue="Agents", world="b4", title="Long roadmap words", status="done", done_on="2026-12-30"), dict(id="A2", queue="Agents", world="growth", title="New job", status="to do", done_on="")]
+        got = {b["id"]: b["body"] for b in R.forge(road, {"A1": dict(u="b4", t="Short name"), "V1": dict(u="b1", t="A video", done=True)})}
+        self.assertEqual((got["A1"]["t"], got["A1"]["done"], got["A1"]["at"]), ("Short name", True, "2026-12-30"))
+        self.assertEqual((got["A2"]["u"], got["A2"]["done"], got["V1"]["done"]), ("hq", False, True))
+
     def test_his_steps_every_open_one_is_sorted_and_a_new_one_shows_as_now(self):
         import roadmap_json
         road = roadmap_json.parse((R.ROOT / "00-hq/ROADMAP.md").read_text(encoding="utf-8"))

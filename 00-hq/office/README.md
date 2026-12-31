@@ -3,7 +3,7 @@
 The CEO Room and the Kingdom game on one private address, kept fresh by a timer. No Claude session is needed to run it.
 It runs on Cloudflare's free plan as its own Worker, `kalpa-office`. It is not part of the public site and uses no site deploy.
 
-**State on 31 Dec 2026: built and tested, not up yet.** Putting it up needs Akhil's go.
+**State on 31 Dec 2026:** Akhil gave his go that day; the `office` workflow puts it up and keeps it fresh.
 
 ## Who can open it
 - Every address answers "not found" until a device opens the private door address once. That address goes only to Akhil's private Telegram chat.
@@ -12,7 +12,7 @@ It runs on Cloudflare's free plan as its own Worker, `kalpa-office`. It is not p
 
 ## What fills it
 `.github/workflows/office.yml` runs every 2 hours. It builds the numbers from the repo's own files and GitHub's run list, then sends them.
-`facts.py` checks three things each time instead of trusting old lists: Akhil's own steps (sorted in `his_steps.json`; a new `C` step that
+`builds.json` holds the plain names of older builds. `facts.py` checks three things each time instead of trusting old lists: Akhil's own steps (sorted in `his_steps.json`; a new `C` step that
 nobody has sorted counts as "now"), the launch readiness board, and which live pay pages take money (first runs of the day only).
 It never deletes a row, and it can't touch Akhil's quest marks or the private targets. Until the page is up it changes nothing.
 

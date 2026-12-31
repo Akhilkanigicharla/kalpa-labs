@@ -1,0 +1,13 @@
+[Unit]
+Description=Kalpa: one open-work job on Akhil's Google Antigravity, back as a draft pull request
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/kalpa-agy/agy_worker.py run
+TimeoutStartSec=3600
+Nice=10
+MemoryMax=700M
+OOMPolicy=continue
+PrivateTmp=true

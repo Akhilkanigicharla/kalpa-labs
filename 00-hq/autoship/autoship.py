@@ -395,7 +395,7 @@ live); put behaviour in the page's own .js file instead. Answer ONLY JSON:
 def pick_next(queue, day=None, pol=None):
     """Highest priority first (P0 before P2), then oldest; each kind of work has its own daily merge cap. While a person's
     site deploy is under way (policy site_hold_until, an IST date), anything the site is built from waits."""
-    ready = [it for it in queue["items"] if it["status"] == "ready" and not it.get("parked") and it.get("tries", 0) < 2 and it.get("quota_day") != iso(now())[:10]
+    ready = [it for it in queue["items"] if it["status"] == "ready" and not it.get("parked") and not it.get("held") and it.get("tries", 0) < 2 and it.get("quota_day") != iso(now())[:10]
              and not (pol and merges_on(queue, day, it.get("kind")) >= B.profile(pol, it)["limits"]["merges_per_day"])
              and not (pol and str(day) < pol.get("site_hold_until", "") and any(f.startswith(tuple(pol["site_parts"])) for f in it["files"]))]
     return min(ready, key=lambda it: (it.get("priority", "P2"), it.get("created", "")), default=None)

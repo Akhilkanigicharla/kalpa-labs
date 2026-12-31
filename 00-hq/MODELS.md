@@ -12,6 +12,7 @@ never drifts from what runs. When a model changes, change the code and add one d
 | BotBhai replies | the model only picks an intent; prices and slots always come from the business's setup; Groq first, then the Kalpa LLM router | `01-botbhai/botbhai/core/aiask.js`, `core/humanize.js`, `00-hq/llm-router/` |
 | Code, tests and checks | Claude build sessions (the model is named in each session; commits carry a Co-Authored-By line) | root `CLAUDE.md` rule 11 (delegate drafts, Claude keeps code) |
 | Outside review of our own work | Google Antigravity on its free plan (a tool Akhil signs in to, never a model feed); free stand-in: GLM-5.3, Gemma 4 31B, Qwen3.8-27B (the first that answers), plus Qwen4-35B-A3B on GitHub with no limit | `00-hq/crew/README.md`, `CHAIN` in `00-hq/crew/standin.py` |
+| Hard code jobs from the open work list | Google Antigravity on Akhil's plan, called as a whole agent through its own `agy`, never a model feed; its answers never train a model (Google's terms). No room or signed out: the free builder, then Claude | `00-hq/antigravity/README.md` |
 | Gold bot | no language model in the trading loop; rules + backtests only | `07-trading/CLAUDE.md` |
 
 Rules: a customer-facing answer never depends on one model (row 112 Failover); a model that sees customer data must be

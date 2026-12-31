@@ -690,6 +690,10 @@ class Brain(Talk, Company):
         raw = first_json(text)
         plan = self.validate_plan(raw, blockers, runs_latest) if raw else None
         if not plan or (not plan["top"] and blockers):
+            if text:   # say why a real answer was not used: twice on 1 Jan 2027 the local model's was dropped without a word
+                got = [t.get("id") if isinstance(t, dict) else t for t in (raw or {}).get("top") or []]
+                print(f"plan from {model} not used: " + (f"none of its ids is on the list: {str(got)[:200]}" if raw else
+                      f"no JSON in {len(text)} characters, ends {text[-80:]!r}"), file=sys.stderr)
             plan, model = self.rule_plan(blockers, runs_latest), "rules"
         plan["model"], plan["at"] = model or "rules", iso(now_utc())
         if plan["model"] != "rules":

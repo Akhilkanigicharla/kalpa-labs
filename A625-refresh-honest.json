@@ -1,0 +1,11 @@
+{
+ "id": "A625-refresh-honest",
+ "title": "Weekly skill updater must not give a false all-clear",
+ "next": [
+  "In 00-hq/tools/skills_refresh.py also check the 00-hq/vendor packs (not only the 14 .claude/skills pins), and when a source is unknown or a check fails, say so instead of printing all current; never reopen the humanizer item. Add a test."
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-31T09:07:06+00:00",
+ "at": "2026-12-31T09:07:06+00:00"
+}

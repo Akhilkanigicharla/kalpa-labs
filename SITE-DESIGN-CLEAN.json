@@ -1,0 +1,12 @@
+{
+ "id": "SITE-DESIGN-CLEAN",
+ "title": "HQ site: design check red on main (badge above headline, spacing, em dashes)",
+ "next": [
+  "Kalpa quality 'design' job fails on main since 28 Dec: 'every Kalpa site must be clean' lists the HQ site for: badge above the headline, inconsistent spacing, em dashes everywhere. Fix on the HQ site pages (keep the content Sir approved; improve, don't replace), then re-run the design job."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-31T09:22:07+00:00",
+ "world": "hq",
+ "at": "2026-12-31T09:22:07+00:00"
+}

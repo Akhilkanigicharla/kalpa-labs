@@ -69,9 +69,11 @@ class Wired(unittest.TestCase):
         import carry_on as C
         with mock.patch.object(C, "api", lambda p, *a, **k: []), mock.patch.object(C.open_work, "items", lambda r: []), \
                 mock.patch.object(C.open_work, "fetch", lambda r: ""), mock.patch.object(C.agy_jobs, "run_route", lambda *a: []), \
-                mock.patch.object(C.review_asks, "run", side_effect=OSError("down")) as run, mock.patch.object(C.A, "control", lambda: {"paused": False}):
+                mock.patch.object(C.review_asks, "run", side_effect=OSError("down")) as run, \
+                mock.patch.object(C.research_desk, "run", side_effect=SystemExit("down")) as desk, mock.patch.object(C.A, "control", lambda: {"paused": False}):
             self.assertEqual(C.main([]), 0)
         run.assert_called_once()
+        desk.assert_called_once()
 
 
 if __name__ == "__main__":

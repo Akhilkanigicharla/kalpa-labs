@@ -45,3 +45,13 @@ The builder's own entry then names the reader in `checked_by`. A read that found
 The brain's heartbeat runs twice an hour without any model. `review_asks.py` looks at the open changes, riskiest first, and leaves the asks in the
 inbox: four at a time, one per commit. Antigravity's own daily runs take them from there. `agy_jobs.py` hands out building jobs the same way
 once Antigravity is signed in on the server. The answers wait in the inbox and the Doc until Claude is back; nothing merges meanwhile.
+
+## R&D, one product a day
+`research_desk.py` (same heartbeat, no model) asks Antigravity for one product a day from `research-desk.json`, the products closest to a sale first: five
+rivals, the most used open projects, papers and the month's news, answered as at most three proposals in a fixed form.
+
+A proposal needs who pays, days of work, a small test whose pass mark is set before it, and three sources on three sites that open. Code refuses the
+rest, with the reason. What passes is checked again by our own market validator and R&D reviewer on free models: a different maker's model, so nobody
+confirms their own find. A proposal is never put on the builder's list by itself. Akhil sees the checked ones, ranked by money, and picks.
+
+The money scout keeps looking for new ideas. This lane improves what we already sell.

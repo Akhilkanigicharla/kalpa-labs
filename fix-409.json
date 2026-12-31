@@ -1,14 +1,14 @@
 {
  "id": "fix-409",
- "title": "Free builder and n8n morning note work again (PR 409)",
+ "title": "Free builder: see its first run after PR 409",
  "next": [
-  "PR 410 first (main's own page checks are red), then on Akhil's yes merge 409 when green and see the next builder run on main take a T- task",
+  "409 is merged: check that autoship.yml run 52983893608 on main took a T- task (queue.json) and merged or rejected it",
   "Stop handing out the same team job twice: feeder.py adds W-<id> and the brain's task_intake.py adds OW-<id>",
-  "n8n: let the Telegram send step try again after a dropped connection (29 Dec's 9 PM note was lost that way)"
+  "n8n: let the Telegram send step try again after a dropped connection (29 Dec's 9 PM note was lost that way)",
+  "1 Jan 7:30 AM IST: the first councils run on Oracle's own clock must be a success"
  ],
- "waits": "akhil",
+ "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T10:06:29+00:00",
- "pr": 409,
+ "touched": "2026-12-31T14:42:39+00:00",
  "at": "2026-12-31T10:06:29+00:00"
 }

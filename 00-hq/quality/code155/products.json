@@ -531,8 +531,7 @@
   {
    "id": "kids",
    "name": "Bhasha Kids",
-   "branch": "apps/kids-pack-2212",
-   "pr": 156,
+   "branch": "main",
    "src": [
     "02-jobcard/apps/bhasha-kids"
    ],

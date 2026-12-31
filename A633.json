@@ -1,11 +1,11 @@
 {
  "id": "A633",
- "title": "Sale line names hand work owed, restore box, pay pages watched (draft)",
+ "title": "Sale alert names what is owed, way back after paying, page watch (draft 420)",
  "next": [
-  "Draft waits for Akhil. After his yes: merge, then the site deploy needs his go. At laptop time he adds the Razorpay webhook for /apps/api/webhook (steps in the pull request). Check: node --test 00-hq/site/tests/app-owed.test.mjs 00-hq/site/tests/restore-box.test.mjs"
+  "Draft 420 is green at 803d122 and waits for Akhil's yes to merge; no site deploy without his own yes. Before that merge: a second read by Antigravity of restore-box.js, map-story/ms.js, agent-team/at-download.js and the success() line of pay-core.mjs at 803d122 (a browser that will not save now opens the purchase on the page; the checkout says so). Small and open: one wrong payment ID on the Map Story download page uses up to 4 of the 10 restore asks a minute."
  ],
- "waits": "claude",
+ "waits": "akhil",
  "status": "open",
- "touched": "2026-12-31T10:32:34+00:00",
+ "touched": "2026-12-31T23:37:49+00:00",
  "at": "2026-12-31T10:32:34+00:00"
 }

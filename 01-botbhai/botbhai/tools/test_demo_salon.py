@@ -19,6 +19,7 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 def shot(pg, name, full_page=False):
     """Saves the picture; with PICTURES_IN_LOG=1 also prints a small JPEG copy into the log, in base64 lines of 3,000
     characters, so a session that cannot download the run's files can still look at the page (Akhil: show what was built)."""
+    pg.wait_for_timeout(700)  # let the tap ripple of the last tap fade, so it is not caught half-way in the picture
     pg.screenshot(path=str(shots / f"{name}.png"), full_page=full_page)
     if os.environ.get("PICTURES_IN_LOG") != "1": return
     data = base64.b64encode(pg.screenshot(type="jpeg", quality=55, full_page=full_page)).decode()

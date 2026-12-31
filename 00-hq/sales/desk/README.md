@@ -41,4 +41,17 @@ saves only a hashed id, the action and the time).
 
 Tests: `python3 00-hq/sales/desk/test_desk.py` (offline, no model, no network).
 
+## BotBhai demo card (A632, 31 Dec 2026)
+Akhil, 28 Dec 2026, on the "sell it in one call" reel: *"So this for botbhai"*. `demo_prep.py` turns one Kalpa Leads row
+(a shop's public listing) into the card for a BotBhai demo, in the order that sells: the owner's own missed-booking
+sum, the demo, three plain answers, prices beside their own number, the free 14-day pilot.
+
+- Code only: no model, no network, nothing sent, nothing saved. `python3 00-hq/sales/desk/demo_prep.py lead.json`
+- What the listing does not say (prices, hours, staff) is listed under "ask the owner". It is never guessed.
+- The demo itself runs as BotBhai's sample shop; the card says so. A listing fills only the name and address.
+- Prices come from `01-botbhai/docs/sales/prices.json`. The card also lists what must not be promised yet.
+- Not part of the daily run: the desk pitches BotBhai only after it passes the production-grade check.
+
+Tests: `python3 00-hq/sales/desk/test_demo_prep.py`.
+
 Reviewed 24 Dec 2026 by the review loop (`00-hq/crew`, A621): the problems found and what was done are in the pull request.

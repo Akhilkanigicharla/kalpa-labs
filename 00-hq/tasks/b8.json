@@ -1564,10 +1564,21 @@
   "owner": "Kalpa",
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T02:47:31+00:00",
-  "updated": "2026-12-31T15:18:21Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T22:23:13Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-cs-voc.md"
  },
  {
   "id": "OW-first-design-illustrator",
@@ -1577,7 +1588,23 @@
   "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
   "details": "From the open-work list (the brain handed it out). Steps: Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands.; read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md; proof: six ideas a designer can draw without asking; checked by: design-critic; target: marketing; product: Chart Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-30T02:47:36+00:00"
+  "created": "2026-12-30T02:47:36+00:00",
+  "updated": "2026-12-31T22:24:16Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 1
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Every fact is UNVERIFIED (no repo files provided).\n- No repo files provided to verify prices, customers, results, or dates.",
+  "draft_prev": "No repo files were provided for this task.\n\nList 1\n1. Number: 10x **UNVERIFIED**. Shape: Rising comparison columns **UNVERIFIED**. Words: Grow your data story fast.\n2. Number: 5 mins **UNVERIFIED**. Shape: Bar chart race **UNVERIFIED**. Words: Charts that move and engage.\n3. Number: 100% **UNVERIFIED**. Shape: Line chart **UNVERIFIED**. Words: Clear trends in one view.\n\nList 2\n4. Number: 1 click **UNVERIFIED**. Shape: Paper card chart **UNVERIFIED**. Words: Professional charts made easy.\n5. Number: 1,000 **UNVERIFIED**. Shape: Pie chart **UNVERIFIED**. Words: See the whole picture now.\n6. Number: 24 hours **UNVERIFIED**. Shape: Area chart **UNVERIFIED**. Words: Track every single change.\n\nThis draft can be rendered in Telugu, Hindi, Tenglish, or Hinglish.",
+  "best_rank": 4,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-eng-backend",

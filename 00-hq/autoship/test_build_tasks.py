@@ -156,6 +156,14 @@ class Builder(unittest.TestCase):
         finally:
             A.QUEUE = old
 
+    def test_a_job_that_is_with_antigravity_is_skipped_until_it_comes_back(self):
+        B.add_specs(self.q, POL, "2026-12-24T01:00:00Z", [spec(), {**spec(), "id": "T-2"}], self.root)
+        self.assertTrue(P.hold([{"id": "1", "waits": "antigravity"}, {"id": "2", "waits": "builder"}], self.q))
+        self.assertEqual(A.pick_next(self.q, "2026-12-24", POL)["id"], "T-2")
+        self.assertFalse(P.hold([{"id": "1", "waits": "antigravity"}], self.q))
+        self.assertTrue(P.hold([{"id": "1", "waits": "builder"}], self.q))
+        self.assertEqual(A.pick_next(self.q, "2026-12-24", POL)["id"], "T-1")
+
     def test_a_task_no_free_model_can_take_does_not_block_the_others(self):  # 27 to 31 Dec 2026: one did, for four days
         B.add_specs(self.q, POL, "2026-12-24T01:00:00Z", [spec(), {**spec(), "id": "T-2"}], self.root)
         old, A.QUEUE = A.QUEUE, os.path.join(self.root, "q.json")

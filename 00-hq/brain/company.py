@@ -84,7 +84,7 @@ class Company:
                     merged = bool(self.gh.pull(job["pr"]).get("merged_at"))
                 except Exception:
                     merged = False
-                if merged and waits == "builder":
+                if merged and waits in ("builder", "antigravity"):
                     proof = f"PR {job['pr']} merged"
                 elif merged:
                     claude.append(f"{title} (PR {job['pr']} merged; its next step still says: {(job.get('next') or ['?'])[0][:80]})")

@@ -6286,7 +6286,7 @@
   {
    "id": "AR056",
    "agent": "Natya",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Always format your output using explicit numbered steps (1., 2., 3.) for every task execution."
@@ -6386,7 +6386,12 @@
      false
     ]
    },
-   "started": "2026-12-28T20:02:31Z"
+   "started": "2026-12-28T20:02:31Z",
+   "decided": "2026-12-31T02:24:06Z",
+   "result": {
+    "rate": 0.6,
+    "n": 5
+   }
   },
   {
    "id": "AR057",
@@ -8255,6 +8260,15 @@
    "id": "AR054",
    "agent": "Doot",
    "rate": 0.8,
+   "n": 5,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-31T02:24:06Z",
+   "event": "reverted",
+   "id": "AR056",
+   "agent": "Natya",
+   "rate": 0.6,
    "n": 5,
    "baseline": 0.6
   }

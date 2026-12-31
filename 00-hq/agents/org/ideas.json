@@ -7601,6 +7601,38 @@
    "rice": 0.0,
    "id": "IDEA0474",
    "at": "2026-12-31T02:00:59Z"
+  },
+  {
+   "title": "Community Engagement API (Discord/Slack Bot)",
+   "kind": "api",
+   "why": "Community manager performance is low (2.5 stars, only 4/28 tasks good). An API that automates moderation, FAQs, and engagement can raise reliability and reduce lost sales from poor support.",
+   "by": "mkt-gate",
+   "reach": 28.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0475",
+   "at": "2026-12-31T02:26:08Z"
+  },
+  {
+   "title": "Premium Campaign Automation Kit",
+   "kind": "kit",
+   "why": "Campaign strategist shows strong results (31/34 good, 4.0 stars) and X manager is perfect (9/9 good, 4.0 stars). Packaging their workflows into a sellable kit can monetize high‑performing expertise and boost professional image.",
+   "by": "mkt-gate",
+   "reach": 34.0,
+   "impact": 3.0,
+   "confidence": 0.9,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0476",
+   "at": "2026-12-31T02:26:08Z"
   }
  ]
 }

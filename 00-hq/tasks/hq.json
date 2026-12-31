@@ -3658,10 +3658,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
-  "details": "From the open-work list (the brain handed it out). Steps: Written from our refund page and facts, with one good and one bad example each.; read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html; proof: five rules, ten examples; checked by: exec-gatekeeper; target: quality; product: All products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Written from our refund page and facts, with one good and one bad example each.; read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html; proof: five rules, ten examples; checked by: exec-gatekeeper; target: quality; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: whatsapp api claim: \"whatsapp business api\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
+  "status": "todo",
   "created": "2026-12-30T02:47:34+00:00",
-  "updated": "2026-12-31T02:23:28Z",
+  "updated": "2026-12-31T02:24:05Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",
@@ -3672,7 +3672,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-cs-gate.md"
+  "output": "00-hq/knowledge/OW-first-cs-gate.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-eng-database",

@@ -90,7 +90,8 @@ def main(argv=None, post=None) -> int:
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     calls = {c["id"]: c for c in json.loads((HERE / "calls.json").read_text(encoding="utf-8"))["calls"]}
-    records = {r["id"]: r for r in json.loads(pathlib.Path(a.results).read_text(encoding="utf-8"))["records"]}
+    results = pathlib.Path(a.results)
+    records = {r["id"]: r for r in json.loads(results.read_text(encoding="utf-8"))["records"]} if results.exists() else {}
     notes = []
     for call_id in a.calls:
         if call_id not in records or call_id not in calls:

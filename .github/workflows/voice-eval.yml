@@ -33,18 +33,50 @@ jobs:
         working-directory: 01-botbhai/botbhai
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python3 voice/evals/run_calls.py --out "$RUNNER_TEMP/voice-calls"
+          VOICE_EVAL_GAP: "4"
+        run: python3 voice/evals/run_calls.py --out "$RUNNER_TEMP/voice-calls" --minutes 22
       - name: Make three calls listenable
         if: always()
         working-directory: 01-botbhai/botbhai
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 voice/evals/listen.py --results "$RUNNER_TEMP/voice-calls/results.json" --out "$RUNNER_TEMP/voice-calls"
+      # The web practice call (voice/webcall.py), phoned by a robot caller. Runs only on this machine: nothing is
+      # reachable from outside, the key lives for this job only, and the caller is a computer voice reading test text.
+      - name: Install the voice packages (pinned in requirements.txt)
+        if: always()
+        working-directory: 01-botbhai/botbhai/voice
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Web call tests (no network)
+        if: always()
+        working-directory: 01-botbhai/botbhai/voice
+        run: |
+          python3 test_webcall.py 2>&1 | tail -2
+          python3 test_callhooks.py 2>&1 | tail -2
+          python3 test_turns.py 2>&1 | tail -2
+      - name: Robot caller phones the web call
+        if: always()
+        working-directory: 01-botbhai/botbhai/voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LOGURU_LEVEL: INFO
+        run: |
+          key="$(openssl rand -hex 24)"; echo "::add-mask::$key"
+          export WEBCALL_KEY="$key" WEBCALL_MAX_SECONDS=300
+          mkdir -p "$RUNNER_TEMP/voice-calls" "$RUNNER_TEMP/server-logs"   # server logs stay out of the saved files
+          WEBCALL_ENGINE=live python3 -m uvicorn webcall:app --port 8080 --log-level warning > "$RUNNER_TEMP/server-logs/live.log" 2>&1 &
+          WEBCALL_ENGINE=trio python3 -m uvicorn webcall:app --port 8081 --log-level warning > "$RUNNER_TEMP/server-logs/trio.log" 2>&1 &
+          sleep 15
+          timeout 600 python3 evals/selfcall.py --url ws://127.0.0.1:8080 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label live 02-te-book 11-en-slot-taken || true
+          timeout 400 python3 evals/selfcall.py --url ws://127.0.0.1:8081 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label trio 05-hinglish-book || true
+          for f in live trio; do echo "--- $f server: warnings and errors"; grep -E "WARNING|ERROR|Error|Exception|refused|denied|quota|not found" "$RUNNER_TEMP/server-logs/$f.log" | cut -c1-400 | tail -25 || true; done
       - name: Report
         if: always()
         run: |
           cat "$RUNNER_TEMP/voice-calls/report.md" >> "$GITHUB_STEP_SUMMARY" || true
           cat "$RUNNER_TEMP/voice-calls/listen.txt" >> "$GITHUB_STEP_SUMMARY" || true
+          cat "$RUNNER_TEMP/voice-calls/webcall.txt" >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

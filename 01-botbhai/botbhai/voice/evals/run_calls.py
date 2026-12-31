@@ -58,6 +58,7 @@ class Caller:
     def __init__(self, chat=groq_chat, key: str = "", gap: float = 0.0, sleep=time.sleep):
         self.chat, self.key, self.gap, self.sleep = chat, key, gap, sleep
         self.models, self.used, self.requests = models(), {}, 0
+        self.limits, self.waited = [], 0.0  # every "slow down" the service sent, and the seconds we waited for them
 
     def ask(self, messages: list, tools: list) -> tuple[dict, float]:
         """(assistant message, seconds the model took). The polite gap between requests is not counted."""
@@ -76,7 +77,14 @@ class Caller:
                     if not last.startswith("429"):
                         break  # a real error: try the next model
                     wait = last.split("retry-after=")[1].split(" ")[0] if "retry-after=" in last else ""
-                    self.sleep(min(45.0, float(wait)) if wait.replace(".", "", 1).isdigit() else 20.0)
+                    secs = float(wait) if wait.replace(".", "", 1).isdigit() else 20.0
+                    self.limits.append({"model": model, "wait_s": secs, "said": last[:160]})
+                    if secs > 90 and len(self.models) > 1:  # out for the day or the hour: stop asking it in this run
+                        self.models.remove(model)
+                        print(f"note: {model} is over its free limit (asked to wait {secs:.0f} s); the rest of the run uses {self.models}", flush=True)
+                        break
+                    self.waited += min(45.0, secs)
+                    self.sleep(min(45.0, secs))
                 except Exception as e:  # timeout, broken JSON, network
                     last = f"{type(e).__name__}: {e}"[:200]
                     break
@@ -147,6 +155,8 @@ def report(calls: list, records: list, caller: Caller, when: str) -> str:
            "So the time below is the model's thinking time only. A real call adds speech-to-text, the voice and the phone line.", "",
            f"Model thinking time per reply: median {'' if med is None else f'{med / 1000:.1f} s'}, "
            f"slowest {'' if worst is None else f'{worst / 1000:.1f} s'}, over {len(all_ms)} replies.", "",
+           f"Free limit: the model service said slow down {len(caller.limits)} times and the run waited {caller.waited / 60:.1f} minutes for it"
+           + (f" (last message: {caller.limits[-1]['said']})." if caller.limits else "."), "",
            "| Call | Language | What the caller wanted | Result | Median time | Mistakes |", "|---|---|---|---|---|---|", *rows, "",
            "## Every call, word for word", ""]
     for call, rec in zip(calls, records):
@@ -165,6 +175,7 @@ def main(argv=None, caller: Caller | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run and mark the voice agent's test calls.")
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", nargs="*", default=[])
+    ap.add_argument("--minutes", type=float, default=0, help="stop starting new calls after this many minutes (0 = no limit)")
     a = ap.parse_args(argv)
     data = json.loads((HERE / "calls.json").read_text(encoding="utf-8"))
     calls = [c for c in data["calls"] if not a.only or c["id"] in a.only]
@@ -172,18 +183,28 @@ def main(argv=None, caller: Caller | None = None) -> int:
     caller = caller or Caller(key=os.getenv("GROQ_API_KEY", ""), gap=float(os.getenv("VOICE_EVAL_GAP", "6.5")))
     if not caller.key and caller.chat is groq_chat:
         sys.exit("error: GROQ_API_KEY is not set")
-    records = []
-    for call in calls:
-        rec = run_call(call, caller, now)
-        rec["mistakes"] = S.score(call, rec)
-        records.append(rec)
-        print(f"{'PASS' if not rec['mistakes'] else 'FAIL'} {call['id']}: {'; '.join(rec['mistakes']) or 'ok'}", flush=True)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    when = datetime.now(P.IST).strftime("%d %b %Y, %I:%M %p IST")
-    (out / "results.json").write_text(json.dumps({"when": when, "models": caller.used, "requests": caller.requests, "records": records}, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out / "report.md").write_text(report(calls, records, caller, when), encoding="utf-8")
-    print(f"{sum(not r['mistakes'] for r in records)} of {len(records)} passed; {caller.requests} model requests; report in {out}/report.md")
+    records, started, budget = [], time.monotonic(), a.minutes * 60
+    for call in calls:
+        if budget and time.monotonic() - started > budget:
+            rec = {"id": call["id"], "opening": "", "replies": [], "tools": [], "ms": [], "mistakes": [f"not run: the run's {a.minutes:.0f} minute limit was reached"]}
+        else:
+            rec = run_call(call, caller, now)
+            rec["mistakes"] = S.score(call, rec)
+        records.append(rec)
+        print(f"{'PASS' if not rec['mistakes'] else 'FAIL'} {call['id']}: {'; '.join(rec['mistakes']) or 'ok'}", flush=True)
+        for i, said in enumerate(call["turns"][:len(rec["replies"])]):  # word for word in the log too (invented test text only)
+            print(f"    caller: {said}\n    agent : {rec['replies'][i]}", flush=True)
+        for t in rec["tools"]:
+            print(f"    did   : {t['name']} {json.dumps(t['args'], ensure_ascii=False)}", flush=True)
+        # saved after every call, so a run that is stopped early still leaves what it found
+        when = datetime.now(P.IST).strftime("%d %b %Y, %I:%M %p IST")
+        (out / "results.json").write_text(json.dumps({"when": when, "models": caller.used, "requests": caller.requests, "limits": caller.limits,
+                                                      "waited_s": round(caller.waited), "records": records}, ensure_ascii=False, indent=1), encoding="utf-8")
+        (out / "report.md").write_text(report(calls[:len(records)], records, caller, when), encoding="utf-8")
+    print(f"{sum(not r['mistakes'] for r in records)} of {len(records)} passed; {caller.requests} model requests; "
+          f"slowed down {len(caller.limits)} times, waited {caller.waited:.0f} s; report in {out}/report.md")
     return 0  # a failed test call is a finding to show, not a broken run
 
 

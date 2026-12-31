@@ -10374,7 +10374,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-hq-site-2026w53",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "seo",
@@ -10392,21 +10392,18 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-31T05:53:37Z",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "openai/gpt-oss-20b",
+  "updated": "2026-12-31T06:24:25Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
   "role": "mkt-seo",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 4,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:  \n- Remove all unverified claims (e.g., “single‑task efficiency”, “plain English works everywhere”, “no India‑only framing”, “helps you organise study”, “one job well ensures less learning”, “better than OneTab”).  \n- Replace them with verified facts from the product card (list the tools and their URLs).  \n- Add a line stating the target query (e.g., “Target query: Kalpa Labs small AI tools”).  \n- Ensure no hype, urgency, or unproven benefit statements remain.  \n- Keep the title, meta description, and H1 unchanged; delete any remaining unverified statements.",
-  "draft_prev": "Title (under 60 characters): Kalpa Labs: Small AI Tools & Free Study Trackers\nMeta description (under 155 characters): Explore Kalpa Labs for small AI tools and apps that do one job well, including Tab Lifeboat and free exam study trackers for buyers anywhere in the world.\nH1: Small AI Tools and Apps That Do One Job Well\n\nKalpa Labs builds small AI tools and apps that do one job well. You can explore the full set of tools on the Kalpa Labs website at https://kalpalabs.dpdns.org/.\n\nEverything on the site is built for buyers anywhere in the world. The tools use plain English that works in any country, with no India-only framing.\n\n### What You Will Find on Kalpa Labs\n\nThe website brings together focused tools for different everyday tasks:\n\n* **Tab Lifeboat:** A tool for browser tab management, available at https://kalpalabs.dpdns.org/tab-lifeboat/.\n* **Free exam study trackers:** Accessible trackers to help you organize your exam preparation.\n* **Map Story and Chart Story:** Focused tools for turning data and locations into clear visuals.\n* **Agent Team Template, Ledger Peaks, and BotBhai:** Specialized apps and templates for specific workflows.\n\nEach tool is designed to handle a single task without unnecessary extras. Whether you need to manage browser tabs or track your study progress, you can go straight to the tool that fits your job.\n\n### How to Get Started\n\nVisit https://kalpalabs.dpdns.org/ to see the available tools. You can open Tab Lifeboat directly or use the free exam study trackers right away.\n\nFAQ:\n1. **Who can use Kalpa Labs tools?**\nKalpa Labs is built for buyers anywhere in the world. The website and tools use plain English that works in any country.\n\n2. **Are the exam study trackers free?**\nYes, the exam study trackers on Kalpa Labs are free to use. You can access them directly through the website.\n\n3. **Is Tab Lifeboat better than OneTab?**\nThere is no data comparing Tab Lifeboat to OneTab. You can check Tab Lifeboat at https://kalpalabs.dpdns.org/tab-lifeboat/ to see if it fits your needs.\n\nInternal link: https://kalpalabs.dpdns.org/",
-  "best_rank": 19,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/M-hq-site-2026w53-seo.md"
  },
  {
   "id": "M-hq-site-2026w53-outreach",
@@ -10417,7 +10414,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-hq-site-2026w53",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "outreach",
@@ -10431,7 +10428,18 @@
    "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/knowledge/M-hq-site-2026w53-proof.md"
-  ]
+  ],
+  "updated": "2026-12-31T06:26:38Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sales-sdr",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-outreach.md"
  },
  {
   "id": "M-b3-tracker-2026w52-pack-r3",

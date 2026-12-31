@@ -68,7 +68,7 @@
   "key": "export async function pruneAuto(",
   "count": 1,
   "what": "Thins automatic copies",
-  "rule": "Autos only; never starred, kept, just made, made during Pro (proEnded), future-dated, or thinned by a wrong clock (both clocks must agree)",
+  "rule": "Autos only; never starred, kept, just made, made during Pro (proEnded), future-dated, or thinned by a wrong clock (both clocks must agree); copies restored from a file (kept) are left out",
   "test": "v281.test.ts"
  },
  {
@@ -86,16 +86,16 @@
   "key": "export async function dropAutos(",
   "count": 1,
   "what": "Deletes automatic copies",
-  "rule": "Re-checks each row: only kind auto and not starred",
+  "rule": "Re-checks each row: only kind auto, not starred, not restored from a file (kept)",
   "test": "v28-points.test.ts"
  },
  {
   "id": "S11",
   "file": "lib/store.ts",
-  "key": "if (s && s.kind === \"auto\" && !s.starred)",
+  "key": "if (s && s.kind === \"auto\" && !s.starred && !s.kept)",
   "count": 1,
   "what": "Delete guard",
-  "rule": "Part of S10",
+  "rule": "Part of S10: never a starred copy or one restored from a file (kept)",
   "test": "v28-points.test.ts"
  },
  {
@@ -671,7 +671,7 @@
   "key": "sessions: await restoreAll(keepRestored(p.sessions)), tabs: p.tabs",
   "count": 1,
   "what": "Restore a backup file",
-  "rule": "S12 rules; restored automatic copies are starred so thinning can't remove them",
+  "rule": "S12 rules; restored automatic copies are marked kept, so no automatic limit removes them (not starred, so they keep their place in lists)",
   "test": "v281-third.test.ts"
  }
 ]

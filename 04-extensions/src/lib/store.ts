@@ -77,7 +77,7 @@ export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: st
   // v2.8.1: copies dated in the future (clock was ahead) are left alone and don't count; thinning by age uses ageNow
   const every = (await listSessions()).filter((s) => s.createdAt <= now + FUTURE_SLACK);
   // v2.7 review: "Closed window" copies have their own limit (lib/closed.ts) and never push out a 5-minute snapshot
-  const autos = every.filter((s) => s.kind === "auto" && !s.closed && !s.point && !keep.includes(s.id));   // v2.8: restore points have their own limit (lib/points.ts)
+  const autos = every.filter((s) => s.kind === "auto" && !s.closed && !s.point && !s.kept && !keep.includes(s.id));   // v2.8: restore points have their own limit (lib/points.ts)
   // Free: the newest 3. Pro/trial: thinned history (above). v0.5: snapshots taken during the Pro trial
   // (createdAt <= graceUntil) keep the thinned Pro history even after it ends, so the trial ending deletes nothing new.
   const thin = plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil);
@@ -91,7 +91,7 @@ export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: st
 export async function dropAutos(ids: string[]) {
   const tx = (await db()).transaction("sessions", "readwrite"); const ss = tx.objectStore("sessions"); let n = 0;
   await all(tx, async () => {
-    for (const id of ids) { const s = (await ss.get(id)) as Session | undefined; if (s && s.kind === "auto" && !s.starred) { await ss.delete(id); n++; } }
+    for (const id of ids) { const s = (await ss.get(id)) as Session | undefined; if (s && s.kind === "auto" && !s.starred && !s.kept) { await ss.delete(id); n++; } }
   });
   return n;
 }

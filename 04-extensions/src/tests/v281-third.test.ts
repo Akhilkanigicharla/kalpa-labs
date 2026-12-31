@@ -54,7 +54,8 @@ describe("fault 7: copies restored from a file", () => {
     await restoreAll(keepRestored(autos));
     await pruneAuto("free", NOW, [], 0, NOW);
     expect((await listSessions()).filter((s) => s.id.startsWith("oa")).length).toBe(5);
-    expect(keepRestored([ses("m", NOW)])[0]?.starred).toBeUndefined();   // your own sessions are not changed
+    expect(keepRestored([ses("m", NOW)])[0]?.kept).toBeUndefined();   // your own sessions are not changed
+    expect(keepRestored(autos).every((s) => s.kept && !s.starred)).toBe(true);   // fourth check: kept, not starred
   });
 });
 

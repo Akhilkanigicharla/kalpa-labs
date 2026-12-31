@@ -10,6 +10,9 @@ export interface Session {
   updatedAt?: number;
   /** v0.4: starred sessions sit at the top of every list and are never pruned (a starred snapshot becomes "manual"). */
   starred?: boolean;
+  /** v2.8.1 (fourth check): an automatic copy restored from a file. No automatic limit deletes it, like a starred one,
+   *  but it isn't shown as starred or moved to the top. */
+  kept?: boolean;
   /** v2.3: the person's own note (≤500 characters) and tags (≤8); see lib/notes.ts. */
   note?: string;
   tags?: string[];

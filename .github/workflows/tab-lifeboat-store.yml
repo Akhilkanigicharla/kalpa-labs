@@ -63,6 +63,9 @@ jobs:
       - run: node tests/worker/third-check.mjs
       # fourth check: a window's tabs closed one by one in a real Chromium, then the window
       - run: PKG=.output/chrome-mv3 node tests/e2e/closetabs.e2e.mjs
+      # a crash start left half-done is finished on the next wake (worker harness, then real Chromium with every core busy)
+      - run: node tests/worker/start-kill.mjs
+      - run: PKG=.output/chrome-mv3 node tests/e2e/crashstart.e2e.mjs
       - name: Every screen in all 6 languages
         run: |
           bad=""

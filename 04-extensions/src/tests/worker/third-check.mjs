@@ -1,6 +1,7 @@
 // Tab Lifeboat 2.8.1 third check (31 Dec 2026): one check per fault, run against the BUILT worker.
 // `npm run build && node tests/worker/third-check.mjs` (BG=<background.js> to test another build). Exits 1 on a failure.
 // Each check failed on the build before the third-round fixes (5135c40a); see store/THIRD-CHECK-2.8.1.md.
+import { spawnSync } from "node:child_process";
 import { D, H, World } from "./h.mjs";
 import { OUT, T } from "./scenarios.mjs";
 import { OUT as OUT4, T as T4 } from "./scenarios4.mjs";
@@ -44,7 +45,10 @@ for (const [name, s] of [["at browser start", true], ["from the alarm", false]])
 const n7 = seen("N7")[0] ?? ""; const m7 = n7.match(/oa(\d+) op(\d+) oc(\d+) -> 5 min later oa(\d+) op(\d+) oc(\d+)/);
 check("fault 7: a restored file's copies stay after the next thinning", !!m7 && m7[1] !== "0" && m7.slice(1, 4).join() === m7.slice(4, 7).join(), n7);
 check("fault 8: Undelete keeps edits made to a restored copy", /after undelete edited\/my note$/.test(seen("N10")[0] ?? ""), seen("N10")[0]);
-check("likely 1: crash start with the snapshot first, the banner and start point have the tabs", /alarm first: banner offers 30 tabs; start point: 30/.test(seen("N9")[2] ?? ""), seen("N9")[2]);
+// likely 1: the stored start point is waited for by real time (n9-poll.mjs), so a busy machine can't make it look missing
+check("likely 1: crash start with the snapshot first, the banner offers the tabs", /alarm first: banner offers 30 tabs/.test(seen("N9")[2] ?? ""), seen("N9")[2]);
+const poll = spawnSync(process.execPath, [new URL("./n9-poll.mjs", import.meta.url).pathname], { encoding: "utf8", env: process.env }).stdout.trim();
+check("likely 1: crash start with the snapshot first, the start point has the 30 tabs and is there 15 min later", /start point 30 tabs after \d+ ms; 15 min later still there: true/.test(poll), poll);
 check("likely 2: clock put right, no stuck alarm and no false warning", /stale=null badge="" lastAutoRun in future=false/.test(seen("N14")[0] ?? ""), seen("N14")[0]);
 check("held N21 worker killed mid-run loses nothing", /copies lost 0/.test(seen("N21")[0] ?? ""), seen("N21")[0]);
 // Fourth check (31 Dec 2026): tabs closed one by one, a refund seen every day after, starred restored copies.

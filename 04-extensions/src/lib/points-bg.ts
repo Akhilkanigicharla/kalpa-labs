@@ -10,7 +10,7 @@ import { markDone, pickSomeday } from "./someday";
 import { dropAutos, getSession, listSessions, putSession } from "./store";
 import { bannerSession } from "./tools";
 
-export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro">; proEnded?: () => Promise<number>; boot?: () => Promise<number> }   // boot: when this browser run started   // proEnded: lib/points.ts proEndedAt (points made before it stay)
+export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro">; proEnded?: () => Promise<number>; boot?: () => Promise<number>; banner?: (at: number) => Promise<void> }   // boot: when this browser run started   // proEnded: lib/points.ts proEndedAt (points made before it stay)
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 let lock: Promise<unknown> = Promise.resolve();
 const serial = <T>(f: () => Promise<T>): Promise<T> => { const r = lock.then(f, f); lock = r.catch(() => {}); return r; };
@@ -53,6 +53,19 @@ export function startPoint(d: PointDeps, bootAt = Date.now()): Promise<Session |
     if (!before) return null;
     return keepPoint(d, { ...before, name: `${pointLabel("start")} · ${stamp(new Date(before.createdAt))}`, createdAt: Date.now() }, "start");
   });
+}
+
+/** v2.8.1 (fourth check): what a browser start owes (the restart banner, then the start point) is noted as due in
+ *  storage.session, which lasts while the browser runs, and cleared only once both are done. A worker stopped half-way
+ *  (a busy computer right after a crash) finishes it on its next wake. Called with `boot` from onStartup, and without it
+ *  at every worker start to pick up what is still due. */
+export async function startDue(d: PointDeps, boot?: number): Promise<void> {
+  const ss = d.br.storage.session;
+  const due = boot ?? (await ss.get("startDue").catch(() => ({}) as Record<string, unknown>)).startDue;
+  if (typeof due !== "number" || !Number.isFinite(due)) return;
+  if (boot !== undefined) await ss.set({ startDue: boot });
+  await d.banner?.(due); await startPoint(d, due);
+  await ss.remove("startDue");
 }
 
 export async function armDaily(d: PointDeps, now = Date.now()) {
@@ -117,7 +130,8 @@ async function somedayMsg(d: PointDeps, msg: Msg): Promise<Record<string, unknow
 /** Called once from the background's top level (listeners must be added before the worker's first event finishes). */
 export function installPoints(d: PointDeps) {
   const br = d.br;
-  br.runtime.onStartup.addListener(() => { void (d.boot?.() ?? Promise.resolve(Date.now())).then((b) => startPoint(d, b)).catch(() => { /* retried */ }); void armDaily(d).catch(() => { /* retried */ }); });   // v2.8.1: the tabs from before this run, even if a snapshot ran first
+  br.runtime.onStartup.addListener(() => { void (d.boot?.() ?? Promise.resolve(Date.now())).then((b) => startDue(d, b)).catch(() => { /* retried */ }); void armDaily(d).catch(() => { /* retried */ }); });
+  void startDue(d).catch(() => { /* still due: tried again on the next wake */ });   // v2.8.1: a start left half-done   // v2.8.1: the tabs from before this run, even if a snapshot ran first
   br.runtime.onInstalled.addListener(() => { void armDaily(d).catch(() => {}); });
   br.alarms.onAlarm.addListener((a) => { if (a.name === "point-daily") void takePoint(d, "daily").catch(() => {}).finally(() => void armDaily(d, Date.now() + 60_000).catch(() => {})); });
   br.tabs.onCreated.addListener(() => { clearTimeout(countT); countT = setTimeout(() => void checkLimit(d).catch(() => {}), 2000); });

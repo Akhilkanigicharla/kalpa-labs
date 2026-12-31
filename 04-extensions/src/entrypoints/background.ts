@@ -58,7 +58,7 @@ const appDeps = { get store() { return browser.storage.local as never; }, thanks
 const spareNow = () => syncSpare({ get store() { return browser.storage.local as never; }, list: listSessions, trash: () => listTrash(), restoreAll }).catch(() => 0);   // before a forever-delete too
 let spareT: ReturnType<typeof setTimeout> | undefined; const spareSoon = () => { spareT ??= setTimeout(() => { spareT = undefined; void spareNow(); }, 3000); };   // at most one run per 3 s
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
-const pointDeps = { br: browser, plan, proEnded: () => proUntil(), boot: () => bootAt() }; const ageClock = () => ageNow(browser.storage.local as never, Date.now());   // v2.8.1: lib/pro-end.ts, lib/age-clock.ts
+const pointDeps = { br: browser, plan, proEnded: () => proUntil(), boot: () => bootAt(), banner: (at: number) => setBanner("restart", at) }; const ageClock = () => ageNow(browser.storage.local as never, Date.now());   // v2.8.1: lib/pro-end.ts, lib/age-clock.ts
 /** v2.4 payments: where the stored licence stands (lib/pay.ts). An expired key still says when it ended. */
 async function licenceStatus(now = Date.now()) {
   const { licence } = await browser.storage.local.get("licence");
@@ -164,7 +164,8 @@ async function readBanner(now = Date.now()): Promise<Banner | null> {
   if (!b || !BANNER_KINDS.includes(b.kind as BannerKind) || num(b.at) === null || typeof b.id !== "string") return null;
   return now - (b.at as number) > BANNER_DAYS * 864e5 ? null : (b as Banner);
 }
-const keepIds = async () => { const b = await readBanner(); return b ? [b.id] : []; };
+// v2.8.1 (fourth check): also the newest snapshot from before this browser run, so a start left undone can't lose it
+const keepIds = async () => { const b = await readBanner(); const pre = bannerSession(await listSessions(), await bootAt()); return [...(b ? [b.id] : []), ...(pre ? [pre.id] : [])]; };
 /** Remember which snapshot was taken just before Chrome restarted or updated. Never opens a tab by itself. */
 async function setBanner(kind: BannerKind, at: number) {
   const s = bannerSession(await listSessions(), at);
@@ -752,7 +753,7 @@ export default defineBackground(() => {
   // does not exist in a service worker, so the old call here did nothing; v2.7 review).
   browser.runtime.onInstalled.addListener(() => browser.alarms.create("snapshot", { periodInMinutes: SNAPSHOT_MINUTES }));
   // v0.3: after a restart or an update the popup offers the last snapshot (Restore / Dismiss); nothing opens by itself
-  browser.runtime.onStartup.addListener(() => { void bootAt().then((b) => setBanner("restart", b)); void wakeSnoozed().catch(() => { /* retried */ }); });
+  browser.runtime.onStartup.addListener(() => { void wakeSnoozed().catch(() => { /* retried */ }); });   // v2.8.1: the restart banner is set by startDue
   browser.runtime.onInstalled.addListener((d) => { if (d.reason === "update" || d.reason === "chrome_update") void setBanner(d.reason === "update" ? "update" : "chrome-update", Date.now()); });
   browser.tabs.onCreated.addListener(healthSoon);
   // Right-click on the toolbar icon (contextMenus: no install warning). removeAll first so an update can't duplicate ids.

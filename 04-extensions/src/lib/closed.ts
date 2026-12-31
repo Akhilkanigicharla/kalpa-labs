@@ -50,8 +50,8 @@ export function closedSession(w: SavedWindow | undefined, now: number, label: st
     windows: [{ tabs, groups: w.groups.filter((g) => keys.has(g.key)), focused: true }] };
 }
 /** Which closed-window copies to delete: all but the newest CLOSED_KEEP (starred ones are the person's and stay). */
-export function closedToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "closed" | "starred">[], keep = CLOSED_KEEP): string[] {
-  return sessions.filter((s) => s.kind === "auto" && s.closed && !s.starred).sort((a, b) => b.createdAt - a.createdAt).slice(keep).map((s) => s.id);
+export function closedToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "closed" | "starred" | "kept">[], keep = CLOSED_KEEP): string[] {
+  return sessions.filter((s) => s.kind === "auto" && s.closed && !s.starred && !s.kept).sort((a, b) => b.createdAt - a.createdAt).slice(keep).map((s) => s.id);
 }
 /** A schedule's "save and close": every window it opened goes back into the session together (it used to save each
  *  window over the last, so a 2-window session came back with 1). Windows with nothing to save are left out. */

@@ -56,9 +56,9 @@ export function limitStep(armed: boolean, count: number, limit: number | null): 
  *  `proEnded` (proEndedAt below): points made during a Pro period that is already over (the trial, or a paid plan
  *  with its grace days) are kept and don't count toward `keep`, whatever the plan is now. So the trial ending
  *  deletes nothing (the Pro card promises it; 25 Dec 2026 review), and neither does Pro starting again later. */
-export function pointsToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "point" | "starred">[], keep: number, proEnded = 0, now = Date.now()): string[] {
+export function pointsToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "point" | "starred" | "kept">[], keep: number, proEnded = 0, now = Date.now()): string[] {
   // v2.8.1: a point dated in the future (the clock was ahead, then put right) is left alone and doesn't count, so it can't push out the new ones
-  return sessions.filter((s) => s.kind === "auto" && s.point && !s.starred && !(proEnded && s.createdAt <= proEnded) && s.createdAt <= now + FUTURE_SLACK).sort((a, b) => b.createdAt - a.createdAt).slice(Math.max(0, keep)).map((s) => s.id);
+  return sessions.filter((s) => s.kind === "auto" && s.point && !s.starred && !s.kept && !(proEnded && s.createdAt <= proEnded) && s.createdAt <= now + FUTURE_SLACK).sort((a, b) => b.createdAt - a.createdAt).slice(Math.max(0, keep)).map((s) => s.id);
 }
 /** A copy more than this far in the future was made while the clock was wrong: it is never counted or deleted by count. */
 export const FUTURE_SLACK = 60_000;

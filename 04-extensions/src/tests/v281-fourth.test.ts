@@ -42,8 +42,8 @@ describe("a refund's date is noted once", () => {
   });
 });
 
-describe("starred copies restored from a file", () => {
-  const auto = (id: string, at: number, starred?: boolean) => ({ id, name: id, createdAt: at, kind: "auto", starred, windows: [win(2)] }) as Session;
+describe("copies restored from a file (kept)", () => {
+  const auto = (id: string, at: number, kept?: boolean) => ({ id, name: id, createdAt: at, kind: "auto", kept, windows: [win(2)] }) as Session;
   it("are in the backup set (daily file and spare copy)", () => {
     const set = backupSet([auto("new1", NOW), auto("new2", NOW - 1), auto("new3", NOW - 2), auto("oa1", NOW - 3 * DAY, true), auto("old", NOW - 4 * DAY)]);
     expect(set.map((s) => s.id).sort()).toEqual(["new1", "new2", "new3", "oa1"]);
@@ -53,5 +53,28 @@ describe("starred copies restored from a file", () => {
     const d = { store, list: async () => db, trash: async () => [], restoreAll: async (s: Session[]) => { db.push(...s); }, now: () => NOW };
     await syncSpare(d); db = []; await syncSpare(d);
     expect(db.map((s) => s.id).sort()).toEqual(["new1", "oa1", "oa2"]);
+  });
+});
+
+describe("kept copies stay out of the starred list", () => {
+  it("a restored copy keeps its place in the list and survives every automatic limit", async () => {
+    const { keepRestored, parseBackup, toBackup } = await import("../lib/backup");
+    const k = keepRestored([{ id: "oa", name: "oa", createdAt: NOW, kind: "auto", windows: [win(2)] } as Session]);
+    expect(k[0]?.starred).toBeUndefined();
+    expect(parseBackup(JSON.stringify(toBackup(k))).sessions[0]?.kept).toBe(true);   // the mark survives a backup round trip
+  });
+});
+
+describe("a browser start left half-done", () => {
+  it("is finished on the next worker start: banner first, then the start point, then nothing is due", async () => {
+    const { startDue } = await import("../lib/points-bg");
+    const ss: Record<string, unknown> = { startDue: NOW }; const did: string[] = [];
+    const br = { storage: { session: { get: async () => ({ ...ss }), set: async (o: Record<string, unknown>) => { Object.assign(ss, o); }, remove: async (k: string) => { delete ss[k]; } },
+      local: { get: async () => ({ points: { start: false } }) } } };
+    await startDue({ br: br as never, plan: async () => "free", banner: async (at) => { did.push(`banner ${at}`); } });
+    expect(did).toEqual([`banner ${NOW}`]);
+    expect(ss.startDue).toBeUndefined();
+    did.length = 0; await startDue({ br: br as never, plan: async () => "free", banner: async (at) => { did.push(`banner ${at}`); } });
+    expect(did).toEqual([]);   // nothing due: nothing runs
   });
 });

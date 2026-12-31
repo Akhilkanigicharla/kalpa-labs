@@ -60,6 +60,7 @@ export function parseBackup(text: string): BackupPreview {
       kind: KINDS.includes(r.kind as Session["kind"]) ? (r.kind as Session["kind"]) : "import", windows };
     if (typeof r.source === "string") s.source = r.source;
     if (r.starred === true) s.starred = true;
+    if (r.kept === true && s.kind === "auto") s.kept = true;
     if (r.closed === true && s.kind === "auto") s.closed = true;   // v2.8.1: a closed-window copy stays one after a backup round trip
     if (POINT_WHY.includes(r.point as never)) s.point = r.point as Session["point"];   // v2.8 restore points keep their seal
     if (typeof r.sum === "string" && /^[0-9a-f]{64}$/.test(r.sum)) s.sum = r.sum;
@@ -96,10 +97,11 @@ export function restorePlan(stored: Session | undefined, b: Session): Session[] 
  *  of automatic snapshots went past that and the file failed. Every saved, imported, starred and closed-window session
  *  stays in, and (v2.8.1, fourth check) every starred one, such as copies restored from a file; of the other 5-minute
  *  snapshots, only the newest `autos`. */
-export function backupSet<T extends Pick<Session, "kind" | "createdAt" | "closed" | "point" | "starred">>(sessions: T[], autos = 3): T[] {
+export function backupSet<T extends Pick<Session, "kind" | "createdAt" | "closed" | "point" | "starred" | "kept">>(sessions: T[], autos = 3): T[] {
   const keep = new Set([...sessions].filter((s) => s.kind === "auto" && !s.closed && !s.point).sort((a, b) => b.createdAt - a.createdAt).slice(0, autos));
-  return sessions.filter((s) => s.kind !== "auto" || s.closed || s.point || s.starred || keep.has(s));   // v2.8.1: starred (restored) copies too   // v2.8: restore points always go in
+  return sessions.filter((s) => s.kind !== "auto" || s.closed || s.point || s.starred || s.kept || keep.has(s));   // v2.8.1: starred and restored copies too   // v2.8: restore points always go in
 }
-/** v2.8.1 (third check): copies the person restores from a file are theirs: starred, so no automatic limit drops them
- *  (they came back as 16 and were gone 5 minutes later on Free). Snapshot, closed-window and restore-point kinds stay. */
-export const keepRestored = (sessions: Session[]): Session[] => sessions.map((s) => (s.kind === "auto" ? { ...s, starred: true } : s));
+/** v2.8.1: copies the person restores from a file are theirs, so no automatic limit drops them (third check: they came
+ *  back as 16 and were gone 5 minutes later on Free). Fourth check: they are marked kept, not starred, so a restored
+ *  history doesn't fill the top of every list. Snapshot, closed-window and restore-point kinds stay. */
+export const keepRestored = (sessions: Session[]): Session[] => sessions.map((s) => (s.kind === "auto" ? { ...s, kept: true } : s));

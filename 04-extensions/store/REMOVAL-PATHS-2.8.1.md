@@ -12,10 +12,10 @@ overwrites saved tabs fails it until a row is added here and in `tests/fixtures/
 | S5 | lib/store.ts | Moves edited-away sessions out | Copy to trash comes first, same transaction | lifeboat.test.ts |
 | S6 | lib/store.ts | Undo of an edit | Puts the earlier versions back; trash rows removed only because they are live again | lifeboat.test.ts |
 | S7 | lib/store.ts | Undo writes | Part of S6 | lifeboat.test.ts |
-| S8 | lib/store.ts | Thins automatic copies | Autos only; never starred, kept, just made, made during Pro (proEnded), future-dated, or thinned by a wrong clock (both clocks must agree) | v281.test.ts |
+| S8 | lib/store.ts | Thins automatic copies | Autos only; never starred, kept, just made, made during Pro (proEnded), future-dated, or thinned by a wrong clock (both clocks must agree); copies restored from a file (kept) are left out | v281.test.ts |
 | S9 | lib/store.ts | Thinning call | Part of S8 | v281.test.ts |
-| S10 | lib/store.ts | Deletes automatic copies | Re-checks each row: only kind auto and not starred | v28-points.test.ts |
-| S11 | lib/store.ts | Delete guard | Part of S10 | v28-points.test.ts |
+| S10 | lib/store.ts | Deletes automatic copies | Re-checks each row: only kind auto, not starred, not restored from a file (kept) | v28-points.test.ts |
+| S11 | lib/store.ts | Delete guard | Part of S10: never a starred copy or one restored from a file (kept) | v28-points.test.ts |
 | S12 | lib/store.ts | Restores a backup | restorePlan never overwrites a newer copy; a different copy is kept beside it | lifeboat.test.ts |
 | S13 | lib/store.ts | Restore write | Part of S12 | lifeboat.test.ts |
 | S14 | lib/store.ts | Delete one session | Copied to Recently deleted in the same transaction; kept 7 days | lifeboat.test.ts |
@@ -79,4 +79,4 @@ overwrites saved tabs fails it until a row is added here and in `tests/fixtures/
 | B38 | entrypoints/background.ts | Snooze list read | Reads only | removal-paths.test.ts |
 | B39 | entrypoints/background.ts | Open one snoozed tab now | Leaves the list only if the tab opened | v281-third.test.ts |
 | B40 | entrypoints/background.ts | Open a share | New id | removal-paths.test.ts |
-| B41 | entrypoints/background.ts | Restore a backup file | S12 rules; restored automatic copies are starred so thinning can't remove them | v281-third.test.ts |
+| B41 | entrypoints/background.ts | Restore a backup file | S12 rules; restored automatic copies are marked kept, so no automatic limit removes them (not starred, so they keep their place in lists) | v281-third.test.ts |

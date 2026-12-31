@@ -10,7 +10,7 @@ on:
         description: "Preset (Demo_* trades a DEMO account; E8_* presets are log-only until armed by hand)"
         type: choice
         default: Demo_v12_E8rules_10K.set
-        options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, Demo_v15_brain_10K.set, Demo_v16_alltf_10K.set, Demo_v17_stack_10K.set, Demo_v18_noemt_10K.set, Demo_v19_wildgold_10K.set, Demo_v20_desk_10K.set, Demo_v21_guard_10K.set, Demo_v22_lock_10K.set, Demo_v22b_akhil_10K.set, Demo_v23_brain_10K.set, Demo_v24_size_10K.set, Demo_v25_noloss_10K.set, Demo_v25b_rule_10K.set, Demo_v26_nofloor_10K.set, Demo_v26b_rule_10K.set, Demo_v27_final_10K.set, Demo_v28_active10_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
+        options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, Demo_v15_brain_10K.set, Demo_v16_alltf_10K.set, Demo_v17_stack_10K.set, Demo_v18_noemt_10K.set, Demo_v19_wildgold_10K.set, Demo_v20_desk_10K.set, Demo_v21_guard_10K.set, Demo_v22_lock_10K.set, Demo_v22b_akhil_10K.set, Demo_v23_brain_10K.set, Demo_v24_size_10K.set, Demo_v25_noloss_10K.set, Demo_v25b_rule_10K.set, Demo_v26_nofloor_10K.set, Demo_v26b_rule_10K.set, Demo_v27_final_10K.set, Demo_v28_active10_10K.set, Demo_v29_min5_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
 permissions: { contents: read }
 concurrency: { group: gold-bot-deploy, cancel-in-progress: false }
 jobs:
@@ -60,6 +60,25 @@ jobs:
         run: |
           sleep 180
           ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'sudo /usr/local/bin/kalpa-status; sudo kalpa-kill status; F="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files"; echo "== start lines"; sudo grep -a "dry_run=\|size_ok\|news\|MIX ready\|ML gate\|INIT\|broker costs\|desk rule" "$F/EA_XAUUSD_log.txt" | tail -n 15 | cut -c1-220; echo "== news file"; sudo ls -la "$F/kalpa_news_tone.csv"; sudo tail -n 3 "$F/kalpa_news_tone.csv"; echo "== forecast file"; sudo tail -n 2 "$F/kalpa_forecast.csv" || true; echo "== ini"; sudo sed -n "s/^\(ExpertParameters\|Server\)=/&/p" /home/mt5/.wine/drive_c/kalpa_start.ini; systemctl is-active kalpa-mt5 kalpa-watchdog.timer kalpa-news.timer kalpa-telegram.timer' 
+      - name: Bot started check (A596, red when the EA did not start)
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", PRESET: "${{ inputs.preset || 'Demo_v14_E8rules_10K.set' }}" }
+        run: |
+          set -uo pipefail
+          out=$(ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' <<'REMOTE'
+          L="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files/EA_XAUUSD_log.txt"
+          echo "INI $(sudo sed -n 's/^ExpertParameters=//p' /home/mt5/.wine/drive_c/kalpa_start.ini | tr -d '\r')"
+          echo "AGE $(( $(date +%s) - $(sudo date +%s -r "$L") ))"
+          sudo awk '/=== EA BOOT ===/{n=0} {b[n++]=$0} END{for(i=0;i<n;i++) print b[i]}' "$L" | grep -aE "EA BOOT|FATAL|INIT_FAILED|INITIALIZATION COMPLETE|trading allowed" | cut -c1-240
+          REMOTE
+          )
+          echo "$out"
+          bad=0
+          grep -qx "INI $PRESET" <<<"$out" || { echo "::error::the terminal did not load $PRESET"; bad=1; }
+          age=$(sed -n 's/^AGE //p' <<<"$out"); { [ -n "$age" ] && [ "$age" -le 900 ]; } || { echo "::error::EA log not written in the last 15 minutes (age ${age:-?} s)"; bad=1; }
+          if grep -qE "FATAL|INIT_FAILED" <<<"$out"; then echo "::error::the EA refused to start (FATAL or INIT_FAILED in its last start)"; bad=1; fi
+          grep -q "INITIALIZATION COMPLETE" <<<"$out" || { echo "::error::no INITIALIZATION COMPLETE after the last start"; bad=1; }
+          if grep -q "trading allowed" <<<"$out"; then grep -qE "terminal=1 expert=1 account=1 account_experts=1" <<<"$out" || { echo "::error::the EA started but trading is not allowed"; bad=1; }; fi
+          exit $bad
       - name: Remove the key
         if: always()
         run: rm -f ~/.ssh/oracle

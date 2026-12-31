@@ -249,7 +249,7 @@ public:
       if(inp_EquityFloor  != 0) ok &= ValidateDouble(inp_EquityFloor,  0.5 * inp_AccountSize, 2.0 * inp_AccountSize, "EquityFloor");   // above size: E8 Pro after 1st payout (floor = initial balance)
       if(inp_ProfitTarget != 0) ok &= ValidateDouble(inp_ProfitTarget, inp_AccountSize, 3 * inp_AccountSize, "ProfitTarget");
       ok &= ValidateDouble(inp_DailyLossLimit,  50,   2000,  "DailyLossLimit");
-      ok &= ValidateInt(   inp_MaxDailyTrades,  1,    10,    "MaxDailyTrades");
+      ok &= ValidateInt(   inp_MaxDailyTrades,  1,    15,    "MaxDailyTrades");   // A596: 15 on Akhil's word (31 Dec)
       ok &= ValidateDouble(inp_LotHardCap,      0.01, 1.0,   "LotHardCap");
       ok &= ValidateInt(   inp_GmtOffset,       -12,  14,    "GmtOffset");
       ok &= ValidateDouble(inp_SpreadHardCap,   0.1,  5.0,   "SpreadHardCap");

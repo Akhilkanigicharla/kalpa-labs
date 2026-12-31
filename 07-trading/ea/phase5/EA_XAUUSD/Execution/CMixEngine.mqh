@@ -383,7 +383,7 @@ private:
       bool ok = (p >= cut);
       Logger.Info("MIX", StringFormat("%s ML brain %s p=%.3f cut=%.3f -> %s", m_s[i].name, side == 1 ? "BUY" : "SELL", p, cut,
                   ok ? "take" : (block ? "skip" : "would skip, watching only (its skips lost money in the replay)")));
-      return ok || !block;
+      return ok || !block || CMinTrades::Take(m_s[i].name, "ML brain");   // A596: minimum trades a day
    }
 
    void SendMarket(int i, datetime bar, int side, double dist)
@@ -597,7 +597,7 @@ private:
       else if(inp_MixMLNews) src = " news file not ready: 23 inputs";
       bool ok = (p >= b);
       Logger.Info("MIX", StringFormat("%s ML p=%.3f base=%.3f%s -> %s", m_s[i].name, p, b, src, ok ? "take" : "skip"));
-      return ok;
+      return ok || CMinTrades::Take(m_s[i].name, "ML gate");   // A596: minimum trades a day
    }
 
    //--- A450/A461/A463: market order with stop AND target, behind the same sizing, risk-room, order and dry-run checks
@@ -1055,7 +1055,7 @@ private:
       double mult = !inp_MixStreakSizing ? 1.0 : ((m_s[i].last_r > 0.05) ? 1.5 : ((m_s[i].last_r < -0.05) ? 0.75 : 1.0));
       risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult() * CushionMult();  // A335 A421
       risk_usd *= m_fcMult; m_fcMult = 1.0; risk_usd *= CSizeBrain::Mult(m_s[i].name, m_szSide, dist); m_szSide = 0;
-      if(risk_usd <= 0) return 0.0;
+      if(risk_usd <= 0 || CMinTrades::AtMax(m_s[i].name)) return 0.0;   // A596: at most Config.MaxDailyTrades mix trades a day
       double target = risk_usd * CFinalBrain::KeepMin();  // A593
       double vpp = ValuePerPriceLot();
       if(dist <= 0 || vpp <= 0) return 0.0;
@@ -1655,7 +1655,7 @@ public:
 
    bool Init()
    {
-      m_fcMult = 1.0; m_szSide = 0; CForecastGate::LogBrokerCosts(); CFinalBrain::Start();                         // A562: broker swap / spread for the real-money check                               // A562: swap, spread, contract for the real-money check
+      m_fcMult = 1.0; m_szSide = 0; CForecastGate::LogBrokerCosts(); CFinalBrain::Start(); CMinTrades::Start();                         // A562: broker swap / spread for the real-money check                               // A562: swap, spread, contract for the real-money check
       // name, timeframe, kind, side, wait bars, hold bars  (best_combo_gold.py msnr_trades / ema9_trades)
       Def(0,  "MSNR fresh_v long H1",  PERIOD_H1, MIX_FRESH,  1, 20, 48, inp_W_FreshLongH1);
       Def(1,  "MSNR qm long H1",       PERIOD_H1, MIX_QM,     1, 20, 48, inp_W_QmLongH1);
@@ -1706,7 +1706,7 @@ public:
    void OnTick()
    {
       if(!inp_MixEnabled) return;
-      if(!TryReady()) return;
+      if(!TryReady()) return; CMinTrades::Tick();   // A596: day line
       Housekeep();
       //--- A336 (#5/#16): resting limit orders are cancelled the moment the gate closes
       //    (rollover, news, spike, spread, circuit breaker, weekend cut ...), checked each second

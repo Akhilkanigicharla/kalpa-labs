@@ -12,9 +12,26 @@ on:
       max: { description: "tasks per world this run", default: "2" }
 permissions:
   contents: write
-concurrency: { group: agents, cancel-in-progress: false }
+  actions: read
+# 31 Dec 2026: no concurrency group. A group keeps one waiting run and cancels it when the next one comes, so with GitHub's
+# queue full the 3:50 and 4:20 PM team runs were cancelled before they started. Now the earliest run goes ahead and a
+# later run steps aside while an earlier one is waiting or working, so a waiting team run is never cancelled.
 jobs:
+  turn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs: { go: "${{ steps.t.outputs.go }}" }
+    steps:
+      - id: t
+        env: { GH_TOKEN: "${{ github.token }}", ME: "${{ github.run_id }}" }
+        run: |
+          older=$(gh api "repos/${{ github.repository }}/actions/workflows/agents.yml/runs?per_page=30" \
+            --jq "[.workflow_runs[] | select(.id < $ME and (.status == \"queued\" or .status == \"in_progress\" or .status == \"waiting\" or .status == \"pending\"))] | length" || echo 0)
+          echo "go=$([ "$older" = 0 ] && echo true || echo false)" | tee -a "$GITHUB_OUTPUT"
+          [ "$older" = 0 ] || echo "An earlier team run is waiting or working; this one steps aside." >> "$GITHUB_STEP_SUMMARY"
   test:
+    needs: turn
+    if: needs.turn.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -100,8 +117,8 @@ jobs:
     # A479 Editor (Sampadak): rank the review pile after the worlds finish, so Akhil reads the money-makers first.
     # Closer (Samapti), Akhil 22 Dec 2026 ("655 problem held on claude"): before ranking, free models and code checks
     # close the drafts that used to wait for a Claude session. Public copy still waits for legal and Akhil's Post/Skip.
-    needs: world
-    if: always()
+    needs: [turn, world]
+    if: always() && needs.turn.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

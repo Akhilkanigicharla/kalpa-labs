@@ -4,7 +4,8 @@ name: Kalpa quality
 on:
   push:
     branches: [main]
-  pull_request:
+  pull_request:  # 31 Dec 2026: ready_for_review runs the heavy checks a draft skipped, before any merge
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -108,6 +109,7 @@ jobs:
 
   design:
     # 20 "vibecoded" tells (gradients, glass, emoji headings, scroll fades, em dashes, off-scale spacing …) across every site
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}  # heavy: not on drafts (31 Dec 2026, GitHub's queue)
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 5
     steps:
@@ -153,6 +155,7 @@ jobs:
   slopcheck:
     # Akhil's Impeccable reel (23 Dec 2026): our port of the 63 rules in github.com/pbakaus/impeccable (Apache-2.0) on every
     # public page at 390 px light + dark and 1280 px. Any "AI look" rule hit fails; quality findings and scores go to the summary.
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}  # heavy: not on drafts (31 Dec 2026, GitHub's queue)
     runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
     timeout-minutes: 30
     steps:
@@ -170,6 +173,7 @@ jobs:
   dashboards:
     # Akhil's owner dashboards (CEO Room, Kingdom, HQ office, live rooms data): their tests never ran in CI before the
     # 17 Dec 2026 audit. Node Playwright + d3 are installed pinned into /tmp for the CEO Room tests only (no repo manifest).
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}  # heavy: not on drafts (31 Dec 2026, GitHub's queue)
     runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
     timeout-minutes: 15
     steps:
@@ -220,6 +224,7 @@ jobs:
   site-taps:
     # Every customer tap on the Kalpa Labs site at 390 px, light + dark: nothing covered,
     # no field off-screen, tap targets >= 44 px, chat buttons open the typing box.
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}  # heavy: not on drafts (31 Dec 2026, GitHub's queue)
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 20
     steps:

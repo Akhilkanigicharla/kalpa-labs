@@ -17,9 +17,9 @@ on:
       action: { description: "install | local-model | status | restart | stop | eval", default: "status" }
       host: { description: "Server IP (empty = variable BRAIN_HOST, else N8N_ORACLE_HOST)", default: "" }
 permissions: { contents: read, actions: read, pull-requests: read, checks: read }
-concurrency:
-  group: brain-${{ github.event_name }}
-  cancel-in-progress: false
+concurrency:  # 31 Dec 2026: one group per pull request (a newer push stops its older check); server jobs never stop
+  group: brain-${{ github.event_name == 'pull_request' && github.ref || github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
     runs-on: ubuntu-latest

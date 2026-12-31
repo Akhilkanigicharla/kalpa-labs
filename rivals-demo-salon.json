@@ -2,15 +2,15 @@
  "id": "rivals-demo-salon",
  "title": "BotBhai sample salon and the rival comparison",
  "next": [
-  "Draft 434: read the sample-salon check and the quality gate when they finish and fix what is red. The browser test at 390 px has not run on any machine yet.",
-  "Agree the address of the sample salon page with the BotBhai page's owner through the main chat, then build with SITE_URL set and copy web/dist/demo-salon to the site. Nothing goes live without Akhil's go.",
+  "Draft 434 passed every check on 31 Dec, the phone-browser test at 390 px included. It waits for Akhil's yes to merge; merging puts nothing live.",
+  "After the merge: agree the address of the sample salon page with the BotBhai page's owner through the main chat, build with SITE_URL set and copy web/dist/demo-salon to the site. Nothing goes live without Akhil's go.",
   "Known gaps to fix next in the booking code: says the hours but not 'closed now' after closing time; a haggle inside the bridal enquiry is read as a date; first reply after 'time marchali' comes in English.",
   "The older web demo (web/page.js) sends a number on a tap, so the fourth time in a list gets 'which did you mean'. Send the button's words instead, as web/demo-salon/demo.js does.",
-  "Research files are in the shared folder rivals-2026-12-31: three big product files, four-more-products, chrome-store-seller-address, notify-when-open-design."
+  "Research files are in the shared folder rivals-2026-12-31, with the business address shortlist and steps."
  ],
- "waits": "claude",
+ "waits": "akhil",
  "status": "open",
- "touched": "2026-12-31T14:25:33+00:00",
+ "touched": "2026-12-31T19:05:26+00:00",
  "world": "b1",
  "pr": 434,
  "at": "2026-12-31T14:25:33+00:00"

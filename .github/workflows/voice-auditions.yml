@@ -49,3 +49,25 @@ jobs:
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "voice auditions $GITHUB_RUN_ID"
           git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY" "shots/voice-${{ matrix.who }}"
+  hear:   # listens back to every take, for the words and their times
+    needs: try
+    if: always()
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          which ffmpeg || brew install -q ffmpeg
+          pip -q install faster-whisper librosa soundfile
+          mkdir -p "$RUNNER_TEMP/all"
+          for b in $(git ls-remote origin 'refs/heads/shots/voice-*' | awk '{print $2}' | grep -v heard); do n=${b##*voice-}; git fetch -q --depth 1 origin "$b"; mkdir -p "$RUNNER_TEMP/all/$n"; git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/all/$n"; done
+          python 00-hq/marketing/promo/auditions/hear.py "$RUNNER_TEMP/all"
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir "$RUNNER_TEMP/h" && cp "$RUNNER_TEMP/all/heard.json" "$RUNNER_TEMP/h/" && cd "$RUNNER_TEMP/h"
+          git init -q -b shots/voice-heard
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "voice auditions heard $GITHUB_RUN_ID"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY" shots/voice-heard

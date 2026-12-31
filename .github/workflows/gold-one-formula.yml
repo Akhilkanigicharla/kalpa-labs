@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-hedge-90]
-    paths: ["07-trading/research/one_formula.py"]
+    paths: ["07-trading/research/one_formula.py", "07-trading/research/gold3s.py"]
 permissions: { contents: read, actions: read }
 concurrency: { group: gold-one-formula, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }
@@ -79,8 +79,10 @@ jobs:
       - name: The bot's own entries
         run: python3 -u research/fb_run.py inputs /tmp/fb /tmp/oanda_m1_vol.parquet /tmp/fx /tmp/macro.csv
         env: { FB_LOOK: "20" }
+      - name: Antigravity's formula rebuilt from its rules
+        run: python3 -u -W ignore research/gold3s.py /tmp/oanda_m1_vol.parquet /tmp/outside.csv /tmp/macro.csv /tmp/gold3s.json
       - name: One formula from six parts, 12 versions, against each part, today's bot and random mixes
         run: python3 -u -W ignore research/one_formula.py /tmp/oanda_m1_vol.parquet /tmp/outside.csv /tmp/fx /tmp/fb /tmp/one-formula.json
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: gold-one-formula, path: /tmp/one-formula.json, retention-days: 30 }
+        with: { name: gold-one-formula, path: "/tmp/*.json", retention-days: 30 }

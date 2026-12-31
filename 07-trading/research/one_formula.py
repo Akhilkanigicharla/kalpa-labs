@@ -74,7 +74,7 @@ class Book:
         k = np.searchsorted(ex, a, "right"); return np.where(k < len(ex), ex[np.minimum(k, len(ex) - 1)], -1)
 
     def frame(self, a, s, dist, x, goal=np.inf, name=""):
-        f = pd.DataFrame(dict(a=np.asarray(a, np.int64), s=np.asarray(s, np.int64), dist=np.asarray(dist, float), x=np.asarray(x, np.int64))); f["goal"] = goal; f["name"] = name; f = f[(f.a < self.last - 1) & (f.dist >= 1.5)]; return f.sort_values("a", kind="stable").reset_index(drop=True)
+        f = pd.DataFrame(dict(a=np.asarray(a, np.int64), s=np.asarray(s, np.int64), dist=np.asarray(dist, float), x=np.minimum(np.asarray(x, np.int64), self.last))); f["goal"] = goal; f["name"] = name; f = f[(f.a < self.last - 1) & (f.dist >= 1.5)]; return f.sort_values("a", kind="stable").reset_index(drop=True)
 
     def h4(self, k="4h", with_trend=False):
         b, up, dn, end, xl, xs = self.don(k); i, j = np.flatnonzero(up), np.flatnonzero(dn); a = np.r_[end[i], end[j]]; s = np.r_[np.ones(len(i)), -np.ones(len(j))]; at = np.r_[b.atr20.values[i], b.atr20.values[j]]; ok = np.isfinite(at)

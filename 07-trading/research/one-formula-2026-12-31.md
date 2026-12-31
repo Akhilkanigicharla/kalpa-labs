@@ -39,3 +39,19 @@ smaller drop for the same profit. This is how trend funds live (many weak bets, 
 
 The same engine runs its five setups exactly as the written message says (no night fees, no slippage, spread 0.20 and 0.40, exits A and B), and its quiet-morning rule from its own text. Its answer doesn't say: one trade a day or more, whether the box
 must have a minimum size, and what "trend" is exactly. We take one trade a day, no minimum beyond the $1.50 stop, and yesterday's close against its 20-day average.
+
+## Added at 7:40 PM, before the result of the mix was known: Antigravity's own new formula, rebuilt from its rules
+
+The first run stopped on a bug (a day that ends after the last price) before any mix was tried; only the check of Antigravity's first numbers had printed. Fixed, nothing in the rules changed.
+
+Akhil pasted Antigravity's second answer (GOLD_3S_RP_VT, its own verdict: promising, not a pass). `research/gold3s.py` rebuilds it from the written rules only:
+three parts (Asian box breakout without a size limit, H4 breakout with buys only when real yields or the dollar fall, a buy on the first two trading days of the month), sizes by
+inverse risk and correlation from earlier years, scaled by volatility. It runs with Antigravity's costs (spread 0.20 and 0.40, three times wider at rollover and at big news, 0.05 slippage a side, 6.5% a year night fee
+on buys) and with ours. Then the same marks as above, and these extra questions, written before the run:
+
+1. Do we get its numbers (2,144 trades, 41.4% wins, +148.45 weighted R, worst drop 29.5)?
+2. Is the month-start buy real? The same rule on every other pair of trading days in the month (3 and 4, 5 and 6, ... 19 and 20): where does the first pair rank? One in nine by luck.
+3. Do the yield and dollar gates help, or would any gate? The same gates with the data shifted by 1 to 10 whole years.
+4. What is left without the best five trades of each year, one minute later, and at $10,000, $5,000 and $2,000 with real lot steps and the bot's own limits?
+5. What do his exact trailing steps do to it?
+6. It tried 90 rules on these prices and we had tried 124: the luck line for both is 214 tries.

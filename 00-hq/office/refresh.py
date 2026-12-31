@@ -11,8 +11,9 @@ import csv, datetime as dt, json, os, subprocess, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "00-hq/tools"), str(ROOT / "00-hq/agents")]
+sys.path[:0] = [str(ROOT / "00-hq/tools"), str(ROOT / "00-hq/agents"), str(ROOT / "00-hq/office")]
 import company_map as cmap  # noqa: E402
+import facts  # noqa: E402
 import night_report  # noqa: E402
 import roadmap_json  # noqa: E402
 
@@ -20,7 +21,7 @@ DB = "c09719da-a1b5-49bb-abda-f2f1117cf34f"  # kalpa-live
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BLOB = "https://github.com/Akhilkanigicharla/kalpa-labs/blob/main/"
 FILES = {n: n for n in ("company", "kl_tasks", "kl_queue", "agents", "n8n_workflows", "n8n_runs", "roster", "live_agents", "live_runs", "live_meta")} | {"or_usage": "model_usage"}
-SETS = {*FILES, "roadmap", "registry", "workers", "agents_now", "numbers"}
+SETS = {*FILES, "roadmap", "registry", "workers", "agents_now", "numbers", "steps", "shops"}
 WORLDS = {"hq", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"}
 
 
@@ -84,8 +85,7 @@ def numbers(root, all_jobs, now):
     visits = [d["visits"]["count"] for d in score.get("days", [])[-7:] if (d.get("visits") or {}).get("ok") and "count" in d["visits"]]
     row = lambda metric, value: dict(metric=metric, value=value)
     return [row("received", total), row("received_week", (money["money"]["d7"] or {}).get("INR", 0) if ok else None), row("payments_week", money["money"]["n7"] if ok else None),
-            row("visitors_week", sum(visits) if visits else None), row("finished_week", sum(1 for j in all_jobs if j["done"] and j["when"] and j["when"] > week)),
-            row("on_sale", sum(s.get("page") == "open" for s in money.get("streams", [])))]
+            row("visitors_week", sum(visits) if visits else None), row("finished_week", sum(1 for j in all_jobs if j["done"] and j["when"] and j["when"] > week))]
 
 
 def workers(root, wf, last):
@@ -117,7 +117,15 @@ def report(all_jobs, org, day):
     return dict(agent_log=log, handoffs=[], ceo_note=f"{plural(len(good), 'job')} finished and checked, {plural(len(back), 'job')} sent back.")
 
 
-def collect(out, root=ROOT, now=None, waiting=None):
+def quiet(f, *a):
+    """A check that can't run leaves the page's last good copy in place, and says so in the log."""
+    try:
+        return f(*a)
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::{f.__name__} not read: {type(e).__name__}: {str(e)[:160]}")
+
+
+def collect(out, root=ROOT, now=None, waiting=None, shops=False):
     now, out = now or dt.datetime.now(dt.timezone.utc), Path(out)
     org = load(root / "00-hq/agents/org/roles.json")
     alljobs = jobs(cmap.tasks(), load(root / "00-hq/autoship/queue.json", {}).get("items", []), org)
@@ -125,19 +133,21 @@ def collect(out, root=ROOT, now=None, waiting=None):
     sets["kl_tasks"] = [dict(t, output_summary=t["output_summary"][:200]) for t in sets.get("kl_tasks") or []][:1200]
     road = roadmap_json.parse((root / "00-hq/ROADMAP.md").read_text(encoding="utf-8"))
     sets |= dict(roadmap=road, registry=load(out / "registry.json"), workers=workers(root, load(out / "wf.json", {}), load(out / "last.json", {})),
-                 agents_now=agents_now(alljobs, open_work(root) if waiting is None else waiting, org), numbers=numbers(root, alljobs, now))
+                 agents_now=agents_now(alljobs, open_work(root) if waiting is None else waiting, org), numbers=numbers(root, alljobs, now),
+                 steps=quiet(facts.steps, road), shops=quiet(facts.shops) if shops else None)
     builds = [dict(id=r["id"], body=dict(u=u if (u := r["world"].lower().split("+")[0]) in WORLDS else "hq", t=r["title"], done=True, at=r["done_on"])) for r in road if r["queue"] == "Agents" and r["status"] == "done" and r["done_on"]]
     today = now.astimezone(IST).date()
     reports = [dict(id=str(d), body=b) for d in (today - dt.timedelta(days=1), today) if (b := report(alljobs, org, d))]
     roles = load(root / "00-hq/status/company-map.json")
-    return {k: v for k, v in sets.items() if v}, dict(builds=builds, reports=reports, map=[dict(id="today", body=roles)] if roles else [])
+    return {k: v for k, v in sets.items() if v}, dict(builds=builds, reports=reports, map=[dict(id="today", body=roles)] if roles else [],
+                                                         launch=[dict(id="readiness", body=board)] if (board := quiet(facts.readiness)) else [])
 
 
 def calls(sets, docs, at):
     """(sql, params) for each write: whole datasets by name, and game rows that are new or not finished yet."""
     out = [("INSERT INTO office_datasets(id,at,body) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at,body=excluded.body", [k, at, json.dumps(v, ensure_ascii=False, separators=(",", ":"))])
            for k, v in sets.items() if k in SETS]
-    for coll, keep in (("builds", " WHERE json_extract(office_docs.body,'$.done') IS NOT 1"), ("reports", ""), ("map", "")):
+    for coll, keep in (("builds", " WHERE json_extract(office_docs.body,'$.done') IS NOT 1"), ("reports", ""), ("map", ""), ("launch", "")):
         if docs.get(coll):
             out.append((f"INSERT INTO office_docs(coll,id,body,at) SELECT '{coll}',json_extract(value,'$.id'),json_extract(value,'$.body'),? FROM json_each(?) WHERE true "
                         f"ON CONFLICT(coll,id) DO UPDATE SET body=excluded.body,at=excluded.at{keep}", [at, json.dumps(docs[coll], ensure_ascii=False)]))
@@ -154,9 +164,9 @@ def send(sql, params, env=os.environ):
 
 def main(argv, env=os.environ, send=send):
     now = dt.datetime.now(dt.timezone.utc)
-    sets, docs = collect(argv[0], now=now)
+    sets, docs = collect(argv[0], now=now, shops="--shops" in argv or now.hour < 6)   # pay pages: the first runs of the day, or by hand
     print("ready:", ", ".join(f"{k} {len(v)}" for k, v in sorted(sets.items())), "| builds", len(docs["builds"]), "| reports", len(docs["reports"]))
-    lost = SETS - set(sets)
+    lost = SETS - set(sets) - {"shops"}
     if lost:
         print("::warning::nothing to send for", ", ".join(sorted(lost)), "(the page keeps the last good copy)")
     if "--dry-run" in argv:

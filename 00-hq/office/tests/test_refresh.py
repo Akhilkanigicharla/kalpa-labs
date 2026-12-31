@@ -4,6 +4,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+import facts as F  # noqa: E402
 import refresh as R  # noqa: E402
 
 ORG = {"roles": [{"id": "legal-contracts", "name": "Contract reader", "aliases": ["Vidhi"]}, {"id": "eng-frontend", "name": "Page builder"}]}
@@ -38,6 +39,31 @@ class Refresh(unittest.TestCase):
         self.assertEqual(json.loads(db.execute("SELECT body FROM office_docs WHERE id='A2'").fetchone()[0])["t"], "fresh")
         self.assertEqual(db.execute("SELECT id FROM office_docs WHERE coll='map'").fetchone()[0], "today")
         self.assertEqual(db.execute("SELECT body FROM office_datasets WHERE id='book'").fetchone()[0], "[1]")
+
+    def test_his_steps_every_open_one_is_sorted_and_a_new_one_shows_as_now(self):
+        import roadmap_json
+        road = roadmap_json.parse((R.ROOT / "00-hq/ROADMAP.md").read_text(encoding="utf-8"))
+        rows = F.steps(road + [dict(id="C999", world="b1", title="Brand new", status="to do"), dict(id="A9", world="b1", title="An agent's job", status="to do")])
+        by = {r["id"]: r for r in rows}
+        self.assertEqual(by["C999"]["group"], "now")
+        self.assertNotIn("A9", by)
+        self.assertEqual({r["id"] for r in road if r["id"][0] == "C" and r["status"] != "done"} - set(by), set(), "an open step went missing")
+        self.assertTrue(all(r["why"] for r in rows), "each step says why")
+        his = json.loads((R.ROOT / "00-hq/office/his_steps.json").read_text(encoding="utf-8"))
+        self.assertFalse(set(his["now"]) & set(his["later"]) | set(his["now"]) & set(his["done"]) | set(his["later"]) & set(his["done"]))
+
+    def test_a_product_counts_as_open_only_when_its_live_page_has_a_pay_button(self):
+        live = {"/apps/pay/mapstory-in/": '<title>Pay for</title><button id="pay">', "/apps/pay/mapstory-intl/": '<title>Pay for</title><p id="off">Soon</p>'}
+        rows = {r["name"]: r for r in F.shops(read=lambda url: next((h for p, h in live.items() if url.endswith(p)), '<title>Pay for</title><p id="off">'))}
+        self.assertEqual((rows["Map Story"]["india"], rows["Map Story"]["abroad"]), (True, False))
+        self.assertFalse(rows["Exam kits"]["india"] or rows["Tab Lifeboat"]["india"])
+        with self.assertRaises(ValueError):  # a page that didn't load is never counted as closed
+            F.shops(read=lambda url: "<h1>Error</h1>")
+
+    def test_readiness_reasons_are_plain_words(self):
+        g = {"C02": ("done", "dropped")}
+        self.assertEqual(F.plain(dict(kind="roadmap", reason="not done: C02, A59"), g), "Still open on the work list: C02 (dropped); A59")
+        self.assertIn("not saved yet: X", F.plain(dict(kind="env", reason="env not set: X"), g))
 
 
 if __name__ == "__main__":

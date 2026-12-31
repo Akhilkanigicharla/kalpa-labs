@@ -4,12 +4,12 @@
 (function(){
  dash.loader('company',{description:'Cloudflare D1 answers [{results:[rows]}] (table company_live, refreshed every 2 hours); this takes the rows.',
   fn:({answer})=>{const a=typeof answer==='string'?JSON.parse(answer):answer; const f=Array.isArray(a)?a[0]:a; if(!f||!Array.isArray(f.results)) throw new Error('D1 answer had no results'); return f.results;}});
- dash.calc('company_totals',{inputs:['company'],title:'Company totals',
+ dash.calc('company_totals',{inputs:['company','steps'],title:'Company totals',
   description:'Money received across all worlds, worlds with something live, agent jobs in the last 7 days, and your open steps.',
-  fn:(company)=>[{metric:'revenue',value:company.reduce((s,r)=>s+(Number(r.revenue_inr)||0),0)},
+  fn:(company,steps)=>[{metric:'revenue',value:company.reduce((s,r)=>s+(Number(r.revenue_inr)||0),0)},
    {metric:'live_worlds',value:company.filter(r=>!/^Nothing/i.test(String(r.live||''))).length},
    {metric:'jobs_week',value:company.reduce((s,r)=>s+(Number(r.jobs_week)||0),0)},
-   {metric:'your_steps',value:company.reduce((s,r)=>s+(Number(r.your_steps)||0),0)}]});
+   {metric:'your_steps',value:steps.filter(r=>r.group==='now').length}]});
  const h=(tag,cls,t)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(t!=null) e.textContent=t; return e;};
  // UX 20 (17 Dec audit): a failed box says so and offers Retry, never a dead end
  const failBox=(...ids)=>{const x=h('div','kx-fail',"Couldn't load this."); const b=h('button','kx-btn','Retry'); b.type='button';
@@ -34,7 +34,7 @@
   const d=dash.data('company'), t=dash.data('company_totals');
   if(d.status!=='ok'){ if(d.status==='error'){box.replaceChildren(failBox('company'));} else if(d.status==='loading'&&!box.children.length){box.replaceChildren(h('p','kx-note','Loading the worlds…'));} return; }
   const tv=m=>t.status==='ok'?(t.data.find(r=>r.metric===m)||{}).value:null;
-  sum.replaceChildren(...[['revenue','Money received',v=>inr(v)],['live_worlds','Worlds with something live',v=>v+' of '+d.data.length],['jobs_week','Agent jobs, last 7 days',v=>String(v)],['your_steps','Steps waiting on you',v=>String(v)]].map(([m,k,f])=>{
+  sum.replaceChildren(...[['revenue','Money received',v=>inr(v)],['live_worlds','Worlds with something live',v=>v+' of '+d.data.length],['jobs_week','Agent jobs, last 7 days',v=>String(v)],['your_steps','Steps that need you now',v=>String(v)]].map(([m,k,f])=>{
    const x=h('div','kx-fact'); x.append(h('div','k',k)); const v=tv(m); x.append(mark(h('div','kx-count',v==null?'—':f(v)),'company_totals','value','metric='+m)); return x;}));
   box.replaceChildren(...d.data.map(r=>{const w='world='+encodeURIComponent(r.world); const c=h('div','co-w'); c.dataset.key=r.world;
    const top=h('div','co-top'); top.append(mark(h('b',null,r.name),'company','name',w));
@@ -46,7 +46,7 @@
     mark(h('span',null,String(r.passed_week)),'company','passed_week',w),document.createTextNode(' passed Vigil, '),mark(h('span',null,String(r.redo_week)),'company','redo_week',w),
     document.createTextNode(' sent back · last '+ago(r.last_job))); c.append(ag);
    const rd=h('p','co-line'); rd.append(h('b',null,'Roadmap: '),mark(h('span',null,String(r.agent_open)),'company','agent_open',w),document.createTextNode(' agent items open, '),
-    mark(h('span',null,String(r.blocked)),'company','blocked',w),document.createTextNode(' blocked, '),mark(h('span',null,String(r.your_steps)),'company','your_steps',w),document.createTextNode(' yours')); c.append(rd);
+    mark(h('span',null,String(r.blocked)),'company','blocked',w),document.createTextNode(' blocked, '),mark(h('span',null,String(r.your_steps)),'company','your_steps',w),document.createTextNode(' need you now')); c.append(rd);
    if(r.your_next){const n=h('p','co-next'); n.append(h('b',null,'Your next step: '),mark(h('span',null,r.your_next),'company','your_next',w)); c.append(n);}
    c.append(h('p','co-line','Live status checked '+r.checked));
    return c;}));

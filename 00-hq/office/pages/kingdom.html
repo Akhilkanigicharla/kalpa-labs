@@ -165,6 +165,7 @@ nav.tabs svg{width:18px;height:18px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap;background:var(--panel)}
 .chip.doing{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--rule))}
+.chip.claim{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--rule));font-weight:600}
 .chip.done{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--rule))}
 .chip.gate{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--rule))}
 .sw{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
@@ -611,27 +612,33 @@ function ring(pct){
   return `<svg class="ring" viewBox="0 0 92 92" role="img" aria-label="${pct}% done"><circle cx="46" cy="46" r="${r}" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="46" cy="46" r="${r}" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 46 46)"/><text x="46" y="52" text-anchor="middle" font-size="20" fill="var(--fg)">${pct}%</text></svg>`;
 }
 function greeting(){const h=new Date(Date.now()+5.5*3600e3).getUTCHours();/* IST, whatever the phone's clock zone */return h<12?"Good morning":h<17?"Good afternoon":"Good evening";}
+// Launch road states come from proof: a quest that looks finished says so, and an open one says who or what it waits for (31 Dec 2026)
+const looksDone=id=>!!ready[id]&&stateOf(id)!=="done";
+const ROAD={brain:"The brain's job",sir:"Your move",locked:"Waits for others",parked:"Parked by you"};
+const roadLabel=id=>looksDone(id)?"🏁 Tap to claim":stateOf(id)==="todo"&&who[id]&&ROAD[who[id].who]||stLabel(stateOf(id));
+const boardAge=at=>{const t=Date.parse(at);if(!t)return "";const d=new Date(t).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}),days=Math.floor((Date.now()-t)/864e5);return days>1?` · ⚠️ OLD: last checked ${d}, ${days} days ago`:` · checked ${d}`;};
 function launchHtml(){
   const now=Date.now(), b=readinessRows(readiness);
   const gate=g=>{const p=gateProgress(g,stateOf);return `<div class="stack" style="gap:6px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b>⚔️ ${esc(g.name)}</b><span class="xpchip">${esc(countdownText(g,now))}</span></div>
-    <p class="muted small" style="margin:0">${esc(g.what)} ${p.done}/${p.total} quests done${p.ready?" · boss unlocked":""}.</p>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b>⚔️ ${esc(g.name)}</b><span class="xpchip">${Date.parse(g.at)<=now?`${p.total-p.done} quest${p.total-p.done===1?"":"s"} open`:esc(countdownText(g,now))}</span></div>
+    <p class="muted small" style="margin:0">${esc(g.what)} ${p.done}/${p.total} quests done${(n=>n?`, ${n} more look${n===1?"s":""} finished and wait${n===1?"s":""} for your tap`:"")(g.needs.filter(looksDone).length)}${p.ready?" · boss unlocked":""}.${Date.parse(g.at)<=now?` Its old date was ${esc(g.when)}.`:""}</p>
     <div class="launchbar" role="progressbar" aria-label="${esc(g.name)} quests" aria-valuenow="${p.done}" aria-valuemax="${p.total}"><i style="width:${p.total?p.done/p.total*100:0}%"></i></div>
-    <div class="flist">${(()=>{const open=g.needs.concat([g.gate]).filter(id=>stateOf(id)!=="done");return open.slice(0,4).map(id=>{const t=TASKS.find(x=>x.id===id);if(!t)return "";const st=stateOf(id);return `<button class="lbrow" style="grid-template-columns:24px 1fr auto" data-open="${t.id}"><span class="tick ${st}" aria-hidden="true">${st==="done"?"✓":""}</span><span class="small">${esc(t.t)}</span><span class="chip ${st}">${stLabel(st)}</span></button>`;}).join("")+(open.length>4?`<p class="muted small" style="margin:0">+${open.length-4} more launch quests after these.</p>`:"");})()}</div>
+    <div class="flist">${(()=>{const open=g.needs.concat([g.gate]).filter(id=>stateOf(id)!=="done").sort((a,b)=>looksDone(b)-looksDone(a));return open.slice(0,4).map(id=>{const t=TASKS.find(x=>x.id===id);if(!t)return "";const st=stateOf(id);return `<button class="lbrow" style="grid-template-columns:24px minmax(0,1fr) auto" data-open="${t.id}"><span class="tick ${st}" aria-hidden="true">${st==="done"?"✓":""}</span><span class="small">${esc(t.t)}</span><span class="chip ${looksDone(t.id)?"claim":st}">${esc(roadLabel(t.id))}</span></button>`;}).join("")+(open.length>4?`<p class="muted small" style="margin:0">+${open.length-4} more launch quests after these.</p>`:"");})()}</div>
   </div>`;};
   return `<section class="panel stack launchroad" aria-labelledby="launchTitle">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h3 id="launchTitle">🚀 Launch road</h3><span class="muted small">Dates and rules: SOFT-LAUNCH.md</span></div>
     ${GATES.map(gate).join("")}
     <div class="stack" style="gap:6px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b>Readiness board</b><span class="muted small">${b.known?`${b.green}/${b.total} green${b.at?" · checked "+esc(String(b.at).slice(0,16).replace("T"," ")):""}`:"Not reported yet. The build sprint posts it after each run."}</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b>Readiness board</b><span class="muted small">${b.known?`${b.green}/${b.total} green${esc(boardAge(b.at))}`:"Not reported yet. The build sprint posts it after each run."}</span></div>
       ${b.known?`<ul class="blist">${b.rows.map(r=>`<li class="small${r.ok?" done":""}"><span aria-label="${r.ok?"green":"red"}">${r.ok?"✅":"❌"}</span><span><b>${esc(r.id)}</b> ${esc(r.label)}${r.ok?"":`<br><span class="muted">${esc(r.why)}</span>`}</span></li>`).join("")}</ul>`:""}
     </div>
   </section>`;
 }
 function viewHome(){
   const g=game();
-  const next=ORDER.find(t=>stateOf(t.id)==="doing")||ORDER.find(t=>stateOf(t.id)!=="done");
-  const after=ORDER.filter(t=>stateOf(t.id)!=="done"&&t!==next).slice(0,2);
+  const mine=t=>stateOf(t.id)!=="done"&&!looksDone(t.id)&&(!who[t.id]||who[t.id].who==="sir"); // today's quest is one only he can do, not one that is finished, parked or locked
+  const next=ORDER.find(t=>stateOf(t.id)==="doing"&&!looksDone(t.id))||ORDER.find(mine)||ORDER.find(t=>stateOf(t.id)!=="done");
+  const after=ORDER.filter(t=>mine(t)&&t!==next).slice(0,2);
   const u=next?unit(next.u):null;
   const worlds=UNITS.map(x=>{const ts=TASKS.filter(t=>t.u===x.id);const d=ts.filter(t=>stateOf(t.id)==="done");return {x,p:Math.round(d.length/ts.length*100),xp:d.reduce((a,t)=>a+xpOf(t),0),max:ts.reduce((a,t)=>a+xpOf(t),0)};}).sort((a,b)=>b.p-a.p||WEIGHT[b.x.id]-WEIGHT[a.x.id]);
   const left=TASKS.filter(t=>t.ph<=1&&stateOf(t.id)!=="done").reduce((a,t)=>a+t.m,0);
@@ -649,8 +656,6 @@ function viewHome(){
 
   ${readyHtml()}
 
-  ${launchHtml()}
-
   ${next?`<section class="quest" style="--qc:var(${u.color})" aria-labelledby="nextTitle">
     <div class="chips"><span class="xpchip">+${xpOf(next)} XP</span>${next.g?'<span class="xpchip boss">⚔️ Boss fight</span>':''}<span class="chip"><span class="sw" style="background:var(${u.color})"></span>${esc(u.name)}</span>${stateOf(next.id)==="doing"?'<span class="chip doing">In progress</span>':''}</div>
     <div class="eyebrow">Today's quest · ${esc(LORE[next.u].place)} · Chapter ${next.ph+1}: ${esc(CHAPTERS[next.ph])}</div>
@@ -663,6 +668,8 @@ function viewHome(){
     <div class="btnrow">${stateOf(next.id)!=="doing"?`<button class="btn" data-set="doing" data-id="${next.id}" ${busy(next.id)}>▶ Start quest</button>`:""}<button class="btn primary" data-set="done" data-id="${next.id}" ${busy(next.id)}>🏆 Complete (+${xpOf(next)} XP)</button><button class="btn ghost" data-open="${next.id}">Details</button></div>
     <p class="muted small">Stuck? Ask Claude or the brain: "Walk me through ${esc(next.t)}".</p>
   </section>`:`<section class="quest" style="--qc:var(--gold)"><h2>All quests complete 🎉</h2><p>Ask Claude or the brain for the next season.</p></section>`}
+
+  ${launchHtml()}
 
   ${(()=>{const r=recentBuilds(5),wk=builds.filter(b=>b.done&&b.at&&(Date.now()-Date.parse(b.at))<7*864e5).length;const tot=builds.filter(b=>b.done).length;return `<section class="panel stack forgepanel">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h3>🔨 The Forge</h3><span class="muted small">${wk} built this week · ${tot}/${builds.length} overall</span></div>

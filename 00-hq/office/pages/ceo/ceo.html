@@ -162,7 +162,7 @@
 <div class="kx" id="ceo-room">
  <section class="kx-hero" id="hero">
   <div class="kx-hi"><span class="kx-live stale" id="kx-live" title="How old the robot rooms and company data are"><i></i><span>Data age unknown</span></span><span id="clock">—</span></div>
-  <div class="kx-hi" id="countdown" style="font-size:var(--cds-font-size-body)"><span class="kx-pill p-warn"><i></i><span id="cd-pilot">Pilot Day · Mon 16 Nov</span></span><span class="kx-pill p-ok"><i></i><span id="cd-launch">Soft launch · Sun 13 Dec</span></span></div>
+  <div class="kx-hi" id="nextup" style="font-size:var(--cds-font-size-body)"><span class="kx-pill p-ok" id="next-money" hidden><i></i><span></span></span></div>
   <div class="kx-brand"><svg class="kx-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="var(--kv-bark)"/><g fill="var(--kv-leaf)"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g fill="var(--kv-young)"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g fill="var(--kv-gold)"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg><span class="kx-kicker">Kalpavruksha · agents room</span></div>
   <h1 class="kx-h1" id="greet">Kalpavruksha CEO Room</h1>
   <p class="kx-take" id="takeaway" data-source="kpis">—</p>
@@ -188,8 +188,12 @@
    </div>
    <div class="kx-card" id="needs">
     <h3>What needs you next</h3>
-    <p class="kx-note">Your first open tasks, in order. Full list: Work tab → Akhil (CEO).</p>
+    <p class="kx-note" id="need-note">Only you can do these, and nothing is in the way. Full list: Work tab → Akhil (CEO).</p>
     <div class="kx-todo"><ol id="needlist" data-source="needs_you"></ol></div>
+    <details class="kx-more" id="need-more"><summary></summary><ul></ul></details>
+    <details class="kx-more" id="need-later"><summary></summary><ul></ul></details>
+    <details class="kx-more" id="need-over"><summary></summary><ul></ul></details>
+    <div class="kx-hi" id="countdown" style="font-size:var(--cds-font-size-body)"><span class="kx-pill"><i></i><span id="cd-pilot">Pilot Day · Mon 16 Nov</span></span><span class="kx-pill"><i></i><span id="cd-launch">Soft launch · Sun 13 Dec</span></span></div>
    </div>
    <div class="kx-card" id="rooms" data-fetchpriority="high">
     <div class="lr-head"><h3>Live robot rooms</h3><span class="kx-note" id="lr-updated" data-source="live_meta">—</span></div>
@@ -204,7 +208,7 @@
     <div><div class="kx-big" data-source="kpis" data-field="value" data-where="metric=agent_done">—</div><div class="kx-sub">of <span data-source="kpis" data-field="value" data-where="metric=agent_total">—</span> <span id="w-agent">agent tasks</span> done</div></div></div>
     <div class="kx-bar" style="--c:var(--color-ok)"><span id="bar-agent"></span></div></div>
    <div class="kx-card"><div class="kx-stat"><div class="kx-ico" style="--c:var(--color-warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-    <div><div class="kx-big" data-source="kpis" data-field="value" data-where="metric=ceo_open">—</div><div class="kx-sub" id="sub-ceo">tasks waiting on you</div></div></div>
+    <div><div class="kx-big" data-source="kpis" data-field="value" data-where="metric=ceo_open">—</div><div class="kx-sub" id="sub-ceo">steps need you now</div></div></div>
     <p class="kx-note">Accounts, decisions, people. Only you can do these.</p></div>
    <div class="kx-card"><div class="kx-stat"><div class="kx-ico" style="--c:var(--kx-a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1.6-9.7A6 6 0 0 1 20 11a4 4 0 0 1-1 7z"/></svg></div>
     <div><div class="kx-big" data-source="kpis" data-field="value" data-where="metric=workers_ok">—</div><div class="kx-sub">of <span data-source="kpis" data-field="value" data-where="metric=workers_total">—</span> <span id="w-workers">cloud workers</span> ran cleanly last time</div></div></div>
@@ -377,12 +381,12 @@
 
 <script>
 (function(){
- dash.calc('kpis',{inputs:['roadmap','workers','agents'],title:'Headline counts',
+ dash.calc('kpis',{inputs:['roadmap','workers','agents','steps'],title:'Headline counts',
   description:'Roadmap tasks by owner and stage, workers whose last run succeeded, and agents with jobs in the GitHub world queues.',
-  fn:(roadmap,workers,agents)=>{
+  fn:(roadmap,workers,agents,steps)=>{
    const a=roadmap.filter(r=>r.queue==='Agents'), c=roadmap.filter(r=>r.queue!=='Agents');
    return [{metric:'agent_done',value:a.filter(r=>r.status==='done').length},{metric:'agent_total',value:a.length},
-    {metric:'ceo_open',value:c.filter(r=>r.status!=='done').length},{metric:'ceo_done',value:c.filter(r=>r.status==='done').length},
+    {metric:'ceo_open',value:steps.filter(r=>r.group==='now').length},{metric:'ceo_later',value:steps.filter(r=>r.group==='later').length},{metric:'ceo_over',value:steps.filter(r=>r.group==='done').length},{metric:'ceo_done',value:c.filter(r=>r.status==='done').length},
     {metric:'workers_ok',value:workers.filter(w=>w.last_status==='SUCCEEDED').length},{metric:'workers_total',value:workers.length},
     {metric:'agents',value:agents.length}];
  }});
@@ -395,8 +399,8 @@
    return [...m.values()].map(o=>({...o,pct:o.total?Math.round(o.done/o.total*100):0})).sort((x,y)=>y.total-x.total);}});
  dash.calc('done_by_day',{inputs:['roadmap'],title:'Agent tasks done per day',description:'Agent tasks grouped by their done date.',
   fn:(roadmap)=>{const m={}; roadmap.filter(r=>r.queue==='Agents'&&r.done_on).forEach(r=>{m[r.done_on]=(m[r.done_on]||0)+1;}); return Object.keys(m).sort().map(day=>({day,n:m[day]}));}});
- dash.calc('needs_you',{inputs:['roadmap'],title:'Your next tasks',description:'The first five CEO-queue tasks not done yet, in roadmap order.',
-  fn:(roadmap)=>roadmap.filter(r=>r.queue!=='Agents'&&r.status!=='done').slice(0,5)});
+ dash.calc('needs_you',{inputs:['steps'],title:'Your next steps',description:'The steps only you can do, with nothing in the way, most useful first.',
+  fn:(steps)=>steps.filter(r=>r.group==='now').slice(0,5)});
  dash.calc('marketing',{inputs:['roadmap'],title:'Marketing tasks',description:'Roadmap tasks whose text mentions marketing, content, ads, SEO, social or selling.',
   fn:(roadmap)=>roadmap.filter(r=>/market|brand|\bads?\b|caption|post|reel|seo|social|instagram|channel|content|sales|pitch|landing|lighthouse|youtube|telegram|workshop/i.test(r.title)||r.world==='growth')});
  dash.calc('agent_board',{inputs:['roster','agents'],title:'Agents with their models',description:'The roster (role, model, host) matched to the agents list by name.',
@@ -562,22 +566,29 @@
  const pl=(n,w)=>n+' '+w+(n==1?'':'s');
  function cd(){const days=t=>Math.max(0,Math.ceil((new Date(t)-Date.now())/864e5));
   const past=t=>Date.now()>=new Date(t).getTime(), dl=days(LAUNCH.launch);
-  document.getElementById('cd-pilot').textContent=past(LAUNCH.pilot)?'Pilot Day date passed · Mon 16 Nov':'Pilot Day in '+days(LAUNCH.pilot)+' days · Mon 16 Nov';
-  document.getElementById('cd-launch').textContent=past(LAUNCH.launch)?'Soft launch was Sun 13 Dec':'Soft launch in '+dl+' day'+(dl===1?'':'s')+' · Sun 13 Dec';}
+  document.getElementById('cd-pilot').textContent=past(LAUNCH.pilot)?'Past date: Pilot Day, Mon 16 Nov':'Pilot Day in '+days(LAUNCH.pilot)+' days · Mon 16 Nov';
+  document.getElementById('cd-launch').textContent=past(LAUNCH.launch)?'Past date: soft launch, Sun 13 Dec':'Soft launch in '+dl+' day'+(dl===1?'':'s')+' · Sun 13 Dec';}
  tick(); cd(); setInterval(()=>{tick(); cd();},30000);
 
+ // Steps that wait for something else, or are over: folded, each with its reason (31 Dec 2026)
+ function moreSteps(id,group,label,from=0){const d=dash.data('steps'), box=document.getElementById(id); if(d.status!=='ok'||!box) return; const l=d.data.filter(r=>r.group===group).slice(from); box.hidden=!l.length;
+  box.firstElementChild.textContent=label(l.length); box.lastElementChild.replaceChildren(...l.map(r=>{const li=document.createElement('li'); li.append(txt('b',null,r.id+' '),document.createTextNode(r.title+' '),r.why?txt('span','kx-sub','→ '+r.why):''); return li;}));}
+ function nextMoney(){const p=dash.data('book_plan'), e=document.getElementById('next-money'); if(p.status!=='ok') return; const n=p.data.find(x=>Date.parse(x.by)>=Date.now()); e.hidden=!n; if(n) e.lastElementChild.textContent='Next step: ₹'+Number(n.target).toLocaleString('en-IN')+' received by the end of '+n.name;}
  function drawHome(){
+  nextMoney();
   const k=dash.data('kpis'); const v=m=>k.status==='ok'?(k.data.find(r=>r.metric===m)||{}).value:null;
   document.querySelectorAll('#home [data-source=kpis][data-where],#hero [data-source=kpis][data-where]').forEach(e=>{const x=v(e.getAttribute('data-where').split('=')[1]); e.textContent=x==null?'—':x;});
   const t=document.getElementById('takeaway');
   if(k.status==='ok'){const pct=v('agent_total')?Math.round(v('agent_done')/v('agent_total')*100):0;
-   t.textContent='Your AI team has finished '+pct+'% of its roadmap. '+pl(v('ceo_open'),'task')+(v('ceo_open')==1?' is':' are')+' waiting on you, and '+v('workers_ok')+' of '+pl(v('workers_total'),'cloud worker')+' ran cleanly last time.';
+   t.textContent='Your AI team has finished '+pct+'% of its roadmap. '+pl(v('ceo_open'),'step')+(v('ceo_open')==1?' needs':' need')+' you now, and '+v('workers_ok')+' of '+pl(v('workers_total'),'cloud worker')+' ran cleanly last time.';
    const sub=(id,t)=>{const e=document.getElementById(id); if(e) e.textContent=t;};
-   sub('sub-ceo',(v('ceo_open')==1?'task':'tasks')+' waiting on you'); sub('w-agent',v('agent_total')==1?'agent task':'agent tasks'); sub('w-workers',v('workers_total')==1?'cloud worker':'cloud workers');
+   sub('sub-ceo',(v('ceo_open')==1?'step needs':'steps need')+' you now · '+v('ceo_later')+' more wait for something else first');
+   sub('need-note','Only you can do these, and nothing is in the way. Full list: Work tab → Akhil (CEO).');
+   moreSteps('need-more','now',n=>pl(n,'more step')+' only you can do',5); moreSteps('need-later','later',n=>pl(n,'step')+(n==1?' waits':' wait')+' for something else first'); moreSteps('need-over','done',n=>pl(n,'old step')+(n==1?' isn’t':' aren’t')+' needed any more'); sub('w-agent',v('agent_total')==1?'agent task':'agent tasks'); sub('w-workers',v('workers_total')==1?'cloud worker':'cloud workers');
    requestAnimationFrame(()=>{document.getElementById('bar-agent').style.transform='translateX('+(Math.min(100,pct)-100)+'%)';});} else t.textContent='—';
   drawScene();
   const n=dash.data('needs_you'), ol=document.getElementById('needlist');
-  if(n.status==='ok'&&!n.data.length) empty(ol,'Nothing is waiting for you right now. The agents are working.'); else if(n.status==='ok') ol.replaceChildren(...n.data.map(r=>{const li=document.createElement('li'); li.dataset.key=r.id; li.append(txt('span','id',r.id),txt('span','tx',r.title)); return li;})); else if(n.status==='error') fail(ol,'roadmap');
+  if(n.status==='ok'&&!n.data.length) empty(ol,'Nothing is waiting for you right now. The agents are working.'); else if(n.status==='ok') ol.replaceChildren(...n.data.map(r=>{const li=document.createElement('li'); li.dataset.key=r.id; li.append(txt('span','id',r.id),txt('span','tx',r.title+(r.why?' · '+r.why:''))); return li;})); else if(n.status==='error') fail(ol,'roadmap');
   const w=dash.data('worlds'), wl=document.getElementById('worldlist');
   const NAME={HQ:'HQ',b1:'BotBhai',b2:'JobCard',b3:'Kits',b4:'Tab Lifeboat',b5:'Deals & Tools',b6:'Ledger Peaks',b7:'Trading Lab',design:'Design',growth:'Growth'};
   if(w.status==='ok') wl.replaceChildren(...w.data.map((r,i)=>{const row=txt('div'); row.style.cssText='display:flex;flex-direction:column;gap:.35rem;min-width:0';

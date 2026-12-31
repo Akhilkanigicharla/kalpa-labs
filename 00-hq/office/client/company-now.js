@@ -29,12 +29,14 @@
   function draw() {
     const box = document.getElementById("now"), book = dash.data("book"), work = dash.data("agents_now"), num = dash.data("numbers"), plan = dash.data("book_plan"); if (!box) return;
     if (book.status !== "ok" || plan.status !== "ok") { box.replaceChildren(h("h3", null, "The plan and all 101 agents"), h("p", "kx-note", book.status === "loading" ? "Loading the plan…" : "The company book isn't loaded here yet.")); return; }
-    const key = JSON.stringify([book.at, work.at, num.at, q, filter]); if (key === shown) return; shown = key;
+    const key = JSON.stringify([book.at, work.at, num.at, dash.data("shops").at, q, filter]); if (key === shown) return; shown = key;
     const by = Object.fromEntries((work.data || []).map(r => [r.id, r])), n = m => (num.data || []).find(r => r.metric === m) || {}, got = Number(n("received").value) || 0;
     const goal = plan.data[plan.data.length - 1], next = plan.data.find(p => Date.parse(p.by) >= Date.now()) || goal, busy = book.data.filter(a => by[a.id] && by[a.id].last).length;
     const bar = h("div", "kx-bar", h("span")); bar.firstChild.style.cssText = `transform:translateX(${Math.min(100, got / goal.target * 100) - 100}%);--c:var(--color-ok)`;
-    const five = h("div", "n-five", ...[["received_week", "Money in, last 7 days", 1], ["payments_week", "Payments, last 7 days"], ["visitors_week", "Visitors, last 7 days"], ["finished_week", "Jobs finished and checked, last 7 days"], ["on_sale", "Products a stranger can buy"]]
+    const five = h("div", "n-five", ...[["received_week", "Money in, last 7 days", 1], ["payments_week", "Payments, last 7 days"], ["visitors_week", "Visitors, last 7 days"], ["finished_week", "Jobs finished and checked, last 7 days"]]
       .map(([m, label, money]) => { const v = n(m).value; return h("div", "kx-fact", h("div", "k", label), h("div", "kx-count", v == null || v === "" ? "Not counted yet" : money ? inr(v) : String(v))); }));
+    const shop = dash.data("shops"), sold = (shop.data || []).filter(s => s.india || s.abroad), fact = h("div", "kx-fact", h("div", "k", "Products with an open pay page"), h("div", "kx-count", shop.status === "ok" ? String(sold.length) : "Not counted yet"));
+    five.append(fact); const names = shop.status === "ok" && h("p", "kx-note", sold.length ? `Open pay pages: ${sold.map(s => s.name + (s.abroad ? "" : " (India only)")).join(", ")}. Seen on the live site ${new Date(shop.at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}. Open means the Pay button works. It doesn't mean the product is finished.` : "No pay page takes money right now.");
     const find = h("input", "kx-search"); find.type = "search"; find.maxLength = 60; find.placeholder = "Find an agent, e.g. legal, video, tester"; find.setAttribute("aria-label", "Find an agent"); find.value = q; find.id = "now-q";
     find.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { q = find.value; draw(); const f = document.getElementById("now-q"); f.focus(); f.setSelectionRange(q.length, q.length); }, 200); });
     const chips = [["all", `All ${book.data.length}`], ["none", "Nothing finished yet"], ["done", "Has finished work"]].map(([k, t]) => { const b = h("button", "kx-btn", t); b.type = "button"; b.setAttribute("aria-pressed", String(filter === k)); b.addEventListener("click", () => { filter = k; draw(); }); return b; });
@@ -44,7 +46,7 @@
       const d = h("details", null, h("summary", null, h("b", null, t), h("span", "kx-sub", `${list.length} agent${list.length === 1 ? "" : "s"} · ${all.filter(a => by[a.id] && by[a.id].last).length} with finished work`)));
       const fill = () => { if (d.open && d.children.length === 1) { if (/legal/i.test(t)) d.append(h("p", "kx-note", "An AI review, never an advocate's opinion.")); d.append(h("div", "n-list", ...list.map(a => agent(a, by[a.id])))); } };
       d.addEventListener("toggle", () => { d.open ? open.add(t) : open.delete(t); fill(); }); d.open = open.has(t) || !!words; fill(); return d; });
-    box.replaceChildren(h("h3", null, `The plan: ${inr(goal.target)} received by 31 March 2027`), h("p", "kx-note", `${inr(got)} has arrived so far. The step now is ${inr(next.target)} by the end of ${next.name}. Only real payments count.`), bar, five,
+    box.replaceChildren(h("h3", null, `The plan: ${inr(goal.target)} received by 31 March 2027`), h("p", "kx-note", `${inr(got)} has arrived so far. The step now is ${inr(next.target)} by the end of ${next.name}. Only real payments count.`), bar, five, names || null,
       h("h3", null, `All ${book.data.length} agents, one target each`), h("p", "kx-note", `${busy} have finished work that passed its check. Tap a team to see each agent's target, next job and last finished job.`),
       h("div", "kx-filter", find), h("div", "kx-filter", ...chips), teams.some(Boolean) ? h("div", "n-teams", ...teams.filter(Boolean)) : h("p", "kx-empty", "No agent matches. Clear the search or pick All."));
   }

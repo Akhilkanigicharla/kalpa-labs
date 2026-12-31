@@ -62,6 +62,12 @@ class Brake(unittest.TestCase):
             self.assertIn(part, line)
         self.assertNotIn("\n", line)
 
+    def test_a_rewrite_round_is_never_blocked_by_the_round_it_replaces(self):
+        q = [draft("M-post-2026w52-copy", stage="copy-r1-old"), todo("M-post-2026w52-copy-r2", stage="copy")]
+        self.assertEqual(B.held(q, ON, NO_FILE), [])  # swarm.rewrite marked round 1 as replaced: it is history
+        q[0]["stage"] = "copy"
+        self.assertEqual([r for _, r in B.held(q, ON, NO_FILE)], ["unread"])
+
     def test_skips_a_job_rejected_the_last_two_times_but_not_after_one_good_draft(self):
         bad = [draft("R-x-20261229", "rejected", updated="2026-12-29"), draft("R-x-20261230", "rejected", updated="2026-12-30")]
         self.assertEqual([r for _, r in B.held(bad + [todo("R-x-20261231")], ON, NO_FILE)], ["failing"])

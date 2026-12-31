@@ -1,6 +1,6 @@
 """Repeat-draft brake (31 Dec 2026, second design). Measured that day: 383 drafts sat in status `review` (passed the
-automatic checker, never read), and they were only 230 different jobs: 153 were one more draft of a job that already
-had an unread draft (marketing 142, legal 9, advisory 2), mostly new rounds (-r2, -r3) of the same week's post.
+automatic checker, never read). 160 of marketing's 282 were old rounds that the swarm's rewrite had already replaced
+(stage "...-old"); they are history, not work, and the brake ignores them so a rewrite round is never blocked.
 
 It never pauses a team. With KL_REVIEW_BRAKE=1 the runner skips ONE fresh job, for this run only, when that same job
   1. already has a draft waiting unread (reason "unread"), or
@@ -44,9 +44,14 @@ def fresh(task):
             and not task.get("tries") and not task.get("vigil_notes") and not task.get("held_draft"))
 
 
+def replaced(task):
+    """An old round the swarm's rewrite already replaced (swarm.rewrite marks the stage, a crew change marks the id)."""
+    return str(task.get("stage") or "").endswith("-old") or str(task.get("id") or "").endswith("-old")
+
+
 def why(task, queue, read=read_draft):
     """Why this fresh job is skipped this run: "unread", "failing", "empty", or None when it should run."""
-    same = [t for t in queue if t is not task and job(t.get("id")) == job(task.get("id"))]
+    same = [t for t in queue if t is not task and not replaced(t) and job(t.get("id")) == job(task.get("id"))]
     if any(t.get("status") == "review" for t in same):
         return "unread"
     closed = sorted((t for t in same if t.get("status") in ("done", "rejected")), key=lambda t: t.get("updated") or "")

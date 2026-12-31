@@ -1,0 +1,12 @@
+{
+ "id": "A631-PAGES",
+ "title": "Ledger Peaks page gives 404 on the live site, so quest b6c can't be won yet",
+ "next": [
+  "When the page is live, add its headline as the words of quest b6c in 00-hq/office/quests.json"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T09:17:17+00:00",
+ "pr": 402,
+ "at": "2026-12-31T09:17:17+00:00"
+}

@@ -30,6 +30,7 @@ NEED = ("id", "at", "who", "asked", "changed", "where", "proof", "result", "know
 SLUG = re.compile(r"[^a-z0-9]+")
 
 
+SKEW = 60  # seconds an entry's time may be ahead of the clock that checks it
 ID = re.compile(r"\d{8}T\d{6}Z-[a-z0-9-]{1,110}")  # 20261231T100000Z-claude-c65a: never a path
 
 
@@ -66,9 +67,19 @@ def problems(e):
     return out
 
 
-def add(e, root=ROOT):
-    """Write one entry; refuses an invalid one. Returns its path."""
-    at = datetime.now(timezone.utc) if not e.get("at") else datetime.strptime(e["at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+def ts(s):
+    return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def add(e, root=ROOT, clock=None, past=False):
+    """Write one entry; refuses an invalid one. Returns its path. Its time is taken from the clock (clock: a datetime, for
+    tests). past=True lets a back-fill give the time a change happened (a merge time); never later than the clock."""
+    now = clock or datetime.now(timezone.utc)
+    if e.get("at") and not past:
+        raise ValueError("at is taken from the clock, never typed (31 Dec 2026)")
+    at = ts(e["at"]) if e.get("at") else now
+    if (at - now).total_seconds() > SKEW:
+        raise ValueError(f"at {e['at']} is later than now")
     e = dict(e, at=at.strftime("%Y-%m-%dT%H:%M:%SZ"))
     e.setdefault("id", new_id(at, e.get("who") or {"kind": "unknown", "name": "x"}))
     bad = problems(e)
@@ -183,6 +194,12 @@ def _old(base, path, root):
     return json.loads(out.stdout) if out.returncode == 0 and out.stdout.strip() else None
 
 
+def _made(path, root):
+    """When the commit that added this file was made (its committer time), or None."""
+    out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%cI", "-1", "HEAD", "--", path], cwd=root, capture_output=True, text=True)
+    return datetime.fromisoformat(out.stdout.strip()).astimezone(timezone.utc) if out.returncode == 0 and out.stdout.strip() else None
+
+
 def check(base="origin/main", warn=False, root=ROOT, files=None):
     """Every entry added on this branch is valid and none is edited or deleted; a fact keeps every earlier value; a branch
     that changes code adds at least one entry. warn: report only (the first two days). Returns the exit code.
@@ -196,6 +213,9 @@ def check(base="origin/main", warn=False, root=ROOT, files=None):
                 continue
             new.append(f)
             e = _load(os.path.join(root, f), bad, f)
+            made = _made(f, root) if files is None else None
+            if isinstance(e, dict) and made and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", str(e.get("at"))) and ts(e["at"]) > made:
+                bad.append(f"{f}: at {e['at']} is later than the commit that added it ({made:%Y-%m-%dT%H:%M:%SZ})")
             bad += [f"{f}: {x}" for x in problems(e)] if isinstance(e, dict) else ([] if e is None else [f"{f}: not an entry"])
         elif f.startswith("00-hq/record/facts/") and f.endswith(".json"):
             if st == "D":
@@ -220,7 +240,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add")
-    for k in ("who", "known-by", "asked", "changed", "result", "cause", "purpose", "checked-by", "replaces", "next", "at"):
+    for k in ("who", "known-by", "asked", "changed", "result", "cause", "purpose", "checked-by", "replaces", "next"):
         a.add_argument("--" + k)
     a.add_argument("--where", action="append", default=[])
     a.add_argument("--proof", action="append", default=[])
@@ -238,7 +258,7 @@ def main(argv=None):
         kind, _, name = (o.who or "unknown:?").partition(":")
         e = {"who": {"kind": kind, "name": name or kind, "known_by": o.known_by}, "asked": o.asked, "changed": o.changed,
              "where": o.where, "proof": o.proof, "result": o.result, "known": "inferred" if o.inferred else "seen"}
-        e.update({k: v for k, v in (("cause", o.cause), ("purpose", o.purpose), ("checked_by", o.checked_by), ("replaces", o.replaces), ("next", o.next), ("at", o.at)) if v})
+        e.update({k: v for k, v in (("cause", o.cause), ("purpose", o.purpose), ("checked_by", o.checked_by), ("replaces", o.replaces), ("next", o.next)) if v})
         print(add(e))
     elif o.cmd == "fact":
         if o.set is not None:

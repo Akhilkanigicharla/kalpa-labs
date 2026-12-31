@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T10:58:01Z",
+ "at": "2026-12-31T10:56:20Z",
  "asked": "Why did the gold bot stop on 28 December",
  "changed": "Gold demo bot off from 28 Dec 18:45 server time; restarted 31 Dec with 5 to 15 trades a day",
  "where": [
@@ -19,5 +19,5 @@
   "name": "C65a",
   "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
  },
- "id": "20261231T105801Z-claude-c65a"
+ "id": "20261231T105620Z-claude-c65a"
 }

@@ -17,7 +17,7 @@
  "result": "works",
  "known": "seen",
  "checked_by": "the coordinator session (recounted the 44 trades)",
- "replaces": "20261231T105800Z-claude-c65a",
+ "replaces": "20261231T105619Z-claude-c65a",
  "cause": "About 1 trade in 4 wins (real demo 30 Nov-31 Dec: 12 of 44, 27%, minus $250.36; 8 of 40 without four tiny wins). The 40% and 62% given before were simulated and counted trades closed cents past entry as wins, and the 24 December profit totals came from a replay error",
  "next": "44 trades cannot prove or disprove a long-run profit; more demo weeks are needed",
  "id": "20261231T110800Z-claude-c65a"

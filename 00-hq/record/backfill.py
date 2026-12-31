@@ -54,7 +54,7 @@ def main(since, until):
             e["purpose"] = "From the PR's own text (before the change): " + " ".join(before.group(1).split())[:300]
         e["id"] = W.new_id(W.datetime.strptime(e["at"], "%Y-%m-%dT%H:%M:%SZ"), e["who"]) + f"-pr{p['number']}"
         try:
-            W.add(e)
+            W.add(e, past=True)
             n += 1
         except ValueError as x:
             print(f"PR {p['number']}: {x}")
@@ -72,7 +72,7 @@ def main(since, until):
              "where": [f"commit {sha[:9]}"], "proof": [f"commit {sha[:9]}"], "result": "unknown", "known": "inferred"}
         e["id"] = W.new_id(when, e["who"]) + f"-{sha[:7]}"
         try:
-            W.add(e)
+            W.add(e, past=True)
             n += 1
         except ValueError as x:
             print(f"{sha[:9]}: {x}")

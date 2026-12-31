@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T10:58:02Z",
+ "at": "2026-12-31T10:56:21Z",
  "asked": "Why is the site not updating, and why are the Pay buttons still open",
  "changed": "Site deploys paused until the Netlify billing cycle resets about 10 Jan; the fix closing the Pay buttons is ready but not live",
  "where": [
@@ -19,5 +19,5 @@
   "name": "C65a",
   "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
  },
- "id": "20261231T105802Z-claude-c65a"
+ "id": "20261231T105621Z-claude-c65a"
 }

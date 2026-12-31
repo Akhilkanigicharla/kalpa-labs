@@ -11,10 +11,10 @@ who = {"kind": "claude", "name": "C65a", "known_by": "session:cse_x"}
 e = {"who": who, "asked": "job OW-x", "changed": "grounding: jobs name their files", "where": ["PR 417"],
      "proof": ["run 1"], "result": "works", "known": "seen", "cause": "jobs went out with no files, so models refused",
      "at": "2026-12-31T10:00:00Z"}
-p = W.add(e, r)
+p = W.add(e, r, past=True)
 assert p.endswith("00-hq/record/entries/2026-12-31/20261231T100000Z-claude-c65a.json"), p
 try:
-    W.add(e, r); raise SystemExit("an entry was written twice")
+    W.add(e, r, past=True); raise SystemExit("an entry was written twice")
 except ValueError as x:
     assert "never edited" in str(x)
 for bad, why in ((dict(e, checked_by="C65a", at="2026-12-31T10:00:01Z"), "checked_by may not be the writer"),
@@ -22,13 +22,13 @@ for bad, why in ((dict(e, checked_by="C65a", at="2026-12-31T10:00:01Z"), "checke
                  (dict(e, who={"kind": "claude", "name": "y"}, at="2026-12-31T10:00:03Z"), "known_by"),
                  (dict(e, proof=[], at="2026-12-31T10:00:04Z"), "missing proof")):
     try:
-        W.add(bad, r); raise SystemExit(f"accepted: {why}")
+        W.add(bad, r, past=True); raise SystemExit(f"accepted: {why}")
     except ValueError as x:
         assert why in str(x), (why, str(x))
 es = W.entries(r)
 assert len(es) == 1 and not es[0]["_checked"]
 # a correction replaces the old entry
-W.add(dict(e, at="2026-12-31T11:00:00Z", cause="no files were attached by code", replaces=es[0]["id"]), r)
+W.add(dict(e, at="2026-12-31T11:00:00Z", cause="no files were attached by code", replaces=es[0]["id"]), r, past=True)
 # facts: simulated replaced by simulated; real is its own key; disputed shows both
 W.set_fact("gold.v2_2.profit_double_costs", "6047", "USD", "2018-2026 walk-forward", "simulated", "entry-brain-2026-12-24.md", as_of="2026-12-24", root=r)
 W.set_fact("gold.v2_2.profit_double_costs", "-743", "USD", "2018-2026 broker lots", "simulated", "GitHub run 51720556180", "Kw7Z", as_of="2026-12-25", root=r)
@@ -53,7 +53,7 @@ print("work record: all checks passed")
 
 # pick.py: a model only picks ids; code refuses unknown ids and prints; a second family confirms; no model = exact only
 import pick as P  # noqa: E402
-W.add(dict({k: v for k, v in e.items() if k != "cause"}, at="2026-12-31T12:00:00Z", changed="site: home page white", purpose="From the PR's own text (before the change): the page was dark"), r)
+W.add(dict({k: v for k, v in e.items() if k != "cause"}, at="2026-12-31T12:00:00Z", changed="site: home page white", purpose="From the PR's own text (before the change): the page was dark"), r, past=True)
 idx = {"entries": [{k: v for k, v in x.items() if not k.startswith("_")} for x in W.entries(r)], "facts": W.all_facts(r),
        "lists": {"sale": "On sale: Map Story skill Rs 299", "pending": ""}}
 lines, by = P.items(idx)

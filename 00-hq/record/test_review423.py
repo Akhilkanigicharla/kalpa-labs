@@ -20,7 +20,7 @@ def git(d, *a):
 def repo():
     d = tempfile.mkdtemp()
     git(d, "init", "-q", "-b", "main"); git(d, "config", "user.email", "t@x"); git(d, "config", "user.name", "t")
-    W.add(dict(base, at="2026-12-31T10:00:00Z"), d)
+    W.add(dict(base, at="2026-12-31T10:00:00Z"), d, past=True)
     open(os.path.join(d, "app.py"), "w").write("x = 1\n")
     git(d, "add", "-A"); git(d, "commit", "-qm", "base")
     return d, git(d, "rev-parse", "HEAD").strip()
@@ -46,7 +46,7 @@ for how in ("edit", "delete"):
 d, sha = repo()
 W.set_fact("g.x", "5", "%", "Dec", "real", "s", as_of="2026-12-30", root=d); git(d, "add", "-A"); git(d, "commit", "-qm", "f"); sha = git(d, "rev-parse", "HEAD").strip()
 f = W.fact("g.x", d); f["history"][0]["value"] = "9"; json.dump(f, open(W.fact_path("g.x", d), "w"))
-W.add(dict(base, at="2026-12-31T11:00:00Z"), d); git(d, "add", "-A"); git(d, "commit", "-qm", "rewrite")
+W.add(dict(base, at="2026-12-31T11:00:00Z"), d, past=True); git(d, "add", "-A"); git(d, "commit", "-qm", "rewrite")
 assert W.check(base=sha, root=d) == 1
 os.makedirs(os.path.join(d, "00-hq/record/entries/2026-12-31"), exist_ok=True)
 assert W.check(files=[("A", "00-hq/record/entries/2026-12-31/bad.json")], root=d) == 1  # missing file is reported, not skipped
@@ -56,10 +56,10 @@ n = E.score([{"q": "who is the prime minister", "expect": "none"}], {"entries": 
 assert n["right"] == 0 and n["no result"] == 1, n
 # 8. why mid-sentence and in Tenglish; a who question with a failure word; "empty" is a failure word
 r = tempfile.mkdtemp()
-W.add(dict(base, at="2026-12-31T10:00:00Z", changed="gold bot audit", cause="it wins 1 trade in 4"), r)
+W.add(dict(base, at="2026-12-31T10:00:00Z", changed="gold bot audit", cause="it wins 1 trade in 4"), r, past=True)
 W.add(dict(base, at="2026-12-31T10:01:00Z", changed="page made white", purpose="From the PR's own text: the page was dark",
-           who=dict(who, name="C69D")), r)
-W.add(dict(base, at="2026-12-31T10:02:00Z", changed="fixed the broken menu", who=dict(who, name="DaK6")), r)
+           who=dict(who, name="C69D")), r, past=True)
+W.add(dict(base, at="2026-12-31T10:02:00Z", changed="fixed the broken menu", who=dict(who, name="DaK6")), r, past=True)
 idx = {"entries": [{k: v for k, v in x.items() if not k.startswith("_")} for x in W.entries(r)], "facts": [], "lists": {}}
 lines, by = P.items(idx)
 pid = {it["changed"]: k for k, (_, it) in by.items()}
@@ -88,7 +88,7 @@ for args in (("", "%", "Dec"), ("5", "%", "")):
     except ValueError:
         pass
 # 11. "today" is India's day; a day lists newest first, by the writer asked about; the sale list makes no date claim
-W.add(dict(base, at="2026-12-30T20:00:00Z", changed="late change"), r)  # 1:30 AM on 31 Dec in India
+W.add(dict(base, at="2026-12-30T20:00:00Z", changed="late change"), r, past=True)  # 1:30 AM on 31 Dec in India
 idx = {"entries": [{k: v for k, v in x.items() if not k.startswith("_")} for x in W.entries(r)], "facts": [], "lists": {}}
 t = P.show_day("L:today", idx, "what happened today", datetime(2026, 12, 30, 20, 30, tzinfo=timezone.utc))
 assert "2026-12-31" in t and "late change" in t and t.index("fixed the broken menu") < t.index("late change"), t
@@ -104,6 +104,26 @@ big = {"entries": [dict(base, id=f"20261231T10{i:04d}Z-claude-c65a", at="2026-12
                    for i in range(2000)], "facts": [], "lists": {}}
 assert len(P.PICK + "\n".join(P.items(big, "change number 1999")[0])) < 14000
 assert any("change number 1999 " in ln for ln in P.items(big, "change number 1999")[0])
+# 14 (the coordinator's, 31 Dec 12:03): a time is taken from the clock, never typed; never later than now or its commit
+from datetime import timedelta  # noqa: E402
+try:
+    W.add(dict(base, at="2026-12-31T10:00:00Z"), tempfile.mkdtemp()); raise SystemExit("a typed time was accepted")
+except ValueError as x:
+    assert "from the clock" in str(x)
+try:
+    W.add(dict(base, at="2027-06-01T00:00:00Z"), tempfile.mkdtemp(), past=True); raise SystemExit("a future time was accepted")
+except ValueError as x:
+    assert "later than now" in str(x)
+t = datetime(2026, 12, 31, 12, 0, 5, tzinfo=timezone.utc)
+assert W.add(dict(base), tempfile.mkdtemp(), clock=t).endswith("20261231T120005Z-claude-c65a.json")
+d, sha = repo()
+W.add(dict(base), d, clock=datetime.now(timezone.utc) + timedelta(seconds=50))  # written 50 s "ahead" of the commit below
+git(d, "add", "-A"); git(d, "commit", "-qm", "ahead", "--date=now")
+os.environ["GIT_COMMITTER_DATE"] = (datetime.now(timezone.utc) - timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+W.add(dict(base, who=dict(who, name="late")), d, clock=datetime.now(timezone.utc))
+git(d, "add", "-A"); git(d, "commit", "-qm", "late")
+del os.environ["GIT_COMMITTER_DATE"]
+assert W.check(base=sha, root=d) == 1  # both entries carry times after their commits
 # 13. the back-fill reads to the last second of its day
 assert "T23:59:59Z" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "backfill.py")).read()
 print("review of PR 423: all checks passed")

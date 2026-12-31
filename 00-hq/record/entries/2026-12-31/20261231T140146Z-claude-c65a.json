@@ -1,0 +1,26 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Times in the record must be when the entry was written, never later (the coordinator's finding, 31 Dec 12:03 UTC)",
+ "changed": "Five entries of 31 Dec had typed times 1 to 9 minutes later than the commits that added them; rewritten before the merge with times at those commits",
+ "where": [
+  "PR 423",
+  "00-hq/record/entries/2026-12-31/20261231T105619Z-claude-c65a.json",
+  "00-hq/record/entries/2026-12-31/20261231T105620Z-claude-c65a.json",
+  "00-hq/record/entries/2026-12-31/20261231T105621Z-claude-c65a.json",
+  "00-hq/record/entries/2026-12-31/20261231T105622Z-unknown-likely-antigravity-made-straight-to-main.json",
+  "00-hq/record/entries/2026-12-31/20261231T120104Z-claude-c65a.json"
+ ],
+ "proof": [
+  "git log of commits 1814f162f and 6d2e9a77e"
+ ],
+ "result": "works",
+ "known": "seen",
+ "cause": "The entries' times were typed by hand when they were written, ahead of the clock; the code now takes the time from the clock and the check refuses one later than its commit",
+ "next": "The exact second each was written is not known; each time is now its commit's time or a few seconds before it",
+ "at": "2026-12-31T14:01:46Z",
+ "id": "20261231T140146Z-claude-c65a"
+}

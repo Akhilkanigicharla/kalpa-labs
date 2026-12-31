@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-25T21:27:56Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "chore(deals): update Amazon.in Dec 2026 rates from kalpalabs21-21 dashboard and close C68",
+ "where": [
+  "commit 923193f88"
+ ],
+ "proof": [
+  "commit 923193f88"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261225T212756Z-unknown-commit-author-akhilkanigicharla-923193f"
+}

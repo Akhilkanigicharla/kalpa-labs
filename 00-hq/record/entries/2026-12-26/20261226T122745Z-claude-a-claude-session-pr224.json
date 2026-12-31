@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:27:45Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 224: b4: Tab Lifeboat store listing in 13 languages + white screenshots (draft)",
+ "where": [
+  "PR 224"
+ ],
+ "proof": [
+  "merge commit d79951304"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122745Z-claude-a-claude-session-pr224"
+}

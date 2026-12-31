@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-30T17:48:58Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "b7 bot: state 2026-12-30",
+ "where": [
+  "commit 25ab75f6a"
+ ],
+ "proof": [
+  "commit 25ab75f6a"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261230T174858Z-unknown-commit-author-akhilkanigicharla-25ab75f"
+}

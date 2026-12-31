@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:28:52Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 313: Shorts assembler: cut a vertical Short with ffmpeg (free)",
+ "where": [
+  "PR 313"
+ ],
+ "proof": [
+  "merge commit 1c66d98b0"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122852Z-claude-a-claude-session-pr313"
+}

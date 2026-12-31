@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T15:34:48Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 356: Brain record knows what the company does; nothing private on the public list",
+ "where": [
+  "PR 356"
+ ],
+ "proof": [
+  "merge commit 013fb1cf9"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T153448Z-claude-a-claude-session-pr356"
+}

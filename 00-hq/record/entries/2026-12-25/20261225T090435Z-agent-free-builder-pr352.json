@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T09:04:35Z",
+ "who": {
+  "kind": "agent",
+  "name": "free builder",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 352: Autoship: Explain a jump in AI spend in one plain sentence",
+ "where": [
+  "PR 352"
+ ],
+ "proof": [
+  "merge commit cf131e063"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T090435Z-agent-free-builder-pr352"
+}

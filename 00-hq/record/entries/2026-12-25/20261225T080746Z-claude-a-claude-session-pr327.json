@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T08:07:46Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 327: Agents: the checkers really open again (follow-up to #317)",
+ "where": [
+  "PR 327"
+ ],
+ "proof": [
+  "merge commit 88d670e80"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T080746Z-claude-a-claude-session-pr327"
+}

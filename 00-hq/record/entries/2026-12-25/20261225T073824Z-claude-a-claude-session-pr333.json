@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T07:38:24Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 333: Free builder: keep finished work whose checks came late",
+ "where": [
+  "PR 333"
+ ],
+ "proof": [
+  "merge commit b42aa132e"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T073824Z-claude-a-claude-session-pr333"
+}

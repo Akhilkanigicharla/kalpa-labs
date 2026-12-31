@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T22:40:25Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 392: feat(marketing): add automatic MP4 Reel/Shorts renderer",
+ "where": [
+  "PR 392"
+ ],
+ "proof": [
+  "merge commit 259194f30"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T224025Z-unknown-akhilkanigicharla-pr392"
+}

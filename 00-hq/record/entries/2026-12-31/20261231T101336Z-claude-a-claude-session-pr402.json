@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-31T10:13:36Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 402: The CEO Room and the Kingdom on one private page, fresh every 2 hours without Claude (A631)",
+ "where": [
+  "PR 402"
+ ],
+ "proof": [
+  "merge commit 4a2585004"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261231T101336Z-claude-a-claude-session-pr402"
+}

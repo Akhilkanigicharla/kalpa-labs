@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T06:38:24Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 311: Truthful facts: fix stale sale status + gate false free claims + daily live check",
+ "where": [
+  "PR 311"
+ ],
+ "proof": [
+  "merge commit f9b18a81b"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T063824Z-claude-a-claude-session-pr311"
+}

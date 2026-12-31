@@ -1,0 +1,18 @@
+{
+ "key": "gold.v2_2.win_rate_sim",
+ "kind": "simulated",
+ "unit": "% of trades won",
+ "period": "2018-2026 walk-forward, v1.8 entries with v2.2 exits",
+ "history": [
+  {
+   "value": "39.4",
+   "unit": "% of trades won",
+   "period": "2018-2026 walk-forward, v1.8 entries with v2.2 exits",
+   "as_of": "2026-12-24",
+   "source": "07-trading/research/validation/entry-brain-2026-12-24.md (GitHub run 51590582211)",
+   "checked_by": null,
+   "note": "simulated, not demo results",
+   "status": "current"
+  }
+ ]
+}

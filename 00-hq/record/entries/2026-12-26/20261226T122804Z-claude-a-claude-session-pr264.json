@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:28:04Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 264: Smoother bars on phones, with a check that keeps them smooth (A614)",
+ "where": [
+  "PR 264"
+ ],
+ "proof": [
+  "merge commit e46cd3407"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122804Z-claude-a-claude-session-pr264"
+}

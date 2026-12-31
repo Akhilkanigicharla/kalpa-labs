@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T06:45:44Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 303: Home tree page with more animation (breeze, birds, leaves) and a chat that keeps its rules (preview, not for deploy)",
+ "where": [
+  "PR 303"
+ ],
+ "proof": [
+  "merge commit 8d0491240"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T064544Z-claude-a-claude-session-pr303"
+}

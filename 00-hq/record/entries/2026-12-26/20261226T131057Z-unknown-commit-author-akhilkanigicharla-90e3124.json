@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T13:10:57Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "fix(ci): bump pillow==13.0.0 in render-reels.yml (CVE-2026-112390)",
+ "where": [
+  "commit 90e3124c1"
+ ],
+ "proof": [
+  "commit 90e3124c1"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T131057Z-unknown-commit-author-akhilkanigicharla-90e3124"
+}

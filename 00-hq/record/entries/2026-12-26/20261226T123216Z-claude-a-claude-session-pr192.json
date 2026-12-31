@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:32:16Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 192: Marketing PDF desk on Stirling PDF (from the 22 Dec reels)",
+ "where": [
+  "PR 192"
+ ],
+ "proof": [
+  "merge commit cc452f431"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123216Z-claude-a-claude-session-pr192"
+}

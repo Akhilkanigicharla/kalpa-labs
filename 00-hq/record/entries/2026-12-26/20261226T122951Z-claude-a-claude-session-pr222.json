@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:29:51Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 222: Marketing: free directory packs + outreach drafts (23 Dec), all waiting for Akhil's tap",
+ "where": [
+  "PR 222"
+ ],
+ "proof": [
+  "merge commit 0ded50f61"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122951Z-claude-a-claude-session-pr222"
+}

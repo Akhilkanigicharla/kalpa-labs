@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T16:30:38Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 369: fix(safety): harden trading guards, PII regexes, webhooks, and affiliate checks",
+ "where": [
+  "PR 369"
+ ],
+ "proof": [
+  "merge commit 37abcfd40"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T163038Z-unknown-akhilkanigicharla-pr369"
+}

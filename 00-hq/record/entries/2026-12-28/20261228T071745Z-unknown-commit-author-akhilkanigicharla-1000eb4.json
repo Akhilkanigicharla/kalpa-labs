@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-28T07:17:45Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(site,map-story): add standalone Route Movie (A to B) animator and declutter homepage to 9 ready products",
+ "where": [
+  "commit 1000eb4d6"
+ ],
+ "proof": [
+  "commit 1000eb4d6"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261228T071745Z-unknown-commit-author-akhilkanigicharla-1000eb4"
+}

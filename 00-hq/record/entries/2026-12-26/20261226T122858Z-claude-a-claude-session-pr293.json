@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:28:58Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 293: Shorts: finish a Canva clip with captions, an AI label and an end card",
+ "where": [
+  "PR 293"
+ ],
+ "proof": [
+  "merge commit 37e8bee03"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122858Z-claude-a-claude-session-pr293"
+}

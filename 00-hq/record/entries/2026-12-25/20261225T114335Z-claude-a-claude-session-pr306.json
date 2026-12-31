@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T11:43:35Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 306: A622: wire the 6 craft skills into the agents + gate against shipping the black theme",
+ "where": [
+  "PR 306"
+ ],
+ "proof": [
+  "merge commit bfcbe4467"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114335Z-claude-a-claude-session-pr306"
+}

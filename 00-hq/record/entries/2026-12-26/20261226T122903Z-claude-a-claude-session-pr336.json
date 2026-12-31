@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:29:03Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 336: Open work list: start and due dates for scheduled jobs",
+ "where": [
+  "PR 336"
+ ],
+ "proof": [
+  "merge commit 1bfdd36de"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122903Z-claude-a-claude-session-pr336"
+}

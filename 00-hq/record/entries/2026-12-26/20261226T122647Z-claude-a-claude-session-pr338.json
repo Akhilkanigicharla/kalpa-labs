@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:26:47Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 338: Chart Story: own numbers lose the example credit, Excel dates are dates (A628)",
+ "where": [
+  "PR 338"
+ ],
+ "proof": [
+  "merge commit 3a9575b43"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122647Z-claude-a-claude-session-pr338"
+}

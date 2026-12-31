@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T21:07:07Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 388: feat(b7): add filter_boost, filter15_boost, and soft_cap_tight for Gold ML",
+ "where": [
+  "PR 388"
+ ],
+ "proof": [
+  "merge commit f6cdabb2d"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T210707Z-unknown-akhilkanigicharla-pr388"
+}

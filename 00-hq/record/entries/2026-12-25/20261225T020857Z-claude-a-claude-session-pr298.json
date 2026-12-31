@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T02:08:57Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 298: Tab Lifeboat Pro: Razorpay and PayPal checkout, and a spare copy that brings lost sessions back",
+ "where": [
+  "PR 298"
+ ],
+ "proof": [
+  "merge commit 189ed2dcd"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T020857Z-claude-a-claude-session-pr298"
+}

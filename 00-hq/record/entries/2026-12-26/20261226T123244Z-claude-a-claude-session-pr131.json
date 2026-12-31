@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:32:44Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 131: Gold bot: loss audit of the demo and v1.7 replay (research only)",
+ "where": [
+  "PR 131"
+ ],
+ "proof": [
+  "merge commit a8173e60f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123244Z-claude-a-claude-session-pr131"
+}

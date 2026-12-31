@@ -1,0 +1,21 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Sir, 31 Dec: one shared record of work, with root causes, so the brain gives one right answer",
+ "changed": "Work record started: one file per entry, facts with history, why-answers from causes, PR check (warning first), back-fill of 25-31 Dec, gold figures corrected as facts",
+ "where": [
+  "00-hq/record"
+ ],
+ "proof": [
+  "test_work.py passes"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "cause": "the brain answered from search hits with whichever free model was free, and nothing recorded who changed what or why, so answers differed and old figures (39.4%, 6,047) read as current",
+ "next": "answers.py reads facts and causes first; 20-question proof",
+ "at": "2026-12-31T10:46:16Z",
+ "id": "20261231T104616Z-claude-c65a"
+}

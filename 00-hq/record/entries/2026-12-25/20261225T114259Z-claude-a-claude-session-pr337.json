@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T11:42:59Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 337: Brain: one count of the free keys shared with the agent teams, last 15% kept for Akhil",
+ "where": [
+  "PR 337"
+ ],
+ "proof": [
+  "merge commit 8352b444c"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114259Z-claude-a-claude-session-pr337"
+}

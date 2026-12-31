@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:32:56Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 70: Gold bot: quick-exits replay on v1.5 (research only)",
+ "where": [
+  "PR 70"
+ ],
+ "proof": [
+  "merge commit b122e071c"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123256Z-claude-a-claude-session-pr70"
+}

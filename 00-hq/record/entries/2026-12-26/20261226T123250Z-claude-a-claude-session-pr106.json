@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:32:50Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 106: coder: add \"How to add a task\" to the coder README",
+ "where": [
+  "PR 106"
+ ],
+ "proof": [
+  "merge commit 246c4df0a"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123250Z-claude-a-claude-session-pr106"
+}

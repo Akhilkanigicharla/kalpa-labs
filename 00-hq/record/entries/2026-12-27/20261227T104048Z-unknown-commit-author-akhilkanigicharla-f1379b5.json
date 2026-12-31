@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-27T10:40:48Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "chore(autoship): allow one-time reserve_release cap=255 override for Akhil's live Dodo + pages deploy",
+ "where": [
+  "commit f1379b558"
+ ],
+ "proof": [
+  "commit f1379b558"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261227T104048Z-unknown-commit-author-akhilkanigicharla-f1379b5"
+}

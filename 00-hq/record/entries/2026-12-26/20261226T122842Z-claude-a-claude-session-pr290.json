@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:28:42Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 290: Sales desk: 18 problems the review loop found, fixed (A621)",
+ "where": [
+  "PR 290"
+ ],
+ "proof": [
+  "merge commit b446dd682"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122842Z-claude-a-claude-session-pr290"
+}

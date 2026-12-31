@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T16:21:25Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 358: Gold forecast on time, every hour the market is open",
+ "where": [
+  "PR 358"
+ ],
+ "proof": [
+  "merge commit 2069e980f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T162125Z-claude-a-claude-session-pr358"
+}

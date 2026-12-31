@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T03:34:26Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 322: Free builder: its own new files no longer fail its own check",
+ "where": [
+  "PR 322"
+ ],
+ "proof": [
+  "merge commit fe112b180"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T033426Z-claude-a-claude-session-pr322"
+}

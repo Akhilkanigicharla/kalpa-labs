@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:30:32Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 328: ops: one-time timer for the skill-distill run (26 Dec, 5:32 AM IST)",
+ "where": [
+  "PR 328"
+ ],
+ "proof": [
+  "merge commit c230cbdaf"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123032Z-claude-a-claude-session-pr328"
+}

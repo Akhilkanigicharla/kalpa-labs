@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T14:10:45Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "chore(autoship): set go_at after HEAD commit timestamp for live Netlify deploy",
+ "where": [
+  "commit 7b656d62b"
+ ],
+ "proof": [
+  "commit 7b656d62b"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T141045Z-unknown-commit-author-akhilkanigicharla-7b656d6"
+}

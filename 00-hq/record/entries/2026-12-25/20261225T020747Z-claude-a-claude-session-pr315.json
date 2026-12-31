@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T02:07:47Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 315: Free builder: start again after its first merge, and don't write tasks off when free models run out",
+ "where": [
+  "PR 315"
+ ],
+ "proof": [
+  "merge commit c7fe2411a"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T020747Z-claude-a-claude-session-pr315"
+}

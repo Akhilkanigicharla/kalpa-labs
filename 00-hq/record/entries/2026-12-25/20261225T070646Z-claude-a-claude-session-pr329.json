@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T07:06:46Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 329: Launch: no placeholder address can ship with the site",
+ "where": [
+  "PR 329"
+ ],
+ "proof": [
+  "merge commit 5b3f94273"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T070646Z-claude-a-claude-session-pr329"
+}

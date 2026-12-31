@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:27:17Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 269: Smoother progress bars in the agent template demo (A614)",
+ "where": [
+  "PR 269"
+ ],
+ "proof": [
+  "merge commit 6591d8d9b"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122717Z-claude-a-claude-session-pr269"
+}

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:32:10Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 156: Bhasha Kids: family pack lock, buy and restore behind the parent gate (off until on sale)",
+ "where": [
+  "PR 156"
+ ],
+ "proof": [
+  "merge commit bf9f93d13"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123210Z-claude-a-claude-session-pr156"
+}

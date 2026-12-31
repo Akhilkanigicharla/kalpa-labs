@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-27T09:16:13Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(payments): enable international Dodo checkout offers and client pay buttons for Map Story & Chart Story",
+ "where": [
+  "commit 75cfd3efb"
+ ],
+ "proof": [
+  "commit 75cfd3efb"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261227T091613Z-unknown-commit-author-akhilkanigicharla-75cfd3e"
+}

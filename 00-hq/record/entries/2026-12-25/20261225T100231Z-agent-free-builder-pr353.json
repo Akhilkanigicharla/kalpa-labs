@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T10:02:31Z",
+ "who": {
+  "kind": "agent",
+  "name": "free builder",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 353: Autoship: Tab Lifeboat: settings text in short, even lines",
+ "where": [
+  "PR 353"
+ ],
+ "proof": [
+  "merge commit af0eb945f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T100231Z-agent-free-builder-pr353"
+}

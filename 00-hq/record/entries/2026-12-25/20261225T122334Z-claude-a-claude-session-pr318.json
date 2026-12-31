@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T12:23:34Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 318: n8n: Oracle main copy on 2.50.20, Render standing by, no false n8n Cloud alert (A626)",
+ "where": [
+  "PR 318"
+ ],
+ "proof": [
+  "merge commit 124e638ea"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T122334Z-claude-a-claude-session-pr318"
+}

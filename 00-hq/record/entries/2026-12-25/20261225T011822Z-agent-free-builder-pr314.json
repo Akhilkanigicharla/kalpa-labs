@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T01:18:22Z",
+ "who": {
+  "kind": "agent",
+  "name": "free builder",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 314: Autoship: Outreach pre-send gate for BotBhai leads",
+ "where": [
+  "PR 314"
+ ],
+ "proof": [
+  "merge commit 5fe2797d3"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T011822Z-agent-free-builder-pr314"
+}

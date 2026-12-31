@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T17:21:28Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 379: feat(design): polish extensions meta tags and jyotish UI craft",
+ "where": [
+  "PR 379"
+ ],
+ "proof": [
+  "merge commit d704857c8"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T172128Z-unknown-akhilkanigicharla-pr379"
+}

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:27:36Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 362: Tab Lifeboat: a new Undo bar no longer vanishes early",
+ "where": [
+  "PR 362"
+ ],
+ "proof": [
+  "merge commit 0b2594608"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122736Z-claude-a-claude-session-pr362"
+}

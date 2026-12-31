@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-27T13:20:05Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "fix(deals,brain): resume verified Cuelinks offers and add 22-product zero-output Brain watchdog",
+ "where": [
+  "commit b077cf3aa"
+ ],
+ "proof": [
+  "commit b077cf3aa"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261227T132005Z-unknown-commit-author-akhilkanigicharla-b077cf3"
+}

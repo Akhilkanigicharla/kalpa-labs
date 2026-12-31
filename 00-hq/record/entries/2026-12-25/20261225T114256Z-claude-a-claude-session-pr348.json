@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T11:42:56Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 348: Brain job check: every scheduled job planned against what ran, twice a day, no model",
+ "where": [
+  "PR 348"
+ ],
+ "proof": [
+  "merge commit 983f332d8"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114256Z-claude-a-claude-session-pr348"
+}

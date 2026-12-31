@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:26:53Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 334: Chart Story app: read \"Rs. 500\" as 500 and \"2,5\" as 2.5",
+ "where": [
+  "PR 334"
+ ],
+ "proof": [
+  "merge commit 146d605b7"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122653Z-claude-a-claude-session-pr334"
+}

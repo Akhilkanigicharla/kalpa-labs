@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T16:57:38Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 377: chore(design): add missing description and og:image meta tags across finops and extension pages",
+ "where": [
+  "PR 377"
+ ],
+ "proof": [
+  "merge commit efc2f17ea"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T165738Z-unknown-akhilkanigicharla-pr377"
+}

@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-27T16:07:45Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "chore(deploy): honor Akhil's explicit force-deploy-today override (cap 270, same-day release)",
+ "where": [
+  "commit dbcbbf93e"
+ ],
+ "proof": [
+  "commit dbcbbf93e"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261227T160745Z-unknown-commit-author-akhilkanigicharla-dbcbbf9"
+}

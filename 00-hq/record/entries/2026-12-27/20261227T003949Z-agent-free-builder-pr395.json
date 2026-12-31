@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-27T00:39:49Z",
+ "who": {
+  "kind": "agent",
+  "name": "free builder",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 395: Autoship: PinVeil: no text under 12 px and one set of sizes",
+ "where": [
+  "PR 395"
+ ],
+ "proof": [
+  "merge commit 9c28e42ed"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261227T003949Z-agent-free-builder-pr395"
+}

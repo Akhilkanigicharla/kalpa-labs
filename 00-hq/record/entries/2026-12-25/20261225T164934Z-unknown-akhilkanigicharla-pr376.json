@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T16:49:34Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 376: feat(study-app): add tap-pill tab indicator, open-row highlight, and focus craft",
+ "where": [
+  "PR 376"
+ ],
+ "proof": [
+  "merge commit e794b21e1"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T164934Z-unknown-akhilkanigicharla-pr376"
+}

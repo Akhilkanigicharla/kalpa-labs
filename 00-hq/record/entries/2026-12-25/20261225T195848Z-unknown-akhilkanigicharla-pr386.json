@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T19:58:48Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 386: feat(b7): add tail-preserving sizing and top-45 feature pruning to Gold ML brain",
+ "where": [
+  "PR 386"
+ ],
+ "proof": [
+  "merge commit 13654d92c"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T195848Z-unknown-akhilkanigicharla-pr386"
+}

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T11:43:01Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 351: Company record, smallest form: merges, failed runs, missed jobs, his decisions, open work, sales",
+ "where": [
+  "PR 351"
+ ],
+ "proof": [
+  "merge commit 3fdc715fd"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114301Z-claude-a-claude-session-pr351"
+}

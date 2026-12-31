@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:30:04Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 360: Gold learning loop: reads, builds, tests and follows rules by itself (demo only)",
+ "where": [
+  "PR 360"
+ ],
+ "proof": [
+  "merge commit 6610ff401"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123004Z-claude-a-claude-session-pr360"
+}

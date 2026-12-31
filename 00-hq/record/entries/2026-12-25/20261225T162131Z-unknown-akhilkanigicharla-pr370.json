@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T16:21:31Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 370: fix(agents): add Pacific tzinfo fallback and demote 404 Nemotron route",
+ "where": [
+  "PR 370"
+ ],
+ "proof": [
+  "merge commit 04f67f9a1"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T162131Z-unknown-akhilkanigicharla-pr370"
+}

@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T13:09:48Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "fix(ci): fix waprovider 400 on bad json, ci_worlds lanes, agent-team og:site_name, sync motion.js, drop superseded intake.js",
+ "where": [
+  "commit 45be24994"
+ ],
+ "proof": [
+  "commit 45be24994"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T130948Z-unknown-commit-author-akhilkanigicharla-45be249"
+}

@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-25T12:17:19Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session (commit author Claude)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "autoship: use the month's last site deploy for the new home page (Akhil, chat 25 Dec 12:16 UTC: \"Yes, put it live\" to using the last update); set back to 1 right after",
+ "where": [
+  "commit 94792527e"
+ ],
+ "proof": [
+  "commit 94792527e"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261225T121719Z-unknown-commit-author-claude-9479252"
+}

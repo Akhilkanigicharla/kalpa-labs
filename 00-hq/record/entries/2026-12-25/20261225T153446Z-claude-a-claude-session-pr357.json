@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T15:34:46Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 357: Server timer starts four late jobs and the 26 Dec skill test; resources line in the morning report",
+ "where": [
+  "PR 357"
+ ],
+ "proof": [
+  "merge commit e25467661"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T153446Z-claude-a-claude-session-pr357"
+}

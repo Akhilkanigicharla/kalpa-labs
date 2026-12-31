@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T12:43:27Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(security): integrate PR #291 (private Telegram guard for internal notes)",
+ "where": [
+  "commit fa2101eaa"
+ ],
+ "proof": [
+  "commit fa2101eaa"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T124327Z-unknown-commit-author-akhilkanigicharla-fa2101e"
+}

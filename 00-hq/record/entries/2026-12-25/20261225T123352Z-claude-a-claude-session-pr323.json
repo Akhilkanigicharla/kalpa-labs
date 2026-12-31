@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T12:33:52Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 323: The 155 UI rules: one standard, checked on every product change (A626)",
+ "where": [
+  "PR 323"
+ ],
+ "proof": [
+  "merge commit a13bc7d76"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T123352Z-claude-a-claude-session-pr323"
+}

@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-27T15:21:49Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(voice): add neural Telugu/Hindi/English TTS and BotBhai Voice Receptionist offer on /call/",
+ "where": [
+  "commit a64f39c0b"
+ ],
+ "proof": [
+  "commit a64f39c0b"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261227T152149Z-unknown-commit-author-akhilkanigicharla-a64f39c"
+}

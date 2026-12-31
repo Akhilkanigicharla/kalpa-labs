@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T20:26:53Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 387: feat(b7): add soft_cap and high-precision q50/q75 policies for Gold ML",
+ "where": [
+  "PR 387"
+ ],
+ "proof": [
+  "merge commit b2c59b915"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T202653Z-unknown-akhilkanigicharla-pr387"
+}

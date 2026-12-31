@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T07:31:51Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "fix(marketing): auto-install gTTS==2.5.4 fallback when edge-tts returns 403",
+ "where": [
+  "commit 9e7005e3d"
+ ],
+ "proof": [
+  "commit 9e7005e3d"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T073151Z-unknown-commit-author-akhilkanigicharla-9e7005e"
+}

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T16:23:10Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 372: feat(brain): allow kalpa-brain to dispatch brain-eyes-hands and oracle-backup",
+ "where": [
+  "PR 372"
+ ],
+ "proof": [
+  "merge commit 416e0bd2f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T162310Z-unknown-akhilkanigicharla-pr372"
+}

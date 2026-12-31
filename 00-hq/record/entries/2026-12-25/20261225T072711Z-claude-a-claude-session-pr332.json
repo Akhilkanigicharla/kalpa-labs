@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T07:27:11Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 332: brain-task.yml: stop GitHub cancelling the brain's hand-offs",
+ "where": [
+  "PR 332"
+ ],
+ "proof": [
+  "merge commit 49e4db8fd"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T072711Z-claude-a-claude-session-pr332"
+}

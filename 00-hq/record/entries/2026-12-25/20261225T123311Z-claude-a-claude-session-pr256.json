@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T12:33:11Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 256: A583 money scout: self-improving money-finding loop + re-check of old ideas",
+ "where": [
+  "PR 256"
+ ],
+ "proof": [
+  "merge commit f6a85542c"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T123311Z-claude-a-claude-session-pr256"
+}

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:29:10Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 320: Kingdom control room: Company map section (added, nothing removed)",
+ "where": [
+  "PR 320"
+ ],
+ "proof": [
+  "merge commit 360e3f7d2"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122910Z-claude-a-claude-session-pr320"
+}

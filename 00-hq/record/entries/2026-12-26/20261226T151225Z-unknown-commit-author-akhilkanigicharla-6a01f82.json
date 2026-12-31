@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T15:12:25Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "fix(launch): bundle _ledgerpeaks/core.mjs in stage_site.sh for Netlify deploy",
+ "where": [
+  "commit 6a01f8271"
+ ],
+ "proof": [
+  "commit 6a01f8271"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T151225Z-unknown-commit-author-akhilkanigicharla-6a01f82"
+}

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T02:48:21Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 310: Brain runs the company day: work with proof, marketing check, money board, one morning message, 4-model council",
+ "where": [
+  "PR 310"
+ ],
+ "proof": [
+  "merge commit a15eb0953"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T024821Z-claude-a-claude-session-pr310"
+}

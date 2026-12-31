@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T18:53:47Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 383: fix(b4): fix 404.html static header for extension-site build",
+ "where": [
+  "PR 383"
+ ],
+ "proof": [
+  "merge commit f49e0b6bc"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T185347Z-unknown-akhilkanigicharla-pr383"
+}

@@ -3456,33 +3456,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-product-gate",
-  "world": "hq",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
-  "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes an unverified date, which violates the rule against inventing dates.",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:01+00:00",
-  "updated": "2026-12-30T16:53:43Z",
-  "kind": "reasoning",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "glm-4.7-flash",
-  "role": "exec-ceo",
-  "tries": 2,
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-first-product-gate.md",
-  "editor_fix": 1,
-  "reviewed": "2026-12-31T00:32:55Z",
-  "review_note": "free editor (openai/gpt-oss-120b): The draft incorrectly claims the required files are missing and includes an invented date, both of which must be corrected.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-reply-set",
   "world": "hq",
   "priority": "P1",
@@ -3701,5 +3674,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:14+00:00"
+ },
+ {
+  "id": "OW-first-product-gate",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
+  "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-31T02:47:17+00:00"
  }
 ]

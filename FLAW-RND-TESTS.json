@@ -1,0 +1,12 @@
+{
+ "id": "FLAW-RND-TESTS",
+ "title": "R&D: four tests from the company flaw list, each with one number",
+ "next": [
+  "Experiment designer and statistician (R&D): write a one-page test plan for each, with sample size, the number to watch, the stop rule and who reads the result. 1) Jobs sent with their files against jobs without: rejected share, 59 percent today, target under 30 on 50 jobs. 2) A checker that must quote the line it judged: share of later-rejected jobs it gave full marks, 49 percent today, target under 10. 3) An email box on the closed pay page: emails per 100 visits. 4) Drafts read within 24 hours: used share of marketing drafts, 5 percent today. Checked by rnd-gate; no idea without a test plan enters the pipeline."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-31T14:11:20+00:00",
+ "world": "hq",
+ "at": "2026-12-31T14:11:20+00:00"
+}

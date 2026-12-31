@@ -82,6 +82,18 @@ class BrainSpeedTests(unittest.TestCase):
         self.assertEqual(b.models._sort_quick(route)[:2], [route[0], route[3]])
         self.assertEqual(sorted(b.models._sort_quick(route)), sorted(route))
 
+    def test_a_plan_with_one_broken_quote_still_gives_its_picks(self):
+        import llm_errors as L
+        from util import first_json
+        broken = '{"top": [{"id": "pr:371", "why": "red"}, {"id": "pr:347", "why": "red"}], "run": [{"workflow": "agents.yml", "why": "x"}], "note": "fix the "money" jobs"}'
+        self.assertNotIn("top", first_json(broken))                    # what the plan saw before: one inner pick, no list
+        got = L.plan_parts(first_json(broken), broken)
+        self.assertEqual([t["id"] for t in got["top"]], ["pr:371", "pr:347"])
+        self.assertEqual(got["run"][0]["workflow"], "agents.yml")
+        whole = {"top": [], "run": []}
+        self.assertIs(L.plan_parts(whole, "{}"), whole)                # a whole answer is never changed
+        self.assertIsNone(L.plan_parts(None, "sorry, no plan"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

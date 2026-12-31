@@ -38,7 +38,7 @@ import csv, io, json, os, re, sys, threading, time
 from datetime import timedelta
 
 from knowledge import Knowledge
-from agent_cards import card_text; from company import Company; from models import Models  # noqa: E702
+from agent_cards import card_text; from company import Company; from models import Models; import llm_errors  # noqa: E702
 from talk import Talk; import jobs_watch; import record; import merge_card  # noqa: E702
 from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
@@ -687,14 +687,10 @@ class Brain(Talk, Company):
         snap, prs, runs_latest, blockers = self.watch()
         money = self.st.d["money_now"]
         text, model = self.models.ask(self.plan_prompt(blockers, runs_latest, money))
-        raw = first_json(text)
+        raw = llm_errors.plan_parts(first_json(text), text)
         plan = self.validate_plan(raw, blockers, runs_latest) if raw else None
         if not plan or (not plan["top"] and blockers):
-            if text:   # say why a real answer was not used: twice on 1 Jan 2027 the local model's was dropped without a word
-                got = [t.get("id") if isinstance(t, dict) else t for t in (raw or {}).get("top") or []]
-                print(f"plan from {model} not used: " + (f"none of its ids is on the list: {str(got)[:200]}" if raw else
-                      f"no JSON in {len(text)} characters, ends {text[-80:]!r}"), file=sys.stderr)
-            plan, model = self.rule_plan(blockers, runs_latest), "rules"
+            plan, model = self.rule_plan(blockers, runs_latest), llm_errors.unused_plan(text, raw, model)
         plan["model"], plan["at"] = model or "rules", iso(now_utc())
         if plan["model"] != "rules":
             self.check_plan(plan, blockers)

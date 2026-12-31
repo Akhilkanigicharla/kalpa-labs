@@ -11,7 +11,7 @@ Actions:
   skip   - this request was wrong for this model (too long, bad field): try the next model, no cool-down
   cool   - anything else: cool it for an hour (the old behaviour)
 """
-import random, re
+import json, random, re, sys
 
 # Not "quota" or "billing": Gemini's per-MINUTE 429 says "You exceeded your current quota, please check your plan and
 # billing details" too, and cooling a model for a day on that emptied the brain's whole model list (23 Dec 2026 eval).
@@ -44,3 +44,27 @@ def wait(attempt, status, base=0.5, cap=10.0, rate_limit_wait=20.0, jitter=0.1, 
     per-minute rate limit gets `rate_limit_wait` instead, since free per-minute windows reset in under a minute."""
     delay = rate_limit_wait if status == 429 else min(cap, base * 2 ** (attempt - 1))
     return round(delay * (1 + jitter * (2 * rand() - 1)), 2)
+
+
+def plan_parts(raw, text):
+    """The plan object, or its parts. A small model can break the outer JSON (a stray quote in "note"); first_json then finds the
+    first inner {"id": ...} and the picks looked empty. Each whole inner object still counts; the caller checks every id."""
+    if not text or (isinstance(raw, dict) and ("top" in raw or "run" in raw)):
+        return raw
+    parts = []
+    for chunk in re.findall(r"\{[^{}]*\}", text):
+        try:
+            parts.append(json.loads(chunk))
+        except ValueError:
+            pass
+    top, run = [p for p in parts if p.get("id")], [p for p in parts if p.get("workflow")]
+    return {"top": top, "run": run} if top or run else raw
+
+
+def unused_plan(text, raw, model):
+    """"rules", after saying why a real answer was not used: three times on 1 Jan 2027 the local model's was dropped without a word."""
+    if text:
+        got = [t.get("id") if isinstance(t, dict) else t for t in (raw or {}).get("top") or []]
+        print(f"plan from {model} not used: " + (f"no id on the list in {str(got)[:160]}" if raw else "no JSON")
+              + f"; {len(text)} characters, starts {text[:160]!r}, ends {text[-60:]!r}", file=sys.stderr)
+    return "rules"

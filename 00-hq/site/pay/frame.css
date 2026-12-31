@@ -15,7 +15,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .price{font-size:16px;color:var(--muted)}.price b{font-size:36px;line-height:1.1;color:var(--fg);font-variant-numeric:lining-nums tabular-nums}
 .note{color:var(--muted)}
 ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}li{display:flex;gap:10px;align-items:flex-start}li svg{color:var(--ok);margin-top:2px}
-.tick{display:flex;align-items:center;gap:12px;min-height:56px;margin:14px 0 0;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;font-size:15px;line-height:1.4;cursor:pointer}
+.tick{display:flex;align-items:center;gap:12px;min-height:56px;margin:12px 0 0;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;font-size:15px;line-height:1.4;cursor:pointer}
 .tick:has(:checked){border-color:var(--go);background:color-mix(in srgb,var(--go) 7%,#fff)}
 .tick.miss{border-color:var(--bad)}
 .tick input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--go);cursor:pointer}

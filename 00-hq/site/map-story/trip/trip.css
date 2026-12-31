@@ -57,7 +57,7 @@ input[type=file]:active::file-selector-button{transform:scale(.97)}
 .t-mini canvas{display:block;width:100%;height:auto}
 .t-mini:active{transform:scale(.96)}
 .t-mini:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (max-width:959px){body[data-page=studio] .pane-edit{padding-bottom:172px}}
+@media (max-width:959px){body[data-page=studio] .pane-edit{padding-bottom:calc(128px + 48px)}}
 @media (min-width:960px){.t-mini{display:none}}
 @media (prefers-reduced-motion:reduce){.t-mini{transition:none}}
 .own:has(#o-set:not([hidden])) #o-file{color:transparent}

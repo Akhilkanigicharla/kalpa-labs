@@ -12,6 +12,9 @@ var EMAIL = /^[^\s@<>()",;:]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z
 var PID = /^pay_[A-Za-z0-9]{6,30}$/;
 // Review ask (22 Dec 2026, off until Akhil approves the words and sets REVIEWS_ASK=on in Netlify): the caller may add the
 // buyer's own review link. Only a link to our review page for this same payment ID is used; anything else is left out.
+// App link (31 Dec 2026): a buyer of a Kalpa app gets a private link that opens it on another phone (site: _apps/mail-link.mjs).
+var APP_LINK = /^https:\/\/kalpalabs\.dpdns\.org\/apps\/open\/#[A-Za-z0-9_-]{40,520}\.[A-Za-z0-9_-]{43}$/;
+var APP_PID = /^(pay_|pp_|dd_)[A-Za-z0-9]{6,40}$/;
 var REVIEW = /^https:\/\/kalpalabs\.dpdns\.org\/review\/\?p=(pay_[A-Za-z0-9]{6,30})&t=[a-f0-9]{32}$/;
 var ASK = 'After you have used the kit for a few days, would you tell other buyers what you think? Any rating is welcome, '
   + 'high or low, and it is completely up to you.';
@@ -34,11 +37,29 @@ function esc_(s) {
 
 function clean_(s, n) { return String(s || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n); }
 
+// One mail with the app's private link. The site counts the mails for one payment (3 at most); this only checks the facts.
+function appLink_(b) {
+  var to = String(b.to || '').trim().toLowerCase(), pid = String(b.pid || ''), app = clean_(b.app, 80), link = String(b.link || '');
+  if (to.length > 254 || !EMAIL.test(to) || !APP_PID.test(pid) || !app || !APP_LINK.test(link)) return out_({ ok: false, error: 'bad_request' });
+  if (MailApp.getRemainingDailyQuota() < 1) return out_({ ok: false, error: 'quota' });
+  var use = 'It works on 3 devices and for 30 days. It is yours alone, so please don\'t pass it on.';
+  var text = ['Hi,', '', 'Thank you for buying ' + app + ' from Kalpa Labs. To use it on another phone or computer, open this link there:', '', link, '', use, '',
+    'Payment ID (your receipt): ' + pid, 'Questions? Just reply to this email.', '', 'Kalpa Labs'];
+  var html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1E2A1F;max-width:560px">'
+    + '<p>Hi,</p><p>Thank you for buying <b>' + esc_(app) + '</b> from Kalpa Labs. To use it on another phone or computer, open this mail there and press the button.</p>'
+    + '<p style="margin:16px 0"><a href="' + esc_(link) + '" style="display:inline-block;background:#2F6A3A;color:#ffffff;padding:12px 20px;border-radius:8px;'
+    + 'text-decoration:none;font-weight:bold">Open ' + esc_(app) + '</a></p><p>' + esc_(use) + '</p>'
+    + '<p><b>Payment ID (your receipt):</b> ' + esc_(pid) + '</p><p style="font-size:13px;color:#5A6152">Questions? Just reply to this email.</p><p>Kalpa Labs</p></div>';
+  MailApp.sendEmail({ to: to, subject: 'Open ' + app + ' on another device', body: text.join('\n'), htmlBody: html, name: 'Kalpa Labs', replyTo: SUPPORT });
+  return out_({ ok: true, left: MailApp.getRemainingDailyQuota() });
+}
+
 function doPost(e) {
   try {
     var secret = PropertiesService.getScriptProperties().getProperty('KIT_MAIL_SECRET') || '';
     var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (secret.length < 24 || !same_(b.secret || '', secret)) return out_({ ok: false, error: 'denied' });
+    if (b.kind === 'app-link') return appLink_(b);
     var to = String(b.to || '').trim().toLowerCase(), pid = String(b.pid || ''), kit = clean_(b.kit, 80);
     var links = (Array.isArray(b.links) ? b.links : []).slice(0, 8).filter(function (l) { return l && LINK.test(String(l.url)); });
     if (to.length > 254 || !EMAIL.test(to) || !PID.test(pid) || !kit || !links.length) return out_({ ok: false, error: 'bad_request' });

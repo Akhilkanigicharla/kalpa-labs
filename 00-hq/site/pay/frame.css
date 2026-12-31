@@ -1,0 +1,37 @@
+/* The pay sheet itself (00-hq/site/netlify/functions/_apps/sheet.mjs): a white card at the bottom on phones, in the middle on wider screens. */
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 700;font-display:swap}
+:root{--fg:#1e2a1f;--muted:#5a6152;--rule:#e5e5e1;--soft:#f1f1ee;--go:#2f6a3a;--ok:#2c7a43;--bad:#b13a2d;--ring:#c38e12;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;background:transparent}
+body{margin:0;display:flex;align-items:flex-end;justify-content:center;font:400 16px/1.5 "Anek Latin","Anek Telugu",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
+.sheet{width:100%;max-width:440px;max-height:100%;overflow:auto;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px -20px rgba(12,20,30,.5);animation:up .24s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:560px){body{align-items:center}.sheet{border-radius:20px;padding:20px 24px}}
+@keyframes up{from{transform:translateY(24px)}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2{margin:0;font-weight:700;line-height:1.25}h1{font-size:18px}h2{font-size:20px}p{margin:0}
+.x{width:44px;height:44px;margin-right:-10px;padding:12px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.price{font-size:16px;color:var(--muted)}.price b{font-size:36px;line-height:1.1;color:var(--fg);font-variant-numeric:lining-nums tabular-nums}
+.note{color:var(--muted)}
+ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}li{display:flex;gap:10px;align-items:flex-start}li svg{color:var(--ok);margin-top:2px}
+.tick{display:flex;align-items:center;gap:12px;min-height:56px;margin:12px 0 0;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;font-size:15px;line-height:1.4;cursor:pointer}
+.tick:has(:checked){border-color:var(--go);background:color-mix(in srgb,var(--go) 7%,#fff)}
+.tick.miss{border-color:var(--bad)}
+.tick input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--go);cursor:pointer}
+a{color:var(--go)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:12px 0 0;padding:12px 20px;border:1px solid var(--go);border-radius:999px;background:var(--go);color:#fff;font-family:inherit;font-size:18px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .12s,background-color .15s}
+.btn:active{transform:scale(.985)}.btn:disabled{background:var(--soft);border-color:var(--rule);color:var(--muted);cursor:default}
+.btn.plain{background:#fff;color:var(--go)}
+@media (hover:hover){.btn:not(:disabled):hover{background:#275931}.btn.plain:not(:disabled):hover{background:var(--soft)}}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}h1:focus,h2:focus{outline:0}
+#paypal{margin:12px 0 0;min-height:55px}#paypal.shut{opacity:.55}
+#msg{margin:10px 0 0;font-size:15px;color:var(--muted)}#msg:empty{margin:4px 0 0}#msg.bad{color:var(--bad);font-weight:600}
+.small{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;color:var(--muted)}.small svg{width:16px;height:16px;color:var(--ok)}
+.link{min-height:44px;padding:0;border:0;background:none;color:var(--go);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#wait,#done{display:grid;justify-items:center;gap:10px;padding:16px 0 12px;text-align:center}
+.spin{width:36px;height:36px;border:3px solid var(--rule);border-top-color:var(--go);border-radius:50%;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.mark{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}.mark svg{width:30px;height:30px;stroke-width:2.5}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sheet,.mark{animation:none}.spin{animation-duration:3s}.btn{transition:none}}

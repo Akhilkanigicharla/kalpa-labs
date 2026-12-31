@@ -1306,7 +1306,7 @@
   "owner": "Kalpa",
   "title": "Email and lifecycle marketer (Marketing): The three emails a buyer should get after paying",
   "details": "From the open-work list (the brain handed it out). Steps: Receipt help, setup help on day 1, and \"how did it go\" on day 6 before the 7-day refund window ends. Drafts only; nothing is sent.; read: 00-hq/site/map-story/download/index.html, 00-hq/agents/company-facts.md; proof: three drafts that match the refund rule; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:47:55+00:00",
   "updated": "2026-12-30T05:24:36Z",
   "kind": "copy",
@@ -1318,7 +1318,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-mkt-email.md"
+  "output": "00-hq/knowledge/OW-first-mkt-email.md",
+  "reviewed": "2026-12-31T10:10:42Z",
+  "review_note": "legal: 1. P0 · L1 · MISSING: legal name, city, and email in the footer. · Rule: Website footer only (never posts): legal name, city, email. · Fix: Add \"Kalpa Labs, Hyderabad, [email]\" to the footer of each email.; 2. P0 · L2 · MISSING: Grievance O",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-mkt-social-reddit",
@@ -1327,7 +1330,7 @@
   "owner": "Kalpa",
   "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
   "details": "From the open-work list (the brain handed it out). Steps: From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN.; read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md; proof: every place carries its rule from the file; checked by: mkt-gate; target: reach; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-27T02:47:56+00:00",
   "updated": "2026-12-30T08:23:56Z",
   "kind": "copy",
@@ -1340,7 +1343,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-first-mkt-social-reddit.md"
+  "output": "00-hq/knowledge/OW-first-mkt-social-reddit.md",
+  "reviewed": "2026-12-31T10:10:42Z",
+  "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-legal-compliance",
@@ -1471,15 +1477,20 @@
   "owner": "Kalpa",
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:27+00:00",
-  "updated": "2026-12-31T08:58:14Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Ten buyer types for the ₹499 made-for-you map video, ranked by payment likelihood.\n\nTop 5 prospects:\n1. History channels: Visualizes empire growth or battle moves. Search: \"animated history map\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n2. Exam teachers: Explains borders and geography for students. Search: \"geography map animation\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n3. Travel creators: Shows the route of a trip. Search: \"travel itinerary map\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n4. News pages: Marks the location of a current event. Search: \"news map video\". (Source: 08-microapps/map-story/research/research-2026-12-19.md)\n5. Real estate marketers: Shows proximity to landmarks. Search: \"location map video\". (Source: UNVERIFIED)\n\nNext 5 prospects:\n6. Political analysts: Visualizes election results by region. Search: \"election map video\". (Source: UNVERIFIED)\n7. Logistics bloggers: Maps shipping and supply routes. Search: \"supply chain map\". (Source: UNVERIFIED)\n8. Tourism promoters: Highlights local attractions in a city. Search: \"city tour map\". (Source: UNVERIFIED)\n9. Genealogy researchers: Maps family migration paths. Search: \"migration map video\". (Source: UNVERIFIED)\n10. Sports analysts: Shows team travel schedules. Search: \"sports travel map\". (Source: UNVERIFIED)",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T09:54:36Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-lead-research.md"
  },
  {
   "id": "OW-first-sales-partnerships",
@@ -1488,8 +1499,20 @@
   "owner": "Kalpa",
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-27T02:48:29+00:00"
+  "status": "review",
+  "created": "2026-12-27T02:48:29+00:00",
+  "updated": "2026-12-31T09:55:52Z",
+  "kind": "reasoning",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-partnerships.md"
  },
  {
   "id": "OW-first-qa-usability",
@@ -1498,8 +1521,20 @@
   "owner": "Kalpa",
   "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
   "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-27T02:48:30+00:00"
+  "status": "review",
+  "created": "2026-12-27T02:48:30+00:00",
+  "updated": "2026-12-31T12:54:02Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-qa-usability.md"
  },
  {
   "id": "OW-qr-help-pages",
@@ -1508,8 +1543,19 @@
   "owner": "Kalpa",
   "title": "Kalpa QR: five help answers for a shop",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
-  "created": "2026-12-27T02:48:42+00:00"
+  "status": "review",
+  "created": "2026-12-27T02:48:42+00:00",
+  "updated": "2026-12-31T13:51:00Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-qr-help-pages.md"
  },
  {
   "id": "OW-first-cs-voc",
@@ -1519,7 +1565,9 @@
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-30T02:47:31+00:00"
+  "created": "2026-12-30T02:47:31+00:00",
+  "updated": "2026-12-31T15:18:21Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-design-illustrator",

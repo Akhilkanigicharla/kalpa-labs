@@ -38,7 +38,7 @@ copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
 if [ "${QR_PRO_LIVE:-0}" != 1 ]; then rm -rf "$S/apps/qr/dynamic.html" "$S/apps/qr/dyn.css" "$S/apps/qr/src/dyn"; fi
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video at-link at-file cs-data cs-skill; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-resume app-sheet app-move app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video at-link at-file cs-data cs-skill; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"

@@ -18,7 +18,8 @@ jobs:
       - run: |
           mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && mkdir -p data
           python3 "$TOOLS/places_fetch.py" data/div.parquet
-          python3 "$TOOLS/places_build.py" data/div.parquet out/places
+          python3 "$TOOLS/landmarks_fetch.py" data/landmarks.parquet
+          python3 "$TOOLS/places_build.py" data/div.parquet out/places data/landmarks.parquet
           tar cf places.tar -C out places
       - uses: actions/upload-artifact@v4
         with: { name: places, path: "${{ runner.temp }}/w/places.tar", retention-days: 30, compression-level: 0, if-no-files-found: error }

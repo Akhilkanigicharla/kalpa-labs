@@ -21,7 +21,8 @@ import CATALOG from "./catalog.json" with { type: "json" };
 export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
 import { PID, paidInFull, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
 import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED, NOT_TAKEN } from "./paypal.mjs";
-import { dodoKeys, dodoProduct, viaDodoCountry, createDodoCheckout, getDodoPayment, dodoState, toPid, fromPid, DODO_PAY_ID } from "./dodo.mjs";
+import { makeClaim } from "./claim.mjs"; import { dodoKeys, dodoProduct, viaDodoCountry, createDodoCheckout, getDodoPayment, dodoState, toPid, fromPid, DODO_PAY_ID } from "./dodo.mjs";
+import { json, readJson, log, day } from "./reply.mjs";
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // the support email Akhil chose for buyers (4 Dec 2026)
@@ -77,25 +78,29 @@ export const liveFor = (p, env) => (viaPaypal(p) ? paypalReady(env) : ready(env)
 // Dodo"). Off until APP_DODO_ON=yes, DODO_API_KEY and that offer's APP_DODO_PRODUCT_<OFFER> are set (see dodo.mjs).
 export const dodoReady = (env, id) => !!(dodoKeys(env) && unlockKey(env) && dodoProduct(env, id));
 export const viaDodo = (p, country) => viaPaypal(p) && viaDodoCountry(country);
+// Who sells offer id to a buyer in this country, and whether they can right now: {via: "razorpay"|"paypal"|"dodo", live}.
+// EU, EEA and UK buyers always use Dodo; other buyers abroad use it only while PayPal is not set up.
+export function sellerOf(id, country, env) {
+  const p = product(id), dodo = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id));
+  return { via: dodo ? "dodo" : viaPaypal(p) ? "paypal" : "razorpay", live: dodo ? dodoReady(env, id) : liveFor(p, env) };
+}
 
 export function unlockSig(u, key) {
   return createHmac("sha256", key).update(`kalpa-app-unlock-v2|${u.item}|${u.pid}|${u.exp}`).digest("hex");
 }
 
-// Catalog item that gives this unlock (several offers can unlock the same thing, e.g. photo-in and photo-intl).
-const byUnlock = (unlocks) => Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
+export { json, readJson, log, day };
 
-// One JSON line per checkout event, for the Netlify function log: no email, phone or card, only what links a payment to an unlock.
-export function log(evt, f = {}) {
-  console.log(JSON.stringify({ evt, item: f.item || null, pid: f.pid || null, status: f.status ?? null }));
-}
+// Catalog item that gives this unlock (several offers can unlock the same thing, e.g. photo-in and photo-intl).
+export const byUnlock = (unlocks) => Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
 
 function same(a, b) {
   const x = Buffer.from(String(a), "utf8"), y = Buffer.from(String(b), "utf8");
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-async function rzp(path, k, { method = "GET", body, fetchImpl = fetch, timeoutMs = 8000 } = {}) {
+// Asks Razorpay. In: a path like "/orders/order_x" and the keys. Out: {ok, status, j}, j = its JSON; status 0 = no answer.
+export async function rzp(path, k, { method = "GET", body, fetchImpl = fetch, timeoutMs = 8000 } = {}) {
   try {
     const r = await fetchImpl(`${API}${path}`, {
       method, signal: AbortSignal.timeout(timeoutMs),
@@ -107,16 +112,6 @@ async function rzp(path, k, { method = "GET", body, fetchImpl = fetch, timeoutMs
   } catch {
     return { ok: false, status: 0, j: {} };
   }
-}
-
-const json = (status, obj) => new Response(JSON.stringify(obj), {
-  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
-
-async function readJson(req) {
-  if (!(req.headers.get("content-type") || "").includes("application/json")) return null;
-  const t = await req.text();
-  if (t.length > 2000) return null;
-  try { const v = JSON.parse(t); return v && typeof v === "object" ? v : null; } catch { return null; }
 }
 
 export async function createOrder(req, { env = process.env, fetchImpl = fetch, ip } = {}) {
@@ -140,14 +135,12 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
     return json(502, { error: "We could not start the payment. Nothing was charged. Please try again in a minute." });
   }
   log("order", { item: id, status: 200 });
-  return json(200, { order_id: r.j.id, amount: p.amount, currency: p.currency, key: k.id, name: "Kalpa Labs", description: p.name });
+  return json(200, { order_id: r.j.id, claim: makeClaim(unlockKey(env), "razorpay", r.j.id), amount: p.amount, currency: p.currency, key: k.id, name: "Kalpa Labs", description: p.name });
 }
-
-const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 // The signed unlock for a captured payment. The days count from when the buyer paid (Razorpay's created_at, unix seconds),
 // not from this check, so sending the same payment reply (or restoring) later can't stretch a 30-day unlock for ever.
-function issue(item, pid, payment, now, key) {
+export function issue(item, pid, payment, now, key) {
   const paidAt = Number.isFinite(payment.created_at) && payment.created_at > 0 ? payment.created_at * 1000 : now;
   const unlock = { item: item.unlocks, pid, exp: item.days ? paidAt + item.days * DAY : 0 };
   if (unlock.exp && unlock.exp <= now) return { expired: true, exp: unlock.exp };
@@ -155,7 +148,8 @@ function issue(item, pid, payment, now, key) {
   return { unlock };
 }
 
-function paidBody(item, pid, unlock, how) {
+// What the browser gets after a good payment. In: the offer, payment ID, signed unlock and a word like "Payment complete".
+export function paidBody(item, pid, unlock, how) {
   const until = unlock.exp ? day(unlock.exp) : "";
   return { paid: true, payment_id: pid, unlock, back: item.app, app_name: item.app_name, item_name: item.name, until,
     message: `${how} for ${item.name}. Payment ID: ${pid}. Keep it in case you change phones.` };
@@ -315,13 +309,13 @@ export async function createPaypal(req, { env = process.env, fetchImpl = fetch, 
   if (!k || !unlockKey(env)) return json(503, { error: p.off || "Payments are not switched on yet. Please try again later." });
   if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+, and the terms)." });
   const invoice = `app-${id}-${Date.now().toString(36)}-${randomBytes(3).toString("hex")}`.slice(0, 120);
-  const r = await createPaypalOrder(k, p, id, { origin, fetchImpl, invoice });
+  const r = await createPaypalOrder(k, p, id, { origin, fetchImpl, invoice, sheet: b.sheet === true });
   if (!r.ok) {
     log("paypal_order_failed", { item: id, status: r.status });
     return json(502, { error: "We could not start the PayPal payment. Nothing was charged. Please try again in a minute." });
   }
   log("paypal_order", { item: id, status: 200 });
-  return json(200, { order_id: r.order_id, approve: r.approve });
+  return json(200, { order_id: r.order_id, claim: makeClaim(unlockKey(env), "paypal", r.order_id), approve: r.approve });
 }
 
 // POST /apps/api/paypal-capture {order_id}: after the buyer approved on PayPal and came back. Captures once, checks the
@@ -535,8 +529,7 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title>${CHECKOUT_TOKENS}<style>${CHECKOUT_CSS}</style></head><body><main><h1>Not found</h1><p class="what">This checkout page does not exist.</p><a class="btn primary" href="/">Kalpa Labs home</a></main></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
-  // dd: EU/EEA/UK always use Dodo; other international buyers also use Dodo when PayPal is unset.
-  const dd = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id)), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
+  const { via: seller, live } = sellerOf(id, country, env), dd = seller === "dodo", pp = seller === "paypal", on = p.on_sale && live, cost = price(p);
   const gone = !p.on_sale && !!p.paused, anyLive = (ready(env) || paypalReady(env) || !!dodoKeys(env)) && !gone, back = gone ? "/" : p.app;
   const why = !p.on_sale ? `<p id="off"><b>${esc(offLine(p))}</b></p>`
     : dd ? `<p id="off"><b>Paying from the EU, EEA or UK opens soon.</b> Nothing is charged until then.</p>`

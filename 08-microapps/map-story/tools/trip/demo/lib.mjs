@@ -1,6 +1,7 @@
 // Shared by the exporter and the recorder: the real maker and the real pay page on this machine, with a TEST payment behind them.
 import chromium from '@sparticuz/chromium'; import {chromium as pw} from 'playwright-core';
-import {restoreUnlock,checkUnlock,payPage} from '/home/claude/kalpa-labs/00-hq/site/netlify/functions/_apps/pay-core.mjs';
+import {restoreUnlock,checkUnlock} from '/home/claude/kalpa-labs/00-hq/site/netlify/functions/_apps/pay-core.mjs';
+import {sheetPage} from '/home/claude/kalpa-labs/00-hq/site/netlify/functions/_apps/sheet.mjs'; import {moveLink,moveOpen} from '/home/claude/kalpa-labs/00-hq/site/netlify/functions/_apps/move.mjs';
 export const PID='pay_TEST1234567890', env={APP_UNLOCK_SECRET:'t'.repeat(40),RAZORPAY_KEY_ID:'rzp_test_x1234567890123',RAZORPAY_KEY_SECRET:'s'.repeat(24),PAYPAL_CLIENT_ID:'A'.repeat(80),PAYPAL_CLIENT_SECRET:'E'.repeat(80),PAYPAL_SECRET:'E'.repeat(80)};
 const pay={id:PID,order_id:'order_T1234567890123',status:'captured',amount:99900,currency:'INR',amount_refunded:0};
 const fetchImpl=async u=>{u=String(u);const b=u.includes('/orders/')?{id:pay.order_id,notes:{item:'mapstory-pro-in'},amount:99900,currency:'INR',status:'paid'}:pay;return new Response(JSON.stringify(b),{status:200,headers:{'content-type':'application/json'}})};
@@ -9,7 +10,12 @@ const call=fn=>async route=>{const q=route.request(),r=await ask(fn,new URL(q.ur
 export const launch=async()=>pw.launch({executablePath:await chromium.executablePath(),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
 export async function context(b,o){const c=await b.newContext({locale:'en-US',timezoneId:'America/New_York',...o}); await c.route('**/apps/api/unlock',call(checkUnlock)); await c.route('**/apps/api/restore',call(restoreUnlock));
  await c.route('**/apps/api/paypal-capture',async r=>{const x=await (await ask(restoreUnlock,'/apps/api/restore',JSON.stringify({payment_id:PID,unlocks:'mapstory-pro'}))).json(); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(x)})});
- await c.route('**/apps/pay/**',async r=>{const x=payPage(new URL(r.request().url()).pathname.split('/')[3],{env,ip:'1.1.1.1',country:'US'});const h=Object.fromEntries(x.headers);await r.fulfill({status:x.status,headers:h,body:await x.text()})}); return c}
+ await c.route('**/apps/api/move-link',call(moveLink)); await c.route('**/apps/api/move-open',call(moveOpen));
+ await c.route('**/apps/api/resume',r=>r.fulfill({status:200,contentType:'application/json',body:'{"paid":false,"status":"open"}'})); await c.route('**/apps/api/paypal-order',r=>r.fulfill({status:200,contentType:'application/json',body:'{"order_id":"TESTORDER12345","claim":"test"}'}));
+ await c.route('https://www.paypal.com/**',r=>r.fulfill({contentType:'text/javascript',body:STAND_IN}));
+ await c.route('**/apps/sheet/**',async r=>{const x=sheetPage('mapstory-pro',{env,ip:'1.1.1.1',country:'US'});await r.fulfill({status:x.status,headers:Object.fromEntries(x.headers),body:await x.text()})}); return c}
+// In place of PayPal's own button, which this machine can't load: a plain button in words, and the film says so.
+const STAND_IN=`window.paypal={Buttons:o=>({render:async sel=>{const b=document.createElement('button');b.id='pp';b.textContent='Pay with PayPal or card';b.style='width:100%;min-height:52px;border:0;border-radius:26px;background:#1d2a4d;color:#fff;font:600 17px sans-serif';document.querySelector(sel).append(b);b.onclick=async()=>{o.onClick({},{});if(document.getElementById('ok').checked)await o.onApprove({orderID:await o.createOrder()},{})};o.onInit({},{enable(){},disable(){}})}})}`;
 export const ready=p=>p.waitForFunction(()=>!document.getElementById('ms-play').disabled,null,{timeout:60000});
 export async function pro(p){await p.evaluate(id=>{document.getElementById('ms-tier').click();document.getElementById('d-pro-restore').open=true;document.getElementById('d-pro-pid').value=id;document.getElementById('d-pro-go').click()},PID);await p.waitForTimeout(1500);const t=await p.textContent('#ms-tier');await p.evaluate(()=>document.getElementById('d-pro').close());return t}
 export const STOPS=['London','Zurich','Interlaken','Milan','Genoa','Bastia'], BY=['plane','train','car','car','boat'];

@@ -1,4 +1,4 @@
-"""Overture divisions -> static search shards p/<prefix>.json.gz-like (plain JSON lines, gzip on disk)."""
+"""Overture divisions (and landmarks_fetch.py's file, when given) -> static search shards p/<prefix>.json.gz-like (plain JSON lines, gzip on disk)."""
 import sys,os,json,unicodedata,re,gzip,collections,math
 import pyarrow.parquet as pq, shapely, numpy as np
 def norm(s):
@@ -8,7 +8,25 @@ def bucket(n):
     h=2166136261
     for c in n.replace(' ','')[:3]: h=((h^ord(c))*16777619)&0xffffffff
     return h%4096
-def main(src,out,only=None):
+KIND={'peak':'mountain','islet':'island','national_park':'national park','archipelago':'islands','mountain_range':'mountains','species_management_area':'wildlife reserve','protected_landscape_seascape':'protected area'}
+LANGS=('en','te','hi','ta','kn','ml','mr','bn','es','fr','de','pt','ar','id','ru','ja','zh')
+def landmarks(src,S):
+    """Islands, mountains, parks and lakes (landmarks_fetch.py): ranked by how many languages name them."""
+    n=0
+    for r in pq.read_table(src).to_pylist():
+        c=dict(r['names']['common'] or []); en=c.get('en') or r['names']['primary']; local=r['names']['primary']
+        alts={en,local,*[c[l] for l in LANGS if l in c]}
+        for v in (r['names']['rules'] or []):
+            if v['variant'] in('alternate','short','common') and v['value']: alts.add(v['value'])
+        short=re.sub(r' (National Park|National Reserve|Game Reserve|Islands?|Archipelago)$','',en); alts.add(short)      # "Yellowstone", "Lofoten"
+        if en.startswith('Ko '): alts.add('Koh '+en[3:])
+        rec=[en,round((r['ymin']+r['ymax'])/2,4),round((r['xmin']+r['xmax'])/2,4),'',KIND.get(r['class'],r['class'].replace('_',' ')),round(min(9.5,1+1.4*math.log2(1+len(c))),1),local if local!=en else '']
+        n+=1
+        for a in alts:
+            q=norm(a)
+            if len(q)>1: S[bucket(q)][(q,rec[1],rec[2])]=rec if a==en else rec+[a]
+    print('landmarks',n)
+def main(src,out,only=None,marks=None):
     t=pq.read_table(src,columns=['subtype','class','names','country','population','geometry','region'])
     if only: 
         import pyarrow.compute as pc; t=t.filter(pc.is_in(t['country'],pa.array(only)))
@@ -42,6 +60,7 @@ def main(src,out,only=None):
             if len(q)<2: continue
             k=bucket(q)
             S[k][(q,rec[1],rec[2])]=rec if a in(en,) else rec+[a]
+    if marks: landmarks(marks,S)
     os.makedirs(out,exist_ok=True); tot=0; big=[]
     top=sorted({(r[5],r[1],r[2]):r for d in S.values() for r in d.values()}.values(),key=lambda r:-r[5])[:5000]; open(f'{out}/top.json','wb').write(gzip.compress(json.dumps(top,ensure_ascii=False,separators=(',',':')).encode(),9,mtime=0))
     for k,d in S.items():
@@ -50,4 +69,5 @@ def main(src,out,only=None):
     big.sort(); print('places',n,'shards',len(S),'MB',tot/1e6,'biggest',big[-3:])
 if __name__=='__main__':
     import pyarrow as pa
-    main(sys.argv[1],sys.argv[2],sys.argv[3].split(',') if len(sys.argv)>3 else None)
+    marks=next((a for a in sys.argv[3:] if a.endswith('.parquet')),None); lands=next((a.split(',') for a in sys.argv[3:] if a!=marks),None)
+    main(sys.argv[1],sys.argv[2],lands,marks)

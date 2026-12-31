@@ -1,5 +1,5 @@
 """load_jobs.py (Oracle copy) and sync.standby() (Render copy). python3 test_load_jobs.py"""
-import json, os, sys, unittest
+import json, os, subprocess, sys, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import load_jobs as L
@@ -69,6 +69,19 @@ class Councils(unittest.TestCase):
         text = json.dumps(job("morning-councils.json"))
         self.assertNotIn("13 Dec", text); self.assertNotIn("16 Nov", text)
         self.assertIn("No council got an answer", text)
+
+    def test_the_councils_ask_the_free_model_once_per_team(self):
+        """n8n splits a JSON list into one item per entry, so the 8 task lists became 611 questions, 8 seconds apart: 82 minutes, and
+        cut off every morning from 26 to 31 Dec 2026. Read as text, a list stays one item."""
+        nodes = {n["name"]: n["parameters"] for n in job("morning-councils.json")["nodes"]}
+        self.assertEqual(nodes["Read world queue (public repo)"]["options"]["response"]["response"]["responseFormat"], "text")
+        run = ("const [w,m]=JSON.parse(require('fs').readFileSync(0,'utf8'));const W=new Function(w)();"
+               "const q=JSON.stringify(Array.from({length:300},(_,i)=>({id:'T'+i,title:'x',status:'todo'})));"
+               "const o=new Function('$input','$',m)({all:()=>W.map(()=>({json:{data:q}}))},()=>({all:()=>W}));"
+               "console.log(JSON.stringify(o.map(x=>[x.json.world,x.json.body.messages[1].content.split('; ').length])))")
+        out = subprocess.run(["node", "-e", run], input=json.dumps([nodes["Worlds"]["jsCode"], nodes["Make council asks"]["jsCode"]]), capture_output=True, text=True)
+        asks = json.loads(out.stdout or "[]")
+        self.assertEqual((len(asks), all(a[0] for a in asks), max(a[1] for a in asks)), (8, True, 12), out.stderr[:300])
 
 
 if __name__ == "__main__":

@@ -9,20 +9,24 @@ import { ArrayBufferTarget, Muxer } from "mp4-muxer";
 import { app, edit, story } from "./ctx.js";
 import { play } from "./preview.js";
 import { openPro } from "./pro.js";
+import { placesSettled } from "./places.js";
+import { pay } from "./pay.js";
 import { fillStory } from "./story-ui.js";
 
 export const xs = (name) => { for (const k of ["pick", "run", "done", "fail"]) show($("x-" + k), k === name); };
 export let wanted = "720p";
-export async function openExport() {
+export async function openExport(want) {
   if (!app.compiled) return;
   play(false);
   app.autosave.flush();
+  $("x-name").value = story().title;
   const box = clear($("x-q"));
   const opts = qualityOptions(app.pro.pro);
-  if (!app.pro.pro || !opts.some((o) => o.id === wanted)) wanted = app.pro.pro ? "1080p" : "720p";
+  if (opts.some((o) => o.id === want)) wanted = want;
+  else if (!app.pro.pro || !opts.some((o) => o.id === wanted)) wanted = app.pro.pro ? "1080p" : "720p";
   for (const o of opts) {
     const l = document.createElement("label"), r = document.createElement("input"), s = document.createElement("span");
-    r.type = "radio"; r.name = "quality"; r.value = o.id; r.checked = o.id === wanted; r.disabled = o.locked;
+    r.type = "radio"; r.name = "quality"; r.value = o.id; r.checked = o.id === wanted;
     s.textContent = o.label;
     if (o.locked) { const k = document.createElement("small"); k.className = "lock"; k.textContent = "Pro"; s.appendChild(k); }
     on(r, "change", () => { wanted = o.id; planNow(); });
@@ -36,12 +40,22 @@ export async function openExport() {
   }
   const night = story().style === "night" && !app.pro.pro;
   show($("x-night"), night);
+  xs("pick");
+  $("d-export").showModal();
+  $("x-go").disabled = true;
+  await placesSettled(4000);
   const iss = app.compiled.issues.length;
   text($("x-issues"), iss ? `${iss} place name${iss === 1 ? "" : "s"} can't be found and will be left out. Check the list under the preview.` : "");
   show($("x-issues"), !!iss);
-  xs("pick");
-  $("d-export").showModal();
-  planNow();
+  await planNow();
+}
+const needsPro = (p) => !!p && p.kind !== "none" && p.quality !== "720p" && !app.pro.pro;
+// After paying, here or on the next visit: the size that was asked for, straight to the finished file.
+export async function carryOn({ quality }) {
+  if (app.exporting || !app.compiled) return;
+  if ($("d-export").open) $("d-export").close();
+  await openExport(quality);
+  await runExport();
 }
 export let planned = null;
 export async function planNow() {
@@ -50,12 +64,13 @@ export async function planNow() {
   const env = { VideoEncoder: window.VideoEncoder, MediaRecorder: window.MediaRecorder, canvasStream: typeof HTMLCanvasElement !== "undefined" && "captureStream" in HTMLCanvasElement.prototype };
   planned = await pickEncoder(env, { aspect: story().aspect, quality: wanted, fps: story().fps });
   text($("x-plan"), describePlan(planned, app.compiled.total));
-  $("x-go").disabled = planned.kind === "none" || (story().style === "night" && !app.pro.pro);
+  $("x-go").disabled = planned.kind === "none" || (story().style === "night" && !app.pro.pro && !needsPro(planned));
+  show($("x-pay"), needsPro(planned));
 }
 export async function runExport() {
   if (!planned || planned.kind === "none") return;
   const plan = planned, st = story(), compiled = compile(st, app.world), watermark = !app.pro.pro;
-  if (!app.pro.pro && plan.quality !== "720p") return;
+  if (needsPro(plan)) { if (!pay({ want: { quality: wanted }, then: carryOn })) openPro(); return; }
   const c = Object.assign(document.createElement("canvas"), { width: plan.W, height: plan.H }), ctx = c.getContext("2d");
   const render = createRenderer({ world: app.world, makePath: () => new Path2D(), makeCanvas: (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h }) });
   const ac = new AbortController();
@@ -110,8 +125,9 @@ export function finishExport(blob, plan, st, compiled) {
   a.focus();
 }
 export function bindExport() {
-  on($("ms-export-open"), "click", openExport);
+  on($("ms-export-open"), "click", () => openExport());
   on($("x-go"), "click", runExport);
+  on($("x-name"), "input", (e) => { edit((st) => ({ ...st, title: e.target.value, named: !!e.target.value.trim() }), "title"); fillStory(); });
   on($("x-cancel"), "click", () => app.exporting && app.exporting.abort());
   on($("x-retry"), "click", () => { xs("pick"); planNow(); });
   on($("x-lower"), "click", () => { wanted = "720p"; for (const r of document.querySelectorAll("input[name=quality]")) r.checked = r.value === "720p"; xs("pick"); planNow(); });

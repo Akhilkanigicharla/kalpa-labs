@@ -19,8 +19,8 @@ PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeb
            "map-story/download/index.html", "map-story/order/index.html",   # b8 Map Story: after-payment pages, noindex
            "agent-team/download/index.html",   # b8 Agent Team Template: after-payment download page, noindex (24 Dec 2026)
            "tab-lifeboat/s/index.html", "tab-lifeboat/invite/index.html",   # 2.7: a friend's shared tabs / invite code live in the #; never indexed
+           "map-story/trip/index.html", "apps/open/index.html",   # trip maker until his yes; a paid app opened on another device (31 Dec 2026)
            "review/index.html"}   # verified buyer review form: reached only from a buyer's own email link, noindex
-PRIVATE.add("map-story/trip/index.html")   # trip video maker: noindex and unlinked until its world map data is hosted and Akhil says yes (31 Dec 2026)
 PRIVATE.add("chart-story/404.html")   # Chart Story app's own not-found page (24 Dec 2026), noindex
 PRIVATE.add("tab-lifeboat/uninstall.html")   # "why did you leave?" page after an uninstall, noindex (moved off GitHub Pages 22 Dec 2026)
 PRIVATE.add("dynamic.html")   # b8 Kalpa QR Pro owner dashboard: behind an account key, noindex (23 Dec 2026)

@@ -46,18 +46,18 @@
  },
  {
   "id": "pay",
-  "title": "After you pay",
-  "say": "After you pay, three things happen. One. The receipt comes to you by email, and your payment I D shows on the page. Save it."
+  "title": "Pay without leaving",
+  "say": "Now pay. Pick ten eighty P, and press Export. You see one price, one box to tick, and one button. Pay with U P I or a card in India, and with PayPal in most other countries."
  },
  {
   "id": "back",
-  "title": "After you pay",
-  "say": "Two. Go back to the maker. Pro is already on, and ten eighty P is unlocked."
+  "title": "Your video makes itself",
+  "say": "Once you have paid, Pro turns on and your video starts by itself. There is nothing to copy. Your trip stays just as you left it."
  },
  {
   "id": "restore",
-  "title": "After you pay",
-  "say": "Three. On another phone or computer, open Restore Pro and enter the same payment I D. If you need help, write to the support email on the page."
+  "title": "On another phone too",
+  "say": "To use Pro on another phone, press Open Pro on another device. Scan the code with that phone, and tap once. Your receipt comes by email. For help, write to the support address on the page."
  },
  {
   "id": "end",

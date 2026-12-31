@@ -9,7 +9,7 @@ docker stats --no-stream --format 'memory={{.MemUsage}} cpu={{.CPUPerc}}' "$C" 2
 echo "== jobs and runs (read straight from its database file)"
 D=$(docker volume inspect -f '{{.Mountpoint}}' kalpa-n8n_n8n_data 2>/dev/null)
 python3 -I - "$D/database.sqlite" <<'PY'
-import os, sqlite3, sys
+import json, os, sqlite3, sys
 p = sys.argv[1]
 if not os.path.exists(p):
     print("no database file"); raise SystemExit
@@ -23,6 +23,32 @@ print("jobs:", len(rows))
 for i, n, a in rows:
     last = q(f"SELECT status, startedAt FROM execution_entity WHERE workflowId='{i}' ORDER BY id DESC LIMIT 3")
     print(f"  {n} | {'on' if a else 'off'} | last runs: {', '.join(f'{s} {t}' for s, t in last) or 'none saved'}")
+def steps(eid):
+    """Each step of one run: name, seconds, items, short error. No content."""
+    r = q(f"SELECT data FROM execution_data WHERE executionId={eid}") if "executionId" in cols("execution_data") else []
+    if not r:
+        return ["no step data saved"]
+    a = json.loads(r[0][0])  # n8n's flat form: every text or object is an index into one list
+    g = lambda v: a[int(v)] if isinstance(v, str) and v.isdigit() else v
+    out = []
+    res = g(a[0].get("resultData")) or {}
+    for name, runs in (g(res.get("runData")) or {}).items():
+        for one in g(runs) or []:
+            one = g(one)
+            err = g(one.get("error")) or {}
+            out.append(f"{name}: {one.get('executionTime', 0) / 1000:.0f} s, {g(one.get('executionStatus'))}" + (f", {str(g(err.get('message')))[:120]}" if err else ""))
+    e = g(res.get("error")) or {}
+    return out + [f"last step: {g(res.get('lastNodeExecuted'))}" + (f", stopped by: {str(g(e.get('message')))[:160]}" if e else "")]
+for i, n, a in rows:
+    if a:
+        for eid, st, t0, t1 in q(f"SELECT id, status, startedAt, stoppedAt FROM execution_entity WHERE workflowId='{i}' ORDER BY id DESC LIMIT 7"):
+            print(f"  {n[:24]} {t0[:16]} to {str(t1)[:16]} {st}")
+        bad = q(f"SELECT id FROM execution_entity WHERE workflowId='{i}' AND status != 'success' ORDER BY id DESC LIMIT 1")
+        for (eid,) in bad:
+            try:
+                print("    steps of the newest bad run: " + " | ".join(steps(eid)))
+            except Exception as x:
+                print("    steps not readable:", type(x).__name__, str(x)[:80])
 print("saved keys:", ", ".join(r[0] for r in q("SELECT name FROM credentials_entity ORDER BY name")) or "none")
 print("runs by result:", dict(q("SELECT status, count(*) FROM execution_entity GROUP BY status")))
 u = cols("user")

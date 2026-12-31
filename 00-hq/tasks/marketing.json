@@ -10656,7 +10656,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-hq-site-2026w53",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. You do not need a complex app for every small task.\n2. Study trackers do not have to be expensive or complicated.\n3. Three ways to organize your browser tabs more efficiently.\nTHE QUEUE'S CHECKS REFUSED THESE POSTS; REWRITE EVERY POST TO PASS THEM:\nte2: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nte3: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nhi1: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nhi3: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\n- Telegram, Facebook and Instagram posts (the queue checks these before Akhil sees them): the first line is one short line, 16 words or fewer, that names the reader's problem; then 3 numbered steps (1. 2. 3.), each one thing the reader can do today; sentences of 18 words or fewer; at most one '!'; no 'follow for more' or 'stay tuned'.\n- A no-product post carries no link. A product post names the product and carries its link once.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "copy",
@@ -10674,13 +10674,16 @@
    "00-hq/marketing/skills/human-content.md"
   ],
   "lint_fix": true,
-  "updated": "2026-12-31T13:53:10Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "POST 1 | channels: telegram\nYou do not need a complex app for every small task.\n1. Pick one small task you want to finish today.\n2. Open Kalpa Labs to find a focused AI tool for that job.\n3. Try Map Story, Chart Story, or Tab Lifeboat from anywhere in the world.\nhttps://kalpalabs.dpdns.org/\n\nPOST 2 | channels: telegram\nStudy trackers do not have to be expensive or complicated.\n1. List the exam topics you need to cover this week.\n2. Open the free exam study trackers on Kalpa Labs.\n3. Track your daily progress from anywhere in the world.\nhttps://kalpalabs.dpdns.org/\n\nPOST 3 | channels: telegram\nThree ways to organize your browser tabs more efficiently.\n1. Close any tab you have not used this week.\n2. Group your remaining tabs by the task you are doing.\n3. Use Tab Lifeboat on Kalpa Labs to keep your tabs organized.\nhttps://kalpalabs.dpdns.org/",
-   "gemini-4-hydrogen"
-  ]
+  "updated": "2026-12-31T15:37:48Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-carousel-r2",
@@ -10691,7 +10694,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "carousel",
@@ -10707,13 +10710,16 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
   ],
-  "updated": "2026-12-31T13:53:55Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "SLIDE 1: Stop guessing on airspace and Remote ID rules. | ALT: Text on a plain background about drone airspace rules.\nSLIDE 2: 1. Use the FAA Part 107 Remote Pilot Study Guide 2027 to clear complex rules. | ALT: Text explaining the study guide's purpose.\nSLIDE 3: 2. Review airspace sections and weather reports to understand flight paths. | ALT: Text about airspace and weather reports.\nSLIDE 4: 3. Study METARs and worked calculations for better exam preparation. | ALT: Text mentioning METARs and calculations.\nSLIDE 5: 4. Test your knowledge with a full 60-question practice exam. | ALT: Text about the practice exam.\nSLIDE 6: Meet the FAA Part 107 Remote Pilot Study Guide 2027 at LINK_HERE. | ALT: Call to action with a link placeholder.\n\nCAPTION: Check out the FAA Part 107 Remote Pilot Study Guide 2027.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-31T15:57:03Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-carousel-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-reel-r2",
@@ -10724,7 +10730,7 @@
   "kind": "mkt_reel",
   "title": "Reel script: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "reel",
@@ -10739,7 +10745,18 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md"
-  ]
+  ],
+  "updated": "2026-12-31T15:59:03Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-video",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-reel-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-image-r2",
@@ -10750,7 +10767,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "image",
@@ -10765,7 +10782,17 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/marketing/brands/hq.json"
-  ]
+  ],
+  "updated": "2026-12-31T16:27:30Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-image-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-telugu-r2",
@@ -10776,7 +10803,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "telugu",
@@ -10790,7 +10817,17 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-31T17:25:11Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-telugu-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-hindi-r2",
@@ -10801,7 +10838,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-hq-book1-part107-launch",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "hindi",
@@ -10815,7 +10852,17 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-31T17:53:06Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-hindi-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-seo-r2",
@@ -10826,7 +10873,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-hq-book1-part107-launch",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "seo",
@@ -10843,7 +10890,18 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-31T17:55:49Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-seo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-seo-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-outreach-r2",
@@ -10868,7 +10926,9 @@
    "00-hq/knowledge/marketing/cards/M-hq-book1-part107-launch.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-brief.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-proof.md"
-  ]
+  ],
+  "updated": "2026-12-31T18:24:33Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-2026w53-copy",
@@ -10896,6 +10956,212 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-hq-site-2026w53-carousel-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Chitra",
+  "playbook": "mkt-carousel",
+  "kind": "mkt_script",
+  "title": "Carousel script: M-hq-site-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-31T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "carousel",
+  "round": 2,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
+   "00-hq/knowledge/M-hq-site-2026w53-proof.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md"
+  ]
+ },
+ {
+  "id": "M-hq-site-2026w53-reel-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Natya",
+  "playbook": "mkt-reel",
+  "kind": "mkt_reel",
+  "title": "Reel script: M-hq-site-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one reel script.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-31T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "reel",
+  "round": 2,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
+   "00-hq/knowledge/M-hq-site-2026w53-proof.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md"
+  ]
+ },
+ {
+  "id": "M-hq-site-2026w53-image-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Rekha",
+  "playbook": "mkt-image",
+  "kind": "mkt_image",
+  "title": "Image prompts: M-hq-site-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-31T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "image",
+  "round": 2,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md",
+   "00-hq/marketing/brands/hq.json"
+  ]
+ },
+ {
+  "id": "M-hq-site-2026w53-telugu-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Bhasha",
+  "playbook": "mkt-bhasha",
+  "kind": "telugu",
+  "title": "Telugu versions of the 3 posts: M-hq-site-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-31T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "telugu",
+  "round": 2,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-hq-site-2026w53-hindi-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Vani",
+  "playbook": "mkt-hindi",
+  "kind": "hindi",
+  "title": "Hindi versions of the 3 posts: M-hq-site-2026w53",
+  "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-31T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "hindi",
+  "round": 2,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-hq-site-2026w53-seo-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "mkt-seo",
+  "kind": "mkt_copy",
+  "title": "SEO help page draft: M-hq-site-2026w53",
+  "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-31T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "seo",
+  "round": 2,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md",
+   "00-hq/knowledge/M-hq-site-2026w53-proof.md",
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "00-hq/marketing/skills/human-content.md"
+  ]
+ },
+ {
+  "id": "M-hq-site-2026w53-outreach-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "mkt-outreach",
+  "kind": "mkt_outreach",
+  "title": "Outreach message draft: M-hq-site-2026w53",
+  "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-31T00:00:00Z",
+  "campaign": "M-hq-site-2026w53",
+  "stage": "outreach",
+  "round": 2,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-hq-site-2026w53.md",
+   "00-hq/knowledge/M-hq-site-2026w53-brief.md",
+   "00-hq/knowledge/M-hq-site-2026w53-proof.md"
+  ]
+ },
+ {
+  "id": "M-hq-book1-part107-launch-backcheck-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Setu",
+  "playbook": "mkt-backcheck",
+  "kind": "mkt_check",
+  "title": "Meaning check of the Telugu and Hindi posts: M-hq-book1-part107-launch",
+  "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-31T00:00:00Z",
+  "campaign": "M-hq-book1-part107-launch",
+  "stage": "backcheck",
+  "round": 2,
+  "product": "hq-book1-part107",
+  "camp_world": "hq",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
+   "00-hq/knowledge/M-hq-book1-part107-launch-telugu-r2.md",
+   "00-hq/knowledge/M-hq-book1-part107-launch-hindi-r2.md"
   ]
  }
 ]

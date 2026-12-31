@@ -16,14 +16,14 @@ Chrome crashed, updated overnight, or you closed the wrong window? Tab Lifeboat 
 
 Main features
 • Saves on its own every 5 minutes, and saves a window the moment you close it.
-• One-click restore with group names, colours and collapsed state. Big sets reopen asleep, so the browser does not freeze.
+• One-click restore with group names, colours and collapsed state. On Chrome 156 or newer, sets of more than 15 tabs reopen asleep, so the browser does not freeze.
 • "What changed?" lists the pages you closed since this morning, each with Reopen.
 • Notes and #tags on anything you save; search by name, note or tag.
 • Send a group or a saved set by WhatsApp, email, text message, QR code or a copied link. The other person opens them all in one tap, without an account. The list travels inside the link, not on a server.
 • Move in from OneTab, Session Buddy, Toby, a bookmarks file or a list of links, with a preview before anything is added.
 • Export as Markdown, CSV, a list of links or a bookmarks file.
 • Alt+Shift+Y saves everything (change it at chrome://extensions/shortcuts).
-• Deleted items wait 7 days in Recently deleted, with Undo. One backup file holds all you saved, and loading it twice never makes doubles.
+• Deleted sessions wait 7 days in Recently deleted. A single tab taken out of a saved session can be undone for 8 seconds. One backup file holds all you saved, and loading it twice never makes doubles.
 
 Also included
 • Spaces: switch one window between Work, Study and Home. What is open is saved first.

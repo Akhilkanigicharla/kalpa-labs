@@ -50,13 +50,13 @@ A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps
 
 • Save every window, pinned tab and tab group in one click. Nothing gets closed.
 • Automatic snapshots every 5 minutes of every window, pinned tab and group, kept on your computer. A window with 2 or more pages is also saved the moment you close it, and the last 10 closed windows are kept. Private windows are never saved.
-• One click brings everything back, with group names, colours and collapsed state. Big sets reopen asleep, so the browser doesn't freeze.
+• One click brings everything back, with group names, colours and collapsed state. On Chrome 156 or newer, sets of more than 15 tabs reopen asleep, so the browser doesn't freeze.
 • After a crash, a restart or an update, the popup offers the tabs from before it, ready to bring back in one click.
-• Restore points: a copy kept apart from the 5 minute snapshots when the browser starts, when your open tabs pass a limit you pick, or whenever you ask. Each one is sealed and checked, so a damaged copy is shown, never quietly lost. Free keeps 3; Pro keeps up to 30 and can add one every day.
+• Restore points: a copy kept apart from the 5 minute snapshots when the browser starts, when your open tabs pass a limit you pick, or whenever you ask. Each one is sealed, and "Check them all now" shows any copy that was damaged. Free keeps 3; Pro keeps up to 30 and can add one every day.
 • Find a tab inside everything you saved, by its title or address.
 • Keep Tab Lifeboat open beside the page in Chrome's side panel.
 • Someday: once a day, one tab you saved two weeks ago or more comes back to the popup, to open, mark done or leave for later.
-• Send a group or saved set of tabs to a friend by WhatsApp, Telegram, X, email, text message, QR code or a copied link. Email and text message are offered for shorter links, and a QR code fits about 8 tabs. If your friend has Tab Lifeboat, Open all brings every tab back in the same group; without it, they see the list and can open each link. No account needed. The tabs travel inside the link; nothing is kept on a server. Tracking and sign in codes are taken out of the addresses first, and private pages such as password resets are left out.
+• Send a group or saved set of tabs to a friend by WhatsApp, Telegram, X, email, text message, QR code or a copied link. Email and text message are offered for shorter links, and a QR code fits about 8 tabs. If your friend has Tab Lifeboat, Open all brings every tab back in the same group; without it, they see the list and can open each link. No account needed. The tabs travel inside the link; nothing is kept on our server. When you send by WhatsApp, Telegram, X, email or text message, that service gets the whole link, tabs included. Tracking and sign in codes are taken out of the addresses first, and private pages such as password resets are left out.
 • Groups that open on a schedule, like your saved Work group at 9:00 on weekdays. A schedule can also save and close that window later in the day.
 • Grouping rules: pages from the sites you pick always go into the group you pick, for example your work sites into the blue Work group.
 • Focus timer (Pro): give a group 25 minutes. When time is up, it is saved first, then closed.
@@ -68,34 +68,36 @@ A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps
 • Move in from OneTab, Session Buddy, Toby, a bookmarks file or a list of links, with a preview before anything is added.
 • Export to Markdown, CSV, a list of links, or a bookmarks file that other browsers can import.
 • Keyboard shortcut: Alt+Shift+Y saves all tabs. You can also pick keys to save this window, or to save and close it, at chrome://extensions/shortcuts.
-• Deleted items wait 7 days in Recently deleted, with Undo.
+• Deleted sessions wait 7 days in Recently deleted. A single tab taken out of a saved session can be undone for 8 seconds.
 • Download one backup file that holds every session. Restoring it twice never makes doubles. A reminder comes when your last backup file is 7 days old or more.
-• Invite a friend: they get 7 extra days of Pro (one invite per browser). Once Pro goes on sale, you get 30 days of Pro for each friend who buys it, added 14 days after they pay, up to 12 a year.
+• Invite a friend: they get 7 extra days of Pro (one invite per browser).
 • In 13 languages: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe and Polski.
 
 Privacy: your tabs stay on your computer unless you send a link yourself. No account, no ads. Anonymous usage counts are off until you say yes, and never include your tabs, addresses or titles. Feedback is sent only when you press Send. Policy: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
 Free for ever, with no daily limit: saving, restoring, imports, the backup file, the last 3 automatic snapshots plus windows saved as you close them, sending up to 20 tabs in one link, and 1 schedule.
 
-Pro adds a longer snapshot history (90 days, one copy a day for older days), a backup file saved to Downloads by itself every day, the focus timer, up to 20 schedules and up to 100 tabs per link. Every install starts with a free Pro trial for 14 days. Pro is not on sale yet: when the trial ends, Pro features pause, and nothing is deleted because of it: snapshots and restore points made during the trial stay. If Pro goes on sale, the price will be shown before it opens. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
+Pro adds a longer snapshot history (90 days, one copy a day for older days), a backup file saved to Downloads by itself every day (your own sessions, restore points and the newest 3 snapshots; if it grows too big for one file, settings says so and Download backup file still works), the focus timer, up to 20 schedules and up to 100 tabs per link. Every install starts with a free Pro trial for 14 days. Pro is not on sale yet: when the trial ends, Pro features pause, and nothing is deleted because of it: snapshots made during the trial are kept for their full 90 days (one copy a day for older days), and restore points made during it stay. If Pro goes on sale, the price will be shown before it opens. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
 Moving from another tab saver? Step by step guides: https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html and https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 ```
 
 ### New: if buying stays open in India (₹149 / ₹599 / ₹1,299 on the site, checked live 31 Dec; buying from abroad shows "not on sale yet")
 
+This text can go out only together with a privacy policy that describes the India payments. Today's policy still says "Pro isn't on sale yet" (Pro purchase row, Payments, Who we share with), so text B waits for that policy update. Third check, 31 Dec: friend reward removed (this build refuses every reward), trial copies, asleep, restore point check, Recently deleted, daily file size and sharing apps corrected in A and B.
+
 ```
 A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps a copy of your tabs on your computer, all the time, so you can bring them back in one click. No account to make, no cap on how many tabs you keep, and it never takes over your new tab page.
 
 • Save every window, pinned tab and tab group in one click. Nothing gets closed.
 • Automatic snapshots every 5 minutes of every window, pinned tab and group, kept on your computer. A window with 2 or more pages is also saved the moment you close it, and the last 10 closed windows are kept. Private windows are never saved.
-• One click brings everything back, with group names, colours and collapsed state. Big sets reopen asleep, so the browser doesn't freeze.
+• One click brings everything back, with group names, colours and collapsed state. On Chrome 156 or newer, sets of more than 15 tabs reopen asleep, so the browser doesn't freeze.
 • After a crash, a restart or an update, the popup offers the tabs from before it, ready to bring back in one click.
-• Restore points: a copy kept apart from the 5 minute snapshots when the browser starts, when your open tabs pass a limit you pick, or whenever you ask. Each one is sealed and checked, so a damaged copy is shown, never quietly lost. Free keeps 3; Pro keeps up to 30 and can add one every day.
+• Restore points: a copy kept apart from the 5 minute snapshots when the browser starts, when your open tabs pass a limit you pick, or whenever you ask. Each one is sealed, and "Check them all now" shows any copy that was damaged. Free keeps 3; Pro keeps up to 30 and can add one every day.
 • Find a tab inside everything you saved, by its title or address.
 • Keep Tab Lifeboat open beside the page in Chrome's side panel.
 • Someday: once a day, one tab you saved two weeks ago or more comes back to the popup, to open, mark done or leave for later.
-• Send a group or saved set of tabs to a friend by WhatsApp, Telegram, X, email, text message, QR code or a copied link. Email and text message are offered for shorter links, and a QR code fits about 8 tabs. If your friend has Tab Lifeboat, Open all brings every tab back in the same group; without it, they see the list and can open each link. No account needed. The tabs travel inside the link; nothing is kept on a server. Tracking and sign in codes are taken out of the addresses first, and private pages such as password resets are left out.
+• Send a group or saved set of tabs to a friend by WhatsApp, Telegram, X, email, text message, QR code or a copied link. Email and text message are offered for shorter links, and a QR code fits about 8 tabs. If your friend has Tab Lifeboat, Open all brings every tab back in the same group; without it, they see the list and can open each link. No account needed. The tabs travel inside the link; nothing is kept on our server. When you send by WhatsApp, Telegram, X, email or text message, that service gets the whole link, tabs included. Tracking and sign in codes are taken out of the addresses first, and private pages such as password resets are left out.
 • Groups that open on a schedule, like your saved Work group at 9:00 on weekdays. A schedule can also save and close that window later in the day.
 • Grouping rules: pages from the sites you pick always go into the group you pick, for example your work sites into the blue Work group.
 • Focus timer (Pro): give a group 25 minutes. When time is up, it is saved first, then closed.
@@ -107,16 +109,16 @@ A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps
 • Move in from OneTab, Session Buddy, Toby, a bookmarks file or a list of links, with a preview before anything is added.
 • Export to Markdown, CSV, a list of links, or a bookmarks file that other browsers can import.
 • Keyboard shortcut: Alt+Shift+Y saves all tabs. You can also pick keys to save this window, or to save and close it, at chrome://extensions/shortcuts.
-• Deleted items wait 7 days in Recently deleted, with Undo.
+• Deleted sessions wait 7 days in Recently deleted. A single tab taken out of a saved session can be undone for 8 seconds.
 • Download one backup file that holds every session. Restoring it twice never makes doubles. A reminder comes when your last backup file is 7 days old or more.
-• Invite a friend: they get 7 extra days of Pro (one invite per browser). Once Pro goes on sale, you get 30 days of Pro for each friend who buys it, added 14 days after they pay, up to 12 a year.
+• Invite a friend: they get 7 extra days of Pro (one invite per browser).
 • In 13 languages: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe and Polski.
 
 Privacy: your tabs stay on your computer unless you send a link yourself. No account, no ads. Anonymous usage counts are off until you say yes, and never include your tabs, addresses or titles. Feedback is sent only when you press Send. Policy: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
 Free for ever, with no daily limit: saving, restoring, imports, the backup file, the last 3 automatic snapshots plus windows saved as you close them, sending up to 20 tabs in one link, and 1 schedule.
 
-Pro adds a longer snapshot history (90 days, one copy a day for older days), a backup file saved to Downloads by itself every day, the focus timer, up to 20 schedules and up to 100 tabs per link. Every install starts with a free Pro trial for 14 days. When the trial ends, Pro features pause, and nothing is deleted because of it: snapshots and restore points made during the trial stay. In India, Pro is sold on the Kalpa Labs website: ₹149 for 30 days, ₹599 for a year or ₹1,299 for life, each one payment with no subscription. Buying from other countries opens later, and its price will be shown first. After paying, type the payment ID from your receipt into Tab Lifeboat's settings (Already paid?) to turn Pro on. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
+Pro adds a longer snapshot history (90 days, one copy a day for older days), a backup file saved to Downloads by itself every day (your own sessions, restore points and the newest 3 snapshots; if it grows too big for one file, settings says so and Download backup file still works), the focus timer, up to 20 schedules and up to 100 tabs per link. Every install starts with a free Pro trial for 14 days. When the trial ends, Pro features pause, and nothing is deleted because of it: snapshots made during the trial are kept for their full 90 days (one copy a day for older days), and restore points made during it stay. In India, Pro is sold on the Kalpa Labs website: ₹149 for 30 days, ₹599 for a year or ₹1,299 for life, each one payment with no subscription. Buying from other countries opens later, and its price will be shown first. After paying, type the payment ID from your receipt into Tab Lifeboat's settings (Already paid?) to turn Pro on. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
 Moving from another tab saver? Step by step guides: https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html and https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 ```

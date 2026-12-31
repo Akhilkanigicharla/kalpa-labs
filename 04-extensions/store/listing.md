@@ -19,7 +19,7 @@ Lost your tabs after a crash or update? Tab Lifeboat saves every window and grou
 A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps a copy of your tabs on your computer, all the time, so you can bring them back in one click. No account to make, no cap on how many tabs you keep, and it never takes over your new-tab page.
 
 • Automatic snapshots every 5 minutes of every window, pinned tab and group. A window is also saved the moment you close it.
-• One click brings everything back, with group names, colours and collapsed state. Big sets reopen asleep, so the browser doesn't freeze.
+• One click brings everything back, with group names, colours and collapsed state. On Chrome 156 or newer, sets of more than 15 tabs reopen asleep, so the browser doesn't freeze.
 • New in 2.7: send a group or saved set of tabs to a friend by WhatsApp, Telegram, email, text message, QR code or a copied link. Your friend opens every tab in one tap, with no account. The tabs travel inside the link; nothing is kept on a server.
 • Groups that open on a schedule, like your Work group at 9:00 on weekdays.
 • Auto-group rules: pages from the sites you pick always go into the group you pick, for example your work sites into the blue Work group.
@@ -32,7 +32,7 @@ A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps
 • Move in from OneTab, Session Buddy, Toby, a bookmarks file or a list of links, with a preview before anything is added.
 • Export to Markdown, CSV, a list of links, or a bookmarks file that other browsers can import.
 • Keyboard shortcuts: save all tabs (Alt+Shift+Y), save this window, or save and close this window. Change them at chrome://extensions/shortcuts.
-• Deleted items wait 7 days in Recently deleted, with Undo.
+• Deleted sessions wait 7 days in Recently deleted. A single tab taken out of a saved session can be undone for 8 seconds.
 • One backup file holds everything you saved. Loading it twice never makes doubles. A reminder comes when your last backup file is over a week old.
 • Invite a friend: they get 7 extra days of Pro. Once Pro goes on sale, you get a free month of Pro for each friend who pays (up to 12 a year).
 • In 13 languages: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe and Polski.

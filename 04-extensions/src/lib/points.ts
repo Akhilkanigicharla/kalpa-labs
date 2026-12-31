@@ -1,7 +1,7 @@
 // v2.8 restore points (research/tab-lifeboat-pro-research-2026-12-23.md). The 5-minute snapshots roll over fast; a
 // restore point is a copy kept apart from them: when the browser starts (the tabs from before it closed or crashed),
 // once a day at the person's time (Pro), and when the open tab count passes their limit. Each one is sealed with a
-// SHA-256 of its tabs and can be test-restored, so a damaged copy is shown as damaged, never silently lost.
+// SHA-256 of its tabs and can be test-restored, so "Check them all now" shows a damaged copy as damaged, never silently lost.
 // Pure functions only; the browser side is lib/points-bg.ts.
 import { parseBackup, toBackup } from "./backup";
 import { countTabs, fingerprint, type Session } from "./model";

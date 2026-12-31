@@ -39,7 +39,8 @@
      "file": "autoship-deploy.yml",
      "max_hours": 28,
      "level": "warn"
-    }
+    },
+    {"type": "workflow", "label": "private dashboard and game refresh", "file": "office.yml", "max_hours": 5, "level": "warn", "active_ist": "09:30-23:30", "backup": {"workflow": "office.yml", "replaces": "a dashboard refresh GitHub's late clock missed", "cooldown_hours": 2}}
    ]
   },
   {

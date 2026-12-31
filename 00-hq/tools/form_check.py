@@ -24,6 +24,7 @@ FORMS = {
     ("00-hq/site/botbhai/index.html", "contact"): {"test": "00-hq/site/tests/test_form_ux.py", "reader": "Netlify Forms + Telegram line (submission-created.mjs)", "phone": "the reply is a WhatsApp message"},
     ("00-hq/site/map-story/order/index.html", "bf"): {"test": "00-hq/site/tests/mapstory.test.mjs", "reader": "Map Story order queue"},
     ("00-hq/site/map-story/order/index.html", "cf"): {"test": "00-hq/site/tests/mapstory.test.mjs", "reader": "Map Story order queue"},
+    ("00-hq/site/call/index.html", "leadForm"): {"test": "00-hq/site/tests/test_voice_call.mjs", "reader": "company brain inbox + Telegram line (voice-call.mjs)", "phone": "the visitor asks for a callback"},
     ("00-hq/site/review/index.html", "form"): {"test": "00-hq/site/tests/reviews.test.mjs", "reader": "review store, shown after the buyer's tick"},
     ("00-hq/site/tab-lifeboat/uninstall.html", "bye"): {"test": "04-extensions/src/tests/e2e/bye.e2e.mjs", "reader": "PostHog feedback inbox",
         "button": "a goodbye survey, not a request: they get nothing back unless they leave an email, so Send is the honest word"},
@@ -37,6 +38,7 @@ FORMS = {
 # Forms where nothing is sent to Kalpa: sign-in boxes, chat boxes, calculators, tools that run in the browser.
 NOT_LEADS = {"ask", "compose", "signin-form", "standForm", "sbForm", "signupForm", "emptyForm", "originForm", "newForm", "star-form", "days-form", "who",
              "signForm", "restoreForm", "createForm",  # Kalpa QR Pro account page: sign in, restore a purchase, make a code (24 Dec)
+             "typeForm", "rForm",  # call page: typing to the AI instead of speaking; Route Movie: runs in the browser
              "wb-form", "owid-form", "sheet-form", "restore-form"}  # Chart Story: public-data loaders + Pro restore by payment ID
 PAGES = ["00-hq/site/**/*.html", "00-hq/site/netlify/functions/**/*.mjs", "01-botbhai/botbhai/web/onboard.html", "04-extensions/site/*.html",
          "04-extensions/src/entrypoints/feedback/index.html",

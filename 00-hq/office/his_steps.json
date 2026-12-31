@@ -1,0 +1,158 @@
+{
+ "_about": "What only Akhil can do, sorted by whether anything stands in the way. now = he can do it today; later = something else comes first; done = finished, replaced or dropped, with the reason. A new C item in ROADMAP.md that isn't here counts as now. Checked item by item on 31 Dec 2026. This repo is public: plain words only. 'do' is the short version shown on the page; the full words stay in ROADMAP.md.",
+ "checked": "2026-12-31",
+ "now": {
+  "C145": {
+   "do": "(1 min, phone) Delete the two old test posts in your Telugu deals channel: hold posts 5 and 6, then tap Delete",
+   "why": "Two test posts are still public in the deals channel (seen 31 Dec)"
+  },
+  "C146": {
+   "do": "(2 min, phone) Open ssc.gov.in on your phone in India and tell Claude if it loads",
+   "why": "Only a phone in India can tell; the daily check stays red until then"
+  },
+  "C102": {
+   "do": "(5 min, laptop) Protect the Google account that owns Tab Lifeboat with a passkey: Google Account, Security, Passkeys",
+   "why": "The store account controls Tab Lifeboat, so protect it first"
+  },
+  "C75": {
+   "do": "(3 min, laptop) Change the publisher name in the Chrome Web Store dashboard, Account page, to Kalpa Labs",
+   "why": "The store still shows your personal email as the publisher (seen 31 Dec)"
+  },
+  "C66": {
+   "do": "(5 min, laptop) In Google Search Console, press Verify for kalpalabs.dpdns.org, then submit sitemap.xml under Sitemaps",
+   "why": "The code Google asks for is on the live site; press Verify, then send the sitemap"
+  },
+  "C141": {
+   "do": "(10 min, laptop) Open a Kalpa Labs account on Bluesky and save its app password as a GitHub secret",
+   "why": "One more free channel for the marketing agents"
+  },
+  "C93": {
+   "do": "(10 min, laptop) Save the four backup settings in GitHub, so the databases are copied every night",
+   "why": "Nightly backups can't save anything until these are in"
+  },
+  "C77": {
+   "do": "(10 min, laptop) Make the free Google sign-in key for Tab Lifeboat's Drive backup",
+   "why": "Drive backup in Tab Lifeboat waits for this key"
+  },
+  "C123": {
+   "do": "(3 min, phone, decide) Which calculators the Telugu deals site should have: say yes to the short list, or change it",
+   "why": "A choice only you can make"
+  },
+  "C70": {
+   "do": "(2 min, decide) A name for the free money calculators site",
+   "why": "The calculators are built and wait for a name"
+  },
+  "C104": {
+   "do": "(2 min, decide) The pass mark for trading tests: keep it as it is, or make it stricter",
+   "why": "A choice only you can make"
+  },
+  "C87": {
+   "do": "(2 min, decide) Yes or no to a new product: a commission-free ordering site for restaurants",
+   "why": "A choice only you can make"
+  }
+ },
+ "later": {
+  "C132": "Before the first consulting client",
+  "C134": "After you say the new Photo Studio look is right",
+  "C135": "Optional: cards from abroad",
+  "C136": "When the printed QR stand goes on sale",
+  "C137": "Before the naming kit or Bhasha Kids goes on sale",
+  "C139": "When Instagram posting is wanted again",
+  "C144": "After you are happy with the product videos",
+  "C51": "Same key as C144",
+  "C94": "Before Bhasha Kids goes on sale",
+  "C95": "When BotBhai goes live for a shop",
+  "C105": "When the first client needs to sign",
+  "C107": "Before the kits go on sale",
+  "C17": "Before the calculators go live",
+  "C85": "Before the kits go on sale",
+  "C127": "When BotBhai goes live for a shop",
+  "C128": "Before the first salon signs",
+  "C129": "When a salon takes the Social Team",
+  "C25": "When BotBhai goes live for a shop",
+  "C04": "After the free WhatsApp test",
+  "C05": "After the free WhatsApp test",
+  "C03": "Only the voice keys are left, when voice goes live",
+  "C47": "When BotBhai goes live for a shop",
+  "C86": "After 90 days of practice trading are logged",
+  "C78": "Before the Ledger Peaks form goes live",
+  "C71": "Optional",
+  "C72": "Optional",
+  "C88": "Optional spare runner",
+  "C10": "Before the calculators go live",
+  "C19": "One world at a time, when it goes live",
+  "C82": "Before Kalpa QR goes on sale",
+  "C84": "Optional: the company's own jobs don't need it",
+  "C113": "Optional",
+  "C115": "Optional",
+  "C125": "Included in the new Kalpa QR screens you will be shown",
+  "C79": "On hold since 19 Nov"
+ },
+ "done": {
+  "C126": "JobCard was dropped on 6 Nov",
+  "C33": "JobCard was dropped on 6 Nov",
+  "C34": "JobCard was dropped on 6 Nov",
+  "C44": "JobCard was dropped on 6 Nov",
+  "C133": "You gave the legal reads to the legal team",
+  "C92": "You gave the legal reads to the legal team",
+  "C23": "You gave the legal reads to the legal team",
+  "C74": "You gave the legal reads to the legal team",
+  "C138": "The channel t.me/kalpalabs is live and posting (seen 31 Dec)",
+  "C106": "Exam alerts already go out on t.me/kalpalabs (seen 31 Dec)",
+  "C140": "Meta's developer page was dropped on 25 Dec",
+  "C143": "Meta's developer page was dropped on 25 Dec",
+  "C02": "Meta's developer page was dropped on 25 Dec",
+  "C108": "Meta's developer page was dropped on 25 Dec",
+  "C29": "Meta's developer page was dropped on 25 Dec",
+  "C50": "Meta's developer page was dropped on 25 Dec",
+  "C90": "Meta's developer page was dropped on 25 Dec",
+  "C142": "The site has been put live from GitHub since, which needs this key",
+  "C147": "You use Antigravity already",
+  "C124": "n8n runs on the Oracle server",
+  "C110": "A warning, not a step",
+  "C111": "You decided the agents do the promoting",
+  "C112": "Replaced by newer gold versions",
+  "C114": "Replaced by newer gold versions",
+  "C116": "Replaced by newer gold versions",
+  "C117": "The demo's record is now read by a job",
+  "C118": "Replaced by newer gold versions",
+  "C119": "Replaced by newer gold versions",
+  "C120": "No paid challenge is planned",
+  "C121": "No paid challenge is planned",
+  "C122": "Kalpa Thali, the food tracker, was picked and built",
+  "C97": "The privacy page is live",
+  "C91": "The site has been put live since",
+  "C101": "The site has been put live since",
+  "C73": "The site has been put live since",
+  "C98": "SearchMyAIChats was picked",
+  "C96": "The page now counts model calls itself",
+  "C103": "The store has version 2.8.0 now",
+  "C76": "The store has version 2.8.0 now",
+  "C99": "The extension has its own feedback page",
+  "C109": "A job now keeps asking Oracle for this server",
+  "C65": "The Cloudflare keys work: one page is already up with them",
+  "C89": "n8n runs on the Oracle server",
+  "C63": "Replaced",
+  "C07": "Parked by you on 24 Oct",
+  "C22": "Razorpay takes payments now",
+  "C24": "Razorpay is live",
+  "C35": "The extension's site is live",
+  "C42": "The deals channel posts by itself (seen 31 Dec)",
+  "C43": "Replaced",
+  "C54": "Razorpay is live; PayPal and Dodo are checking your papers"
+ },
+ "extra": [
+  {
+   "id": "X01",
+   "world": "hq",
+   "title": "(5 min, laptop) GitHub token for the free builder: set Pull requests to Read and write, so it can open its own changes",
+   "why": "Asked on 25 Dec"
+  },
+  {
+   "id": "X02",
+   "world": "hq",
+   "title": "(5 min, laptop) Make one test bot in Telegram's BotFather for testing the approval cards",
+   "why": "Asked on 25 Dec"
+  }
+ ]
+}

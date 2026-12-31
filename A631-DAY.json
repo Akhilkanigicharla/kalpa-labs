@@ -1,0 +1,11 @@
+{
+ "id": "A631-DAY",
+ "title": "One full day of the private office page run by the timer and the brain, no Claude",
+ "next": [
+  "Check that office.yml ran by its timer (schedule) through 1 Jan 2027 and that play.py's log lists the brain's quests; show the log"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T11:53:46+00:00",
+ "at": "2026-12-31T11:53:46+00:00"
+}

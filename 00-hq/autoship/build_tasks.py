@@ -199,8 +199,8 @@ def run_checks(item, root, env):
     """The task's own tests, in a copy without .git, as the keyless user. -> '' when green, else the failing output."""
     user, box = env.get("KL_BUILD_USER"), tempfile.mkdtemp(prefix="kl-build-")
     try:
-        tar = subprocess.run(["git", "archive", "HEAD"], cwd=root, capture_output=True, check=True).stdout
-        subprocess.run(["tar", "-x", "-C", box], input=tar, check=True)
+        with subprocess.Popen(["git", "archive", "HEAD"], cwd=root, stdout=subprocess.PIPE) as tar:  # streamed: 200 MB, too much for a 1 GB server
+            subprocess.run(["tar", "-x", "-C", box], stdin=tar.stdout, check=True)
         for f in item["files"]:
             if os.path.isfile(os.path.join(root, f)):
                 os.makedirs(os.path.dirname(os.path.join(box, f)), exist_ok=True)

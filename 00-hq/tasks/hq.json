@@ -3584,7 +3584,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:14+00:00",
-  "updated": "2026-12-31T08:21:18Z",
+  "updated": "2026-12-31T08:51:51Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "gemini-3.5-flash-lite",
@@ -3597,7 +3597,13 @@
    "usefulness": 3,
    "complete": 3,
    "rules": 4
-  }
+  },
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "```json\n{\n  \"plan\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": \"₹299\",\n      \"requirement\": \"Paid Claude plan with code execution\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": \"₹299\",\n      \"requirement\": \"Paid Claude plan with code execution\"\n    },\n    {\n      \"product\": \"Both skills together\",\n      \"price\": \"₹499\",\n      \"requirement\": \"Paid Claude plan with code execution\"\n    },\n    {\n      \"product\": \"Made-for-you video\",\n      \"price\": \"₹499\",\n      \"requirement\": \"No Claude plan needed\"\n    },\n    {\n      \"product\": \"BotBhai 14-day pilot\",\n      \"price\": \"free\",\n      \"requirement\": \"Pilot first\"\n    }\n  ],\n  \"cost_choice\": \"Option 1: Spend ₹499 on both skills together. Option 2: Spend ₹299 on Map Story and ₹299 on Chart Story. Remaining balance unallocated until Sir says yes.\",\n  \"stop_rule\": \"Stop immediately if total spend reaches ₹1,000 or if click-through rate drops below 2 percent.\",\n  \"verdict\": \"hold\",\n  \"verdict_reason\": \"Gate evidence: mkt-gate pending; money-loop.json shows zero actual spend; REACH-PLAN-2026-12-17.md requires Sir's approval before any ad spend.\",\n  \"gate_evidence\": \"00-hq/status/money-loop.json\",\n  \"legal\": \"Not legal advice: checked against Kalpa checks L1-L30 only. Lawyer read: none needed for these findings.\"\n}\n```",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "OW-first-product-gate",
@@ -3629,7 +3635,14 @@
   "title": "Ready replies for the eight questions buyers ask most",
   "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
-  "created": "2026-12-31T02:47:25+00:00"
+  "created": "2026-12-31T02:47:25+00:00",
+  "updated": "2026-12-31T08:59:09Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Here are draft replies for the eight common buyer questions. A team member can review and send these as needed.\n\n### 1. Is it free?\nWe offer free tools including the BotBhai pilot, exam study tracker, Telugu Deals calculators, and Tab Lifeboat free plan. Other skills require paid plans or individual purchases (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 2. Does it work outside India?\nOur live map and chart tools are currently available for purchase inside India. International payments open soon (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 3. How do I get a refund?\nOur draft policy offers a full refund within 7 days of payment if a tool does not work as described. Note that official policy pages are still being updated (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 4. Is my data safe?\nWe follow DPDP guidelines by collecting data only with your consent and deleting it upon request. Full automated backup details remain UNVERIFIED (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 5. Can I use it on my phone?\nYou can access our tools via website chat and Telegram today. Specific mobile application features remain UNVERIFIED (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 6. How do I get help?\nYou can reach our team for assistance directly through website chat or on Telegram (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 7. Do you make custom versions?\nWe offer made-for-you options and setup support for select tools. Custom business features can be discussed directly with Akhil (source: `COMPANY FACTS`). Owner: Akhil.\n\n### 8. Who is behind this?\nKalpa Labs is founded and operated by Akhil, based in Hyderabad (source: `COMPANY FACTS`). Owner: Akhil.",
+   "gemini-3.6-flash"
+  ]
  },
  {
   "id": "OW-first-rnd-idea-generator",

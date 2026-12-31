@@ -3512,7 +3512,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose.; read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md; proof: one row per database; checked by: eng-code-reviewer; target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft does not extract concrete backup information from the referenced workflow and README files, leaving all entries UNVERIFIED.",
   "status": "todo",
   "created": "2026-12-30T02:47:41+00:00",
-  "updated": "2026-12-31T04:29:52Z",
+  "updated": "2026-12-31T04:54:20Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-120b",
@@ -3527,7 +3527,8 @@
   "editor_fix": 1,
   "vigil_notes": "FIX:\n- Mark BotBhai, JobCard, and Kalpa QR entries as UNVERIFIED (or remove them) because no repo evidence.\n- Change the answer to list only the stored data that has **no backup**; if unknown, state that backup status is UNVERIFIED.\n- Ensure each fact either appears in repo files or is clearly marked UNVERIFIED.\n- Keep language plain English and limit to a short list (max 5 items).",
   "draft_prev": "Database | Backup | Loss\nBotBhai | Nightly | Data since last backup\nJobCard | Nightly | Data since last backup\nKalpa QR | Nightly | Data since last backup\nLedger Peaks | UNVERIFIED | All stored data",
-  "best_rank": 11
+  "best_rank": 11,
+  "last_error": "no model answered"
  },
  {
   "id": "R-hq-youtube-20261231",

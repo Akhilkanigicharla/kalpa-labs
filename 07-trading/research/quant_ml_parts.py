@@ -137,6 +137,12 @@ def vol_mult(atr_pct: np.ndarray, ref: float, lo: float = 0.5, hi: float = 1.5) 
     return np.where(np.isfinite(x), x, 1.0)
 
 
+def tail_size_mult(p: np.ndarray, q15, q75, lo: float = 0.5, hi: float = 1.25) -> np.ndarray:
+    """Tail-preserving size tilt: never skips a trade (keeps rare big winners), halves below q15 and boosts at/above q75."""
+    p = np.asarray(p, float); ok = np.isfinite(p) & np.isfinite(q15) & np.isfinite(q75)
+    return np.where(~ok, 1.0, np.where(p < q15, lo, np.where(p >= q75, hi, 1.0)))
+
+
 def levels(m: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
     """What seasoned gold traders watch (A564 wave 2): the Asian range (server 01:00-09:00) and whether price has broken
     it with or against the trade, the London opening range (first 30 minutes from 09:00 server) break, the week's and

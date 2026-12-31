@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Tabs & Gruppen auto-speichern"
+  "message": "Tab Lifeboat – Tabs automatisch speichern"
  },
  "extDesc": {
-  "message": "Sichert Tabs und Gruppen alle 5 Minuten von selbst. Nach einem Absturz mit einem Klick zurück. Per Link oder QR teilen. Ohne Konto."
+  "message": "Nach Absturz oder Update alle Tabs weg? Tab Lifeboat sichert Fenster und Gruppen alle 5 Minuten. Mit einem Klick zurück. Ohne Konto."
  }
 }

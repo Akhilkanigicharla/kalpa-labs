@@ -1,0 +1,91 @@
+{
+ "made_at_utc": "2026-12-30 17:00:00",
+ "setups": [
+  {
+   "setup": "Donchian H4 + Donchian H1 + Donchian M30 + H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3520.98,
+   "cancel": 3652.68,
+   "kind": "breakout below the channel",
+   "distance_atr": 0.92,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.74,
+   "p_side_24h": 0.333,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.3697,
+   "rank": 1
+  },
+  {
+   "setup": "Pullback M15",
+   "side": -1,
+   "trigger": 3550.21,
+   "cancel": 3582.09,
+   "kind": "pull-back to the H1 EMA20 in a down-trend",
+   "distance_atr": 1.33,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.701,
+   "p_side_24h": 0.333,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.3502,
+   "rank": 2
+  },
+  {
+   "setup": "Donchian H1 + Donchian M30 + H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3572.28,
+   "cancel": 3520.98,
+   "kind": "breakout above the channel",
+   "distance_atr": 3.03,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.392,
+   "p_side_24h": 0.667,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.2611,
+   "rank": 3
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3601.28,
+   "cancel": 3507.02,
+   "kind": "run through resting buy stops",
+   "distance_atr": 5.26,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.177,
+   "p_side_24h": 0.667,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1177,
+   "rank": 4
+  },
+  {
+   "setup": "Donchian H4",
+   "side": 1,
+   "trigger": 3652.68,
+   "cancel": 3520.98,
+   "kind": "breakout above the channel",
+   "distance_atr": 9.22,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.0,
+   "p_side_24h": 0.667,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.0,
+   "rank": 5
+  }
+ ]
+}

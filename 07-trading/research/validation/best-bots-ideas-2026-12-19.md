@@ -290,3 +290,52 @@ all three agree a trade is bad), and a day profit lock picked each quarter by th
 - A519: the cut v1.9 ships with is 1.5 (the walk-forward pick in every quarter since mid-2019; 11% of Donchian H1 and
   pullback M15 trades are skipped at that cut). EA: `inp_WildGoldCut` in `CMixEngine.mqh` (0 = off, v1.8 behaviour),
   preset `Demo_v19_wildgold_10K.set` = v1.8's preset + `inp_WildGoldCut=1.5`. Not on the demo; that needs Akhil's yes.
+
+## 12. Quick +$2 / +$3 trades on every strategy, with the ML brain (A520, 22 Dec 2026)
+
+Ask: use all strategies, take many more quick trades that close at +$2 or +$3, plus the longer trades, with a quant/ML layer picking entries.
+Test: every v1.8 and idea-bot entry (M5 to D1) re-run from the same entry and stop with the target moved to +$2 or +$3; walk-forward ML brain (monthly refits, 5-day embargo) skipping likely losers; fixed $10K account, out of sample 2017 to Dec 2026, double costs. Script: `07-trading/research/scalp_brain.py`, results `reports/scalp-brain-2026-12-22.json`. verify_ml.py: PASS.
+
+Raw entries (20,440): the +$2 target is hit 64.6% of the time and +$3 55.9%, but after double costs the average trade loses $0.16 (+$2) and $0.10 (+$3) per 0.01 lot. Small targets do not survive costs: the stops are much bigger than the targets.
+
+| Version | Trades/day | Win rate | Net, normal costs | Net, double costs | Worst drop | Green days | Worst day | Last 12 months, double costs |
+|---|---|---|---|---|---|---|---|---|
+| v1.9 (on the demo) | 4.52 | 24.9% | $13,923 | $9,498 | $2,987 | 38.5% | -$188 | +$3,384 |
+| All, close at +$2 | 6.81 | 66.6% | $1,303 | -$5,037 | $854 | 52.2% | -$81 | -$325 |
+| All, +$2, ML brain | 4.64 | 69.6% | $2,728 | -$1,334 | $492 | 58.6% | -$64 | -$300 |
+| All, close at +$3 | 6.64 | 59.7% | $3,098 | -$3,050 | $892 | 51.8% | -$94 | -$488 |
+| All, +$3, ML brain | 5.06 | 60.9% | $3,209 | -$1,311 | $855 | 54.7% | -$102 | -$477 |
+
+Verdict: more trades, higher win rate, more green days and far smaller drops, but every scalp version loses money after double costs and in the last 12 months even at normal costs. v1.9 stays. No demo change.
+
+## 13. A521: a brain made only for quick trades (rules written before any result, 22 Dec 2026)
+
+Ask (Sir, 22 Dec): "prepare ML brain good enough to take quick trades and win". A520 failed because it reused the old entries with far stops. A521 builds quick trades from scratch, using what the best published work does (predict the trade's result in R with gradient boosting and trade only when the predicted edge beats the cost; triple-barrier labels; trend and volatility state as inputs). Sources read: arXiv 2511.08571 (gold walk-forward, edge from trend/momentum state), the MQL5 blog "How a gold ML model decides, and what its honest out-of-sample record is" (LightGBM predicting R, cost gate, H1), GitHub xaubot-ai (XGBoost + HMM regime on M15; its backtest states no costs). Our own earlier tests: brain-scalp-2026-12-05 (M5/M15 brain, -0.072R a trade) and quant-scalp-crossasset-2026-12-05 (ML found about $0.04/oz before a $0.40 cost).
+
+Design: every closed M5 bar from mid-2013 is a possible long and short, entered at the next minute's open ($0.20 spread, stop before target inside a minute, 60-minute time exit, news/rollover/weekend gate shut for the whole hour means no trade). Five shapes: +$2/-$2, +$3/-$3, +$2/-$4, +1/-1 M5 ATR, +1.5/-1 M5 ATR (stop at least $1.50). LightGBM regressor on about 45 inputs predicts R. Quarterly walk-forward from 2017: train on 3 years, 5-day gap, choose the cut-off (top 0.5% to 20% of predictions) on the next 6 months by profit after double costs, 5-day gap, then trade the quarter; nothing traded in a quarter whose 6-month check made no profit. "Auto" picks the shape each quarter by that same check. One quick trade open at a time. Placebo = same brain trained on shuffled results. Every list goes through the fixed $10K account used for v1.9.
+
+Pass rule: (a) quick brain auto alone, or v1.9 + quick brain auto, makes more after double costs than v1.9 over 2017 to Dec 2026; (b) quick brain auto alone is above zero after double costs in 2017-2020, 2021-2024, 2025 on and the last 12 months; (c) it beats its placebo by at least 0.03R a trade after double costs. Only if all three pass is a demo switch proposed (Sir's yes needed). Otherwise v1.9 stays and the numbers are reported as they are.
+
+### 13a. A521 results (workflow run 51164890149, 22 Dec 2026; log lines in `validation/quick-brain-run.log`)
+
+Short answer: no. The quick-trade brain does not beat v1.9, and it fails all three pass rules. v1.9 stays on the demo.
+
+Raw (every M5 bar, both sides, 2017 to Dec 2026, normal costs): every shape loses before any brain. +$2/-$2 averages -0.10R, +$3/-$3 -0.07R, +$2/-$4 -0.05R, the ATR shapes -0.11R. At double costs each trade loses about $0.40 at 0.01 lot.
+
+Fixed $10K account, 2017 to Dec 2026, out of sample:
+
+| Version | Trades/day | Win rate | Net, normal costs | Net, double costs | Worst drop | Green days | Last 12 months, double costs |
+|---|---|---|---|---|---|---|---|
+| v1.9 (on the demo) | 4.52 | 24.9% | $13,923 | $9,498 | $2,987 | 38.5% | +$3,384 |
+| Quick brain auto (shape picked each quarter) | 0.68 | 53.1% | $822 | -$1,681 | $1,331 | 52.8% | -$1,217 |
+| v1.9 + quick brain auto | 5.19 | 28.6% | $14,859 | $7,955 | $2,907 | 39.2% | +$2,145 |
+| Quick brain +$2/-$2 | 0.33 | 51.8% | $233 | -$431 | $485 | 52.3% | no trades |
+| Quick brain +$3/-$3 | 0.30 | 51.0% | $384 | -$1,017 | $1,142 | 50.4% | -$950 |
+| Quick brain +$2/-$4 | 0.46 | 61.7% | $425 | -$892 | $331 | 54.6% | no trades |
+| Quick brain +1/-1 ATR | 0.43 | 52.2% | $853 | +$45 | $327 | 54.4% | +$71 |
+| Quick brain +1.5/-1 ATR | 0.13 | 45.8% | $646 | +$184 | $341 | 56.7% | +$113 |
+| Placebo (shuffled results) | 0.14 | 53.6% | $12 | -$265 | $293 | 46.4% | -$233 |
+
+What it means: the brain does find something. Its picks lift the win rate from about 44% to 52-62% and turn -0.10R into +0.02 to +0.08R before double costs. The ATR shapes even stay just above zero at double costs, and +1.5/-1 ATR beats its placebo by 0.04R. But the edge is a few cents a trade. The 6-month check often says "don't trade", so it takes well under one trade a day, and it makes $45 to $184 in ten years against v1.9's $9,498. Adding it to v1.9 lowers profit after double costs ($7,955). Pass rules: (a) fail, (b) fail, (c) fail for auto.
+
+Verify: 12 "mismatches", all periods with no trades where the report says None and the recount says 0; every number with trades matched. Trials count +11.

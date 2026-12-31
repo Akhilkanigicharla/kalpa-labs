@@ -26,6 +26,7 @@ PAGE_GLOBS = [
     "00-hq/site/**/*.html",
     "02-jobcard/apps/photo-studio/*.html", "02-jobcard/apps/jyotish/*.html", "02-jobcard/apps/bhasha-kids/*.html",
     "08-microapps/qr/*.html", "08-microapps/pinveil/*.html",
+    "06-finops/app/*.html",   # Ledger Peaks, served at /ledger-peaks/ (rebuild, 24 Dec 2026)
 ]
 SKIP = re.compile(r"/(tests?|node_modules|research|design)/|/404\.html$")
 LEGAL = {"privacy.html", "terms.html", "refunds.html", "shipping.html", "cookies.html"}
@@ -94,8 +95,8 @@ def check_page(p: Path) -> list[tuple[str, int, str, str]]:
     links = set(re.findall(r'href="(/(?:privacy|terms|refunds|cookies|shipping)(?:\.html)?/?)(?:#[^"]*)?"', src))
     norm = {re.sub(r"(\.html)?/?$", "", h) for h in links}
     if not legal_page:
-        own_priv = re.search(r'href="(\./|\.\./|/[\w-]+/)?privacy(\.html)?/?"', src)  # an app's own privacy page (PinVeil, Kalpa QR, Tab Lifeboat)
-        own_terms = re.search(r'href="(\./|\.\./|/[\w-]+/)?terms(\.html)?/?"', src)  # an app's own terms page (24 Dec 2026)
+        own_priv = re.search(r'href="((\.\.?/)+|/[\w-]+/)?privacy(\.html)?/?"', src)  # an app's own privacy page (PinVeil, Kalpa QR, Tab Lifeboat)
+        own_terms = re.search(r'href="((\.\.?/)+|/[\w-]+/)?terms(\.html)?/?"', src)  # an app's own terms page (24 Dec 2026)
         add("/privacy" in norm or own_priv or "https://kalpalabs.dpdns.org/privacy" in low, 1, "Privacy link", "no link to /privacy", warn=app_screen)
         add("/terms" in norm or own_terms or "https://kalpalabs.dpdns.org/terms" in low, 2, "Terms link", "no link to /terms", warn=app_screen)
         if sells(src):

@@ -1,0 +1,22 @@
+{
+ "asked": "2026-12-25",
+ "note": "The 16 checks about the company, asked once. a: pass, miss or look (only Akhil can answer). why = what was looked at.",
+ "answers": {
+  "58": {"a": "look", "why": "Only Akhil can see whether GitHub, Netlify, Cloudflare, Supabase, Razorpay, PayPal and Google each ask for a second step."},
+  "73": {"a": "pass", "why": "The live sites were scanned from outside on 20 Dec (nuclei.yml) and PinVeil was attacked on 22 Dec (08-microapps/pinveil/security). Map Story and Chart Story need theirs before they go on sale."},
+  "87": {"a": "miss", "why": "db-backup.yml is green every night but saves nothing: its log says 'backup skipped, secrets not set yet' for BotBhai and JobCard. PR 288 makes it say so out loud; four settings turn it on."},
+  "100": {"a": "miss", "why": "BotBhai and the site chat were load tested, but no page names the first limit of each product (free plan calls, storage, build credits) and what we do then."},
+  "104": {"a": "pass", "why": "heartbeat.yml, worlds-health.yml and launch/smoke.py look at the live addresses and jobs from outside every day."},
+  "107": {"a": "miss", "why": "Photo Studio took money for an app that was not there until PR 268 (24 Dec). A private copy opened on a phone would have shown it."},
+  "111": {"a": "miss", "why": "No list says when each key was made and when it must change; ENGINEERING-CHECKLIST row 101 only says 'manual'."},
+  "144": {"a": "miss", "why": "BUGS.md stops at 18 Dec, while faults were fixed after that (PR 268, 292, 317, 322, 325)."},
+  "146": {"a": "pass", "why": "00-hq/DECISIONS.md, last line 24 Dec, each with who decided, why and what was turned down."},
+  "147": {"a": "pass", "why": "00-hq/design/architecture.md, FLOW.md, MENTAL-MODEL.md and the README map."},
+  "148": {"a": "pass", "why": "CLAUDE.md 59 lines, AGENTS.md 34, MODELS.md 27."},
+  "149": {"a": "pass", "why": "ROADMAP.md and HANDOFF.md, updated today."},
+  "150": {"a": "miss", "why": "Of the last 20 merged changes, 5 were over 1,000 new lines (302: 14,814; 257: 2,208; 278: 1,361; 298: 1,033; 310: 1,029)."},
+  "151": {"a": "miss", "why": "The review by another maker's model exists (crew-review.yml), but the last 5 runs failed or were cancelled, and the Tab Lifeboat checkout (PR 298) was merged without one on file."},
+  "152": {"a": "pass", "why": "Research notes and decisions name their sources; packages are read in their own docs first (PR 277, 280)."},
+  "153": {"a": "miss", "why": "The audit of 24 Dec found 71 of 533 asks built but not usable and 54 done differently, after they had been called done."}
+ }
+}

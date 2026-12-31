@@ -2,65 +2,96 @@
  "version": 1,
  "credit": "Method: chrisworsey55/atlas-gic (MIT) autoresearch + Darwinian weights; Kalpa re-implementation.",
  "weights": {
-  "Ankush": 1.1576250000000001,
-  "Bhasha": 1.1576250000000001,
+  "Ankush": 1.5513282159785162,
+  "Bhasha": 1.5513282159785162,
   "BotBhai": 1.0,
-  "Chitra": 1.1576250000000001,
-  "Chitti": 0.8573749999999999,
+  "Chitra": 1.5513282159785162,
+  "Chitti": 0.6302494097246091,
   "Deals": 1.0,
   "Disha": 1.1576250000000001,
-  "Doot": 1.0,
+  "Doot": 1.1025,
   "Echo": 1.0,
-  "Editor": 0.8573749999999999,
+  "Editor": 0.6302494097246091,
   "FinOps": 1.0,
-  "Forge": 1.05,
-  "Ganaka": 1.0,
+  "Forge": 1.1025,
+  "Ganaka": 0.9025,
   "Ganit": 1.05,
-  "Goldfish": 0.8573749999999999,
+  "Goldfish": 0.6302494097246091,
   "Guard": 0.9025,
   "Guru": 1.0,
   "HQ": 1.0,
-  "Janata": 1.05,
-  "Kalpa": 1.0,
-  "Kavi": 0.95,
-  "Kits": 0.8573749999999999,
-  "Ledger": 1.1576250000000001,
-  "Lens": 1.1576250000000001,
-  "Lifeboat": 0.8573749999999999,
-  "Linguist": 0.8573749999999999,
+  "Janata": 1.3400956406250004,
+  "Kalpa": 0.95,
+  "Kavi": 0.7737809374999999,
+  "Kits": 0.6302494097246091,
+  "Ledger": 1.5513282159785162,
+  "Lens": 1.5513282159785162,
+  "Lifeboat": 0.6302494097246091,
+  "Linguist": 0.6302494097246091,
   "Mantri": 1.0,
-  "Mudra": 0.8573749999999999,
-  "Natya": 1.1576250000000001,
-  "Niti": 1.0,
+  "Mudra": 0.6302494097246091,
+  "Natya": 1.3400956406250004,
+  "Niti": 0.8573749999999999,
   "Nyaya": 1.0,
   "Oracle": 1.0,
   "Pixel": 1.0,
   "Prachar": 0.8573749999999999,
   "Pratidwandi": 1.0,
-  "Probe": 0.9025,
+  "Probe": 0.6634204312890623,
   "Quill": 1.0,
-  "Raksha": 0.8573749999999999,
-  "Reel": 0.9025,
-  "Rekha": 1.1576250000000001,
+  "Raksha": 0.6983372960937497,
+  "Reel": 0.6634204312890623,
+  "Rekha": 1.5513282159785162,
   "Research": 1.0,
-  "Sahaya": 0.9025,
+  "Sahaya": 0.8145062499999999,
   "Satya": 1.0,
-  "Scout": 1.1576250000000001,
-  "Scribe": 0.8573749999999999,
-  "Setu": 1.1576250000000001,
+  "Scout": 1.5513282159785162,
+  "Scribe": 0.6302494097246091,
+  "Setu": 1.5513282159785162,
   "Spardha": 1.0,
-  "Sutra": 1.0,
-  "Sutradhar": 1.1576250000000001,
+  "Sutra": 1.1576250000000001,
+  "Sutradhar": 1.5513282159785162,
   "Trading": 1.0,
   "Translator": 1.0,
-  "Vani": 1.1576250000000001,
-  "Vidhi": 1.0,
-  "Vigil": 1.0
+  "Vani": 1.5513282159785162,
+  "Vidhi": 1.2155062500000002,
+  "Vigil": 1.0,
+  "Mitavyayi": 0.9025
  },
- "last_weight_day": "2026-12-25",
+ "last_weight_day": "2026-12-31",
  "overlays": {
   "Mantri": [
    "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case."
+  ],
+  "Niti": [
+   "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content."
+  ],
+  "Bhasha": [
+   "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+  ],
+  "Satya": [
+   "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING."
+  ],
+  "Trading": [
+   "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+  ],
+  "Oracle": [
+   "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files."
+  ],
+  "Vidhi": [
+   "Always include complete legal identity, grievance officer details, refund terms, dated launch claims, explicit separate consent mechanisms, and full privacy notice details whenever collecting data or making offers."
+  ],
+  "Sutra": [
+   "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output."
+  ],
+  "Janata": [
+   "Only include facts from the repo; if no source, tag as UNVERIFIED; do not add placeholders or price language; all statements must cite a repo file."
+  ],
+  "Doot": [
+   "Write the exact requested number of distinct pieces, strictly verifying every channel, language, price, and claim against COMPANY FACTS without inventing any unsupported data."
+  ],
+  "Setu": [
+   "Only flag errors that are explicitly present in the source; do not add notes for non‑existent words or status changes."
   ]
  },
  "experiments": [
@@ -451,7 +482,7 @@
   {
    "id": "AR008",
    "agent": "Guard",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Strictly verify every claim against the provided source files before writing, never inventing missing headers, tests, or risks not explicitly present in the text."
@@ -527,7 +558,12 @@
      true
     ]
    },
-   "started": "2026-12-23T09:25:53Z"
+   "started": "2026-12-23T09:25:53Z",
+   "decided": "2026-12-26T00:33:01Z",
+   "result": {
+    "rate": 0.0,
+    "n": 5
+   }
   },
   {
    "id": "AR009",
@@ -609,7 +645,7 @@
   {
    "id": "AR010",
    "agent": "Satya",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING."
@@ -641,12 +677,17 @@
      false
     ]
    },
-   "started": "2026-12-23T09:56:34Z"
+   "started": "2026-12-23T09:56:34Z",
+   "decided": "2026-12-28T19:57:54Z",
+   "result": {
+    "rate": 0.8,
+    "n": 5
+   }
   },
   {
    "id": "AR011",
    "agent": "Niti",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content."
@@ -666,7 +707,12 @@
      false
     ]
    },
-   "started": "2026-12-23T10:29:37Z"
+   "started": "2026-12-23T10:29:37Z",
+   "decided": "2026-12-28T01:00:09Z",
+   "result": {
+    "rate": 0.2,
+    "n": 5
+   }
   },
   {
    "id": "AR012",
@@ -850,7 +896,7 @@
   {
    "id": "AR015",
    "agent": "Oracle",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files."
@@ -910,7 +956,12 @@
      true
     ]
    },
-   "started": "2026-12-23T11:27:13Z"
+   "started": "2026-12-23T11:27:13Z",
+   "decided": "2026-12-29T01:36:17Z",
+   "result": {
+    "rate": 0.4,
+    "n": 5
+   }
   },
   {
    "id": "AR016",
@@ -1282,7 +1333,7 @@
   {
    "id": "AR019",
    "agent": "Trading",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
@@ -1378,7 +1429,12 @@
      true
     ]
    },
-   "started": "2026-12-23T12:31:10Z"
+   "started": "2026-12-23T12:31:10Z",
+   "decided": "2026-12-29T01:01:12Z",
+   "result": {
+    "rate": 0.4,
+    "n": 5
+   }
   },
   {
    "id": "AR020",
@@ -2364,7 +2420,7 @@
   {
    "id": "AR029",
    "agent": "Kalpa",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED."
@@ -2404,7 +2460,12 @@
      false
     ]
    },
-   "started": "2026-12-23T16:10:44Z"
+   "started": "2026-12-23T16:10:44Z",
+   "decided": "2026-12-26T03:24:14Z",
+   "result": {
+    "rate": 0.0,
+    "n": 5
+   }
   },
   {
    "id": "AR030",
@@ -3303,7 +3364,7 @@
   {
    "id": "AR035",
    "agent": "Janata",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Only include facts from the repo; if no source, tag as UNVERIFIED; do not add placeholders or price language; all statements must cite a repo file."
@@ -3343,7 +3404,12 @@
      true
     ]
    },
-   "started": "2026-12-23T18:55:53Z"
+   "started": "2026-12-23T18:55:53Z",
+   "decided": "2026-12-30T01:33:16Z",
+   "result": {
+    "rate": 0.8,
+    "n": 5
+   }
   },
   {
    "id": "AR036",
@@ -3405,7 +3471,7 @@
   {
    "id": "AR037",
    "agent": "Natya",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
@@ -3481,12 +3547,17 @@
      true
     ]
    },
-   "started": "2026-12-23T19:56:16Z"
+   "started": "2026-12-23T19:56:16Z",
+   "decided": "2026-12-26T08:37:56Z",
+   "result": {
+    "rate": 0.4,
+    "n": 5
+   }
   },
   {
    "id": "AR038",
    "agent": "Scout",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Always verify each listed item against the provided repo files; if not found, mark as UNVERIFIED or omit. Ensure all required items are numbered and listed, never exceeding the specified maximum."
@@ -3650,7 +3721,12 @@
      true
     ]
    },
-   "started": "2026-12-23T20:29:23Z"
+   "started": "2026-12-23T20:29:23Z",
+   "decided": "2026-12-29T23:28:31Z",
+   "result": {
+    "rate": 0.4,
+    "n": 5
+   }
   },
   {
    "id": "AR039",
@@ -3741,7 +3817,7 @@
   {
    "id": "AR041",
    "agent": "Chitra",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
@@ -3817,12 +3893,17 @@
      true
     ]
    },
-   "started": "2026-12-23T21:57:36Z"
+   "started": "2026-12-23T21:57:36Z",
+   "decided": "2026-12-27T08:36:18Z",
+   "result": {
+    "rate": 0.8,
+    "n": 5
+   }
   },
   {
    "id": "AR042",
    "agent": "Bhasha",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
@@ -3906,7 +3987,12 @@
      true
     ]
    },
-   "started": "2026-12-23T22:26:39Z"
+   "started": "2026-12-23T22:26:39Z",
+   "decided": "2026-12-28T02:28:45Z",
+   "result": {
+    "rate": 1.0,
+    "n": 5
+   }
   },
   {
    "id": "AR043",
@@ -3936,7 +4022,7 @@
   {
    "id": "AR044",
    "agent": "Vani",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
@@ -4016,7 +4102,12 @@
      false
     ]
    },
-   "started": "2026-12-23T23:28:57Z"
+   "started": "2026-12-23T23:28:57Z",
+   "decided": "2026-12-26T14:55:34Z",
+   "result": {
+    "rate": 0.6,
+    "n": 5
+   }
   },
   {
    "id": "AR045",
@@ -4038,6 +4129,3190 @@
     ]
    },
    "started": "2026-12-25T00:24:18Z"
+  },
+  {
+   "id": "AR046",
+   "agent": "Goldfish",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly base all content on provided repo files without inventing facts, keep lists to a maximum of 5 items, and fully write all required numbered items."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 10,
+    "passes": 0
+   },
+   "snapshot": {
+    "K037": [
+     1,
+     false
+    ],
+    "R-b1-goldfish-20261210": [
+     1,
+     false
+    ],
+    "R-b1-goldfish-20261217": [
+     0,
+     false
+    ],
+    "R-b1-goldfish-20261224": [
+     3,
+     false
+    ],
+    "K038": [
+     0,
+     true
+    ],
+    "R-b2-goldfish-20261221": [
+     2,
+     false
+    ],
+    "R-b2-goldfish-20261228": [
+     3,
+     false
+    ],
+    "K039": [
+     0,
+     true
+    ],
+    "K046": [
+     1,
+     true
+    ],
+    "K371": [
+     0,
+     false
+    ],
+    "K373": [
+     0,
+     true
+    ],
+    "R-b3-goldfish-20261212": [
+     0,
+     false
+    ],
+    "K375": [
+     0,
+     true
+    ],
+    "K378": [
+     0,
+     true
+    ],
+    "K381": [
+     0,
+     true
+    ],
+    "K384": [
+     0,
+     true
+    ],
+    "K386": [
+     0,
+     false
+    ],
+    "K389": [
+     0,
+     false
+    ],
+    "K392": [
+     0,
+     true
+    ],
+    "K395": [
+     0,
+     true
+    ],
+    "K398": [
+     1,
+     true
+    ],
+    "K400": [
+     0,
+     true
+    ],
+    "K404": [
+     0,
+     true
+    ],
+    "K405": [
+     1,
+     true
+    ],
+    "K407": [
+     0,
+     true
+    ],
+    "K410": [
+     3,
+     false
+    ],
+    "K412": [
+     1,
+     true
+    ],
+    "K414": [
+     2,
+     true
+    ],
+    "K416": [
+     0,
+     true
+    ],
+    "K421": [
+     0,
+     true
+    ],
+    "K423": [
+     3,
+     false
+    ],
+    "K425": [
+     1,
+     true
+    ],
+    "K428": [
+     2,
+     true
+    ],
+    "K430": [
+     3,
+     false
+    ],
+    "K431": [
+     2,
+     true
+    ],
+    "K433": [
+     3,
+     false
+    ],
+    "K435": [
+     1,
+     true
+    ],
+    "K437": [
+     1,
+     true
+    ],
+    "K439": [
+     0,
+     false
+    ],
+    "K441": [
+     1,
+     false
+    ],
+    "R-b3-goldfish-20261219": [
+     2,
+     false
+    ],
+    "K040": [
+     0,
+     false
+    ],
+    "K041": [
+     0,
+     false
+    ],
+    "K042": [
+     0,
+     false
+    ],
+    "K043": [
+     0,
+     false
+    ],
+    "K135": [
+     0,
+     true
+    ],
+    "K136": [
+     3,
+     false
+    ],
+    "K137": [
+     3,
+     false
+    ],
+    "K193": [
+     0,
+     true
+    ],
+    "K198": [
+     1,
+     true
+    ],
+    "R-b7-goldfish-20261213": [
+     0,
+     false
+    ],
+    "R-b7-goldfish-20261220": [
+     3,
+     false
+    ],
+    "R-b7-goldfish-20261227": [
+     2,
+     false
+    ],
+    "K036": [
+     2,
+     false
+    ],
+    "K044": [
+     0,
+     true
+    ],
+    "R-hq-goldfish-20261211": [
+     0,
+     false
+    ],
+    "R-hq-goldfish-20261218": [
+     0,
+     false
+    ],
+    "R-hq-goldfish-20261225": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-28T07:58:14Z"
+  },
+  {
+   "id": "AR047",
+   "agent": "Guard",
+   "status": "reverted",
+   "change": {
+    "op": "add",
+    "line": "Strictly verify every claim against the provided source files before writing; never invent missing items, headers, or tests, and accurately handle truncated source text without hallucinating."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "R-b1-security-20261221": [
+     1,
+     false
+    ],
+    "R-b1-security-20261228": [
+     2,
+     true
+    ],
+    "R-b2-security-20261208": [
+     0,
+     false
+    ],
+    "R-b2-security-20261222": [
+     0,
+     false
+    ],
+    "R-b2-rules-watch-20261223": [
+     2,
+     true
+    ],
+    "R-b3-security-20261209": [
+     2,
+     false
+    ],
+    "R-b3-security-20261223": [
+     1,
+     false
+    ],
+    "R-b4-security-20261210": [
+     2,
+     true
+    ],
+    "R-b4-security-20261217": [
+     3,
+     false
+    ],
+    "R-b4-security-20261224": [
+     1,
+     false
+    ],
+    "R-b5-security-20261211": [
+     1,
+     false
+    ],
+    "R-b5-security-20261218": [
+     0,
+     false
+    ],
+    "R-b5-security-20261225": [
+     3,
+     false
+    ],
+    "R-b6-security-20261212": [
+     0,
+     false
+    ],
+    "R-b6-security-20261219": [
+     0,
+     false
+    ],
+    "R-b6-security-20261226": [
+     1,
+     true
+    ],
+    "R-b7-security-20261213": [
+     2,
+     false
+    ],
+    "R-b7-security-20261220": [
+     1,
+     false
+    ],
+    "R-b7-security-20261227": [
+     0,
+     true
+    ],
+    "R-b8-security-20261221": [
+     0,
+     false
+    ],
+    "K402": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-28T09:55:02Z",
+   "decided": "2026-12-31T00:59:17Z",
+   "result": {
+    "rate": 0.0,
+    "n": 5
+   }
+  },
+  {
+   "id": "AR048",
+   "agent": "Niti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never invent quotes or text; every single quoted snippet must be copied verbatim from the actual file reviewed, or the finding must be dropped entirely."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 10,
+    "passes": 2
+   },
+   "snapshot": {
+    "R-legal-pages-terms-20261217": [
+     2,
+     true
+    ],
+    "R-legal-pages-privacy-20261221": [
+     3,
+     false
+    ],
+    "R-legal-pages-terms-20261224": [
+     3,
+     false
+    ],
+    "R-legal-pages-privacy-20261228": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-28T10:53:47Z"
+  },
+  {
+   "id": "AR049",
+   "agent": "Kavi",
+   "status": "reverted",
+   "change": {
+    "op": "add",
+    "line": "Strictly use exact prices, links, and facts from the provided repo files only; mark any unverified claims or external details as UNVERIFIED without inventing URLs or data."
+   },
+   "baseline": {
+    "rate": 0.5,
+    "n": 10,
+    "passes": 5
+   },
+   "snapshot": {
+    "K001": [
+     2,
+     true
+    ],
+    "K004": [
+     1,
+     true
+    ],
+    "K032": [
+     0,
+     true
+    ],
+    "K033": [
+     0,
+     true
+    ],
+    "K058": [
+     1,
+     true
+    ],
+    "K062": [
+     0,
+     false
+    ],
+    "K226": [
+     0,
+     false
+    ],
+    "K231": [
+     1,
+     true
+    ],
+    "R-b1-post-20261208": [
+     1,
+     false
+    ],
+    "R-b1-objections-20261208": [
+     0,
+     false
+    ],
+    "R-b1-post-20261209": [
+     0,
+     false
+    ],
+    "K307": [
+     1,
+     true
+    ],
+    "K308": [
+     2,
+     true
+    ],
+    "K310": [
+     3,
+     true
+    ],
+    "K312": [
+     0,
+     false
+    ],
+    "K313": [
+     3,
+     false
+    ],
+    "K315": [
+     0,
+     true
+    ],
+    "K316": [
+     1,
+     false
+    ],
+    "K319": [
+     0,
+     true
+    ],
+    "R-b1-post-20261210": [
+     0,
+     false
+    ],
+    "R-b1-post-20261211": [
+     0,
+     false
+    ],
+    "R-b1-post-20261212": [
+     0,
+     false
+    ],
+    "R-b1-post-20261213": [
+     0,
+     false
+    ],
+    "R-b1-post-20261217": [
+     2,
+     false
+    ],
+    "R-b1-post-20261218": [
+     0,
+     false
+    ],
+    "R-b1-post-20261219": [
+     0,
+     false
+    ],
+    "R-b1-post-20261220": [
+     0,
+     false
+    ],
+    "R-b1-post-20261221": [
+     0,
+     false
+    ],
+    "R-b1-post-20261222": [
+     1,
+     false
+    ],
+    "R-b1-objections-20261222": [
+     0,
+     false
+    ],
+    "CEO-b1-20261222-2": [
+     0,
+     false
+    ],
+    "R-b1-post-20261223": [
+     0,
+     false
+    ],
+    "CEO-b1-20261223-3": [
+     3,
+     false
+    ],
+    "R-b1-post-20261224": [
+     3,
+     false
+    ],
+    "R-b1-post-20261225": [
+     1,
+     false
+    ],
+    "W-bb-first-day-help": [
+     3,
+     false
+    ],
+    "W-bb-owner-doubts": [
+     3,
+     false
+    ],
+    "W-first-product-pm-botbhai": [
+     1,
+     true
+    ],
+    "R-b1-post-20261226": [
+     0,
+     false
+    ],
+    "R-b1-post-20261227": [
+     0,
+     false
+    ],
+    "R-b1-post-20261228": [
+     0,
+     true
+    ],
+    "R-b2-store-copy-20261212": [
+     0,
+     false
+    ],
+    "R-b2-store-copy-20261219": [
+     0,
+     false
+    ],
+    "W-photo-help-pages": [
+     0,
+     true
+    ],
+    "R-b2-store-copy-20261226": [
+     0,
+     true
+    ],
+    "K045": [
+     0,
+     false
+    ],
+    "K078": [
+     1,
+     false
+    ],
+    "K082": [
+     0,
+     false
+    ],
+    "K087": [
+     4,
+     false
+    ],
+    "K099": [
+     3,
+     false
+    ],
+    "K211": [
+     0,
+     false
+    ],
+    "K248": [
+     1,
+     false
+    ],
+    "K263": [
+     1,
+     false
+    ],
+    "R-b3-faq-20261209": [
+     0,
+     false
+    ],
+    "R-b3-faq-20261223": [
+     0,
+     false
+    ],
+    "W-tracker-parent-page": [
+     2,
+     false
+    ],
+    "W-first-product-pm-kits": [
+     3,
+     false
+    ],
+    "W-first-content-qbank": [
+     1,
+     false
+    ],
+    "B3-Q01": [
+     1,
+     true
+    ],
+    "B3-Q02": [
+     1,
+     true
+    ],
+    "B3-Q03": [
+     0,
+     true
+    ],
+    "B3-Q04": [
+     0,
+     true
+    ],
+    "B3-Q05": [
+     0,
+     true
+    ],
+    "B3-Q06": [
+     0,
+     true
+    ],
+    "B3-Q07": [
+     0,
+     true
+    ],
+    "B3-Q08": [
+     1,
+     true
+    ],
+    "B3-Q09": [
+     1,
+     true
+    ],
+    "B3-Q10": [
+     0,
+     false
+    ],
+    "B3-Q11": [
+     0,
+     false
+    ],
+    "B3-Q12": [
+     0,
+     false
+    ],
+    "B3-Q13": [
+     3,
+     false
+    ],
+    "B3-Q14": [
+     0,
+     true
+    ],
+    "B3-Q15": [
+     3,
+     false
+    ],
+    "B3-Q16": [
+     0,
+     false
+    ],
+    "B3-Q17": [
+     0,
+     false
+    ],
+    "B3-Q18": [
+     0,
+     false
+    ],
+    "B3-Q19": [
+     1,
+     false
+    ],
+    "B3-Q20": [
+     2,
+     false
+    ],
+    "B3-Q21": [
+     3,
+     false
+    ],
+    "B3-Q22": [
+     1,
+     false
+    ],
+    "B3-Q23": [
+     0,
+     false
+    ],
+    "B3-Q24": [
+     0,
+     false
+    ],
+    "B3-Q25": [
+     0,
+     false
+    ],
+    "B3-Q26": [
+     3,
+     false
+    ],
+    "B3-Q27": [
+     3,
+     false
+    ],
+    "W-tab-manager-complaints": [
+     3,
+     false
+    ],
+    "W-tlb-help-pages": [
+     2,
+     false
+    ],
+    "W-chats-help-pages": [
+     0,
+     true
+    ],
+    "W-first-eng-integration": [
+     3,
+     false
+    ],
+    "W-first-sales-renewals": [
+     1,
+     true
+    ],
+    "W-first-cs-success": [
+     2,
+     true
+    ],
+    "W-first-mkt-pr": [
+     0,
+     true
+    ],
+    "K249": [
+     0,
+     false
+    ],
+    "W-book-08-colouring": [
+     1,
+     true
+    ],
+    "W-book-13-recipes": [
+     3,
+     false
+    ],
+    "W-book-17-study-habits": [
+     1,
+     true
+    ],
+    "W-book-19-icons": [
+     1,
+     true
+    ],
+    "W-book-20-layouts": [
+     3,
+     false
+    ],
+    "W-book-21-prompts": [
+     3,
+     false
+    ],
+    "W-ledger-sample-story": [
+     3,
+     false
+    ],
+    "W-gold-reel-setup-rules": [
+     0,
+     true
+    ],
+    "W-qr-help-pages": [
+     2,
+     false
+    ],
+    "W-first-qa-exploratory": [
+     3,
+     false
+    ],
+    "W-first-qa-usability": [
+     3,
+     false
+    ],
+    "W-first-design-ux-research": [
+     2,
+     true
+    ],
+    "W-first-sales-closer": [
+     3,
+     false
+    ],
+    "W-first-mkt-social-youtube": [
+     0,
+     false
+    ],
+    "W-first-mkt-social-reddit": [
+     3,
+     false
+    ],
+    "W-first-sales-lead-research": [
+     1,
+     false
+    ],
+    "W-first-sales-partnerships": [
+     2,
+     false
+    ],
+    "W-first-rnd-experiment": [
+     0,
+     true
+    ],
+    "W-first-eng-performance": [
+     3,
+     false
+    ],
+    "W-first-mkt-email": [
+     0,
+     false
+    ],
+    "W-first-fin-billing": [
+     1,
+     false
+    ],
+    "W-first-legal-compliance": [
+     3,
+     false
+    ],
+    "W-first-legal-ip": [
+     3,
+     false
+    ],
+    "W-first-cs-voc": [
+     0,
+     true
+    ],
+    "W-first-design-illustrator": [
+     0,
+     true
+    ],
+    "W-first-eng-backend": [
+     1,
+     true
+    ],
+    "W-first-qa-e2e": [
+     1,
+     true
+    ],
+    "W-first-product-pm-api": [
+     3,
+     false
+    ],
+    "W-first-product-pm-apps": [
+     0,
+     false
+    ],
+    "W-first-eng-accessibility": [
+     0,
+     false
+    ],
+    "K056": [
+     3,
+     false
+    ],
+    "K068": [
+     0,
+     true
+    ],
+    "K070": [
+     1,
+     true
+    ],
+    "K188": [
+     1,
+     true
+    ],
+    "K305": [
+     0,
+     true
+    ],
+    "K318": [
+     1,
+     true
+    ],
+    "W-first-reply-set": [
+     2,
+     false
+    ],
+    "W-first-mkt-ads": [
+     3,
+     false
+    ],
+    "W-first-sales-deal-desk": [
+     3,
+     false
+    ],
+    "W-first-rnd-revenue-modeller": [
+     3,
+     false
+    ],
+    "W-first-fin-tax": [
+     3,
+     false
+    ],
+    "W-first-rnd-idea-generator": [
+     3,
+     false
+    ],
+    "W-first-design-motion": [
+     0,
+     true
+    ],
+    "W-first-eng-database": [
+     3,
+     false
+    ],
+    "W-first-exec-chief-of-staff": [
+     3,
+     false
+    ],
+    "W-first-exec-dri-keeper": [
+     2,
+     true
+    ],
+    "W-first-product-gate": [
+     0,
+     true
+    ],
+    "W-first-cs-gate": [
+     1,
+     true
+    ],
+    "W-first-cs-incident-comms": [
+     0,
+     true
+    ],
+    "W-first-eng-ml": [
+     0,
+     true
+    ],
+    "W-first-eng-sre": [
+     1,
+     true
+    ],
+    "W-HYGIENE-TMP-TRIP-MEDIA": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-copy": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy-r2": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-copy-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-copy": [
+     2,
+     true
+    ],
+    "M-tips-b8-2026w52-copy-r2": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-copy": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-copy-r3": [
+     0,
+     true
+    ],
+    "W-map-story-faq": [
+     0,
+     true
+    ],
+    "W-mapstory-buyer-page": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-copy-r2": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy-r3": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-28T14:38:48Z",
+   "decided": "2026-12-29T00:31:50Z",
+   "result": {
+    "rate": 0.5,
+    "n": 6
+   }
+  },
+  {
+   "id": "AR050",
+   "agent": "Sutra",
+   "status": "kept",
+   "change": {
+    "op": "add",
+    "line": "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "R-b1-seo-20261222": [
+     0,
+     false
+    ],
+    "R-b2-seo-photo-20261211": [
+     0,
+     false
+    ],
+    "R-b2-seo-photo-20261218": [
+     2,
+     false
+    ],
+    "R-b2-seo-photo-20261222": [
+     0,
+     false
+    ],
+    "CEO-b2-20261223-2": [
+     1,
+     true
+    ],
+    "CEO-b2-20261224-1": [
+     2,
+     true
+    ],
+    "R-b2-seo-photo-20261225": [
+     1,
+     false
+    ],
+    "R-b3-seo-20261217": [
+     3,
+     false
+    ],
+    "R-b3-seo-20261221": [
+     0,
+     false
+    ],
+    "R-b3-seo-20261224": [
+     3,
+     false
+    ],
+    "R-b4-seo-20261223": [
+     0,
+     false
+    ],
+    "R-b5-seo-20261211": [
+     0,
+     false
+    ],
+    "R-b5-seo-20261218": [
+     2,
+     false
+    ],
+    "CEO-b5-20261219-1": [
+     0,
+     false
+    ],
+    "CEO-b5-20261220-1": [
+     1,
+     true
+    ],
+    "CEO-b5-20261224-2": [
+     3,
+     false
+    ],
+    "R-b5-seo-20261225": [
+     0,
+     false
+    ],
+    "CEO-b5-20261225-1": [
+     0,
+     false
+    ],
+    "CEO-b5-20261228-1": [
+     0,
+     true
+    ],
+    "R-b6-seo-20261223": [
+     3,
+     false
+    ],
+    "R-b8-seo-20261217": [
+     2,
+     false
+    ],
+    "R-b8-seo-20261224": [
+     1,
+     false
+    ],
+    "M-b3-tracker-2026w51-seo": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-seo": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo-r2": [
+     3,
+     false
+    ],
+    "M-b8-map-story-launch-seo-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r4": [
+     2,
+     true
+    ],
+    "M-b8-map-story-launch-seo-r3": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo-r3": [
+     3,
+     false
+    ],
+    "M-b3-tracker-2026w52-seo": [
+     2,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-seo": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-seo-r2": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-seo-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-seo-r2": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T15:24:48Z",
+   "decided": "2026-12-29T20:28:52Z",
+   "result": {
+    "rate": 0.8,
+    "n": 5
+   }
+  },
+  {
+   "id": "AR051",
+   "agent": "Mantri",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never perform or output a division operation where the denominator is zero; instead, explicitly state \"undefined\" or handle it as an error case."
+   },
+   "baseline": {
+    "rate": 0.5,
+    "n": 10,
+    "passes": 5
+   },
+   "snapshot": {
+    "D-C132": [
+     1,
+     true
+    ],
+    "D-C128": [
+     1,
+     true
+    ],
+    "D-C126": [
+     2,
+     true
+    ],
+    "D-C125": [
+     1,
+     true
+    ],
+    "D-C123": [
+     1,
+     true
+    ],
+    "D-C122": [
+     2,
+     true
+    ],
+    "D-C121": [
+     0,
+     true
+    ],
+    "D-C120": [
+     0,
+     true
+    ],
+    "D-C116": [
+     0,
+     true
+    ],
+    "D-C114": [
+     0,
+     true
+    ],
+    "D-C105": [
+     2,
+     true
+    ],
+    "D-C104": [
+     0,
+     true
+    ],
+    "D-C98": [
+     0,
+     true
+    ],
+    "D-C96": [
+     2,
+     true
+    ],
+    "D-C90": [
+     0,
+     true
+    ],
+    "D-C89": [
+     3,
+     false
+    ],
+    "D-C87": [
+     0,
+     true
+    ],
+    "D-C85": [
+     2,
+     true
+    ],
+    "D-C66": [
+     0,
+     true
+    ],
+    "D-C05": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-28T16:21:21Z"
+  },
+  {
+   "id": "AR052",
+   "agent": "Kalpa",
+   "status": "reverted",
+   "change": {
+    "op": "add",
+    "line": "Mark any unverified repo claim as UNVERIFIED, ensure responses meet length minimums, rely only on provided files, and strictly follow build-mode constraints."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "K005": [
+     1,
+     false
+    ],
+    "OW-bb-first-day-help": [
+     1,
+     true
+    ],
+    "OW-bb-owner-doubts": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-botbhai": [
+     1,
+     true
+    ],
+    "OW-photo-help-pages": [
+     1,
+     true
+    ],
+    "OW-first-content-qbank": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-kits": [
+     0,
+     false
+    ],
+    "OW-tracker-parent-page": [
+     0,
+     false
+    ],
+    "OW-tlb-help-pages": [
+     3,
+     false
+    ],
+    "OW-first-cs-success": [
+     1,
+     true
+    ],
+    "OW-chats-help-pages": [
+     3,
+     false
+    ],
+    "OW-first-eng-integration": [
+     0,
+     false
+    ],
+    "OW-first-mkt-pr": [
+     0,
+     false
+    ],
+    "OW-first-sales-renewals": [
+     0,
+     true
+    ],
+    "OW-tab-manager-complaints": [
+     0,
+     true
+    ],
+    "OW-book-08-colouring": [
+     2,
+     true
+    ],
+    "OW-book-20-layouts": [
+     2,
+     false
+    ],
+    "OW-book-17-study-habits": [
+     2,
+     true
+    ],
+    "OW-book-13-recipes": [
+     1,
+     false
+    ],
+    "OW-book-21-prompts": [
+     1,
+     true
+    ],
+    "OW-book-19-icons": [
+     0,
+     true
+    ],
+    "OW-ledger-sample-story": [
+     0,
+     false
+    ],
+    "OW-gold-reel-setup-rules": [
+     0,
+     true
+    ],
+    "OW-first-cs-voc": [
+     0,
+     false
+    ],
+    "OW-first-design-ux-research": [
+     0,
+     false
+    ],
+    "OW-first-eng-backend": [
+     0,
+     false
+    ],
+    "OW-first-design-illustrator": [
+     0,
+     false
+    ],
+    "OW-first-eng-performance": [
+     0,
+     false
+    ],
+    "OW-first-eng-accessibility": [
+     0,
+     false
+    ],
+    "OW-first-fin-billing": [
+     0,
+     false
+    ],
+    "OW-first-legal-ip": [
+     0,
+     false
+    ],
+    "OW-first-mkt-email": [
+     0,
+     false
+    ],
+    "OW-first-mkt-social-reddit": [
+     0,
+     false
+    ],
+    "OW-first-mkt-social-youtube": [
+     0,
+     false
+    ],
+    "OW-first-legal-compliance": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-api": [
+     0,
+     false
+    ],
+    "OW-first-qa-e2e": [
+     0,
+     false
+    ],
+    "OW-first-rnd-experiment": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-apps": [
+     0,
+     false
+    ],
+    "OW-first-qa-exploratory": [
+     0,
+     false
+    ],
+    "OW-first-sales-closer": [
+     0,
+     false
+    ],
+    "OW-first-sales-lead-research": [
+     0,
+     false
+    ],
+    "OW-first-sales-partnerships": [
+     0,
+     false
+    ],
+    "OW-first-qa-usability": [
+     0,
+     false
+    ],
+    "OW-qr-help-pages": [
+     0,
+     false
+    ],
+    "K016": [
+     1,
+     false
+    ],
+    "K017": [
+     1,
+     false
+    ],
+    "K018": [
+     0,
+     true
+    ],
+    "K024": [
+     0,
+     true
+    ],
+    "K047": [
+     1,
+     true
+    ],
+    "R-hq-chief-20261208": [
+     0,
+     false
+    ],
+    "OW-first-cs-gate": [
+     0,
+     true
+    ],
+    "OW-first-cs-incident-comms": [
+     1,
+     true
+    ],
+    "OW-first-design-motion": [
+     1,
+     false
+    ],
+    "OW-first-eng-database": [
+     0,
+     false
+    ],
+    "OW-first-eng-ml": [
+     0,
+     false
+    ],
+    "OW-first-eng-sre": [
+     0,
+     false
+    ],
+    "OW-first-exec-chief-of-staff": [
+     0,
+     false
+    ],
+    "OW-first-exec-dri-keeper": [
+     0,
+     false
+    ],
+    "OW-first-fin-tax": [
+     0,
+     false
+    ],
+    "OW-first-mkt-ads": [
+     0,
+     false
+    ],
+    "OW-first-product-gate": [
+     0,
+     false
+    ],
+    "OW-first-reply-set": [
+     0,
+     false
+    ],
+    "OW-first-rnd-idea-generator": [
+     0,
+     false
+    ],
+    "OW-first-sale-gaps": [
+     0,
+     false
+    ],
+    "OW-first-rnd-revenue-modeller": [
+     0,
+     false
+    ],
+    "OW-first-sales-deal-desk": [
+     0,
+     false
+    ],
+    "OW-mapstory-buyer-page": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T16:26:21Z",
+   "decided": "2026-12-29T00:31:50Z",
+   "result": {
+    "rate": 0.2857142857142857,
+    "n": 7
+   }
+  },
+  {
+   "id": "AR053",
+   "agent": "Vidhi",
+   "status": "kept",
+   "change": {
+    "op": "add",
+    "line": "Always include complete legal identity, grievance officer details, refund terms, dated launch claims, explicit separate consent mechanisms, and full privacy notice details whenever collecting data or making offers."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "L-R-b4-outreach-20261213": [
+     2,
+     true
+    ],
+    "L-R-b8-faq-20261213": [
+     3,
+     false
+    ],
+    "L-R-b5-post-20261213": [
+     1,
+     true
+    ],
+    "L-R-b1-post-20261213": [
+     1,
+     true
+    ],
+    "L-R-b2-store-copy-20261212": [
+     1,
+     true
+    ],
+    "L-R-b5-post-20261212": [
+     1,
+     true
+    ],
+    "L-R-b4-faq-20261212": [
+     2,
+     true
+    ],
+    "L-R-hq-youtube-20261217": [
+     0,
+     true
+    ],
+    "L-R-b8-seo-20261217": [
+     0,
+     true
+    ],
+    "L-R-b1-post-20261217": [
+     3,
+     false
+    ],
+    "L-R-b6-insight-20261218": [
+     0,
+     true
+    ],
+    "L-R-b5-seo-20261218": [
+     1,
+     true
+    ],
+    "L-M-tips-b3-2026w51-pack-r1": [
+     0,
+     true
+    ],
+    "L-M-tips-b3-2026w51b-pack-r1": [
+     3,
+     false
+    ],
+    "L-M-tips-b3-2026w51b-backcheck": [
+     1,
+     true
+    ],
+    "L-M-tips-b3-2026w51b-hindi": [
+     3,
+     false
+    ],
+    "L-M-tips-b3-2026w51-pack-r2": [
+     1,
+     true
+    ],
+    "L-M-b3-tracker-2026w51-pack-r1": [
+     1,
+     true
+    ],
+    "L-M-tips-b3-2026w51b-pack-r3": [
+     1,
+     true
+    ],
+    "L-M-b3-tracker-2026w51-pack-r3": [
+     3,
+     false
+    ],
+    "L-R-b2-store-copy-20261219": [
+     3,
+     false
+    ],
+    "L-R-b3-tip-20261219": [
+     3,
+     false
+    ],
+    "L-R-b4-faq-20261219": [
+     0,
+     true
+    ],
+    "L-R-b5-post-20261219": [
+     0,
+     true
+    ],
+    "L-M-b3-tracker-2026w51-pack-r3-retry": [
+     3,
+     false
+    ],
+    "L-M-b8-map-story-launch-pack-r2": [
+     1,
+     true
+    ],
+    "L-R-b4-outreach-20261220": [
+     3,
+     false
+    ],
+    "L-R-b8-faq-20261220": [
+     0,
+     true
+    ],
+    "L-R-b3-tip-20261220": [
+     1,
+     true
+    ],
+    "L-R-b1-post-20261220": [
+     0,
+     true
+    ],
+    "L-M-b3-tracker-2026w51-pack-r4": [
+     1,
+     true
+    ],
+    "L-M-b8-map-story-launch-pack-r3": [
+     1,
+     true
+    ],
+    "L-CEO-b1-20261221-1": [
+     3,
+     false
+    ],
+    "L-CEO-b3-20261221-2": [
+     3,
+     false
+    ],
+    "L-R-b1-post-20261221": [
+     0,
+     true
+    ],
+    "L-R-b1-outreach-20261221": [
+     0,
+     true
+    ],
+    "L-M-tips-b8-2026w52-pack-r2": [
+     3,
+     false
+    ],
+    "L-M-b8-pinveil-launch-pack-r2": [
+     0,
+     true
+    ],
+    "L-CEO-b5-20261222-3": [
+     0,
+     true
+    ],
+    "L-R-b1-objections-20261222": [
+     3,
+     false
+    ],
+    "L-R-b1-post-20261222": [
+     1,
+     true
+    ],
+    "L-R-b5-post-20261222": [
+     2,
+     true
+    ],
+    "L-M-tips-b8-2026w52-pack-r2-retry": [
+     1,
+     true
+    ],
+    "L-M-tips-b3-2026w51b-pack-r4": [
+     2,
+     true
+    ],
+    "L-CEO-b2-20261223-2": [
+     3,
+     false
+    ],
+    "L-R-b4-seo-20261223": [
+     1,
+     true
+    ],
+    "L-R-b5-post-20261223": [
+     0,
+     true
+    ],
+    "L-R-b3-tip-20261223": [
+     1,
+     true
+    ],
+    "L-M-b8-pinveil-launch-pack-r3": [
+     0,
+     true
+    ],
+    "L-R-b3-tip-20261224": [
+     2,
+     true
+    ],
+    "L-R-b5-post-20261224": [
+     1,
+     true
+    ],
+    "L-R-b3-faq-20261223": [
+     1,
+     true
+    ],
+    "L-R-hq-youtube-20261224": [
+     0,
+     true
+    ],
+    "L-W-first-reply-set": [
+     0,
+     true
+    ],
+    "L-W-tracker-parent-page": [
+     0,
+     true
+    ],
+    "L-R-b1-post-20261225": [
+     1,
+     true
+    ],
+    "L-R-b8-seo-20261224": [
+     0,
+     true
+    ],
+    "L-R-b4-outreach-20261227": [
+     1,
+     true
+    ],
+    "L-W-first-rnd-experiment": [
+     0,
+     true
+    ],
+    "L-R-b4-store-listing-20261226": [
+     0,
+     true
+    ],
+    "L-R-b4-faq-20261226": [
+     2,
+     true
+    ],
+    "L-M-b4-tab-lifeboat-2026w52-pack-r2": [
+     2,
+     true
+    ],
+    "L-OW-first-mkt-pr": [
+     0,
+     true
+    ],
+    "L-W-first-design-motion": [
+     1,
+     true
+    ],
+    "L-W-mapstory-buyer-page": [
+     0,
+     true
+    ],
+    "L-W-first-mkt-email": [
+     1,
+     true
+    ],
+    "M-tips-b3-2026w51-stopped": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-stopped": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-stopped": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-cleared": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-stopped": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-28T16:53:00Z",
+   "decided": "2026-12-29T01:36:17Z",
+   "result": {
+    "rate": 0.6666666666666666,
+    "n": 6
+   }
+  },
+  {
+   "id": "AR054",
+   "agent": "Doot",
+   "status": "kept",
+   "change": {
+    "op": "add",
+    "line": "Write the exact requested number of distinct pieces, strictly verifying every channel, language, price, and claim against COMPANY FACTS without inventing any unsupported data."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "R-b1-outreach-20261221": [
+     0,
+     false
+    ],
+    "CEO-b1-20261221-1": [
+     0,
+     false
+    ],
+    "CEO-b1-20261222-1": [
+     3,
+     false
+    ],
+    "CEO-b1-20261223-1": [
+     3,
+     false
+    ],
+    "R-b1-outreach-20261228": [
+     0,
+     true
+    ],
+    "R-b3-outreach-20261222": [
+     0,
+     false
+    ],
+    "R-b4-outreach-20261213": [
+     2,
+     false
+    ],
+    "R-b4-outreach-20261220": [
+     1,
+     false
+    ],
+    "R-b4-outreach-20261227": [
+     0,
+     true
+    ],
+    "R-b6-outreach-20261217": [
+     1,
+     false
+    ],
+    "R-b6-outreach-20261224": [
+     2,
+     false
+    ],
+    "R-b8-outreach-20261211": [
+     0,
+     false
+    ],
+    "R-b8-outreach-20261218": [
+     0,
+     false
+    ],
+    "R-b8-outreach-20261225": [
+     0,
+     false
+    ],
+    "CEO-b8-20261225-2": [
+     1,
+     false
+    ],
+    "M-b3-tracker-2026w51-outreach": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-outreach-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-outreach-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-outreach": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-outreach": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-outreach-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-outreach-r2": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w51-outreach-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-outreach-r3": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-outreach-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-outreach": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-outreach": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-outreach-r2": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-outreach-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-outreach-r2": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T17:52:52Z",
+   "decided": "2026-12-31T02:00:58Z",
+   "result": {
+    "rate": 0.8,
+    "n": 5
+   }
+  },
+  {
+   "id": "AR055",
+   "agent": "Satya",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always verify every quoted phrase by reading the source file and copying the exact text character-for-character before writing it down; never paraphrase or guess quotes."
+   },
+   "baseline": {
+    "rate": 0.5,
+    "n": 10,
+    "passes": 5
+   },
+   "snapshot": {
+    "R-legal-claims-deals-20261213": [
+     3,
+     false
+    ],
+    "R-legal-claims-botbhai-20261217": [
+     3,
+     false
+    ],
+    "R-legal-claims-lifeboat-20261218": [
+     3,
+     false
+    ],
+    "R-legal-claims-deals-20261220": [
+     0,
+     true
+    ],
+    "R-legal-claims-kits-20261222": [
+     3,
+     false
+    ],
+    "R-legal-claims-botbhai-20261224": [
+     1,
+     true
+    ],
+    "R-legal-claims-lifeboat-20261225": [
+     0,
+     true
+    ],
+    "R-legal-claims-deals-20261227": [
+     0,
+     true
+    ],
+    "R-legal-claims-kits-20261229": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-28T19:57:54Z"
+  },
+  {
+   "id": "AR056",
+   "agent": "Natya",
+   "status": "reverted",
+   "change": {
+    "op": "add",
+    "line": "Always format your output using explicit numbered steps (1., 2., 3.) for every task execution."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-reel": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-reel": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-reel-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-reel-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-reel-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-reel-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-reel": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-reel": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-reel-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-reel-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-reel-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-reel-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-reel-r3": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-reel": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-reel-r2": [
+     2,
+     true
+    ],
+    "M-b8-pinveil-launch-reel-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-reel": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-reel": [
+     1,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-reel-r2": [
+     3,
+     false
+    ],
+    "M-tips-b8-2026w52-reel-r3": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-reel-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-reel-r2": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T20:02:31Z",
+   "decided": "2026-12-31T02:24:06Z",
+   "result": {
+    "rate": 0.6,
+    "n": 5
+   }
+  },
+  {
+   "id": "AR057",
+   "agent": "Chitra",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.8,
+    "n": 10,
+    "passes": 8
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-carousel": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w51-carousel": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-carousel-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-carousel-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-carousel-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-carousel-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-carousel": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-carousel": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-carousel-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-carousel-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-carousel-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-carousel-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-carousel-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-carousel": [
+     2,
+     true
+    ],
+    "M-tips-b8-2026w52-carousel-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-carousel-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-carousel": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-carousel": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-carousel-r2": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-carousel-r3": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-carousel-r3": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w52-carousel-r2": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T21:57:50Z"
+  },
+  {
+   "id": "AR058",
+   "agent": "Vani",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.8,
+    "n": 10,
+    "passes": 8
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-hindi": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hindi": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-hindi": [
+     2,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-hindi": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-hindi-r2": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-hindi-r2": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-28T23:55:55Z"
+  },
+  {
+   "id": "AR059",
+   "agent": "Setu",
+   "status": "kept",
+   "change": {
+    "op": "add",
+    "line": "Only flag errors that are explicitly present in the source; do not add notes for non‑existent words or status changes."
+   },
+   "baseline": {
+    "rate": 0.9,
+    "n": 10,
+    "passes": 9
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-backcheck": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-backcheck": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-backcheck": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-backcheck": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-backcheck-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-backcheck-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-backcheck": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-backcheck": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-backcheck": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-backcheck-r2": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-backcheck-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-backcheck-r3": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-29T00:31:50Z",
+   "decided": "2026-12-31T08:59:40Z",
+   "result": {
+    "rate": 1.0,
+    "n": 5
+   }
+  },
+  {
+   "id": "AR060",
+   "agent": "Trading",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Ensure every required company news item is included with its exact NSE filing link, or explicitly state if there is no news."
+   },
+   "baseline": {
+    "rate": 0.4,
+    "n": 10,
+    "passes": 4
+   },
+   "snapshot": {
+    "K155": [
+     1,
+     true
+    ],
+    "K192": [
+     0,
+     false
+    ],
+    "K196": [
+     0,
+     true
+    ],
+    "K199": [
+     0,
+     false
+    ],
+    "K200": [
+     0,
+     true
+    ],
+    "K201": [
+     0,
+     false
+    ],
+    "K202": [
+     1,
+     false
+    ],
+    "K203": [
+     0,
+     true
+    ],
+    "K204": [
+     0,
+     false
+    ],
+    "K205": [
+     0,
+     false
+    ],
+    "K206": [
+     0,
+     false
+    ],
+    "K224": [
+     1,
+     false
+    ],
+    "K225": [
+     2,
+     true
+    ],
+    "K227": [
+     1,
+     false
+    ],
+    "K228": [
+     1,
+     false
+    ],
+    "K236": [
+     1,
+     false
+    ],
+    "R-b7-desk-technicals-20261217": [
+     0,
+     false
+    ],
+    "R-b7-desk-technicals-20261218": [
+     0,
+     false
+    ],
+    "R-b7-desk-technicals-20261221": [
+     1,
+     false
+    ],
+    "R-b7-desk-technicals-20261222": [
+     0,
+     false
+    ],
+    "R-b7-desk-technicals-20261223": [
+     0,
+     true
+    ],
+    "R-b7-desk-technicals-20261224": [
+     0,
+     true
+    ],
+    "R-b7-desk-technicals-20261225": [
+     1,
+     false
+    ],
+    "R-b7-desk-technicals-20261228": [
+     1,
+     true
+    ],
+    "R-b7-desk-technicals-20261229": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-29T01:01:12Z"
+  },
+  {
+   "id": "AR061",
+   "agent": "Oracle",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark any unavailable or absent corporate event dates and metrics strictly as UNVERIFIED or use the exact repo fallback text; never invent or assume values."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "K021": [
+     0,
+     true
+    ],
+    "K031": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261217": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261217": [
+     3,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261218": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261218": [
+     1,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261221": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261221": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261222": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261222": [
+     1,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261223": [
+     1,
+     false
+    ],
+    "R-b7-desk-news-20261223": [
+     0,
+     true
+    ],
+    "R-b7-desk-fundamentals-20261224": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261224": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261225": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261225": [
+     0,
+     true
+    ],
+    "R-b7-desk-fundamentals-20261228": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261228": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261229": [
+     0,
+     true
+    ],
+    "R-b7-desk-news-20261229": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-29T01:36:17Z"
+  },
+  {
+   "id": "AR062",
+   "agent": "Scout",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "K215": [
+     1,
+     true
+    ],
+    "K218": [
+     3,
+     false
+    ],
+    "K303": [
+     1,
+     true
+    ],
+    "K309": [
+     3,
+     false
+    ],
+    "K311": [
+     3,
+     false
+    ],
+    "K314": [
+     0,
+     true
+    ],
+    "K067": [
+     0,
+     true
+    ],
+    "K104": [
+     1,
+     true
+    ],
+    "K105": [
+     0,
+     true
+    ],
+    "K288": [
+     1,
+     true
+    ],
+    "K289": [
+     3,
+     false
+    ],
+    "R-b8-idea-20261209": [
+     1,
+     false
+    ],
+    "R-b8-idea-20261212": [
+     0,
+     false
+    ],
+    "R-b8-idea-20261219": [
+     0,
+     false
+    ],
+    "R-b8-idea-20261223": [
+     0,
+     false
+    ],
+    "K022": [
+     2,
+     false
+    ],
+    "K023": [
+     0,
+     true
+    ],
+    "K061": [
+     0,
+     true
+    ],
+    "K069": [
+     0,
+     true
+    ],
+    "K072": [
+     0,
+     false
+    ],
+    "K290": [
+     1,
+     true
+    ],
+    "K294": [
+     1,
+     true
+    ],
+    "K295": [
+     3,
+     true
+    ],
+    "K296": [
+     3,
+     true
+    ],
+    "K297": [
+     2,
+     true
+    ],
+    "K298": [
+     2,
+     true
+    ],
+    "K299": [
+     1,
+     true
+    ],
+    "K300": [
+     1,
+     true
+    ],
+    "K301": [
+     0,
+     true
+    ],
+    "K302": [
+     0,
+     true
+    ],
+    "K306": [
+     3,
+     false
+    ],
+    "M-tips-b3-2026w51-proof": [
+     1,
+     true
+    ],
+    "M-tips-b3-2026w51b-proof": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-proof": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-proof": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-proof": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-proof": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w52-proof": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-proof": [
+     1,
+     true
+    ],
+    "M-hq-book1-part107-launch-proof": [
+     1,
+     true
+    ],
+    "M-hq-site-2026w53-proof": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-29T23:28:31Z"
+  },
+  {
+   "id": "AR063",
+   "agent": "Mitavyayi",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-b6-ai-cost-20261230": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-30T01:33:16Z"
+  },
+  {
+   "id": "AR064",
+   "agent": "Janata",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly forbid inventing facts or leaving empty placeholders; every claim and language detail must cite a repo source or be explicitly tagged as UNVERIFIED without any price language."
+   },
+   "baseline": {
+    "rate": 0.8,
+    "n": 10,
+    "passes": 8
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-audience": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w51-audience-r1-old": [
+     3,
+     false
+    ],
+    "M-b3-tracker-2026w51-audience": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-audience": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-audience": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-audience": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-audience": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-audience": [
+     1,
+     true
+    ],
+    "M-hq-book1-part107-launch-audience": [
+     0,
+     true
+    ],
+    "M-hq-site-2026w53-audience": [
+     0,
+     true
+    ],
+    "M-b8-map-story-2026w53-audience": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-30T01:58:51Z"
+  },
+  {
+   "id": "AR065",
+   "agent": "Bhasha",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mandatory check: Have a native Telugu speaker verify the wording for naturalness in all drafted posts before finalizing."
+   },
+   "baseline": {
+    "rate": 0.9,
+    "n": 10,
+    "passes": 9
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-telugu": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu-r2": [
+     1,
+     true
+    ],
+    "M-b8-map-story-launch-telugu-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-telugu-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-telugu": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-telugu": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-telugu-r2": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-telugu-r3": [
+     0,
+     true
+    ],
+    "M-hq-book1-part107-launch-telugu": [
+     0,
+     true
+    ],
+    "M-hq-site-2026w53-telugu": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-31T04:01:01Z"
   }
  ],
  "log": [
@@ -4595,6 +7870,558 @@
    "rate": 0.2,
    "n": 5,
    "baseline": 0.6
+  },
+  {
+   "at": "2026-12-26T00:33:01Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.2155,
+    "Bhasha": 1.2155,
+    "Chitra": 1.2155,
+    "Chitti": 0.8145,
+    "Editor": 0.8145,
+    "Goldfish": 0.8145,
+    "Janata": 1.1025,
+    "Kavi": 0.9025,
+    "Kits": 0.8145,
+    "Ledger": 1.2155,
+    "Lens": 1.2155,
+    "Lifeboat": 0.8145,
+    "Linguist": 0.8145,
+    "Mudra": 0.8145,
+    "Natya": 1.2155,
+    "Probe": 0.8574,
+    "Raksha": 0.8145,
+    "Reel": 0.8574,
+    "Rekha": 1.2155,
+    "Sahaya": 0.8574,
+    "Scout": 1.2155,
+    "Scribe": 0.8145,
+    "Setu": 1.2155,
+    "Sutradhar": 1.2155,
+    "Vani": 1.2155,
+    "Vidhi": 1.05
+   }
+  },
+  {
+   "at": "2026-12-26T00:33:01Z",
+   "event": "reverted",
+   "id": "AR008",
+   "agent": "Guard",
+   "rate": 0.0,
+   "n": 5,
+   "baseline": 0.1
+  },
+  {
+   "at": "2026-12-26T03:24:14Z",
+   "event": "reverted",
+   "id": "AR029",
+   "agent": "Kalpa",
+   "rate": 0.0,
+   "n": 5,
+   "baseline": 0.429
+  },
+  {
+   "at": "2026-12-26T08:37:56Z",
+   "event": "reverted",
+   "id": "AR037",
+   "agent": "Natya",
+   "rate": 0.4,
+   "n": 5,
+   "baseline": 0.7
+  },
+  {
+   "at": "2026-12-26T14:55:34Z",
+   "event": "reverted",
+   "id": "AR044",
+   "agent": "Vani",
+   "rate": 0.6,
+   "n": 5,
+   "baseline": 0.9
+  },
+  {
+   "at": "2026-12-27T00:31:20Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.2763,
+    "Bhasha": 1.2763,
+    "Chitra": 1.2763,
+    "Chitti": 0.7738,
+    "Editor": 0.7738,
+    "Forge": 1.1025,
+    "Goldfish": 0.7738,
+    "Janata": 1.1576,
+    "Kavi": 0.8574,
+    "Kits": 0.7738,
+    "Ledger": 1.2763,
+    "Lens": 1.2763,
+    "Lifeboat": 0.7738,
+    "Linguist": 0.7738,
+    "Mudra": 0.7738,
+    "Niti": 0.95,
+    "Probe": 0.8145,
+    "Raksha": 0.7738,
+    "Reel": 0.8145,
+    "Rekha": 1.2763,
+    "Scout": 1.2763,
+    "Scribe": 0.7738,
+    "Setu": 1.2763,
+    "Sutradhar": 1.2763,
+    "Vani": 1.2763,
+    "Vidhi": 1.1025
+   }
+  },
+  {
+   "at": "2026-12-27T08:36:18Z",
+   "event": "reverted",
+   "id": "AR041",
+   "agent": "Chitra",
+   "rate": 0.8,
+   "n": 5,
+   "baseline": 0.8
+  },
+  {
+   "at": "2026-12-28T00:34:48Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.3401,
+    "Bhasha": 1.3401,
+    "Chitra": 1.3401,
+    "Chitti": 0.7351,
+    "Editor": 0.7351,
+    "Goldfish": 0.7351,
+    "Janata": 1.2155,
+    "Kavi": 0.8145,
+    "Kits": 0.7351,
+    "Ledger": 1.3401,
+    "Lens": 1.3401,
+    "Lifeboat": 0.7351,
+    "Linguist": 0.7351,
+    "Mudra": 0.7351,
+    "Natya": 1.2763,
+    "Niti": 0.9025,
+    "Probe": 0.7738,
+    "Raksha": 0.7351,
+    "Reel": 0.7738,
+    "Rekha": 1.3401,
+    "Scout": 1.3401,
+    "Scribe": 0.7351,
+    "Setu": 1.3401,
+    "Sutradhar": 1.3401,
+    "Vani": 1.3401,
+    "Vidhi": 1.1576
+   }
+  },
+  {
+   "at": "2026-12-28T01:00:09Z",
+   "event": "kept",
+   "id": "AR011",
+   "agent": "Niti",
+   "rate": 0.2,
+   "n": 5,
+   "baseline": 0.167
+  },
+  {
+   "at": "2026-12-28T02:28:45Z",
+   "event": "kept",
+   "id": "AR042",
+   "agent": "Bhasha",
+   "rate": 1.0,
+   "n": 5,
+   "baseline": 0.9
+  },
+  {
+   "at": "2026-12-28T07:58:14Z",
+   "event": "started",
+   "id": "AR046",
+   "agent": "Goldfish",
+   "line": "Strictly base all content on provided repo files without inventing facts, keep lists to a maximum of 5 items, and fully write all required numbered items.",
+   "baseline_rate": 0.0,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T09:55:02Z",
+   "event": "started",
+   "id": "AR047",
+   "agent": "Guard",
+   "line": "Strictly verify every claim against the provided source files before writing; never invent missing items, headers, or tests, and accurately handle truncated source text without hallucinating.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T10:53:47Z",
+   "event": "started",
+   "id": "AR048",
+   "agent": "Niti",
+   "line": "Never invent quotes or text; every single quoted snippet must be copied verbatim from the actual file reviewed, or the finding must be dropped entirely.",
+   "baseline_rate": 0.2,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T14:38:48Z",
+   "event": "started",
+   "id": "AR049",
+   "agent": "Kavi",
+   "line": "Strictly use exact prices, links, and facts from the provided repo files only; mark any unverified claims or external details as UNVERIFIED without inventing URLs or data.",
+   "baseline_rate": 0.5,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T15:24:48Z",
+   "event": "started",
+   "id": "AR050",
+   "agent": "Sutra",
+   "line": "Mark any unverified claims or future dates not found in the repo files explicitly as UNVERIFIED, and never leak internal prompt labels or meta-commentary into the final output.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T16:21:21Z",
+   "event": "started",
+   "id": "AR051",
+   "agent": "Mantri",
+   "line": "Never perform or output a division operation where the denominator is zero; instead, explicitly state \"undefined\" or handle it as an error case.",
+   "baseline_rate": 0.5,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T16:26:21Z",
+   "event": "started",
+   "id": "AR052",
+   "agent": "Kalpa",
+   "line": "Mark any unverified repo claim as UNVERIFIED, ensure responses meet length minimums, rely only on provided files, and strictly follow build-mode constraints.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T16:53:00Z",
+   "event": "started",
+   "id": "AR053",
+   "agent": "Vidhi",
+   "line": "Always include complete legal identity, grievance officer details, refund terms, dated launch claims, explicit separate consent mechanisms, and full privacy notice details whenever collecting data or making offers.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T17:52:52Z",
+   "event": "started",
+   "id": "AR054",
+   "agent": "Doot",
+   "line": "Write the exact requested number of distinct pieces, strictly verifying every channel, language, price, and claim against COMPANY FACTS without inventing any unsupported data.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T19:57:54Z",
+   "event": "kept",
+   "id": "AR010",
+   "agent": "Satya",
+   "rate": 0.8,
+   "n": 5,
+   "baseline": 0.1
+  },
+  {
+   "at": "2026-12-28T19:57:54Z",
+   "event": "started",
+   "id": "AR055",
+   "agent": "Satya",
+   "line": "Always verify every quoted phrase by reading the source file and copying the exact text character-for-character before writing it down; never paraphrase or guess quotes.",
+   "baseline_rate": 0.5,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T20:02:31Z",
+   "event": "started",
+   "id": "AR056",
+   "agent": "Natya",
+   "line": "Always format your output using explicit numbered steps (1., 2., 3.) for every task execution.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T21:57:50Z",
+   "event": "started",
+   "id": "AR057",
+   "agent": "Chitra",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.8,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-28T23:55:55Z",
+   "event": "started",
+   "id": "AR058",
+   "agent": "Vani",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.8,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-29T00:31:50Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.4071,
+    "Bhasha": 1.4071,
+    "Chitra": 1.4071,
+    "Chitti": 0.6983,
+    "Editor": 0.6983,
+    "Ganaka": 0.95,
+    "Goldfish": 0.6983,
+    "Kits": 0.6983,
+    "Ledger": 1.4071,
+    "Lens": 1.4071,
+    "Lifeboat": 0.6983,
+    "Linguist": 0.6983,
+    "Mudra": 0.6983,
+    "Natya": 1.3401,
+    "Niti": 0.8574,
+    "Probe": 0.7351,
+    "Raksha": 0.6983,
+    "Reel": 0.7351,
+    "Rekha": 1.4071,
+    "Scout": 1.4071,
+    "Scribe": 0.6983,
+    "Setu": 1.4071,
+    "Sutra": 1.05,
+    "Sutradhar": 1.4071,
+    "Vani": 1.4071,
+    "Vidhi": 1.2155
+   }
+  },
+  {
+   "at": "2026-12-29T00:31:50Z",
+   "event": "reverted",
+   "id": "AR049",
+   "agent": "Kavi",
+   "rate": 0.5,
+   "n": 6,
+   "baseline": 0.5
+  },
+  {
+   "at": "2026-12-29T00:31:50Z",
+   "event": "reverted",
+   "id": "AR052",
+   "agent": "Kalpa",
+   "rate": 0.286,
+   "n": 7,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-29T00:31:50Z",
+   "event": "started",
+   "id": "AR059",
+   "agent": "Setu",
+   "line": "Only flag errors that are explicitly present in the source; do not add notes for non‑existent words or status changes.",
+   "baseline_rate": 0.9,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-29T01:01:12Z",
+   "event": "kept",
+   "id": "AR019",
+   "agent": "Trading",
+   "rate": 0.4,
+   "n": 5,
+   "baseline": 0.3
+  },
+  {
+   "at": "2026-12-29T01:01:12Z",
+   "event": "started",
+   "id": "AR060",
+   "agent": "Trading",
+   "line": "Ensure every required company news item is included with its exact NSE filing link, or explicitly state if there is no news.",
+   "baseline_rate": 0.4,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-29T01:36:17Z",
+   "event": "kept",
+   "id": "AR015",
+   "agent": "Oracle",
+   "rate": 0.4,
+   "n": 5,
+   "baseline": 0.25
+  },
+  {
+   "at": "2026-12-29T01:36:17Z",
+   "event": "kept",
+   "id": "AR053",
+   "agent": "Vidhi",
+   "rate": 0.667,
+   "n": 6,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-29T01:36:17Z",
+   "event": "started",
+   "id": "AR061",
+   "agent": "Oracle",
+   "line": "Mark any unavailable or absent corporate event dates and metrics strictly as UNVERIFIED or use the exact repo fallback text; never invent or assume values.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-29T20:28:52Z",
+   "event": "kept",
+   "id": "AR050",
+   "agent": "Sutra",
+   "rate": 0.8,
+   "n": 5,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-29T23:28:31Z",
+   "event": "reverted",
+   "id": "AR038",
+   "agent": "Scout",
+   "rate": 0.4,
+   "n": 5,
+   "baseline": 0.7
+  },
+  {
+   "at": "2026-12-29T23:28:31Z",
+   "event": "started",
+   "id": "AR062",
+   "agent": "Scout",
+   "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-30T00:35:23Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.4775,
+    "Bhasha": 1.4775,
+    "Chitra": 1.4775,
+    "Chitti": 0.6634,
+    "Doot": 1.05,
+    "Editor": 0.6634,
+    "Ganaka": 0.9025,
+    "Goldfish": 0.6634,
+    "Janata": 1.2763,
+    "Kavi": 0.7738,
+    "Kits": 0.6634,
+    "Ledger": 1.4775,
+    "Lens": 1.4775,
+    "Lifeboat": 0.6634,
+    "Linguist": 0.6634,
+    "Mudra": 0.6634,
+    "Probe": 0.6983,
+    "Reel": 0.6983,
+    "Rekha": 1.4775,
+    "Scout": 1.4775,
+    "Scribe": 0.6634,
+    "Setu": 1.4775,
+    "Sutra": 1.1025,
+    "Sutradhar": 1.4775,
+    "Vani": 1.4775,
+    "Mitavyayi": 0.95
+   }
+  },
+  {
+   "at": "2026-12-30T01:33:16Z",
+   "event": "kept",
+   "id": "AR035",
+   "agent": "Janata",
+   "rate": 0.8,
+   "n": 5,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-30T01:33:16Z",
+   "event": "started",
+   "id": "AR063",
+   "agent": "Mitavyayi",
+   "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
+  },
+  {
+   "at": "2026-12-30T01:58:51Z",
+   "event": "started",
+   "id": "AR064",
+   "agent": "Janata",
+   "line": "Strictly forbid inventing facts or leaving empty placeholders; every claim and language detail must cite a repo source or be explicitly tagged as UNVERIFIED without any price language.",
+   "baseline_rate": 0.8,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-31T00:34:04Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.5513,
+    "Bhasha": 1.5513,
+    "Chitra": 1.5513,
+    "Chitti": 0.6302,
+    "Doot": 1.1025,
+    "Editor": 0.6302,
+    "Goldfish": 0.6302,
+    "Janata": 1.3401,
+    "Kalpa": 0.95,
+    "Kits": 0.6302,
+    "Ledger": 1.5513,
+    "Lens": 1.5513,
+    "Lifeboat": 0.6302,
+    "Linguist": 0.6302,
+    "Mudra": 0.6302,
+    "Probe": 0.6634,
+    "Reel": 0.6634,
+    "Rekha": 1.5513,
+    "Sahaya": 0.8145,
+    "Scout": 1.5513,
+    "Scribe": 0.6302,
+    "Setu": 1.5513,
+    "Sutra": 1.1576,
+    "Sutradhar": 1.5513,
+    "Vani": 1.5513,
+    "Mitavyayi": 0.9025
+   }
+  },
+  {
+   "at": "2026-12-31T00:59:17Z",
+   "event": "reverted",
+   "id": "AR047",
+   "agent": "Guard",
+   "rate": 0.0,
+   "n": 5,
+   "baseline": 0.3
+  },
+  {
+   "at": "2026-12-31T02:00:58Z",
+   "event": "kept",
+   "id": "AR054",
+   "agent": "Doot",
+   "rate": 0.8,
+   "n": 5,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-31T02:24:06Z",
+   "event": "reverted",
+   "id": "AR056",
+   "agent": "Natya",
+   "rate": 0.6,
+   "n": 5,
+   "baseline": 0.6
+  },
+  {
+   "at": "2026-12-31T04:01:01Z",
+   "event": "started",
+   "id": "AR065",
+   "agent": "Bhasha",
+   "line": "Mandatory check: Have a native Telugu speaker verify the wording for naturalness in all drafted posts before finalizing.",
+   "baseline_rate": 0.9,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-31T08:59:40Z",
+   "event": "kept",
+   "id": "AR059",
+   "agent": "Setu",
+   "rate": 1.0,
+   "n": 5,
+   "baseline": 0.9
   }
  ],
  "floor_since": {}

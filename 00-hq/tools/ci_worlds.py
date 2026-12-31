@@ -10,9 +10,9 @@ import re, subprocess, sys
 KITS = ("03-kits/", "01-botbhai/botbhai/", "05-deals/site/", "00-hq/agent-engine/")  # the tax kit is checked against the site's tax engine
 # quality.yml job -> the folders its tests read, its own world first. A world whose code starts to read another folder fails
 # test_ci_worlds.py until that folder is here. The other jobs (hygiene, engineering, design, slopcheck, site, dashboards) always run.
-JOBS = {"botbhai": ("01-botbhai/", "02-jobcard/lib/", "00-hq/agents/", "00-hq/marketing/", "00-hq/vendor/", "00-hq/log/", "00-hq/ROADMAP.md"),
-        "python-worlds": ("05-deals/", "06-finops/", "07-trading/"), "kits": KITS, "kit-shop": KITS, "kit-tracker": KITS, "kit-addons": KITS,
-        "jobcard": ("02-jobcard/", "08-microapps/", "06-finops/src/", "00-hq/research/"), "tab-lifeboat": ("04-extensions/",)}
+JOBS = {"botbhai": ("01-botbhai/", "02-jobcard/lib/", "04-extensions/site/", "00-hq/agents/", "00-hq/marketing/", "00-hq/vendor/", "00-hq/log/", "00-hq/ROADMAP.md"),
+        "python-worlds": ("05-deals/", "06-finops/", "07-trading/", "00-hq/agents/"), "kits": KITS, "kit-shop": KITS, "kit-tracker": KITS, "kit-addons": KITS,
+        "jobcard": ("02-jobcard/", "08-microapps/", "06-finops/src/", "00-hq/research/", "00-hq/n8n-selfhost/"), "tab-lifeboat": ("04-extensions/",)}
 # shared by every world: a change here runs everything
 SHARED = ("00-hq/design/", "00-hq/site/", "00-hq/tools/")
 # ...except the parts no world reads (checked by the test): our own dashboards, notes, demos and tools. The jobs that always

@@ -106,6 +106,7 @@ test('a refunded payment stops unlocking (server says refunded) and the app says
 test('a PayPal payment ID (pp_) is a valid shape for the stored unlock and for restore', async () => {
   const s = mem({ 'kalpa-unlock:photo': JSON.stringify({ item: 'photo', pid: 'pp_8AB12345CD678901E', exp: NOW + 86400000, sig: 'a'.repeat(64) }) });
   assert.ok(readStored(s));
+  assert.ok(readStored(mem({ 'kalpa-unlock:photo': JSON.stringify({ item: 'photo', pid: 'dd_0Ab1Cd2Ef3Gh4', exp: NOW + 86400000, sig: 'a'.repeat(64) }) })), 'a Dodo payment ID (dd_) too');
   const r = await restoreUnlock(mem(), 'xx_123', { fetchImpl: async () => { throw new Error('no call'); } });
   assert.equal(r.ok, false); assert.match(r.message, /pp_/);
 });

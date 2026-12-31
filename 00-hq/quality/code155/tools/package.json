@@ -1,0 +1,6 @@
+{
+  "name": "code155-tools",
+  "private": true,
+  "description": "The free readers behind the 155 code checks: syntax tree, linter, copy finder. Versions are fixed.",
+  "dependencies": { "jscpd": "5.4.4", "oxlint": "1.99.0", "typescript": "5.9.3" }
+}

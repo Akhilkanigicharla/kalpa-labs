@@ -24,7 +24,7 @@ export function cleanTarget(raw, env = {}) {
   if (/[\u0000-\u001f\u007f\s]/.test(s)) throw new HttpError(400, "target_bad", "Links can't contain spaces or hidden characters.");
   if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = `https://${s}`;
   let u;
-  try { u = new URL(s); } catch { throw new HttpError(400, "target_bad", "That doesn't look like a link (example: kalpalabs.in/menu)."); }
+  try { u = new URL(s); } catch { throw new HttpError(400, "target_bad", "That doesn't look like a link (example: example.com/menu)."); }
   if (!SCHEMES.has(u.protocol)) throw new HttpError(400, "target_scheme", "Codes can open web links, UPI payments, phone numbers or email only.");
   if (u.protocol === "http:" || u.protocol === "https:") {
     if (u.username || u.password) throw new HttpError(400, "target_creds", "Links with a user name or password inside can't be used.");

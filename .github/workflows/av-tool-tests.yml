@@ -1,0 +1,40 @@
+# A625: real audio/video tool tests on a free GitHub runner (no GPU). Proves which caption/voice tools actually run
+# on a free machine, with a real result or the exact error. Nothing is published. By hand, or on push to the branch.
+name: AV tool tests
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ["hq/skills-all-agents-2026-12-25"]
+    paths: ["00-hq/tools/av_tool_test.py", ".github/workflows/av-tool-tests.yml"]
+permissions: { contents: write }
+concurrency: { group: av-tool-tests, cancel-in-progress: true }
+jobs:
+  av:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System tools (ffmpeg for cutting, espeak-ng for real test speech)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - name: Python caption/voice tools (CPU only)
+        run: |
+          python3 -m pip install -q --upgrade pip
+          python3 -m pip install -q faster-whisper || true
+          python3 -m pip install -q "whisperx" || true
+          python3 -m pip install -q clipsai || true
+          python3 -m pip install -q parler-tts soundfile || python3 -m pip install -q "git+https://github.com/huggingface/parler-tts.git" soundfile || true
+      - name: Run the real tool tests
+        env: { HF_HUB_DISABLE_TELEMETRY: "1" }
+        run: python3 -E -s 00-hq/tools/av_tool_test.py
+      - uses: actions/upload-artifact@v4
+        with: { name: av-tool-results, path: 00-hq/tools/av-tool-results.md }
+      - name: Commit the results back
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/tools/av-tool-results.md || true
+          git diff --cached --quiet || git commit -m "av-tool-tests: real results on a free runner [skip ci]"
+          git push || true

@@ -1,0 +1,54 @@
+{
+ "exam": "ap-dsc-sgt",
+ "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
+ "moved": {
+  "tf8488db6e0": [
+   "tdb9ac9e352",
+   "tfbc6c27403",
+   "t80d923f7eb",
+   "td320956490"
+  ],
+  "tf98409562f": [
+   "tdb9ac9e352",
+   "tfbc6c27403",
+   "t80d923f7eb",
+   "td320956490"
+  ],
+  "ta214e76d24": [
+   "t096c6ec3b5",
+   "t1d12921803",
+   "t8afaa8b7c0",
+   "t259f098bdb"
+  ],
+  "t5ac071e03d": [
+   "t096c6ec3b5",
+   "t1d12921803",
+   "t8afaa8b7c0",
+   "t259f098bdb"
+  ],
+  "te4fe3d903b": [
+   "t096c6ec3b5",
+   "t1d12921803",
+   "t8afaa8b7c0",
+   "t259f098bdb"
+  ],
+  "t13ad61eb4f": [
+   "t76cc052da9",
+   "t881a0605da",
+   "tcc1f945e25",
+   "t3bd3d216a1"
+  ],
+  "tf04d836519": [
+   "t76cc052da9",
+   "t881a0605da",
+   "tcc1f945e25",
+   "t3bd3d216a1"
+  ],
+  "t31368e6adc": [
+   "t76cc052da9",
+   "t881a0605da",
+   "tcc1f945e25",
+   "t3bd3d216a1"
+  ]
+ }
+}

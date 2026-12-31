@@ -110,10 +110,15 @@ exports.handler = async (event) => {
     catch (e) { return L.json(400, { error: e.message }, false); }
     const dueDays = input.due_days == null ? 7 : Number(input.due_days);
     if (!Number.isInteger(dueDays) || dueDays < 0 || dueDays > 90) return L.json(400, { error: "due in 0–90 days" }, false);
+    // The answer to the first tap got lost and Akhil taps again: the same bill made in the last 10 minutes is shown, not made twice.
+    const period = String(input.period || "").slice(0, 40) || null;
+    const since = new Date(Date.now() - 10 * 60000).toISOString();
+    const [twin] = await L.db(`invoices?client_id=eq.${client.id}&status=eq.due&total_paise=eq.${bill.total}&period=${period ? `eq.${L.enc(period)}` : "is.null"}&created_at=gte.${L.enc(since)}&select=*&limit=1`);
+    if (twin && input.again !== true) return L.json(200, { ok: true, already: true, invoice: view(twin) }, false);
     const cfg = client.config || {};
     const billTo = { name: cfg.business || client.name, address: cfg.address || "", phone: client.owner_whatsapp || "" };
     const inv = await L.db("rpc/create_invoice", { method: "POST", body: {
-      p_client: client.id, p_issued: istToday(), p_due: istToday(dueDays), p_period: String(input.period || "").slice(0, 40) || null,
+      p_client: client.id, p_issued: istToday(), p_due: istToday(dueDays), p_period: period,
       p_bill_to: billTo, p_lines: bill.rows.map((r) => ({ desc: r.desc, qty: r.qty, rate_paise: r.rate })), p_total: bill.total } });
     return L.json(200, { ok: true, invoice: view(Array.isArray(inv) ? inv[0] : inv) }, false);
   }
@@ -122,7 +127,7 @@ exports.handler = async (event) => {
   if (!NUMBER.test(number)) return L.json(400, { error: "bad invoice number" }, false);
   const [inv] = await L.db(`invoices?number=eq.${L.enc(number)}&select=*&limit=1`);
   if (!inv) return L.json(404, { error: "no such invoice" }, false);
-  const patch = (body) => L.db(`invoices?number=eq.${L.enc(number)}`, { method: "PATCH", prefer: "return=minimal", body });
+  const patch = (body, extra = "", prefer = "return=minimal") => L.db(`invoices?number=eq.${L.enc(number)}${extra}`, { method: "PATCH", prefer, body });
 
   if (action === "send" || action === "remind") {
     if (inv.status !== "due") return L.json(409, { error: `this invoice is ${inv.status}` }, false);
@@ -144,7 +149,8 @@ exports.handler = async (event) => {
     if (ref !== null && !UTR.test(ref)) return L.json(400, { error: "the UPI reference is 6–35 letters or digits (no spaces)" }, false);
     const paidOn = input.paid_on ? String(input.paid_on) : istToday();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(paidOn) || paidOn > istToday()) return L.json(400, { error: "paid date must be today or earlier" }, false);
-    await patch({ status: "paid", paid_on: paidOn, paid_ref: ref });
+    const updated = await patch({ status: "paid", paid_on: paidOn, paid_ref: ref }, "&status=eq.due", "return=representation");
+    if (!Array.isArray(updated) || !updated.length) return L.json(200, { ok: true, already: true }, false);
     // Payments case 1 (audit 17 Dec 2026): the salon hears that its money arrived, with the invoice link as its receipt.
     const text = `✅ Payment received, thank you! Invoice ${number}: ${B.money(inv.total_paise)}${inv.period ? ` for ${inv.period}` : ""}, paid on ${B.nice(paidOn)}${ref ? ` (UPI ref ${ref})` : ""}. Receipt: ${linkFor(inv)}`;
     const client = await clientOf(inv);
@@ -154,6 +160,7 @@ exports.handler = async (event) => {
   }
   // void
   if (inv.status === "paid") return L.json(409, { error: "this invoice is paid; it can't be voided" }, false);
-  await patch({ status: "void" });
+  const voided = await patch({ status: "void" }, "&status=eq.due", "return=representation");
+  if (!Array.isArray(voided) || !voided.length) return L.json(409, { error: "this invoice is no longer due" }, false);
   return L.json(200, { ok: true }, false);
 };

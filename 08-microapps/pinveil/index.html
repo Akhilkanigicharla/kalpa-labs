@@ -102,6 +102,11 @@
           <pre id="sbJson"></pre>
         </div>
 
+        <div class="sb-live" id="sbLive" aria-labelledby="sbLiveH">
+          <div class="sb-live-head"><h3 id="sbLiveH">This session, live</h3><span class="pairbadge hidden" id="sbPair" role="status" aria-live="polite"><span class="pdot" aria-hidden="true"></span><span id="sbPairText">Phone: waiting</span></span></div>
+          <ol class="timeline" id="sbTimeline" aria-live="polite" aria-relevant="additions"><li class="tl-empty" id="sbTlEmpty">Nothing yet. Set a test PIN and open a keypad; each step your server and the pad take shows up here as it happens.</li></ol>
+        </div>
+
         <div class="monitor sb-cam" aria-labelledby="camH">
           <div class="monitor-head"><h2 id="camH">What a camera sees</h2><span class="rec">REC</span></div>
           <div class="monitor-body">
@@ -133,7 +138,7 @@
       </article>
       <article class="mode-row" id="mode-shift" aria-labelledby="mh-shift">
         <div><h3 id="mh-shift">Earphones</h3><span class="tag">Free plan</span></div>
-        <div><p>Before each tap you hear a number from 1 to 9, fresh and random for that tap. Add it to your digit and tap the last digit of the answer. The keys a camera watches you press are not your PIN, and the numbers are never reused.</p>
+        <div><p>Before each tap you hear a number from 0 to 9, fresh and random for that tap. Add it to your digit and tap the last digit of the answer. The keys a camera watches you press are not your PIN, and the numbers are never reused.</p>
           <div class="stops"><div class="yes"><h4>Stops</h4><ul><li>Everything Shuffle stops</li><li>A camera that sees your hand and the screen, as long as it can't hear the numbers</li></ul></div>
           <div class="no"><h4>Doesn't stop</h4><ul><li>Anyone who hears the numbers: a speaker instead of earphones, or a microphone nearby</li><li>People who can't hear, or can't do the sum comfortably: offer them another way in</li></ul></div></div></div>
         <figure class="fig"><svg data-impeccable-ignore="shape-assembled-illustration" viewBox="0 0 260 150" role="img" aria-label="Earphones play the number 5. The person's digit is 7. 7 plus 5 is 12, so they tap 2. A camera sees 2, which is not the digit."><path class="ln" d="M30 70 a30 30 0 0 1 60 0"/><rect class="fk" x="22" y="66" width="14" height="26" rx="5"/><rect class="fk" x="84" y="66" width="14" height="26" rx="5"/><text class="big" x="60" y="122" text-anchor="middle">5</text><text class="cap" x="60" y="142" text-anchor="middle">YOU HEAR</text><text class="eq" x="130" y="60">7 + 5 = 12</text><text class="cap" x="130" y="80">YOUR DIGIT + NUMBER</text><rect class="fk hit" x="130" y="94" width="40" height="34" rx="8"/><text class="big2" x="150" y="118" text-anchor="middle">2</text><text class="cap" x="178" y="116">YOU TAP</text></svg></figure>
@@ -338,7 +343,7 @@ add_action(&#x27;rest_api_init&#x27;, function () {
         </div>
       </div>
       <p class="fine"><strong>The price shown is the price you pay:</strong> no setup fee, no per-seat fee, no hidden fees. In India: Starter ₹999 a month and Pro ₹2,999 a month, paid by Razorpay. Everywhere else: US dollars, paid by PayPal. Going over your plan's entries doesn't cost extra: new live sessions pause until the 1st and your server gets a clear 402 answer.</p>
-      <p class="fine">Upgrades open soon. Online checkout isn't switched on yet, so write to <a href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20plan">aakhiil51458@gmail.com</a> and we'll set up Starter or Pro for you, usually within one working day.</p>
+      <p class="fine">Start free in the <a href="dashboard/">dashboard</a>; upgrade there when you need live webhooks, Phone Veil or more entries. Your plan starts the moment you're back from checkout, and nothing renews by itself. Online checkout opens soon; until then, questions to <a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20plan">hustlerlobo29@gmail.com</a>.</p>
     </div>
   </section>
 

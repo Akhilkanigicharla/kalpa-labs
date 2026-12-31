@@ -1,0 +1,107 @@
+{
+ "made_at_utc": "2026-12-31 07:00:00",
+ "setups": [
+  {
+   "setup": "Prior-day high/low",
+   "side": 1,
+   "trigger": 3572.69,
+   "cancel": 3514.39,
+   "kind": "break of yesterday's high",
+   "distance_atr": 0.44,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.897,
+   "p_side_24h": 0.36,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.3228,
+   "rank": 1
+  },
+  {
+   "setup": "Prior-day high/low",
+   "side": -1,
+   "trigger": 3514.39,
+   "cancel": 3572.69,
+   "kind": "break of yesterday's low",
+   "distance_atr": 3.25,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.331,
+   "p_side_24h": 0.64,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.3181,
+   "rank": 2
+  },
+  {
+   "setup": "Donchian H1 + Donchian M30 + H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3580.69,
+   "cancel": 3509.09,
+   "kind": "breakout above the channel",
+   "distance_atr": 0.94,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.784,
+   "p_side_24h": 0.36,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.2821,
+   "rank": 3
+  },
+  {
+   "setup": "Donchian H4 + Donchian H1 + Donchian M30 + H1 liquidity (untaken swing low)",
+   "side": -1,
+   "trigger": 3509.09,
+   "cancel": 3646.89,
+   "kind": "breakout below the channel",
+   "distance_atr": 3.58,
+   "direction_to_reach": -1,
+   "skip_by_forecast_gate": false,
+   "p_reach_24h": 0.292,
+   "p_side_24h": 0.64,
+   "confirmations": [
+    "4H EMA50 agrees",
+    "4H trend agrees"
+   ],
+   "allowed_by_v19": true,
+   "score": 0.2804,
+   "rank": 4
+  },
+  {
+   "setup": "H1 liquidity (untaken swing high)",
+   "side": 1,
+   "trigger": 3601.69,
+   "cancel": 3534.15,
+   "kind": "run through resting buy stops",
+   "distance_atr": 2.27,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.52,
+   "p_side_24h": 0.36,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.1871,
+   "rank": 5
+  },
+  {
+   "setup": "Donchian H4",
+   "side": 1,
+   "trigger": 3646.89,
+   "cancel": 3509.09,
+   "kind": "breakout above the channel",
+   "distance_atr": 5.13,
+   "direction_to_reach": 1,
+   "skip_by_forecast_gate": true,
+   "p_reach_24h": 0.186,
+   "p_side_24h": 0.36,
+   "confirmations": [],
+   "allowed_by_v19": true,
+   "score": 0.0671,
+   "rank": 6
+  }
+ ]
+}

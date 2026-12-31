@@ -42,7 +42,7 @@
 .kx-big{font-family:var(--kx-serif);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.5rem);line-height:1;font-variant-numeric:tabular-nums}
 .kx-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
 .kx-bar{height:8px;border-radius:999px;background:var(--cds-chart-grid);overflow:hidden;flex:1;min-width:60px}
-.kx-bar>span{display:block;height:100%;border-radius:999px;background:var(--c,var(--kx-a));width:0;transition:width .9s var(--cds-ease-out)}
+.kx-bar>span{display:block;height:100%;border-radius:999px;background:var(--c,var(--kx-a));transform:translateX(-100%);transition:transform .9s var(--cds-ease-out)}
 .kx-pill{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.18rem .6rem;font-size:var(--cds-font-size-caption);background:color-mix(in srgb,var(--pc,var(--color-fg-muted)) 12%,transparent);color:var(--pc,var(--color-fg-muted));white-space:nowrap;font-weight:550}
 .kx-pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
 .p-ok{--pc:var(--color-ok)}.p-warn{--pc:var(--color-warn)}.p-bad{--pc:var(--color-bad)}
@@ -100,7 +100,7 @@
 @media (max-width:640px){.kx-table .hide-n{display:none}}
 .kx-game{border-radius:24px;padding:clamp(16px,3vw,28px);background:var(--color-panel);border:1px solid var(--color-border-line);box-shadow:var(--sh);display:flex;flex-direction:column;gap:var(--cds-gap-md)}
 .kx-xp{height:14px;border-radius:999px;background:var(--cds-chart-grid);overflow:hidden}
-.kx-xp>span{display:block;height:100%;width:0;background:var(--color-ok);border-radius:999px;transition:width 1.2s var(--cds-ease-out)}
+.kx-xp>span{display:block;height:100%;transform:translateX(-100%);background:var(--color-ok);border-radius:999px;transition:transform 1.2s var(--cds-ease-out)}
 .kx-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));gap:var(--cds-gap-sm)}
 .kx-isle{border-radius:16px;border:1px solid var(--color-border-line);padding:var(--cds-pad-md);display:flex;flex-direction:column;gap:.35rem;background:var(--color-bg);min-width:0}
 .kx-sep{display:flex;align-items:center;gap:.5rem;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
@@ -115,7 +115,7 @@
 [data-dash-source-state=refreshing]{opacity:.5;transition:opacity var(--cds-dur-slow)}
 
 .kx-meter{height:14px;border-radius:999px;background:var(--cds-chart-grid);overflow:hidden}
-.kx-meter>span{display:block;height:100%;border-radius:999px;transition:width .9s var(--cds-ease-out)}
+.kx-meter>span{display:block;height:100%;transform:translateX(-100%);border-radius:999px;transition:transform .9s var(--cds-ease-out)}
 .kx-list{display:flex;flex-direction:column;gap:.5rem}
 .kx-li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem .8rem;border-radius:14px;background:var(--tint);min-width:0}
 .kx-li .nm{min-width:0;overflow-wrap:anywhere;font-weight:550}
@@ -555,7 +555,7 @@
    t.textContent='Your AI team has finished '+pct+'% of its roadmap. '+pl(v('ceo_open'),'task')+(v('ceo_open')==1?' is':' are')+' waiting on you, and '+v('workers_ok')+' of '+pl(v('workers_total'),'cloud worker')+' ran cleanly last time.';
    const sub=(id,t)=>{const e=document.getElementById(id); if(e) e.textContent=t;};
    sub('sub-ceo',(v('ceo_open')==1?'task':'tasks')+' waiting on you'); sub('w-agent',v('agent_total')==1?'agent task':'agent tasks'); sub('w-workers',v('workers_total')==1?'cloud worker':'cloud workers');
-   requestAnimationFrame(()=>{document.getElementById('bar-agent').style.width=pct+'%';});} else t.textContent='—';
+   requestAnimationFrame(()=>{document.getElementById('bar-agent').style.transform='translateX('+(Math.min(100,pct)-100)+'%)';});} else t.textContent='—';
   drawScene();
   const n=dash.data('needs_you'), ol=document.getElementById('needlist');
   if(n.status==='ok'&&!n.data.length) empty(ol,'Nothing is waiting for you right now. The agents are working.'); else if(n.status==='ok') ol.replaceChildren(...n.data.map(r=>{const li=document.createElement('li'); li.dataset.key=r.id; li.append(txt('span','id',r.id),txt('span','tx',r.title)); return li;})); else if(n.status==='error') fail(ol,'roadmap');
@@ -565,7 +565,7 @@
     const top=txt('div'); top.style.cssText='display:flex;justify-content:space-between;gap:.5rem';
     const nm=txt('b',null,NAME[r.world]||r.world); nm.style.fontWeight='550';
     const pc=txt('span','kx-sub',r.pct+'%'); pc.setAttribute('data-source','worlds'); pc.setAttribute('data-field','pct'); pc.setAttribute('data-where','world='+encodeURIComponent(r.world));
-    top.append(nm,pc); const bar=txt('div','kx-bar'); bar.style.setProperty('--c',KV[i%8]); const sp=txt('span'); bar.append(sp); requestAnimationFrame(()=>{sp.style.width=r.pct+'%';});
+    top.append(nm,pc); const bar=txt('div','kx-bar'); bar.style.setProperty('--c',KV[i%8]); const sp=txt('span'); bar.append(sp); requestAnimationFrame(()=>{sp.style.transform='translateX('+(Math.min(100,r.pct)-100)+'%)';});
     row.append(top,bar,txt('span','kx-sub',r.done+' of '+pl(r.total,'task'))); return row;})); else if(w.status==='error') fail(wl,'roadmap');
   drawDays();
  }
@@ -666,7 +666,7 @@
  function drawGame(){
   const s=dash.data('game_stats');
   document.querySelectorAll('#game [data-source=game_stats]').forEach(e=>{const m=e.getAttribute('data-where').split('=')[1]; const r=s.status==='ok'?s.data.find(x=>x.metric===m):null; e.textContent=r?r.value:'—';});
-  if(s.status==='ok'){const p=(s.data.find(x=>x.metric==='overall_pct')||{}).value; requestAnimationFrame(()=>{document.getElementById('xpbar').style.width=Math.max(2,Number(p)||0)+'%';});}
+  if(s.status==='ok'){const p=(s.data.find(x=>x.metric==='overall_pct')||{}).value; requestAnimationFrame(()=>{document.getElementById('xpbar').style.transform='translateX('+(Math.min(100,Math.max(2,Number(p)||0))-100)+'%)';});}
   const g=dash.data('game_worlds'), map=document.getElementById('gmap');
   if(g.status!=='ok'){ if(g.status==='error') fail(map,'game_worlds'); return; }
   map.replaceChildren(...g.data.map((r,i)=>{const d=txt('div','kx-isle'); const ring=document.createElementNS(NS,'svg'); ring.setAttribute('viewBox','0 0 64 64'); ring.setAttribute('width','60'); ring.setAttribute('height','60');
@@ -683,7 +683,7 @@
   const u=dash.data('or_usage'); const row=u.status==='ok'&&u.data.length?u.data[0]:null;
   document.querySelectorAll('#or-card [data-source=or_usage]').forEach(e=>{const f=e.getAttribute('data-field'); e.textContent=row&&row[f]!=null?row[f]:'—';});
   const pct=row&&row.free_requests_limit?Math.min(100,Math.round(row.free_requests_used/row.free_requests_limit*100)):0;
-  const m=document.getElementById('or-meter'); m.style.background=pct>=100?'var(--color-bad)':pct>=80?'var(--color-warn)':'var(--color-ok)'; requestAnimationFrame(()=>{m.style.width=pct+'%';});
+  const m=document.getElementById('or-meter'); m.style.background=pct>=100?'var(--color-bad)':pct>=80?'var(--color-warn)':'var(--color-ok)'; requestAnimationFrame(()=>{m.style.transform='translateX('+(Math.min(100,pct)-100)+'%)';});
   document.getElementById('or-when').textContent=row?('Checked '+fmtDT(row.checked_at)+' IST · resets 05:30 IST daily'+(pct>=100?' · used up for today, agents are on NVIDIA/Groq':'')):(u.status==='error'?'Could not load':'—');
   const wf=dash.data('n8n_workflows'), wl=document.getElementById('wflist');
   if(wf.status==='ok') wl.replaceChildren(...wf.data.map(w=>{const li=txt('div','kx-li'); li.dataset.key=w.id; const left=txt('div'); left.style.minWidth='0'; left.append(txt('div','nm',w.name),txt('div','sm',w.description||'')); const p=txt('span','kx-pill '+(w.active?'p-ok':'')); p.append(document.createElement('i'),document.createTextNode(w.active?'On':'Off')); li.append(left,p); return li;})); else if(wf.status==='error') fail(wl);

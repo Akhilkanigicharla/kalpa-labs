@@ -14,6 +14,7 @@
  *   BOTBHAI_DEMO=1      private demo/preview deploys only: with no Turnstile secret, website bookings are allowed
  *                       and logged "turnstile: off (no secret)". Never set it on a client's live site.
  *   VOICE_SERVER_URL, VOICE_SERVER_KEY   optional: voice-note replies
+ *   WA_PROVIDER         optional: meta (default) | d360 | twilio. The other routes' variables are listed in core/waprovider.js.
  *
  * Per message: dedupe (Meta retries) → understand (text, button, list, voice note) → engine (with calendar
  * + memory) → atomic booking in the database (capacity lock) → human touch → reply with human pacing →
@@ -28,6 +29,7 @@ const Flow = require("../flowform.js"); // A285 WhatsApp Flows booking form
 const Cost = require("../costmeter.js"); // A287 WhatsApp message cost meter
 const { parseDayClose } = require("../automations.js");
 const { humanize, detectLanguage, typingDelayMs, mirrorLanguage } = require("../humanize.js");
+const WA = require("../waprovider.js"); // provider layer: Meta direct (default), 360dialog or Twilio behind one interface
 const Turn = require("./salonturn.js"); // spelling, safety net, reminder taps, miss counter, opt-in record (salon booking hardening)
 const sleep = (ms) => new Promise((r) => setTimeout(r, process.env.NO_DELAY ? 0 : ms));
 const IGNORE = new Set(["reaction", "system", "unsupported", "ephemeral", "request_welcome", "order"]);
@@ -35,7 +37,8 @@ const IGNORE = new Set(["reaction", "system", "unsupported", "ephemeral", "reque
 function validSignature(event) {
   const secret = process.env.WA_APP_SECRET;
   if (!secret) return L.unsignedAllowed(); // only for the first local test; ignored on any deployed function
-  const sig = event.headers["x-hub-signature-256"] || "";
+  const h = event.headers || {};
+  const sig = h["x-hub-signature-256"] || h["X-Hub-Signature-256"] || "";
   const raw = event.isBase64Encoded ? Buffer.from(event.body, "base64") : Buffer.from(event.body || "");
   const expected = "sha256=" + crypto.createHmac("sha256", secret).update(raw).digest("hex");
   return sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
@@ -121,9 +124,11 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   // Before the engine and any model: reminder taps, "insaan se baat" / upset / STOP, then spelling (salonturn.js)
   const turn = form ? { text } : Turn.prepare(bot, state0, msg, text, { contact, detected });
   const lang0 = Turn.langFor(text, detected, state0);
+  // One person can't use up the free AI for every salon: after 60 messages in an hour the rules answer alone, in English.
+  const aiLeft = await L.rateHit(`ai:${client.id}:${contact}`, 3600, 60);
   let out = form ? Flow.replay(bot, BotBhai.newState, form.texts, { contact, profileName, source: "whatsapp", busy }, { lang: state0.lang, lead: state0.lead })
     : turn.final ? turn.final : turn.guard ? Turn.handOver(bot, state0, turn.guard, meta, cfg, lang0, Turn.WHY[turn.guard]) : bot.handle(state0, turn.text, meta);
-  if (!form && !turn.final && !turn.guard) out = Turn.afterEngine(bot, await AI.aiRescue(bot, out, meta, client, { ask: exports.ask }), meta, cfg, lang0); // A87
+  if (!form && !turn.final && !turn.guard) out = Turn.afterEngine(bot, aiLeft ? await AI.aiRescue(bot, out, meta, client, { ask: exports.ask }) : out, meta, cfg, lang0); // A87
   const final = !!(turn.final || turn.guard || out.final); // already in the customer's language: no rewording or translation
 
   // Calendar first: if someone grabbed the slot a millisecond ago, offer the rest instead of a false confirmation
@@ -137,7 +142,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   const lang = detected !== "en" ? detected : (state0.lang || "en");
   out.state.lang = lang;
   const h = final ? { replies: out.replies, handoff: false } : humanize(out.replies, { setup: client.niche, business: cfg.business || client.name, persona: cfg.persona, firstContact: !sess, userText: text, contact, turn: out.state.turns, nowMs: Date.now() });
-  const replies = final ? h.replies : await mirrorLanguage(h.replies, lang, { apiKey: process.env.GROQ_API_KEY, router: { url: process.env.LLM_ROUTER_URL, key: process.env.LLM_ROUTER_KEY } }); // A120 fallback
+  const replies = final ? h.replies : await mirrorLanguage(h.replies, aiLeft ? lang : "en", { apiKey: process.env.GROQ_API_KEY, router: { url: process.env.LLM_ROUTER_URL, key: process.env.LLM_ROUTER_KEY } }); // A120 fallback
   replies.push(...(await Turn.record(client, contact, out, Turn.langFor(text, detected, out.state)))); // opt-in notice + consent, outcomes, freed slots
   if (h.handoff && !out.state.minor) { // complaint: a person takes over this chat for 2 hours
     out.state.humanUntil = new Date(Date.now() + ((cfg.handoff_hours || 2) * 3.6e6)).toISOString();
@@ -147,7 +152,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   ctx.sent = true;
   if (replies.length) await typing(phoneNumberId, msg.id);
   let budget = 4000; // stay well inside Meta's webhook timeout
-  for (const r of replies) { const d = Math.min(typingDelayMs(r.text), budget); budget -= d; await sleep(d); await L.sendReply(phoneNumberId, contact, Object.assign({ lang: Turn.langFor(text, detected, out.state) }, r)).catch((e) => console.error("send", e.message)); }
+  for (const r of replies) { const d = Math.min(typingDelayMs(r.text), budget); budget -= d; await sleep(d); await L.sendReply(phoneNumberId, contact, Object.assign({ lang: Turn.langFor(text, detected, out.state) }, r)).catch(async (e) => { console.error("send", e.message); await L.logError(client.id, "whatsapp send", e); await L.opsAlert("whatsapp send", e); }); }
   // A285: when a chat booking starts, also offer the one-screen form (chat question stays as the fallback)
   if (!form && cfg.flow_id && process.env.WA_APP_SECRET && state0.step === -1 && out.state.step === 0 && Flow.supports(bot.config))
     await L.graph(`${phoneNumberId}/messages`, { method: "POST", body: Flow.message(contact, { flowId: cfg.flow_id, token: Flow.makeToken(String(client.id), contact, process.env.WA_APP_SECRET, Date.now()), text: cfg.flow_text, cta: cfg.flow_cta }) }).catch((e) => console.error("flow send", e.message));
@@ -175,8 +180,13 @@ exports.handler = async (event) => {
     return L.metaHandshake(event.queryStringParameters || {});
   }
   if (event.httpMethod !== "POST") return L.json(405, { error: "method" });
-  if (!validSignature(event)) return L.json(401, { error: "bad signature" });
-  const body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body || "{}");
+  if (!WA.verify(event, validSignature)) return L.json(401, { error: "bad signature" }); // each provider's own check; all fail closed
+  let body;
+  try {
+    body = WA.inbound(event); // always the Meta shape, whichever provider delivered it
+  } catch (e) {
+    return L.json(400, { error: "bad json" });
+  }
   let retry = false;
   for (const entry of body.entry || []) for (const change of entry.changes || []) {
     const v = change.value || {}; const pnid = v.metadata && v.metadata.phone_number_id;
@@ -204,7 +214,7 @@ exports.handler = async (event) => {
     }
   }
   if (retry) return L.json(500, { error: "retry" }); // a message failed before any reply: Meta retries it (handled ones are skipped)
-  return L.json(200, { ok: true }); // 200 fast, or Meta retries
+  return WA.ack(L.json(200, { ok: true })); // 200 fast, or Meta retries (Twilio gets an empty TwiML reply)
 };
 exports._textOf = textOf;
 exports.ask = null; // tests inject a fake model here

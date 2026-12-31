@@ -22,7 +22,7 @@
   }
  },
  "per_day": 3,
- "per_store_max": 0,
+ "per_store_max": 2,
  "max_price": 15000,
  "amazon_pages": [
   {
@@ -32,7 +32,7 @@
    "title_te": "అమెజాన్ నేటి డీల్స్ పేజీ"
   }
  ],
- "amazon_repost_after_days": 365,
+ "amazon_repost_after_days": 3,
  "amazon_priority": 1,
- "_hold": "24 Dec 2026: all automatic deals held after Akhil's complaint about the channel. Store-wide offers and Amazon's general deals page name no product and no price. Restore per_store_max 2 and amazon_repost_after_days 3 only once the product-deal rule (one real product, price checked within the hour, proof it is a good price, end date, working link, ad label, no repeat within 7 days) is merged."
+ "_hold": "Lifted 25 Dec 2026 after the product-deal rule (PR 286) was merged: every post must pass quality_gate.py (one real product, price checked within the hour, proof of a good price, end date, working link, ad label, no repeat within 7 days)."
 }

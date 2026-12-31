@@ -297,13 +297,7 @@
      "level": "info",
      "timeout": 60
     },
-    {
-     "type": "workflow",
-     "label": "database backup",
-     "file": "db-backup.yml",
-     "max_hours": 30,
-     "level": "warn"
-    }
+    { "type": "output", "label": "database backup (BotBhai and JobCard)", "artifacts": ["db-botbhai", "db-jobcard"], "max_hours": 30, "level": "warn" }
    ]
   }
  ]

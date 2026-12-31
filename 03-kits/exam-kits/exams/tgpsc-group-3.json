@@ -1,343 +1,379 @@
 {
- "name": "TGPSC Group 3",
- "name_te": "టీజీపీఎస్సీ గ్రూప్ 3",
- "family": "State PSC · Telangana",
- "body": "Telangana Public Service Commission",
- "official_url": "https://www.tgpsc.gov.in",
- "official_bot_blocked": "2026-12-09",
- "languages": [
-  "en",
-  "te"
- ],
- "pattern": "3 objective papers × 150 questions × 150 marks, 150 minutes each (450 marks): GS & General Abilities; History, Polity & Society; Economy & Development.",
- "papers": [
-  {
-   "name": "Paper I: General Studies & General Abilities",
-   "sections": [
+  "name": "TGPSC Group 3",
+  "name_te": "టీజీపీఎస్సీ గ్రూప్ 3",
+  "family": "State PSC · Telangana",
+  "body": "Telangana Public Service Commission",
+  "official_url": "https://www.tgpsc.gov.in",
+  "official_bot_blocked": "2026-12-09",
+  "languages": [
+    "en",
+    "te"
+  ],
+  "pattern": "3 objective papers × 150 questions × 150 marks, 150 minutes each (450 marks): GS & General Abilities; History, Polity & Society; Economy & Development.",
+  "papers": [
     {
-     "name": "General Studies and General Abilities",
-     "topics": [
-      "1. Current Affairs – Regional, National & International.",
-      "2. International Relations and Events.",
-      "3. General Science; India’s Achievements in Science and Technology.",
-      "4. Environmental Issues; Disaster Management- Prevention and Mitigation Strategies.",
-      "5. World Geography, Indian Geography and Geography of Telangana State.",
-      "6. History and Cultural Heritage of India.",
-      "7. Society, Culture, Heritage, Arts and Literature of Telangana.",
-      "8. Policies of Telangana State.",
-      "9. Social Exclusion, Rights Issues and Inclusive Policies.",
-      "10. Logical Reasoning; Analytical Ability and Data Interpretation.",
-      "11. Basic English. (8th Class Standard)"
-     ],
-     "marks": 150
+      "name": "Paper I: General Studies & General Abilities",
+      "sections": [
+        {
+          "name": "General Studies and General Abilities",
+          "topics": [
+            "1. Current Affairs – Regional, National & International.",
+            "2. International Relations and Events.",
+            "3. General Science; India’s Achievements in Science and Technology.",
+            "4. Environmental Issues; Disaster Management- Prevention and Mitigation Strategies.",
+            "5. World Geography, Indian Geography and Geography of Telangana State.",
+            "6. History and Cultural Heritage of India.",
+            "7. Society, Culture, Heritage, Arts and Literature of Telangana.",
+            "8. Policies of Telangana State.",
+            "9. Social Exclusion, Rights Issues and Inclusive Policies.",
+            "10. Logical Reasoning; Analytical Ability and Data Interpretation.",
+            "11. Basic English. (8th Class Standard)"
+          ],
+          "marks": 150
+        }
+      ],
+      "marks": 150
+    },
+    {
+      "name": "Paper II: History, Polity & Society",
+      "sections": [
+        {
+          "name": "I. Socio-Cultural History of Telangana and Formation of Telangana State",
+          "topics": [
+            "1. Satavahanas, Ikshvakus, Vishnukundins, Mudigonda and Vemulawada Chalukyas and their contribution to culture; Social and Religious conditions; Buddhism and Jainism in Ancient Telangana; Growth of Language and Literature, Art and Architecture.",
+            "2. The establishment of Kakatiya kingdom and their contribution to socio-cultural development. Growth of Language and Literature under the Kakatiyas; Popular protest against Kakatiyas: Sammakka - Sarakka Revolt; Art, Architecture and Fine Arts. Rachakonda and Deverakonda Velamas, Social and Religious Conditions; Growth of Language and Literature, Socio- Cultural contribution of Qutubshahis - Growth of Language, Literature, Art, Architecture, Festivals, Dance, and Music. Emergence of Composite Culture.",
+            "3. Asaf Jahi Dynasty; Nizam-British Relations: Salarjung Reforms and their impact; Socio - Cultural- Religious Conditions under the Nizams: Educational Reforms, Establishment of Osmania University; Growth of Employment and the Rise of Middle Classes.",
+            "4. Socio-cultural and Political Awakening in Telangana: Role of Arya Samaj-Andhra Mahasabha; Andhra Saraswatha Parishat, Literary and Library movements, Adi- Hindu movement, Andhra Mahila Sabha and the growth of Women’s movement; Tribal Revolts, Ramji Gond and Kumaram Bheem, -The Telangana Peasant Armed Struggle ; Causes and Consequences.",
+            "5. Integration of Hyderabad State into Indian Union and formation of Andhra Pradesh. Gentlemen Agreement; Mulki Movement 1952-56; Violation of Safeguards – Regional imbalances - Assertion of Telangana identity; Agitation for Separate Telangana State 1969-70 - Growth of popular protest against discrimination and movements towards the formation of Telangana State 1971-2014."
+          ],
+          "marks": 50
+        },
+        {
+          "name": "II. Overview of the Indian Constitution and Politics",
+          "topics": [
+            "1. Evolution of the Indian Constitution – Nature and salient features – Preamble.",
+            "2. Fundamental Rights – Directive Principles of the State Policy – Fundamental Duties.",
+            "3. Distinctive Features of the Indian Federalism – Distribution of Legislative, Financial and Administrative Powers between the Union and States.",
+            "4. Union and State Government – President – Prime Minister and Council of Ministers; Governor, Chief Minister and Council of Ministers – Powers and Functions.",
+            "5. Indian Constitution; Amendment Procedures and Amendment Acts.",
+            "6. Rural and Urban Governance with special reference to the 73rd and 74th Amendment Acts.",
+            "7. Electoral Mechanism: Electoral Laws, Election Commission, Political Parties, Anti defection Law and Electoral Reforms.",
+            "8. Judicial System in India – Judicial Review; Judicial Activism; Supreme Court and High Courts.",
+            "9. a) Special Constitutional Provisions for Scheduled Castes, Scheduled Tribes, Backward Classes, Women, Minorities and Economically Weaker Sections (EWS). b) National Commissions for the Enforcement – National Commission for Scheduled Castes, Scheduled Tribes, Backward Classes, Women, Minorities and Human Rights.",
+            "10. National Integration issues and challenges: Insurgency; Internal Security; Inter-State Disputes."
+          ],
+          "marks": 50
+        },
+        {
+          "name": "III. Social Structure, Issues and Public Policies",
+          "topics": [
+            "1. Indian Social Structure: Salient Features of Indian society: Family, Marriage, Kinship, Caste, Tribe, Ethnicity, Religion and Women.",
+            "2. Social Issues: Inequality and Exclusion: Casteism, Communalism, Regionalism, Violence against Women, Child Labour, Human trafficking, Disability, Aged and Third / Trans-Gender Issues.",
+            "3. Social Movements: Peasant Movement, Tribal movement, Backward Classes Movement, Dalit Movement, Environmental Movement, Women’s Movement, Regional Autonomy Movement, Human Rights / Civil Rights Movement.",
+            "4. Social Policies and Welfare Programmes: Affirmative Policies for SCs, STs, OBC, Women, Minorities, Labour, Disabled and Children; Welfare Programmes: Employment, Poverty Alleviation Programmes; Rural and Urban, Women and Child Welfare, Tribal Welfare.",
+            "5. Society in Telangana: Socio- Cultural Features and Issues in Telangana; Vetti, Jogini, Devadasi System, Child Labour, Girl Child, Flourosis, Migration, Farmer’s; Artisanal and Service Communities in Distress."
+          ],
+          "marks": 50
+        }
+      ]
+    },
+    {
+      "name": "Paper III: Economy & Development",
+      "sections": [
+        {
+          "name": "I. Indian Economy: Issues and Challenges",
+          "topics": [
+            "1. Demography: Demographic Features of Indian Population – Size and Growth Rate of Population – Demographic Dividend – Sectoral Distribution of Population – Population Policies of India",
+            "2. National Income: Concepts & Components of National Income – Measurement Methods – National Income Estimates in India and its Trends – Sectoral Contribution – Per Capita Income",
+            "3. Primary and Secondary Sectors: Agriculture and Allied Sectors – Contribution to National Income – Cropping Pattern – Agricultural Production and Productivity – Green Revelation – Irrigation – Agricultural Finance and Marketing – Agricultural Pricing – Agricultural Subsidies and Food Security – Agricultural Labour – Growth and Performance of Allied Sectors",
+            "4. Industry and Services Sectors: Growth and Structure of Industry in India – Contribution to National Income –Industrial Policies – Large Scale Industries – MSMEs – Industrial Finance – Contribution of Services Sector to National Income – Importance of Services Sector – Sub Sectors of Services – Economic Infrastructure – India’s Foreign Trade",
+            "5. Planning, NITI Aayog and Public Finance: Objectives of India’s Five Year Plans – Targets, Achievements and Failures of Five Year Plans – NITI Aayog – Budget in India – Concepts of Budget Deficits – FRBM – Recent Union Budgets – Public Revenue, Public Expenditure and Public Debt – Finance Commissions"
+          ],
+          "marks": 50
+        },
+        {
+          "name": "II. Economy and Development of Telangana",
+          "topics": [
+            "1. Structure and Growth of Telangana Economy: Telangana Economy in Undivided Andhra Pradesh (1956-2014) – State Finances ( Dhar Commission, Wanchu Committee, Lalit Committee, Bhargava Committee) – Land Reforms - Growth and Development of Telangana Economy Since 2014 – Sectoral Contribution to State Income – Per Capita Income",
+            "2. Demography and HRD: Size and Growth Rate of Population – Demographic Features of Telangana Economy – Age Structure of Population – Demographic Dividend.",
+            "3. Agriculture and Allied Sectors: Importance of Agriculture – Trends in Growth Rate of Agriculture – Contribution of Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Land Holdings Pattern – Cropping Pattern – Irrigation – Growth and Development of Allied Sectors – Agricultural Policies and Programmes",
+            "4. Industry and Service Sectors: Structure and Growth of Industry – Contribution of Industry to GSDP/GSVA – MSME – Industrial Policies – Components, Structure and Growth of Services Sector – Its Contribution to GSDP/GSVA – Social and Economic Infrastructure",
+            "5. State Finances, Budget and Welfare Policies: State Revenue, Expenditure and Debt – State Budgets – Welfare Policies of the State"
+          ],
+          "marks": 50
+        },
+        {
+          "name": "III. Issues of Development and Change",
+          "topics": [
+            "1. Growth and Development: Concepts of Growth and Development – Characteristics of Development and Underdevelopment – Measurement of Economic Growth and Development – Human Development – Human Development Indices – Human Development Reports",
+            "2. Social Development: Social Infrastructure – Health and Education – Social Sector – Social Inequalities – Caste – Gender – Religion – Social Transformation – Social Security",
+            "3. Poverty and Unemployment: Concepts of Poverty – Measurement of Poverty – Income Inequalities - Concepts of Unemployment – Poverty, Unemployment and Welfare Programmes",
+            "4. Regional Inequalities: Urbanization – Migration – Land Acquisition – Resettlement and Rehabilitation",
+            "5. Environment and Sustainable Development: Concepts of Environment – Environmental Protection and Sustainable Development – Types of Pollution – Pollution Control – Effects of Environment – Environmental Policies of India"
+          ],
+          "marks": 50
+        }
+      ]
     }
-   ],
-   "marks": 150
+  ],
+  "sources": [
+    "https://www.tgpsc.gov.in",
+    "https://websitenew.tgpsc.gov.in/directRecruitment",
+    "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v"
+  ],
+  "id": "tgpsc-group-3",
+  "checked": "2026-12-05",
+  "guide": {
+    "checked": "2026-12-05",
+    "sections": [
+      {
+        "h": "The exam",
+        "h_te": "పరీక్ష",
+        "items": [
+          {
+            "en": "3 papers. Each has 150 multiple-choice questions, 150 marks and 2½ hours. Total: 450 marks.",
+            "te": "3 పేపర్లు. ఒక్కోటి 150 బహుళైచ్ఛిక ప్రశ్నలు, 150 మార్కులు, 2½ గంటలు. మొత్తం 450 మార్కులు."
+          },
+          {
+            "en": "No interview. Selection is on written marks, then certificate verification.",
+            "te": "ఇంటర్వ్యూ లేదు. రాత పరీక్ష మార్కులతోనే ఎంపిక, తర్వాత ధ్రువపత్రాల పరిశీలన."
+          },
+          {
+            "en": "Papers II and III each have 3 parts of 50 marks. Every part counts the same, so do not skip any.",
+            "te": "పేపర్ II, IIIలలో ఒక్కోదానిలో 50 మార్కుల చొప్పున 3 భాగాలు ఉంటాయి. ప్రతి భాగం సమానమే, ఏదీ వదలొద్దు."
+          },
+          {
+            "en": "The official 2022 scheme lists no minus marks, so answer every question. Check this again in the new notification.",
+            "te": "2022 అధికారిక స్కీమ్‌లో మైనస్ మార్కులు లేవు, అందుకే ప్రతి ప్రశ్నకు జవాబు గుర్తించండి. కొత్త నోటిఫికేషన్‌లో ఇది మళ్లీ చూసుకోండి."
+          },
+          {
+            "en": "The exam is held in English, Telugu and Urdu.",
+            "te": "పరీక్ష ఇంగ్లీష్, తెలుగు, ఉర్దూ భాషల్లో జరుగుతుంది."
+          }
+        ]
+      },
+      {
+        "h": "Last exam, real numbers (Nov 2024)",
+        "h_te": "గత పరీక్ష, నిజమైన లెక్కలు (నవంబర్ 2024)",
+        "items": [
+          {
+            "en": "5,36,400 applied. 2,69,483 wrote the exam, about half. 1,370 were selected: about 1 in every 200 who wrote.",
+            "te": "5,36,400 మంది దరఖాస్తు చేశారు. 2,69,483 మంది పరీక్ష రాశారు, అంటే సుమారు సగం మంది. 1,370 మంది ఎంపికయ్యారు: రాసిన ప్రతి 200 మందిలో సుమారు ఒక్కరు."
+          },
+          {
+            "en": "The topper scored 339 out of 450.",
+            "te": "టాపర్‌కు 450కి 339 మార్కులు వచ్చాయి."
+          },
+          {
+            "en": "The ranking list came on 14 March 2025 and the selection list in December 2025: about 13 months from exam to selection. Keep studying while you wait.",
+            "te": "ర్యాంకుల జాబితా 2025 మార్చి 14న, ఎంపిక జాబితా 2025 డిసెంబర్‌లో వచ్చాయి: పరీక్ష నుంచి ఎంపిక వరకు సుమారు 13 నెలలు. ఎదురుచూస్తున్నప్పుడూ చదువు కొనసాగించండి."
+          }
+        ]
+      },
+      {
+        "h": "Your target",
+        "h_te": "మీ లక్ష్యం",
+        "items": [
+          {
+            "en": "Aim for 300 out of 450 in mock tests: 100 out of 150 in each paper.",
+            "te": "మాక్ టెస్టుల్లో 450కి 300 లక్ష్యంగా పెట్టుకోండి: ప్రతి పేపర్‌లో 150కి 100."
+          },
+          {
+            "en": "This is our working target, not a TGPSC number. In Sakshi Education's list from the last exam, rank 92 scored about 301, and 1,370 were selected. So 300 is a high, safe aim.",
+            "te": "ఇది మా అంచనా లక్ష్యం, TGPSC చెప్పిన సంఖ్య కాదు. గత పరీక్షపై సాక్షి ఎడ్యుకేషన్ ఇచ్చిన జాబితాలో 92వ ర్యాంకుకు సుమారు 301 మార్కులు వచ్చాయి; ఎంపికైనవారు 1,370 మంది. కాబట్టి 300 ఎత్తైన, భద్రమైన లక్ష్యం."
+          }
+        ]
+      },
+      {
+        "h": "Latest news",
+        "h_te": "తాజా సమాచారం",
+        "items": [
+          {
+            "en": "No new Group 3 notification yet. The last one was No. 29/2022. Trust only tgpsc.gov.in.",
+            "te": "కొత్త గ్రూప్ 3 నోటిఫికేషన్ ఇంకా రాలేదు. చివరిది నం. 29/2022. tgpsc.gov.in ను మాత్రమే నమ్మండి."
+          },
+          {
+            "en": "The next exam may be on a computer. TGPSC is moving its exams to computer-based tests. Practise half your mocks on a screen and half on paper.",
+            "te": "తర్వాతి పరీక్ష కంప్యూటర్‌పై జరగవచ్చు. TGPSC తన పరీక్షలను కంప్యూటర్ ఆధారిత పరీక్షలకు మారుస్తోంది. సగం మాక్‌లు స్క్రీన్‌పై, సగం పేపర్‌పై సాధన చేయండి."
+          },
+          {
+            "en": "Update your OTR (One Time Registration) on tgpsc.gov.in now, so you are ready when the notification comes.",
+            "te": "tgpsc.gov.in లో మీ ఓటీఆర్ (వన్ టైమ్ రిజిస్ట్రేషన్) ఇప్పుడే సరిచేసుకోండి, నోటిఫికేషన్ వచ్చేసరికి సిద్ధంగా ఉంటారు."
+          },
+          {
+            "en": "The syllabus can change in the new notification. This app follows the official 2022 syllabus until then.",
+            "te": "కొత్త నోటిఫికేషన్‌లో సిలబస్ మారవచ్చు. అప్పటివరకు ఈ యాప్ 2022 అధికారిక సిలబస్‌ను అనుసరిస్తుంది."
+          }
+        ]
+      },
+      {
+        "h": "In the exam hall",
+        "h_te": "పరీక్ష హాల్‌లో",
+        "items": [
+          {
+            "en": "Time plan for 150 minutes: 90 minutes for what you know, 40 minutes for the hard ones, 20 minutes to mark the rest and check.",
+            "te": "150 నిమిషాల ప్రణాళిక: తెలిసినవాటికి 90 నిమిషాలు, కష్టమైనవాటికి 40 నిమిషాలు, మిగిలినవి గుర్తించి సరిచూసుకోవడానికి 20 నిమిషాలు."
+          },
+          {
+            "en": "On paper: fill the booklet code and hall ticket number first. Never use whitener. Never overwrite a bubble.",
+            "te": "పేపర్‌పై అయితే: ముందు బుక్‌లెట్ కోడ్, హాల్ టికెట్ నంబర్ నింపండి. వైట్‌నర్ వాడొద్దు. బబుల్‌ను దిద్దొద్దు."
+          },
+          {
+            "en": "At the last exam, candidates who came late were not let in. Reach early and follow the time on your own hall ticket.",
+            "te": "గత పరీక్షలో ఆలస్యంగా వచ్చినవారిని లోపలికి అనుమతించలేదు. ముందుగానే చేరుకోండి; మీ హాల్ టికెట్‌లోని సమయాన్ని పాటించండి."
+          }
+        ]
+      },
+      {
+        "h": "Where these facts come from",
+        "h_te": "ఈ వివరాల మూలాలు",
+        "items": [
+          {
+            "en": "Exam pattern and syllabus: TGPSC Notification No. 29/2022, Annexure III. Exam and result numbers: Siasat, Deccan Chronicle, Telangana Today, Free Press Journal, Sakshi Education. Computer-based tests: Siasat, Telangana Today.",
+            "te": "పరీక్ష విధానం, సిలబస్: TGPSC నోటిఫికేషన్ నం. 29/2022, అనుబంధం III. పరీక్ష, ఫలితాల లెక్కలు: Siasat, Deccan Chronicle, Telangana Today, Free Press Journal, Sakshi Education. కంప్యూటర్ ఆధారిత పరీక్షలు: Siasat, Telangana Today."
+          }
+        ]
+      }
+    ]
   },
-  {
-   "name": "Paper II: History, Polity & Society",
-   "sections": [
-    {
-     "name": "I. Socio-Cultural History of Telangana and Formation of Telangana State",
-     "topics": [
-      "1. Satavahanas, Ikshvakus, Vishnukundins, Mudigonda and Vemulawada Chalukyas and their contribution to culture; Social and Religious conditions; Buddhism and Jainism in Ancient Telangana; Growth of Language and Literature, Art and Architecture.",
-      "2. The establishment of Kakatiya kingdom and their contribution to socio-cultural development. Growth of Language and Literature under the Kakatiyas; Popular protest against Kakatiyas: Sammakka - Sarakka Revolt; Art, Architecture and Fine Arts. Rachakonda and Deverakonda Velamas, Social and Religious Conditions; Growth of Language and Literature, Socio- Cultural contribution of Qutubshahis - Growth of Language, Literature, Art, Architecture, Festivals, Dance, and Music. Emergence of Composite Culture.",
-      "3. Asaf Jahi Dynasty; Nizam-British Relations: Salarjung Reforms and their impact; Socio - Cultural- Religious Conditions under the Nizams: Educational Reforms, Establishment of Osmania University; Growth of Employment and the Rise of Middle Classes.",
-      "4. Socio-cultural and Political Awakening in Telangana: Role of Arya Samaj-Andhra Mahasabha; Andhra Saraswatha Parishat, Literary and Library movements, Adi- Hindu movement, Andhra Mahila Sabha and the growth of Women’s movement; Tribal Revolts, Ramji Gond and Kumaram Bheem, -The Telangana Peasant Armed Struggle ; Causes and Consequences.",
-      "5. Integration of Hyderabad State into Indian Union and formation of Andhra Pradesh. Gentlemen Agreement; Mulki Movement 1952-56; Violation of Safeguards – Regional imbalances - Assertion of Telangana identity; Agitation for Separate Telangana State 1969-70 - Growth of popular protest against discrimination and movements towards the formation of Telangana State 1971-2014."
-     ],
-     "marks": 50
-    },
-    {
-     "name": "II. Overview of the Indian Constitution and Politics",
-     "topics": [
-      "1. Evolution of the Indian Constitution – Nature and salient features – Preamble.",
-      "2. Fundamental Rights – Directive Principles of the State Policy – Fundamental Duties.",
-      "3. Distinctive Features of the Indian Federalism – Distribution of Legislative, Financial and Administrative Powers between the Union and States.",
-      "4. Union and State Government – President – Prime Minister and Council of Ministers; Governor, Chief Minister and Council of Ministers – Powers and Functions.",
-      "5. Indian Constitution; Amendment Procedures and Amendment Acts.",
-      "6. Rural and Urban Governance with special reference to the 73rd and 74th Amendment Acts.",
-      "7. Electoral Mechanism: Electoral Laws, Election Commission, Political Parties, Anti defection Law and Electoral Reforms.",
-      "8. Judicial System in India – Judicial Review; Judicial Activism; Supreme Court and High Courts.",
-      "9. a) Special Constitutional Provisions for Scheduled Castes, Scheduled Tribes, Backward Classes, Women, Minorities and Economically Weaker Sections (EWS). b) National Commissions for the Enforcement – National Commission for Scheduled Castes, Scheduled Tribes, Backward Classes, Women, Minorities and Human Rights.",
-      "10. National Integration issues and challenges: Insurgency; Internal Security; Inter-State Disputes."
-     ],
-     "marks": 50
-    },
-    {
-     "name": "III. Social Structure, Issues and Public Policies",
-     "topics": [
-      "1. Indian Social Structure: Salient Features of Indian society: Family, Marriage, Kinship, Caste, Tribe, Ethnicity, Religion and Women.",
-      "2. Social Issues: Inequality and Exclusion: Casteism, Communalism, Regionalism, Violence against Women, Child Labour, Human trafficking, Disability, Aged and Third / Trans-Gender Issues.",
-      "3. Social Movements: Peasant Movement, Tribal movement, Backward Classes Movement, Dalit Movement, Environmental Movement, Women’s Movement, Regional Autonomy Movement, Human Rights / Civil Rights Movement.",
-      "4. Social Policies and Welfare Programmes: Affirmative Policies for SCs, STs, OBC, Women, Minorities, Labour, Disabled and Children; Welfare Programmes: Employment, Poverty Alleviation Programmes; Rural and Urban, Women and Child Welfare, Tribal Welfare.",
-      "5. Society in Telangana: Socio- Cultural Features and Issues in Telangana; Vetti, Jogini, Devadasi System, Child Labour, Girl Child, Flourosis, Migration, Farmer’s; Artisanal and Service Communities in Distress."
-     ],
-     "marks": 50
-    }
-   ]
+  "target_pct": 67,
+  "target_note": "Target: 300 of 450 (67%, 100 per paper). Our own working target: the topper scored 339, rank 92 scored about 301 (Sakshi Education's list) and 1,370 were selected.",
+  "resources": {
+    "checked": "2026-12-05",
+    "official": [
+      {
+        "title": "Official Group-III notification with scheme & syllabus (TGPSC PDF)",
+        "url": "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v",
+        "bot_blocked": "2026-12-05"
+      },
+      {
+        "title": "TGPSC official website (notifications, keys, results)",
+        "url": "https://websitenew.tgpsc.gov.in/",
+        "bot_blocked": "2026-12-05"
+      }
+    ],
+    "mocks": [
+      {
+        "title": "2024 Group 3 master question papers I–III with the final key (Sakshi Education, free)",
+        "url": "https://education.sakshi.com/en/tspsc/education-news/download-tspsc-2024-group-3-master-question-papers-and-final-keys-pdfs-173477",
+        "kind": "Real past paper",
+        "note": "Free. Solve in 2½ h, then mark with the final key.",
+        "title_te": "2024 గ్రూప్ 3 మాస్టర్ ప్రశ్నపత్రాలు I–III, తుది కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం)",
+        "bot_blocked": "2026-12-05"
+      },
+      {
+        "title": "2024 Group 3 question papers with an early answer key (Sakshi Education, free; it may not be TGPSC's official key). Check TGPSC's final key before you count marks",
+        "url": "https://education.sakshi.com/en/tspsc/education-news/download-tgpsc-group-3-question-papers-key-pdfs-167115",
+        "kind": "Real past paper",
+        "note": "Free.",
+        "title_te": "2024 గ్రూప్ 3 ప్రశ్నపత్రాలు, ముందస్తు జవాబుల కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం; ఇది TGPSC అధికారిక కీ కాకపోవచ్చు). మార్కులు లెక్కించే ముందు TGPSC తుది కీ చూడండి",
+        "bot_blocked": "2026-12-05"
+      }
+    ],
+    "channels": [
+      {
+        "subject": "All 3 papers (Telugu)",
+        "title": "Adda247 Telugu",
+        "url": "https://www.youtube.com/@adda247telugu",
+        "lang": "te",
+        "subject_te": "3 పేపర్లూ (తెలుగు)"
+      },
+      {
+        "subject": "General competitive exams and job updates (Telugu)",
+        "title": "SKY Academy Telugu",
+        "url": "https://www.youtube.com/@Skyacademytelugu",
+        "lang": "te",
+        "subject_te": "పోటీ పరీక్షలు, ఉద్యోగ సమాచారం (తెలుగు)"
+      },
+      {
+        "subject": "Telangana movement, TG updates (Telugu)",
+        "title": "Do or Die Channel (Balaji Chirraboina)",
+        "url": "https://www.youtube.com/@DOORDIE_CHANNEL",
+        "lang": "te",
+        "subject_te": "తెలంగాణ ఉద్యమం, తెలంగాణ అంశాలు (తెలుగు)"
+      },
+      {
+        "subject": "All 3 papers (Telangana govt channel, free)",
+        "title": "T-SAT Network",
+        "url": "https://www.youtube.com/@TSATNetwork",
+        "lang": "te",
+        "subject_te": "3 పేపర్లూ (తెలంగాణ ప్రభుత్వ ఛానెల్, ఉచితం)"
+      },
+      {
+        "subject": "Daily current affairs, Paper I (Telugu)",
+        "title": "Hareesh The Best Academy",
+        "url": "https://www.youtube.com/@HAREESHTHEBESTACADEMY",
+        "lang": "te",
+        "subject_te": "రోజువారీ కరెంట్ అఫైర్స్, పేపర్ I (తెలుగు)"
+      }
+    ],
+    "read": [
+      {
+        "paper": "",
+        "title": "Telangana SCERT school textbooks, classes 6–10 (free PDFs): basics of history, geography, polity, economy, science",
+        "title_te": "తెలంగాణ SCERT 6–10 తరగతుల పాఠ్యపుస్తకాలు (ఉచిత PDF): చరిత్ర, భూగోళం, రాజ్యాంగం, ఆర్థికం, సైన్స్ మూలాలు",
+        "url": "https://scert.telangana.gov.in/"
+      },
+      {
+        "paper": "Paper I",
+        "title": "PIB: Government of India press releases (current affairs from the source)",
+        "title_te": "PIB: భారత ప్రభుత్వ పత్రికా ప్రకటనలు (కరెంట్ అఫైర్స్‌కు అసలు మూలం)",
+        "url": "https://www.pib.gov.in/"
+      },
+      {
+        "paper": "Paper II",
+        "title": "Constitution of India: full official text",
+        "title_te": "భారత రాజ్యాంగం: పూర్తి అధికారిక పాఠం",
+        "url": "https://lddashboard.legislative.gov.in/constitution-of-india"
+      },
+      {
+        "paper": "Paper III",
+        "title": "Economic Survey of India and Union Budget (official)",
+        "title_te": "భారత ఆర్థిక సర్వే, కేంద్ర బడ్జెట్ (అధికారిక)",
+        "url": "https://www.indiabudget.gov.in/economicsurvey/"
+      },
+      {
+        "paper": "Paper III",
+        "title": "Telangana Planning Department: publishes the Socio-Economic Outlook each year (use the 2026 edition)",
+        "title_te": "తెలంగాణ ప్రణాళిక శాఖ: ప్రతి ఏటా సామాజిక ఆర్థిక ముఖచిత్రం (Socio-Economic Outlook) ప్రచురిస్తుంది (2026 ఎడిషన్ వాడండి)",
+        "url": "https://www.telangana.gov.in/departments/planning/"
+      }
+    ]
   },
-  {
-   "name": "Paper III: Economy & Development",
-   "sections": [
-    {
-     "name": "I. Indian Economy: Issues and Challenges",
-     "topics": [
-      "1. Demography: Demographic Features of Indian Population – Size and Growth Rate of Population – Demographic Dividend – Sectoral Distribution of Population – Population Policies of India",
-      "2. National Income: Concepts & Components of National Income – Measurement Methods – National Income Estimates in India and its Trends – Sectoral Contribution – Per Capita Income",
-      "3. Primary and Secondary Sectors: Agriculture and Allied Sectors – Contribution to National Income – Cropping Pattern – Agricultural Production and Productivity – Green Revelation – Irrigation – Agricultural Finance and Marketing – Agricultural Pricing – Agricultural Subsidies and Food Security – Agricultural Labour – Growth and Performance of Allied Sectors",
-      "4. Industry and Services Sectors: Growth and Structure of Industry in India – Contribution to National Income –Industrial Policies – Large Scale Industries – MSMEs – Industrial Finance – Contribution of Services Sector to National Income – Importance of Services Sector – Sub Sectors of Services – Economic Infrastructure – India’s Foreign Trade",
-      "5. Planning, NITI Aayog and Public Finance: Objectives of India’s Five Year Plans – Targets, Achievements and Failures of Five Year Plans – NITI Aayog – Budget in India – Concepts of Budget Deficits – FRBM – Recent Union Budgets – Public Revenue, Public Expenditure and Public Debt – Finance Commissions"
-     ],
-     "marks": 50
-    },
-    {
-     "name": "II. Economy and Development of Telangana",
-     "topics": [
-      "1. Structure and Growth of Telangana Economy: Telangana Economy in Undivided Andhra Pradesh (1956-2014) – State Finances ( Dhar Commission, Wanchu Committee, Lalit Committee, Bhargava Committee) – Land Reforms - Growth and Development of Telangana Economy Since 2014 – Sectoral Contribution to State Income – Per Capita Income",
-      "2. Demography and HRD: Size and Growth Rate of Population – Demographic Features of Telangana Economy – Age Structure of Population – Demographic Dividend.",
-      "3. Agriculture and Allied Sectors: Importance of Agriculture – Trends in Growth Rate of Agriculture – Contribution of Agriculture and Allied Sectors to GSDP/GSVA – Land Use and Land Holdings Pattern – Cropping Pattern – Irrigation – Growth and Development of Allied Sectors – Agricultural Policies and Programmes",
-      "4. Industry and Service Sectors: Structure and Growth of Industry – Contribution of Industry to GSDP/GSVA – MSME – Industrial Policies – Components, Structure and Growth of Services Sector – Its Contribution to GSDP/GSVA – Social and Economic Infrastructure",
-      "5. State Finances, Budget and Welfare Policies: State Revenue, Expenditure and Debt – State Budgets – Welfare Policies of the State"
-     ],
-     "marks": 50
-    },
-    {
-     "name": "III. Issues of Development and Change",
-     "topics": [
-      "1. Growth and Development: Concepts of Growth and Development – Characteristics of Development and Underdevelopment – Measurement of Economic Growth and Development – Human Development – Human Development Indices – Human Development Reports",
-      "2. Social Development: Social Infrastructure – Health and Education – Social Sector – Social Inequalities – Caste – Gender – Religion – Social Transformation – Social Security",
-      "3. Poverty and Unemployment: Concepts of Poverty – Measurement of Poverty – Income Inequalities - Concepts of Unemployment – Poverty, Unemployment and Welfare Programmes",
-      "4. Regional Inequalities: Urbanization – Migration – Land Acquisition – Resettlement and Rehabilitation",
-      "5. Environment and Sustainable Development: Concepts of Environment – Environmental Protection and Sustainable Development – Types of Pollution – Pollution Control – Effects of Environment – Environmental Policies of India"
-     ],
-     "marks": 50
-    }
-   ]
+  "topics_detail": {
+    "1. Current Affairs – Regional, National & International.": [
+      {
+        "en": "Telangana schemes, appointments & state-level events",
+        "te": "తెలంగాణ పథకాలు, నియామకాలు, రాష్ట్ర అంశాలు"
+      },
+      {
+        "en": "National & international news, awards & indices",
+        "te": "జాతీయ, అంతర్జాతీయ వార్తలు, అవార్డులు, సూచీలు"
+      }
+    ],
+    "2. International Relations and Events.": [
+      {
+        "en": "Major summits, India's foreign policy & global groupings",
+        "te": "ప్రధాన సదస్సులు, భారత విదేశాంగ విధానం, అంతర్జాతీయ కూటములు"
+      }
+    ],
+    "3. General Science; India’s Achievements in Science and Technology.": [
+      {
+        "en": "ISRO, DRDO, vaccines, renewable energy & digital India tech",
+        "te": "ISRO, DRDO, వ్యాక్సిన్లు, పునరుత్పాదక శక్తి, డిజిటల్ టెక్"
+      }
+    ],
+    "4. Environmental Issues; Disaster Management- Prevention and Mitigation Strategies.": [
+      {
+        "en": "Environmental laws, conservation & disaster management cycles",
+        "te": "పర్యావరణ చట్టాలు, సంరక్షణ, విపత్తు నిర్వహణ దశలు"
+      }
+    ],
+    "5. World Geography, Indian Geography and Geography of Telangana State.": [
+      {
+        "en": "Telangana rivers, projects, climate, forests & mineral resources",
+        "te": "తెలంగాణ నదులు, ప్రాజెక్టులు, శీతోష్ణస్థితి, అడవులు, ఖనిజాలు"
+      }
+    ]
   }
- ],
- "sources": [
-  "https://www.tgpsc.gov.in",
-  "https://websitenew.tgpsc.gov.in/directRecruitment",
-  "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v"
- ],
- "id": "tgpsc-group-3",
- "checked": "2026-12-05",
- "guide": {
-  "checked": "2026-12-05",
-  "sections": [
-   {
-    "h": "The exam",
-    "h_te": "పరీక్ష",
-    "items": [
-     {
-      "en": "3 papers. Each has 150 multiple-choice questions, 150 marks and 2½ hours. Total: 450 marks.",
-      "te": "3 పేపర్లు. ఒక్కోటి 150 బహుళైచ్ఛిక ప్రశ్నలు, 150 మార్కులు, 2½ గంటలు. మొత్తం 450 మార్కులు."
-     },
-     {
-      "en": "No interview. Selection is on written marks, then certificate verification.",
-      "te": "ఇంటర్వ్యూ లేదు. రాత పరీక్ష మార్కులతోనే ఎంపిక, తర్వాత ధ్రువపత్రాల పరిశీలన."
-     },
-     {
-      "en": "Papers II and III each have 3 parts of 50 marks. Every part counts the same, so do not skip any.",
-      "te": "పేపర్ II, IIIలలో ఒక్కోదానిలో 50 మార్కుల చొప్పున 3 భాగాలు ఉంటాయి. ప్రతి భాగం సమానమే, ఏదీ వదలొద్దు."
-     },
-     {
-      "en": "The official 2022 scheme lists no minus marks, so answer every question. Check this again in the new notification.",
-      "te": "2022 అధికారిక స్కీమ్‌లో మైనస్ మార్కులు లేవు, అందుకే ప్రతి ప్రశ్నకు జవాబు గుర్తించండి. కొత్త నోటిఫికేషన్‌లో ఇది మళ్లీ చూసుకోండి."
-     },
-     {
-      "en": "The exam is held in English, Telugu and Urdu.",
-      "te": "పరీక్ష ఇంగ్లీష్, తెలుగు, ఉర్దూ భాషల్లో జరుగుతుంది."
-     }
-    ]
-   },
-   {
-    "h": "Last exam, real numbers (Nov 2024)",
-    "h_te": "గత పరీక్ష, నిజమైన లెక్కలు (నవంబర్ 2024)",
-    "items": [
-     {
-      "en": "5,36,400 applied. 2,69,483 wrote the exam, about half. 1,370 were selected: about 1 in every 200 who wrote.",
-      "te": "5,36,400 మంది దరఖాస్తు చేశారు. 2,69,483 మంది పరీక్ష రాశారు, అంటే సుమారు సగం మంది. 1,370 మంది ఎంపికయ్యారు: రాసిన ప్రతి 200 మందిలో సుమారు ఒక్కరు."
-     },
-     {
-      "en": "The topper scored 339 out of 450.",
-      "te": "టాపర్‌కు 450కి 339 మార్కులు వచ్చాయి."
-     },
-     {
-      "en": "The ranking list came on 14 March 2025 and the selection list in December 2025: about 13 months from exam to selection. Keep studying while you wait.",
-      "te": "ర్యాంకుల జాబితా 2025 మార్చి 14న, ఎంపిక జాబితా 2025 డిసెంబర్‌లో వచ్చాయి: పరీక్ష నుంచి ఎంపిక వరకు సుమారు 13 నెలలు. ఎదురుచూస్తున్నప్పుడూ చదువు కొనసాగించండి."
-     }
-    ]
-   },
-   {
-    "h": "Your target",
-    "h_te": "మీ లక్ష్యం",
-    "items": [
-     {
-      "en": "Aim for 300 out of 450 in mock tests: 100 out of 150 in each paper.",
-      "te": "మాక్ టెస్టుల్లో 450కి 300 లక్ష్యంగా పెట్టుకోండి: ప్రతి పేపర్‌లో 150కి 100."
-     },
-     {
-      "en": "This is our working target, not a TGPSC number. In Sakshi Education's list from the last exam, rank 92 scored about 301, and 1,370 were selected. So 300 is a high, safe aim.",
-      "te": "ఇది మా అంచనా లక్ష్యం, TGPSC చెప్పిన సంఖ్య కాదు. గత పరీక్షపై సాక్షి ఎడ్యుకేషన్ ఇచ్చిన జాబితాలో 92వ ర్యాంకుకు సుమారు 301 మార్కులు వచ్చాయి; ఎంపికైనవారు 1,370 మంది. కాబట్టి 300 ఎత్తైన, భద్రమైన లక్ష్యం."
-     }
-    ]
-   },
-   {
-    "h": "Latest news",
-    "h_te": "తాజా సమాచారం",
-    "items": [
-     {
-      "en": "No new Group 3 notification yet. The last one was No. 29/2022. Trust only tgpsc.gov.in.",
-      "te": "కొత్త గ్రూప్ 3 నోటిఫికేషన్ ఇంకా రాలేదు. చివరిది నం. 29/2022. tgpsc.gov.in ను మాత్రమే నమ్మండి."
-     },
-     {
-      "en": "The next exam may be on a computer. TGPSC is moving its exams to computer-based tests. Practise half your mocks on a screen and half on paper.",
-      "te": "తర్వాతి పరీక్ష కంప్యూటర్‌పై జరగవచ్చు. TGPSC తన పరీక్షలను కంప్యూటర్ ఆధారిత పరీక్షలకు మారుస్తోంది. సగం మాక్‌లు స్క్రీన్‌పై, సగం పేపర్‌పై సాధన చేయండి."
-     },
-     {
-      "en": "Update your OTR (One Time Registration) on tgpsc.gov.in now, so you are ready when the notification comes.",
-      "te": "tgpsc.gov.in లో మీ ఓటీఆర్ (వన్ టైమ్ రిజిస్ట్రేషన్) ఇప్పుడే సరిచేసుకోండి, నోటిఫికేషన్ వచ్చేసరికి సిద్ధంగా ఉంటారు."
-     },
-     {
-      "en": "The syllabus can change in the new notification. This app follows the official 2022 syllabus until then.",
-      "te": "కొత్త నోటిఫికేషన్‌లో సిలబస్ మారవచ్చు. అప్పటివరకు ఈ యాప్ 2022 అధికారిక సిలబస్‌ను అనుసరిస్తుంది."
-     }
-    ]
-   },
-   {
-    "h": "In the exam hall",
-    "h_te": "పరీక్ష హాల్‌లో",
-    "items": [
-     {
-      "en": "Time plan for 150 minutes: 90 minutes for what you know, 40 minutes for the hard ones, 20 minutes to mark the rest and check.",
-      "te": "150 నిమిషాల ప్రణాళిక: తెలిసినవాటికి 90 నిమిషాలు, కష్టమైనవాటికి 40 నిమిషాలు, మిగిలినవి గుర్తించి సరిచూసుకోవడానికి 20 నిమిషాలు."
-     },
-     {
-      "en": "On paper: fill the booklet code and hall ticket number first. Never use whitener. Never overwrite a bubble.",
-      "te": "పేపర్‌పై అయితే: ముందు బుక్‌లెట్ కోడ్, హాల్ టికెట్ నంబర్ నింపండి. వైట్‌నర్ వాడొద్దు. బబుల్‌ను దిద్దొద్దు."
-     },
-     {
-      "en": "At the last exam, candidates who came late were not let in. Reach early and follow the time on your own hall ticket.",
-      "te": "గత పరీక్షలో ఆలస్యంగా వచ్చినవారిని లోపలికి అనుమతించలేదు. ముందుగానే చేరుకోండి; మీ హాల్ టికెట్‌లోని సమయాన్ని పాటించండి."
-     }
-    ]
-   },
-   {
-    "h": "Where these facts come from",
-    "h_te": "ఈ వివరాల మూలాలు",
-    "items": [
-     {
-      "en": "Exam pattern and syllabus: TGPSC Notification No. 29/2022, Annexure III. Exam and result numbers: Siasat, Deccan Chronicle, Telangana Today, Free Press Journal, Sakshi Education. Computer-based tests: Siasat, Telangana Today.",
-      "te": "పరీక్ష విధానం, సిలబస్: TGPSC నోటిఫికేషన్ నం. 29/2022, అనుబంధం III. పరీక్ష, ఫలితాల లెక్కలు: Siasat, Deccan Chronicle, Telangana Today, Free Press Journal, Sakshi Education. కంప్యూటర్ ఆధారిత పరీక్షలు: Siasat, Telangana Today."
-     }
-    ]
-   }
-  ]
- },
- "target_pct": 67,
- "target_note": "Target: 300 of 450 (67%, 100 per paper). Our own working target: the topper scored 339, rank 92 scored about 301 (Sakshi Education's list) and 1,370 were selected.",
- "resources": {
-  "checked": "2026-12-05",
-  "official": [
-   {
-    "title": "Official Group-III notification with scheme & syllabus (TGPSC PDF)",
-    "url": "https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzI5LTIwMjItR1JPVVAtSUlJLTIwMjIyMDIzMDEyNDE5NDgyOC5wZGY=r95v17a0y2d8i13v",
-    "bot_blocked": "2026-12-05"
-   },
-   {
-    "title": "TGPSC official website (notifications, keys, results)",
-    "url": "https://websitenew.tgpsc.gov.in/",
-    "bot_blocked": "2026-12-05"
-   }
-  ],
-  "mocks": [
-   {
-    "title": "2024 Group 3 master question papers I–III with the final key (Sakshi Education, free)",
-    "url": "https://education.sakshi.com/en/tspsc/education-news/download-tspsc-2024-group-3-master-question-papers-and-final-keys-pdfs-173477",
-    "kind": "Real past paper",
-    "note": "Free. Solve in 2½ h, then mark with the final key.",
-    "title_te": "2024 గ్రూప్ 3 మాస్టర్ ప్రశ్నపత్రాలు I–III, తుది కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం)",
-    "bot_blocked": "2026-12-05"
-   },
-   {
-    "title": "2024 Group 3 question papers with an early answer key (Sakshi Education, free; it may not be TGPSC's official key). Check TGPSC's final key before you count marks",
-    "url": "https://education.sakshi.com/en/tspsc/education-news/download-tgpsc-group-3-question-papers-key-pdfs-167115",
-    "kind": "Real past paper",
-    "note": "Free.",
-    "title_te": "2024 గ్రూప్ 3 ప్రశ్నపత్రాలు, ముందస్తు జవాబుల కీతో (సాక్షి ఎడ్యుకేషన్, ఉచితం; ఇది TGPSC అధికారిక కీ కాకపోవచ్చు). మార్కులు లెక్కించే ముందు TGPSC తుది కీ చూడండి",
-    "bot_blocked": "2026-12-05"
-   }
-  ],
-  "channels": [
-   {
-    "subject": "All 3 papers (Telugu)",
-    "title": "Adda247 Telugu",
-    "url": "https://www.youtube.com/@adda247telugu",
-    "lang": "te",
-    "subject_te": "3 పేపర్లూ (తెలుగు)"
-   },
-   {
-    "subject": "General competitive exams and job updates (Telugu)",
-    "title": "SKY Academy Telugu",
-    "url": "https://www.youtube.com/@Skyacademytelugu",
-    "lang": "te",
-    "subject_te": "పోటీ పరీక్షలు, ఉద్యోగ సమాచారం (తెలుగు)"
-   },
-   {
-    "subject": "Telangana movement, TG updates (Telugu)",
-    "title": "Do or Die Channel (Balaji Chirraboina)",
-    "url": "https://www.youtube.com/@DOORDIE_CHANNEL",
-    "lang": "te",
-    "subject_te": "తెలంగాణ ఉద్యమం, తెలంగాణ అంశాలు (తెలుగు)"
-   },
-   {
-    "subject": "All 3 papers (Telangana govt channel, free)",
-    "title": "T-SAT Network",
-    "url": "https://www.youtube.com/@TSATNetwork",
-    "lang": "te",
-    "subject_te": "3 పేపర్లూ (తెలంగాణ ప్రభుత్వ ఛానెల్, ఉచితం)"
-   },
-   {
-    "subject": "Daily current affairs, Paper I (Telugu)",
-    "title": "Hareesh The Best Academy",
-    "url": "https://www.youtube.com/@HAREESHTHEBESTACADEMY",
-    "lang": "te",
-    "subject_te": "రోజువారీ కరెంట్ అఫైర్స్, పేపర్ I (తెలుగు)"
-   }
-  ],
-  "read": [
-   {
-    "paper": "",
-    "title": "Telangana SCERT school textbooks, classes 6–10 (free PDFs): basics of history, geography, polity, economy, science",
-    "title_te": "తెలంగాణ SCERT 6–10 తరగతుల పాఠ్యపుస్తకాలు (ఉచిత PDF): చరిత్ర, భూగోళం, రాజ్యాంగం, ఆర్థికం, సైన్స్ మూలాలు",
-    "url": "https://scert.telangana.gov.in/"
-   },
-   {
-    "paper": "Paper I",
-    "title": "PIB: Government of India press releases (current affairs from the source)",
-    "title_te": "PIB: భారత ప్రభుత్వ పత్రికా ప్రకటనలు (కరెంట్ అఫైర్స్‌కు అసలు మూలం)",
-    "url": "https://www.pib.gov.in/"
-   },
-   {
-    "paper": "Paper II",
-    "title": "Constitution of India: full official text",
-    "title_te": "భారత రాజ్యాంగం: పూర్తి అధికారిక పాఠం",
-    "url": "https://lddashboard.legislative.gov.in/constitution-of-india"
-   },
-   {
-    "paper": "Paper III",
-    "title": "Economic Survey of India and Union Budget (official)",
-    "title_te": "భారత ఆర్థిక సర్వే, కేంద్ర బడ్జెట్ (అధికారిక)",
-    "url": "https://www.indiabudget.gov.in/economicsurvey/"
-   },
-   {
-    "paper": "Paper III",
-    "title": "Telangana Planning Department: publishes the Socio-Economic Outlook each year (use the 2026 edition)",
-    "title_te": "తెలంగాణ ప్రణాళిక శాఖ: ప్రతి ఏటా సామాజిక ఆర్థిక ముఖచిత్రం (Socio-Economic Outlook) ప్రచురిస్తుంది (2026 ఎడిషన్ వాడండి)",
-    "url": "https://www.telangana.gov.in/departments/planning/"
-   }
-  ]
- }
 }

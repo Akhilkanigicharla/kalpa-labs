@@ -65,6 +65,10 @@ export interface PinVeilOptions {
   onChange?: (d: { count: number; length: number }) => void;
   onError?: (e: PinVeilError) => void;
   onRestart?: (d: { reason: RestartReason }) => void;
+  /** Live state: fires on every phase change and every Phone Veil pairing change (no digits, no layout, no result). */
+  onState?: (s: PinVeilState) => void;
+  /** Shows a "Use another way to sign in" button (WCAG 2.2 SC 3.3.8 asks for a non-memory alternative); called on tap. */
+  onAlternative?: (d: { phase: PinVeilPhase }) => void;
   /** Ask your server for a fresh session (after a timeout, expiry, Clear or Back). Without it the pad stops and reports `expired`/`timeout`. */
   refresh?: (why: { reason: RestartReason }) => Promise<PinVeilSessionTokens>;
   theme?: PinVeilTheme;
@@ -86,6 +90,15 @@ export interface PinVeilOptions {
   styleNonce?: string;
   /** For tests: a fetch implementation. */
   fetch?: typeof fetch;
+}
+
+export type PinVeilPairing = "waiting" | "claimed" | "confirmed" | "expired" | null;
+export interface PinVeilState {
+  phase: PinVeilPhase;
+  mode: PinVeilMode;
+  pairing: PinVeilPairing;
+  count: number;
+  length: number;
 }
 
 export interface PinVeilController {

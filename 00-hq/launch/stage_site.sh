@@ -26,6 +26,18 @@ rm -rf "$TRK"
 npx -y esbuild@0.24.0 "$R/00-hq/site/netlify/functions/chat.mjs" --bundle --platform=node --format=esm \
   --external:@netlify/blobs --outfile="$S/netlify/functions/chat.mjs" --allow-overwrite --log-level=warning
 node --check "$S/netlify/functions/chat.mjs"
+# voice-call.mjs also imports 01-botbhai/botbhai/core/minor.js (guarded for older $LIVE commits).
+if [ -f "$R/00-hq/site/netlify/functions/voice-call.mjs" ]; then
+  npx -y esbuild@0.24.0 "$R/00-hq/site/netlify/functions/voice-call.mjs" --bundle --platform=node --format=esm \
+    --external:@netlify/blobs --outfile="$S/netlify/functions/voice-call.mjs" --allow-overwrite --log-level=warning
+  node --check "$S/netlify/functions/voice-call.mjs"
+fi
+# _ledgerpeaks/core.mjs imports 06-finops/src/{feed/normalise,pack/content}.mjs from outside the site folder (guarded for older $LIVE commits).
+if [ -f "$R/00-hq/site/netlify/functions/_ledgerpeaks/core.mjs" ]; then
+  npx -y esbuild@0.24.0 "$R/00-hq/site/netlify/functions/_ledgerpeaks/core.mjs" --bundle --platform=node --format=esm \
+    --external:@netlify/blobs --outfile="$S/netlify/functions/_ledgerpeaks/core.mjs" --allow-overwrite --log-level=warning
+  node --check "$S/netlify/functions/_ledgerpeaks/core.mjs"
+fi
 # PinVeil is not on sale yet (Akhil, 22 Dec 2026: the site deploy takes the PinVeil page down). Keep its relay function and
 # server code out of the upload until its launch PR removes this line.
 rm -rf "$S/netlify/functions/_pinveil" "$S/netlify/functions/pv-relay.mjs" "$S/netlify/functions/pv-api.mjs" "$S/pinveil"

@@ -19,8 +19,8 @@
 import { createHmac, timingSafeEqual, randomBytes } from "node:crypto";
 import CATALOG from "./catalog.json" with { type: "json" };
 export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
-import { PID, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
-import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED } from "./paypal.mjs";
+import { PID, paidInFull, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
+import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED, NOT_TAKEN } from "./paypal.mjs";
 import { dodoKeys, dodoProduct, viaDodoCountry, createDodoCheckout, getDodoPayment, dodoState, toPid, fromPid, DODO_PAY_ID } from "./dodo.mjs";
 
 const API = "https://api.razorpay.com/v1";
@@ -83,9 +83,7 @@ export function unlockSig(u, key) {
 }
 
 // Catalog item that gives this unlock (several offers can unlock the same thing, e.g. photo-in and photo-intl).
-function byUnlock(unlocks) {
-  return Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
-}
+const byUnlock = (unlocks) => Object.values(CATALOG.items).find((x) => x.unlocks === unlocks) || null;
 
 // One JSON line per checkout event, for the Netlify function log: no email, phone or card, only what links a payment to an unlock.
 export function log(evt, f = {}) {
@@ -174,7 +172,7 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
   if (!same(signature(oid, pid, k.secret), sig)) return json(400, { error: `We could not confirm this payment. If money left your account, write to ${SUPPORT} with your payment ID.` });
   const [o, p] = await Promise.all([rzp(`/orders/${oid}`, k, { fetchImpl }), rzp(`/payments/${pid}`, k, { fetchImpl })]);
   const id = o.ok ? String((o.j.notes && o.j.notes.item) || "") : "", item = id && product(id);
-  if (!item || !item.unlocks || !p.ok || p.j.order_id !== oid || p.j.amount !== item.amount || o.j.amount !== item.amount || p.j.currency !== item.currency) {
+  if (!item || !item.unlocks || !p.ok || p.j.order_id !== oid || !paidInFull(p.j, o.j, item)) {
     console.error("razorpay verify mismatch", o.status, p.status);
     log("verify_mismatch", { item: id, pid, status: 502 });
     return json(502, { error: `Your payment reached Razorpay but we could not check it just now. Write to ${SUPPORT} with your payment ID: ${pid}.` });
@@ -191,7 +189,7 @@ export async function verifyPayment(req, { env = process.env, fetchImpl = fetch,
       error: `This payment's ${item.days} days ended on ${day(r.exp)}. Questions? Write to ${SUPPORT} with your payment ID: ${pid}.` });
   }
   // Written down before the buyer's unlock goes back; the alert to Akhil waits at most 1.5 s and never blocks the sale.
-  await recordSale({ pid, item: id, provider: "razorpay", amount: item.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
+  await recordSale({ pid, item: id, provider: "razorpay", amount: p.j.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
   log("unlock_issued", { item: id, pid, status: 200 });
   return json(200, paidBody(item, pid, r.unlock, "Payment complete"));
 }
@@ -279,7 +277,7 @@ export async function restoreUnlock(req, { env = process.env, fetchImpl = fetch,
     log("restore_failed", { pid, status: p.status || o.status });
     return json(502, { error: `We could not reach Razorpay just now. Please try again in a minute, or write to ${SUPPORT} with your payment ID.` });
   }
-  if (!item || item.unlocks !== want || p.j.amount !== item.amount || o.j.amount !== item.amount || p.j.currency !== item.currency) {
+  if (!item || item.unlocks !== want || !paidInFull(p.j, o.j, item)) {
     log("restore_mismatch", { item: id, pid, status: 409 });
     return json(409, { error: `That payment was not for this app. Questions? Write to ${SUPPORT} with your payment ID.` });
   }
@@ -292,7 +290,7 @@ export async function restoreUnlock(req, { env = process.env, fetchImpl = fetch,
   }
   const r = issue(item, pid, p.j, now, uk);
   if (r.expired) return json(410, { paid: false, payment_id: pid, error: `This payment's ${item.days} days ended on ${day(r.exp)}.` });
-  await recordSale({ pid, item: id, provider: "razorpay", amount: item.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
+  await recordSale({ pid, item: id, provider: "razorpay", amount: p.j.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
   log("unlock_restored", { item: id, pid, status: 200 });
   return json(200, paidBody(item, pid, r.unlock, "Restored"));
 }
@@ -343,6 +341,7 @@ export async function capturePaypal(req, { env = process.env, fetchImpl = fetch,
   }
   const id = r.custom_id, item = product(id), c = r.capture;
   if (!item || !viaPaypal(item)) return json(409, { error: `That PayPal payment was not for a Kalpa app. Questions? Write to ${SUPPORT}.` });
+  if (!c && r.order_status !== "COMPLETED") return json(409, { error: NOT_TAKEN });
   if (!c || c.status === "PENDING") {
     log("paypal_pending", { item: id, pid: oid, status: c ? c.status : r.order_status });
     return json(202, { paid: false, status: "pending", payment_id: oid,
@@ -536,8 +535,8 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title>${CHECKOUT_TOKENS}<style>${CHECKOUT_CSS}</style></head><body><main><h1>Not found</h1><p class="what">This checkout page does not exist.</p><a class="btn primary" href="/">Kalpa Labs home</a></main></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
-  // dd: an EU, EEA or UK buyer (Netlify geolocation) of a non-rupee offer pays through Dodo, never PayPal. gone: a paused offer (app not on the site yet): no restore box, links go home.
-  const dd = viaDodo(p, country), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
+  // dd: EU/EEA/UK always use Dodo; other international buyers also use Dodo when PayPal is unset.
+  const dd = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id)), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
   const gone = !p.on_sale && !!p.paused, anyLive = (ready(env) || paypalReady(env) || !!dodoKeys(env)) && !gone, back = gone ? "/" : p.app;
   const why = !p.on_sale ? `<p id="off"><b>${esc(offLine(p))}</b></p>`
     : dd ? `<p id="off"><b>Paying from the EU, EEA or UK opens soon.</b> Nothing is charged until then.</p>`

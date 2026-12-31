@@ -16,9 +16,11 @@ import { authSecret, corsHeaders, envOf, newKeys, originAllowed, preflightAllowe
 import { checkPlan, countCompleted } from "./usage.mjs";
 import { emit, gcKey, listEvents, maintain } from "./webhooks.mjs";
 import { dash, EVT_ID } from "./dash.mjs";
+import { health } from "./health.mjs";
+import { admin, needOn, recordError } from "./admin.mjs";
 
 export { LIMITS, layout, padSvg, pinHash };
-export const VERSION = "2.0.0";
+export const VERSION = "2.1.0";
 const BROWSER = new Set(["step", "pad", "tap", "confirm", "pair", "phone"]);
 const hits = new Map();
 let lastChores = 0;
@@ -78,8 +80,9 @@ async function api(ctx, req, route, q) {
   const { store, now } = ctx, R = req.method + " " + route.replace(/^accounts\/[^/]+/, "accounts/:user");
 
   if (R === "POST demo/enrol") {
+    await needOn(ctx, "demo");
     if (await sharedLimited(store, "enrol/" + hmac(ctx.k.ip, ctx.ip), LIMITS.ENROL_PER_HOUR, 3600_000, now))
-      fail(429, "rate_limited", "Too many demo pads from here. Try again in an hour.");
+      fail(429, "rate_limited", "Too many demo pads from here. Try again in an hour.", { retry_after_s: 3600 });
     const pin = needPin((await readBody(req)).pin), pid = "prj_" + tok(16), exp = now + LIMITS.DEMO_MS, keys = newKeys("test");
     const rec = await storeKeys(store, pid, "test", keys, now, exp);
     await store.setJSON("proj/" + pid, { id: pid, demo: true, name: "PinVeil demo", created: iso(now), exp, origins: [], keys: { test: rec } });
@@ -112,7 +115,9 @@ async function api(ctx, req, route, q) {
   }
   if (R === "POST sessions") {
     const a = await authSecret(req, store, now), p = a.project;
-    if (await sharedLimited(store, "ses/" + p.id, LIMITS.SESSIONS_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many PIN sessions this minute for this project.");
+    ctx.who = p.owner || null;
+    await needOn(ctx, "sessions");
+    if (await sharedLimited(store, "ses/" + p.id, LIMITS.SESSIONS_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many PIN sessions this minute for this project.", { retry_after_s: 60 });
     const b = await readBody(req), user = needUser(b.user), meta = needMeta(b.metadata);
     if (!MODES.has(b.mode)) fail(400, "invalid_mode", "mode must be shuffle, shift or veil.");
     const acct = await store.get(acctKey(ctx, a.env, user), { type: "json" });
@@ -240,16 +245,6 @@ async function api(ctx, req, route, q) {
   fail(404, "not_found", "Unknown route.");
 }
 
-// GET /health: is the store reachable and is PINVEIL_SECRET set (32+ characters)? Says only "ok" or "missing"/"error",
-// never a value, a key name or an error text.
-async function health(req, store, secretOk) {
-  if (req.method !== "GET") fail(405, "method_not_allowed", "Use GET.");
-  let st = "missing";
-  if (store) { try { await store.get("health/probe"); st = "ok"; } catch { st = "error"; } }
-  const ok = st === "ok" && secretOk;
-  return json(ok ? 200 : 503, { ok, version: VERSION, checks: { store: st, secret: secretOk ? "ok" : "missing" } });
-}
-
 function safeDecode(s) { try { return decodeURIComponent(s); } catch { return ""; } }
 async function saveAccount(ctx, key, pin) {
   const salt = tok(16);
@@ -263,9 +258,9 @@ async function rejectPairing(ctx, sid, ses) {
 }
 
 // Entry point for /pinveil/api/v1/*. `waitUntil` (Netlify's context.waitUntil) lets webhooks and cleanup run after the reply.
-export async function handle(req, { ip = "?", store, secret, now = Date.now(), waitUntil, deps = {} } = {}) {
+export async function handle(req, { ip = "?", store, secret, adminToken = "", now = Date.now(), waitUntil, deps = {} } = {}) {
   const later = [];
-  const ctx = { store, now, ip, deps, fetch: deps.fetch, lookup: deps.lookup, cors: null,
+  const ctx = { store, now, ip, deps, fetch: deps.fetch, lookup: deps.lookup, cors: null, adminToken: deps.adminToken || adminToken, who: null,
     defer: (p) => { const c = Promise.resolve(p).catch((e) => console.error("pinveil later", e && e.message)); if (waitUntil) waitUntil(c); else later.push(c); } };
   let res, route = "";
   try {
@@ -274,7 +269,7 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
     ctx.k = deriveKeys(secret);
     const u = new URL(req.url);
     route = u.pathname.replace(/^.*?\/pinveil\/api\/v1\//, "").replace(/\/+$/, "");   // redos: ok, the URL is capped at 1,000 characters above
-    if (route === "health") return await health(req, store, !!ctx.k);
+    if (route === "health") return await health(req, store, !!ctx.k, now, VERSION);
     if (!store || !ctx.k) fail(503, "not_configured", "PinVeil server checking isn't switched on yet.");
     ctx.own = u.origin; ctx.origin = req.headers.get("origin") || "";
     if (BROWSER.has(route)) ctx.cors = { vary: "Origin" };
@@ -284,7 +279,8 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
         "access-control-allow-headers": "content-type", "access-control-max-age": "600" });
     } else {
       if (waitUntil && now - lastChores > 30_000) { lastChores = now; ctx.defer(maintain(ctx)); }
-      res = route.startsWith("dash/") ? await dash(ctx, req, route) : await api(ctx, req, route, (n) => u.searchParams.get(n) || "");
+      res = route.startsWith("dash/") ? await dash(ctx, req, route) : route.startsWith("admin/") ? await admin(ctx, req, route)
+        : await api(ctx, req, route, (n) => u.searchParams.get(n) || "");
     }
   } catch (e) {
     if (e instanceof Response) res = e;
@@ -292,6 +288,8 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
       console.error("pinveil v2", route.replace(/^accounts\/[^/]+/, "accounts/:user").replace(/^dash\/projects\/[^/]+/, "dash/projects/:pid").slice(0, 80),
         String((e && e.message) || "").slice(0, 200));
       res = err(500, "server_error", "Something went wrong. Start again.");
+      const pattern = route.replace(/^accounts\/[^/]+/, "accounts/:user").replace(/^(dash|admin)\/(projects|owners)\/[^/]+/, "$1/$2/:id");
+      ctx.defer(recordError(ctx, pattern, (e && e.message) || "error"));   // admin page item 10: which customer hit which error
     }
   }
   if (ctx.cors && req.method !== "OPTIONS") for (const [k, v] of Object.entries(ctx.cors)) res.headers.set(k, v);

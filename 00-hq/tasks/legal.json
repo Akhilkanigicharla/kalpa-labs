@@ -3144,7 +3144,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-31T00:00:00Z",
-  "source_task": "OW-first-exec-chief-of-staff"
+  "source_task": "OW-first-exec-chief-of-staff",
+  "updated": "2026-12-31T11:09:17Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-QUEST-L04",

@@ -82,3 +82,21 @@ The run of A640 (72 ways to let trades run, 52953717599) is in: letting every tr
 where his steps lost $1,492 on the same trades, but random days did as well (42 of 100), so it failed. Its choosing years (2010 to 2017) show one thing that fits his own
 rule: with his exact steps, only the H1 and H4 breakouts earn, and with the daily trend they had +$836, profit factor 1.32, worst drop $233. That one setting gets
 one check on 2018 to 2024, same marks, with the luck line for 34 + 1 + 72 tries. Its later years had not been looked at in this form when this was written.
+
+## 8. Results (run 52957603366, simulated, double costs, $10,000)
+
+Leak checks: 200 moments, no input changed when later prices were replaced; a brain trained on shuffled answers scored 0.504.
+
+| 2018 to 2024 | Trades | Wins (a quarter of the risk or more) | Tiny wins | Losers | Result | Worst drop | Good years | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| New formula (stop half a daily ATR, goal, outside data, best 3%) | 668 | 537 (80.4%) | 1 | 130 | +$542 | $832 | 3 of 7 | failed: too few good years, t 0.77 |
+| Hedge, 2% basket, close the losing leg, his steps | 716 | 150 | 200 | 366 | +$7,016 | $1,869 | 4 of 7 | failed: one trade held 756 days made $4,088 |
+| The plain trade beside it | 716 | 150 | 280 | 286 | +$7,628 | $1,346 | 4 of 7 | the second leg only costs money, $612 here |
+| Walls, the brain picks the side | 720 | 500 | 48 | 172 | -$1,381 | $1,500 | 0 of 7 | failed |
+| Walls as drawn (goal: middle) | 721 | 113 | 0 | 608 | -111.7 R | 116.7 R | | wins 15.7%; chance alone 16.7% |
+| Slow breakouts with the daily trend, his steps | 605 | 108 | 256 | 241 | +$196 | $610 | 3 of 7 | failed |
+
+- **The reel exactly:** 97.4% of its rounds win about $17; $10,000 is empty on 4 December 2023, $1,000 on 21 September 2010. Started in any January from 2010 on, it is empty every time. With a $200 basket stop: 90% of the rounds win $18, the others lose $197, and the money is gone by March 2014.
+- **How high the win rate can go:** goal a quarter of the risk, stop one daily ATR, 2013 to 2017: any moment 76.0%, the brain's best tenth 81.0%, and 80% is needed to earn nothing. 90% was not reached anywhere with a profit and enough trades.
+- **What the brain adds:** it ranks moments slightly better than a coin (0.53 to 0.55). The chance it named (78.9%) matched what happened (80.3%). With a goal of three times the risk the same picks earned more a trade (+0.28 R against +0.02 R): a near goal gives the win rate and takes the money.
+- Outside data helped a little in the choosing years and not after. Chronos on daily closes: 75.5% wins, +0.001 R a trade in 2018 to 2024, no better than any moment.

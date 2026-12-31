@@ -81,7 +81,9 @@ def test_prices_on_the_page_match_the_catalog():
     cat = json.loads((ROOT / "00-hq/site/netlify/functions/_apps/catalog.json").read_text())["items"]
     assert cat["ledgerpeaks-in"]["amount"] == 499900 and cat["ledgerpeaks-intl"]["amount"] == 29900
     assert "₹4,999" in PAGE and "$299" in PAGE
-    assert 'href="/apps/pay/ledgerpeaks-in/"' in PAGE and 'href="/apps/pay/ledgerpeaks-intl/"' in PAGE
+    # buying is closed until a test order works (Akhil, 31 Dec 2026); switch on_sale and the button back together
+    assert not cat["ledgerpeaks-in"]["on_sale"] and not cat["ledgerpeaks-intl"]["on_sale"]
+    assert "/apps/pay/ledgerpeaks" not in PAGE and "Buying opens soon" in PAGE and 'id="restore"' in PAGE
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', PAGE, re.S).group(1))
     offers = {(o["price"], o["priceCurrency"]) for g in ld["@graph"] for o in g.get("offers", [])}
     assert {("4999", "INR"), ("299", "USD"), ("0", "USD")} <= offers

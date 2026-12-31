@@ -66,7 +66,8 @@ launch = [c for c in calls if c[0] == "POST" and c[1].endswith("/instances")]
 assert len(launch) == 1 and "no room in Hyderabad" in out, out
 b = launch[0][2]
 assert (b["shape"], b["shapeConfig"], b["availabilityDomain"], b["displayName"]) == (L.SHAPE, {"ocpus": 2, "memoryInGBs": 12}, L.AD, "kalpa-brain")
-assert b["sourceDetails"] == {"sourceType": "image", "imageId": "ocid1.image.new", "bootVolumeSizeInGBs": 50}
+assert b["sourceDetails"] == {"sourceType": "image", "imageId": L.IMAGE, "bootVolumeSizeInGBs": 50}
+assert not [c for c in calls if "/images" in c[1]]  # not covered by the permission, so never asked
 assert b["createVnicDetails"]["assignPublicIp"] is True and b["compartmentId"] == TEN
 assert "ocid1.tenancy" not in out and "ocid1.…" in out or "ocid1" not in out
 # both compartments were listed before the try

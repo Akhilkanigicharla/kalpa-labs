@@ -3,11 +3,11 @@
 Akhil, 25 Dec 2026: create the free 12 GB Oracle server by itself whenever Hyderabad has room, and give its address to the
 brain. Runs on the brain's server (129.159.237.246) from `kalpa-a1.timer`, one try every 10 minutes, nothing for 30
 minutes after Oracle says "too many requests". It signs in as that server (instance principal, dynamic group
-`kalpa-launcher`), so no Oracle key or password exists anywhere.
+`kalpa-launcher`, whose policy allows only LaunchInstance, ListInstances, GetInstance, ListVnicAttachments and GetVnic), so no Oracle key or password exists anywhere.
 
 What it creates, once: `kalpa-brain`, `VM.Standard.A1.Flex`, 2 OCPU, 12 GB, 50 GB boot volume, AD
-`InEH:AP-HYDERABAD-1-AD-1`, the n8n server's subnet with a public IP, the newest Canonical Ubuntu 24.04 aarch64 image (the
-Nov 2026 one if the list can't be read), and this server's own SSH public keys. That is half of Oracle's Always Free A1
+`InEH:AP-HYDERABAD-1-AD-1`, the n8n server's subnet with a public IP, the Canonical Ubuntu 24.04 aarch64 image of 5 Nov 2026
+(Canonical-Ubuntu-24.04-aarch64-2026.11.05-0, read from Oracle on 23 Dec; the permission does not cover listing images), and this server's own SSH public keys. That is half of Oracle's Always Free A1
 allowance (4 OCPU, 24 GB) and 50 of the 200 GB of free block volume.
 
 Safety: before every try it lists the servers; any A1 that is not terminated means it never creates another, and a list

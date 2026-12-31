@@ -22,7 +22,8 @@ ENV = os.environ.get("BRAIN_ENV", "/etc/kalpa/brain.env")
 SHAPE = "VM.Standard.A1.Flex"
 AD = "InEH:AP-HYDERABAD-1-AD-1"
 SUBNET = "ocid1.subnet.oc1.ap-hyderabad-1.aaaaaaaajc3hn7eyzyxcn37imbc4bbb3n3cefoiv5uckmh7wcht6flsxiosa"
-IMAGE = "ocid1.image.oc1.ap-hyderabad-1.aaaaaaaahanfxvzochplaqwhktvpmxglwbpifqxqyrjtdyipgtcg47gacpva"  # 24.04 aarch64, Nov 2026
+IMAGE = "ocid1.image.oc1.ap-hyderabad-1.aaaaaaaahanfxvzochplaqwhktvpmxglwbpifqxqyrjtdyipgtcg47gacpva"  # Canonical-Ubuntu-24.04-aarch64-2026.11.05-0,
+# read from Oracle on 23 Dec 2026; the permission does not cover listing images, so a newer one is not looked up
 PAUSE_429 = 30 * 60
 
 
@@ -79,12 +80,6 @@ def list_a1(o):
             if not page:
                 break
     return found, 200, None
-
-
-def image_id(o):
-    q = "operatingSystem=Canonical%20Ubuntu&operatingSystemVersion=24.04&shape=VM.Standard.A1.Flex&sortBy=TIMECREATED&sortOrder=DESC&limit=1"
-    st, _, d = api(o, "GET", f"/images?compartmentId={o['tenancy']}&{q}")
-    return d[0]["id"] if st == 200 and isinstance(d, list) and d else IMAGE
 
 
 def public_ip(o, inst):
@@ -179,7 +174,7 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
             return 0
         body = {"availabilityDomain": AD, "compartmentId": tenancy, "displayName": "kalpa-brain", "shape": SHAPE,
                 "shapeConfig": {"ocpus": 2, "memoryInGBs": 12},
-                "sourceDetails": {"sourceType": "image", "imageId": image_id(o), "bootVolumeSizeInGBs": 50},
+                "sourceDetails": {"sourceType": "image", "imageId": IMAGE, "bootVolumeSizeInGBs": 50},
                 "createVnicDetails": {"subnetId": SUBNET, "assignPublicIp": True},
                 "metadata": {"ssh_authorized_keys": ssh_keys()}}
         code, _, d = api(o, "POST", "/instances", body)
@@ -193,7 +188,7 @@ def main(http=oci_sign.http, run=subprocess.run, now=None, auth=oci_sign.instanc
             st["pause_until"] = now + PAUSE_429
         save(st)
         why = ("no room in Hyderabad yet" if "capacity" in msg.lower() else "too many requests, pausing 30 minutes" if code == 429
-               else "waiting for the permission" if code in (401, 403, 404) else "")
+               else "not allowed or not found: the permission or the image" if code in (401, 403, 404) else "")
         say(f"try {st['tries']}: Oracle answered HTTP {code} {(d or {}).get('code', '')}: {msg} ({why or 'see the message'})")
         return 0
     except Exception as e:  # noqa: BLE001  one bad run never stops the next

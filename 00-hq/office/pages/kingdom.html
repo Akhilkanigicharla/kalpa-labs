@@ -637,7 +637,7 @@ function launchHtml(){
 function viewHome(){
   const g=game();
   const mine=t=>stateOf(t.id)!=="done"&&!looksDone(t.id)&&(!who[t.id]||who[t.id].who==="sir"); // today's quest is one only he can do, not one that is finished, parked or locked
-  const next=ORDER.find(t=>stateOf(t.id)==="doing"&&!looksDone(t.id))||ORDER.find(mine)||ORDER.find(t=>stateOf(t.id)!=="done");
+  const next=ORDER.find(t=>stateOf(t.id)==="doing"&&!looksDone(t.id))||ORDER.filter(t=>mine(t)&&who[t.id]&&who[t.id].order).sort((a,b)=>who[a.id].order-who[b.id].order)[0]||ORDER.find(mine)||ORDER.find(t=>stateOf(t.id)!=="done");
   const after=ORDER.filter(t=>mine(t)&&t!==next).slice(0,2);
   const u=next?unit(next.u):null;
   const worlds=UNITS.map(x=>{const ts=TASKS.filter(t=>t.u===x.id);const d=ts.filter(t=>stateOf(t.id)==="done");return {x,p:Math.round(d.length/ts.length*100),xp:d.reduce((a,t)=>a+xpOf(t),0),max:ts.reduce((a,t)=>a+xpOf(t),0)};}).sort((a,b)=>b.p-a.p||WEIGHT[b.x.id]-WEIGHT[a.x.id]);

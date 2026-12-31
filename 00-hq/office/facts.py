@@ -19,12 +19,21 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def groups(s):
+    return {i: (g, w["why"] if isinstance(w, dict) else w) for g in ("now", "later", "done") for i, w in s[g].items()}
+
+
+def tidy(title):
+    """A roadmap line cut to size: no e-mail address, and never cut in the middle of a word."""
+    t = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "your business email", title)
+    return t if len(title) < 150 else t.rsplit(" ", 1)[0].rstrip(" ,(;:·") + "…"
+
+
 def steps(road, root=ROOT):
     """One row per open step of his. A new C item nobody has sorted yet counts as 'now', so nothing can hide."""
     s = load(root / "00-hq/office/his_steps.json")
-    group = {i: (g, why) for g in ("done", "later", "now") for i, why in s[g].items()}
-    order = {i: n for n, i in enumerate(s["now"])}
-    rows = [dict(id=r["id"], world=r["world"], title=r["title"], group=group.get(r["id"], ("now", ""))[0], why=group.get(r["id"], ("now", "New, not sorted yet"))[1])
+    group, order = groups(s), {i: n for n, i in enumerate(s["now"])}
+    rows = [dict(id=r["id"], world=r["world"], title=s["now"].get(r["id"], {}).get("do") or tidy(r["title"]), group=group.get(r["id"], ("now", ""))[0], why=group.get(r["id"], ("now", "New, not sorted yet"))[1])
             for r in road if re.match(r"C\d", r["id"]) and r["status"] != "done"]
     rows += [dict(x, group="now") for x in s["extra"]]
     return sorted(rows, key=lambda r: ({"now": 0, "later": 1, "done": 2}[r["group"]], order.get(r["id"], 999)))
@@ -56,7 +65,9 @@ def plain(check, group):
     why = check["reason"]
     if why.startswith("not done: "):
         ids = why[10:].split(", ")
-        return "Still open on the work list: " + "; ".join(i + (f" ({group[i][1]})" if i in group and group[i][0] != "now" else "") for i in ids)
+        over = [i for i in ids if group.get(i, ("",))[0] == "done"]
+        left = [i + (f" ({group[i][1]})" if i in group else "") for i in ids if i not in over]
+        return ". ".join(filter(None, ["Still open on the work list: " + "; ".join(left) if left else "", f"{', '.join(over)}: not needed any more, but this old rule still asks for {'it' if len(over) == 1 else 'them'}" if over else ""]))
     if why.startswith("env not set: "):
         return "Settings not saved yet: " + why[13:].replace("env not set: ", "")
     if check["kind"] == "smoke":
@@ -68,13 +79,17 @@ def plain(check, group):
     return re.sub(r"^missing (?:\S+/)?(\S+)$", r"This file isn't in the code folder: \1", why)
 
 
+def cut(t, n=420):
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
 def readiness(root=ROOT, run=subprocess.run):
     out = run([sys.executable, str(root / "00-hq/launch/check.py"), "--json"], cwd=root, capture_output=True, text=True, timeout=300).stdout
     board, s = json.loads(out), load(root / "00-hq/office/his_steps.json")
-    group = {i: (g, why) for g in ("now", "later", "done") for i, why in s[g].items()}
+    group = groups(s)
     for r in board["rows"]:
         bad = [plain(c, group) for c in r["checks"] if not c["ok"]]
-        r["checks"] = [dict(kind="all", ok=False, reason=". ".join(bad)[:400])] if bad else []
+        r["checks"] = [dict(kind="all", ok=False, reason=cut(". ".join(bad)))] if bad else []
     return board
 
 

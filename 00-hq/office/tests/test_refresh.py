@@ -62,7 +62,8 @@ class Refresh(unittest.TestCase):
 
     def test_readiness_reasons_are_plain_words(self):
         g = {"C02": ("done", "dropped")}
-        self.assertEqual(F.plain(dict(kind="roadmap", reason="not done: C02, A59"), g), "Still open on the work list: C02 (dropped); A59")
+        self.assertEqual(F.plain(dict(kind="roadmap", reason="not done: C02, A59"), g), "Still open on the work list: A59. C02: not needed any more, but this old rule still asks for it")
+        self.assertNotIn("@", F.tidy("Ask someone@example.com to look"))
         self.assertIn("not saved yet: X", F.plain(dict(kind="env", reason="env not set: X"), g))
 
 

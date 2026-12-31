@@ -1,19 +1,55 @@
 {
- "_about": "What only Akhil can do, sorted by whether anything stands in the way. now = he can do it today; later = something else comes first; done = finished, replaced or dropped, with the reason. A new C item in ROADMAP.md that isn't here counts as now. Checked item by item on 31 Dec 2026. This repo is public: plain words only.",
+ "_about": "What only Akhil can do, sorted by whether anything stands in the way. now = he can do it today; later = something else comes first; done = finished, replaced or dropped, with the reason. A new C item in ROADMAP.md that isn't here counts as now. Checked item by item on 31 Dec 2026. This repo is public: plain words only. 'do' is the short version shown on the page; the full words stay in ROADMAP.md.",
  "checked": "2026-12-31",
  "now": {
-  "C145": "Two test posts are still public in the deals channel (seen 31 Dec)",
-  "C146": "Only a phone in India can tell; the daily check stays red until then",
-  "C102": "The store account controls Tab Lifeboat, so protect it first",
-  "C75": "The store still shows your personal email as the publisher (seen 31 Dec)",
-  "C66": "The code Google asks for is on the live site; press Verify, then send the sitemap",
-  "C141": "One more free channel for the marketing agents",
-  "C93": "Nightly backups can't save anything until these are in",
-  "C77": "Drive backup in Tab Lifeboat waits for this key",
-  "C123": "A choice only you can make",
-  "C70": "The calculators are built and wait for a name",
-  "C104": "A choice only you can make",
-  "C87": "A choice only you can make"
+  "C145": {
+   "do": "(1 min, phone) Delete the two old test posts in your Telugu deals channel: hold posts 5 and 6, then tap Delete",
+   "why": "Two test posts are still public in the deals channel (seen 31 Dec)"
+  },
+  "C146": {
+   "do": "(2 min, phone) Open ssc.gov.in on your phone in India and tell Claude if it loads",
+   "why": "Only a phone in India can tell; the daily check stays red until then"
+  },
+  "C102": {
+   "do": "(5 min, laptop) Protect the Google account that owns Tab Lifeboat with a passkey: Google Account, Security, Passkeys",
+   "why": "The store account controls Tab Lifeboat, so protect it first"
+  },
+  "C75": {
+   "do": "(3 min, laptop) Change the publisher name in the Chrome Web Store dashboard, Account page, to Kalpa Labs",
+   "why": "The store still shows your personal email as the publisher (seen 31 Dec)"
+  },
+  "C66": {
+   "do": "(5 min, laptop) In Google Search Console, press Verify for kalpalabs.dpdns.org, then submit sitemap.xml under Sitemaps",
+   "why": "The code Google asks for is on the live site; press Verify, then send the sitemap"
+  },
+  "C141": {
+   "do": "(10 min, laptop) Open a Kalpa Labs account on Bluesky and save its app password as a GitHub secret",
+   "why": "One more free channel for the marketing agents"
+  },
+  "C93": {
+   "do": "(10 min, laptop) Save the four backup settings in GitHub, so the databases are copied every night",
+   "why": "Nightly backups can't save anything until these are in"
+  },
+  "C77": {
+   "do": "(10 min, laptop) Make the free Google sign-in key for Tab Lifeboat's Drive backup",
+   "why": "Drive backup in Tab Lifeboat waits for this key"
+  },
+  "C123": {
+   "do": "(3 min, phone, decide) Which calculators the Telugu deals site should have: say yes to the short list, or change it",
+   "why": "A choice only you can make"
+  },
+  "C70": {
+   "do": "(2 min, decide) A name for the free money calculators site",
+   "why": "The calculators are built and wait for a name"
+  },
+  "C104": {
+   "do": "(2 min, decide) The pass mark for trading tests: keep it as it is, or make it stricter",
+   "why": "A choice only you can make"
+  },
+  "C87": {
+   "do": "(2 min, decide) Yes or no to a new product: a commission-free ordering site for restaurants",
+   "why": "A choice only you can make"
+  }
  },
  "later": {
   "C132": "Before the first consulting client",

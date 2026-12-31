@@ -1,0 +1,11 @@
+{
+ "id": "A633",
+ "title": "Sale line names hand work owed, restore box, pay pages watched (draft)",
+ "next": [
+  "Draft waits for Akhil. After his yes: merge, then the site deploy needs his go. At laptop time he adds the Razorpay webhook for /apps/api/webhook (steps in the pull request). Check: node --test 00-hq/site/tests/app-owed.test.mjs 00-hq/site/tests/restore-box.test.mjs"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-31T10:32:34+00:00",
+ "at": "2026-12-31T10:32:34+00:00"
+}

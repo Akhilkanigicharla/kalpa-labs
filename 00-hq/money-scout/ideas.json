@@ -3900,6 +3900,129 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0085": {
+   "id": "MS0085",
+   "concept": "NL Trading Builder",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.48039v1",
+     "title": "Vibe Trading: Natural-Language Strategy Generation with Deterministic Execution Guardrails",
+     "text": "The emergence of large language models (LLMs) and AI agents has enabled investors to develop quantitative trading strategies through natural-language interaction, a practice referred to as Vibe Trading. An important challenge is that the uncertainties introduced by LLMs into strategy formulation, financial computation and execution give rise to risks distinct from those inherent in financial markets. In this paper we propose Vibe-Trading GAOS, a dual-engine architecture that separates probabilistic reasoning from deterministic financial computation and execution through explicit privilege boundaries. The probabilistic reasoning engine translates investment intentions into structured strategy specifications, subject to verification and investor confirmation. The deterministic computation engine conducts quantitative research through controlled interactions with the financial data and computational tools of the agent, linking research outputs to their computational provenance. The framework integrates factor refinement, modular strategy construction and persistent research memory with multidimensional strategy evaluation to examine financial viability under varying market conditions and investment scales. The architecture further incorporates investor review and shadow testing to assess the readiness of strategies for trading, with live execution subject to explicit investor authorisation and applicable risk limits. Experimental results show that all nine end-to-end trials produced research outputs, with seven meeting the scored criteria. Behavioural verification detected all eight financial-logic errors missed by static checks, while all 23 computational-boundary tests passed and deterministic replay reproduced the eight output families across the selected strategies. The source code is available at https://github.com/openGildata/Vibe-Trading-GAOS",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-30T09:01:58Z",
+     "ok": true,
+     "concept": "NL Trading Builder",
+     "who_pays": "Retail traders, hedge funds, fintech firms",
+     "how_earns": "Subscription tiers, per‑strategy generation fee, revenue share on executed trades",
+     "kalpa_angle": "Deploy a free web UI using open‑source LLMs; offer basic guardrails for free and premium deterministic execution modules as paid add‑ons",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Retail traders, hedge funds, fintech firms",
+   "how_earns": "Subscription tiers, per‑strategy generation fee, revenue share on executed trades",
+   "kalpa_angle": "Deploy a free web UI using open‑source LLMs; offer basic guardrails for free and premium deterministic execution modules as paid add‑ons",
+   "stage": "new",
+   "found": "2026-12-31T03:45:33.952813+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0086": {
+   "id": "MS0086",
+   "concept": "Financial Doc Parser",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.47992v1",
+     "title": "FinixDoc 2.0: Reliable Parsing and Evidence-Grounded Understanding of Financial Documents",
+     "text": "Misreading content or mismatching evidence in financial documents---where numbers and clauses carry strict business meanings---can distort analytical conclusions. Effective processing must therefore faithfully preserve the original content and structure while grounding downstream judgments and calculations in traceable source evidence. We propose FinixDoc 2.0, which combines the document parsing model FinixDoc-VL with Agentic FinixDoc, an agent execution framework for complex financial document understanding, balancing reliable parsing with evidence-grounded comprehension. In version 2.0, FinixDoc-VL strengthens post-training and targets repetitive generation in full-page transcription. On FinixDocBench, the 0.8B-parameter FinixDoc-VL achieves an overall score of 86.57 (out of 100), ranking first among the compared models. For inference performance, we apply a speculative decoding strategy for acceleration, achieving a 3.54$\\times$ speedup over autoregressive decoding. To enhance hard-case training and speed up model iteration, offline case evaluation and online parser are organized into a recursive self-improvement pipeline that trades tokens for accuracy, enabling co-evolution between online and offline stages. In addition, built upon FinixDoc-VL's transcription outputs, Agentic FinixDoc links every cited passage and numerical value used in calculations to its location in the source document, and verifies citations upon answer submission so that both conclusions and computation steps are auditable and traceable. We release a complex financial document benchmark covering ultra-long insurance policy terms and massive cash-value tables. Compared with other general-purpose agent architectures, Agentic FinixDoc balances answer accuracy and evidence completeness on this benchmark.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-30T08:27:03Z",
+     "ok": true,
+     "concept": "Financial Doc Parser",
+     "who_pays": "Banks, audit firms, legal departments, investment analysts",
+     "how_earns": "Monthly SaaS subscription, per‑document processing charge, enterprise licensing",
+     "kalpa_angle": "Leverage free OCR and open‑source language models to provide a free tier; charge for high‑volume, evidence‑grounded parsing and API access",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Banks, audit firms, legal departments, investment analysts",
+   "how_earns": "Monthly SaaS subscription, per‑document processing charge, enterprise licensing",
+   "kalpa_angle": "Leverage free OCR and open‑source language models to provide a free tier; charge for high‑volume, evidence‑grounded parsing and API access",
+   "stage": "new",
+   "found": "2026-12-31T03:45:33.952813+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b6",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0087": {
+   "id": "MS0087",
+   "concept": "Workplace Sim Platform",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.47814v1",
+     "title": "AoR: Always-on Real-world Environments from Everyday Occupational Workflows",
+     "text": "Work agents learn by interacting with environments, yet few reflect real workplaces. Existing methods use static demonstrations by annotators, hand-built company simulations, model-generated environments, or public files matched to expert-written workflows. Built outside operating organizations, these environments can omit real roles, business systems, operational records, cross-role handovers and downstream review. Front-line practitioners are experts in their own context, and expertise is distributed across everyday work practices. We present AoR (Always-on Real-world Environments), an Environment First framework that turns observed work into executable agent environments. First, under practitioner control, AoR captures spoken coordination via a wearable badge (AoR-Badge) and software operations via a desktop probe (AoR-Probe) during shifts, converting both offline into de-identified personal workflows. Second, a Work Environment Graph (WEG) links workflows via observed cross-role handovers to model the organization and scope reconstruction. Third, within this scope, AoR rebuilds software assets into a resettable shared-state simulator (AoR-Sim) and uses a Tri-source Rubric Generator to derive reusable workflow criteria from system constraints, professional standards and accepted or returned deliverables. AoR binds a WEG task subgraph and de-identified real case records to AoR-Sim and these criteria, validating each instance through executability and scoring checks and lightweight human-in-the-loop verification. Reusing workflows, simulators and rubric templates shifts human effort from per-task authoring to environment construction so new cases yield environments at scale. We aim to progressively reconstruct real-world work environments across domains from everyday occupational workflows, enabling work agents to explore, learn continuously and support human practice.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-30T05:49:31Z",
+     "ok": true,
+     "concept": "Workplace Sim Platform",
+     "who_pays": "Enterprises training AI agents, R&D labs, HR tech providers",
+     "how_earns": "Platform licensing, usage‑based compute fees, custom environment consulting",
+     "kalpa_angle": "Build a community‑sourced workflow repository on free tools; offer a sandbox simulator for free and charge for always‑on, enterprise‑grade deployments",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Enterprises training AI agents, R&D labs, HR tech providers",
+   "how_earns": "Platform licensing, usage‑based compute fees, custom environment consulting",
+   "kalpa_angle": "Build a community‑sourced workflow repository on free tools; offer a sandbox simulator for free and charge for always‑on, enterprise‑grade deployments",
+   "stage": "new",
+   "found": "2026-12-31T03:45:33.952813+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b8",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -4013,7 +4136,10 @@
   "https://news.ycombinator.com/item?id=51105330",
   "https://news.ycombinator.com/item?id=50840628",
   "https://dev.to/azeep/i-built-an-ad-blocker-that-tells-you-who-was-following-you-22k6",
-  "https://dev.to/crisplostudio/how-we-built-a-zero-backend-chrome-mv3-side-panel-for-meta-ad-library-dual-world-capture-offline-44ji"
+  "https://dev.to/crisplostudio/how-we-built-a-zero-backend-chrome-mv3-side-panel-for-meta-ad-library-dual-world-capture-offline-44ji",
+  "http://arxiv.org/abs/2612.48039v1",
+  "http://arxiv.org/abs/2612.47992v1",
+  "http://arxiv.org/abs/2612.47814v1"
  ],
  "stats": {
   "github": {
@@ -4037,7 +4163,7 @@
    "wins": 0
   },
   "arxiv": {
-   "finds": 26,
+   "finds": 29,
    "planned": 0,
    "wins": 0
   },
@@ -4048,5 +4174,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 84
+ "next_id": 87
 }

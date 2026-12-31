@@ -1,9 +1,9 @@
 {
- "at": "2026-12-31T03:15:30.488821+00:00",
+ "at": "2026-12-31T03:45:33.952813+00:00",
  "funnel": {
-  "found": 111,
-  "ideas": 84,
-  "new": 69,
+  "found": 114,
+  "ideas": 87,
+  "new": 72,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1953,7 +1953,7 @@
   {
    "name": "arxiv",
    "budget": 7,
-   "finds": 26,
+   "finds": 29,
    "planned": 0,
    "wins": 0
   },

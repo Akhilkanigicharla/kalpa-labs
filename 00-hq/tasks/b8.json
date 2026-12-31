@@ -1566,7 +1566,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-30T02:47:31+00:00",
-  "updated": "2026-12-31T21:24:34Z",
+  "updated": "2026-12-31T21:53:05Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -1577,7 +1577,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- too thin: 42 words, at least 80 needed",
   "draft_prev": "Analysis of rival map and chart tool feedback from research notes.\n\nNarrative and Storytelling: 9 points. Solved.\nVisuals and UI: 8 points. UNVERIFIED.\nEase of Use: 8 points. Solved.\nPricing: 2 points. Solved.\nPerformance: 2 points. UNVERIFIED.\n\nData sources: 08-microapps/map-story/research/research-2026-12-19.md and 08-microapps/chart-story/research/research-2026-12-22.md.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-design-illustrator",

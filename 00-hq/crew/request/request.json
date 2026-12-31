@@ -1,0 +1,24 @@
+{
+ "id": "A1-CREATOR",
+ "title": "Create the free Oracle A1 server by itself when Hyderabad has room",
+ "commit": "73c96f0cdce7e2b1edee4b17ff455e09952eb11b",
+ "words": [
+  "(paraphrased, the owner's messages stay private) Create the free 12 GB Oracle server by itself whenever Hyderabad has room, then give its address to the brain so the brain can use it fully."
+ ],
+ "built": "A timer on the brain's Oracle server (1 GB RAM, n8n and the brain run there) tries once every 10 minutes to create one free A1 server (2 OCPU, 12 GB, 50 GB, Hyderabad AD-1, public IP, fixed Ubuntu 24.04 aarch64 image). It signs in as that server (instance principal) with the standard library and openssl. The policy allows only LaunchInstance, ListInstances, GetInstance, ListVnicAttachments and GetVnic. Before each try it lists servers in the tenancy and its own compartment; any A1 not TERMINATED means never create another; a failed list means no try; 429 pauses 30 minutes. When one runs: IP into /etc/kalpa/brain.env as A1_HOST (0600), port 22 banner check, one Telegram line without the IP, timer disabled. Logs mask IPs and OCIDs because the Actions log is public. Must never cost money, never create a second server, never touch the gold-bot server 129.225.86.248.",
+ "tested": [
+  "test_launcher.py against a pretend Oracle: Hyderabad full, 429 pause, permission missing, unreadable list, created then provisioning (no second launch), already running (IP saved 0600, one Telegram line without IP, timer off, later runs do nothing), terminated A1 does not block, the HTTP signature headers for a POST",
+  "instance principal sign-in against a pretend metadata service with a made-up certificate: tenancy read from the certificate, fed-x509 keyId, body fields as Oracle's SDK, the server's own key removed after use",
+  "bash -n install.sh; the workflow refuses the gold-bot server"
+ ],
+ "files": [
+  "00-hq/a1-launcher/launcher.py",
+  "00-hq/a1-launcher/oci_sign.py",
+  "00-hq/a1-launcher/install.sh",
+  "00-hq/a1-launcher/kalpa-a1.service",
+  "00-hq/a1-launcher/kalpa-a1.timer",
+  ".github/workflows/a1-launcher.yml",
+  "00-hq/a1-launcher/test_launcher.py"
+ ],
+ "rounds": []
+}

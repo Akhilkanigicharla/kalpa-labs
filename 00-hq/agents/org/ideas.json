@@ -7745,6 +7745,38 @@
    "rice": 0.0,
    "id": "IDEA0483",
    "at": "2026-12-31T04:26:36Z"
+  },
+  {
+   "title": "Kalpa Email Recovery & Automation API",
+   "kind": "api",
+   "why": "Email and lifecycle marketer shows 1 task with 0 good results, indicating missed revenue from abandoned carts and low follow‑up. An API that plugs into existing checkout flows to send timed recovery emails, order confirmations and upsell sequences would professionalise communications, improve reliability and capture lost sales.",
+   "by": "mkt-gate",
+   "reach": 8000.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0484",
+   "at": "2026-12-31T04:34:26Z"
+  },
+  {
+   "title": "Paid Ads Performance Dashboard & Optimization Service",
+   "kind": "service",
+   "why": "Paid ads manager logged only 1 task with 0 good outcomes, suggesting under‑utilised ad spend. Offering a dashboard that tracks ROI, auto‑optimises bids and provides a managed service can turn a weak area into a revenue stream and raise Kalpa’s professional image.",
+   "by": "mkt-gate",
+   "reach": 3000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0485",
+   "at": "2026-12-31T04:34:26Z"
   }
  ]
 }

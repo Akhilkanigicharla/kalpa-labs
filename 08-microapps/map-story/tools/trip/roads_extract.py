@@ -5,13 +5,17 @@ import numpy as np, shapely, pyarrow.compute as pc
 sys.path.insert(0,os.path.dirname(__file__)); import ov
 ROAD={'motorway':0,'trunk':1,'primary':2,'secondary':3,'tertiary':4}
 RAIL={'standard_gauge':8,'narrow_gauge':8,'unknown':8}
-def run(bbox,out,part=0,of=1):
-    F=ov.footers('theme=transportation/type=segment/','data/seg-footers'); jobs=[]
+SHUT={'is_under_construction','is_abandoned','is_disused'}
+def shut(flags):
+    """True when nothing can travel here: half or more of the piece is closed or still being built."""
+    return sum((x['between'] or [0,1])[1]-(x['between'] or [0,1])[0] for x in flags or [] if SHUT&set(x['values'] or []))>=.5
+def run(bbox,out,part=0,of=1,footers=None):
+    F=footers or ov.footers('theme=transportation/type=segment/','data/seg-footers'); jobs=[]
     for i,(ks,m) in enumerate(F):
         if i%of==part: jobs+=[(ks,m,g) for g in ov.groups(m,bbox)]
     w,s,e,n=bbox
     def one(j):
-        t=ov.read_group(*j,['subtype','class','connectors','geometry','bbox'])
+        t=ov.read_group(*j,['subtype','class','connectors','geometry','bbox','rail_flags','road_flags'])
         st=np.array(t['subtype'].to_pylist(),object); cl=np.array(t['class'].to_pylist(),object)
         k=np.full(len(st),-1,np.int8)
         for i in range(len(st)):
@@ -24,9 +28,9 @@ def run(bbox,out,part=0,of=1):
         ix=np.nonzero(k>=0)[0]
         if not len(ix): return []
         t=t.take(ix); g=shapely.from_wkb(t['geometry'].to_numpy(zero_copy_only=False)); cs=t['connectors'].to_pylist()
-        r=[]
-        for q,geom,c in zip(k[ix],g,cs):
-            if geom.geom_type!='LineString': continue
+        r=[]; fl=zip(t['rail_flags'].to_pylist(),t['road_flags'].to_pylist())
+        for q,geom,c,(a,b) in zip(k[ix],g,cs,fl):
+            if geom.geom_type!='LineString' or shut(a) or shut(b): continue
             r.append((int(q),shapely.get_coordinates(geom).astype(np.float64),[(hash_id(x['connector_id']),x['at']) for x in (c or [])]))
         return r
     t0=time.time(); res=[]
@@ -34,7 +38,9 @@ def run(bbox,out,part=0,of=1):
         for i,r in enumerate(ex.map(one,jobs)):
             res+=r
             if i%50==0: print(i,len(jobs),len(res),round(time.time()-t0),flush=True)
-    save(res,out); print('kept',len(res),round(time.time()-t0))
+    print('kept',len(res),round(time.time()-t0),flush=True)
+    if out: save(res,out)
+    return res
 # Segments as flat arrays: class, points per segment, points, connectors per segment, connector ids and their place along the line.
 def save(res,out):
     np.savez_compressed(out,cls=np.array([r[0] for r in res],np.int8),n=np.array([len(r[1]) for r in res],np.int64),xy=np.concatenate([r[1] for r in res]) if res else np.zeros((0,2)),

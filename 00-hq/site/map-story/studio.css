@@ -59,7 +59,7 @@ button.chip{min-height:44px;cursor:pointer;color:var(--fg)}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin:0 -16px 12px;padding:0 10px}
 .tabs [role=tab]{min-height:48px;padding:0 16px;border:0;background:none;font:600 15px/1 var(--f-body);color:var(--muted);border-bottom:2.5px solid transparent;cursor:pointer}
 .tabs [role=tab][aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent)}
-.timeline{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-height:42vh;overflow:auto;overscroll-behavior:contain}
+.timeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-height:42vh;overflow:auto;overscroll-behavior:contain}
 .tl-item{display:flex;align-items:center;gap:4px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--bg);transition:border-color .15s,background .15s}
 .tl-item[aria-current=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
 .tl-item.drag{opacity:.5}

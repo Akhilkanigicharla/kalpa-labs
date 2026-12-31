@@ -17,7 +17,8 @@ def elev(z,x,y):
             except Exception:
                 if t==4: raise
                 time.sleep(1+t)
-        open(p,'wb').write(b)
+        with open(f'{p}.{os.getpid()}','wb') as f: f.write(b)
+        os.replace(f'{p}.{os.getpid()}',p)   # four processes may want the same file at once
     a=np.asarray(Image.open(p).convert('RGB')).astype(np.float32); return a[...,0]*256+a[...,1]+a[...,2]/256-32768
 def elev_for(z,x,y):
     # sea depth is coarse data, so take it 2 levels up and smooth it

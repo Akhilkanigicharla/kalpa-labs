@@ -46,18 +46,21 @@ def vi(o,n):
     while n>127: o.append(n&127|128); n>>=7
     o.append(n)
 zz=lambda n:(n<<1) if n>=0 else ((-n)<<1)-1
-def write(edges,size,tol,out):
+def write(edges,size,tol,out,box=None):
+    # box = w,s,e,n in degrees: keep only tiles inside it (neighbours are cut with a margin, so both sides agree at the seam)
     os.makedirs(out,exist_ok=True); T=collections.defaultdict(list); tq=tol/111320*Q
     for k,q,a,b in edges:
         g=shapely.simplify(shapely.linestrings(q.astype(float)),tq); c=shapely.get_coordinates(g).astype(np.int64)
         m=c[len(c)//2] ; T[(int(m[0]//(Q*size)),int(m[1]//(Q*size)))].append((k,c))
     tot=0; S=[]
     for (x,y),l in T.items():
+        if box and not (box[0]<=x*size<box[2] and box[1]<=y*size<box[3]): continue
         o=bytearray(b'KRT1'); vi(o,len(l))
         for k,c in l:
             o.append(k); vi(o,len(c)); px=py=0
             for X,Y in c.tolist(): vi(o,zz(X-px)); vi(o,zz(Y-py)); px,py=X,Y
         z=gzip.compress(bytes(o),9,mtime=0); open(f'{out}/{x}_{y}.bin','wb').write(z); tot+=len(z); S.append(len(z))
+    if not S: return
     S.sort(); print(out,'tiles',len(S),'MB',round(tot/1e6,1),'median KB',S[len(S)//2]//1000,'max KB',S[-1]//1000,'edges',sum(map(len,T.values())))
 if __name__=='__main__':
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from roads_extract import load; segs=load(sys.argv[1]); out=sys.argv[2]; t=time.time()

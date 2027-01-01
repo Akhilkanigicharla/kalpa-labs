@@ -26,7 +26,7 @@ import copy, json, os, re, sys, tempfile, time
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import runner as R  # noqa: E402
+import runner as R, grounding as G  # noqa: E402
 import team_checks as T  # noqa: E402
 import eval_quality as Q  # noqa: E402
 
@@ -249,8 +249,8 @@ def main(argv):
             pass
         for tid in argv[argv.index("--assigned") + 1].split(","):
             task = idx.get(tid)
-            if not task:
-                print(f"{tid}: not in the queues"); continue
+            if not task or not G.ground(task):  # 31 Dec: the live way, so the job names its files first
+                print(f"{tid}: not in the queues or no files ({(task or {}).get('held_reason')})"); continue
             t, post, res, rounds = clean(task), Counter(), None, 0
             while rounds < 3:
                 rounds += 1
@@ -264,7 +264,7 @@ def main(argv):
             rows.append({"id": tid, "kind": R.task_kind(task), "status": t.get("status"), "rounds": rounds, "model": (res or {}).get("model"),
                          "judge": (res or {}).get("vmodel"), "scores": t.get("scores"), "tokens": post.tok, "failed_calls": post.errors,
                          "notes": t.get("vigil_notes", "")[:600], "draft": (res or {}).get("draft", "")})
-            print(f"{tid}: {t.get('status')} after {rounds} round(s), writer {(res or {}).get('model')}, judge {(res or {}).get('vmodel')}", flush=True)
+            print(f"{tid}: {t.get('status')} after {rounds} round(s), writer {(res or {}).get('model')}, judge {(res or {}).get('vmodel')}\n  code check: {G.hollow((res or {}).get('draft', ''), t.get('read'), t) or 'passes'}\n--- draft (repo facts only) ---\n{str((res or {}).get('draft', ''))[:5000]}\n--- end ---", flush=True)
         summary, name = {"tasks": len(rows), "review": sum(r["status"] == "review" for r in rows)}, "assigned"
     elif "--bakeoff" in argv:
         summary, rows = bakeoff(idx, env)

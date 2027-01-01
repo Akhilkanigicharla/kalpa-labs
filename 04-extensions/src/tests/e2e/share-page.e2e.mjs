@@ -79,6 +79,7 @@ try {
 console.log("share page → Tab Lifeboat");
 const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "lifeboat-share-")), { headless: true, channel: "chromium",
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"], viewport: { width: 390, height: 844 } });
+await ctx.addInitScript(() => { try { localStorage.setItem("tlb-group", "all"); } catch { /* storage off */ } });   // settings groups (25 Dec): tests reach every section at once
 try {
   let [sw] = ctx.serviceWorkers(); sw ??= await ctx.waitForEvent("serviceworker");
   await serve(ctx, new URL(sw.url()).host); await ctx.route("https://example.*/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>x</title>ok" }));

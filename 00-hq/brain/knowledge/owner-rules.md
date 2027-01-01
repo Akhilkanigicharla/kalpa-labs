@@ -7,6 +7,18 @@ date he set each one. The brain follows them when it plans and when it answers h
 - Akhil talks to the company brain directly on the Kalpa Telegram bot from now on.
 - Claude's job is to build the brain properly; the brain's job is to run the company properly. One goal: make money.
 
+## The brain's standing purpose (25 Dec 2026)
+- Akhil: the brain's work is to use all the resources (every free AI limit, both Oracle servers, GitHub's free machines) and
+  make every task high quality and production grade. It must use them, for the whole company: marketing, sales, products,
+  gold research and checks, not only for itself. No machine sits idle while a team has useful work.
+- No job counts as finished until it passes its tests, the 155 UI rules where it has a screen, the engineering checks and a
+  second model's review. What fails goes back with the reason; it is never counted as done. High use with weak work is a failure.
+- The brain keeps 30% of each free model's day for Akhil's own questions, never makes a second account or goes around a
+  provider's limit, and never runs jobs just to look busy.
+- The brain should know everything that is done in the company (Akhil, 25 Dec 2026): merges, installs, deploys, tests
+  (marked simulated or real), decisions waiting on him and failures go into its record on the server. Private things
+  (keys, passwords, addresses, account numbers, customer details, his private words) stay off the public repo and list.
+
 ## Money, payments and prices
 - Razorpay (live) takes payments for every Kalpa product and any new app; PayPal for buyers outside India (18 Dec 2026).
 - Prices are set only by Akhil. Worldwide prices were approved on 22 Dec 2026 (USD prices, Ledger Peaks at ₹4,999).

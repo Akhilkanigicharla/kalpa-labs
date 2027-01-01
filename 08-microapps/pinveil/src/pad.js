@@ -16,7 +16,15 @@
     var s = o.session, t = o.token, mode = o.mode || "shuffle", length = o.length || 4;
     var i = 0, busy = false, locked = false, dead = false, k = null, pollTimer = null, clock = null;
     var endAt = Date.now() + (o.expiresIn || 180) * 1000;
-    var state = function (x) { if (o.onState) o.onState(Object.assign({ mode: mode, i: i, length: length }, x)); };
+    // onState gets the same shape as the SDK's (packages/js): {phase, mode, pairing, count, length} plus i and k (the spoken
+    // number, Earphones only, so the page can say it). Never a digit, a layout or the result.
+    var pairing = mode === "veil" ? "waiting" : null, last = "";
+    var state = function (x) {
+      var v = Object.assign({ mode: mode, i: i, count: i, length: length, pairing: pairing }, x), key = v.phase + "|" + v.pairing + "|" + v.count;
+      if (key === last && v.phase !== "ready") return;
+      last = key;
+      if (o.onState) o.onState(v);
+    };
 
     var led = h("span", { class: "led wait", "aria-hidden": "true" });
     var line = h("p", { class: "window-line", role: "status", "aria-live": "polite" });
@@ -74,6 +82,8 @@
     function fail(code, text, err) {
       if (dead) return;
       say(text, "err"); enable(false);
+      if (code === "pair_expired") pairing = "expired";
+      state({ phase: code === "expired" || code === "pair_expired" ? "expired" : code === "pair_rejected" ? "rejected" : "error", code: code });
       if (o.onError) o.onError({ code: code, message: text, error: err || null });
     }
     function fromErr(err) {
@@ -93,6 +103,7 @@
     function loadStep() {
       if (dead) return;
       face.classList.add("loading"); enable(false);
+      state({ phase: "loading" });
       A.pad.step(s, t).then(function (st) {
         if (dead) return;
         i = st.i; length = st.length || length; k = typeof st.k === "number" ? st.k : null;
@@ -120,6 +131,7 @@
       S.clear(body).appendChild(h("div", { class: "pairing" }, qr,
         h("p", null, "Scan with your own phone's camera. The code works once, for 60 seconds.")));
       say("Waiting for your phone…", "wait");
+      state({ phase: "pairing" });
       poll();
     }
     function showMatch(sas) {
@@ -138,7 +150,7 @@
     function answer(match, yes, no) {
       yes.disabled = no.disabled = true;
       A.pad.confirm(s, t, match).then(function (r) {
-        if (match && r && r.ok) { showKeys(); busy = false; enable(true); say("Look at your phone, then tap the same spot here.", "on"); state({ phase: "ready" }); poll(); }
+        if (match && r && r.ok) { pairing = "confirmed"; showKeys(); busy = false; enable(true); say("Look at your phone, then tap the same spot here.", "on"); state({ phase: "ready" }); poll(); }
         else fail("pair_rejected", "Pairing cancelled. Start again for a new code.");
       }).catch(fromErr);
     }
@@ -148,7 +160,7 @@
       if (dead) return;
       A.pad.step(s, t).then(function (st) {
         if (dead) return;
-        if (st.pairing === "claimed" && lastPair !== "claimed") { lastPair = "claimed"; showMatch(st.sas); }
+        if (st.pairing === "claimed" && lastPair !== "claimed") { lastPair = "claimed"; pairing = "claimed"; state({ phase: "pairing" }); showMatch(st.sas); }
         else if (st.pairing === "expired") return fail("pair_expired", "The pairing code expired. Start again for a new one.");
         if (st.pairing !== "confirmed") pollTimer = setTimeout(poll, 1500);
       }).catch(function (err) { if (err.status) fromErr(err); else pollTimer = setTimeout(poll, 3000); });
@@ -163,8 +175,8 @@
         if (dead) return;
         i = r.i; drawDots();
         if (o.onTap) o.onTap(slot, i);
-        if (r.done) { say("Checking…", "wait"); state({ phase: "done" }); stop(); if (o.onDone) o.onDone({ session: s }); return; }
-        if (mode === "veil") { busy = false; enable(true); say("Digit " + (i + 1) + " of " + length + ". Check your phone.", "on"); }
+        if (r.done) { say("Checking…", "wait"); state({ phase: "finished" }); stop(); if (o.onDone) o.onDone({ session: s }); return; }
+        if (mode === "veil") { busy = false; enable(true); say("Digit " + (i + 1) + " of " + length + ". Check your phone.", "on"); state({ phase: "ready" }); }
         else loadStep();
       }).catch(function (err) {
         if (err.status === 409) { busy = false; return mode === "veil" ? enable(true) : loadStep(); }

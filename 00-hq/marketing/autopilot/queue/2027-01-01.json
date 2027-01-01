@@ -1,0 +1,62 @@
+{
+ "items": [
+  {
+   "id": "20270101-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-01T03:00:00+00:00",
+   "text": "చదువుకోవడానికి ఒక మంచి దారి.  \n28 కేంద్ర, రాష్ట్ర పరీక్షల కోసం ఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్.  \nతెలుగు, ఇంగ్లీష్, హిందీ భాషలలో అందుబాటులో ఉంది.  \nహైదరాబాద్ నుండి మీకోసం.  \n\n1. యాప్ డౌన్‌లోడ్ చేసి, మీ పరీక్షను ఎంచుకోండి.  \n2. రోజువారీ అధ్యయన లక్ష్యాలను సెట్ చేయండి.  \n3. మీ పురోగతిని చూసి, తదుపరి దశలను ప్లాన్ చేయండి.  \n\nAn easy way to keep your studies on track.  \nA free offline study tracker for 28 Indian state and central exams, available in Telugu, English, and Hindi.  \nBuilt in Hyderabad.  \n\n1. Download the app and choose your exam.  \n2. Set daily study targets.  \n3. Review your progress and plan next steps.  \n\n#KalpaKits #Hyderabad #StudyTracker  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "legal: 1. P0 · L25 · \"ఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్\" · Rule: Check \"free\" claims against COMPANY FACTS and prohibited offers · Fix: <one line of replacement text>"
+   ],
+   "status": "dropped",
+   "tries": 4,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-31T12:37:39.097129+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.5-flash-lite",
+    "state": "blocked",
+    "notes": "1. P0 · L25 · \"ఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్\" · Rule: Check \"free\" claims against COMPANY FACTS and prohibited offers · Fix: <one line of replacement text>"
+   }
+  },
+  {
+   "id": "20270101-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-01T14:00:00+00:00",
+   "text": "సమయం సరిపోవట్లేదా?\nఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్ ద్వారా కేంద్ర, రాష్ట్ర పరీక్షల కోసం మీ అధ్యయనాన్ని నిర్వహించండి.  \n\n1. మీ రోజువారీ అధ్యయన సమయాన్ని లాగ్ చేయండి.  \n2. ప్రతి పరీక్షకు ప్రత్యేక లక్ష్యాలను సెట్ చేయండి.  \n3. మీ పురోగతిని సమీక్షించండి.  \n\nStruggling with time?\nUse the free offline study tracker to manage your preparation for central and state exams.  \n\n1. Log your daily study time.  \n2. Set specific goals for each exam.  \n3. Review your progress daily.  \n\nhttps://kalpalabs.dpdns.org/kits/app/  \n#Hyderabad #Study #KalpaKits",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 4,
+   "results": {},
+   "card": 597,
+   "made_at": "2026-12-31T12:38:53.707238+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.5-flash-lite",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-31T12:38:59.739584+00:00"
+  }
+ ]
+}

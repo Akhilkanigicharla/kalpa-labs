@@ -108,6 +108,17 @@ open(os.path.join(root, "00-hq/ROADMAP.md"), "w").write(
     "- [ ] **C9** hq · (10 min, laptop) add a secret\n- [ ] **C10** b7 · (0 min, do NOT do) Do not buy, decide nothing\n")
 os.makedirs(os.path.join(root, "x")); open(os.path.join(root, "x/a.md"), "w").write("a")
 day = datetime.date(2026, 12, 13)
+os.environ.pop("KL_LEGAL_OLDEST", None)
+lane_q, both, _ = W.watch("legal", day, root)  # 1 Jan 2027: 4 newest plus the 2 oldest, so an old draft is reached too
+t("the oldest drafts have their own 2 slots a day on top of the 4 newest", both == ["L-K5", "L-K4", "L-K3", "L-K2", "L-K1", "L-K0"]
+  and [x["id"] for x in lane_q if x.get("lane") == "oldest"] == ["L-K1", "L-K0"])
+json.dump(lane_q[:1] + lane_q[-2:], open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))  # 1 newest and both oldest made today
+t("the oldest lane does not use up the newest drafts' slots, and stays at 2 a day", W.watch("legal", day, root)[1] == ["L-K4", "L-K3", "L-K2"])
+json.dump([{"id": f"X{i}", "status": "todo"} for i in range(W.MAX_OPEN)], open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))
+t("a full legal queue takes nothing more, old or new", W.watch("legal", day, root)[1] == [])
+os.remove(os.path.join(root, "00-hq/tasks/legal.json"))
+t("bad or blank switch values mean the normal 2, and never more than 10", [W.oldest_cap({"KL_LEGAL_OLDEST": v}) for v in ("", "x", "-1", "0", "99")] == [2, 2, 2, 0, 10])
+os.environ["KL_LEGAL_OLDEST"] = "0"  # the switch: off gives the old behaviour that the checks below describe
 queue, added, _ = W.watch("legal", day, root)
 t("legal watch takes newest public drafts first, up to 4 a day, never code, unfinished tasks or swarm stages",
   added == ["L-K5", "L-K4", "L-K3", "L-K2"] and all(x["kind"] == "legal" and x["read"][1] == W.CHECKLIST for x in queue))
@@ -150,7 +161,8 @@ t("advisory board shows each verdict", "RECOMMEND keep ₹199" in open(p).read()
 cl = open(os.path.join(ROOT, W.CHECKLIST), encoding="utf-8").read()
 t("checklist has all 30 checks", all(f"| L{i} |" in cl for i in range(1, 31)))
 for f in ("legal-reviewer", "legal-pages-keeper", "claims-checker", "sebi-data-guard", "decision-brief", "pricing-analyst",
-          "competitor-analyst", "unit-economics", "growth-analyst"):
+          "competitor-analyst", "unit-economics", "growth-analyst",
+          "first-visitor", "statistician", "store-listing", "tool-evaluator", "chart-checker", "ai-cost-advisor"):
     body = runner.playbook(f, ROOT)
     t(f"SOP {f} loads and fits the 2,500-character playbook window", 300 < len(body) < 2500 and "Fails if" in body)
 recipes = json.load(open(os.path.join(ROOT, "00-hq/agents/recurring.json"), encoding="utf-8"))["recipes"]

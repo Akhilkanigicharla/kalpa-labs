@@ -314,7 +314,7 @@
       if (!x.done && act[x.k]) kids.push(h('button', { type: 'button', class: 'btn', 'aria-label': t('gs_do') + ': ' + txt, text: t('gs_do'), on: { click: act[x.k] } }));
       return h('li', { class: x.done ? 'ok' : '' }, kids);
     });
-    var bar = h('i'); bar.style.width = Math.round(100 * g.done / g.steps.length) + '%';   // CSSOM, not a style attribute (CSP)
+    var bar = h('i'); bar.style.transform = 'translateX(' + (Math.round(100 * g.done / g.steps.length) - 100) + '%)';   // CSSOM, not a style attribute (CSP)
     return h('section', { class: 'card stack gs', 'aria-labelledby': 'gs-h' }, [h('div', { class: 'gs-head' }, [h('h2', { id: 'gs-h', text: t('gs_title') }),
       h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('gs_hide'), on: { click: function () { S.gsOff = true; save(); render(); } } }, [svg('close')])]),
       h('div', { class: 'gs-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(g.steps.length), 'aria-valuenow': String(g.done), 'aria-label': t('gs_count', { a: g.done, b: g.steps.length }) },
@@ -849,8 +849,8 @@
       h('button', { type: 'button', class: 'btn wide', text: t('restore'), on: { click: function () { file.click(); } } }), file]));
     if (kit.contact) out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('help_title') }), h('p', { class: 'muted', text: t('help_note') }), mailLink(kit.contact, 'btn wide')]));
     out.appendChild(h('button', { type: 'button', class: 'btn danger wide', text: t('reset'), on: { click: resetAll } }));
-    out.appendChild(h('p', { class: 'foot', text: t('privacy') + ' ' + t('not_official', { body: kit.body }) }));
-    out.appendChild(h('p', { class: 'foot', text: 'Kalpa Labs · Udyam UDYAM-TS-02-0382711' }));
+    out.append(h('p', { class: 'foot', text: t('privacy') + ' ' + t('not_official', { body: kit.body }) }), h('p', { class: 'foot', text: 'Kalpa Labs · Udyam UDYAM-TS-02-0382711' }),
+      h('p', { class: 'foot legal' }, ['Privacy', 'Terms', 'Refunds', 'Cookies'].map(function (x) { return h('a', { href: 'https://kalpalabs.dpdns.org/' + x.toLowerCase(), target: '_blank', rel: 'noopener noreferrer', text: x }); })));
     return out;
   }
   function mailLink(email, cls) {

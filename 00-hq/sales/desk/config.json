@@ -8,7 +8,6 @@
  "max_touches": 2,
  "skip_cooldown_days": 90,
  "max_words": 120,
- "max_links": 1,
  "near_duplicate": 0.5,
  "allowed_numbers": ["2026", "2027"],
  "sender": {
@@ -22,8 +21,11 @@
  "regions": {
   "_how": "Who may get a first email with no opt-in. IN and US: a role mailbox on the organisation's own site (business to business), US only with a postal address. EU, UK and unknown: only people who opted in or partners (GDPR / PECR; some EU countries need consent even for business mail).",
   "cold_ok": ["IN", "US"],
-  "eu_tlds": ["de", "fr", "it", "es", "nl", "be", "at", "ie", "pt", "pl", "se", "dk", "fi", "gr", "cz", "ro", "hu", "sk", "si", "hr", "bg", "lt", "lv", "ee", "lu", "mt", "cy", "eu"],
+  "eu_tlds": ["de", "fr", "it", "es", "nl", "be", "at", "ie", "pt", "pl", "se", "dk", "fi", "gr", "cz", "ro", "hu", "sk", "si", "hr", "bg", "lt", "lv", "ee", "lu", "mt", "cy", "eu", "no", "is", "li"],
+  "eu_names": ["germany", "deutschland", "france", "italy", "italia", "spain", "españa", "netherlands", "nederland", "belgium", "austria", "österreich", "ireland", "portugal", "poland", "polska", "sweden", "sverige", "denmark", "danmark", "finland", "greece", "czechia", "czech republic", "romania", "hungary", "slovakia", "slovenia", "croatia", "bulgaria", "lithuania", "latvia", "estonia", "luxembourg", "malta", "cyprus", "norway", "norge", "iceland", "liechtenstein"],
   "uk_tlds": ["uk"],
+  "uk_names": ["united kingdom", "great britain", "england", "scotland", "wales", "northern ireland"],
+  "open_tlds": ["io", "co", "ai", "me", "tv", "cc", "gg", "so", "to", "ly", "fm", "im"],
   "in_tlds": ["in"],
   "us_tlds": ["us", "edu", "gov"]
  },
@@ -31,6 +33,6 @@
   "_how": "What may be pitched per world. A product goes in only after it passes the production-grade check (00-hq/marketing/autopilot/products.json grade 'pass'); the code checks the grade again before every draft.",
   "b3": {"product": "b3-tracker", "who": "Coaching institutes and colleges preparing students for GATE, UPSC, TGPSC, SSC and bank exams, worldwide where Indian exams are taught", "ask": "would your students find a free study tracker useful, and may I send a short note they could share?"}
  },
- "banned": ["urgent", "act now", "guarantee", "guaranteed", "risk-free", "risk free", "limited time", "winner", "100%", "free money", "click here", "last chance", "don't miss"],
+ "banned": ["urgent", "act now", "guarantee", "guaranteed", "risk-free", "risk free", "limited time", "winner", "100%", "free money", "click here", "last chance", "don't miss", "cheaper", "pricing", "price", "affordable", "savings", "discount", "percent", "save you", "saves you"],
  "acronyms": ["GATE", "UPSC", "TGPSC", "TSPSC", "SSC", "CGL", "JEE", "NEET", "TET", "AI", "IBPS", "SBI", "PDF", "FAQ"]
 }

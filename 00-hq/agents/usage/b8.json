@@ -1,60 +1,75 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 2,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 3,
   "GEMINI_API_KEY|gemini-3.5-flash-lite": 1,
-  "GEMINI_API_KEY|gemini-3.6-flash": 2,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 7,
-  "GEMINI_API_KEY|gemma-4-31b-it": 7,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 3,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 1,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 4,
-  "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 1,
-  "ZAI_API_KEY|glm-4.7-flash": 15
+  "GEMINI_API_KEY|gemini-3.6-flash": 1,
+  "GEMINI_API_KEY|gemini-3.8-flash": 1,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 5,
+  "GEMINI_API_KEY|gemma-4-31b-it": 8,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 15,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 3,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 16,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 2,
+  "ZAI_API_KEY|glm-4.7-flash": 40
  },
- "date": "2026-12-25",
- "google_date": "2026-12-25",
+ "date": "2027-01-01",
+ "google_date": "2027-01-01",
+ "refused": {
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it|timeout": 1,
+  "GEMINI_API_KEY|gemma-4-31b-it|503": 1
+ },
  "spent": [],
  "spent_models": {},
  "tokens": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": [
-   8679,
-   5428,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": [
+   7224,
+   4224,
    0
   ],
   "GEMINI_API_KEY|gemini-3.5-flash-lite": [
-   3532,
-   453,
+   2448,
+   214,
    0
   ],
   "GEMINI_API_KEY|gemini-3.6-flash": [
-   7981,
-   903,
+   2530,
+   553,
    0
   ],
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
-   3857,
-   394,
+   2144,
+   173,
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
-   3960,
-   398,
+   8317,
+   677,
+   0
+  ],
+  "GROQ_API_KEY|openai/gpt-oss-120b": [
+   10572,
+   3955,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-20b": [
-   2953,
-   428,
+   4874,
+   3045,
    0
   ],
   "GROQ_API_KEY|qwen/qwen3.8-27b": [
-   5930,
-   315,
+   15610,
+   1863,
+   0
+  ],
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [
+   4529,
+   11812,
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   8388,
-   649,
-   10
+   20634,
+   952,
+   6239
   ]
  }
 }

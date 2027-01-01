@@ -32,3 +32,5 @@ The live model order is `ROUTES["advice"]` in `00-hq/agents/runner.py` (first fr
 - `00-hq/research/legal-india-2026-12-13.md`
 - `00-hq/research/agent-quality-2026-12-22.md`
 - Akhil's shared reels, screenshots and resources: `00-hq/research/resources-inventory-2026-12-22.md` (PR 170) and the `00-hq/research/reel*` notes.
+- `00-hq/agents/FREE-RESOURCES.md`
+- `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`

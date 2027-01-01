@@ -237,6 +237,11 @@ create table if not exists jobs (
   type text not null, payload jsonb not null, run_at timestamptz not null default now(),
   status text not null default 'queued', result jsonb, created_at timestamptz not null default now()
 );
+-- Composite B-Tree scale indexes (27 Dec 2026): avoid full-table scans on high-traffic lookups & queue polling.
+create index if not exists bookings_client_contact on bookings (client_id, contact, date_iso desc);
+create index if not exists members_client_expires on members (client_id, expires_on) where opted_out = false;
+create index if not exists jobs_queue_poll on jobs (status, run_at) where status = 'queued';
+create index if not exists ad_stats_client_day on ad_stats (client_id, day desc);
 
 -- Billing (A05 / P1-W2-06): Kalpa Labs → salon invoices. "Invoice" (no GST: CGST Act s.32(1)), Udyam on every invoice,
 -- one series per financial year KL/26-27/001 (≤ 16 characters). Rules + sources: 01-botbhai/research/billing-scan.md

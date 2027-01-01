@@ -1,5 +1,5 @@
 {
- "tg_offset": 492694444,
+ "tg_offset": 492694455,
  "paused": false,
  "telegram_channel": {
   "id": "-1005948662582",
@@ -21,6 +21,11 @@
    "sub": "6b2d4e9b98a5ab5c21fd88bf",
    "status": "no_channel",
    "at": "2026-12-24T20:39:56.403109+00:00"
+  },
+  "058ca6a49b38cc4c": {
+   "sub": "6b36243bbba16e95ed089bca",
+   "status": "no_channel",
+   "at": "2026-12-31T09:46:10.060668+00:00"
   }
  },
  "tokens": {},
@@ -33,5 +38,10 @@
  },
  "live_channels": [
   "telegram"
+ ],
+ "imported": [
+  "M-b8-map-story-launch-en1",
+  "M-b8-map-story-launch-en2",
+  "M-b8-map-story-launch-en3"
  ]
 }

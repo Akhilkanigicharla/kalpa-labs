@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2027-01-01",
  "money": {
   "today": {},
   "d7": {},
@@ -55,10 +55,10 @@
    "page": "open"
   }
  ],
- "deals_posted_7d": 4,
+ "deals_posted_7d": 6,
  "assigned": [
-  "CEO-b5-20261225-1",
-  "CEO-b8-20261225-2"
+  "CEO-b1-20270101-1",
+  "CEO-b1-20270101-2"
  ],
- "model": null
+ "model": "openai/gpt-oss-120b"
 }

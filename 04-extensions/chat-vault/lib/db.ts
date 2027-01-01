@@ -77,6 +77,37 @@ export async function saveChat(inc: Incoming, source: Source, now = Date.now()):
   return { chat, created: !old, added: messages.length - (old?.messages.length ?? 0) };
 }
 
+/** Chats found in the browser's own history (lib/history.ts): title and link only. A chat already in the vault keeps
+ *  everything it has; a link found before only gets a better title or a newer visit. */
+export async function saveLinks(found: { site: SiteId; siteChatId: string; url: string; title: string; generic: boolean; at: number }[], now = Date.now()) {
+  const d = await db();
+  const tx = d.transaction("chats", "readwrite");
+  let added = 0;
+  for (const f of found) {
+    const id = `${f.site}:${f.siteChatId}`;
+    const old = await tx.store.get(id);
+    const at = f.at || now;
+    if (!old) {
+      await tx.store.put({ id, site: f.site, siteChatId: f.siteChatId, title: f.title, url: f.url, createdAt: at, updatedAt: at, savedAt: now, source: "history", folderId: null, tags: [], pinned: false, messages: [] });
+      added++;
+    } else if (old.source === "history" && !old.messages.length && !old.sealed) {
+      const title = f.generic && old.title ? old.title : f.title;
+      if (title !== old.title || at > old.updatedAt) await tx.store.put({ ...old, title, updatedAt: Math.max(old.updatedAt, at) });
+    }
+  }
+  await tx.done;
+  return { found: found.length, added };
+}
+/** Takes away every link that only came from history (chats with saved messages stay). */
+export async function removeLinks() {
+  const d = await db();
+  const tx = d.transaction("chats", "readwrite");
+  let n = 0;
+  for (const c of await tx.store.getAll()) if (c.source === "history" && !c.messages.length) { await tx.store.delete(c.id); n++; }
+  await tx.done;
+  return n;
+}
+
 export async function allChats(): Promise<Chat[]> {
   const list = await (await db()).getAll("chats");
   return list.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt);

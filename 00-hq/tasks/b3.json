@@ -3919,7 +3919,7 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3937,7 +3937,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-tip-20261225.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261225.md",
+  "reviewed": "2026-12-28T00:33:43Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-tracker-parent-page",
@@ -3946,7 +3949,7 @@
   "owner": "Kavi",
   "title": "Study tracker: one page that tells a student why to open it every day",
   "details": "Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/agents/company-facts.md",
    "00-hq/site/llms.txt"
@@ -3966,6 +3969,1097 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/W-tracker-parent-page.md"
+  "output": "00-hq/knowledge/W-tracker-parent-page.md",
+  "reviewed": "2026-12-26T04:53:45Z",
+  "review_note": "legal: 1. P0 · L1 · MISSING: legal name, city, email in footer · Rule: Website footer must show legal identity · Fix: Add footer with \"Kalpa Labs, Hyderabad, [email]\"; 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance offi",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "W-first-product-pm-kits",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Product manager, exam kits (Product): What the first paid kit must have that the free tracker does not",
+  "details": "Sir said a kit goes on sale only when it is worth more than the free tracker. List what the tracker gives, what the GATE kit adds today, and the gaps, biggest first. read: 03-kits/gate-2027/README.md, 03-kits/README.md, 03-kits/ACCEPTANCE.md proof: a gap list with an accept or reject line for each checked by: product-gate target: money; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
+  "status": "rejected",
+  "read": [
+   "03-kits/gate-2027/README.md",
+   "03-kits/README.md",
+   "03-kits/ACCEPTANCE.md"
+  ],
+  "created": "2026-12-25T12:48:28+00:00",
+  "role": "product-pm-kits",
+  "checker": "product-gate",
+  "proof": "a gap list with an accept or reject line for each",
+  "updated": "2026-12-25T17:20:41Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gate",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 2
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- missing the 'Acceptance' section",
+  "lint_last": [
+   "missing the 'Acceptance' section"
+  ]
+ },
+ {
+  "id": "W-first-content-qbank",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): Ten original practice questions for one GATE CS topic",
+  "details": "Ten new questions with answers, steps and the syllabus line each one tests. No question copied from any paper. read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md proof: every answer worked out in steps checked by: content-fact-checker target: quality; product: GATE CS 2027 kit; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The questions are marked UNVERIFIED; their originality and compliance with the repo files need confirmation.",
+  "status": "rejected",
+  "read": [
+   "03-kits/gate-2027/README.md",
+   "03-kits/ACCEPTANCE.md"
+  ],
+  "created": "2026-12-25T12:49:28+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps",
+  "updated": "2026-12-28T06:22:47Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/W-first-content-qbank.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-28T06:28:07Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): The draft is marked UNVERIFIED and lacks confirmation of originality or compliance with repo files.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q01",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ap-dsc-sa Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ap-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 12 questions, lacks the required 15, and explanations are not detailed step‑by‑step as required.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ap-dsc-sa.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-29T01:22:31Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 3,
+  "output": "00-hq/knowledge/B3-Q01.md",
+  "editor_fix": 1,
+  "vigil_notes": "FIX: • Only 9 questions are present and Q9 is cut off mid-sentence; the task requires 15 complete questions.\n• Q1–Q9 state specific facts not in the repo files (YSR Shakti 2023 LPG, AP Swachh Bharat 2020 rank, Kothari Commission, RTE 25%, Piaget stage, Deci & Ryan, photosynthesis) but mark them \"verified\": true; mark UNVERIFIED or remove.\n• Each explanation cites only one source (tet2dsc.apcfss.in); content rules require the source for each claim and three sources for key claims.\n• Marking unproven claims as \"verified\": true breaks the rule that each claim be marked verified, wrong or unproven from repo evidence.\n• Q10–Q15 are missing and the Q9 explanation is unfinished, so the draft is not ready to use."
+ },
+ {
+  "id": "B3-Q02",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ap-dsc-sgt Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ap-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The RTE Act teacher‑student ratio given (1:40) is inaccurate; the correct ratio is 1:30 for primary schools, so the explanation must be corrected.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ap-dsc-sgt.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-29T00:51:57Z",
+  "kind": "long",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q02.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-29T00:56:51Z",
+  "review_note": "free editor dropped (qwen/qwen3.8-27b): The draft is a request for missing files rather than the requested 15 questions, failing to complete the task.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q03",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ap-police-constable Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ap-police-constable (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (truncated JSON, only 13 of 15 questions) and needs the missing questions and proper JSON closure.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ap-police-constable.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-29T08:51:26Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q03.md",
+  "editor_fix": 1,
+  "tries": 2,
+  "reviewed": "2026-12-29T08:55:14Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains only 13 of the required 15 questions, the JSON is truncated, and the section field is incorrect.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q04",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ap-tet Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ap-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 11 questions and total_questions is set to 15, so it’s incomplete and needs the remaining questions added.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ap-tet.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-29T09:22:44Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q04.md",
+  "editor_fix": 1,
+  "tries": 2,
+  "reviewed": "2026-12-30T00:34:16Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft contains only 11 questions while total_questions is set to 15, so it is incomplete and needs the remaining questions added.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q05",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original appsc-group-1 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for appsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (only 10 questions and JSON is cut off) and thus does not meet the requirement of 15 fully formed questions in the specified schema.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/appsc-group-1.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-29T12:53:07Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q05.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-30T00:34:16Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft contains only 14 incomplete questions and the JSON is cut off, not meeting the requirement of 15 complete questions in the specified schema.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q06",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original appsc-group-2 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for appsc-group-2 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (only 13 questions, last one cut off) and needs verification/corrections before it can be accepted.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/appsc-group-2.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-30T01:22:20Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q06.md",
+  "editor_fix": 1,
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Q9: AP Rythu Bandhu launched in 2019, not 2022; fix date or mark UNVERIFIED with correct context.\n- Q14: AMRUT and Smart Cities are separate schemes; clarify or mark UNVERIFIED.\n- Q12: Bauxite is primarily in Odisha; AP has limited deposits; verify or mark UNVERIFIED.\n- Q1: Ensure \"mature phase\" classification is standard; mark UNVERIFIED if source not in repo.\n- Q13: Joint Family is a social concept, not strictly \"defined under\" personal law; rephrase for accuracy."
+ },
+ {
+  "id": "B3-Q07",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ctet Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ctet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft is incomplete (only 12 questions, missing 3) and contains JSON syntax errors (e.g., stray “v” before options) that must be corrected.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ctet.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-30T01:27:12Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 2
+  },
+  "output": "00-hq/knowledge/B3-Q07.md",
+  "editor_fix": 1,
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Finish all 15 questions; the draft stops mid-sentence at Q9 and is not valid/complete JSON.\n- Do not mark details “verified – ctet.json” unless they appear in the provided repo file; mark unseen claims UNVERIFIED.\n- Add three sources for key claims in every explanation (Content department rule).\n- Mark each claim in explanations as verified, wrong, or unproven.\n- Keep one correct answer per question and plain short English."
+ },
+ {
+  "id": "B3-Q08",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ibps-clerk Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ibps-clerk (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The syllabus citations are too generic and may not match the required exact syllabus lines; they need to be specified precisely per the exam schema.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ibps-clerk.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-30T04:16:13Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "tries": 2,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q08.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-30T04:22:07Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The syllabus citations are generic and do not match the required exact syllabus lines per the exam schema.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q09",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ibps-po Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ibps-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "done",
+  "read": [
+   "03-kits/exam-kits/exams/ibps-po.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-25T19:22:17Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q09.md",
+  "reviewed": "2026-12-26T00:29:03Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft provides 15 original, correctly formatted IBPS‑PO Section 1 questions with four options, detailed explanations and appropriate syllabus tags, matching the required JSON schema.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q10",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ibps-rrb-clerk Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ibps-rrb-clerk (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ibps-rrb-clerk.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-30T08:20:50Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹5,000 is not in the price files or the repo files given\n- price ₹6,500 is not in the price files or the repo files given",
+  "lint_last": [
+   "price ₹5,000 is not in the price files or the repo files given",
+   "price ₹6,500 is not in the price files or the repo files given"
+  ]
+ },
+ {
+  "id": "B3-Q11",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ibps-rrb-po Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ibps-rrb-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 11 questions, lacks required syllabus line fields, and does not fully conform to the specified JSON schema.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ibps-rrb-po.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-31T00:53:15Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "tries": 3,
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "output": "00-hq/knowledge/B3-Q11.md",
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Remove the opening meta-talk about requesting files; submit only the finished question bank.\n- Provide exactly 15 complete questions; Q11 is cut off and only 11 are listed.\n- Fix incorrect answers/explanations: Q3 code should be AQNSGDQ, Q5 answer is A (BQQMF) not C, Q7 is not uniquely determined (A need not be extreme left), Q9 has duplicate options A/C.\n- Cite the source (ibps-rrb-po.json syllabus line) in each explanation and mark claims verified/wrong/unproven; ensure one correct answer per question.\n- Keep the verified syllabus line exactly: \"Reasoning (Preliminary Examination test 1): 40 questions, 40 marks, 25 minutes\"."
+ },
+ {
+  "id": "B3-Q12",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original rrb-group-d Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for rrb-group-d (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/rrb-group-d.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-31T00:54:42Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹12,000 is not in the price files or the repo files given\n- price ₹1,800, is not in the price files or the repo files given",
+  "lint_last": [
+   "price ₹12,000 is not in the price files or the repo files given",
+   "price ₹1,800, is not in the price files or the repo files given"
+  ]
+ },
+ {
+  "id": "B3-Q13",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original rrb-ntpc Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for rrb-ntpc (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/rrb-ntpc.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-26T00:24:05Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹400 is not in the price files or the repo files given",
+   "price ₹320 is not in the price files or the repo files given",
+   "price ₹350 is not in the price files or the repo files given",
+   "price ₹380 is not in the price files or the repo files given",
+   "price ₹250 is not in the price files or the repo files given"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹400 is not in the price files or the repo files given\n- price ₹320 is not in the price files or the repo files given\n- price ₹350 is not in the price files or the repo files given\n- price ₹380 is not in the price files or the repo files given\n- price ₹250 is not in the price files or the repo files given"
+ },
+ {
+  "id": "B3-Q14",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original sbi-po Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for sbi-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "done",
+  "read": [
+   "03-kits/exam-kits/exams/sbi-po.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-25T20:55:56Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q14.md",
+  "reviewed": "2026-12-26T00:29:03Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft provides 15 original, fully‑specified SBI‑PO Section 1 questions with four options, correct answers, explanations and syllabus lines, matching the required JSON schema.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q15",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ssc-cgl Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ssc-cgl (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ssc-cgl.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-26T08:30:35Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹2,400 is not in the price files or the repo files given\n- price ₹2,880 is not in the price files or the repo files given\n- price ₹480 is not in the price files or the repo files given\n- price ₹140 is not in the price files or the repo files given\n- price ₹112 is not in the price files or the repo files given",
+  "lint_last": [
+   "price ₹2,400 is not in the price files or the repo files given",
+   "price ₹2,880 is not in the price files or the repo files given",
+   "price ₹480 is not in the price files or the repo files given",
+   "price ₹140 is not in the price files or the repo files given",
+   "price ₹112 is not in the price files or the repo files given"
+  ]
+ },
+ {
+  "id": "B3-Q16",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ssc-chsl Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ssc-chsl (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ssc-chsl.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-31T06:54:32Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹240 is not in the price files or the repo files given\n- price ₹160 is not in the price files or the repo files given\n- price ₹220 is not in the price files or the repo files given",
+  "lint_last": [
+   "price ₹240 is not in the price files or the repo files given",
+   "price ₹160 is not in the price files or the repo files given",
+   "price ₹220 is not in the price files or the repo files given"
+  ]
+ },
+ {
+  "id": "B3-Q17",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ssc-gd Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ssc-gd (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): Q1 uses UNVERIFIED as the actual question, options, answer and explanation, and all 15 syllabus fields are UNVERIFIED instead of the exact syllabus lines the task requires.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ssc-gd.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2027-01-01T01:21:09Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 2
+  },
+  "tries": 3,
+  "output": "00-hq/knowledge/B3-Q17.md",
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- price ₹220 is not in the price files or the repo files given\n- price ₹240 is not in the price files or the repo files given\n- price ₹280 is not in the price files or the repo files given",
+  "lint_last": [
+   "price ₹220 is not in the price files or the repo files given",
+   "price ₹240 is not in the price files or the repo files given",
+   "price ₹280 is not in the price files or the repo files given"
+  ]
+ },
+ {
+  "id": "B3-Q18",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ssc-mts Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ssc-mts (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ssc-mts.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-31T23:52:45Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹500 is not in the price files or the repo files given",
+   "price ₹1200 is not in the price files or the repo files given",
+   "price ₹450 is not in the price files or the repo files given",
+   "price ₹750 is not in the price files or the repo files given",
+   "price ₹800 is not in the price files or the repo files given",
+   "price ₹120 is not in the price files or the repo files given"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹500 is not in the price files or the repo files given\n- price ₹1200 is not in the price files or the repo files given\n- price ₹450 is not in the price files or the repo files given\n- price ₹750 is not in the price files or the repo files given\n- price ₹800 is not in the price files or the repo files given"
+ },
+ {
+  "id": "B3-Q19",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tg-tet Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tg-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft contains only 13 questions, lacks step‑by‑step explanations, and does not provide the exact syllabus lines for each question.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-26T08:55:16Z",
+  "kind": "long",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q19.md",
+  "editor_fix": 1,
+  "tries": 1,
+  "reviewed": "2026-12-27T00:29:21Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft provides only 13 questions and the explanations/syllabus references are incomplete, so it does not meet the requirement for 15 fully‑specified items.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q20",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tgpsc-group-1 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tgpsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Missing a 15th question, some entries lack verified sources and step-by-step explanations, violating the requirement for fully sourced, original content.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/tgpsc-group-1.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-27T08:25:47Z",
+  "kind": "long",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/B3-Q20.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-27T08:36:15Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains only 9 questions and lacks a 15th question, so it does not meet the requirement for 15 original practice questions.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q21",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tgpsc-group-2 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tgpsc-group-2 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/tgpsc-group-2.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-27T08:29:10Z",
+  "kind": "long",
+  "model": "gemini-3.6-flash",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Add 3 new original questions (IDs 13‑15) to reach the required 15 questions.  \n- Complete the unfinished question (ID 12) with a full question, options, correct answer, explanation, and sources.  \n- Change every `verification_status` from “verified” to “UNVERIFIED” (or remove it) because none of the factual claims are present in the repo file.  \n- Keep only the repo file as a source for syllabus topics; mark all other external URLs as UNVERIFIED.  \n- Ensure each question explicitly references a syllabus topic listed in `03-kits/exam-kits/exams/tgpsc-group-2.json`."
+ },
+ {
+  "id": "B3-Q22",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tgpsc-group-3 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tgpsc-group-3 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks step‑by‑step explanations, uses incorrect schema fields, and the last question is incomplete.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/tgpsc-group-3.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-27T09:53:38Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/B3-Q22.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-27T09:55:10Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft does not fully match the required JSON schema and the explanations lack detailed step‑by‑step reasoning.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q23",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tgpsc-group-4 Paper I General Studies questions",
+  "details": "Write 15 original practice questions for tgpsc-group-4 (Paper I General Studies) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft contains only 14 questions, question 14 is incomplete, and explanations lack step‑by‑step detail.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/tgpsc-group-4.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2027-01-01T02:23:51Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 1
+  },
+  "output": "00-hq/knowledge/B3-Q23.md",
+  "editor_fix": 1,
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Mark every factual claim (e.g., “Mission Bhagiratha”, “Mission Kakatiya”, “Vitamin C deficiency”, etc.) as **UNVERIFIED** or provide a verified source from the repo files.  \n- Add a citation reference in each explanation (e.g., `source: https://www.tgpsc.gov.in` or a relevant JSON line).  \n- Ensure each question has exactly one correct answer and that the answer is supported by a source.  \n- Complete the unfinished question 10: finish the question, options, answer, explanation, and syllabus line.  \n- Remove any informal “Step 1…Step 5” language; keep explanations concise and factual."
+ },
+ {
+  "id": "B3-Q24",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ts-dsc-sa Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ts-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sa.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2027-01-01T01:53:20Z",
+  "kind": "long",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/B3-Q24.md",
+  "reviewed": "2027-01-01T01:58:41Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): The requested files are not available in the repository.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q25",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ts-dsc-sgt Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ts-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "review",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2027-01-01T08:51:15Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/B3-Q25.md"
+ },
+ {
+  "id": "B3-Q26",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tslprb-constable Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tslprb-constable (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/tslprb-constable.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-28T00:50:40Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 1
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Draft is not a question bank; it asks for a schema file.\n- No questions, answers, or sources provided.\n- Task requires 15 original TSLPRB Constable Section 1 questions.\n- Missing all required content elements.\n- Rewrite as a complete JSON question bank per task."
+ },
+ {
+  "id": "B3-Q27",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original upsc-cse Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for upsc-cse (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/upsc-cse.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-28T01:22:02Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Mark every fact not in the repo files (mission dates, Swadeshi year, monsoon driver, river names, Article text, Amendment details, fiscal-deficit formula, SDG/NEP specifics) as UNVERIFIED or delete it.\n- Complete all 15 questions; finish the truncated Q11 and any cut-off text.\n- Keep one correct answer per question and cite the repo syllabus topic in each explanation.\n- Tag every claim verified/wrong/unproven and add three sources for key claims.\n- Use plain short English and valid JSON."
+ },
+ {
+  "id": "OW-first-content-qbank",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Question bank author (Content): Ten original practice questions for one GATE CS topic",
+  "details": "From the open-work list (the brain handed it out). Steps: Ten new questions with answers, steps and the syllabus line each one tests. No question copied from any paper.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: every answer worked out in steps; checked by: content-fact-checker; target: quality; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
+  "status": "review",
+  "created": "2026-12-26T02:47:37+00:00",
+  "updated": "2027-01-01T11:50:47Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-content-qbank.md"
+ },
+ {
+  "id": "OW-first-product-pm-kits",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Product manager, exam kits (Product): What the first paid kit must have that the free tracker does not",
+  "details": "From the open-work list (the brain handed it out). Steps: Sir said a kit goes on sale only when it is worth more than the free tracker. List what the tracker gives, what the GATE kit adds today, and the gaps, biggest first.; read: 03-kits/gate-2027/README.md, 03-kits/README.md, 03-kits/ACCEPTANCE.md; proof: a gap list with an accept or reject line for each; checked by: product-gate; target: money; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
+  "status": "review",
+  "created": "2026-12-27T02:48:22+00:00",
+  "updated": "2027-01-01T11:51:36Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-product-pm-kits.md"
+ },
+ {
+  "id": "OW-tracker-parent-page",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Study tracker: one page that tells a student why to open it every day",
+  "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-27T02:48:51+00:00",
+  "updated": "2027-01-01T16:54:26Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- too thin: 75 words, at least 80 needed",
+  "reopened": 1,
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "lint_last": [
+   "too thin: 75 words, at least 80 needed"
+  ],
+  "draft_prev": "Study Tracker\n\nKeep your prep on track. This is a free study tracker for Indian government and GATE exams (`00-hq/site/llms.txt`).\n\nIt helps you manage your daily study goals.\nHow it picks today's topics: [UNVERIFIED]\nWhat happens if you miss a day: [UNVERIFIED]\nIt works offline [UNVERIFIED].\nYour data stays on your phone and nothing leaves the device [UNVERIFIED].\n\n[Open Tracker]\nOne day at a time.\n\n***\n\nKalpa Labs, Hyderabad (`00-hq/site/llms.txt`)\nEmail: [UNVERIFIED]\nGrievance Officer: [UNVERIFIED]",
+  "best_rank": -1,
+  "last_error": "no model answered"
+ },
+ {
+  "id": "W-QUEST-b3e",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Quest b3e: Exam kits: a week of channel posts and ten picture posts",
+  "details": "Drafts only, nothing is posted. Seven short channel posts and ten texts for picture posts (title of at most 60 letters, two lines, the free tracker as the next step). Every fact comes from the files. No promise of marks or a job, and no kit offered for sale.",
+  "status": "review",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/ACCEPTANCE.md"
+  ],
+  "created": "2026-12-31T09:17:17+00:00",
+  "role": "mkt-community",
+  "checker": "mkt-gate",
+  "proof": "17 numbered drafts, each fact in the files",
+  "updated": "2027-01-01T13:31:40Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-QUEST-b3e.md"
+ },
+ {
+  "id": "R-b3-tip-20270101",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "review",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2027-01-01T13:52:13Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20270101.md"
  }
 ]

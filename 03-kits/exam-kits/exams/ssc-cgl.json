@@ -1,475 +1,510 @@
 {
- "name": "SSC CGL",
- "name_te": "ఎస్ఎస్సీ సీజీఎల్",
- "family": "Central Government",
- "body": "Staff Selection Commission",
- "official_url": "https://ssc.gov.in",
- "languages": [
-  "en",
-  "hi",
-  "te"
- ],
- "pattern": "Computer-based, objective multiple-choice (CGL 2026). Tier-I: 4 subjects × 25 questions × 50 marks, 1 hour, −0.50 per wrong answer. Tier-II Paper-I, all posts, −1 per wrong answer: Section-I 60 questions (180 marks) and Section-II 70 questions (210 marks) count for merit; Computer test (20 questions, 60 marks) and Data Entry Speed Test only qualify. Paper-II Statistics and Paper-III Finance and Economics (200 marks each, −0.50 per wrong answer) are post-specific; Paper-III is not in this kit.",
- "papers": [
-  {
-   "name": "Tier-I",
-   "sections": [
-    {
-     "name": "General Intelligence and Reasoning",
-     "questions": 25,
-     "marks": 50,
-     "topics": [
-      "Analogies: semantic analogy, symbolic/number analogy and figural analogy",
-      "Similarities and differences",
-      "Classification: semantic classification, symbolic/number classification and figural classification",
-      "Series: semantic series, arithmetic number series, figural series and non-verbal series",
-      "Problem solving, analysis, judgment and decision making",
-      "Visual memory, discrimination and observation",
-      "Relationship concepts",
-      "Arithmetical reasoning",
-      "Statement conclusion and syllogistic reasoning",
-      "Word building",
-      "Coding and de-coding",
-      "Numerical operations and symbolic operations",
-      "Trends",
-      "Space orientation (spatial orientation) and space visualization",
-      "Venn diagrams",
-      "Drawing inferences",
-      "Punched hole / pattern-folding and un-folding",
-      "Figural pattern-folding and completion",
-      "Indexing, address matching, date and city matching",
-      "Classification of centre codes/roll numbers",
-      "Small and capital letters/numbers coding, decoding and classification",
-      "Embedded figures",
-      "Critical thinking",
-      "Emotional intelligence and social intelligence"
-     ]
-    },
-    {
-     "name": "General Awareness",
-     "questions": 25,
-     "marks": 50,
-     "topics": [
-      "General awareness of the environment and its application to society",
-      "Knowledge of current events",
-      "Matters of every day observations and experience in their scientific aspect, as may be expected of any educated person",
-      "India and its neighboring countries: History",
-      "India and its neighboring countries: Culture",
-      "India and its neighboring countries: Geography",
-      "India and its neighboring countries: Economic Scene",
-      "India and its neighboring countries: General Policy",
-      "India and its neighboring countries: Scientific Research"
-     ]
-    },
-    {
-     "name": "Quantitative Aptitude",
-     "questions": 25,
-     "marks": 50,
-     "topics": [
-      "Computation of whole numbers, decimals and fractions",
-      "Relationships between numbers",
-      "Percentages",
-      "Ratio and proportion",
-      "Square roots",
-      "Averages",
-      "Interest",
-      "Profit and loss",
-      "Discount",
-      "Partnership business",
-      "Mixture and alligation",
-      "Time and distance",
-      "Time and work",
-      "Basic algebraic identities of school algebra and elementary surds",
-      "Graphs of linear equations",
-      "Triangle and its various kinds of centres",
-      "Congruence and similarity of triangles",
-      "Circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
-      "Triangle, quadrilaterals, regular polygons and circle",
-      "Right prism, right circular cone and right circular cylinder",
-      "Sphere, hemispheres and rectangular parallelepiped",
-      "Regular right pyramid with triangular or square base",
-      "Trigonometric ratio, degree and radian measures",
-      "Standard identities and complementary angles",
-      "Heights and distances",
-      "Histogram, frequency polygon, bar diagram and pie chart"
-     ]
-    },
-    {
-     "name": "English Comprehension",
-     "questions": 25,
-     "marks": 50,
-     "topics": [
-      "Ability to understand correct English",
-      "Basic comprehension",
-      "Writing ability"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Tier-II Paper-I",
-   "sections": [
-    {
-     "name": "Section-I A: Mathematical Abilities",
-     "questions": 30,
-     "marks": 90,
-     "topics": [
-      "Number Systems: computation of whole number, decimal and fractions; relationship between numbers",
-      "Fundamental arithmetical operations: percentages, ratio and proportion, square roots, averages, interest (simple and compound)",
-      "Fundamental arithmetical operations: profit and loss, discount, partnership business, mixture and alligation, time and distance, time and work",
-      "Algebra: basic algebraic identities of school algebra and elementary surds (simple problems) and graphs of linear equations",
-      "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
-      "Mensuration: triangle, quadrilaterals, regular polygons, circle, right prism, right circular cone, right circular cylinder, sphere, hemispheres, rectangular parallelepiped, regular right pyramid with triangular or square base",
-      "Trigonometry: trigonometric ratios, complementary angles, height and distances (simple problems only), standard identities like sin²θ + cos²θ = 1 etc.",
-      "Statistics and probability: use of tables and graphs: histogram, frequency polygon, bar-diagram, pie-chart",
-      "Statistics and probability: measures of central tendency: mean, median, mode, standard deviation",
-      "Statistics and probability: calculation of simple probabilities"
-     ]
-    },
-    {
-     "name": "Section-I B: Reasoning and General Intelligence",
-     "questions": 30,
-     "marks": 90,
-     "topics": [
-      "Tier-II reasoning: semantic analogy, symbolic/number analogy and figural analogy",
-      "Tier-II reasoning: semantic classification, symbolic/number classification and figural classification",
-      "Tier-II reasoning: semantic series, number series, figural series and trends",
-      "Tier-II reasoning: symbolic operations, numerical operations, word building, coding and de-coding",
-      "Tier-II reasoning: space orientation, Venn diagrams, drawing inferences, punched hole / pattern-folding and unfolding, figural pattern-folding and completion, embedded figures",
-      "Tier-II reasoning: critical thinking, problem solving, emotional intelligence, social intelligence, other sub-topics, if any"
-     ]
-    },
-    {
-     "name": "Section-II A: English Language and Comprehension",
-     "questions": 45,
-     "marks": 135,
-     "topics": [
-      "Vocabulary",
-      "Grammar",
-      "Sentence structure",
-      "Synonyms / homonyms and their correct usage",
-      "Antonyms and their correct usage",
-      "Spot the error",
-      "Fill in the blanks",
-      "Spellings / detecting mis-spelt words",
-      "Idioms and phrases",
-      "One word substitution",
-      "Improvement of sentences",
-      "Active / passive voice of verbs",
-      "Conversion into direct / indirect narration",
-      "Shuffling of sentence parts",
-      "Shuffling of sentences in a passage",
-      "Cloze passage",
-      "Comprehension passage: three or more paragraphs; at least one simple one based on a book or a story, the other two on current affairs, based on a report or an editorial"
-     ]
-    },
-    {
-     "name": "Section-II B: General Awareness",
-     "questions": 25,
-     "marks": 75,
-     "topics": [
-      "Tier-II general awareness of the environment around the candidates and its application to society",
-      "Tier-II general awareness: knowledge of current events and of such matters of everyday observation and experience in their scientific aspect as may be expected of an educated person",
-      "Tier-II general awareness: India and its neighboring countries, especially History, Culture, Geography, Economic Scene, General policy and scientific research"
-     ]
-    },
-    {
-     "name": "Section-III: Computer Knowledge Test",
-     "questions": 20,
-     "marks": 60,
-     "topics": [
-      "Computer Basics: organization of a computer, Central Processing Unit (CPU), input/output devices",
-      "Computer Basics: computer memory, memory organization, back up devices, PORTs, Windows Explorer, keyboard shortcuts",
-      "Software: Windows Operating system including basics of Microsoft Office like MS Word, MS Excel and Power Point etc.",
-      "Working with Internet and e-mails: web browsing and searching, downloading and uploading, managing an e-mail account, e-banking",
-      "Basics of networking and cyber security: networking devices and protocols",
-      "Basics of networking and cyber security: network and information security threats (like hacking, virus, worms, Trojan etc.) and preventive measures"
-     ]
-    },
-    {
-     "name": "Section-IV: Data Entry Speed Test",
-     "questions": null,
-     "marks": null,
-     "topics": [
-      "Data Entry Speed Test (DEST): a passage of about 2000 key depressions for a duration of 15 minutes"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Tier-II Paper-II: Statistics",
-   "sections": [
-    {
-     "name": "Statistics (only for Junior Statistical Officer and Statistical Investigator Grade-II)",
-     "questions": 100,
-     "marks": 200,
-     "topics": [
-      "Collection, Classification and Presentation of Statistical Data: primary and secondary data, methods of data collection; tabulation of data; graphs and charts; frequency distributions; diagrammatic presentation of frequency distributions",
-      "Measures of Central Tendency: common measures of central tendency (mean, median and mode); partition values (quartiles, deciles, percentiles)",
-      "Measures of Dispersion: common measures of dispersion (range, quartile deviations, mean deviation and standard deviation); measures of relative dispersion",
-      "Moments, Skewness and Kurtosis: different types of moments and their relationship; meaning of skewness and kurtosis; different measures of skewness and kurtosis",
-      "Correlation and Regression: scatter diagram; simple correlation coefficient; simple regression lines; Spearman's rank correlation; measures of association of attributes; multiple regression; multiple and partial correlation (for three variables only)",
-      "Probability Theory: meaning of probability; different definitions of probability; conditional probability; compound probability; independent events; Bayes' theorem",
-      "Random Variable and Probability Distributions: random variable; probability functions; expectation and variance of a random variable; higher moments of a random variable; Binomial, Poisson, Normal and Exponential distributions; joint distribution of two random variable (discrete)",
-      "Sampling Theory: concept of population and sample; parameter and statistic, sampling and non-sampling errors; probability and non-probability sampling techniques (simple random sampling, stratified sampling, multistage sampling, multiphase sampling, cluster sampling, systematic sampling, purposive sampling, convenience sampling and quota sampling); sampling distribution (statement only); sample size decisions",
-      "Statistical Inference: point estimation and interval estimation, properties of a good estimator, methods of estimation (moments method, maximum likelihood method, least squares method), testing of hypothesis, basic concept of testing, small sample and large sample tests, tests based on Z, t, Chi-square and F statistic, confidence intervals",
-      "Analysis of Variance: analysis of one-way classified data and two-way classified data",
-      "Time Series Analysis: components of time series, determinations of trend component by different methods, measurement of seasonal variation by different methods",
-      "Index Numbers: meaning of index numbers, problems in the construction of index numbers, types of index number, different formulae, base shifting and splicing of index numbers, cost of living index numbers, uses of index numbers"
-     ]
-    }
-   ]
-  }
- ],
- "sources": [
-  "https://ssc.gov.in",
-  "https://ssc.gov.in/home/notice-board",
-  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
- ],
- "id": "ssc-cgl",
- "checked": "2026-12-05",
- "resources": {
-  "checked": "2026-11-07",
-  "official": [
-   {
-    "title": "SSC CGL 2026 notice (eligibility, posts, dates)",
-    "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
-   },
-   {
-    "title": "CGL 2024 scheme and syllabus (PDF on the SSC syllabus page; older than the 2026 notice above)",
-    "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Syllabus/CGL-syllabus-169635-.pdf"
-   },
-   {
-    "title": "Scheme of examination (all SSC exams)",
-    "url": "https://ssc.gov.in/for-candidates/scheme-of-examination"
-   },
-   {
-    "title": "SSC official website (admit cards, answer keys, results)",
-    "url": "https://ssc.gov.in/"
-   }
+  "name": "SSC CGL",
+  "name_te": "ఎస్ఎస్సీ సీజీఎల్",
+  "family": "Central Government",
+  "body": "Staff Selection Commission",
+  "official_url": "https://ssc.gov.in",
+  "languages": [
+    "en",
+    "hi",
+    "te"
   ],
-  "mocks": [
-   {
-    "title": "PracticeMock: 1 free full Tier 1 + 1 free Tier 2 mock, 300+ free topic quizzes",
-    "url": "https://www.practicemock.com/ssc-cgl-test-series/",
-    "note": "Free tier; Hindi + English"
-   },
-   {
-    "title": "Prepp: free full SSC CGL Tier 1 tests",
-    "url": "https://prepp.in/ssc-cgl-exam/mock-test",
-    "note": "Free tier; may ask you to sign up",
-    "bot_blocked": "2026-11-07"
-   }
+  "pattern": "Computer-based, objective multiple-choice (CGL 2026). Tier-I: 4 subjects × 25 questions × 50 marks, 1 hour, −0.50 per wrong answer. Tier-II Paper-I, all posts, −1 per wrong answer: Section-I 60 questions (180 marks) and Section-II 70 questions (210 marks) count for merit; Computer test (20 questions, 60 marks) and Data Entry Speed Test only qualify. Paper-II Statistics and Paper-III Finance and Economics (200 marks each, −0.50 per wrong answer) are post-specific; Paper-III is not in this kit.",
+  "papers": [
+    {
+      "name": "Tier-I",
+      "sections": [
+        {
+          "name": "General Intelligence and Reasoning",
+          "questions": 25,
+          "marks": 50,
+          "topics": [
+            "Analogies: semantic analogy, symbolic/number analogy and figural analogy",
+            "Similarities and differences",
+            "Classification: semantic classification, symbolic/number classification and figural classification",
+            "Series: semantic series, arithmetic number series, figural series and non-verbal series",
+            "Problem solving, analysis, judgment and decision making",
+            "Visual memory, discrimination and observation",
+            "Relationship concepts",
+            "Arithmetical reasoning",
+            "Statement conclusion and syllogistic reasoning",
+            "Word building",
+            "Coding and de-coding",
+            "Numerical operations and symbolic operations",
+            "Trends",
+            "Space orientation (spatial orientation) and space visualization",
+            "Venn diagrams",
+            "Drawing inferences",
+            "Punched hole / pattern-folding and un-folding",
+            "Figural pattern-folding and completion",
+            "Indexing, address matching, date and city matching",
+            "Classification of centre codes/roll numbers",
+            "Small and capital letters/numbers coding, decoding and classification",
+            "Embedded figures",
+            "Critical thinking",
+            "Emotional intelligence and social intelligence"
+          ]
+        },
+        {
+          "name": "General Awareness",
+          "questions": 25,
+          "marks": 50,
+          "topics": [
+            "General awareness of the environment and its application to society",
+            "Knowledge of current events",
+            "Matters of every day observations and experience in their scientific aspect, as may be expected of any educated person",
+            "India and its neighboring countries: History",
+            "India and its neighboring countries: Culture",
+            "India and its neighboring countries: Geography",
+            "India and its neighboring countries: Economic Scene",
+            "India and its neighboring countries: General Policy",
+            "India and its neighboring countries: Scientific Research"
+          ]
+        },
+        {
+          "name": "Quantitative Aptitude",
+          "questions": 25,
+          "marks": 50,
+          "topics": [
+            "Computation of whole numbers, decimals and fractions",
+            "Relationships between numbers",
+            "Percentages",
+            "Ratio and proportion",
+            "Square roots",
+            "Averages",
+            "Interest",
+            "Profit and loss",
+            "Discount",
+            "Partnership business",
+            "Mixture and alligation",
+            "Time and distance",
+            "Time and work",
+            "Basic algebraic identities of school algebra and elementary surds",
+            "Graphs of linear equations",
+            "Triangle and its various kinds of centres",
+            "Congruence and similarity of triangles",
+            "Circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
+            "Triangle, quadrilaterals, regular polygons and circle",
+            "Right prism, right circular cone and right circular cylinder",
+            "Sphere, hemispheres and rectangular parallelepiped",
+            "Regular right pyramid with triangular or square base",
+            "Trigonometric ratio, degree and radian measures",
+            "Standard identities and complementary angles",
+            "Heights and distances",
+            "Histogram, frequency polygon, bar diagram and pie chart"
+          ]
+        },
+        {
+          "name": "English Comprehension",
+          "questions": 25,
+          "marks": 50,
+          "topics": [
+            "Ability to understand correct English",
+            "Basic comprehension",
+            "Writing ability"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tier-II Paper-I",
+      "sections": [
+        {
+          "name": "Section-I A: Mathematical Abilities",
+          "questions": 30,
+          "marks": 90,
+          "topics": [
+            "Number Systems: computation of whole number, decimal and fractions; relationship between numbers",
+            "Fundamental arithmetical operations: percentages, ratio and proportion, square roots, averages, interest (simple and compound)",
+            "Fundamental arithmetical operations: profit and loss, discount, partnership business, mixture and alligation, time and distance, time and work",
+            "Algebra: basic algebraic identities of school algebra and elementary surds (simple problems) and graphs of linear equations",
+            "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles",
+            "Mensuration: triangle, quadrilaterals, regular polygons, circle, right prism, right circular cone, right circular cylinder, sphere, hemispheres, rectangular parallelepiped, regular right pyramid with triangular or square base",
+            "Trigonometry: trigonometric ratios, complementary angles, height and distances (simple problems only), standard identities like sin²θ + cos²θ = 1 etc.",
+            "Statistics and probability: use of tables and graphs: histogram, frequency polygon, bar-diagram, pie-chart",
+            "Statistics and probability: measures of central tendency: mean, median, mode, standard deviation",
+            "Statistics and probability: calculation of simple probabilities"
+          ]
+        },
+        {
+          "name": "Section-I B: Reasoning and General Intelligence",
+          "questions": 30,
+          "marks": 90,
+          "topics": [
+            "Tier-II reasoning: semantic analogy, symbolic/number analogy and figural analogy",
+            "Tier-II reasoning: semantic classification, symbolic/number classification and figural classification",
+            "Tier-II reasoning: semantic series, number series, figural series and trends",
+            "Tier-II reasoning: symbolic operations, numerical operations, word building, coding and de-coding",
+            "Tier-II reasoning: space orientation, Venn diagrams, drawing inferences, punched hole / pattern-folding and unfolding, figural pattern-folding and completion, embedded figures",
+            "Tier-II reasoning: critical thinking, problem solving, emotional intelligence, social intelligence, other sub-topics, if any"
+          ]
+        },
+        {
+          "name": "Section-II A: English Language and Comprehension",
+          "questions": 45,
+          "marks": 135,
+          "topics": [
+            "Vocabulary",
+            "Grammar",
+            "Sentence structure",
+            "Synonyms / homonyms and their correct usage",
+            "Antonyms and their correct usage",
+            "Spot the error",
+            "Fill in the blanks",
+            "Spellings / detecting mis-spelt words",
+            "Idioms and phrases",
+            "One word substitution",
+            "Improvement of sentences",
+            "Active / passive voice of verbs",
+            "Conversion into direct / indirect narration",
+            "Shuffling of sentence parts",
+            "Shuffling of sentences in a passage",
+            "Cloze passage",
+            "Comprehension passage: three or more paragraphs; at least one simple one based on a book or a story, the other two on current affairs, based on a report or an editorial"
+          ]
+        },
+        {
+          "name": "Section-II B: General Awareness",
+          "questions": 25,
+          "marks": 75,
+          "topics": [
+            "Tier-II general awareness of the environment around the candidates and its application to society",
+            "Tier-II general awareness: knowledge of current events and of such matters of everyday observation and experience in their scientific aspect as may be expected of an educated person",
+            "Tier-II general awareness: India and its neighboring countries, especially History, Culture, Geography, Economic Scene, General policy and scientific research"
+          ]
+        },
+        {
+          "name": "Section-III: Computer Knowledge Test",
+          "questions": 20,
+          "marks": 60,
+          "topics": [
+            "Computer Basics: organization of a computer, Central Processing Unit (CPU), input/output devices",
+            "Computer Basics: computer memory, memory organization, back up devices, PORTs, Windows Explorer, keyboard shortcuts",
+            "Software: Windows Operating system including basics of Microsoft Office like MS Word, MS Excel and Power Point etc.",
+            "Working with Internet and e-mails: web browsing and searching, downloading and uploading, managing an e-mail account, e-banking",
+            "Basics of networking and cyber security: networking devices and protocols",
+            "Basics of networking and cyber security: network and information security threats (like hacking, virus, worms, Trojan etc.) and preventive measures"
+          ]
+        },
+        {
+          "name": "Section-IV: Data Entry Speed Test",
+          "questions": null,
+          "marks": null,
+          "topics": [
+            "Data Entry Speed Test (DEST): a passage of about 2000 key depressions for a duration of 15 minutes"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tier-II Paper-II: Statistics",
+      "sections": [
+        {
+          "name": "Statistics (only for Junior Statistical Officer and Statistical Investigator Grade-II)",
+          "questions": 100,
+          "marks": 200,
+          "topics": [
+            "Collection, Classification and Presentation of Statistical Data: primary and secondary data, methods of data collection; tabulation of data; graphs and charts; frequency distributions; diagrammatic presentation of frequency distributions",
+            "Measures of Central Tendency: common measures of central tendency (mean, median and mode); partition values (quartiles, deciles, percentiles)",
+            "Measures of Dispersion: common measures of dispersion (range, quartile deviations, mean deviation and standard deviation); measures of relative dispersion",
+            "Moments, Skewness and Kurtosis: different types of moments and their relationship; meaning of skewness and kurtosis; different measures of skewness and kurtosis",
+            "Correlation and Regression: scatter diagram; simple correlation coefficient; simple regression lines; Spearman's rank correlation; measures of association of attributes; multiple regression; multiple and partial correlation (for three variables only)",
+            "Probability Theory: meaning of probability; different definitions of probability; conditional probability; compound probability; independent events; Bayes' theorem",
+            "Random Variable and Probability Distributions: random variable; probability functions; expectation and variance of a random variable; higher moments of a random variable; Binomial, Poisson, Normal and Exponential distributions; joint distribution of two random variable (discrete)",
+            "Sampling Theory: concept of population and sample; parameter and statistic, sampling and non-sampling errors; probability and non-probability sampling techniques (simple random sampling, stratified sampling, multistage sampling, multiphase sampling, cluster sampling, systematic sampling, purposive sampling, convenience sampling and quota sampling); sampling distribution (statement only); sample size decisions",
+            "Statistical Inference: point estimation and interval estimation, properties of a good estimator, methods of estimation (moments method, maximum likelihood method, least squares method), testing of hypothesis, basic concept of testing, small sample and large sample tests, tests based on Z, t, Chi-square and F statistic, confidence intervals",
+            "Analysis of Variance: analysis of one-way classified data and two-way classified data",
+            "Time Series Analysis: components of time series, determinations of trend component by different methods, measurement of seasonal variation by different methods",
+            "Index Numbers: meaning of index numbers, problems in the construction of index numbers, types of index number, different formulae, base shifting and splicing of index numbers, cost of living index numbers, uses of index numbers"
+          ]
+        }
+      ]
+    }
   ],
-  "channels": [
-   {
-    "subject": "Maths",
-    "name": "Abhinay Maths",
-    "url": "https://www.youtube.com/@ABHINAYMATHS",
-    "lang": "Hindi"
-   },
-   {
-    "subject": "Maths (DI, advanced)",
-    "name": "Vidyagram (Aditya Ranjan)",
-    "url": "https://www.youtube.com/@VIDYAGRAM_AR",
-    "lang": "Hindi"
-   },
-   {
-    "subject": "English",
-    "name": "English With Rani Mam",
-    "url": "https://www.youtube.com/@EnglishWithRaniMam",
-    "lang": "Hindi + English"
-   },
-   {
-    "subject": "Reasoning",
-    "name": "Reasoning By Piyush Varshney",
-    "url": "https://www.youtube.com/@reasoningbypiyushvarshney",
-    "lang": "Hindi"
-   },
-   {
-    "subject": "GK / GS",
-    "name": "PARMAR SSC",
-    "url": "https://www.youtube.com/@parmarssc",
-    "lang": "Hindi + English"
-   },
-   {
-    "subject": "All subjects",
-    "name": "Adda247 SSC CGL",
-    "url": "https://www.youtube.com/@SSCCGLAdda247",
-    "lang": "Hindi + English"
-   },
-   {
-    "subject": "All subjects",
-    "name": "SSC Testbook",
-    "url": "https://www.youtube.com/@SSCTestbook",
-    "lang": "Hindi + English"
-   },
-   {
-    "subject": "Current affairs",
-    "name": "StudyIQ",
-    "url": "https://www.youtube.com/@StudyIQEducationLtd",
-    "lang": "Hindi + English"
-   }
-  ]
- },
- "topic_videos": {
-  "Analogies: semantic analogy, symbolic/number analogy and figural analogy": {
-   "url": "https://www.youtube.com/watch?v=R8LRbeFFw5o",
-   "channel": "Adda247 SSC CGL"
-  },
-  "Statement conclusion and syllogistic reasoning": {
-   "url": "https://www.youtube.com/watch?v=SG7tkRjaCac",
-   "channel": "Adda247 SSC CGL"
-  },
-  "Knowledge of current events": {
-   "url": "https://www.youtube.com/watch?v=zEw2EL6pcNU",
-   "channel": "Parcham Classes (watch the latest month)"
-  },
-  "India and its neighboring countries: History": {
-   "url": "https://www.youtube.com/watch?v=LPuWoqQNUuM",
-   "channel": "PARMAR SSC"
-  },
-  "India and its neighboring countries: Geography": {
-   "url": "https://www.youtube.com/watch?v=2hQPfIfCaxU",
-   "channel": "Parcham Classes"
-  },
-  "Computation of whole numbers, decimals and fractions": {
-   "url": "https://www.youtube.com/watch?v=5rZBdmYZdpo",
-   "channel": "Feel Free to Learn"
-  },
-  "Percentages": {
-   "url": "https://www.youtube.com/watch?v=6zejYctLMzM",
-   "channel": "Viral Maths (zero to advanced)"
-  },
-  "Time and distance": {
-   "url": "https://www.youtube.com/watch?v=ZMBRPmtPWXs",
-   "channel": "Rakesh Yadav"
-  },
-  "Histogram, frequency polygon, bar diagram and pie chart": {
-   "url": "https://www.youtube.com/watch?v=CxuYpoEyK5M",
-   "channel": "Vidyagram (Aditya Ranjan)"
-  },
-  "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles": {
-   "url": "https://www.youtube.com/watch?v=2mVySszNijg",
-   "channel": "Abhishek Ojha"
-  },
-  "Trigonometry: trigonometric ratios, complementary angles, height and distances (simple problems only), standard identities like sin²θ + cos²θ = 1 etc.": {
-   "url": "https://www.youtube.com/watch?v=YPpPOKf5p8g",
-   "channel": "Adda247 SSC CGL"
-  },
-  "Statistics and probability: measures of central tendency: mean, median, mode, standard deviation": {
-   "url": "https://www.youtube.com/watch?v=dAAUe1BntHc",
-   "channel": "Gagan Pratap Maths"
-  },
-  "Synonyms / homonyms and their correct usage": {
-   "url": "https://www.youtube.com/watch?v=itqTHe1Qsjo",
-   "channel": "SSC Wallah (series)"
-  },
-  "Spot the error": {
-   "url": "https://www.youtube.com/watch?v=3MLPpnWwwxQ",
-   "channel": "SSC Wallah (zero to hero)"
-  },
-  "Active / passive voice of verbs": {
-   "url": "https://www.youtube.com/watch?v=ebGnEqRmu0M",
-   "channel": "Aman Sir English"
-  },
-  "Cloze passage": {
-   "url": "https://www.youtube.com/watch?v=iEPjTlDfjME",
-   "channel": "English Neetu Singh"
-  },
-  "Computer Basics: organization of a computer, Central Processing Unit (CPU), input/output devices": {
-   "url": "https://www.youtube.com/watch?v=6fBWo9XKApY",
-   "channel": "Simplicrack (free full course)"
-  }
- },
- "guide": {
+  "sources": [
+    "https://ssc.gov.in",
+    "https://ssc.gov.in/home/notice-board",
+    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+  ],
+  "id": "ssc-cgl",
   "checked": "2026-12-05",
-  "sections": [
-   {
-    "h": "The exam",
-    "h_te": "పరీక్ష",
-    "items": [
-     {
-      "en": "Two tiers, both on a computer. Tier I only qualifies you for Tier II. The final merit list uses Tier II marks alone.",
-      "te": "రెండు దశలు, రెండూ కంప్యూటర్‌పైనే. టైర్ I కేవలం టైర్ IIకి అర్హత కోసం. తుది మెరిట్ జాబితా టైర్ II మార్కులతోనే తయారవుతుంది."
-     },
-     {
-      "en": "Tier I: 100 questions, 200 marks, 1 hour. Four subjects of 25 questions each: Reasoning, General Awareness, Quantitative Aptitude, English. Each subject has its own 15-minute timer. Each wrong answer costs 0.50 marks.",
-      "te": "టైర్ I: 100 ప్రశ్నలు, 200 మార్కులు, 1 గంట. నాలుగు సబ్జెక్టులు, ఒక్కోదానిలో 25 ప్రశ్నలు: రీజనింగ్, జనరల్ అవేర్‌నెస్, క్వాంటిటేటివ్ ఆప్టిట్యూడ్, ఇంగ్లీష్. ప్రతి సబ్జెక్టుకు విడిగా 15 నిమిషాల టైమర్ ఉంటుంది. ప్రతి తప్పు జవాబుకు 0.50 మార్కులు తగ్గుతాయి."
-     },
-     {
-      "en": "Tier I questions come in English and Hindi. The English section is in English only.",
-      "te": "టైర్ I ప్రశ్నలు ఇంగ్లీష్, హిందీ భాషల్లో ఉంటాయి. ఇంగ్లీష్ విభాగం ఇంగ్లీష్‌లో మాత్రమే."
-     },
-     {
-      "en": "Tier II Paper I is for every post. Section I (Maths, Reasoning): 60 questions, 180 marks. Section II (English, General Awareness): 70 questions, 210 marks. Each wrong answer costs 1 mark.",
-      "te": "టైర్ II పేపర్ I అన్ని పోస్టులకూ ఉంటుంది. సెక్షన్ I (మ్యాథ్స్, రీజనింగ్): 60 ప్రశ్నలు, 180 మార్కులు. సెక్షన్ II (ఇంగ్లీష్, జనరల్ అవేర్‌నెస్): 70 ప్రశ్నలు, 210 మార్కులు. ప్రతి తప్పు జవాబుకు 1 మార్కు తగ్గుతుంది."
-     },
-     {
-      "en": "The Computer Knowledge test (20 questions, 60 marks) and the Data Entry Speed Test only need a pass. Their marks are not added to the merit.",
-      "te": "కంప్యూటర్ నాలెడ్జ్ టెస్ట్ (20 ప్రశ్నలు, 60 మార్కులు), డేటా ఎంట్రీ స్పీడ్ టెస్ట్‌లలో అర్హత సాధిస్తే చాలు. వాటి మార్కులు మెరిట్‌లో కలపరు."
-     },
-     {
-      "en": "Minimum marks to qualify, in Tier I and in each merit section of Tier II: 30% for unreserved, 25% for OBC and EWS, 20% for all other categories.",
-      "te": "అర్హతకు కనీస మార్కులు, టైర్ Iలోనూ టైర్ II మెరిట్ సెక్షన్లలోనూ: అన్‌రిజర్వ్‌డ్‌కు 30%, ఓబీసీ, ఈడబ్ల్యూఎస్‌కు 25%, మిగతా అన్ని కేటగిరీలకు 20%."
-     },
-     {
-      "en": "The exam runs in many shifts. SSC normalises the marks of the shifts by its published method before it fixes cut-offs.",
-      "te": "పరీక్ష అనేక షిఫ్టుల్లో జరుగుతుంది. కట్-ఆఫ్‌లు నిర్ణయించే ముందు SSC తాను ప్రకటించిన పద్ధతిలో షిఫ్టుల మార్కులను నార్మలైజ్ చేస్తుంది."
-     },
-     {
-      "en": "Paper II (Statistics) is only for the Junior Statistical Officer and Statistical Investigator posts. Not applying for them? Untick it under My papers.",
-      "te": "పేపర్ II (స్టాటిస్టిక్స్) జూనియర్ స్టాటిస్టికల్ ఆఫీసర్, స్టాటిస్టికల్ ఇన్వెస్టిగేటర్ పోస్టులకు మాత్రమే. వాటికి దరఖాస్తు చేయడం లేదా? 'నా పేపర్లు'లో దాని టిక్ తీసేయండి."
-     }
+  "resources": {
+    "checked": "2026-11-07",
+    "official": [
+      {
+        "title": "SSC CGL 2026 notice (eligibility, posts, dates)",
+        "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"
+      },
+      {
+        "title": "CGL 2024 scheme and syllabus (PDF on the SSC syllabus page; older than the 2026 notice above)",
+        "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Syllabus/CGL-syllabus-169635-.pdf"
+      },
+      {
+        "title": "Scheme of examination (all SSC exams)",
+        "url": "https://ssc.gov.in/for-candidates/scheme-of-examination"
+      },
+      {
+        "title": "SSC official website (admit cards, answer keys, results)",
+        "url": "https://ssc.gov.in/"
+      }
+    ],
+    "mocks": [
+      {
+        "title": "PracticeMock: 1 free full Tier 1 + 1 free Tier 2 mock, 300+ free topic quizzes",
+        "url": "https://www.practicemock.com/ssc-cgl-test-series/",
+        "note": "Free tier; Hindi + English"
+      },
+      {
+        "title": "Prepp: free full SSC CGL Tier 1 tests",
+        "url": "https://prepp.in/ssc-cgl-exam/mock-test",
+        "note": "Free tier; may ask you to sign up",
+        "bot_blocked": "2026-11-07"
+      }
+    ],
+    "channels": [
+      {
+        "subject": "Maths",
+        "name": "Abhinay Maths",
+        "url": "https://www.youtube.com/@ABHINAYMATHS",
+        "lang": "Hindi"
+      },
+      {
+        "subject": "Maths (DI, advanced)",
+        "name": "Vidyagram (Aditya Ranjan)",
+        "url": "https://www.youtube.com/@VIDYAGRAM_AR",
+        "lang": "Hindi"
+      },
+      {
+        "subject": "English",
+        "name": "English With Rani Mam",
+        "url": "https://www.youtube.com/@EnglishWithRaniMam",
+        "lang": "Hindi + English"
+      },
+      {
+        "subject": "Reasoning",
+        "name": "Reasoning By Piyush Varshney",
+        "url": "https://www.youtube.com/@reasoningbypiyushvarshney",
+        "lang": "Hindi"
+      },
+      {
+        "subject": "GK / GS",
+        "name": "PARMAR SSC",
+        "url": "https://www.youtube.com/@parmarssc",
+        "lang": "Hindi + English"
+      },
+      {
+        "subject": "All subjects",
+        "name": "Adda247 SSC CGL",
+        "url": "https://www.youtube.com/@SSCCGLAdda247",
+        "lang": "Hindi + English"
+      },
+      {
+        "subject": "All subjects",
+        "name": "SSC Testbook",
+        "url": "https://www.youtube.com/@SSCTestbook",
+        "lang": "Hindi + English"
+      },
+      {
+        "subject": "Current affairs",
+        "name": "StudyIQ",
+        "url": "https://www.youtube.com/@StudyIQEducationLtd",
+        "lang": "Hindi + English"
+      }
     ]
-   },
-   {
-    "h": "Latest news",
-    "h_te": "తాజా సమాచారం",
-    "items": [
-     {
-      "en": "Tier I of CGL 2026 was held from 30 September to 28 October 2026.",
-      "te": "CGL 2026 టైర్ I పరీక్ష 2026 సెప్టెంబర్ 30 నుంచి అక్టోబర్ 28 వరకు జరిగింది."
-     },
-     {
-      "en": "We could not find a Tier II date on ssc.gov.in on 5 December 2026. Trust only ssc.gov.in for dates, admit cards and results.",
-      "te": "2026 డిసెంబర్ 5న ssc.gov.in లో టైర్ II తేదీ మాకు కనిపించలేదు. తేదీలు, అడ్మిట్ కార్డులు, ఫలితాలకు ssc.gov.in ను మాత్రమే నమ్మండి."
-     },
-     {
-      "en": "The syllabus in this app follows SSC's notice for CGL 2026. A new notice can change it.",
-      "te": "ఈ యాప్‌లోని సిలబస్ CGL 2026 కోసం SSC ఇచ్చిన నోటీసును అనుసరిస్తుంది. కొత్త నోటీసుతో అది మారవచ్చు."
-     }
+  },
+  "topic_videos": {
+    "Analogies: semantic analogy, symbolic/number analogy and figural analogy": {
+      "url": "https://www.youtube.com/watch?v=R8LRbeFFw5o",
+      "channel": "Adda247 SSC CGL"
+    },
+    "Statement conclusion and syllogistic reasoning": {
+      "url": "https://www.youtube.com/watch?v=SG7tkRjaCac",
+      "channel": "Adda247 SSC CGL"
+    },
+    "Knowledge of current events": {
+      "url": "https://www.youtube.com/watch?v=zEw2EL6pcNU",
+      "channel": "Parcham Classes (watch the latest month)"
+    },
+    "India and its neighboring countries: History": {
+      "url": "https://www.youtube.com/watch?v=LPuWoqQNUuM",
+      "channel": "PARMAR SSC"
+    },
+    "India and its neighboring countries: Geography": {
+      "url": "https://www.youtube.com/watch?v=2hQPfIfCaxU",
+      "channel": "Parcham Classes"
+    },
+    "Computation of whole numbers, decimals and fractions": {
+      "url": "https://www.youtube.com/watch?v=5rZBdmYZdpo",
+      "channel": "Feel Free to Learn"
+    },
+    "Percentages": {
+      "url": "https://www.youtube.com/watch?v=6zejYctLMzM",
+      "channel": "Viral Maths (zero to advanced)"
+    },
+    "Time and distance": {
+      "url": "https://www.youtube.com/watch?v=ZMBRPmtPWXs",
+      "channel": "Rakesh Yadav"
+    },
+    "Histogram, frequency polygon, bar diagram and pie chart": {
+      "url": "https://www.youtube.com/watch?v=CxuYpoEyK5M",
+      "channel": "Vidyagram (Aditya Ranjan)"
+    },
+    "Geometry: familiarity with elementary geometric figures and facts: triangle and its various kinds of centres, congruence and similarity of triangles, circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles": {
+      "url": "https://www.youtube.com/watch?v=2mVySszNijg",
+      "channel": "Abhishek Ojha"
+    },
+    "Trigonometry: trigonometric ratios, complementary angles, height and distances (simple problems only), standard identities like sin²θ + cos²θ = 1 etc.": {
+      "url": "https://www.youtube.com/watch?v=YPpPOKf5p8g",
+      "channel": "Adda247 SSC CGL"
+    },
+    "Statistics and probability: measures of central tendency: mean, median, mode, standard deviation": {
+      "url": "https://www.youtube.com/watch?v=dAAUe1BntHc",
+      "channel": "Gagan Pratap Maths"
+    },
+    "Synonyms / homonyms and their correct usage": {
+      "url": "https://www.youtube.com/watch?v=itqTHe1Qsjo",
+      "channel": "SSC Wallah (series)"
+    },
+    "Spot the error": {
+      "url": "https://www.youtube.com/watch?v=3MLPpnWwwxQ",
+      "channel": "SSC Wallah (zero to hero)"
+    },
+    "Active / passive voice of verbs": {
+      "url": "https://www.youtube.com/watch?v=ebGnEqRmu0M",
+      "channel": "Aman Sir English"
+    },
+    "Cloze passage": {
+      "url": "https://www.youtube.com/watch?v=iEPjTlDfjME",
+      "channel": "English Neetu Singh"
+    },
+    "Computer Basics: organization of a computer, Central Processing Unit (CPU), input/output devices": {
+      "url": "https://www.youtube.com/watch?v=6fBWo9XKApY",
+      "channel": "Simplicrack (free full course)"
+    }
+  },
+  "guide": {
+    "checked": "2026-12-05",
+    "sections": [
+      {
+        "h": "The exam",
+        "h_te": "పరీక్ష",
+        "items": [
+          {
+            "en": "Two tiers, both on a computer. Tier I only qualifies you for Tier II. The final merit list uses Tier II marks alone.",
+            "te": "రెండు దశలు, రెండూ కంప్యూటర్‌పైనే. టైర్ I కేవలం టైర్ IIకి అర్హత కోసం. తుది మెరిట్ జాబితా టైర్ II మార్కులతోనే తయారవుతుంది."
+          },
+          {
+            "en": "Tier I: 100 questions, 200 marks, 1 hour. Four subjects of 25 questions each: Reasoning, General Awareness, Quantitative Aptitude, English. Each subject has its own 15-minute timer. Each wrong answer costs 0.50 marks.",
+            "te": "టైర్ I: 100 ప్రశ్నలు, 200 మార్కులు, 1 గంట. నాలుగు సబ్జెక్టులు, ఒక్కోదానిలో 25 ప్రశ్నలు: రీజనింగ్, జనరల్ అవేర్‌నెస్, క్వాంటిటేటివ్ ఆప్టిట్యూడ్, ఇంగ్లీష్. ప్రతి సబ్జెక్టుకు విడిగా 15 నిమిషాల టైమర్ ఉంటుంది. ప్రతి తప్పు జవాబుకు 0.50 మార్కులు తగ్గుతాయి."
+          },
+          {
+            "en": "Tier I questions come in English and Hindi. The English section is in English only.",
+            "te": "టైర్ I ప్రశ్నలు ఇంగ్లీష్, హిందీ భాషల్లో ఉంటాయి. ఇంగ్లీష్ విభాగం ఇంగ్లీష్‌లో మాత్రమే."
+          },
+          {
+            "en": "Tier II Paper I is for every post. Section I (Maths, Reasoning): 60 questions, 180 marks. Section II (English, General Awareness): 70 questions, 210 marks. Each wrong answer costs 1 mark.",
+            "te": "టైర్ II పేపర్ I అన్ని పోస్టులకూ ఉంటుంది. సెక్షన్ I (మ్యాథ్స్, రీజనింగ్): 60 ప్రశ్నలు, 180 మార్కులు. సెక్షన్ II (ఇంగ్లీష్, జనరల్ అవేర్‌నెస్): 70 ప్రశ్నలు, 210 మార్కులు. ప్రతి తప్పు జవాబుకు 1 మార్కు తగ్గుతుంది."
+          },
+          {
+            "en": "The Computer Knowledge test (20 questions, 60 marks) and the Data Entry Speed Test only need a pass. Their marks are not added to the merit.",
+            "te": "కంప్యూటర్ నాలెడ్జ్ టెస్ట్ (20 ప్రశ్నలు, 60 మార్కులు), డేటా ఎంట్రీ స్పీడ్ టెస్ట్‌లలో అర్హత సాధిస్తే చాలు. వాటి మార్కులు మెరిట్‌లో కలపరు."
+          },
+          {
+            "en": "Minimum marks to qualify, in Tier I and in each merit section of Tier II: 30% for unreserved, 25% for OBC and EWS, 20% for all other categories.",
+            "te": "అర్హతకు కనీస మార్కులు, టైర్ Iలోనూ టైర్ II మెరిట్ సెక్షన్లలోనూ: అన్‌రిజర్వ్‌డ్‌కు 30%, ఓబీసీ, ఈడబ్ల్యూఎస్‌కు 25%, మిగతా అన్ని కేటగిరీలకు 20%."
+          },
+          {
+            "en": "The exam runs in many shifts. SSC normalises the marks of the shifts by its published method before it fixes cut-offs.",
+            "te": "పరీక్ష అనేక షిఫ్టుల్లో జరుగుతుంది. కట్-ఆఫ్‌లు నిర్ణయించే ముందు SSC తాను ప్రకటించిన పద్ధతిలో షిఫ్టుల మార్కులను నార్మలైజ్ చేస్తుంది."
+          },
+          {
+            "en": "Paper II (Statistics) is only for the Junior Statistical Officer and Statistical Investigator posts. Not applying for them? Untick it under My papers.",
+            "te": "పేపర్ II (స్టాటిస్టిక్స్) జూనియర్ స్టాటిస్టికల్ ఆఫీసర్, స్టాటిస్టికల్ ఇన్వెస్టిగేటర్ పోస్టులకు మాత్రమే. వాటికి దరఖాస్తు చేయడం లేదా? 'నా పేపర్లు'లో దాని టిక్ తీసేయండి."
+          }
+        ]
+      },
+      {
+        "h": "Latest news",
+        "h_te": "తాజా సమాచారం",
+        "items": [
+          {
+            "en": "Tier I of CGL 2026 was held from 30 September to 28 October 2026.",
+            "te": "CGL 2026 టైర్ I పరీక్ష 2026 సెప్టెంబర్ 30 నుంచి అక్టోబర్ 28 వరకు జరిగింది."
+          },
+          {
+            "en": "We could not find a Tier II date on ssc.gov.in on 5 December 2026. Trust only ssc.gov.in for dates, admit cards and results.",
+            "te": "2026 డిసెంబర్ 5న ssc.gov.in లో టైర్ II తేదీ మాకు కనిపించలేదు. తేదీలు, అడ్మిట్ కార్డులు, ఫలితాలకు ssc.gov.in ను మాత్రమే నమ్మండి."
+          },
+          {
+            "en": "The syllabus in this app follows SSC's notice for CGL 2026. A new notice can change it.",
+            "te": "ఈ యాప్‌లోని సిలబస్ CGL 2026 కోసం SSC ఇచ్చిన నోటీసును అనుసరిస్తుంది. కొత్త నోటీసుతో అది మారవచ్చు."
+          }
+        ]
+      },
+      {
+        "h": "In the exam hall",
+        "h_te": "పరీక్ష హాల్‌లో",
+        "items": [
+          {
+            "en": "In Tier I each subject has its own clock: 25 questions in 15 minutes, 36 seconds a question on average. Practise every subject against a 15-minute timer.",
+            "te": "టైర్ Iలో ప్రతి సబ్జెక్టుకు విడి గడియారం ఉంటుంది: 15 నిమిషాల్లో 25 ప్రశ్నలు, సగటున ఒక్కో ప్రశ్నకు 36 సెకన్లు. ప్రతి సబ్జెక్టును 15 నిమిషాల టైమర్ పెట్టుకుని సాధన చేయండి."
+          },
+          {
+            "en": "It is a computer test. Practise your mock tests on a screen with a mouse, not only on paper.",
+            "te": "ఇది కంప్యూటర్ పరీక్ష. మాక్ టెస్టులను పేపర్‌పైనే కాకుండా, స్క్రీన్‌పై మౌస్‌తో కూడా సాధన చేయండి."
+          },
+          {
+            "en": "Follow the reporting time and the rules printed on your own admit card.",
+            "te": "మీ అడ్మిట్ కార్డుపై ఉన్న రిపోర్టింగ్ సమయాన్ని, నిబంధనలను పాటించండి."
+          }
+        ]
+      },
+      {
+        "h": "Where these facts come from",
+        "h_te": "ఈ వివరాల మూలాలు",
+        "items": [
+          {
+            "en": "Pattern, minus marks, qualifying marks and selection: SSC's notice for the Combined Graduate Level Examination, 2026 (paragraphs 13 and 16). Tier I dates: SSC's notice of 12 September 2026 (schedule) and SSC's notice of 4 November 2026 (dates the exam was actually held: 30 September to 28 October 2026).",
+            "te": "పరీక్ష విధానం, మైనస్ మార్కులు, అర్హత మార్కులు, ఎంపిక: కంబైన్డ్ గ్రాడ్యుయేట్ లెవెల్ ఎగ్జామినేషన్, 2026 కోసం SSC నోటీసు (పేరా 13, 16). టైర్ I తేదీలు: 2026 సెప్టెంబర్ 12 నాటి SSC నోటీసు (షెడ్యూల్), 2026 నవంబర్ 4 నాటి SSC నోటీసు (పరీక్ష జరిగిన తేదీలు: సెప్టెంబర్ 30 నుంచి అక్టోబర్ 28, 2026)."
+          }
+        ]
+      }
     ]
-   },
-   {
-    "h": "In the exam hall",
-    "h_te": "పరీక్ష హాల్‌లో",
-    "items": [
-     {
-      "en": "In Tier I each subject has its own clock: 25 questions in 15 minutes, 36 seconds a question on average. Practise every subject against a 15-minute timer.",
-      "te": "టైర్ Iలో ప్రతి సబ్జెక్టుకు విడి గడియారం ఉంటుంది: 15 నిమిషాల్లో 25 ప్రశ్నలు, సగటున ఒక్కో ప్రశ్నకు 36 సెకన్లు. ప్రతి సబ్జెక్టును 15 నిమిషాల టైమర్ పెట్టుకుని సాధన చేయండి."
-     },
-     {
-      "en": "It is a computer test. Practise your mock tests on a screen with a mouse, not only on paper.",
-      "te": "ఇది కంప్యూటర్ పరీక్ష. మాక్ టెస్టులను పేపర్‌పైనే కాకుండా, స్క్రీన్‌పై మౌస్‌తో కూడా సాధన చేయండి."
-     },
-     {
-      "en": "Follow the reporting time and the rules printed on your own admit card.",
-      "te": "మీ అడ్మిట్ కార్డుపై ఉన్న రిపోర్టింగ్ సమయాన్ని, నిబంధనలను పాటించండి."
-     }
+  },
+  "syllabus_title": "SSC CGL 2026: syllabus tracker (Tier-I, Tier-II Paper-I and Paper-II Statistics; Paper-III is not included)",
+  "topics_detail": {
+    "Analogies: semantic analogy, symbolic/number analogy and figural analogy": [
+      {
+        "en": "Word & semantic relationships (synonyms, cause-effect, tool-action)"
+      },
+      {
+        "en": "Number & letter-cluster analogies (squares, cubes, prime offsets)"
+      },
+      {
+        "en": "Mirror, rotation & embedded figure analogies"
+      }
+    ],
+    "Series: semantic series, arithmetic number series, figural series and non-verbal series": [
+      {
+        "en": "Difference, alternating & two-tier arithmetic number series"
+      },
+      {
+        "en": "Alphabet & mixed alphanumeric letter-cluster series"
+      },
+      {
+        "en": "Stepwise rotation & element-shift figural series"
+      }
+    ],
+    "Problem solving, analysis, judgment and decision making": [
+      {
+        "en": "Syllogisms & Venn-diagram conclusions"
+      },
+      {
+        "en": "Blood relations, direction sense & seating arrangements"
+      },
+      {
+        "en": "Statement-assumption, course of action & coded inequalities"
+      }
     ]
-   },
-   {
-    "h": "Where these facts come from",
-    "h_te": "ఈ వివరాల మూలాలు",
-    "items": [
-     {
-      "en": "Pattern, minus marks, qualifying marks and selection: SSC's notice for the Combined Graduate Level Examination, 2026 (paragraphs 13 and 16). Tier I dates: SSC's notice of 12 September 2026 (schedule) and SSC's notice of 4 November 2026 (dates the exam was actually held: 30 September to 28 October 2026).",
-      "te": "పరీక్ష విధానం, మైనస్ మార్కులు, అర్హత మార్కులు, ఎంపిక: కంబైన్డ్ గ్రాడ్యుయేట్ లెవెల్ ఎగ్జామినేషన్, 2026 కోసం SSC నోటీసు (పేరా 13, 16). టైర్ I తేదీలు: 2026 సెప్టెంబర్ 12 నాటి SSC నోటీసు (షెడ్యూల్), 2026 నవంబర్ 4 నాటి SSC నోటీసు (పరీక్ష జరిగిన తేదీలు: సెప్టెంబర్ 30 నుంచి అక్టోబర్ 28, 2026)."
-     }
-    ]
-   }
-  ]
- },
- "syllabus_title": "SSC CGL 2026: syllabus tracker (Tier-I, Tier-II Paper-I and Paper-II Statistics; Paper-III is not included)"
+  }
 }

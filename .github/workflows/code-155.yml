@@ -1,0 +1,32 @@
+# Akhil, 25 Dec 2026: "I want 155 checks for vibe coading patterns and engineering standards and pure human based highly skilled
+# software developer". The measured checks (00-hq/quality/CODE-155.md) run on the products a change touches, before and after it.
+# It fails only on a fault the change adds; old faults are listed, never held against it. Takes about two minutes.
+name: Code standard, 155 checks
+on:
+  workflow_dispatch: {}
+  pull_request:
+    paths: ["00-hq/quality/code155/**", "00-hq/quality/CODE-155.md", "00-hq/site/**", "01-botbhai/botbhai/**", "02-jobcard/apps/**", "03-kits/tracker-app/**",
+            "04-extensions/src/**", "04-extensions/chat-vault/**", "06-finops/**", "08-microapps/**", ".github/workflows/code-155.yml"]
+permissions: { contents: read }
+concurrency: { group: "code-155-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  new-faults:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: 00-hq/quality/code155/tools/package-lock.json }
+      - run: npm ci --prefix 00-hq/quality/code155/tools --no-audit --no-fund && pip install -q ruff==0.16.9
+      - name: The checks check themselves
+        run: python3 00-hq/quality/code155/test_code155.py
+      - name: Only what this change adds
+        shell: bash
+        env: { BASE: "${{ github.base_ref || 'main' }}" }
+        run: |
+          git worktree add -q ../before "$(git merge-base "origin/$BASE" HEAD)"
+          python3 00-hq/quality/code155/code155.py --changed "origin/$BASE" --before ../before --out /tmp/code155 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: code-155, path: /tmp/code155, retention-days: 14, if-no-files-found: ignore }

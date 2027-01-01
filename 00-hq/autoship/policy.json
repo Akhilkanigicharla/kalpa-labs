@@ -156,6 +156,7 @@
  "gates": {
   "workflows": [
    "quality.yml",
+   "code-155.yml",
    "sloplint.yml",
    "lighthouse.yml"
   ],
@@ -275,7 +276,8 @@
   },
   "gates": {
    "workflows": [
-    "quality.yml"
+    "quality.yml",
+    "code-155.yml"
    ],
    "wait_minutes": 60
   }

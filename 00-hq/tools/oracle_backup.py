@@ -37,7 +37,8 @@ def latest_slots(now, lookback=360, grace=15):
     out = {}
     while t <= end:
         for wf in due(t):
-            out[wf] = t
+            if "@" not in wf.partition("?")[0]:  # a one-time run on another branch ("file.yml@branch") is never re-started
+                out[wf] = t
         t += timedelta(minutes=5)
     return out
 

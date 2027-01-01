@@ -1,0 +1,88 @@
+{
+ "title": "FAA Part 107 Remote Pilot Study Guide 2027",
+ "subtitle": "Complete Drone License Prep with Airspace, Weather, Regulations, Worked Calculations, Checklists, and a 60-Question Practice Exam",
+ "audience": "aspiring and renewing US commercial drone pilots preparing for the FAA Unmanned Aircraft General - Small (UAG) initial knowledge exam under 14 CFR Part 107, with no prior manned-aviation background",
+ "words": 1500,
+ "chapters": [
+  {
+   "title": "How the FAA Part 107 Exam Works and Your 14-Day Study Plan",
+   "goals": [
+    "exam format: 60 questions, 70 percent passing score (42/60), 2-hour limit, PSI test center, Airman Knowledge Testing Supplement",
+    "official FAA ACS topic weightings across Operations, Regulations, Airspace, Weather, and Loading & Performance",
+    "eligibility requirements (age 16, English proficiency, physical/mental condition, TSA vetting via IACRA) and a concrete 14-day study schedule"
+   ]
+  },
+  {
+   "title": "Part 107 Regulations, Pilot Responsibilities, and Registration",
+   "goals": [
+    "small UAS definition (0.55 lb to under 55 lb), 14 CFR Part 48 individual commercial registration, and external marking",
+    "Remote PIC authority, visual observer role, person manipulating the controls, and emergency deviation reporting",
+    "operating limits: 400 ft AGL + 400 ft structure rule, 87 knots (100 mph), VLOS, daylight/civil twilight, 0.04 BAC / 8-hour bottle-to-throttle, accident reporting (10 days, $500 threshold, serious injury), and 24-calendar-month recurrent training"
+   ]
+  },
+  {
+   "title": "Remote ID, Operations Over People, Night Flights, and Waivers",
+   "goals": [
+    "14 CFR Part 89 Remote ID compliance pathways: Standard Remote ID, Broadcast Module (VLOS only), and FRIAs",
+    "Operations Over People Categories 1, 2, 3, and 4 (weight, kinetic energy thresholds, laceration, DOC, open-air assemblies, moving vehicles)",
+    "night and civil twilight operations (3-statute-mile anti-collision lighting, recurrent/initial training) and Part 107.205 waivable sections via FAADroneZone"
+   ]
+  },
+  {
+   "title": "National Airspace System and LAANC Authorizations",
+   "goals": [
+    "controlled airspace Classes B, C, D, and surface E versus uncontrolled Class G airspace",
+    "typical dimensions, floors, ceilings, and ATC authorization requirements (LAANC vs FAADroneZone)",
+    "Special Use Airspace (Prohibited, Restricted, Warning, MOA, Alert, Controlled Firing Areas), TFRs, NOTAMs, and Military Training Routes (IR vs VR)"
+   ]
+  },
+  {
+   "title": "Reading VFR Sectional Charts Like a Remote Pilot",
+   "goals": [
+    "decoding Class B solid blue, Class C solid magenta, Class D dashed blue, and Class E dashed/faded magenta lines",
+    "reading MSL altitude blocks, floor/ceiling fractions, maximum elevation figures (MEF), and latitude/longitude ticks",
+    "identifying airport symbols, tower frequencies, CTAF, UNICOM, obstacle heights (MSL vs AGL), guy wires, and isogonic lines"
+   ]
+  },
+  {
+   "title": "Aviation Weather Theory, Stability, and Hazards",
+   "goals": [
+    "standard atmosphere (15 C / 59 F, 29.92 inHg, 2 C per 1,000 ft lapse rate) and density altitude effects",
+    "atmospheric stability, temperature inversions, clouds, fog types (radiation, advection, upslope, steam), and dew point spread",
+    "fronts, thunderstorms (cumulus, mature, dissipating stages), microbursts, wind shear, and structural icing"
+   ]
+  },
+  {
+   "title": "Decoding METARs, TAFs, and Aviation Weather Briefings",
+   "goals": [
+    "line-by-line decoding of routine METARs and SPECI reports (station, Zulu time, wind, visibility, weather codes, clouds AGL, temp/dew point, altimeter, remarks)",
+    "reading Terminal Aerodrome Forecasts (TAFs), FM/TEMPO/BECMG/PROB groups, and PIREPs",
+    "weather minimums for Part 107 (3 SM visibility, 500 ft below and 2,000 ft horizontally from clouds) and official briefing sources"
+   ]
+  },
+  {
+   "title": "Loading, Weight and Balance, and Aerodynamic Performance",
+   "goals": [
+    "center of gravity (CG) shifts, total weight effects on climb, hover power, stall speed, and battery endurance",
+    "load factor in banked turns (exact table: 30 deg = 1.15G, 45 deg = 1.41G, 60 deg = 2.00G) and stall speed increase",
+    "density altitude calculations, high-hot-humid performance degradation, and worked weight-and-balance math"
+   ]
+  },
+  {
+   "title": "Airport Operations, Radio Communications, Maintenance, and Human Factors",
+   "goals": [
+    "runway numbering (magnetic heading), standard left traffic patterns, and right-of-way rules (manned aircraft always have priority)",
+    "CTAF, UNICOM, MULTICOM (122.9 MHz), ATIS/AWOS/ASOS, phonetic alphabet, and listening without transmitting unnecessarily",
+    "Aeronautical Decision Making (ADM), PAVE, IMSAFE, 5 hazardous attitudes and antidotes, CRM, lithium-polymer battery care, and preflight inspection"
+   ]
+  },
+  {
+   "title": "Full 60-Question FAA Part 107 Practice Exam with Answer Explanations",
+   "goals": [
+    "realistic 60-question timed mock exam matching official FAA UAG topic weightings and 3-choice (A/B/C) format",
+    "realistic scenario, sectional-reading, METAR-decoding, regulation, and load-factor problems",
+    "complete answer key with concise CFR/ACS rationales and score-diagnostic table"
+   ]
+  }
+ ]
+}

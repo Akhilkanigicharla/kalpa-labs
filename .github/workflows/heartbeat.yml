@@ -49,7 +49,7 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions: { actions: write, contents: write }   # start autoship.yml; remember on the branch open-work that this stop was handled
+    permissions: { actions: write, contents: write, pull-requests: read }   # start autoship.yml; write on the branch open-work; read which changes need a second read
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }

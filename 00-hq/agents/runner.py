@@ -15,10 +15,10 @@ import memory  # noqa: E402  A171 lesson memory
 import facts_check, draft_checks, product_facts  # noqa: E401,E402  A479 claim check in code before Vigil; leak cuts (24 Dec 2026); product sheets (25 Dec)
 import team_checks  # noqa: E402  A491 legal quotes, advisory sources + maths checked in code before Vigil
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org"))
-import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
+import org  # noqa: E402  A530 the specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  council + quota + A622 craft skills
+import context_read, grounding, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  31 Dec: files + no hollow pass
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -80,10 +80,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # (Qwen card Aug 2026; qubrid.com independent AA Index 52 on v4.1.1); Nemotron 3 Ultra SWE-bench Verified 71.9 vs
     # gpt-oss-120b 62.4 (cards). So reasoning starts on Qwen (also keeps OpenRouter's 50 a day for legal and advice), code keeps
     # Nemotron first and Qwen second. Evidence and limits: 00-hq/research/agent-quality-2026-12-22.md (most scores vendor-reported).
-    "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
-    "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
-                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "code": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), SN_BIG, LOCAL],
+    "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.8-flash"),
+                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), SN_BIG, LOCAL],
     # 18 Dec 2026 (marketing swarm research, 00-hq/marketing/swarm/research/free-models-2026-12-18.md): Gemma 4 31B scored
     # Telugu 61.4% / Hindi 66.9% on IndicQuest v2 vs Sarvam 30B 37.6% / 38.6%; no Telugu score was found for Qwen 3.8, so
     # Gemini 3.8 Flash (strongest free writer) and Gemma 4 31B now come first. Telugu still gets a native-speaker read.
@@ -91,8 +91,8 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
               (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "copy": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"),
              (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
-    "review": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "review": [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.8-flash"),
+               (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), SN_BIG, LOCAL],
     "extract": [(GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-20b"),
                 (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "long": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
@@ -103,12 +103,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # reading (Nemotron 3 Ultra, 1M context; public pages only, as NVIDIA's free endpoint logs prompts); advice = numbers.
     # Team files are long (pages + checklist, 16-36k characters): the 13 Dec sample run got Groq 413/429 on them (free Groq =
     # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
-    "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
-              (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 22 Dec: flash-lite wrote 6 of 9 weak legal reviews
-              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
-    "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
-               (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "legal": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 35), (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+              (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), SN_BIG, LOCAL],
+    "advice": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 35), (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"),
+               (GQ, GQ_URL, "qwen/qwen3.8-27b"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), SN_BIG, LOCAL],
     # Marketing team v3 (Akhil, 18 Dec 2026: "best AI marketing team in the world ... use open source best model"): every
     # marketing agent gets its own best-first free list, spread over 4 providers so one quota running out never stops the team.
     # Evidence (00-hq/marketing/swarm/research/team-v3-2026-12-18.md, checked 18 Dec): Gemini 4 Hydrogen on the Gemini free tier
@@ -320,7 +318,7 @@ def load_usage(world, folder=USAGE_DIR):
 def save_usage(world, folder=USAGE_DIR):
     os.makedirs(folder, exist_ok=True)
     out = {"date": USAGE.get("date", today()), "google_date": quota_clock.day(quota_clock.GEMINI), "calls": USAGE.get("calls", {}),
-           "spent": USAGE.get("spent", []), "tokens": USAGE.get("tokens", {}), "spent_models": quota_clock.closed(USAGE)}
+           "spent": USAGE.get("spent", []), "tokens": USAGE.get("tokens", {}), "spent_models": quota_clock.closed(USAGE), "refused": USAGE.get("refused", {})}
     with open(os.path.join(folder, world + ".json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -479,7 +477,7 @@ def call(models, messages, env, post):
         except Exception as e:  # next model; never print keys. Busy (5xx), slow or still-429 models sit out the rest of the run:
             if getattr(e, "code", 0) in (429, 500, 502, 503, 504) or isinstance(e, TimeoutError):  # 24 Dec: 568x 503, 175 timeouts a day
                 RUN_SKIP.add(f"{key}|{model}")
-            print(f"  model {model} failed: {type(e).__name__} {str(e)[:80]} {quota_clock.why(quota_share.err_text(e))}", file=sys.stderr)
+            print(quota_share.refused(USAGE, key, model, e, quota_clock.why(quota_share.err_text(e))), file=sys.stderr)  # 31 Dec: every refusal counted
     return None, None
 
 
@@ -551,11 +549,8 @@ def count_items(text):
     return len({int(n) for n in nums})
 
 
-# A529 token savers (Akhil's "10 tricks" card, 22 Dec 2026: put the fixed part once, at the start): the rules, the style line and
-# the locked COMPANY FACTS are the same for every agent and every judge, so they now open the system prompt and the agent's own
-# name and playbook follow. Groq caches a repeated opening on gpt-oss-120b/20b and "cached tokens do not count towards your rate
-# limits" (console.groq.com/docs/prompt-caching, read 22 Dec 2026); Gemini 2.5+ caches it too ("put large and common contents
-# at the beginning of your prompt", ai.google.dev/gemini-api/docs/caching). Tokens per call are logged in usage/<world>.json.
+# A529: the fixed part (rules, style, locked COMPANY FACTS) opens every prompt so Groq and Gemini cache it (their caching docs,
+# read 22 Dec 2026); the agent's own name and playbook follow. Tokens per call are logged in usage/<world>.json.
 CACHE_ORDER = True
 REVISE_CAP = 8000  # characters of the last draft given back to the writer (longer drafts are rewritten from the notes, as before)
 REVISE_NOTE = ("\n\nYOUR LAST DRAFT is below. Edit THIS draft: keep every part that was right, change only what the fixes ask, "
@@ -605,7 +600,7 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
     if web:
         user += f"\n\n{web}"
     if draft is None:
-        draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
+        draft, model = call(grounding.avoid(models or ROUTES[kind], task), [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
     else:
         draft, model = draft
     if not draft:
@@ -656,6 +651,8 @@ def apply(task, result, root=ROOT):
         task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"; task["held_draft"] = [result["draft"][:12000], result["model"]]  # next run only asks a judge
         return task["status"]
     verdict = verdict or f"FIX:\n- {result['verdict'].strip()[:600]}"
+    hollow = grounding.hollow(result["draft"], grounding.readable(task.get("read"), root), task)  # no judge passes it
+    verdict = f"FIX:\n- {hollow}" if hollow and re.match(r"PASS\b", verdict, re.I) else verdict
     task.pop("last_error", None); task.pop("judge_misses", None); task.pop("held_draft", None)
     task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")
     if result.get("role"):
@@ -683,7 +680,7 @@ def apply(task, result, root=ROOT):
     if rank >= task.get("best_rank", -99):  # Self-Refine keeps the best round, not the last: the next try edits this one
         task["draft_prev"], task["best_rank"] = result["draft"][:REVISE_CAP + 1], rank
     memory.store(task.get("world", "hq"), task["id"], memory.lesson_from_verdict(verdict), root)
-    task["status"] = "rejected" if task["tries"] >= 3 or repeat else "todo"
+    task["status"] = grounding.retry_or_reject(task, result, task["tries"] >= 3 or repeat, not repeat)  # one move first
     if task["status"] == "rejected":
         task.pop("draft_prev", None); task.pop("best_rank", None)
     if repeat:
@@ -725,7 +722,8 @@ def main(argv):
         print(world, "queue empty")
         return 0
     queue = json.load(open(path, encoding="utf-8"))
-    picked = pick(queue, n)
+    print(f"{world}: reopened hollow answers: {grounding.reopen(queue) or 'none'}")
+    picked = [t for t in pick(queue, n * 2) if grounding.ground(t) or print(t["id"], "held:", t["held_reason"])][:n]
     if not picked:
         print(world, "queue empty")
         return 0

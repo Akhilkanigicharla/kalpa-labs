@@ -34,16 +34,16 @@ Standard library only (git + the GitHub REST API). Prints no tokens.
 """
 from __future__ import annotations
 
-import argparse, csv, datetime as dt, fnmatch, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse
-import urllib.request
+import argparse, csv, datetime as dt, fnmatch, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents"))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "tools"))
 import runner  # noqa: E402  (free-model routes, daily quotas, call())
-import build_tasks as B, second_try, ui_rules  # noqa: E402  (the free builder: queued company work, not only site findings)
+import build_tasks as B, second_try, ui_rules, waiting  # noqa: E402  (the free builder: queued company work, not only site findings)
 from findings import github_ideas, lighthouse_lines, run_lines  # noqa: E402,F401
+from reserve import reserve_release  # noqa: E402  (Akhil's one-deploy release of the kept-back deploy)
 
 POLICY = os.path.join(HERE, "policy.json")
 CONTROL = os.path.join(HERE, "control.json")
@@ -371,9 +371,7 @@ def cmd_research(a, env):
                     "tries": 0}
             q["items"].append(item)
             added.append(item)
-    ready = [i for i in q["items"] if i["status"] == "ready"]
-    for old in ready[: max(0, len(ready) - pol["limits"]["ready_cap"])]:  # keep the queue small: oldest extra ideas expire
-        old["status"], old["why_status"] = "expired", "queue full"
+    waiting.expire_ideas(q["items"], pol["limits"]["ready_cap"])
     q["items"] = q["items"][-300:]
     if not a.dry_run:
         save(QUEUE, q)
@@ -395,7 +393,7 @@ live); put behaviour in the page's own .js file instead. Answer ONLY JSON:
 def pick_next(queue, day=None, pol=None):
     """Highest priority first (P0 before P2), then oldest; each kind of work has its own daily merge cap. While a person's
     site deploy is under way (policy site_hold_until, an IST date), anything the site is built from waits."""
-    ready = [it for it in queue["items"] if it["status"] == "ready" and not it.get("parked") and it.get("tries", 0) < 2 and it.get("quota_day") != iso(now())[:10]
+    ready = [it for it in queue["items"] if it["status"] == "ready" and not it.get("parked") and not it.get("held") and it.get("tries", 0) < 2 and it.get("quota_day") != iso(now())[:10]
              and not (pol and merges_on(queue, day, it.get("kind")) >= B.profile(pol, it)["limits"]["merges_per_day"])
              and not (pol and str(day) < pol.get("site_hold_until", "") and any(f.startswith(tuple(pol["site_parts"])) for f in it["files"]))]
     return min(ready, key=lambda it: (it.get("priority", "P2"), it.get("created", "")), default=None)
@@ -490,7 +488,7 @@ def finish_code(a, env, q, it, ok, problems, model):
     if not ok:
         it["why_status"] = "; ".join(problems)[:600]
         it["tries"] -= model is None or str(model).startswith("local/")  # every free model was busy or used up: not the task's fault
-        if str(model).startswith("local/"):  # the small model on the runner could not do it either: next task now, this one after the free calls reset
+        if str(model).startswith("local/") or (model is None and env.get("KL_LOCAL_URL")):  # not even the small model on the runner: next task now, this one after the free calls reset
             it["quota_day"] = it["last_try"][:10]
         if it["tries"] >= 2:
             it["status"] = "failed"
@@ -757,17 +755,18 @@ def classify(commits, pol, ctl):
     return auto, held
 
 
-def budget_ok(pol, rows=None, today=None):
+def budget_ok(pol, rows=None, today=None, release=None):
     import deploy_budget as B
     today = today or now().astimezone(IST).date()
     rows = B.read_rows(DEPLOYS) if rows is None else rows
-    r = B.check(rows, pol["deploy"]["site_name"], today, int(os.environ.get("KL_NETLIFY_CYCLE_DAY", "1") or 1))
+    r = B.check(rows, pol["deploy"]["site_name"], today, int(os.environ.get("KL_NETLIFY_CYCLE_DAY", "1") or 1), cap=(release or {}).get("cap") or B.CAP, allow_same_day=bool((release or {}).get("allow_same_day")))
     left_after = r["deploys_left"] - 1
     if r["code"] != 0:
         return False, f"Netlify budget says {r['verdict']} ({r['used']}/{r['cap']} credits)", r
-    if left_after < pol["deploy"]["reserve_deploys"]:
-        return False, f"only {r['deploys_left']} deploys left this month; {pol['deploy']['reserve_deploys']} kept for Akhil", r
-    return True, f"{r['deploys_left'] - 1} deploys left after this one", r
+    if left_after < pol["deploy"]["reserve_deploys"]:  # Akhil's word (reserve.py) may spend the kept-back one, never past the cap
+        if not (release and r["deploys_left"] >= 1):
+            return False, f"only {r['deploys_left']} deploys left this month; {pol['deploy']['reserve_deploys']} kept for Akhil", r
+    return True, f"{r['deploys_left'] - 1} deploys left after this one" + (f" (kept-back one, on {str(release['by'])[:120]})" if left_after < pol["deploy"]["reserve_deploys"] else ""), r
 
 
 def plan(pol, ctl, st, head, staged_same, commits, rows=None, today=None):
@@ -784,7 +783,7 @@ def plan(pol, ctl, st, head, staged_same, commits, rows=None, today=None):
     if last_auto and not any(c.get("by_go") for c in auto) and \
             (today - dt.date.fromisoformat(last_auto)).days < pol["deploy"]["min_days_between"]:
         return {"action": "wait", "why": f"last automatic deploy {last_auto}; at most one every {pol['deploy']['min_days_between']} days"}
-    ok, why, _ = budget_ok(pol, rows, today)
+    ok, why, _ = budget_ok(pol, rows, today, release=reserve_release(ctl, now()))
     if not ok:
         return {"action": "wait", "why": why}
     return {"action": "go", "why": why, "auto": [c["subject"][:90] for c in auto], "head": head}
@@ -827,11 +826,10 @@ def cmd_record(a, env):
         w.writerow([today, pol["deploy"]["site_name"], a.deploy_id, why, 15])
     if not a.rolled_back_to:
         st.update(last_deployed_commit=a.sha, last_deploy_id=a.deploy_id, last_deploy_at=iso(now()), last_auto_deploy_date=today)
-        if ctl.get("go_at"):
-            ctl.pop("go_at", None)
-            save(CONTROL, ctl)
-    st.setdefault("history", []).append({"at": iso(now()), "sha": a.sha, "deploy": a.deploy_id, "rolled_back_to": a.rolled_back_to})
-    st["history"] = st["history"][-50:]
+    drop = [k for k in ("go_at", "reserve_release") if k in ctl and (k != "go_at" or not a.rolled_back_to)]
+    if drop:  # a made deploy (kept or rolled back) uses Akhil's one reserve release; the go only when it stays live
+        save(CONTROL, {k: v for k, v in ctl.items() if k not in drop})
+    st["history"] = (st.get("history", []) + [{"at": iso(now()), "sha": a.sha, "deploy": a.deploy_id, "rolled_back_to": a.rolled_back_to}])[-50:]
     save(STATE, st)
     return 0
 
@@ -880,8 +878,8 @@ def cmd_deploy_note(a, env):
 # ------------------------------------------------------------------ Telegram
 def notify(env, text, post=None):
     tok, chat = env.get("TELEGRAM_BOT_TOKEN", ""), env.get("CEO_CHAT_ID", "")
-    if not tok or not chat:
-        print("telegram not set; note was:\n" + text)
+    if not tok or not chat or chat.startswith(("-", "@")):  # "-"/"@" = group or channel: notes stay private
+        print("telegram not set (or not a private chat); note was:\n" + text)
         return False
     post = post or (lambda url, data: urllib.request.urlopen(urllib.request.Request(
         url, data=data, headers={"Content-Type": "application/json"}), timeout=30).status)

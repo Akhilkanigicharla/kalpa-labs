@@ -6,6 +6,9 @@ import { restorable, sameKey, type Session } from "./model";
 export interface Someday { sessionId: string; sessionName: string; url: string; title: string; savedAt: number }
 export const SOMEDAY = { minDays: 14, maxDone: 500 } as const;
 
+/** The day on the customer's own clock (2026-12-25), not in London: "today" must not change in the middle of their morning. */
+export const localDay = (now = Date.now()) => { const d = new Date(now); return new Date(now - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 10); };
+
 /** A small stable number for a day (FNV-1a), so the card doesn't change every time the popup opens. */
 function dayHash(text: string): number {
   let h = 0x811c9dc5;
@@ -28,7 +31,7 @@ export function pickSomeday(sessions: Session[], done: Iterable<string>, openUrl
   }
   if (!pool.length) return null;
   pool.sort((a, b) => (a.url < b.url ? -1 : a.url > b.url ? 1 : 0));
-  return pool[dayHash(new Date(now).toISOString().slice(0, 10)) % pool.length] ?? null;
+  return pool[dayHash(localDay(now)) % pool.length] ?? null;
 }
 
 /** The "done" list after marking one more page: newest last, capped so storage stays small. */

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460"><title>Illustration: a made-up person in a busy room (before)</title><defs>
+<radialGradient id="skin" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#D9A07A"/><stop offset=".65" stop-color="#C68761"/><stop offset="1" stop-color="#A86C4B"/></radialGradient>
+<linearGradient id="neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C6142"/><stop offset=".5" stop-color="#B8795A"/><stop offset="1" stop-color="#C08263"/></linearGradient>
+<linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C6E8D"/><stop offset=".55" stop-color="#3D5D7A"/><stop offset="1" stop-color="#2E4A63"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#3A2C24"/><stop offset=".6" stop-color="#231A15"/><stop offset="1" stop-color="#1A1310"/></linearGradient>
+<radialGradient id="cheek" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C9705A" stop-opacity=".28"/><stop offset="1" stop-color="#C9705A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="360" height="460" fill="#E9DCC6"/><rect x="0" y="300" width="360" height="160" fill="#C9B79C"/>
+<g fill="#8A5A3B"><rect x="14" y="40" width="120" height="10"/><rect x="14" y="110" width="120" height="10"/><rect x="14" y="180" width="120" height="10"/></g>
+<g><rect x="20" y="8" width="14" height="32" fill="#B5473A"/><rect x="36" y="14" width="12" height="26" fill="#3B6E8F"/><rect x="50" y="4" width="16" height="36" fill="#D9A441"/><rect x="70" y="12" width="12" height="28" fill="#4E7D4A"/><rect x="86" y="18" width="20" height="22" fill="#7A4E7E"/>
+<rect x="22" y="76" width="16" height="34" fill="#3B6E8F"/><rect x="40" y="84" width="12" height="26" fill="#D9A441"/><rect x="56" y="72" width="14" height="38" fill="#B5473A"/><rect x="76" y="80" width="22" height="30" fill="#4E7D4A"/>
+<rect x="20" y="150" width="20" height="30" fill="#7A4E7E"/><rect x="44" y="144" width="12" height="36" fill="#3B6E8F"/><rect x="60" y="152" width="16" height="28" fill="#B5473A"/></g>
+<rect x="230" y="30" width="116" height="150" rx="6" fill="#BFD8E8" stroke="#F7F2EA" stroke-width="8"/><path d="M288 30v150M230 105h116" stroke="#F7F2EA" stroke-width="6"/>
+<path d="M300 300c-10-40 6-70 26-86-2 30 10 52 2 86z" fill="#5E8E4C"/><path d="M296 300c-26-30-28-60-16-84 10 26 26 46 22 84z" fill="#4C7A3E"/>
+<rect x="284" y="300" width="40" height="44" rx="4" fill="#A8613E"/><g transform="translate(36 96) scale(0.86)">
+<g>
+  <path d="M154 236c-2 12-3 22-3 28 8 18 18 26 30 26s22-8 30-26c0-6-1-16-3-28z" fill="url(#neck)"/>
+  <!-- shoulders run past the bottom edge of every frame -->
+  <g transform="translate(0 -22)"><path d="M8 520C10 372 70 300 150 286c10 14 20 20 30 20s20-6 30-20c80 14 140 86 142 234z" fill="url(#shirt)"/>
+  <path d="M150 286c6 22 18 34 30 34s24-12 30-34" fill="none" stroke="#2A4259" stroke-width="6" stroke-linecap="round"/>
+  <path d="M70 360c18-30 40-46 66-56M290 360c-18-30-40-46-66-56" fill="none" stroke="#2E4A63" stroke-width="3" opacity=".5"/></g>
+  <ellipse cx="118" cy="174" rx="13" ry="21" fill="#B8795A"/><ellipse cx="242" cy="174" rx="13" ry="21" fill="#B8795A"/>
+  <path d="M116 162c-4 6-4 18 0 24M244 162c4 6 4 18 0 24" stroke="#9C6142" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M122 156c0-50 26-80 58-80s58 30 58 80c0 56-24 96-58 96s-58-40-58-96z" fill="url(#skin)"/>
+  <ellipse cx="146" cy="200" rx="16" ry="11" fill="url(#cheek)"/><ellipse cx="214" cy="200" rx="16" ry="11" fill="url(#cheek)"/>
+  <path d="M120 162c-10-66 22-104 62-104 46 0 72 36 62 104-4-24-12-40-26-48-20 10-52 14-74 6-12 8-20 22-24 42z" fill="url(#hair)"/>
+  <path d="M150 74c18-8 44-6 60 6" stroke="#5A463A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+  <path d="M146 151c8-4 18-5 26-1M188 150c8-4 18-3 26 1" stroke="#2B211C" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <path d="M150 168c4-4 12-4 16 0M194 168c4-4 12-4 16 0" stroke="#8A5236" stroke-width="2" fill="none" opacity=".7"/>
+  <ellipse cx="158" cy="172" rx="7.5" ry="4.8" fill="#FBF8F4"/><ellipse cx="202" cy="172" rx="7.5" ry="4.8" fill="#FBF8F4"/>
+  <circle cx="158" cy="172" r="3.8" fill="#3B2A20"/><circle cx="202" cy="172" r="3.8" fill="#3B2A20"/>
+  <circle cx="159.3" cy="170.8" r="1.1" fill="#FFFFFF"/><circle cx="203.3" cy="170.8" r="1.1" fill="#FFFFFF"/>
+  <path d="M180 176c-1 12-4 20-8 26 4 4 12 4 16 0" stroke="#9C5E40" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M172 204c4 2 12 2 16 0" stroke="#A86C4B" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M166 222c9 2 19 2 28 0" stroke="#8E4E3B" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <path d="M170 232c6 2 14 2 20 0" stroke="#A86C4B" stroke-width="2" fill="none" opacity=".5"/>
+</g></g></svg>

@@ -29,8 +29,8 @@ class Hub:
             return {"message": "Autoship: x\n\nAutoship-Id: T-1\n\nAutoship-Model: lab/coder", "committer": {"date": ago(age)}}
         if path.split("?")[0].endswith("/jobs"):
             return {"jobs": [{"name": j, "conclusion": "failure"} for j in jobs]}
-        return {"workflow_runs": [{"id": i, "head_sha": i, "path": ".github/workflows/quality.yml", "created_at": ago(age),
-                                   "status": status, "conclusion": end}] if status else []}
+        return {"workflow_runs": [{"id": i, "head_sha": i, "path": ".github/workflows/" + wf, "created_at": ago(age),
+                                   "status": status, "conclusion": end} for wf in POL["gates"]["workflows"]] if status else []}
 
     def req(self, method, path, token, body=None):
         self.gone.append(path.rsplit("autoship/", 1)[1])

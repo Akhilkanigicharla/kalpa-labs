@@ -1,5 +1,5 @@
 // A35 (b2.q09): the JobCard WhatsApp webhook, driven end to end against fakes. Run: npm test
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -139,6 +139,31 @@ test("quota: free plan stops at 20 voice minutes and 10 bills a month; Pro goes 
   const bills = fx.store.invoices.length;
   await inbound(text("gas refill 2500, customer Sita 9000033333"), from); await inbound(okBtn, from);
   assert.match(last().text.body, /free plan makes 10 bills a month/); assert.equal(fx.store.invoices.length, bills);
+});
+
+test("quota: the month turns at midnight in India, also from December to January", async () => {
+  fx.store.technicians.push({ ...TECH, id: "t3", phone: "9000055555", plan: "free", language: "en" });
+  const from = "919000055555", at = (iso) => mock.timers.setTime(Date.parse(iso));
+  const cards = (n, iso) => { for (let i = 0; i < n; i++) fx.store.job_cards.push({ id: iso + i, technician_id: "t3", visited_at: iso }); };
+  const bills = () => fx.store.invoices.filter((i) => i.technician_id === "t3");
+  const seconds = (month) => (fx.store.usage_minutes.find((u) => u.technician_id === "t3" && u.month === month) || {}).seconds;
+  const speak = () => { fx.nextVoice = { text: "gas refill 2500", seconds: 30 }; return inbound({ type: "audio", audio: { id: "Y1" } }, from); };
+  const bill = async () => { await inbound(text("gas refill 2500, customer Sita 9000033333"), from); await inbound(okBtn, from); };
+  mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-31T18:29:00Z") }); // 31 Dec, 11:59 PM in India
+  try {
+    cards(10, "2026-12-31T10:00:00.000Z"); fx.store.usage_minutes.push({ technician_id: "t3", month: "2026-12-01", seconds: 1200 });
+    await speak(); assert.match(last().text.body, /used this month's 20 voice minutes/);
+    await bill(); assert.match(last().text.body, /free plan makes 10 bills a month/); assert.equal(bills().length, 0);
+
+    at("2026-12-31T18:31:00Z"); // 1 Jan, 12:01 AM in India, still 31 Dec in UTC: both limits start again
+    await speak(); assert.equal(seconds("2027-01-01"), 30); assert.equal(seconds("2026-12-01"), 1200, "December's meter was touched");
+    await bill(); assert.equal(bills().length, 1); assert.equal(bills()[0].issued_on, "2027-01-01"); assert.match(bills()[0].number, /^JC\/26-27\//);
+
+    cards(9, "2026-12-31T19:00:00.000Z"); at("2026-12-31T19:15:00Z"); // 10 bills since midnight: stopped in the same night
+    await bill(); assert.match(last().text.body, /free plan makes 10 bills a month/); assert.equal(bills().length, 1);
+    at("2027-01-31T18:29:00Z"); await bill(); assert.equal(bills().length, 1, "January's bills were forgotten before its last minute");
+    at("2027-01-31T18:31:00Z"); await bill(); assert.equal(bills().length, 2, "February did not start again");
+  } finally { mock.timers.reset(); }
 });
 
 // Independent audit 17 Dec 2026 (Fixes 6, 7, 8): one atomic save, an answer on every failure, no dead "reply PRO".

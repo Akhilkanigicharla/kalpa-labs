@@ -68,11 +68,14 @@
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/docs/BLUEPRINT.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T16:27:22Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K004.md"
+  "output": "00-hq/knowledge/K004.md",
+  "reviewed": "2027-01-01T10:54:55Z",
+  "review_note": "legal: 1. P0 · L3 · \"Standard ₹2,999 setup + ₹1,499 a month, Lite ₹1,999 + ₹999 a month, or a ₹999 one-time Starter pack.\" · Rule: One final price; billing interval clear · Fix: State the exact billing terms and trial transition clearly.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K005",
@@ -2295,7 +2298,7 @@
   "owner": "Kavi",
   "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
   "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md"
@@ -2314,7 +2317,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b1-post-20261225.md"
+  "output": "00-hq/knowledge/R-b1-post-20261225.md",
+  "reviewed": "2026-12-25T19:27:38Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b1-post-20261226)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-bb-first-day-help",
@@ -2323,7 +2329,7 @@
   "owner": "Kavi",
   "title": "BotBhai: five help answers for a shop owner's first day",
   "details": "Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "01-botbhai/botbhai/README.md",
    "01-botbhai/README.md",
@@ -2333,21 +2339,18 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T12:25:47Z",
+  "updated": "2026-12-25T13:49:08Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 2,
-   "usefulness": 2,
-   "complete": 3,
+   "usefulness": 3,
+   "complete": 4,
    "rules": 4
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n*   Change \"Telegram\" in Answer 1 to \"WhatsApp\" (Repo says WhatsApp Cloud API; Company Facts says Telegram is for Kalpa Labs, not BotBhai).\n*   Mark Answer 2 as UNVERIFIED or remove specific file reference (Repo confirms \"setup config\" exists but not that owners edit it directly; no steps provided).\n*   Mark Answer 4 as UNVERIFIED (Repo confirms `reminders.js` and dashboard exist, but does not state the dashboard allows stopping reminders for *one* person).\n*   Add numbered steps for Answer 3 (Customer Reviewer rule: steps must be numbered).\n*   Clarify Answer 5: The internet being down at the *customer's* end vs *server* end is ambiguous; if server down, it's a hosting issue, not just \"internet down\". Mark UNVERIFIED as no specific outage protocol is in the repo.",
-  "draft_prev": "1. How customers reach the bot: Customers reach the bot through the website widget, website chat, or Telegram (`01-botbhai/botbhai/README.md`).\n\n2. How to change opening hours: You can update your opening hours directly inside your setup configuration file (`01-botbhai/botbhai/README.md`).\n\n3. How to take over a chat yourself: Open `web/inbox.html` in your shared inbox to take over a chat, reply from your business number, and hand it back to the bot (`01-botbhai/botbhai/README.md`).\n\n4. How to stop reminders for one person: Reminders run hourly through `reminders.js`, and individual customer reminders can be managed directly via your owner dashboard (`01-botbhai/botbhai/README.md`).\n\n5. What happens when the internet is down: When the internet is down, incoming webhooks and cloud functions (such as Netlify Functions and Supabase) cannot process messages until the connection returns (`01-botbhai/botbhai/README.md`).",
-  "best_rank": 15,
-  "last_error": "no model answered"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- In answer 1, add “UNVERIFIED” after “website widget” (or remove it) because the repo does not verify a website widget channel.  \n- Confirm that “Meta lead forms” are indeed mentioned in the repo; if not, label them UNVERIFIED as well.  \n- Ensure any other procedural steps that aren’t documented in the repo remain marked UNVERIFIED (already done for answers 2, 4, 5).  \n- Keep screen names exact (e.g., `web/inbox.html`) and steps numbered where applicable.  \n- Verify no price or sale language is present (none found)."
  },
  {
   "id": "W-bb-owner-doubts",
@@ -2355,8 +2358,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "BotBhai: the ten doubts a shop owner has before saying yes",
-  "details": "List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "details": "List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The answer to “What if it answers wrong?” includes an unverified claim (“A group of agents checks every response”) without the required “we have no answer yet” or UNVERIFIED tag.",
+  "status": "rejected",
   "read": [
    "01-botbhai/botbhai/README.md",
    "01-botbhai/PLAN.md",
@@ -2366,7 +2369,669 @@
   "role": "sales-solutions",
   "checker": "content-fact-checker",
   "proof": "ten rows; the ones with no answer are the next jobs",
-  "updated": "2026-12-25T10:56:45Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T00:51:48Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 3,
+  "output": "00-hq/knowledge/W-bb-owner-doubts.md",
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Mark claims not in repo files as UNVERIFIED: “your own Supabase database, not on our servers,” “stop the service at any time,” “export all your customer data,” “edit text templates in the dashboard,” and the refund-flagging statement.\n- Translate all 10 doubts into Telugu, Hindi, Tenglish, and Hinglish; the draft only translates 5.\n- Split the 10 doubts into two lists of 5 (or cut to 5); Kalpa rule: lists of 5 at most.\n- Replace “we have no answer yet” with verified repo facts where they exist (client pays Meta template messages on its own account; Sarvam AI for Indian-language speech/text; Excel export via dashboard).\n- Remove or UNVERIFY the BotBhai refund statement; company facts list 7-day refunds only for Photo Studio, Telugu naming kit, Bhasha Kids pack, and agent template."
+ },
+ {
+  "id": "W-first-product-pm-botbhai",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Product manager, BotBhai chatbots (Product): The smallest BotBhai a salon would keep after 14 days",
+  "details": "Which five features matter in the pilot, which can wait, and the one number that says the salon should pay. read: 01-botbhai/docs/OFFER.md, 01-botbhai/README.md proof: five features, each one already built checked by: product-gate target: money; product: BotBhai; first job from the company room, 25 Dec",
+  "status": "done",
+  "read": [
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-25T12:59:28+00:00",
+  "role": "product-pm-botbhai",
+  "checker": "product-gate",
+  "proof": "five features, each one already built",
+  "updated": "2026-12-25T16:53:20Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-product-pm-botbhai.md",
+  "reviewed": "2026-12-25T17:31:10Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft follows all constraints, uses the correct number of features, and appropriately marks unverified metrics.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20261226",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-26T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-25T19:23:02Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261226.md",
+  "reviewed": "2026-12-26T20:26:20Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b1-post-20261227)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-bb-first-day-help",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "BotBhai: five help answers for a shop owner's first day",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The draft mentions a \"free 14-day pilot\" which is an invented price/offer.",
+  "status": "done",
+  "created": "2026-12-26T02:47:18+00:00",
+  "updated": "2026-12-26T04:20:40Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/OW-bb-first-day-help.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-26T04:23:47Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): Draft uses only file references, no invented prices or promises, and meets word limits.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20261227",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-27T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-26T20:22:06Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261227.md",
+  "reviewed": "2026-12-28T01:55:54Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b1-post-20261228)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-bb-owner-doubts",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "BotBhai: the ten doubts a shop owner has before saying yes",
+  "details": "From the open-work list (the brain handed it out). Steps: List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft lacks citations to specific source files and does not clearly distinguish verified facts from those needing further development.",
+  "status": "rejected",
+  "created": "2026-12-27T02:47:25+00:00",
+  "updated": "2026-12-27T03:22:17Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-bb-owner-doubts.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-27T03:29:33Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft lacks citations to specific source files and does not clearly mark verified versus unverified facts.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-first-product-pm-botbhai",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Product manager, BotBhai chatbots (Product): The smallest BotBhai a salon would keep after 14 days",
+  "details": "From the open-work list (the brain handed it out). Steps: Which five features matter in the pilot, which can wait, and the one number that says the salon should pay.; read: 01-botbhai/docs/OFFER.md, 01-botbhai/README.md; proof: five features, each one already built; checked by: product-gate; target: money; product: BotBhai; first job from the company room, 25 Dec",
+  "status": "done",
+  "created": "2026-12-27T02:48:05+00:00",
+  "updated": "2026-12-27T08:22:18Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/OW-first-product-pm-botbhai.md",
+  "reviewed": "2026-12-27T08:36:15Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft lists five pilot features, five deferred features, and a clear metric, all grounded in the provided docs without inventing prices or dates.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20261228",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T01:50:55Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261228.md",
+  "reviewed": "2026-12-28T19:25:31Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b1-post-20261229)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-security-20261228",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 01-botbhai (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "done",
+  "read": [
+   "01-botbhai/design/eng-check.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-28T01:20:55Z",
+  "kind": "review",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "role": "sec-appsec",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b1-security-20261228.md",
+  "reviewed": "2026-12-28T03:56:18Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft identifies the required gaps and provides the requested details, fixes, and tests without inventing existing results or violating any rules.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-outreach-20261228",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "title": "Outreach drafts for BotBhai (first-10-customers plan)",
+  "details": "Follow the first-10 plan for b1 in the go-to-market sheet. Write a walk-in talk track (60 seconds, English + Telugu) for the free 14-day pilot, and 3 follow-up messages for owners who ticked consent (days 2, 5, 10; stop at no). Web chat + callback only: never mention WhatsApp until it is live. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "rejected",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-28T00:00:00Z",
+  "recurring": "outreach",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-28T00:23:31Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-outreach-20261228.md",
+  "reviewed": "2026-12-31T00:32:55Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20261229",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-28T19:23:25Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261229.md",
+  "reviewed": "2026-12-29T21:54:55Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b1-post-20261230)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-objections-20261229",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "Weekly: 5 owner objections + short honest replies for BotBhai",
+  "details": "List 5 objections a gym/salon/real-estate owner in Hyderabad would raise and a 2-line reply each, grounded only in the offer doc.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "objections",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-28T21:24:07Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-objections-20261229.md",
+  "reviewed": "2026-12-30T04:56:50Z",
+  "review_note": "legal: 1. P0 · L23 · \"Costs are per message (utility/marketing) plus GST.\" · Rule: No GST wording without a GSTIN · Fix: Remove “plus GST”.; 2. P0 · L3 · \"Just one fixed monthly price.\" · Rule: Total price must disclose all components (setup fee +",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-seo-20261229",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for BotBhai: next 'todo' row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section b1. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "rejected",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "recurring": "seo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-28T19:22:10Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-seo-20261229.md",
+  "reviewed": "2026-12-31T19:57:50Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b1-20261229-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "BotBhai local shop outreach message drafts",
+  "details": "Draft personalized direct outreach templates targeting local salon and gym owners for BotBhai. Focus on clear value propositions, local pricing (₹999), and a immediate call-to-action for a demo. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/PLAN.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-29T03:52:42Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20261229-1.md",
+  "reviewed": "2026-12-30T01:33:15Z",
+  "review_note": "legal: 1. P0 · L29 · \"BotBhai handles your WhatsApp bookings 24/7\" · Rule: Opt-in log; STOP honoured; no bulk SMS · Fix: Add explicit opt-in mechanism and STOP command instructions for WhatsApp outreach.; 2. P0 · L7 · \"Payment for BotBhai opens so",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b1-20261229-2",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "BotBhai owner objections and honest replies",
+  "details": "Detail 5 critical objections from local shop owners (e.g. cost, technical setup, ROI) along with short, direct, persuasive responses that outreach agents can use during closing conversations. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "done",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/BLUEPRINT.md"
+  ],
+  "created": "2026-12-29T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-29T03:55:27Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20261229-2.md",
+  "reviewed": "2026-12-29T03:56:39Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides clear, concise objections and responses without inventing prices, customers, results, or dates, and follows all guidelines.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20261230",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-30T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-29T21:50:46Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261230.md",
+  "reviewed": "2026-12-30T19:58:06Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b1-post-20261231)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20261231",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-30T19:52:13Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261231.md",
+  "reviewed": "2026-12-31T19:57:50Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b1-post-20270101)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-goldfish-20261231",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of BotBhai PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-30T23:23:31Z",
+  "kind": "review",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-syllabus-verifier",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-goldfish-20261231.md",
+  "reviewed": "2026-12-31T00:32:55Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft cites specific line numbers and facts without verification from the repository and includes unverified claims.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-enhance-20261231",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/design/ux-check.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-31T00:20:40Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-enhance-20261231.md",
+  "reviewed": "2026-12-31T00:32:55Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft adds an unverified language toggle, which isn’t confirmed in the provided files.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b1-20261231-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "marketing-content-creator",
+  "title": "BotBhai Salon Outreach Draft",
+  "details": "Draft one social post or outreach message for BotBhai targeting salon owners, as this is the first vertical to secure a 'yes'. The draft should be ready for Akhil's approval to send, focusing on the specific pain points of local shops mentioned in the BotBhai offer docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2026-12-31T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-31T04:13:47Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20261231-1.md",
+  "reviewed": "2027-01-01T03:29:16Z",
+  "review_note": "legal: 1. P0 · L3 · \"Fixed monthly price after the pilot (₹1,499 / month for Standard, ₹999 / month for Lite)\" · Rule: One final price; billing interval clear · Fix: Include setup fees (₹2,999 for Standard, ₹1,999 for Lite) as per COMPANY FACTS.;",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20270101",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-31T19:27:16Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20270101.md",
+  "reviewed": "2026-12-31T19:57:50Z",
+  "review_note": "claim problems: free-claim \"for free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b1-20270101-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "Outreach drafts for BotBhai (first‑10‑customers plan)",
+  "details": "Write a concise email sequence (initial pitch + two follow‑ups) aimed at local gym, salon and real‑estate owners, highlighting the ₹999/₹4,999 pricing, ROI, and a simple call‑to‑action to schedule a demo. Include placeholders for personalization and a brief FAQ link. Verify that the draft pulls key value points from the product offer doc. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2027-01-01T04:51:02Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20270101-1.md"
+ },
+ {
+  "id": "CEO-b1-20270101-2",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "marketing-content-creator",
+  "title": "Social post draft for BotBhai (rotating industry focus)",
+  "details": "Create a short LinkedIn/Facebook post (max 150 words) that can be rotated daily among gyms, salons, and real‑estate agencies. Emphasize the problem solved, the ₹999 starter price, and a link to request a demo. Include a clear hook and a relevant hashtag. Check that the tone matches the brand voice in the README. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2027-01-01T06:20:29Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "council: openai/gpt-oss-120b, glm-4.7-flash (2 of 2 PASS)",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/CEO-b1-20270101-2.md"
  }
 ]

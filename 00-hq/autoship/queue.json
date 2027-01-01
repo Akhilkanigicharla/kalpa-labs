@@ -57,7 +57,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Turn store reviews and goodbye answers into a weekly fix list",
    "why": "Tab Lifeboat gets feedback from three places and nobody turns it into work. A ranked list tells the builder what users actually want fixed first.",
@@ -78,15 +78,21 @@
     "python3 04-extensions/feedback-loop/test_fixlist.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-26b-a4b-it",
+   "last_try": "2027-01-01T06:30:57Z",
+   "pr": 447,
+   "merged_at": "2027-01-01 12:24 IST",
+   "merged_sha": "ec5eaa21655e3284d0022f0ad59934c44dc7c00d",
+   "tested_sha": "0369667b0748b04116047eb22b6b7271d1471eb1"
   },
   {
    "id": "T-A111-policy-lint",
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "d `test_js_import_scripts_http_forbidden` contain hardcoded external URLs (`http://kalpalabs.dpdns.org`) which violates the constraint against adding outside script references or network-related text in tests.; Th; gates: rules success, checks success, review failure, merge skipped (run 53112805272)",
    "title": "Chrome store rule check for a built extension folder",
    "why": "A rejected upload costs days. A check that reads the built extension catches the usual refusal reasons before anyone uploads.",
    "evidence": "ROADMAP A111",
@@ -104,7 +110,12 @@
     "python3 04-extensions/store-check/test_store_rules.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 2,
+   "coder_model": "qwen/qwen3.8-27b",
+   "last_try": "2027-01-01T10:31:26Z",
+   "merged_at": "2027-01-01 16:24 IST",
+   "merged_sha": "71cd3bd71be9d38ce96ee66219d17225881e6a65",
+   "tested_sha": "2398a1f1158f0738fc52521327f524f439e10f96"
   },
   {
    "id": "T-b6-spend-jump",
@@ -139,7 +150,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Know when a lead asks us to stop, in five languages",
    "why": "A lead who says stop must never hear from us again, also when they say it in Telugu, Hindi, Tenglish or Hinglish.",
@@ -158,7 +169,13 @@
     "python3 01-botbhai/botbhai/leadfinder/test_opt_out.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "openai/gpt-oss-120b",
+   "last_try": "2027-01-01T10:57:18Z",
+   "pr": 452,
+   "merged_at": "2027-01-01 16:51 IST",
+   "merged_sha": "db4970553a9de68d302137673f9c2408f0680b2d",
+   "tested_sha": "e0759a32bbef63b5d157e6b989977f1d0f3d768c"
   },
   {
    "id": "T-A543-1225",
@@ -308,8 +325,8 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "04-extensions/src/entrypoints/options/options.css: SEARCH text found 0 times, it must appear exactly once: '.search #find { width: 100%; min-height: 44px; border-radius: var(--r-btn); bord'",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 51868881176)",
    "title": "Tab Lifeboat: the phone or a zoomed screen no longer jumps when you type",
    "why": "Search, save name and snooze use 13 to 14 px text. Under 16 px a phone zooms the whole page the moment you tap the field.",
    "evidence": "open work list",
@@ -327,9 +344,9 @@
     "python3 04-extensions/src/tests/test_field_size.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-25T07:13:24Z",
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-26T01:23:58Z",
    "quota_day": "2026-12-25"
   },
   {
@@ -370,8 +387,8 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "these checks failed: tab-lifeboat; gates: rules success, checks failure, review skipped, merge skipped (run 51770145704)",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53060127990)",
    "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
    "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
    "evidence": "open work list",
@@ -390,18 +407,18 @@
     "python3 04-extensions/src/tests/test_loading_shapes.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 1,
-   "coder_model": "gemini-3.8-flash",
-   "last_try": "2026-12-25T10:27:42Z",
-   "parked": ""
+   "tries": 2,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2027-01-01T00:19:34Z",
+   "quota_day": "2026-12-31"
   },
   {
    "id": "T-tlb-tap-44",
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "no file blocks in the answer",
    "title": "Tab Lifeboat: every link and button on the settings page is big enough to tap",
    "why": "Fifteen places are smaller than a fingertip, for example the \"Already paid?\" link at 21 px high.",
    "evidence": "open work list",
@@ -420,15 +437,22 @@
     "python3 04-extensions/src/tests/test_tap_size.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-31T16:45:04Z",
+   "quota_day": "2026-12-25",
+   "pr": 440,
+   "merged_at": "2026-12-31 22:37 IST",
+   "merged_sha": "ae3872275b4efbb96757af25d6eedc650f9b5fb7",
+   "tested_sha": "71cdaab7105137ccba5f0b15549707c2b4443d5d"
   },
   {
    "id": "T-tracker-type-scale",
    "kind": "task",
    "product": "b3",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "no free reviewer answered; the next run asks again; gates: rules success, checks success, review failure, merge skipped (run 53088147574)",
    "title": "Study tracker: one set of text sizes instead of thirteen",
    "why": "The tracker uses 13 different text sizes. Other Kalpa products use 13, 14, 16, 18, 20, 24, 30 and 36 px, and that is part of why the products look as if different people made them.",
    "evidence": "open work list",
@@ -445,7 +469,14 @@
     "python3 03-kits/tracker-app/tests/test_type_scale.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-01T02:35:00Z",
+   "quota_day": "2026-12-31",
+   "pr": 446,
+   "merged_at": "2027-01-01 11:56 IST",
+   "merged_sha": "763b558f88b81cb845f4034d054676b4238fe50c",
+   "tested_sha": "4cbc295aee8cf0a7628b1ac0b6b7e26b49a82657"
   },
   {
    "id": "T-A106-1225",
@@ -511,8 +542,8 @@
    "kind": "task",
    "product": "b1",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53036254486)",
    "title": "BotBhai home: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -529,15 +560,17 @@
     "python3 01-botbhai/botbhai/web/test_type_home.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-31T21:01:34Z"
   },
   {
    "id": "T-bb-buttons-font",
    "kind": "task",
    "product": "b1",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "tests failed: $ python3 01-botbhai/botbhai/web/test_button_font.py\nexit 1\nTraceback (most recent call last):\n  File \"/tmp/kl-build-9d2och25/01-botbhai/botbhai/web/test_button_font.py\", line 7, in <module>\n    import index_src_html\nModuleNotFoundError: No module named 'index_src_html'\n",
    "title": "BotBhai home: buttons in our own font, not Arial",
    "why": "The demo's Chat button shows in Arial, a font we never chose.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -554,7 +587,13 @@
     "python3 01-botbhai/botbhai/web/test_button_font.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-31T22:35:10Z",
+   "pr": 443,
+   "merged_at": "2027-01-01 04:28 IST",
+   "merged_sha": "b0afcffdf129621c068be8ee801d497e1a8ee181",
+   "tested_sha": "b8168a94f555c86ccef8f3cfd393179586fd6275"
   },
   {
    "id": "T-bb-dashboard-type",
@@ -661,7 +700,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Tab Lifeboat site: no text under 12 px",
    "why": "Two labels in the product pictures are 10 and 11 px, too small to read on a phone.",
@@ -679,7 +718,13 @@
     "python3 04-extensions/site/test_type_site.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-31T23:37:52Z",
+   "pr": 444,
+   "merged_at": "2027-01-01 05:31 IST",
+   "merged_sha": "99b630173e66292b8c5e036b7eb1f1bd6bb6f9c0",
+   "tested_sha": "fbbede899571d79463a077abb47a8013c68207b5"
   },
   {
    "id": "T-tlb-site-corners",
@@ -788,8 +833,8 @@
    "kind": "task",
    "product": "b8",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "08-microapps/pinveil/styles.css: SEARCH text found 0 times, it must appear exactly once: '.view-head h2{font-size:clamp(30px,4vw,40px)}'",
    "title": "PinVeil: no text under 12 px and one set of sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -806,15 +851,22 @@
     "python3 08-microapps/pinveil/test/test_type.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-27T00:17:30Z",
+   "quota_day": "2026-12-26",
+   "pr": 395,
+   "merged_at": "2026-12-27 06:09 IST",
+   "merged_sha": "9c28e42eddc2cdc88135da8c3ddafad8e71a41d2",
+   "tested_sha": "10279fb34eb178a82ec5b324a4afb05b65f769eb"
   },
   {
    "id": "T-pinveil-lines",
    "kind": "task",
    "product": "b8",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "08-microapps/pinveil/styles.css: SEARCH text found 0 times, it must appear exactly once: '.fine{font-size:var(--t-sm,14px);color:var(--muted);margin:16px 0 0;max-width:62'",
    "title": "PinVeil: small print in short, even lines",
    "why": "The small print under the start button runs to 87 characters a line; 45 to 75 is easy to read.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -831,14 +883,21 @@
     "python3 08-microapps/pinveil/test/test_lines.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-27T02:12:22Z",
+   "quota_day": "2026-12-26",
+   "pr": 396,
+   "merged_at": "2026-12-27 08:04 IST",
+   "merged_sha": "f63a61a5754f8ab1894be4147d6d380da96da0da",
+   "tested_sha": "d067af11e8141e93e8f9a53eb447163e133f740f"
   },
   {
    "id": "T-pinveil-corners",
    "kind": "task",
    "product": "b8",
    "priority": "P2",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "PinVeil: fewer corner styles",
    "why": "The page mixes many corner styles. One small set makes it look finished.",
@@ -856,15 +915,21 @@
     "python3 08-microapps/pinveil/test/test_corners.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-27T04:31:51Z",
+   "pr": 397,
+   "merged_at": "2026-12-27 10:25 IST",
+   "merged_sha": "335896c6ff9fb1fa244c74164b271600da262b81",
+   "tested_sha": "9d440c05bcada8a900074ffd707839a1e12587cb"
   },
   {
    "id": "T-tracker-corners",
    "kind": "task",
    "product": "b3",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "tests failed: $ python3 03-kits/tracker-app/tests/test_corners.py\nexit 1\nF\n======================================================================\nFAIL: test_app_css_corners (__main__.TestCorners.test_app_css_corners)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/kl-build-dk43x3p8/03-kits/tracker-app/tests/test_corners.py\", line 18, in test_app_css_corners\n    self.assertNotIn('9px', val, f\"Found 9px in border-radius: {val}\")\nAssertionError: '9px' unexpectedly found in '999px' : Found 9px in border-radius: 999px\n\n---------",
    "title": "Study tracker: fewer corner styles",
    "why": "The page mixes many corner styles. One small set makes it look finished.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -881,14 +946,20 @@
     "python3 03-kits/tracker-app/tests/test_corners.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-26T20:33:00Z",
+   "pr": 393,
+   "merged_at": "2026-12-27 02:26 IST",
+   "merged_sha": "d0e98031d0042a956a1523a49e5b8f87fbf8ab39",
+   "tested_sha": "e3e5856f236d038fb86fdea071bc81b4a565c928"
   },
   {
    "id": "T-ledger-lp-type",
    "kind": "task",
    "product": "b6",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Ledger Peaks sales page: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
@@ -906,14 +977,20 @@
     "python3 06-finops/tests/test_lp_type.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "glm-4.7-flash",
+   "last_try": "2026-12-26T22:26:20Z",
+   "pr": 394,
+   "merged_at": "2026-12-27 04:19 IST",
+   "merged_sha": "22481ea72187865cd40d3e07b897fcf406f80ac5",
+   "tested_sha": "ded6d3c60a7d6164aa7ff7550be84bc77caaad5e"
   },
   {
    "id": "T-A628-voice-health-1225",
    "kind": "task",
    "product": "b1",
    "priority": "P2",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Voice agent health check endpoint with database probe",
    "why": "Ensures uptime monitors and telephony gateways do not route callers to an agent instance with an unreachable or slow database, avoiding broken customer voice interactions.",
@@ -934,6 +1011,265 @@
     "python3 01-botbhai/botbhai/voice/test_agent.py"
    ],
    "created": "2026-12-25T10:26:17Z",
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-27T06:31:13Z",
+   "merged_at": "2026-12-27 12:24 IST",
+   "merged_sha": "badcb96d64deb572b5781416f88d12aae6592a7f",
+   "tested_sha": "9505b747e7d784f0993e060b7763bb5088ee1bd9"
+  },
+  {
+   "id": "Se6a094b3",
+   "product": "hq-site",
+   "status": "expired",
+   "why_status": "queue full",
+   "title": "Remove massive SVG that inflates DOM size",
+   "why": "The page contains an SVG with thousands of <rect> elements, causing an excessive DOM size (4,406 elements) and hurting performance.",
+   "evidence": "lighthouse: Avoid an excessive DOM size (score 0.00) 4,406 elements at <rect x=\"-6.1\" y=\"-48.5\" width=\"3.8\" height=\"5\" rx=\"1.9\" fill=\"#9FE3C2\">",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "Delete the entire inline <svg> block that contains the thousands of <rect> elements and replace it with a short comment placeholder, e.g. <!-- decorative SVG removed to reduce DOM size -->. This removes the heavy markup while keeping visual design intent unchanged for users.",
+   "check": "Re‑run Lighthouse – the ‘Avoid an excessive DOM size’ audit should now report a healthy score (DOM elements well below 1 000).",
+   "model": "openai/gpt-oss-120b",
+   "created": "2026-12-27T04:26:55Z",
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2026-12-28T02:13:51Z"
+  },
+  {
+   "id": "S344a7083",
+   "product": "hq-site",
+   "status": "expired",
+   "why_status": "queue full",
+   "title": "Fix malformed SVG path in 404 page to stop console errors",
+   "why": "The 404.html file contains an incomplete <path> tag (missing closing quote and tag), which triggers JavaScript/HTML parsing errors logged to the console.",
+   "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "00-hq/site/404.html"
+   ],
+   "change": "Locate the line `<path d=\"M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5\" fill=\"none` and complete it by adding the missing closing quote and self‑closing slash, e.g.: `<path d=\"M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5\" fill=\"none\"/>`.",
+   "check": "Open the 404 page in Chrome DevTools – the console should be clean of parsing errors.",
+   "model": "openai/gpt-oss-120b",
+   "created": "2026-12-27T04:26:55Z",
+   "tries": 0
+  },
+  {
+   "id": "Se3742620",
+   "product": "kits-tracker",
+   "status": "expired",
+   "why_status": "queue full",
+   "title": "Reduce render-blocking CSS",
+   "why": "Moving non-critical CSS to a preload pattern or ensuring it doesn't block the initial paint can improve Lighthouse scores. Since tokens.css and tap.css are likely foundational, we can preload them to hint the browser earlier.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
+   "files": [
+    "03-kits/tracker-app/web/index.html"
+   ],
+   "change": "Add <link rel=\"preload\" href=\"tokens.css\" as=\"style\"> and <link rel=\"preload\" href=\"tap.css\" as=\"style\"> before the existing stylesheet links.",
+   "check": "Lighthouse render-blocking requests audit",
+   "model": "gemma-4-26b-a4b-it",
+   "created": "2026-12-27T04:27:57Z",
+   "tries": 0
+  },
+  {
+   "id": "Sc7649a42",
+   "product": "hq-site",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 52256351641)",
+   "title": "Fix malformed SVG in 404 page to stop console errors",
+   "why": "The 404 page contains an incomplete `<svg>` element (truncated `<path>` tag). This triggers JavaScript console errors, which Lighthouse reports as “Browser errors were logged to the console”. Closing the SVG properly eliminates the errors without changing any visible content.",
+   "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "00-hq/site/404.html"
+   ],
+   "change": "Locate the `<svg>` block inside the header and replace the broken markup with a complete SVG. For example:\n```html\n<header class=\"bar\">\n  <a href=\"/\" aria-label=\"Kalpa Labs home\">\n    <svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"32\" height=\"32\" rx=\"9\" fill=\"currentColor\"/>\n      <path d=\"M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5\" fill=\"none\" stroke=\"currentColor\"/>\n    </svg>\n  </a>\n</header>\n```\nThe `<path>` tag is now closed and the `<svg>` element is properly terminated.",
+   "check": "Run Lighthouse again; the “Browser errors were logged to the console” audit should now pass.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:27:11Z",
+   "tries": 2,
+   "coder_model": "openai/gpt-oss-120b",
+   "last_try": "2026-12-28T08:28:36Z"
+  },
+  {
+   "id": "Sba6fab04",
+   "product": "hq-site",
+   "status": "expired",
+   "why_status": "queue full",
+   "title": "Remove massive decorative SVG from home page to reduce DOM size",
+   "why": "The home page includes a huge inline SVG that generates thousands of `<rect>` elements, inflating the DOM to 5,466 nodes. This causes the “Avoid an excessive DOM size” Lighthouse warning and adds unnecessary parsing work. Replacing the SVG with a lightweight styled `<div>` keeps the visual design while dramatically shrinking the DOM.",
+   "evidence": "lighthouse: Avoid an excessive DOM size (score 0.00) 5,466 elements at <rect x=\"-6.1\" y=\"-48.5\" width=\"3.8\" height=\"5\" rx=\"1.9\" fill=\"#9FE3C2\">",
+   "files": [
+    "00-hq/site/index.html",
+    "00-hq/site/tap.css"
+   ],
+   "change": "In `index.html` locate the large `<svg>` block (the one containing thousands of `<rect>` elements) and replace it with a simple placeholder element, e.g.:\n```html\n<div class=\"hero-bg\"></div>\n```\nThen, in `tap.css` add a rule to give the placeholder a similar visual effect:\n```css\n.hero-bg {\n  width: 100%;\n  height: 300px; /* adjust to match original SVG height */\n  background: linear-gradient(135deg, #9FE3C2 25%, transparent 25%)\n              repeat;\n  background-size: 40px 40px;\n}\n```\nThis removes thousands of DOM nodes while preserving a decorative background.",
+   "check": "Run Lighthouse again; the “Avoid an excessive DOM size” audit should show a dramatically lower element count and receive a good score.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:27:11Z",
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2026-12-29T02:15:01Z"
+  },
+  {
+   "id": "Sed46fcc0",
+   "product": "kits-shop",
+   "status": "expired",
+   "why_status": "queue full",
+   "title": "Add missing tap.js script to stop console errors",
+   "why": "Lighthouse reports browser errors in the console, likely because the tap.js script that adds the required .kl‑tap‑on class is never loaded. Loading the script with `defer` avoids blocking rendering and fixes the errors.",
+   "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "00-hq/site/kits/index.html"
+   ],
+   "change": "Insert a `<script src=\"/kui/tap.js\" defer></script>` tag just before the closing `</body>` (or inside `<head>`). This loads the tap.js file without inline code, satisfying the CSP and removing the console errors.",
+   "check": "Run Lighthouse again – the \"Browser errors\" metric should drop to 0 and the console should be clean.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:27:53Z",
+   "tries": 0
+  },
+  {
+   "id": "S46b8f108",
+   "product": "kits-shop",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 52464157140)",
+   "title": "Inline tap.css to eliminate a render‑blocking stylesheet request",
+   "why": "Lighthouse flags `tap.css` as a render‑blocking request. The file is tiny (only a few rules) so inlining it removes the extra network round‑trip and improves First Contentful Paint.",
+   "evidence": "lighthouse: Render blocking requests (score 0.00) at https://kalpalabs.dpdns.org/kits/tap.css",
+   "files": [
+    "00-hq/site/kits/index.html",
+    "00-hq/site/kits/tap.css"
+   ],
+   "change": "Copy the entire contents of `tap.css` into a `<style>` element placed inside `<head>` of `index.html` and delete (or comment out) the `<link rel=\"stylesheet\" href=\"tap.css\">` line if it exists. The style block should contain exactly the CSS currently in `tap.css`.\nExample:\n```html\n<head>\n  ...\n  <style>\n    /* contents of tap.css */\n    html.kl-tap-on{-webkit-tap-highlight-color:transparent}\n    :where(a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=reset],input[type=checkbox],input[type=radio],[data-tap]){touch-action:manipulation}\n    .kl-tap{position:fixed;overflow:hidden;pointer-events:none;z-index:2147483646;contain:strict;margin:0;padding:0;border:0}\n    .kl-tap>i{position:absolute;display:block;border-radius:50%;background:currentColor;pointer-events:none}\n    @media (forced-colors:active){.kl-tap{display:none}}\n    footer a{min-width:44px;justify-content:center;text-align:center}\n  </style>\n  ...\n</head>\n```\nThis keeps the same styling while removing the external CSS request.",
+   "check": "Run Lighthouse again – the \"Render‑blocking resources\" metric should no longer list `tap.css` and the estimated 430 ms saving will be reflected.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:27:53Z",
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-29T06:30:18Z"
+  },
+  {
+   "id": "Sb02a83b7",
+   "product": "kits-tracker",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 52481310557)",
+   "title": "Preload CSS to eliminate render‑blocking requests",
+   "why": "Lighthouse reports render‑blocking CSS for app.css and tokens.css, hurting first‑paint performance. Preloading the stylesheets lets the browser fetch them earlier without blocking rendering.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
+   "files": [
+    "03-kits/tracker-app/web/index.html"
+   ],
+   "change": "Add two <link rel=\"preload\" href=\"app.css\" as=\"style\"> and <link rel=\"preload\" href=\"tokens.css\" as=\"style\"> tags just before the existing stylesheet links. Example:\n```html\n<link rel=\"preload\" href=\"tokens.css\" as=\"style\">\n<link rel=\"preload\" href=\"app.css\" as=\"style\">\n<link rel=\"stylesheet\" href=\"tokens.css\">\n<link rel=\"stylesheet\" href=\"tap.css\">\n<link rel=\"stylesheet\" href=\"app.css\">\n```",
+   "check": "Run Lighthouse again – the ‘Render‑blocking resources’ score should improve and the two CSS files should no longer appear as render‑blocking.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:28:39Z",
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-29T08:49:31Z"
+  },
+  {
+   "id": "Scc0fd82c",
+   "product": "kits-tracker",
+   "status": "ready",
+   "why_status": "no model answered",
+   "title": "Guard against missing DOM elements to stop console errors",
+   "why": "Lighthouse shows “Browser errors were logged to the console”. The script assumes #app, #tabs and #dlg exist; if they are absent the code throws a TypeError, polluting the console. Providing safe fallbacks prevents those errors.",
+   "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "03-kits/tracker-app/web/app.js"
+   ],
+   "change": "Replace the element look‑ups with safe defaults:\n```js\nvar app  = document.getElementById('app')  || document.createElement('div');\nvar tabs = document.getElementById('tabs') || document.createElement('div');\nvar dlg  = document.getElementById('dlg')  || document.createElement('div');\n```\nThis change is limited to the three lines at the top of the IIFE and adds no new functionality.",
+   "check": "Open the app in Chrome DevTools and verify that no errors appear in the console; Lighthouse’s ‘Browser errors’ audit should now score 100.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-28T04:28:39Z",
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2027-01-01T12:29:53Z",
+   "quota_day": "2027-01-01"
+  },
+  {
+   "id": "S9cfd5cc5",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Preload fonts on the home page to reduce CLS",
+   "why": "The 404 page preloads fonts with a comment explaining it fixes CLS (0.10-0.12), but the home page does not. Preloading the same fonts on the home page will prevent layout shift when the web fonts arrive, improving the Lighthouse performance score.",
+   "evidence": "lighthouse: Minimize main-thread work (score 0.00) 6.9 s",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "Add three <link rel=\"preload\"> tags for the fonts (rozha-one-latin-400-normal.woff, anek-latin-latin-400-normal.woff2, anek-latin-latin-600-normal.woff) in the <head> of index.html, matching the pattern used in 404.html.",
+   "check": "Lighthouse performance audit for Cumulative Layout Shift (CLS) should show 0 or near-0, and the font files should appear as preloaded in the Network tab.",
+   "model": "qwen/qwen3.8-27b",
+   "created": "2026-12-29T04:26:45Z",
+   "tries": 0
+  },
+  {
+   "id": "Sd4497a23",
+   "product": "kits-shop",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Preload tap.css to reduce render‑blocking impact",
+   "why": "Lighthouse flags “Render blocking requests” for tap.css. Preloading the stylesheet lets the browser fetch it earlier, decreasing the time the main thread waits for CSS before painting, improving the render‑blocking score.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/tap.css",
+   "files": [
+    "00-hq/site/kits/index.html"
+   ],
+   "change": "Add a preload link just before the existing stylesheet link for tap.css:\n```html\n  <link rel=\"preload\" href=\"tap.css\" as=\"style\" crossorigin>\n  <link rel=\"stylesheet\" href=\"tap.css\">\n```\nThe preload element is allowed by the current CSP (style‑src 'self') and does not use inline attributes.",
+   "check": "Run Lighthouse again – the “Render blocking requests” audit should show an improved score.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-29T04:27:33Z",
+   "tries": 0
+  },
+  {
+   "id": "S5954c74b",
+   "product": "kits-tracker",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Eliminate render‑blocking CSS and fix missing stylesheet",
+   "why": "Lighthouse reports render‑blocking requests for app.css and tokens.css and logs browser errors (likely 404 for tap.css). Preloading the CSS and applying it via JavaScript removes the blocking load, and dropping the non‑existent tap.css eliminates the console errors.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
+   "files": [
+    "03-kits/tracker-app/web/index.html",
+    "03-kits/tracker-app/web/app.js"
+   ],
+   "change": "In index.html replace the three `<link rel=\"stylesheet\" …>` tags with `<link rel=\"preload\" href=\"tokens.css\" as=\"style\" crossorigin>` and `<link rel=\"preload\" href=\"app.css\" as=\"style\" crossorigin>`. Remove the `<link rel=\"stylesheet\" href=\"tap.css\">` line entirely. In app.js add a small block (e.g., after the opening IIFE) that creates `<link rel=\"stylesheet\" href=\"tokens.css\">` and `<link rel=\"stylesheet\" href=\"app.css\">` elements and appends them to document.head once the DOM is ready, ensuring the preloaded files become active stylesheets.\n\n```js\n// after the IIFE start\nconst cssFiles = [\"tokens.css\", \"app.css\"];\nwindow.addEventListener('DOMContentLoaded', () => {\n  cssFiles.forEach(href => {\n    const link = document.createElement('link');\n    link.rel = 'stylesheet';\n    link.href = href;\n    document.head.appendChild(link);\n  });\n});\n```",
+   "check": "Run Lighthouse again – the “Render‑blocking resources” score should improve and the console should no longer show 404 errors for tap.css.",
+   "model": "@cf/openai/gpt-oss-120b",
+   "created": "2026-12-29T04:27:54Z",
+   "tries": 0
+  },
+  {
+   "id": "S0fadf7e3",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Add media query to defer motion.css",
+   "why": "The Lighthouse report flags motion.css as a render-blocking request. By loading it only for users who do not prefer reduced motion, we remove it from the critical path for the majority of users, reducing initial load time and main-thread work.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kui/kalpa-ui.css ; https://kalpalabs.dpdns.org/motion.css",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "In the <head> section, find the <link> tag for motion.css. Change it to include a media attribute: <link rel=\"stylesheet\" href=\"/motion.css\" media=\"(prefers-reduced-motion: no-preference)\">. This prevents the browser from blocking rendering on this file for users with reduced motion enabled, and allows it to load asynchronously for others.",
+   "check": "Run Lighthouse performance audit. The 'Render blocking requests' score should improve, and motion.css should no longer appear in the list of render-blocking resources for users with prefers-reduced-motion: reduce.",
+   "model": "qwen/qwen3.8-27b",
+   "created": "2026-12-30T04:26:51Z",
+   "tries": 0
+  },
+  {
+   "id": "Sd335a0c8",
+   "product": "hq-site",
+   "status": "needs_sir",
+   "why_status": "touches a protected subject",
+   "title": "Defer tap.css to unblock first paint",
+   "why": "Lighthouse flags tap.css as a render-blocking request. It only adds a small tap-ripple animation and a footer link width rule, neither of which is needed for the initial text and layout to appear. Deferring it removes it from the critical path.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/motion.css ; https://kalpalabs.dpdns.org/tap.css",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "In the <head> of index.html, change the tap.css link tag from <link rel=\"stylesheet\" href=\"/tap.css\"> to <link rel=\"preload\" href=\"/tap.css\" as=\"style\" onload=\"this.onload=null;this.rel='stylesheet'\"> and add a <noscript><link rel=\"stylesheet\" href=\"/tap.css\"></noscript> fallback immediately after it.",
+   "check": "Run Lighthouse on the home page and confirm tap.css no longer appears in the 'Render blocking requests' audit.",
+   "model": "qwen/qwen3.8-27b",
+   "created": "2026-12-31T04:27:16Z",
    "tries": 0
   }
  ]

@@ -73,6 +73,11 @@ class LandsOn(unittest.TestCase):
         page = "https://www.amazon.in/Some-Thing/dp/B0ABCDEF12"
         self.assertTrue(af.lands_on("https://amzn.to/x", page, hops({"https://amzn.to/x": "https://www.amazon.in/dp/B0ABCDEF12?tag=k-21"})))
 
+    def test_next_hop_blocks_non_https_and_private_ips(self):
+        for bad in ("http://www.flipkart.com/x", "https://127.0.0.1/admin", "https://169.254.169.254/latest/meta-data/"):
+            with self.assertRaises(af.LinkError):
+                af._next_hop(bad)
+
 
 class FillLinks(unittest.TestCase):
     def deals(self):

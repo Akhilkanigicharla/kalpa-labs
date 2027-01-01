@@ -84,7 +84,8 @@ export function outputSize(spec, mode = 300) {
     if (!d) return { ...outputSize(spec, 300), note: 'No upload rule stored; using 300 dpi print size' };
     // Smallest size that meets the minimum, shaped like the print photo (or square).
     const ratio = d.square ? 1 : h / w;
-    let ow = d.min_px.w;
+    // make_px (optional): a larger size to make when the official minimum is tiny (OCI allows 200 px; the app makes 600).
+    let ow = (d.make_px || d.min_px).w;
     let oh = Math.round(ow * ratio);
     if (oh < d.min_px.h) { oh = d.min_px.h; ow = Math.round(oh / ratio); }
     if (d.max_px && (ow > d.max_px.w || oh > d.max_px.h)) {

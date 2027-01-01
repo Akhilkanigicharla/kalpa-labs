@@ -41,7 +41,7 @@ from runner import RULES  # noqa: E402  (stdlib-only module, no side effects on 
 
 W_MIN, W_MAX, W_START, UP, DOWN = 0.3, 2.5, 1.0, 1.05, 0.95
 DEFAULTS = {"last_n": 10, "eval_runs": 5, "min_attempts": 3, "cooldown_days": 5, "stale_days": 14}
-PASSED = {"review", "done"}
+PASSED = {"review", "done", "replaced"}  # replaced = passed the checker, then a newer round took its place
 CREDIT = "Method: chrisworsey55/atlas-gic (MIT) autoresearch + Darwinian weights; Kalpa re-implementation."
 
 # Vigil-note theme -> one targeted line (used when no --propose line is given)

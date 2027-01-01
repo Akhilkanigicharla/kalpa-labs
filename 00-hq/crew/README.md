@@ -1,5 +1,9 @@
 # The crew: Claude builds, Antigravity finds what is wrong (A620, 24 Dec 2026)
 
+**Since 31 Dec 2026 Antigravity may build as well** (Akhil: "I want brain to work with and antigravity"): jobs from the open work list, back as
+drafts. Design, Google's rules and the Google tools table: `00-hq/antigravity/README.md`. Its own work is reviewed by somebody else,
+and it signs what it does in the shared record (`AGENTS.md`). The rule for reading each other's work, for all of Kalpa: `BOTH-WAYS.md`.
+
 Akhil, 24 Dec 2026: "Work like this you do all the work antigravity act as review or adult or person who always finds problems or
 loopholes is your code or system what ever and enhance it pass my instructions what I asked to antigravity you work and verify and
 again show me final results".
@@ -11,7 +15,7 @@ again show me final results".
 | **Claude** | Plans and builds the hard work, answers every finding, fixes, tests, writes the final report | Akhil's Claude plan |
 | **Free builder** (PR 257, open models on GitHub) | Small jobs with one test file, day and night | ₹0 |
 | **Company brain and agents** (open models) | Planning, watching, drafts | ₹0 |
-| **Google Antigravity** | The strict outside reviewer. Reads Akhil's own words and the work, and reports bugs, loopholes, security holes, false claims, missed asks and improvements. Never builds, merges, deploys, messages or spends | ₹0, a weekly allowance |
+| **Google Antigravity** | The strict outside reviewer. Reads Akhil's own words and the work, and reports bugs, loopholes, security holes, false claims, missed asks and improvements. Builds jobs from the list as drafts. Never merges, deploys, messages or spends | Akhil's Google plan |
 | **Stand-in reviewer** (`standin.py`) | The same job on free open models, whenever Antigravity isn't signed in or its week is used up | ₹0 |
 
 ## One job, start to finish
@@ -40,11 +44,13 @@ next steps only in its own head. Now each session saves them as it goes, on the 
 |---|---|---|
 | `builder` + `--spec task.json` | the free builder | its next start puts the task on its work list; refused at once, with the reason, when it is out of the builder's limits |
 | `builder` | the free builder | a free reasoning model first turns it into one small task |
+| `antigravity` | Google Antigravity | moved there and back by the heartbeat while it has room; don't set it yourself |
 | `team` + `--world b4` | the free teams | joins that team's queue on its next run (twice an hour) |
 | `claude` | the next Claude session | stays marked as waiting |
 | `akhil` | Akhil | money, accounts, terms, secrets, legal, public posts, customer messages |
 
 One file `<id>.json` per job (plus `state.json`, which stop was already handled). Stable: add fields, never rename one. `id` · `title` ·
+`start` and `due` (days, IST: no free agent takes it before `start`; the list and the morning message say LATE after `due`) ·
 `next` (steps left, the first is next) · `waits` · `status` (`open`, `done`) · `at`, `touched` (UTC) · optional `world`, `pr`, `owner`, `read`,
 `spec` (a task as in `build-tasks.json`). Read it with `open_work.items(root)` or `list --json`; write only with `save` and `done`. Job `X` becomes
 the builder's task `T-X` (`00-hq/autoship/queue.json`) or the team's `W-X` (`00-hq/tasks/<world>.json`); when `T-X` is merged, `X` closes itself.
@@ -63,7 +69,8 @@ that, so the rule is: **before merge** for payments, licences, customer messages
 This repo is public, and so are its Actions logs, downloads and caches.
 - Job files, packs and answers never go into git, logs or pull requests until their security findings are fixed.
 - The stand-in prints its answer only encrypted, for the session that asked (its public key is in the request).
-- Antigravity gets a **private** repo with review packs only, never this repo's settings, secrets, Gmail, Drive or Telegram.
+- Antigravity gets the public code, review packs and one private Drive folder for notes and patches (Akhil set it up on 31 Dec 2026), never this
+  repo's settings, secrets, Gmail or Telegram.
 
 ## The stand-in reviewer
 
@@ -76,7 +83,8 @@ git add 00-hq/crew/request && git commit -m "review request" && git push origin 
 `openssl cms -decrypt -inform PEM -inkey key.pem -in answer.pem`. Never merge a `review/` branch.
 
 Two open models read each pack at the same time: the best hosted one that answers, and Qwen4-35B-A3B on GitHub's own machine, which has no
-key and no daily or weekly limit. When every hosted one is used up, the job asks again at 05:37 IST, before the agents.
+key and no daily or weekly limit. When every hosted one is used up, the job asks again at
+05:37 IST, and at 07:13 and 09:43 because GitHub can skip a scheduled run (it did on 25 December).
 
 24 Dec 2026, all on the old sales desk code (18 real problems known):
 
@@ -88,6 +96,10 @@ key and no daily or weekly limit. When every hosted one is used up, the job asks
 | GLM-4.7-Flash, Z.ai free, no thinking | 12 | 0 | 1 min after 5 refusals | "overloaded" most of the time |
 | Qwen4 with long thinking, gpt-oss-20b, Gemma 4 26B 3-bit, Gemma 4 E4B, all on a GitHub machine | none | | 53 to 90 min, no answer | none |
 | bandit and ruff (rules, no model) | 1 | 0 | seconds | none |
+
+On real work, 24 and 25 December (sales desk, rounds 2 and 3): Qwen4 answered 2 of 3 times, in about 53 minutes. The miss was before its thinking was
+capped. GLM-5.3 answered 1 of 6 times: three times it was used up for the day, once it ran out of room and once it was busy. With more room and longer waits it
+answered in minutes, with 8 points, 4 of them real.
 
 One run each except Qwen4, scored by the builder. Open-source review tools (alibaba/open-code-review, PR-Agent, Kodus, OpenCode) are wrappers: they bring no
 model, so the model behind them sets the limit. Our loop already does their job.

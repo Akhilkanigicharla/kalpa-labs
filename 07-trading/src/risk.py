@@ -20,6 +20,7 @@ Research code, paper only, not advice.
 from __future__ import annotations
 
 import csv
+import math
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -130,7 +131,7 @@ def check(o: Order, b: RiskBook) -> list[str]:
         return out
     if o.side != "buy":
         return out + ["bad_side"]
-    if o.stop is None or o.stop >= o.price:
+    if o.stop is None or not math.isfinite(o.stop) or o.stop <= 0 or o.stop >= o.price:
         out.append("no_stop")
     elif o.qty * (o.price - o.stop) > L["per_trade_risk"] * b.pot + EPS:
         out.append("per_trade_risk")

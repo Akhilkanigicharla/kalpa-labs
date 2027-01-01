@@ -1,0 +1,14 @@
+; KalpaGold4, a grid on every signal of the formula. Demo only. 0.01 lot for each order, every order with its own stop.
+; 5 orders added as gold moves the right way (the grid that helped in both test periods); 3, then 1, when 5 don't fit the 2% limit.
+InpDemoOnly=true
+InpFixedLot=0.01
+InpOpenRiskCapPct=2.0
+InpDayStopPct=1.0
+InpMaxDay=15
+InpMaxSpread=1.20
+InpCost=0.50
+InpGateFile=gold4_gate.csv
+InpMagicBase=770500
+InpGrid=5
+InpGridWay=1
+InpGridFit=true

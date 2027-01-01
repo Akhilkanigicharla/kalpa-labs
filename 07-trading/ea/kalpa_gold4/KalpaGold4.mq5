@@ -30,7 +30,10 @@ input double InpMaxSpread      = 1.20;     // no entry while the spread is wider
 input double InpCost           = 0.50;     // dollars an ounce that "entry plus costs" adds
 input string InpGateFile       = "gold4_gate.csv"; // lines: date;real_yield_falling;dollar_falling  (written by gold4_gate.py)
 input int    InpGateMaxDays    = 5;        // an older gate file counts as "no": H4 buys wait
-input long   InpMagicBase      = 770400;   // magic = base + part (0..3)
+input long   InpMagicBase      = 770400;   // magic = base + part (0..3). Formula 770400, grid 770500
+input int    InpGrid           = 1;        // orders for each signal (1 = no grid). Tested: 3, 5, 15 (research/all_asks.py, run())
+input int    InpGridWay        = 1;        // +1: stop orders added as gold moves the right way. -1: limit orders on the way to the stop
+input bool   InpGridFit        = true;     // when InpGrid orders don't fit the 2% limit, try 3, then 1
 // each part's share and the median daily range, set each January from closed results (research/all_asks.py, SIZES)
 input double InpW_ASIA = 0.3875, InpW_H4 = 0.4853, InpW_MS = 1.4553, InpW_FIVE = 0.6719;
 input double InpMedianAtrPct   = 0.0;      // 0 = no volatility scaling (only used when InpFixedLot is 0)
@@ -75,7 +78,36 @@ bool Mine(const int part)
   {
    for(int i = PositionsTotal() - 1; i >= 0; i--)
       if(PositionGetTicket(i) > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagicBase + part) return true;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderGetTicket(i) > 0 && OrderGetString(ORDER_SYMBOL) == _Symbol && OrderGetInteger(ORDER_MAGIC) == InpMagicBase + part) return true;
    return false;
+  }
+
+// what the whole ladder risks when every order fills, each at its own stop: dollars an ounce
+double LadderRisk(const double R, const int n) { double r = R; for(int k = 1; k < n; k++) { double q = InpGridWay > 0 ? R : R - R * k / n; if(q < 1.5) break; r += q; } return r; }
+
+// the other orders of the ladder: same size, own stop; they wait only as long as the first trade is open
+void Ladder(const int part, const int side, const double e, const double stop, const double tp, const double lot, const int n)
+  {
+   double R = side * (e - stop), gap = (SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point;
+   for(int k = 1; k < n; k++)
+     {
+      double p = Norm(e + InpGridWay * side * R * k / n), st = InpGridWay > 0 ? Norm(p - side * R) : Norm(stop), a = SymbolInfoDouble(_Symbol, SYMBOL_ASK), b = SymbolInfoDouble(_Symbol, SYMBOL_BID); if(MathAbs(p - st) < 1.5) break; string c = StringFormat("G4 %s L%d", PName[part], k + 1); bool ok;
+      if(InpGridWay > 0) { if(side > 0 ? p < a + gap : p > b - gap) continue; ok = side > 0 ? T.BuyStop(lot, p, _Symbol, st, tp, ORDER_TIME_GTC, 0, c) : T.SellStop(lot, p, _Symbol, st, tp, ORDER_TIME_GTC, 0, c); }
+      else { if(side > 0 ? p > a - gap : p < b + gap) continue; ok = side > 0 ? T.BuyLimit(lot, p, _Symbol, st, tp, ORDER_TIME_GTC, 0, c) : T.SellLimit(lot, p, _Symbol, st, tp, ORDER_TIME_GTC, 0, c); }
+      Log(StringFormat("%s;%s;order %d of %d at %.2f;stop %.2f", ok ? "WAITING" : "REFUSED", PName[part], k + 1, n, p, st));
+     }
+  }
+
+// waiting orders go as soon as the first trade of their signal is closed, or the kill switch is on
+void CleanOrders()
+  {
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+     {
+      ulong o = OrderGetTicket(i); if(o == 0 || OrderGetString(ORDER_SYMBOL) != _Symbol) continue; long m = OrderGetInteger(ORDER_MAGIC); if(m < InpMagicBase || m >= InpMagicBase + NPART) continue; string first = "G4 " + PName[(int)(m - InpMagicBase)]; bool open = false;
+      for(int j = PositionsTotal() - 1; j >= 0 && !open; j--) open = PositionGetTicket(j) > 0 && PositionGetInteger(POSITION_MAGIC) == m && PositionGetString(POSITION_COMMENT) == first;
+      if(!open || Killed()) T.OrderDelete(o);
+     }
   }
 
 double OpenRisk()
@@ -88,6 +120,8 @@ double OpenRisk()
       if(sl <= 0) return 1e9;                                                       // a trade with no stop: nothing new until it has one
       r += MathMax(0, s * (e - sl)) * MoneyPerDollar() * v;
      }
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderGetTicket(i) > 0 && OrderGetString(ORDER_SYMBOL) == _Symbol) { if(OrderGetDouble(ORDER_SL) <= 0) return 1e9; r += MathAbs(OrderGetDouble(ORDER_PRICE_OPEN) - OrderGetDouble(ORDER_SL)) * MoneyPerDollar() * OrderGetDouble(ORDER_VOLUME_CURRENT); }
    return r;
   }
 
@@ -128,12 +162,15 @@ void Enter(const int part, const int side, double stop, const double dist, const
       lot = MathFloor(eq * InpRiskPct / 100 * w * scale / (R * MoneyPerDollar()) / step + 1e-9) * step; if(lot < mn && mn * R * MoneyPerDollar() <= 2 * eq * InpRiskPct / 100 * w * scale) lot = mn;
      }
    if(why == "" && lot < mn) why = "lot under the smallest";
-   if(why == "" && OpenRisk() + R * MoneyPerDollar() * lot > eq * InpOpenRiskCapPct / 100) why = "2% limit";
-   string t = StringFormat("%s;%s;entry %.2f;stop %.2f;R %.2f;lot %.2f;spread %.2f", PName[part], side > 0 ? "buy" : "sell", e, stop, R, lot, ask - bid);
+   int n = MathMax(1, InpGrid); double room = eq * InpOpenRiskCapPct / 100 - OpenRisk();
+   while(n > 1 && InpGridFit && (LadderRisk(R, n) * MoneyPerDollar() * lot > room || opened + n > InpMaxDay)) n = n > 3 ? 3 : 1;
+   if(why == "" && LadderRisk(R, n) * MoneyPerDollar() * lot > room) why = "2% limit";
+   string t = StringFormat("%s;%s;entry %.2f;stop %.2f;R %.2f;lot %.2f;spread %.2f;orders %d", PName[part], side > 0 ? "buy" : "sell", e, stop, R, lot, ask - bid, n);
    if(why != "") { Log("NOT TAKEN;" + t + ";" + why); return; }
    double tp = goalR > 0 ? Norm(e + side * goalR * R) : 0; T.SetExpertMagicNumber(InpMagicBase + part);
    bool ok = side > 0 ? T.Buy(NormalizeDouble(lot, 2), _Symbol, 0, Norm(stop), tp, "G4 " + PName[part]) : T.Sell(NormalizeDouble(lot, 2), _Symbol, 0, Norm(stop), tp, "G4 " + PName[part]);
-   Log((ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL) ? "IN;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t);
+   ok = ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL); Log((ok ? "IN;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t);
+   if(ok && n > 1) Ladder(part, side, T.ResultPrice() > 0 ? T.ResultPrice() : e, Norm(stop), tp, NormalizeDouble(lot, 2), n);
   }
 
 bool Gate()
@@ -214,7 +251,7 @@ void OnTick()
   {
    datetime d = iTime(_Symbol, PERIOD_D1, 0); if(d == 0 || Bars(_Symbol, PERIOD_D1) < 60 || Bars(_Symbol, PERIOD_H4) < 60) return; MqlDateTime x; TimeToStruct(d, x);
    if(d != dayNow) { dayNow = d; dayStart = AccountInfoDouble(ACCOUNT_EQUITY); }
-   datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5);
+   datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); if(OrdersTotal() > 0) CleanOrders();
    if(x.day_of_week == 0 || x.day_of_week == 6) return; FiveDays(d); dayStartedLate = false; if(n5) Asia(d); if(n4) FourHours(); MonthStart(d);
   }
 //+------------------------------------------------------------------+

@@ -1,0 +1,11 @@
+; KalpaGold4, the four-part formula alone. Demo only. 0.01 lot, Akhil's exact stop steps.
+InpDemoOnly=true
+InpFixedLot=0.01
+InpOpenRiskCapPct=2.0
+InpDayStopPct=1.0
+InpMaxDay=10
+InpMaxSpread=1.20
+InpCost=0.50
+InpGateFile=gold4_gate.csv
+InpMagicBase=770400
+InpGrid=1

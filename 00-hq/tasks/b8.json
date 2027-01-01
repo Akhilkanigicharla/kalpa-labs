@@ -1430,7 +1430,7 @@
   "owner": "Kalpa",
   "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
   "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-26b-a4b-it): The agent invented the year 2026 and the step list exceeds the limit of 5 items.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:23+00:00",
   "updated": "2026-12-31T08:21:10Z",
   "kind": "reasoning",
@@ -1445,7 +1445,10 @@
    "rules": 3
   },
   "output": "00-hq/knowledge/OW-first-qa-exploratory.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T00:28:53Z",
+  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): The draft quotes a specific price (₹299) that cannot be verified from the provided HTML files, violating the rule against inventing prices.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-sales-closer",
@@ -1453,10 +1456,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Account executive (Sales): Honest answers to the six reasons someone would not buy",
-  "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It omits the required sixth \"facts\" objection and invents dates and sales targets in the OKRs section, breaking the no-invention rule.",
+  "status": "todo",
   "created": "2026-12-27T02:48:25+00:00",
-  "updated": "2026-12-31T08:53:10Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "reasoning",
   "model": "gemini-3.8-flash",
   "vmodel": "glm-4.7-flash",
@@ -1468,7 +1471,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-sales-closer.md"
+  "output": "00-hq/knowledge/OW-first-sales-closer.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-sales-lead-research",
@@ -1476,10 +1480,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
-  "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): Five of the ten rows are marked UNVERIFIED instead of citing a file, so the draft fails the task requirement that every reason come from a file.",
+  "status": "todo",
   "created": "2026-12-27T02:48:27+00:00",
-  "updated": "2026-12-31T09:54:36Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1490,7 +1494,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-sales-lead-research.md"
+  "output": "00-hq/knowledge/OW-first-sales-lead-research.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-sales-partnerships",
@@ -1498,10 +1503,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
-  "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It lists specific prices and claims about Chart Story, Claude plans, Telegram support, and international timing that cannot be verified from the provided files and may be invented or off-task.",
+  "status": "todo",
   "created": "2026-12-27T02:48:29+00:00",
-  "updated": "2026-12-31T09:55:52Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "reasoning",
   "model": "gemini-3.8-flash",
   "vmodel": "glm-4.7-flash",
@@ -1512,7 +1517,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-sales-partnerships.md"
+  "output": "00-hq/knowledge/OW-first-sales-partnerships.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-qa-usability",
@@ -1520,10 +1526,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
-  "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The note invents a paid Claude plan requirement and the old lines cannot be verified against the download page file, so the draft contains unverified claims.",
+  "status": "todo",
   "created": "2026-12-27T02:48:30+00:00",
-  "updated": "2026-12-31T12:54:02Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1534,7 +1540,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-qa-usability.md"
+  "output": "00-hq/knowledge/OW-first-qa-usability.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-qr-help-pages",
@@ -1542,10 +1549,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Kalpa QR: five help answers for a shop",
-  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It marks all five answers UNVERIFIED but never names the specific files checked, violating the rule to name the file for every fact.",
+  "status": "todo",
   "created": "2026-12-27T02:48:42+00:00",
-  "updated": "2026-12-31T13:51:00Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1555,7 +1562,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-qr-help-pages.md"
+  "output": "00-hq/knowledge/OW-qr-help-pages.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-cs-voc",
@@ -1563,10 +1571,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
-  "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft invents a ₹299 price and claims Claude code execution solves ease of use without support from the research notes or company facts.",
+  "status": "todo",
   "created": "2026-12-30T02:47:31+00:00",
-  "updated": "2026-12-31T22:23:13Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1578,7 +1586,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-cs-voc.md"
+  "output": "00-hq/knowledge/OW-first-cs-voc.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-design-illustrator",
@@ -1610,10 +1619,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
-  "details": "From the open-work list (the brain handed it out). Steps: Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.; read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py; proof: every case names the function and line; checked by: eng-code-reviewer; target: tech; product: Map Story orders; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.; read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py; proof: every case names the function and line; checked by: eng-code-reviewer; target: tech; product: Map Story orders; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft does not name line numbers for every failure case and includes unverified details like Razorpay, Telegram, and email instead of file-based proof.",
+  "status": "todo",
   "created": "2026-12-30T02:47:38+00:00",
-  "updated": "2026-12-31T22:56:52Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "code",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1623,7 +1632,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-eng-backend.md"
+  "output": "00-hq/knowledge/OW-first-eng-backend.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-mkt-social-youtube",
@@ -1631,10 +1641,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
-  "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft invents a price of ₹299 and an availability claim \"opens soon\" that cannot be verified from the provided repo files, breaking the rule against invented prices and dates.",
+  "status": "todo",
   "created": "2026-12-31T02:47:12+00:00",
-  "updated": "2026-12-31T23:24:09Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1645,7 +1655,8 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-mkt-social-youtube.md"
+  "output": "00-hq/knowledge/OW-first-mkt-social-youtube.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-product-pm-api",

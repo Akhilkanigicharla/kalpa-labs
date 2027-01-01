@@ -4579,8 +4579,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ssc-gd Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ssc-gd (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ssc-gd (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): Q1 uses UNVERIFIED as the actual question, options, answer and explanation, and all 15 syllabus fields are UNVERIFIED instead of the exact syllabus lines the task requires.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/ssc-gd.json",
    "03-kits/ACCEPTANCE.md",
@@ -4590,7 +4590,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T08:23:31Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "long",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -4601,7 +4601,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/B3-Q17.md"
+  "output": "00-hq/knowledge/B3-Q17.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q18",
@@ -4773,8 +4774,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original tgpsc-group-4 Paper I General Studies questions",
-  "details": "Write 15 original practice questions for tgpsc-group-4 (Paper I General Studies) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for tgpsc-group-4 (Paper I General Studies) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft contains only 14 questions, question 14 is incomplete, and explanations lack step‑by‑step detail.",
+  "status": "todo",
   "read": [
    "03-kits/exam-kits/exams/tgpsc-group-4.json",
    "03-kits/ACCEPTANCE.md",
@@ -4784,7 +4785,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T08:52:19Z",
+  "updated": "2027-01-01T00:28:53Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -4794,7 +4795,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q23.md"
+  "output": "00-hq/knowledge/B3-Q23.md",
+  "editor_fix": 1
  },
  {
   "id": "B3-Q24",

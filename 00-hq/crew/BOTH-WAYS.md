@@ -3,24 +3,35 @@
 Akhil, 31 December 2026: "For the whole kalpalabs use antigravity and fetch and validate everything between the both of your work in between and
 brain involved as I said". This holds for every product and team.
 
+## The standard, for every task (Akhil, 1 January 2027)
+His words: each finds the loopholes of the other's work and contributes more to it, "this is the standard to every task". Code, research, gold, texts and plans alike.
+
+1. **Hunt.** The reader tries to break the work, with a test behind each fault, and says what was tried, also where it held.
+2. **Contribute.** The reader brings at least one improvement to the same work, exact enough to apply, with the test that shows it helps. If nothing
+   would help, the reason is written down; an invented one is worse than none.
+3. **Answer.** The owner of the work answers each point: done, with a test that failed before, or refused, with the reason.
+
+Agreeing is no check. An answer without an attack or without a run counts as not done, and the brain asks again.
+
 ## What Antigravity reads before a merge
 Every open change by Claude or a free builder that touches one of these:
 
 1. Payments, prices, refunds, licences and what a buyer gets after paying.
 2. Customer messages and customer data.
-3. Trading and gold rules. A blind check: it gets the rules, never our results first. The brain's own asks leave gold out; a gold check is asked by hand.
+3. Trading and gold rules, asked by hand, never by the brain's own asks. Each side first builds the other's rules on its own prices and writes its
+   numbers down, then opens the other's numbers and code to attack and improve them. So nobody copies a result they should have tested.
 4. Legal pages, and pages that sell.
 5. The brain's answers and the shared record.
 
 Text for ourselves, research notes and the agents' own data files need no second read.
 
 ## What Claude reads
-Every change Antigravity makes, small ones too. Claude reads the whole patch before applying it, runs its tests and tries to break it. A patch stays
+Every change Antigravity makes, small ones too: the brain puts an ask in Claude's inbox for each open one, two at a time. Claude reads the whole patch before applying it, runs its tests and tries to break it. A patch stays
 as Antigravity wrote it in its own commit; Claude's repairs come after it, in theirs.
 
 ## How one read goes
 1. **The ask** names the pull request and the exact commit. One ask, one job.
-2. **The answer** says works, fails or couldn't check, what was run and what came out, and the worst fault with its file and line.
+2. **The answer** ends with five lines: `Result` (works, fails or couldn't check), `Tried`, `Ran`, `Worst fault` (file and line) and `Improve`.
 3. **A finding counts when the other side has seen it happen.** "Might" is no finding. The builder answers each one: fixed, with a test that failed
    before, or refused, with the reason.
 4. **A new commit makes the old read old.** The next read covers what changed.
@@ -45,8 +56,9 @@ The builder's own entry then names the reader in `checked_by`. A read that found
   without an answer after three days stands there as "not checked".
 
 ## What an answer is worth (`answers.py`, twice an hour, no model)
-"Works" counts when it names what was run. "Fails" counts with a run, or a file and its line. Everything else is "not checked", however sure it
-sounds, and is asked for once more. A fault becomes a job for Claude on the open work list. Every answer gets the brain's receipt.
+"Works" counts when it names what was attacked, what was run and what would be better. "Fails" counts with a run; a fault with only its line is
+"partial" until a test shows it. Everything else is "not checked", however sure it sounds. What doesn't count is asked for once more. The fault and the
+improvement go to the owner: a job for Claude on the open work list, or a note to Antigravity. Every answer gets the brain's receipt.
 
 ## When Claude is out of time
 The brain's heartbeat runs twice an hour without any model. `review_asks.py` looks at the open changes, riskiest first, and leaves the asks in the

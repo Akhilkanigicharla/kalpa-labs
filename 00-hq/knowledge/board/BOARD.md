@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-29T23:53 | marketing | handoff | M-hq-book1-part107-launch-hooks | Ankush | Scout -> Ankush |
 | 2026-12-30T00:55 | marketing | blocked | M-tips-b8-2026w52 | hq | legal still found P0/P1 after a rewrite; needs a human |
 | 2026-12-30T00:55 | marketing | handoff | M-hq-site-2026w53-hooks | Ankush | Scout -> Ankush |
 | 2026-12-30T01:55 | marketing | handoff | M-b8-map-story-2026w53-competitor | Pratidwandi | Janata -> Pratidwandi |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2027-01-01T08:58 | marketing | request | M-hq-book1-part107-launch-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
 | 2027-01-01T09:21 | marketing | start | M-b8-chart-story-2026w53 | advisory | campaign started for b8-chart-story |
 | 2027-01-01T09:21 | marketing | handoff | M-hq-book1-part107-launch-copy-r3 | Kavi | legal findings back to Kavi |
+| 2027-01-01T12:32 | autopilot | blocked | 20270103-tg-study | marketing | legal review blocked: 1. P0 · L25 · "Struggling to keep track of your exam prep?" · Rule: No misleading exam prep or outcome guarantees/pressure claims · Fix: <none needed for L25 specifically, wait> |

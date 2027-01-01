@@ -1628,7 +1628,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:28+00:00",
-  "updated": "2027-01-01T08:21:21Z",
+  "updated": "2027-01-01T08:56:40Z",
   "kind": "extract",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-120b",
@@ -1658,7 +1658,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:30+00:00",
-  "updated": "2027-01-01T08:26:32Z",
+  "updated": "2027-01-01T08:57:25Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [

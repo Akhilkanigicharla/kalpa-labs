@@ -9,8 +9,9 @@ import review  # noqa: E402
 import review_asks as R  # noqa: E402
 from test_bridge import BridgeTests  # noqa: E402
 
-FILES = {1: ["00-hq/site/pay.js"], 2: ["docs/readme.md"], 3: ["00-hq/site/privacy/index.html"], 4: ["07-trading/ea/x.mq5"], 5: ["00-hq/site/checkout.js"],
-         6: ["00-hq/x/refund.py"], 7: ["a/billing.ts"], 8: ["b/licence.ts"], 9: ["b/token.ts"]}
+FILES = {1: ["00-hq/site/pay.js"], 2: ["docs/readme.md"], 3: ["00-hq/site/privacy/index.html"], 4: ["00-hq/site/webhook_pay.js"], 5: ["00-hq/site/checkout.js"],
+         6: ["00-hq/x/refund.py"], 7: ["a/billing.ts"], 8: ["b/licence.ts"], 9: ["b/token.ts"],
+         10: ["00-hq/site/pay.js", "07-trading/reports/x.json"]}
 
 
 def pull(no, ref="claude/x", title="A change", sha=None, days=0):
@@ -31,7 +32,7 @@ class Asks(BridgeTests):
 
     def test_riskiest_first_four_at_once_and_plain_text_changes_never(self):
         self.go([pull(n) for n in (2, 3, 1, 4, 5, 6)])
-        self.assertEqual(self.asked(), [1, 4, 5, 6])          # money and trading before the legal page; words only is no job
+        self.assertEqual(self.asked(), [1, 4, 5, 6])          # money before the legal page; words only is no job
         self.assertEqual(self.go([pull(7)]), [])               # four wait already
         self.assertEqual(self.calls, [])                       # and then GitHub isn't even asked
 
@@ -51,6 +52,11 @@ class Asks(BridgeTests):
     def test_its_own_work_old_and_not_for_merging_are_left_out(self):
         self.assertEqual(self.go([pull(1, ref="ag/x"), pull(5, ref="agy/j1"), pull(6, title="Test bench (do not merge)"), pull(7, days=20)]), [])
         self.assertEqual(self.go([pull(1)], paused=True), [])
+
+    def test_gold_is_never_asked_here_because_its_check_is_blind(self):
+        self.assertEqual(self.go([pull(10)]), [])
+        self.go([pull(10), pull(1)])
+        self.assertEqual(self.asked(), [1])
 
     def test_unanswered_asks_stop_holding_the_line_after_three_days(self):
         self.go([pull(1), pull(4), pull(5), pull(6)])

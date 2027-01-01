@@ -8,7 +8,7 @@ Every open change by Claude or a free builder that touches one of these:
 
 1. Payments, prices, refunds, licences and what a buyer gets after paying.
 2. Customer messages and customer data.
-3. Trading and gold rules. A blind check: it gets the rules, never our results first.
+3. Trading and gold rules. A blind check: it gets the rules, never our results first. The brain's own asks leave gold out; a gold check is asked by hand.
 4. Legal pages, and pages that sell.
 5. The brain's answers and the shared record.
 

@@ -42,11 +42,13 @@ sys.path.insert(0, HERE)
 from mapstory.geo import World  # noqa: E402
 from mapstory.story import StoryError, normalise  # noqa: E402
 from orders import cleanup, close, iso, money_back, ms, queue  # noqa: E402,F401
+from brief_file import load_brief  # noqa: E402
 
 MAX_ORDERS = 3
 MAX_ATTEMPTS = 3
 MAX_DRAFTS = 3          # model tries per attempt (each gets the errors of the last one)
 MIN_SECONDS, MAX_SECONDS = 20.0, 45.0   # video length we promise on the sales page ("20-45 seconds")
+SCENES = "4-9"   # scenes per video; --sample makes a 8-12 s teaser with 2-4 scenes
 MAX_BYTES = 19 * 1024 * 1024   # Netlify streamed function responses stop at 20 MB
 FIRST_CRF, LAST_CRF = 24, 34
 KEEP_DAYS = 30
@@ -189,7 +191,7 @@ def writer_prompt(brief):
         "Answer with ONE JSON object only, no other text.\n\n"
         "Hard rules:\n"
         f"- aspect \"{brief['aspect']}\", style \"{brief['style']}\", fps 24, no \"credit\" key.\n"
-        f"- Total length {int(MIN_SECONDS)}-{int(MAX_SECONDS)} seconds, 4-9 scenes.\n"
+        f"- Total length {int(MIN_SECONDS)}-{int(MAX_SECONDS)} seconds, {SCENES} scenes.\n"
         f"- Every subtitle, card, stamp, number label and pin label is in {LANG_NAMES[brief['lang']]}. "
         "Region and place names used for lookup (view, highlight region, pin place, route from/to) stay in English.\n"
         "- Use ONLY facts written in the customer's brief, plus plain geography (where a place is, which country it is in). "
@@ -461,11 +463,16 @@ def main(argv=None, env=None, blobs=None, post=http_post):
     ap.add_argument("--no-skill", action="store_true", help="skip the skill zip upload")
     ap.add_argument("--cleanup-only", action="store_true")
     ap.add_argument("--self-test", metavar="OUT_DIR", help="draft and render the sample brief into OUT_DIR; no Blobs, no orders")
+    ap.add_argument("--brief", metavar="FILE", help="with --self-test: a brief file in the order page's fields, instead of the sample")
+    ap.add_argument("--sample", action="store_true", help="with --self-test: an 8-12 s teaser (2-4 scenes) instead of the full video")
     a = ap.parse_args(argv)
     env = dict(os.environ if env is None else env)
     if a.self_test:
         os.makedirs(a.self_test, exist_ok=True)
-        story, model = draft(SAMPLE_BRIEF, env, World(), post)
+        global MIN_SECONDS, MAX_SECONDS, SCENES
+        if a.sample:
+            MIN_SECONDS, MAX_SECONDS, SCENES = 8.0, 12.0, "2-4"
+        story, model = draft(load_brief(a.brief) if a.brief else SAMPLE_BRIEF, env, World(), post)
         with open(os.path.join(a.self_test, "story.json"), "w", encoding="utf-8") as fh:
             json.dump(story, fh, ensure_ascii=False, indent=2)
         mp4 = render(story, a.self_test)

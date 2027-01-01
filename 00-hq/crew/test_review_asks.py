@@ -11,7 +11,7 @@ from test_bridge import BridgeTests  # noqa: E402
 
 FILES = {1: ["00-hq/site/pay.js"], 2: ["docs/readme.md"], 3: ["00-hq/site/privacy/index.html"], 4: ["00-hq/site/webhook_pay.js"], 5: ["00-hq/site/checkout.js"],
          6: ["00-hq/x/refund.py"], 7: ["a/billing.ts"], 8: ["b/licence.ts"], 9: ["b/token.ts"],
-         10: ["00-hq/site/pay.js", "07-trading/reports/x.json"]}
+         11: ["docs/a.md"], 12: ["docs/b.md"], 13: ["docs/c.md"], 10: ["00-hq/site/pay.js", "07-trading/reports/x.json"]}
 
 
 def pull(no, ref="claude/x", title="A change", sha=None, days=0):
@@ -34,7 +34,9 @@ class Asks(BridgeTests):
         self.go([pull(n) for n in (2, 3, 1, 4, 5, 6)])
         self.assertEqual(self.asked(), [1, 4, 5, 6])          # money before the legal page; words only is no job
         self.assertEqual(self.go([pull(7)]), [])               # four wait already
-        self.assertEqual(self.calls, [])                       # and then GitHub isn't even asked
+        self.go([pull(11, ref="ag/a"), pull(12, ref="ag/b")])
+        self.go([pull(7)])
+        self.assertEqual(self.calls, [])                       # both inboxes full: GitHub isn't even asked
 
     def test_an_answer_makes_room_and_the_same_commit_is_never_asked_twice(self):
         self.go([pull(1), pull(4), pull(5), pull(6)])
@@ -50,8 +52,18 @@ class Asks(BridgeTests):
         self.assertEqual(len(self.go([pull(1, sha="abcdef123")], now=B.now() + dt.timedelta(hours=25))), 1)
 
     def test_its_own_work_old_and_not_for_merging_are_left_out(self):
-        self.assertEqual(self.go([pull(1, ref="ag/x"), pull(5, ref="agy/j1"), pull(6, title="Test bench (do not merge)"), pull(7, days=20)]), [])
+        self.go([pull(1, ref="ag/x"), pull(5, ref="agy/j1"), pull(6, title="Test bench (do not merge)"), pull(7, days=20)])
+        self.assertEqual(self.asked(), [])
         self.assertEqual(self.go([pull(1)], paused=True), [])
+
+    def test_claude_reads_everything_antigravity_changes_two_at_a_time(self):
+        self.go([pull(11, ref="ag/a"), pull(12, ref="ag/b"), pull(13, ref="ag/c"), pull(10, ref="ag/gold"), pull(1)])
+        mine = B.inbox(self.b, "claude")
+        self.assertEqual([m["pr"] for m in mine], [11, 12])
+        self.assertEqual(self.asked(), [1])
+        for m in mine:
+            self.assertIn("Improve:", m["body"])
+            self.assertIn("loopholes", m["body"])
 
     def test_gold_is_never_asked_here_because_its_check_is_blind(self):
         self.assertEqual(self.go([pull(10)]), [])

@@ -1016,7 +1016,7 @@
   "owner": "Kavi",
   "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
   "details": "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short. read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md proof: three texts that match the price list checked by: sales-deal-desk target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/BUSINESS.md",
    "00-hq/worldwide-readiness.md"
@@ -1025,7 +1025,7 @@
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
   "proof": "three texts that match the price list",
-  "updated": "2027-01-01T20:55:54Z",
+  "updated": "2027-01-01T21:22:05Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1037,13 +1037,7 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/W-first-sales-renewals.md",
-  "editor_fix": 1,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Text 1: Yearly renewal reminder\n\nYour Tab Lifeboat Pro yearly plan renews soon. We will use your saved payment method to keep your Drive backups and cross-device restore active. You can manage your plan or cancel in the settings.\n\nText 2: Cancellation steps\n\nTo cancel your Pro plan:\n1. Open Tab Lifeboat settings.\n2. Go to the Subscription tab.\n3. Click Cancel Plan.\n4. Confirm.\n\nYou keep Pro features until your current billing period ends.\n\nText 3: Goodbye note\n\nYour Pro plan is now inactive. You can still use the free version of Tab Lifeboat to save and restore tabs on your computer. Thanks for using Pro.",
-   "gemma-4-31b-it"
-  ]
+  "editor_fix": 1
  },
  {
   "id": "W-first-cs-success",
@@ -1142,11 +1136,11 @@
   "owner": "Kalpa",
   "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
   "details": "From the open-work list (the brain handed it out). Steps: From the readme and listing: the three moments that make a user stay and what the extension shows at each.; read: 04-extensions/README.md, 04-extensions/store/listing.md; proof: three moments, each tied to a screen we have; checked by: cs-gate; target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:39+00:00",
-  "updated": "2027-01-01T20:56:39Z",
+  "updated": "2027-01-01T21:23:32Z",
   "kind": "copy",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -1160,12 +1154,6 @@
   "read": [
    "04-extensions/README.md",
    "04-extensions/store/listing.md"
-  ],
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**The First 10 Minutes: Three Moments of Relief**\n\n**1. The Instant Clean-up**\nThe user clicks once—saving all open windows, pinned tabs, and tab groups. The interface shows the workspace being captured. The clutter disappears, but the work stays.\n\n**2. The Quiet Safety Net**\nThe user checks the snapshot history. Seeing the last 3 snapshots stored locally in the browser. No more fear of a sudden crash or a messy update.\n\n**3. The Perfect Return**\nThe user restores a session. Seeing the tab group names, the colors, and the collapsed states exactly as they left them. More than just tabs—the exact workspace they left behind.",
-   "gemma-4-26b-a4b-it"
   ]
  },
  {

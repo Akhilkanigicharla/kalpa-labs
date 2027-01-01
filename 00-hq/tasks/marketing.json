@@ -11256,7 +11256,7 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-telugu-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-hindi-r2.md"
   ],
-  "updated": "2027-01-01T07:22:02Z",
+  "updated": "2027-01-01T07:52:03Z",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-20b",
   "role": "mkt-gate",
@@ -11303,7 +11303,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
   ],
-  "updated": "2027-01-01T07:24:48Z",
+  "updated": "2027-01-01T07:54:48Z",
   "last_error": "no model answered"
  },
  {

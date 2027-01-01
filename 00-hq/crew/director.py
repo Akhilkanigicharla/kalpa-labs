@@ -21,6 +21,15 @@ OTHER = {"claude": "antigravity", "antigravity": "claude", "builder": "antigravi
 HUMAN_GATE = re.compile(r"\b(pay (?:for|invoice|bill|now)|spend|billing|card|bank|razorpay key|paypal key|stripe|sign up|"
                         r"create account|open account|legal sign[- ]?off|accept terms|go live|deploy live|publish live|"
                         r"send to customers?|dm customers?|real[- ]?money trade|set secret|rotate secret|api key)\b", re.I)
+# A step inside a job that only Akhil may say yes to: the job keeps its builder, who prepares it and stops before that step.
+HIS_STEP = re.compile(r"\b(?:(?:buy|purchase|subscribe to|donate)\b(?! (?:buttons?|paths?|flows?|pages?|clicks?|boxe?s?)\b)|(?:re)?publish|deploy(?! previews?\b)|"
+                      r"merg(?:e|ing)\b(?! conflicts?\b)|(?:delete|wipe|drop) (?:the|all|every|old)|deposit|withdraw|transfer|"
+                      r"(?:put|move|add|send) (?:rs\.?|₹|\$|€)? ?[\d,]+|(?:create|open|register|set up|make) (?:an?|the|our|his)? ?(?:\w+ )?(?:accounts?|products?)|"
+                      r"(?:raise|lower|change|cut|set) .{0,40}(?:price|[₹$€] ?\d)|(?:post|share|announce|upload|submit|send)\b.{0,60}\b(?:telegram|instagram|facebook|"
+                      r"youtube|linkedin|twitter|reddit|whatsapp|store|public|channels?)|(?:e-?mail|message|dm|text|call|write to|contact|whatsapp)\b.{0,30}\b(?:buyers?|customers?|"
+                      r"prospects?|leads|clients?|sellers?|strangers|people|channels|owners?))", re.I)
+OWN_LANE = re.compile(r"\bgold\b|trading|07-trading", re.I)   # gold's check is blind and its work has its own lane (review_asks.py does the same)
+HELD = re.compile(r"^\W*(held|on hold|parked|paused)\b", re.I)
 RESTRICTED_PATH = (".github/workflows/", "07-trading/", "00-hq/autoship/policy.json", "00-hq/site/netlify/functions/_apps/catalog.json")
 RESTRICTED_TEXT = re.compile(r"\b(price|pricing|checkout|payment|razorpay|paypal|refund|legal|privacy|terms|workflow|07-trading|live site|secret)\b", re.I)
 MONEY_HIGH = re.compile(r"\b(checkout|buy button|payment|pay\b|price|pricing|sales?|revenue|conversion|refund|cart|unlock|pro plan|monetiz|earn|money)\b", re.I)
@@ -66,13 +75,14 @@ def money_score(title, next_steps=(), world="", files=(), urgent=2):
     return score, ", ".join(reasons)
 
 
-def classify(title, next_steps=(), files=(), world="", has_spec=False, urgent=2):
-    """Assigns the best primary worker AND simultaneous opposite partner/reviewer, respecting safety boundaries."""
+def classify(title, next_steps=(), files=(), world="", has_spec=False, urgent=2, owner=""):
+    """Assigns the best primary worker AND simultaneous opposite partner/reviewer, respecting safety boundaries. owner: whoever
+    already holds the job keeps it; only the partner is new."""
     t, steps = _clean(title, next_steps)
     blob = f"{t} {' '.join(steps)}"
     score, why_money = money_score(t, steps, world, files, urgent)
     restricted = _restricted(blob, files, world)
-    needs_akhil = bool(HUMAN_GATE.search(blob) or restricted)
+    needs_akhil = bool(HUMAN_GATE.search(blob) or HIS_STEP.search(blob) or restricted)
     if HUMAN_GATE.search(blob):
         primary, why = "akhil", "requires Akhil's decision/account/go; Claude prepares the ready-to-tap pack"
         p_role, r_role = "Review the prepared pack and tap Yes/No (human-only gate).", "Prepare minimal draft, proof & checklist in a draft PR so Akhil only taps Yes/No."
@@ -94,6 +104,10 @@ def classify(title, next_steps=(), files=(), world="", has_spec=False, urgent=2)
         primary, why = "claude", "core architecture/backend/system task fits Claude best"
         p_role = "Build on a branch with tests and open a PR; post PR# and commit SHA in this thread."
         r_role = "Simultaneously design adversarial tests and loophole checks; review Claude's PR with the 5-line proof."
+    if owner in ("claude", "antigravity") and owner != primary:
+        primary, why = owner, f"{owner} already holds this job"
+        p_role = "Carry on with your own job; post the PR# and commit SHA in this thread."
+        r_role = "Look for the loopholes in it while it is built, then review the PR with the 5-line proof."
     return {"primary": primary, "partner": OTHER[primary], "primary_role": p_role, "partner_role": r_role,
             "needs_akhil": needs_akhil, "money_score": score, "why": f"{why} ({why_money})"}
 
@@ -112,7 +126,7 @@ def _validate(ask_id, title, next_steps, files):
 
 def _mission_body(role_label, ask_id, title, steps, plan, files, peer):
     fl, nxt = (", ".join(str(f) for f in files) if files else "see task")[:300], ("; ".join(steps[:3]))[:400]
-    gate = " | Akhil gate: YES (wait for Akhil's go before live/money)." if plan["needs_akhil"] else ""
+    gate = " | Akhil gate: YES (prepare it, then stop before the step that needs his own yes)." if plan["needs_akhil"] else ""
     role = plan["primary_role"] if role_label == "PRIMARY" else plan["partner_role"]
     return (f"[{role_label}] Mission {ask_id} (money_score={plan['money_score']}): {title[:240]}\n"
             f"Why this split: {plan['why'][:260]}. Parallel partner: {peer}.{gate}\nFiles: {fl}\nNext: {nxt}\nYour job: {role}\n{NEVER}")[:1950]
@@ -122,14 +136,14 @@ def _already_sent(msgs, thread, to, kind="ask", marker=""):
     return any(m.get("thread") == thread and m.get("to") == to and m.get("kind") == kind and (not marker or marker in str(m.get("body") or "")) for m in msgs)
 
 
-def intake(root, bridge, open_work, ask_id, title, next_steps, world="", files=(), urgent=2, branch="", pr=0, has_spec=False, check_claims=True, now=None):
+def intake(root, bridge, open_work, ask_id, title, next_steps, world="", files=(), urgent=2, branch="", pr=0, has_spec=False, check_claims=True, now=None, owner=""):
     """Single Brain entry door: validates, scores by money, preserves existing job fields, dispatches primary + partner."""
     bad, t, steps = _validate(ask_id, title, next_steps, files)
     if bad:
         return None, bad
     if check_claims and files and (held := busy(root, list(files), mine=ask_id)):
         return None, held
-    plan = classify(t, steps, files, world, has_spec=has_spec, urgent=urgent)
+    plan = classify(t, steps, files, world, has_spec=has_spec, urgent=urgent, owner=owner)
     thread, stamp = PRE + ask_id, (now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds")
     patch = {"id": ask_id, "title": t, "next": steps, "waits": plan["primary"], "status": "open", "touched": stamp, "world": world,
              "money_score": plan["money_score"], "partner": plan["partner"], "needs_akhil": plan["needs_akhil"],
@@ -188,7 +202,8 @@ def run(root, bridge, open_work, now, pulls=None, paused=False):
                 did.append(f"intake {ask_id}: {res['plan']['primary']} + {res['plan']['partner']} (score {res['plan']['money_score']})")
             else:
                 did.append(f"intake {ask_id} refused: {'; '.join(bad)}")
-    jobs = [j for j in open_work.items(root) if isinstance(j, dict) and j.get("id") and open_work.started(j)]
+    jobs = [j for j in open_work.items(root) if isinstance(j, dict) and j.get("id") and open_work.started(j) and not HELD.search(str(j.get("title") or ""))
+            and not OWN_LANE.search(json.dumps([j["id"], j.get("title"), j.get("next"), j.get("files")]))]
     scored = sorted(jobs, key=lambda j: (-money_score(j.get("title"), j.get("next"), j.get("world", ""), j.get("files", ()), 2)[0], str(j.get("at"))))
     msgs = bridge.everything(root)
     active = sum(1 for j in scored if any(m.get("thread") == PRE + j["id"] and m.get("from") == "brain" and m.get("kind") == "ask" and not m.get("acked_by") for m in msgs))
@@ -200,7 +215,7 @@ def run(root, bridge, open_work, now, pulls=None, paused=False):
         has_mission = any(m.get("thread") == thread and m.get("from") == "brain" and m.get("kind") == "ask" for m in msgs)
         if not has_mission and primary in ("claude", "antigravity") and active < AT_ONCE:
             res, _ = intake(root, bridge, open_work, jid, j.get("title"), j.get("next"), world=j.get("world", ""),
-                            files=j.get("files", ()), pr=int(j.get("pr") or 0), has_spec=bool(j.get("spec")), check_claims=False, now=now)
+                            files=j.get("files", ()), pr=int(j.get("pr") or 0), has_spec=bool(j.get("spec")), check_claims=False, now=now, owner=primary)
             if res:
                 active += 1
                 did.append(f"dispatched {jid}: {res['plan']['primary']} + {res['plan']['partner']} (score {res['plan']['money_score']})")

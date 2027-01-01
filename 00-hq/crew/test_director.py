@@ -155,6 +155,28 @@ class DirectorLoopTests(unittest.TestCase):
         self.assertEqual(sum(x.startswith("dispatched ") for x in did1), D.AT_ONCE)
         self.assertEqual(D.run(".", br, ow, now, pulls=[]), [])
 
+    def test_a_job_keeps_its_holder_and_held_or_gold_jobs_stay_out(self):
+        """2 Jan 2027, Claude's attack on the first version, run on the real list: it moved a job from Claude to Antigravity, picked
+        two jobs marked HELD first, and would have sent gold work (blind check) into the public inbox."""
+        now = dt.datetime(2027, 1, 1, 12, 0, tzinfo=dt.timezone.utc)
+        job = lambda i, title: {"id": i, "title": title, "next": ["write it"], "waits": "claude", "status": "open", "world": "b5", "at": "2027-01-01T10:00:00Z"}
+        ow = FakeOpenWork([job("book-6", "HELD. Book 6 of 22: launch on the store"), job("gold-all", "Gold: audit the sales of every rule"),
+                           job("faq", "Map Story FAQ: research what a buyer asks before the checkout page")])
+        br = FakeBridge()
+        did = D.run(".", br, ow, now, pulls=[])
+        self.assertEqual([x.split(":")[0] for x in did], ["dispatched faq"])
+        self.assertEqual(ow.store["faq.json"]["waits"], "claude")
+        self.assertEqual({m["thread"] for m in br.msgs}, {"mission-faq"})
+
+    def test_his_steps_are_always_marked(self):
+        his = ("Buy a domain for BotBhai", "Post the launch on Telegram", "Publish 2.8.1 to the Chrome Web Store", "Email the 20 prospects",
+               "Merge pull request 423", "Create the Dodo products", "Put 10,000 rupees on the account", "Delete the old database",
+               "Message 5 buyers on WhatsApp", "Raise the video to $49", "Deploy the site", "Open a Workana account", "Cold email 5 YouTube channels")
+        for t in his:
+            self.assertTrue(D.classify(t, ["do it"], world="b1")["needs_akhil"], t)
+        for t in ("Refactor the queue lock", "Fix a merge conflict in the queue", "Write five help answers", "Check the buy button on a phone"):
+            self.assertFalse(D.classify(t, ["add a test"], world="b1")["needs_akhil"], t)
+
 
 if __name__ == "__main__":
     unittest.main()

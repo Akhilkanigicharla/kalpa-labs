@@ -27,5 +27,10 @@ Akhil's ask: whenever he asks **Antigravity**, **Claude**, or the **Brain** for 
    - Alerts once per 24h if a high-money mission (`money_score >= 8`) stalls.
    - Respects `/shipoff` (`paused=True`), file claims (`crew.py`), and `private.py` public-repo hygiene.
 
+## What it leaves alone (Claude's attack, 2 Jan 2027)
+- A job keeps whoever already holds it; the Brain only adds the partner.
+- Jobs whose title starts with HELD, and everything about gold (its check is blind and has its own lane), are never sent out.
+- A step only Akhil may say yes to (buy, post, publish, merge, deploy, write to buyers, accounts, prices, deletes) marks the job: prepare it, stop before that step.
+
 ## Hard safety boundaries (never bypassed)
 The Brain runs autonomously to prepare revenue-generating work, **never** to spend money, open accounts, change live prices/secrets/legal terms, publish live, message customers, place real-money trades, or merge without Akhil's explicit yes.

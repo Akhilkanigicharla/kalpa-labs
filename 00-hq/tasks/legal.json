@@ -3260,7 +3260,21 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2027-01-01T00:00:00Z",
-  "source_task": "W-TLB-SYNC-KEEP-OLDER"
+  "source_task": "W-TLB-SYNC-KEEP-OLDER",
+  "updated": "2027-01-01T00:53:26Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX: • Add the missed Sync-01 finding from the source file (Medium, `lib/backup.ts` UNVERIFIED, sync drops older edits) and check it against L26 (privacy/data retention/delete route) as P0. • Include the source verdict: “Hold — Keep Drive sync disabled until the ‘Recently deleted’ logic works.” • Do not treat L1/L2 as per-file findings with fixes; they are site-wide platform checks. • Carry forward UNVERIFIED tags for email/contact when citing them from the source file. • Replace “Lawyer read: none needed” with “legal team flags; a real lawyer decides (CEO queue C23/C133).”",
+  "draft_prev": "Scope: `00-hq/knowledge/W-TLB-SYNC-KEEP-OLDER.md` · Technical status report on a sync bug\n\nFindings (max 10, P0 first):\n1. P0 · L1 · \"Kalpa Labs\", \"Hyderabad\", \"Email: contact@kalpalabs.dpdns.org\" · Rule: Website footer only (never posts): legal name, city, email. · Fix: The footer is acceptable for a status report page. · Facts check: match\n2. P0 · L2 · \"Grievance Officer: Akhil\", \"Contact: contact@kalpalabs.dpdns.org\" · Rule: Officer name and contact; 48 h / 1 month. · Fix: The grievance officer details are present. · Facts check: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+  "best_rank": 12
  },
  {
   "id": "L-W-TLB-281-STORE",
@@ -3278,7 +3292,21 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2027-01-01T00:00:00Z",
-  "source_task": "W-TLB-281-STORE"
+  "source_task": "W-TLB-281-STORE",
+  "updated": "2027-01-01T00:58:54Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 3
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n• Add the required first line: SCORES accuracy=<n> usefulness=<n> complete=<n> rules=<n>\n• Add an L26 finding: privacy URL must state purpose, retention, deletion route and contact (repo file Privacy Notice Requirements); mark MISSING if absent\n• Add a check that the store page never says Tab Lifeboat Pro can be bought (COMPANY FACTS: not on sale yet)\n• Add site-wide L1/L2 check for the linked platform: legal name, city, email and grievance officer name/contact\n• Do not call anything legal/compliant/safe; end with “not legal advice”",
+  "draft_prev": "**Scope:** 00-hq/knowledge/W‑TLB‑281‑STORE.md · Chrome Web Store listing draft for Tab Lifeboat 2.8.1 (public)\n\n**Findings (max 10, P0 first):**  \n1. **P1 · L5** · *\"Update the Chrome Dashboard with the description, privacy URL, and Location box.\"* · **Rule:** Delivery information must tell the user how and when the digital item will be delivered/installed after purchase/download. · **Fix:** Add a line such as *\"After approval, the extension will be instantly available for download and installation from the Chrome Web Store.\"*  \n\n**Facts check:** No price, plan, or refund statements appear in the draft; therefore there is no mismatch with COMPANY FACTS.  \n\n**Not legal advice:** checked against Kalpa checks L1‑L30 only.  \n**Lawyer read:** none needed for these findings.",
+  "best_rank": 11
  },
  {
   "id": "L-W-GATE-LAUNCH-LINES",

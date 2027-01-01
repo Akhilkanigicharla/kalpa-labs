@@ -4,12 +4,12 @@
   "GROQ_API_KEY|openai/gpt-oss-120b": 6,
   "GROQ_API_KEY|openai/gpt-oss-20b": 2,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 1,
-  "ZAI_API_KEY|glm-4.7-flash": 15
+  "ZAI_API_KEY|glm-4.7-flash": 17
  },
  "date": "2027-01-01",
  "google_date": "2027-01-01",
  "refused": {
-  "ZAI_API_KEY|glm-4.7-flash|429": 1
+  "ZAI_API_KEY|glm-4.7-flash|timeout": 1
  },
  "spent": [],
  "spent_models": {},

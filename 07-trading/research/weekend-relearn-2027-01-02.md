@@ -15,3 +15,18 @@ Akhil, 5 December 2026: "it will update itself to market when market is closed".
 6. **A log in plain words:** what it learned from, which dates, old against new, which one was kept. The last files stay, to go back to.
 
 A swap is never a promise of profit: these marks keep a broken or strange brain out. Whether relearning helps at all is the question of A660.
+
+## First run, 1 January 2027, 8:23 PM IST (run 53153809836)
+Market closed since 31 December. Lessons are simulated trades, apart from the 44 demo trades.
+
+| | The lot brain | The half-hour brain |
+|---|---|---|
+| Learned from | 30,235 trades, 12 January 2009 to 30 December 2026: 4,116 of the formula, 26,075 of the other setups, 44 real demo trades (12 won, 32 lost) counted five times | 413,944 half-hour moments, 22 January 2009 to 22 December 2026 |
+| Prices | the second source to 11 December, then gold futures moved to the spot price up to 31 December (the broker's own prices weren't there yet); setups' trades end on 11 December | the same |
+| Last 13 weeks, renewed each weekend | ranks trades at 0.129 (0 is no skill) | ranks at 0.485 (0.5 is no skill), its picks made -0.055R each |
+| Last 13 weeks, left as it was | 0.113 | 0.486, -0.004R each |
+| Agrees with the old brain | 0.82 | 0.94 |
+| Kept | the new one, all marks met | the new one, all marks met |
+| Drift alarm | off | **on: it had no skill in the last 13 weeks, so it trades at half size** |
+
+Said plainly: renewing helped the lot brain a little and did not help the half-hour brain. The marks keep a broken brain out; they don't make a good one.

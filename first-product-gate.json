@@ -3,7 +3,7 @@
  "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
  "waits": "team",
  "world": "hq",
- "status": "open",
+ "status": "done",
  "next": [
   "Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.",
   "read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md",
@@ -11,13 +11,13 @@
   "checked by: exec-gatekeeper",
   "target: quality; product: Company; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:28+00:00",
+ "touched": "2027-01-01T02:47:18+00:00",
  "role": "product-gate",
  "read": [
   "03-kits/gate-2027/README.md",
   "03-kits/ACCEPTANCE.md"
  ],
- "proof": "pass or send back, with the missing line named",
+ "proof": "file 00-hq/knowledge/OW-first-product-gate.md (judges passed it)",
  "checker": "exec-gatekeeper",
  "rank": 49,
  "product": "Company",

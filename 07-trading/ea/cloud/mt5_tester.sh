@@ -67,5 +67,6 @@ ls -la "${T}/reports/" | grep -F "$R" || echo "no report written"
 for f in $(ls -t "${T}/Tester/logs/"*.log 2>/dev/null | head -1) $(ls -td "${T}/Tester/Agent-"* 2>/dev/null | head -1 | sed 's#$#/logs#'); do
   [ -d "$f" ] && f="$(ls -t "$f"/*.log 2>/dev/null | head -1)"; [ -f "$f" ] || continue
   echo "--- $(basename "$f")"; iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aiE "history|ticks|synchroniz|begins|final balance|test passed|error|stopped|memory" | head -n 30 | cut -c1-220
+  iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aE "TARGET REACHED|PROFIT TARGET|account_size|refuses" | head -n 40 | cut -c1-260   # A667: the bank-at-target check
 done
 echo "REPORT ${T}/reports/${R}"

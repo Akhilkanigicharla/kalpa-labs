@@ -1,9 +1,9 @@
 # A607: one tester run a line: <bot folder> <bot> <settings> <from> <to> <model 0|1|2|4> <deposit>. Pushing to branch mt5-tester-run
 # runs them one after another in the second MT5 copy (never the live charts). Lines starting with # are skipped.
-# Batch 2 (1 Jan evening): KalpaOne's newest build (42 setups), README runs 1 to 3, then their comparisons.
-kalpa_one KalpaOne One_t1_formula.set 2022.01.01 2026.12.31 1 9777
-kalpa_one KalpaOne One_t2_grid.set 2022.01.01 2026.12.31 1 9777
-kalpa_one KalpaOne One_t3_setups.set 2022.01.01 2026.12.31 1 9777
-kalpa_gold4 KalpaGold4 Gold4_grid_demo.set 2022.01.01 2026.12.31 1 9777
-kalpa_every_bin KalpaEvery Every_demo.set 2022.01.01 2026.12.31 1 9777
-kalpa_half KalpaHalf Half_67win_demo.set 2022.01.01 2026.12.31 1 9777
+# Batch 3 (1 Jan evening): A667 bank-at-target check of draft PR 462 (low target $10,100, next 150 higher; banking on, then off to compare),
+# then KalpaOne's README runs 4 to 6.
+bank_test EA_XAUUSD Bank_low_on.set 2025.01.01 2026.12.31 1 10000
+bank_test EA_XAUUSD Bank_low_off.set 2025.01.01 2026.12.31 1 10000
+kalpa_one KalpaOne One_t4_all.set 2022.01.01 2026.12.31 1 9777
+kalpa_one KalpaOne One_demo.set 2022.01.01 2026.12.31 1 9777
+kalpa_one KalpaOne DRAFT_One_E8_Pro_10K.set 2022.01.01 2026.12.31 1 10000

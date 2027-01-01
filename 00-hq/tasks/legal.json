@@ -3258,26 +3258,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "source_task": "W-TLB-SYNC-KEEP-OLDER",
-  "updated": "2027-01-01T01:23:33Z",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "facts_check",
+  "updated": "2027-01-01T01:53:54Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "legal-contracts",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'",
-  "draft_prev": "Scope: `00-hq/knowledge/W-TLB-SYNC-KEEP-OLDER.md` · Technical status report on a sync bug\n\nFindings (max 10, P0 first):\n1. P0 · L1 · \"Kalpa Labs\", \"Hyderabad\", \"Email: contact@kalpalabs.dpdns.org\" · Rule: Website footer only (never posts): legal name, city, email. · Fix: The footer is acceptable for a status report page. · Facts check: match\n2. P0 · L2 · \"Grievance Officer: Akhil\", \"Contact: contact@kalpalabs.dpdns.org\" · Rule: Officer name and contact; 48 h / 1 month. · Fix: The grievance officer details are present. · Facts check: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": 12,
-  "lint_last": [
-   "end with 'Lawyer read: NEEDS LAWYER - <why>' or 'Lawyer read: none needed for these findings'"
-  ]
+  "output": "00-hq/knowledge/L-W-TLB-SYNC-KEEP-OLDER.md"
  },
  {
   "id": "L-W-TLB-281-STORE",
@@ -3296,7 +3291,7 @@
   "status": "todo",
   "created": "2027-01-01T00:00:00Z",
   "source_task": "W-TLB-281-STORE",
-  "updated": "2027-01-01T01:24:52Z",
+  "updated": "2027-01-01T01:57:33Z",
   "model": "@cf/zai-org/glm-4.7-flash",
   "vmodel": "facts_check",
   "role": "legal-contracts",
@@ -3312,7 +3307,8 @@
   "best_rank": 11,
   "lint_last": [
    "line 8: the quoted words \"Update the Chrome Dashboard with the privacy URL\" are not in the file reviewed; copy them exactly or drop the finding"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "L-W-GATE-LAUNCH-LINES",

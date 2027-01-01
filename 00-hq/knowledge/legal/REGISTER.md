@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-W-TLB-SYNC-KEEP-OLDER · Legal check of W-TLB-SYNC-KEEP-OLDER (b4): Tab Lifeboat sync: keep the older edit as a cop
+_2027-01-01T01:53:54Z · `00-hq/knowledge/L-W-TLB-SYNC-KEEP-OLDER.md`_
+- 1. P0 · L26 · "Sync drops older edits" · Rule: Data retention and deletion route must be clear. · Fix: Link to privacy policy explaining how sync conflicts and data deletion are handled.
+- 2. P0 · L26 · MISSING: Privacy URL stating purpose, retention, deletion route and contact. · Rule: Privacy notice requirements. · Fix: Add the privacy policy link to the footer.
+- Lawyer read: NEEDS LAWYER - data loss and deletion logic (Sync-01) affects user data retention.
+
 ### R-legal-claims-lifeboat-20270101 · Claims and subscription-trap check: Tab Lifeboat store listing (Friday)
 _2027-01-01T00:25:17Z · `00-hq/knowledge/R-legal-claims-lifeboat-20270101.md`_
 - 1. P0 · L8 · "every install starts with a 14-day Pro trial" · Rule: Auto-renewal must be shown at the price with easy cancel. · Fix: Remove the trial claim or add exact renewal price, billing interval, and cancel steps before launch.
@@ -151,9 +157,3 @@ _2026-12-27T01:24:54Z · `00-hq/knowledge/L-R-b4-faq-20261226.md`_
 ### L-R-b4-store-listing-20261226 · Legal check of R-b4-store-listing-20261226 (b4): Store listing check: Tab Lifeboat on the 
 _2026-12-27T00:26:08Z · `00-hq/knowledge/L-R-b4-store-listing-20261226.md`_
 - 1. P0 · L26 · **"Your tabs stay on your computer."** · Rule: Every page that makes a data‑handling claim must disclose purpose, retention period, deletion route and a contact point (Checklist L26). · Fix: Add a concise privacy notice or link, e.g.: *“We do not collect or store your browsing data; ta
-
-### R-legal-claims-deals-20261227 · Affiliate and deal-price check: Telugu Deals site (Sunday)
-_2026-12-26T19:54:10Z · `00-hq/knowledge/R-legal-claims-deals-20261227.md`_
-- 1. P0 · L1 · MISSING: legal name, city, email · Rule: Website footer must show identity · Fix: Add footer with Kalpa Labs, Hyderabad, and email.
-- 2. P0 · L2 · MISSING: Grievance Officer name and contact · Rule: Grievance officer details required · Fix: Add officer name and contact with 48h response.
-- Lawyer read: NEEDS LAWYER - L1 (street address and phone omitted per founder decision)

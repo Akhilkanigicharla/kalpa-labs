@@ -10,9 +10,7 @@
  "date": "2027-01-01",
  "google_date": "2026-12-31",
  "spent": [],
- "spent_models": {
-  "GROQ_API_KEY|openai/gpt-oss-20b": "2027-01-01T04:12:24Z"
- },
+ "spent_models": {},
  "tokens": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": [
    854,

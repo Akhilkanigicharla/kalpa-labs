@@ -8641,6 +8641,38 @@
    "rice": 0.0,
    "id": "IDEA0539",
    "at": "2027-01-01T03:58:03Z"
+  },
+  {
+   "title": "Outreach Writer API",
+   "kind": "api",
+   "why": "The Outreach writer role has the highest volume (38 tasks) and best performance (22 good, 4.0 stars) compared to other roles which have low volume and lower ratings. Packaging this proven capability as a sellable API allows monetization of the most reliable asset.",
+   "by": "sales-deal-desk",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0540",
+   "at": "2027-01-01T04:29:19Z"
+  },
+  {
+   "title": "Fix Low-Volume Role Reliability",
+   "kind": "reliability",
+   "why": "Roles like Lead researcher, Account executive, and Partnerships manager have only 1 task each with 0 good outcomes and ratings of 3.5 stars or lower. This indicates a lack of reliability or adoption. Fixing these or consolidating them into the high-performing Outreach workflow stops lost potential and improves overall professional reliability.",
+   "by": "sales-deal-desk",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0541",
+   "at": "2027-01-01T04:29:19Z"
   }
  ]
 }

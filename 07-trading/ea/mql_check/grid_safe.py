@@ -14,13 +14,24 @@ SETS = {"formula alone": ["InpMode=ONE_SWITCHES", *[f"{x}=false" for x in Q.O.OF
     "3 waiting orders, 1%": ["InpGridWay=1", "InpGridCapPct=1.0", "InpGridOrders=3"], "5 waiting orders, 1%": ["InpGridWay=1", "InpGridCapPct=1.0", "InpGridOrders=5"]}.items()}}
 
 
+FINAL = {k: SETS[k] for k in ("formula alone", "with the grid: up to 3, one at risk, 0.5%", "with the grid: up to 5, one at risk, 0.5%")}
+
+
+def dear(t, more=.2): return t.assign(usd=t.usd - more * 100 * t.lot)
+
+
 def main(price, ext, macro, gvz, work):
     w = Path(work); rd = lambda p: pd.read_csv(p, parse_dates=["date"]).set_index("date").sort_index(); m = Q.K.B.prices(price); tp = Q.A.Test(m, rd(ext), rd(macro).ry); Q.K.inputs(m, tp.sp, macro, gvz, w)  # noqa: E731
-    with ThreadPoolExecutor(4) as ex: R = list(ex.map(lambda z: Q.bot(w, f"s{z[0]}", ONE, z[1][1], "9777", KALPA_FLAT="9777", KALPA_FINE="8"), enumerate(SETS.items())))
-    for k, t in zip(SETS, R):
-        Q.say(f"SAFE | {k} | orders, real wins, tiny wins, losers, dollars, worst drop", Q.O.table(t, PER)); d = t.sort_values("t_out"); y = d.usd.groupby(pd.to_datetime(d.t_out, unit="s").dt.date).sum(); Q.say(f"SAFE | {k} | worst day by closed trades", [round(float(y.min()), 1), str(y.idxmin())])
+    # last look, about double costs ($0.20 an ounce more on every order): the safest grids beside the formula, and the demo as it is now
+    J = [(k, ONE, v) for k, v in FINAL.items()] + [("the demo now: the formula and its copy", Q.OLD + ONE, Q.ONE)]
+    with ThreadPoolExecutor(4) as ex: R = list(ex.map(lambda z: Q.bot(w, f"d{z[0]}", z[1][1], z[1][2], "9777", KALPA_FLAT="9777", KALPA_FINE="8"), enumerate(J)))
+    for (k, _, _), t in zip(J, R):
+        t = dear(t); Q.say(f"SAFE2 | {k} | orders, real wins, tiny wins, losers, dollars, worst drop", Q.O.table(t, PER)); d = t.sort_values("t_out"); y = d.usd.groupby(pd.to_datetime(d.t_out, unit="s").dt.date).sum(); Q.say(f"SAFE2 | {k} | worst day by closed trades; worst in 2026", [round(float(y.min()), 1), str(y.idxmin()), round(float(y[[x.year == 2026 for x in y.index]].min()), 1)])
         g = t[t.bot == "grid"]
-        if len(g): Q.say(f"SAFE, the grid itself | {k}", Q.O.table(g, PER)); Q.say(f"SAFE, grids | {k}", Q.O.whole(g))
+        if len(g):
+            Q.say(f"SAFE2, the grid itself | {k}", Q.O.table(g, PER)); u = g.sort_values("usd", ascending=False); Q.say(f"SAFE2, the grid without its best 1% of orders | {k}", Q.O.table(g.drop(u.index[:len(g) // 100]), PER))
+            Q.say(f"SAFE2, grids | {k}", Q.O.whole(g)); x = g.sort_values(["part", "t_in", "t_out"]); x["grid"] = (x.no == 1).groupby(x.part).cumsum(); z = x.groupby(["part", "grid"]).usd.sum().nsmallest(5)
+            for (a, b), v in z.items(): Q.say("SAFE2, worst grids", f"{k} | {Q.CORE[a]} {v:.1f} | " + "; ".join(f"L{r.no} {Q.day(r.t_in)} {r.entry:.2f} stop {r.stop:.2f} lot {r.lot} out {Q.day(r.t_out)} {r.exit:.2f} {r.usd:.1f}" for r in x[(x.part == a) & (x.grid == b)].itertuples()))
 
 
 if __name__ == "__main__": main(*sys.argv[1:])

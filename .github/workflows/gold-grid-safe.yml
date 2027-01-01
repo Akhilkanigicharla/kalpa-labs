@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: 97468e0b84513ada28167ba9cda85cd533ba9c48, path: old }   # the grid as it runs on the demo
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
@@ -31,4 +33,4 @@ jobs:
           PY
       - run: |
           python3 -c "import pandas as pd; d = pd.read_csv('/tmp/in/outside.csv')[['date', 'gvz']].dropna(); d.to_csv('/tmp/gvz.csv', index=False)"
-          python3 -u -W ignore ea/mql_check/grid_safe.py /tmp/in/oanda_m1_vol.parquet /tmp/in/outside.csv /tmp/in/macro.csv /tmp/gvz.csv /tmp/gb
+          OLD_EA="$GITHUB_WORKSPACE/old/07-trading/ea/" python3 -u -W ignore ea/mql_check/grid_safe.py /tmp/in/oanda_m1_vol.parquet /tmp/in/outside.csv /tmp/in/macro.csv /tmp/gvz.csv /tmp/gb

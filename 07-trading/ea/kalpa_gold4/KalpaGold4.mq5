@@ -1,0 +1,220 @@
+//+------------------------------------------------------------------+
+//| KalpaGold4.mq5 - Kalpa Labs b7, A648 (1 Jan 2027)                 |
+//| The four-part gold formula (research/gold3s.py, all_asks.py) as a |
+//| demo bot of its own, beside the running one. Not installed:       |
+//| it goes on the demo only on Akhil's own yes.                      |
+//|  ASIA  first M5 close outside the 00-08 range, with the 20-day    |
+//|        trend, stop on the other side, own exit 22:00              |
+//|  H4    close beyond 20 bars, stop 2 ATR, own exit 10 bars; buys   |
+//|        only while real yields or the dollar fall (gate file)      |
+//|  MS    buy on the first two trading days of a month, 08:00-22:00  |
+//|  FIVE  first touch beyond 5 days, stop 1.5 daily ATR, goal 2R     |
+//| Akhil's exit on every trade: +0.5R stop to entry plus costs,      |
+//| +1.5R to +0.5R, +2.5R to +1.5R, from +4R 60% of the best. Only    |
+//| the stop closes a losing trade: a part's own exit closes a trade  |
+//| only when it covers its costs, otherwise the stop keeps it.       |
+//| Clock = the broker's server time = New York + 7 hours.            |
+//| Simulated record only. Demo only. Not investment advice.          |
+//+------------------------------------------------------------------+
+#property copyright "Kalpa Labs"
+#property version   "1.00"
+#include <Trade/Trade.mqh>
+
+input bool   InpDemoOnly       = true;     // refuse to start on a real-money account
+input double InpFixedLot       = 0.01;     // lot of every trade (0 = size by risk below)
+input double InpRiskPct        = 0.50;     // % of equity for a trade of size 1 when InpFixedLot is 0
+input double InpOpenRiskCapPct = 2.0;      // most % of equity at risk in all open trades of this account and symbol
+input double InpDayStopPct     = 1.0;      // no new trade after losing this % in a day
+input int    InpMaxDay         = 10;       // most new trades a day
+input double InpMaxSpread      = 1.20;     // no entry while the spread is wider (dollars an ounce)
+input double InpCost           = 0.50;     // dollars an ounce that "entry plus costs" adds
+input string InpGateFile       = "gold4_gate.csv"; // lines: date;real_yield_falling;dollar_falling  (written by gold4_gate.py)
+input int    InpGateMaxDays    = 5;        // an older gate file counts as "no": H4 buys wait
+input long   InpMagicBase      = 770400;   // magic = base + part (0..3)
+// each part's share and the median daily range, set each January from closed results (research/all_asks.py, SIZES)
+input double InpW_ASIA = 0.3875, InpW_H4 = 0.4853, InpW_MS = 1.4553, InpW_FIVE = 0.6719;
+input double InpMedianAtrPct   = 0.0;      // 0 = no volatility scaling (only used when InpFixedLot is 0)
+
+enum PART { P_ASIA = 0, P_H4, P_MS, P_FIVE, NPART };
+string   PName[NPART] = {"ASIA", "H4", "MS", "FIVE"};
+CTrade   T;
+datetime lastM5 = 0, lastH4 = 0, dayNow = 0, msDay = 0, fiveUpDay = 0, fiveDnDay = 0, asiaDay = 0;
+int      fiveWait = 0;                     // +1 or -1: a touch happened, in at the next minute
+datetime fiveBar = 0, lastTick = 0;
+double   dayStart = 0;
+bool     dayStartedLate = true;                // until the first tick after the start has marked touches that are already old
+
+int OnInit()
+  {
+   if(InpDemoOnly && AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO)
+     { Print("GOLD4 refuses: this is not a demo account"); return INIT_FAILED; }
+   if(AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)
+     { Print("GOLD4 refuses: it needs a hedging account, so its trades stay apart from the other bot's"); return INIT_FAILED; }
+   if(StringFind(_Symbol, "XAU") < 0 && StringFind(_Symbol, "GOLD") < 0) { Print("GOLD4 refuses: not gold"); return INIT_FAILED; }
+   if(InpOpenRiskCapPct > 2.0 || InpFixedLot < 0 || InpRiskPct > 1.0) { Print("GOLD4 refuses: limits above Akhil's 2%"); return INIT_PARAMETERS_INCORRECT; }
+   T.SetTypeFillingBySymbol(_Symbol); T.SetDeviationInPoints(50);
+   lastM5 = iTime(_Symbol, PERIOD_M5, 0); lastH4 = iTime(_Symbol, PERIOD_H4, 0);      // a restart never acts on a bar that closed before it
+   dayStart = AccountInfoDouble(ACCOUNT_EQUITY);
+   PrintFormat("GOLD4 start: %s, lot %.2f, cap %.1f%%, spread %.2f", _Symbol, InpFixedLot, InpOpenRiskCapPct, Spread());
+   return INIT_SUCCEEDED;
+  }
+
+double Spread() { return SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID); }
+double Norm(const double p) { double t = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE); return NormalizeDouble(MathRound(p / t) * t, _Digits); }
+double MoneyPerDollar() { double ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE); return ts > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE_LOSS) / ts : 100.0; }   // for 1 lot
+
+bool Killed()
+  {
+   if(GlobalVariableCheck("KALPA_KILL") && GlobalVariableGet("KALPA_KILL") > 0) return true;
+   if(!FileIsExist("kalpa_kill.txt")) return false;
+   int h = FileOpen("kalpa_kill.txt", FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE); if(h == INVALID_HANDLE) return true;
+   string s = FileReadString(h); FileClose(h); return StringToInteger(s) > 0;
+  }
+
+bool Mine(const int part)
+  {
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+      if(PositionGetTicket(i) > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagicBase + part) return true;
+   return false;
+  }
+
+double OpenRisk()
+  {
+   double r = 0;                                                                    // every open gold trade of the account counts, the other bot's too
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      if(PositionGetTicket(i) == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
+      double sl = PositionGetDouble(POSITION_SL), e = PositionGetDouble(POSITION_PRICE_OPEN), v = PositionGetDouble(POSITION_VOLUME); int s = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1;
+      if(sl <= 0) return 1e9;                                                       // a trade with no stop: nothing new until it has one
+      r += MathMax(0, s * (e - sl)) * MoneyPerDollar() * v;
+     }
+   return r;
+  }
+
+// trades opened today, and losers of one part today
+void Today(int &opened, int &lost, const int part)
+  {
+   opened = 0; lost = 0; if(!HistorySelect(dayNow, TimeCurrent() + 60)) return;
+   for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+     {
+      ulong d = HistoryDealGetTicket(i); long m = HistoryDealGetInteger(d, DEAL_MAGIC); if(m < InpMagicBase || m >= InpMagicBase + NPART) continue;
+      long e = HistoryDealGetInteger(d, DEAL_ENTRY); if(e == DEAL_ENTRY_IN) opened++;
+      if(e == DEAL_ENTRY_OUT && m == InpMagicBase + part && HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION) < 0) lost++;
+     }
+  }
+
+double DayAtr(const int n = 20)
+  {
+   double a = 0; for(int i = 1; i <= n; i++) { double c = iClose(_Symbol, PERIOD_D1, i + 1); a += MathMax(iHigh(_Symbol, PERIOD_D1, i), c) - MathMin(iLow(_Symbol, PERIOD_D1, i), c); }
+   return a / n;
+  }
+
+void Log(const string what)
+  {
+   int h = FileOpen("gold4_log.csv", FILE_READ | FILE_WRITE | FILE_TXT | FILE_ANSI | FILE_SHARE_READ); if(h == INVALID_HANDLE) return;
+   FileSeek(h, 0, SEEK_END); FileWriteString(h, TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS) + ";" + what + "\r\n"); FileClose(h); Print("GOLD4 ", what);
+  }
+
+void Enter(const int part, const int side, double stop, const double dist, const double goalR)
+  {
+   if(Mine(part)) return;
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid; if(stop <= 0) stop = e - side * dist;
+   double R = side * (e - stop), w = part == P_ASIA ? InpW_ASIA : part == P_H4 ? InpW_H4 : part == P_MS ? InpW_MS : InpW_FIVE, eq = AccountInfoDouble(ACCOUNT_EQUITY); int opened, lost; Today(opened, lost, part);
+   string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= 2 ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";
+   double lot = InpFixedLot, step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+   if(lot <= 0 && R > 0)
+     {
+      double c1 = iClose(_Symbol, PERIOD_D1, 1), scale = InpMedianAtrPct > 0 && c1 > 0 ? MathMin(1.5, MathMax(0.5, InpMedianAtrPct / (DayAtr() / c1))) : 1.0;
+      lot = MathFloor(eq * InpRiskPct / 100 * w * scale / (R * MoneyPerDollar()) / step + 1e-9) * step; if(lot < mn && mn * R * MoneyPerDollar() <= 2 * eq * InpRiskPct / 100 * w * scale) lot = mn;
+     }
+   if(why == "" && lot < mn) why = "lot under the smallest";
+   if(why == "" && OpenRisk() + R * MoneyPerDollar() * lot > eq * InpOpenRiskCapPct / 100) why = "2% limit";
+   string t = StringFormat("%s;%s;entry %.2f;stop %.2f;R %.2f;lot %.2f;spread %.2f", PName[part], side > 0 ? "buy" : "sell", e, stop, R, lot, ask - bid);
+   if(why != "") { Log("NOT TAKEN;" + t + ";" + why); return; }
+   double tp = goalR > 0 ? Norm(e + side * goalR * R) : 0; T.SetExpertMagicNumber(InpMagicBase + part);
+   bool ok = side > 0 ? T.Buy(NormalizeDouble(lot, 2), _Symbol, 0, Norm(stop), tp, "G4 " + PName[part]) : T.Sell(NormalizeDouble(lot, 2), _Symbol, 0, Norm(stop), tp, "G4 " + PName[part]);
+   Log((ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL) ? "IN;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t);
+  }
+
+bool Gate()
+  {
+   int h = FileOpen(InpGateFile, FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE); if(h == INVALID_HANDLE) return false;
+   string last = ""; while(!FileIsEnding(h)) { string s = FileReadString(h); if(StringLen(s) > 10) last = s; } FileClose(h);
+   string f[]; if(StringSplit(last, ';', f) < 3) return false;
+   if(TimeCurrent() - StringToTime(f[0]) > InpGateMaxDays * 86400) { Log("GATE file is old: H4 buys wait"); return false; }
+   return StringToInteger(f[1]) > 0 || StringToInteger(f[2]) > 0;
+  }
+
+// a part's own exit: only a trade that covers its costs; a losing one is left to its stop, and closes as soon as it covers its costs
+bool OwnExit(const int part, const int side, const datetime opened)
+  {
+   datetime now = TimeCurrent();
+   if(part == P_ASIA || part == P_MS) { datetime d = opened - opened % 86400; return now >= d + 22 * 3600; }
+   if(part == P_H4)
+      for(int i = 1; i < 400; i++)                                                  // any H4 close since the entry beyond its last 10 bars
+        {
+         if(iTime(_Symbol, PERIOD_H4, i) + 4 * 3600 <= opened) break; double c = iClose(_Symbol, PERIOD_H4, i);
+         if(side > 0 && c < iLow(_Symbol, PERIOD_H4, iLowest(_Symbol, PERIOD_H4, MODE_LOW, 10, i + 1))) return true;
+         if(side < 0 && c > iHigh(_Symbol, PERIOD_H4, iHighest(_Symbol, PERIOD_H4, MODE_HIGH, 10, i + 1))) return true;
+        }
+   return false;
+  }
+
+void Manage(const bool newM5)
+  {
+   static bool want[NPART]; static ulong whose[NPART];
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong k = PositionGetTicket(i); if(k == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue; long m = PositionGetInteger(POSITION_MAGIC); if(m < InpMagicBase || m >= InpMagicBase + NPART) continue;
+      int part = (int)(m - InpMagicBase), s = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1; double e = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL), tp = PositionGetDouble(POSITION_TP), px = s > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+      string gr = "G4R_" + (string)k, gb = "G4B_" + (string)k; if(!GlobalVariableCheck(gr)) { if(sl <= 0 || s * (e - sl) <= 0) continue; GlobalVariableSet(gr, s * (e - sl)); GlobalVariablesFlush(); }
+      double R = GlobalVariableGet(gr), best = MathMax(GlobalVariableCheck(gb) ? GlobalVariableGet(gb) : 0, s * (px - e) / R); GlobalVariableSet(gb, best);
+      double w = -1; if(best >= 0.5) w = InpCost / R; if(best >= 1.5) w = MathMax(w, 0.5); if(best >= 2.5) w = MathMax(w, 1.5); if(best >= 4.0) w = MathMax(w, 0.6 * best);
+      double gap = (SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point, ns = Norm(e + s * w * R);
+      if(w > 0 && s * (ns - sl) > _Point && s * (px - ns) > gap) { T.SetExpertMagicNumber(m); if(T.PositionModify(k, ns, tp)) Log(StringFormat("STEP;%s;best %.2fR;stop %.2f", PName[part], best, ns)); }
+      if(newM5 || whose[part] != k) want[part] = OwnExit(part, s, (datetime)PositionGetInteger(POSITION_TIME)); whose[part] = k;
+      if(want[part] && s * (px - e) >= InpCost && PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP) > 0) { T.SetExpertMagicNumber(m); if(T.PositionClose(k)) Log(StringFormat("OUT at its own exit, in profit;%s;%.2f", PName[part], px)); }
+     }
+   for(int i = GlobalVariablesTotal() - 1; newM5 && i >= 0; i--) { string n = GlobalVariableName(i); if(StringFind(n, "G4R_") == 0 || StringFind(n, "G4B_") == 0) if(!PositionSelectByTicket((ulong)StringToInteger(StringSubstr(n, 4)))) GlobalVariableDel(n); }
+  }
+
+void Asia(const datetime d)
+  {
+   datetime b = iTime(_Symbol, PERIOD_M5, 1); if(asiaDay == d || b < d + 8 * 3600 || b >= d + 16 * 3600) return;
+   double H = 0, L = 1e9; int n = 0, a = iBarShift(_Symbol, PERIOD_M5, d, false), z = iBarShift(_Symbol, PERIOD_M5, d + 8 * 3600 - 1, false);
+   for(int i = z; i <= a; i++) { datetime t = iTime(_Symbol, PERIOD_M5, i); if(t < d || t >= d + 8 * 3600) continue; H = MathMax(H, iHigh(_Symbol, PERIOD_M5, i)); L = MathMin(L, iLow(_Symbol, PERIOD_M5, i)); n++; }
+   if(n < 12 || H - L < 1.5) return; double c = iClose(_Symbol, PERIOD_M5, 1); int s = c > H ? 1 : c < L ? -1 : 0; if(s == 0) return;
+   asiaDay = d; for(int i = 2; iTime(_Symbol, PERIOD_M5, i) >= d + 8 * 3600; i++) { double q = iClose(_Symbol, PERIOD_M5, i); if(q > H || q < L) return; }      // only the first close outside counts, also after a restart
+   double ma = 0; for(int i = 1; i <= 20; i++) ma += iClose(_Symbol, PERIOD_D1, i) / 20; if((iClose(_Symbol, PERIOD_D1, 1) > ma ? 1 : -1) != s) return;
+   Enter(P_ASIA, s, s > 0 ? L : H, 0, 0);
+  }
+
+void FourHours()
+  {
+   double c = iClose(_Symbol, PERIOD_H4, 1), U = iHigh(_Symbol, PERIOD_H4, iHighest(_Symbol, PERIOD_H4, MODE_HIGH, 20, 2)), D = iLow(_Symbol, PERIOD_H4, iLowest(_Symbol, PERIOD_H4, MODE_LOW, 20, 2)), a = 0; int s = c > U ? 1 : c < D ? -1 : 0; if(s == 0) return;
+   for(int i = 1; i <= 20; i++) { double p = iClose(_Symbol, PERIOD_H4, i + 1); a += (MathMax(iHigh(_Symbol, PERIOD_H4, i), p) - MathMin(iLow(_Symbol, PERIOD_H4, i), p)) / 20; }
+   if(s > 0 && !Gate()) { Log("NOT TAKEN;H4;buy;yields and dollar not falling"); return; } Enter(P_H4, s, 0, 2 * a, 0);
+  }
+
+void MonthStart(const datetime d)
+  {
+   if(msDay == d || TimeCurrent() < d + 8 * 3600) return; msDay = d; if(TimeCurrent() > d + 8 * 3600 + 900) return;      // started late: not today
+   MqlDateTime x; TimeToStruct(d, x); int n = 1; for(int i = 1; i < 6; i++) { MqlDateTime y; TimeToStruct(iTime(_Symbol, PERIOD_D1, i), y); if(y.mon != x.mon) break; if(y.day_of_week > 0 && y.day_of_week < 6) n++; }
+   if(n <= 2) Enter(P_MS, 1, 0, iHigh(_Symbol, PERIOD_D1, 1) - iLow(_Symbol, PERIOD_D1, 1), 0);
+  }
+
+void FiveDays(const datetime d)
+  {
+   datetime m1 = iTime(_Symbol, PERIOD_M1, 0); if(fiveWait != 0) { if(m1 > fiveBar) { int s = fiveWait; fiveWait = 0; Enter(P_FIVE, s, 0, 1.5 * DayAtr(), 2.0); } return; }
+   double U = iHigh(_Symbol, PERIOD_D1, iHighest(_Symbol, PERIOD_D1, MODE_HIGH, 5, 1)), L = iLow(_Symbol, PERIOD_D1, iLowest(_Symbol, PERIOD_D1, MODE_LOW, 5, 1)), b = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   bool late = dayStartedLate; if(fiveUpDay != d && iHigh(_Symbol, PERIOD_D1, 0) > U) { fiveUpDay = d; if(b > U && !late) { fiveWait = 1; fiveBar = m1; } } else if(fiveDnDay != d && iLow(_Symbol, PERIOD_D1, 0) < L) { fiveDnDay = d; if(b < L && !late) { fiveWait = -1; fiveBar = m1; } }
+  }
+
+void OnTick()
+  {
+   datetime d = iTime(_Symbol, PERIOD_D1, 0); if(d == 0 || Bars(_Symbol, PERIOD_D1) < 60 || Bars(_Symbol, PERIOD_H4) < 60) return; MqlDateTime x; TimeToStruct(d, x);
+   if(d != dayNow) { dayNow = d; dayStart = AccountInfoDouble(ACCOUNT_EQUITY); }
+   datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5);
+   if(x.day_of_week == 0 || x.day_of_week == 6) return; FiveDays(d); dayStartedLate = false; if(n5) Asia(d); if(n4) FourHours(); MonthStart(d);
+  }
+//+------------------------------------------------------------------+

@@ -435,7 +435,7 @@
    "product": "b3",
    "priority": "P0",
    "status": "ready",
-   "why_status": "no free reviewer answered; the next run asks again; gates: rules success, checks success, review failure, merge skipped (run 53085404762)",
+   "why_status": "no free reviewer answered; the next run asks again; gates: rules success, checks success, review failure, merge skipped (run 53088147574)",
    "title": "Study tracker: one set of text sizes instead of thirteen",
    "why": "The tracker uses 13 different text sizes. Other Kalpa products use 13, 14, 16, 18, 20, 24, 30 and 36 px, and that is part of why the products look as if different people made them.",
    "evidence": "open work list",

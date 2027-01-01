@@ -30,7 +30,7 @@ def chain(o, h, l, sp, slip, a, x, s, dist, stop, v, goal, N, late=False):
                 if sd * ((h[t] if sd > 0 else l[t] + sp[t]) - lv) >= 0: hit = t; break      # the price the order before is closed at: that is what moves its stop
                 t += 1
             if hit < 0: break
-            i = hit; price = lv + sd * (sp[hit] + slip)
+            i = hit; op = o[hit] if sd > 0 else o[hit] + sp[hit]; price = (op if sd * (op - lv) > 0 else lv) + sd * (sp[hit] + slip)      # a jump past the level is paid in full
             if late:                                                                      # the bot is slow: in at the next minute's open, if the order before is still there
                 i = hit + 1; price = o[i] + (sp[i] if sd > 0 else 0.0) + sd * slip
                 if i >= z: break

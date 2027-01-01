@@ -5,13 +5,11 @@
   "GROQ_API_KEY|openai/gpt-oss-120b": 3,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 5,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1,
-  "ZAI_API_KEY|glm-4.7-flash": 16
+  "ZAI_API_KEY|glm-4.7-flash": 17
  },
  "date": "2027-01-01",
  "google_date": "2027-01-01",
- "refused": {
-  "ZAI_API_KEY|glm-4.7-flash|429": 1
- },
+ "refused": {},
  "spent": [],
  "spent_models": {},
  "tokens": {
@@ -41,9 +39,9 @@
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   3574,
-   1046,
-   3
+   6820,
+   1349,
+   7
   ]
  }
 }

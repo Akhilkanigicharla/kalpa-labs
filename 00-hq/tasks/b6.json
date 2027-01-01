@@ -10,10 +10,13 @@
   "read": [
    "06-finops/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T08:07:55Z",
-  "output": "00-hq/knowledge/K014.md"
+  "output": "00-hq/knowledge/K014.md",
+  "reviewed": "2027-01-01T11:25:17Z",
+  "review_note": "legal: 1. P0 · L11 · \"Free AI-cost X-ray for Indian AI startups.\" · Rule: Disguised ads: Ads styled as services or organic offers must be clearly identifiable as promotional content · Fix: Label the post clearly as a promotional service offer from",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K030",

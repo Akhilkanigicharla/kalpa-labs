@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01T10:54:56Z",
+ "at": "2027-01-01T11:25:19Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 4.0,
-   "n": 63,
+   "n": 64,
    "rejected": 25
   },
   {
@@ -605,9 +605,9 @@
    "agent": "LinkedIn manager",
    "role": "mkt-social-linkedin",
    "dept": "marketing",
-   "stars": 3.5,
+   "stars": 3.0,
    "n": 13,
-   "rejected": 7
+   "rejected": 8
   },
   {
    "agent": "Reddit manager",
@@ -830,7 +830,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 97,
+   "n": 98,
    "rejected": 16
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-01T10:54:56Z",
+ "updated": "2027-01-01T11:25:19Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 63,
-   "good": 38,
+   "tasks": 64,
+   "good": 39,
    "stars": 4.0,
-   "score": 3.75,
-   "rank_score": 0.4798,
+   "score": 3.77,
+   "rank_score": 0.4869,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1755,7 +1755,7 @@
    "tasks": 10,
    "good": 10,
    "stars": 4.0,
-   "score": 4.08,
+   "score": 4.07,
    "rank_score": 0.7225,
    "provisional": false,
    "action": "keep",
@@ -1765,10 +1765,10 @@
    "name": "LinkedIn manager",
    "dept": "marketing",
    "tasks": 13,
-   "good": 6,
-   "stars": 3.5,
-   "score": 3.35,
-   "rank_score": 0.2321,
+   "good": 5,
+   "stars": 3.0,
+   "score": 3.18,
+   "rank_score": 0.1771,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 97,
-   "good": 77,
+   "tasks": 98,
+   "good": 78,
    "stars": 4.0,
-   "score": 4.01,
-   "rank_score": 0.7029,
+   "score": 4.02,
+   "rank_score": 0.7057,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2257,7 +2257,7 @@
  },
  "company_mean": 0.58,
  "dept_mean": {
-  "exec": 0.656,
+  "exec": 0.661,
   "product": 0.398,
   "rnd": 0.519,
   "eng": 0.425,
@@ -2265,10 +2265,10 @@
   "security": 0.456,
   "design": 0.86,
   "content": 0.582,
-  "marketing": 0.586,
+  "marketing": 0.582,
   "sales": 0.564,
   "customer": 0.507,
   "finance": 0.452,
-  "legal": 0.729
+  "legal": 0.732
  }
 }

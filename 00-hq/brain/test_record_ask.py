@@ -6,6 +6,8 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import testkit as K  # noqa: E402
 import record_ask as R  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "record"))
+from testfakes import prove  # noqa: E402
 
 IDX = {"entries": [{"id": "20261231T100000Z-claude-c65a", "at": "2026-12-31T10:00:00Z",
                     "who": {"kind": "claude", "name": "C65a", "known_by": "session:x"}, "asked": "why empty",
@@ -22,9 +24,11 @@ def models(answers, seen):
     def call(method, url, headers=None, body=None, timeout=30, tries=3, raw=False):
         if method != "POST":
             return 404, {}
-        kind = "check" if "yes or no" in json.dumps(body["messages"]) else "pick"
+        kind = "check" if "exactly what a question" in json.dumps(body["messages"]) else "pick"
         seen.append((body["model"], kind))
         text = answers.get((body["model"], kind))
+        if kind == "check" and text == "yes":  # the exact check must copy proof words from the answer (confirm.py)
+            text = prove()(body["messages"])[0]
         return (200, {"choices": [{"message": {"content": text}, "finish_reason": "stop"}], "usage": {}}) if text else (503, {"error": "busy"})
     return call
 
@@ -45,7 +49,7 @@ assert out and "Not confirmed" in out and ("gemini-3.8-flash", "check") not in s
 seen = []
 b, _ = brain({("gemini-3.8-flash", "pick"): pick, ("glm-4.7-flash", "check"): "yes"}, seen, {"GEMINI_API_KEY": "k", "ZAI_API_KEY": "z"})
 out, why = R.answer(b, "what is the real demo win rate")
-assert "27 %" in out and "picked by google:gemini-3.8-flash, confirmed by zhipu:glm-4.7-flash" in out, out
+assert "27 %" in out and "picked by google:gemini-3.8-flash, exact check by zhipu:glm-4.7-flash" in out, out
 assert ("gemini-3.8-flash", "check") not in seen and seen[0] == ("gemini-3.8-flash", "pick")
 # 3a. no race: one pick call per question, in the route's order (the second model is only asked if the first fails)
 assert [s for s in seen if s[1] == "pick"] == [("gemini-3.8-flash", "pick")], seen

@@ -6,7 +6,8 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import work as W  # noqa: E402
 import ask as A  # noqa: E402
-import pick as P  # noqa: E402
+import pick as P
+from testfakes import prove as P_  # noqa: E402
 import evalrun as E  # noqa: E402
 
 who = {"kind": "claude", "name": "C65a", "known_by": "session:cse_x"}
@@ -69,14 +70,15 @@ assert "Why: From the PR" in P.show(pid["page made white"], by, "page white ga e
 assert "fixed the broken menu" in P.show(pid["fixed the broken menu"], by, "who fixed the broken thing", {}, now, idx)
 assert P.show(pid["page made white"], by, "why did the jobs come back empty", {}, now, idx) is None
 # 9. a fact shows its date and note; a line shows how the writer is known; a real figure prints before a simulated one
-W.set_fact("g.real", "27", "%", "Dec", "real", "audit", "coordinator", as_of="2026-12-31", root=r)
-W.set_fact("g.sim", "-743", "USD", "2018-26", "simulated", "run 5", note="the 6,047 came from a replay error", as_of="2026-12-31", root=r)
+W.set_fact("g.real", "27", "%", "Dec", "real", "audit", "coordinator", as_of="2026-12-31", root=r, label="Gold real win rate")
+W.set_fact("g.sim", "-743", "USD", "2018-26", "simulated", "run 5", note="the 6,047 came from a replay error", as_of="2026-12-31", root=r,
+           label="Gold simulated result")
 assert "as of 2026-12-31" in A.say_fact("g.sim", r) and "replay error" in A.say_fact("g.sim", r)
 assert "known by session:cse_x" in A.line(W.entries(r)[0])
 idx = {"entries": idx["entries"], "facts": W.all_facts(r), "lists": {}}
 lines, by = P.items(idx)
 fid = {it["key"]: k for k, (kind, it) in by.items() if kind == "fact"}
-out = P.reply("gold results", idx, lambda m: (json.dumps({"ids": [fid["g.sim"], fid["g.real"]]}), "a:x"), lambda m, f: ('{"yes": [1, 2]}', "b:y"))[0]
+out = P.reply("gold results", idx, lambda m: (json.dumps({"ids": [fid["g.sim"], fid["g.real"]]}), "a:x"), P_(None, "b:y"))[0]
 assert out.index("27 %") < out.index("-743"), out
 # 10. a checker naming the writer, an id with a path, a self-replacing entry and an empty fact are refused
 for bad in (dict(base, checked_by="C65a checked it"), dict(base, id="../../../../escaped"),
@@ -133,13 +135,30 @@ out = P.reply("what did antigravity do on 31 december", idx, lambda m: (None, No
 assert out[2] == "answered" and "listed by code" in out[1]
 # tune run 52983805390: each picked item is confirmed on its own; an unconfirmed answer is "no result" in the test
 two = P.reply("gold results", idx2 := {"entries": [], "facts": W.all_facts(r), "lists": {}},
-              lambda m: (json.dumps({"ids": ["#1", "#2"]}), "a:x"), lambda m, f: ('{"yes": [2]}', "b:y"), now=now)
-assert two[2] == "answered" and "(1 of 2)" in two[1] and two[0].count("\n") == 0, two
-assert P.yes_numbers("yes", 1) == [1] and P.yes_numbers("yes", 2) == [] and P.yes_numbers('{"yes": [5, 1, 1]}', 2) == [1]
+              lambda m: (json.dumps({"ids": ["#1", "#2"]}), "a:x"), P_([2], "b:y"), now=now)
+assert two[2] == "answered" and "(1 of 2 shown)" in two[1] and two[0].count("\n") == 0, two
+import confirm as C  # noqa: E402  an exact check must copy proof words that are in the answer and in the question
+assert C.proven('{"yes": [{"n": 1, "proof": "real demo win rate"}]}', ["Gold bot, real demo win rate: 27 %"], "what is the win rate") == [1]
+assert C.proven('{"yes": [1]}', ["x"], "q") == [] and C.proven('{"yes": [{"n": 1, "proof": "made up words here"}]}', ["Gold win rate 27"], "win rate") == []
 n = E.score([{"q": "gold results", "expect": "none"}], idx2, lambda m: (json.dumps({"ids": ["#1"]}), "a:x"), lambda m, f: (None, None), pause=0)
 assert n["no result"] == 1 and n["wrong"] == 0, n
+# 2 Jan 2027, unseen3: a near neighbour (same product, another change) must lose to the exact entry; if both pass, both
+# are shown with their dates and "not sure which"
+def ent(i, at, changed):
+    return {"id": i, "at": at, "who": {"kind": "claude", "name": "x", "known_by": "session:x"}, "asked": "",
+            "changed": changed, "where": ["PR 1"], "proof": ["run 1"], "result": "works", "known": "seen", "cause": ""}
+sib = {"entries": [ent("a1", "2026-12-30T10:00:00Z", "PinVeil rebuild of the upload page"),
+                   ent("a2", "2026-12-31T10:00:00Z", "PinVeil autoship turned on for new orders")], "facts": [], "lists": {}}
+_, sby = P.items(sib)
+rebuild = next(k for k, (kind, it) in sby.items() if it.get("id") == "a1")
+only = lambda m, f: (json.dumps({"yes": [{"n": n, "proof": "pinveil autoship turned on"} for n, line in enumerate(
+    m[-1]["content"].split("<answers>")[1].splitlines(), 0) if "autoship" in line]}), "b:y")
+got = P.reply("what changed in pinveil autoship", sib, lambda m: (json.dumps({"ids": [rebuild]}), "a:x"), only, now=now)
+assert got[2] == "answered" and "autoship" in got[0] and "rebuild" not in got[0] and "Not sure" not in got[0], got
+both = P.reply("what changed in pinveil", sib, lambda m: (json.dumps({"ids": [rebuild]}), "a:x"), P_(None, "b:y"), now=now)
+assert "rebuild" in both[0] and "autoship" in both[0] and "Not sure which" in both[0] and "2026-12-3" in both[0], both
 # tune run 53143756986: an empty model reply is no pick (not "none fits"); a failure-why takes only the same trouble
-empty = P.reply("gold results", idx2, lambda m: ("", "a:x"), lambda m, f: ('{"yes": [1]}', "b:y"), now=now)
+empty = P.reply("gold results", idx2, lambda m: ("", "a:x"), P_(None, "b:y"), now=now)
 assert empty[2] == "no_model", empty
 assert not P.same_trouble("why did the deploy fail", ("entry", {"changed": "Site deploys paused until the cycle resets", "cause": "credits ran out"}))
 assert P.same_trouble("why was the 6047 number wrong", ("entry", {"changed": "fixed", "cause": "a replay error"}))
@@ -149,6 +168,10 @@ assert P.same_trouble("why is the site not updating", ("entry", {"changed": "pau
 # unseen run 53156100226: the sale list never answers a yes/no about one product; "today" in a test set is its own day
 assert P.route("map story pro buy chesthe 4K vasthunda", now) is None and P.route("tab lifeboat store ki pampocha", now) is None
 assert P.route("which products can people buy", now) == "L:sale" and not P.sale_question("real demo lo win rate entha")
+# 2 Jan 2027: one value in two spellings is the same figure; a sign or a longer number is not; small models can't carry a run
+assert E.has("-$743", "Gold: -743 USD (2018-26)") and E.has("$1,200", "1200 USD") and E.has("27 %", "rate 27 % now")
+assert not E.has("-$743", "743 USD") and not E.has("$743", "-743 USD") and not E.has("$743", "1743 USD")
+assert E.counts({"google:gemini-3.8-flash": 15, "zhipu:glm-4.7-flash": 5}) and not E.counts({"zhipu:glm-4.7-flash": 18, "g:x": 2})
 assert E.asked_on({"asked_on": "2026-12-31"}).date().isoformat() == "2026-12-31" and E.asked_on({}) is None
 # unseen2 run 53173186961: a second look by code, confirmed by a checker, when the picker's choice gave nothing
 import guards as G  # noqa: E402

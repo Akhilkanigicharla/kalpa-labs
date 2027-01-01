@@ -2,8 +2,9 @@
 """Runs the record's question set on free models (record-eval.yml): one model picks, a model of another family checks.
 Prints every answer, then: right, wrong (answered but not with the expected thing: a wrong answer or cause), missed
 (said 'Not in the record' though the record holds it) and no result (no model answered: an outage is never counted as
-right). Fails (exit 1) below PASS right of a set or with any wrong answer. Usage: evalrun.py tune|unseen|all"""
+right). Fails (exit 1) below PASS right of a set or with any wrong answer. Usage: evalrun.py tune|unseen|unseen2|unseen3|all"""
 import json
+import re
 from datetime import datetime
 import os
 import sys
@@ -75,11 +76,38 @@ LAST = {}
 def ask(messages):
     text, fam = call(messages)
     LAST["pick"] = (text or "")[:160].replace("\n", " ")
+    LAST["picker"] = fam
     return text, fam
 
 
 def check(messages, picker):
-    return call(messages, not_family=(picker or ":").split(":")[0])
+    text, fam = call(messages, not_family=(picker or ":").split(":")[0])
+    LAST.setdefault("checkers", []).append(fam)
+    return text, fam
+
+
+# 2 Jan 2027 (coordinator): log which model answered each time; a set where small models made half the picks or more
+# doesn't count (unseen3, run 53184109391: 164 of 202 calls refused, nearly every pick from glm-4.7-flash)
+SMALL = ("flash-lite", "glm-4.7-flash", "lightning")
+PICKS, CHECKS = {}, {}
+
+
+def counts(picks):
+    small = sum(v for k, v in picks.items() if any(s in k for s in SMALL))
+    total = sum(picks.values())
+    return total > 0 and small * 2 < total
+
+
+def money(text):
+    """-$743, -743 USD and $1,200.50 / 1200.50 USD are the same value (unseen3: '-743 USD' was scored wrong against '-$743')."""
+    t = re.sub(r"(\d),(?=\d{3}\b)", r"\1", str(text).lower())
+    t = re.sub(r"(-?)\$\s*(\d[\d.]*)", r"\1\2 usd", t)
+    return re.sub(r"\s+", " ", t.replace("us$", "$"))
+
+
+def has(expect, ans):
+    e = money(expect)  # a figure must not match inside a longer or negative one ($743 is not -743 USD or 1743 USD)
+    return re.search((r"(?<![-\d.])" if e[:1].isdigit() else "") + re.escape(e), money(ans)) is not None
 
 
 def main(which):
@@ -87,10 +115,15 @@ def main(which):
     idx = json.load(open(os.path.join(HERE, "index.json"), encoding="utf-8"))
     sets, failed = (["tune", "unseen"] if which == "all" else [which]), False
     for s in sets:
+        PICKS.clear(), CHECKS.clear()
         n = score(qs[s], idx, now=asked_on(qs))
+        ok = counts(PICKS)
         print(f"SUMMARY {s}: right {n['right']} of {len(qs[s])}, wrong {n['wrong']}, missed {n['missed']}, "
               f"no result {n['no result']}; model calls {CALLS}; pass needs {PASS} right and none wrong")
-        failed |= n["right"] < PASS or n["wrong"] > 0
+        print(f"MODELS {s}: picks {json.dumps(PICKS, sort_keys=True)}; checks {json.dumps(CHECKS, sort_keys=True)}")
+        if not ok:
+            print(f"DOES NOT COUNT {s}: small models made half the picks or more; run it again when the free limits reset")
+        failed |= n["right"] < PASS or n["wrong"] > 0 or not ok
     return 1 if failed else 0
 
 
@@ -115,6 +148,7 @@ def score(questions, idx, ask_=None, check_=None, pause=6, rounds=3, now=None):
 def _round(questions, idx, ask_, check_, pause, n, last, now=None):
     again = []
     for item in questions:
+        LAST.clear()
         ans, how, state = pick.reply(item["q"], idx, ask_ or ask, check_ or check, now=now)
         if state in ("no_model", "unconfirmed") and not last:
             again.append(item)
@@ -125,9 +159,13 @@ def _round(questions, idx, ask_, check_, pause, n, last, now=None):
         elif item["expect"] == "none":
             tag = "RIGHT" if none else "WRONG"
         else:
-            tag = "RIGHT" if item["expect"].lower() in ans.lower() else "MISSED" if none else "WRONG"
+            tag = "RIGHT" if has(item["expect"], ans) else "MISSED" if none else "WRONG"
         n[{"NO RESULT": "no result"}.get(tag, tag.lower())] += 1
-        print(f"[{tag}] {item['q']}\n  -> {ans[:400]}\n  ({how}; picker said: {LAST.get('pick')})", flush=True)
+        p, c = LAST.get("picker") or "none", ",".join(x or "none" for x in LAST.get("checkers", [])) or "none"
+        PICKS[p] = PICKS.get(p, 0) + 1
+        for x in LAST.get("checkers", []):
+            CHECKS[x or "none"] = CHECKS.get(x or "none", 0) + 1
+        print(f"[{tag}] {item['q']}\n  -> {ans[:400]}\n  ({how}; picker {p}; checker {c}; picker said: {LAST.get('pick')})", flush=True)
         time.sleep(pause)  # stay under the free per-minute limits
     return again
 

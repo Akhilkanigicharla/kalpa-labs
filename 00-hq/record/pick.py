@@ -46,20 +46,7 @@ Reply with JSON only: {"ids": ["#12"]} or {"ids": []}.
 
 LIST:
 """
-CHECK_SYS = "You check whether an answer answers a question. " + DATA.replace("only pick ids", "only say yes or no")
-CHECK = """Which of the numbered ANSWERS below directly answer the QUESTION? The question may be in English, Telugu or
-Tenglish. An answer counts if it gives what the person asked for: the reason for a why question (figures that show how it
-happens, such as how few trades win, are a reason), the figure, the person,
-the state or the list asked about, even when it is bad news, a "no" or "not tested", and even with extra detail.
-It does not count if it is about a different thing, gives a cause for something else (a pause or a spent limit that keeps changes from going
-live is not why a deploy, run or test failed, unless the answer says that one failed), or only shares a few words.
-Reply with JSON only: {{"yes": [1]}} with the numbers that answer, or {{"yes": []}} when none does.
-
-<question>{q}</question>
-
-<answers>
-{a}
-</answers>"""
+from confirm import CHECK, CHECK_SYS, proven, siblings, unsure  # noqa: E402  the exact-change check (2 Jan 2027)
 
 
 MONTHS = {m: i + 1 for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
@@ -232,46 +219,36 @@ def reply(question, idx, ask=None, check=None, lists=None, now=None):
         ids = [p for p in ids if p not in by or same_trouble(question, by[p])]
     ids = [p for p in ids if p != "L:sale" or sale_question(question)]  # the sale list never answers a yes/no
     ids = sorted(ids, key=lambda p: _sim(p, by))  # a real figure before a simulated one
-    shown = [s for s in (show(p, by, question, lists, now, idx) for p in ids) if s]
-    if not shown:
+    if any(p in by for p in ids):  # the same product's other records go to the check beside the pick
+        ids += [p for p in siblings(question, by, [p for p in ids if p in by]) if not WHY.search(question) or same_trouble(question, by[p])]
+    pairs = [(p, s) for p, s in ((p, show(p, by, question, lists, now, idx)) for p in ids) if s]
+    if not pairs:
         return second(question, by, ids, lists, now, idx, fam, check) or ("Not in the record.", f"picked by {fam}: none fits", "none")
-    numbered = "\n".join(f"[{i}] {a}" for i, a in enumerate(shown, 1))
-    verdict, fam2 = check([{"role": "system", "content": CHECK_SYS}, {"role": "user", "content": CHECK.format(q=question, a=numbered)}],
-                          fam) if check else (None, None)
+    texts = [s for _, s in pairs]
+    verdict, fam2 = check([{"role": "system", "content": CHECK_SYS}, {"role": "user", "content": CHECK.format(
+        q=question, a="\n".join(f"[{i}] {a}" for i, a in enumerate(texts, 1)))}], fam) if check else (None, None)
     if not fam2 or fam2.split(":")[0] == fam.split(":")[0]:
-        return "\n".join(shown) + "\n(Not confirmed: no model of a second family answered.)", f"picked by {fam}; not confirmed", "unconfirmed"
-    keep = [shown[n - 1] for n in yes_numbers(verdict, len(shown))]  # each picked item is confirmed on its own
+        return "\n".join(texts) + "\n(Not confirmed: no model of a second family answered.)", f"picked by {fam}; not confirmed", "unconfirmed"
+    keep = [pairs[n - 1] for n in proven(verdict, texts, question, {i for i, (p, _) in enumerate(pairs, 1) if p.startswith("L:")})]
     if not keep:
         return (second(question, by, ids, lists, now, idx, fam, check)
                 or ("Not in the record.", f"picked by {fam}, refused by {fam2} ({str(verdict or '')[:40]!r})", "refused"))
-    return "\n".join(keep), f"picked by {fam}, confirmed by {fam2}" + ("" if len(keep) == len(shown) else f" ({len(keep)} of {len(shown)})"), "answered"
+    note = unsure([p for p, _ in keep], by)
+    return ("\n".join(s for _, s in keep) + (f"\n{note}" if note else ""),
+            f"picked by {fam}, exact check by {fam2} ({len(keep)} of {len(pairs)} shown)", "answered")
 
 
 def second(question, by, ids, lists, now, idx, fam, check):
-    """The best word match by code, confirmed by a checker of another family, when the picker's choice gave nothing."""
+    """The best word match by code, put to the exact check by another family, when the picker's choice gave nothing."""
     pid = best(question, by, exclude=set(ids))
     if not pid or not check or (WHY.search(question) and not same_trouble(question, by[pid])):
         return None
     out = show(pid, by, question, lists, now, idx)
     verdict, fam2 = check([{"role": "system", "content": CHECK_SYS}, {"role": "user", "content": CHECK.format(q=question, a=f"[1] {out}")}],
                           fam) if out else (None, None)
-    if fam2 and fam2.split(":")[0] != fam.split(":")[0] and yes_numbers(verdict, 1) == [1]:
-        return out, f"picked by {fam}; second look by code ({pid}), confirmed by {fam2}", "answered"
+    if fam2 and fam2.split(":")[0] != fam.split(":")[0] and proven(verdict, [out], question) == [1]:
+        return out, f"picked by {fam}; second look by code ({pid}), exact check by {fam2}", "answered"
     return None
-
-
-def yes_numbers(text, n):
-    """The item numbers a checker confirmed, from {"yes": [...]}; a bare "yes" confirms a single item only."""
-    dec, i = json.JSONDecoder(), 0
-    while text and (i := text.find("{", i)) >= 0:
-        try:
-            obj = dec.raw_decode(text, i)[0]
-            if isinstance(obj, dict) and isinstance(obj.get("yes"), list):
-                return [int(x) for x in dict.fromkeys(obj["yes"]) if str(x).isdigit() and 1 <= int(x) <= n]
-        except (ValueError, TypeError):
-            pass
-        i += 1
-    return [1] if n == 1 and re.match(r"\W*yes\b", str(text or ""), re.I) else []
 
 
 def lists_from(catalog, open_work):

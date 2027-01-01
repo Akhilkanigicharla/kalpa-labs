@@ -60,9 +60,10 @@ lines, by = P.items(idx)
 ids = {it["changed"]: pid for pid, (kind, it) in by.items() if kind == "entry"}
 fact_id = next(pid for pid, (kind, it) in by.items() if kind == "fact" and it["key"] == "gold.demo.win_rate")
 say = lambda ids_: (lambda m: (json.dumps({"ids": [i.replace("#", "") if i.startswith("#") else i for i in ids_]}), "fam-a"))  # noqa: E731
-yes, no = (lambda m, f: ("yes", "fam-b")), (lambda m, f: ("no", "fam-b"))
+from testfakes import prove  # noqa: E402
+yes, no = prove(), (lambda m, f: ('{"yes": []}', "fam-b"))
 out, how, _ = P.reply("gold bot win rate entha", idx, say([fact_id]), yes)
-assert "Disputed, both shown" in out and "confirmed by fam-b" in how
+assert "Disputed, both shown" in out and "exact check by fam-b" in how
 junk = P.reply("gold bot win rate", idx, say(["e999", "rm -rf"]), yes)  # ids not in the list are never followed:
 assert "rm -rf" not in junk[0] and ("second look by code" in junk[1] or junk[0] == "Not in the record."), junk  # code's own match, checked
 assert P.reply("gold bot win rate", idx, say([fact_id]), no)[0] == "Not in the record."  # the second family says no

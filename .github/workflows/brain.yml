@@ -223,7 +223,7 @@ jobs:
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
           scp "${O[@]}" 00-hq/brain/{brain.py,record_ask.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,company.py,agent_cards.py,money_note.py,job_check.py,jobs_watch.py,shared_quota.py,record.py,merge_card.py,private.py,resources.py,team_check.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
-          scp "${O[@]}" 00-hq/record/{work.py,ask.py,pick.py,guards.py} "$U@$HOST:~/kalpa-brain/"  # 31 Dec: the work record answers
+          scp "${O[@]}" 00-hq/record/{work.py,ask.py,pick.py,guards.py,confirm.py} "$U@$HOST:~/kalpa-brain/"  # 31 Dec: the work record answers
           ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
           scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"
           if [ -n "$TOK" ]; then  # same token file the on-time timer uses; over SSH stdin, never echoed

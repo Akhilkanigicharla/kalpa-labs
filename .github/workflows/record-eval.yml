@@ -6,12 +6,30 @@ on:
     branches: ["record-eval/**"]
   workflow_dispatch:
     inputs:
-      set: { description: "tune | unseen | unseen2 | unseen3 | all", default: "tune" }
+      set: { description: "tune | unseen | unseen2 | unseen3 | all | regress", default: "tune" }
 permissions: { contents: read }
 jobs:
+  sets:  # regress (2 Jan 2027): the tuning 20 and all 60 questions already seen, one set at a time, as a regression only
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.s.outputs.list }}" }
+    steps:
+      - id: s
+        env: { SET: "${{ inputs.set || github.ref_name }}" }
+        run: |
+          SET="${SET#record-eval/}"
+          case "$SET" in
+            regress) echo 'list=["tune","unseen","unseen2","unseen3"]' >> "$GITHUB_OUTPUT" ;;
+            tune|unseen|unseen2|unseen3|all) echo "list=[\"$SET\"]" >> "$GITHUB_OUTPUT" ;;
+            *) echo "set must be tune, unseen, unseen2, unseen3, all or regress"; exit 1 ;;
+          esac
   eval:
+    needs: sets
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    strategy:
+      max-parallel: 1  # one set at a time, so the sets don't share the free per-minute limits
+      fail-fast: false
+      matrix: { set: "${{ fromJSON(needs.sets.outputs.list) }}" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -25,8 +43,5 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
-          SET: ${{ inputs.set || github.ref_name }}
-        run: |
-          SET="${SET#record-eval/}"
-          case "$SET" in tune|unseen|unseen2|unseen3|all) ;; *) echo "set must be tune, unseen, unseen2, unseen3 or all"; exit 1;; esac
-          cd 00-hq/record && python3 evalrun.py "$SET"
+          SET: ${{ matrix.set }}
+        run: cd 00-hq/record && python3 evalrun.py "$SET"

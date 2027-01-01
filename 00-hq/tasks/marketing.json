@@ -11654,7 +11654,7 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-01T22:30:53Z",
+  "updated": "2027-01-01T22:56:08Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "facts_check",
   "lint_last": [
@@ -11696,8 +11696,13 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md"
   ],
-  "updated": "2027-01-01T15:55:52Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T22:58:08Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Subject: Animated map videos for your content\n\nMessage:\nHi, I am from Kalpa Labs. We create animated vintage-map videos for reels and YouTube with subtitles in English, Telugu, or Hindi. You can use our Claude skill to make your own or have us create a custom video for you.\n\nWould you like to see some demos?\n\nDetails here: https://kalpalabs.dpdns.org/map-story/\n\nReply STOP and we won't write again.\n\nWho it suits: Educators, exam prep institutes, and history content creators.",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "M-hq-site-2026w53-backcheck-r2",

@@ -36,4 +36,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_export\KalpaExport.mq5 : informat
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 0 warnings, 1013 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 0 warnings, 820 ms elapsed, cpu='X64 Regular'

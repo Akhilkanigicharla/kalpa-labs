@@ -56,4 +56,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_half\KalpaHalf.mq5 : information:
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 0 warnings, 4245 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 0 warnings, 3019 ms elapsed, cpu='X64 Regular'

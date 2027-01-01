@@ -30,12 +30,11 @@ jobs:
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
-          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; F="$M/MQL5/Files"; L="$F/EA_XAUUSD_log.txt"
-          mask() { sed -E "s/'[0-9]{5,}'/'(acct)'/g; s/account=[0-9]{5,}/account=(hidden)/g; s/login=[0-9]+/login=(hidden)/g"; }
-          echo "== A599 now UTC"; date -u; sudo -n cat "$F/EA_XAUUSD_heartbeat.txt" | cut -c1-200
-          echo "== A599 EA trade lines since 31 Dec 12:00 server"; sudo -n awk '/2026\.12\.31 1[2-9]:|2026\.12\.31 2[0-3]:|2027\./{f=1} f' "$L" | grep -aE "market lot=|limit |closed pnl=|profit lock|NO_LOSS_CLOSE|final brain:|MIN_TRADES|taken for the minimum|mix trades today|EA BOOT|INITIALIZATION COMPLETE|FATAL" | mask | cut -c1-300
-          echo "== A599 terminal deals and stop moves 31 Dec to now"; for K in 20261231 20270101 20270102; do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K.log" 2>/dev/null | tr -d "\r" | grep -aE "deal #|order #|modify .* done|failed|synchronized" | mask | sed "s/^/$K /" | cut -c1-260; done
-          echo "== A599 positions now (terminal sync lines, last)"; sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d "\r" | grep -a "synchronized" | tail -n 2 | mask | cut -c1-200
+          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
+          echo "== A601 now UTC"; date -u
+          echo "== A601 profile folders and chart files"; sudo -n find "$M/MQL5/Profiles" "$M/Profiles" -maxdepth 3 2>/dev/null | head -40
+          echo "== A601 each chart file (UTF-16 to text, first 160 lines, secrets masked)"; for f in $(sudo -n find "$M/MQL5/Profiles/Charts" "$M/Profiles/Charts" -name "*.chr" 2>/dev/null | tr ' ' '?' | head -4); do g=$(echo "$f" | tr '?' ' '); echo "--- $g"; sudo -n iconv -f UTF-16LE -t UTF-8 "$g" 2>/dev/null | tr -d "\r" | sed -E "s/[0-9]{7,}/(n)/g" | head -n 160; done
+          echo "== A601 Experts folder"; sudo -n ls -la "$M/MQL5/Experts" | cut -c1-160
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

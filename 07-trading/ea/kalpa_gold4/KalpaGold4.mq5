@@ -199,7 +199,6 @@ bool OwnExit(const int part, const int side, const datetime opened)
 
 void Manage(const bool newM5)
   {
-   static bool want[NPART]; static ulong whose[NPART];
    for(int i = PositionsTotal() - 1; i >= 0; i--)
      {
       ulong k = PositionGetTicket(i); if(k == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue; long m = PositionGetInteger(POSITION_MAGIC); if(m < InpMagicBase || m >= InpMagicBase + NPART) continue;
@@ -209,10 +208,10 @@ void Manage(const bool newM5)
       double w = -1; if(best >= 0.5) w = InpCost / R; if(best >= 1.5) w = MathMax(w, 0.5); if(best >= 2.5) w = MathMax(w, 1.5); if(best >= 4.0) w = MathMax(w, 0.6 * best);
       double gap = (SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point, ns = Norm(e + s * w * R);
       if(w > 0 && s * (ns - sl) > _Point && s * (px - ns) > gap) { T.SetExpertMagicNumber(m); if(T.PositionModify(k, ns, tp)) Log(StringFormat("STEP;%s;best %.2fR;stop %.2f", PName[part], best, ns)); }
-      if(newM5 || whose[part] != k) want[part] = OwnExit(part, s, (datetime)PositionGetInteger(POSITION_TIME)); whose[part] = k;
-      if(want[part] && s * (px - e) >= InpCost && PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP) > 0) { T.SetExpertMagicNumber(m); if(T.PositionClose(k)) Log(StringFormat("OUT at its own exit, in profit;%s;%.2f", PName[part], px)); }
+      string gw = "G4W_" + (string)k; if(newM5 && OwnExit(part, s, (datetime)PositionGetInteger(POSITION_TIME))) GlobalVariableSet(gw, 1);      // kept for each trade by itself
+      if(GlobalVariableCheck(gw) && s * (px - e) >= InpCost && PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP) > 0) { T.SetExpertMagicNumber(m); if(T.PositionClose(k)) Log(StringFormat("OUT at its own exit, in profit;%s;%.2f", PName[part], px)); }
      }
-   for(int i = GlobalVariablesTotal() - 1; newM5 && i >= 0; i--) { string n = GlobalVariableName(i); if(StringFind(n, "G4R_") == 0 || StringFind(n, "G4B_") == 0) if(!PositionSelectByTicket((ulong)StringToInteger(StringSubstr(n, 4)))) GlobalVariableDel(n); }
+   for(int i = GlobalVariablesTotal() - 1; newM5 && i >= 0; i--) { string n = GlobalVariableName(i); if(StringFind(n, "G4R_") == 0 || StringFind(n, "G4B_") == 0 || StringFind(n, "G4W_") == 0) if(!PositionSelectByTicket((ulong)StringToInteger(StringSubstr(n, 4)))) GlobalVariableDel(n); }
   }
 
 void Asia(const datetime d)
@@ -250,7 +249,11 @@ void FiveDays(const datetime d)
 void OnTick()
   {
    datetime d = iTime(_Symbol, PERIOD_D1, 0); if(d == 0 || Bars(_Symbol, PERIOD_D1) < 60 || Bars(_Symbol, PERIOD_H4) < 60) return; MqlDateTime x; TimeToStruct(d, x);
-   if(d != dayNow) { dayNow = d; dayStart = AccountInfoDouble(ACCOUNT_EQUITY); }
+   if(d != dayNow)                                                                // the day's first balance outlives a restart
+     {
+      string gd = "G4D_" + (string)InpMagicBase, gs = "G4S_" + (string)InpMagicBase; dayNow = d; if(!GlobalVariableCheck(gd) || (datetime)GlobalVariableGet(gd) != d) { GlobalVariableSet(gs, AccountInfoDouble(ACCOUNT_EQUITY)); GlobalVariableSet(gd, (double)d); GlobalVariablesFlush(); }
+      dayStart = GlobalVariableGet(gs);
+     }
    datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); if(OrdersTotal() > 0) CleanOrders();
    if(x.day_of_week == 0 || x.day_of_week == 6) return; FiveDays(d); dayStartedLate = false; if(n5) Asia(d); if(n4) FourHours(); MonthStart(d);
   }

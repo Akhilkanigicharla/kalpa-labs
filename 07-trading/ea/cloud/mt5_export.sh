@@ -6,6 +6,8 @@ set -euo pipefail
 KIT="$1"; JOBS="$2"; [[ "$JOBS" =~ ^[A-Z0-9:.,]+$ ]] || { echo "bad jobs"; exit 2; }
 U=mt5; PREFIX=/home/mt5/.wine; T="${PREFIX}/drive_c/Program Files/MT5 Tester"
 as_mt5() { sudo -u "$U" env WINEPREFIX="$PREFIX" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=" DISPLAY=:99 "$@"; }
+# A608: one job at a time in the copy: stop a tester or export still running there (only processes under "MT5 Tester", never the live one)
+pkill -f "MT5 Tester/terminal64" 2>/dev/null || true; pkill -f "MT5 Tester/metatester64" 2>/dev/null || true; pkill -f "MT5 Tester\\\\" 2>/dev/null || true; sleep 3
 [ -f "${T}/terminal64.exe" ] || { echo "no second copy yet: run the tester workflow once first"; exit 3; }
 W="$(mktemp -d)"; unzip -q -o "$KIT" -d "$W"; [ -f "${W}/kalpa_export/KalpaExport.ex5" ] || { echo "KalpaExport.ex5 not in the kit"; exit 3; }
 mkdir -p "${T}/MQL5/Experts/KalpaExport" "${T}/MQL5/Files"; cp -f "${W}/kalpa_export/KalpaExport.ex5" "${T}/MQL5/Experts/KalpaExport/"

@@ -216,7 +216,7 @@ bool Gate()
 bool OwnExit(const int part, const int side, const datetime opened)
   {
    datetime now = TimeCurrent();
-   if(part == P_ASIA || part == P_MS) { datetime d = opened - opened % 86400; return now >= d + 22 * 3600; }
+   if(part == P_ASIA || part == P_MS) { datetime d = opened - opened % 86400; return now >= d + 22 * 3600 - KSkew(opened); }
    if(part == P_H4)
       for(int i = 1; i < 400; i++)                                                  // any H4 close since the entry beyond its last 10 bars
         {
@@ -264,7 +264,7 @@ void FourHours()
 
 void MonthStart(const datetime d)
   {
-   if(msDay == d || TimeCurrent() < d + 8 * 3600) return; msDay = d; if(TimeCurrent() > d + 8 * 3600 + 900) return;      // started late: not today
+   datetime at = d + 8 * 3600 - KSkew(d); if(msDay == d || TimeCurrent() < at) return; msDay = d; if(TimeCurrent() > at + 900) return;      // started late: not today
    MqlDateTime x; TimeToStruct(d, x); int n = 1; for(int i = 1; i < 6; i++) { MqlDateTime y; TimeToStruct(iTime(_Symbol, PERIOD_D1, i), y); if(y.mon != x.mon) break; if(y.day_of_week > 0 && y.day_of_week < 6) n++; }
    if(n <= 2) Enter(P_MS, 1, 0, iHigh(_Symbol, PERIOD_D1, 1) - iLow(_Symbol, PERIOD_D1, 1), 0);
   }
@@ -286,6 +286,6 @@ void OnTick()
       dayStart = GlobalVariableGet(gs);
      }
    datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); if(OrdersTotal() > 0) CleanOrders(); if(InpHedge4) Hedge();
-   if(x.day_of_week == 0 || x.day_of_week == 6) return; FiveDays(d); dayStartedLate = false; if(n5) Asia(d); if(n4) FourHours(); MonthStart(d);
+   if(x.day_of_week == 0 || x.day_of_week == 6) return; FiveDays(d); dayStartedLate = false; if(n5) Asia(d - KSkew(d)); if(n4) FourHours(); MonthStart(d);
   }
 //+------------------------------------------------------------------+

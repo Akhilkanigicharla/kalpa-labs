@@ -7,7 +7,15 @@
 input bool   InpBrain          = true;     // the ML brain picks each trade's lot, 0.5x to 1.5x (false = the same risk for every trade)
 input double InpMinLotX        = 0.0;      // 0.01 lot is taken when it risks at most this many times the trade's budget (0 = always, inside the 2% limit)
 input bool   InpWeekendBrain   = true;     // use the brain of the weekend relearn (kalpa_brain_lot.bin, kalpa_brain_half.bin); without a good file the one compiled in goes on
+input bool   InpEuropeClock    = true;     // the broker's clock changes on Europe's dates (UTC+2 and +3); the tests' clock changes on New York's. false for a broker that follows New York
 string brainSaid = ""; CBrainFile lotFile;
+
+// A662: seconds from the broker's clock to the tests' clock (New York + 7 hours). One hour from the second to the last Sunday of March and from the last Sunday of October to the first of November, else nothing
+int KSkew(const datetime t)
+  {
+   if(!InpEuropeClock) return 0; MqlDateTime x; TimeToStruct(t, x); if(x.mon != 3 && x.mon != 10 && x.mon != 11) return 0;
+   int first = ((x.day - x.day_of_week - 1) % 7 + 7) % 7 + 1, end = first + 28 <= 31 ? first + 28 : first + 21; return (x.mon == 3 ? x.day >= first + 7 && x.day < end : x.mon == 10 ? x.day >= end : x.day < first) ? 3600 : 0;
+  }
 
 // looks for a new brain of the weekend relearn and says in the log what it did
 void BrainNews(CBrainFile &f, const string file, const string &names[], const int models)
@@ -18,7 +26,7 @@ void BrainNews(CBrainFile &f, const string file, const string &names[], const in
 bool BLoad(const string sym, const ENUM_TIMEFRAMES tf, const datetime last, const int want, SFbBars &b)
   {
    MqlRates r[]; int n = CopyRates(sym, tf, last, want, r); if(n <= 0) return false; CFbCore::Size(b, n);
-   for(int i = 0; i < n; i++) { b.t[i] = (long)r[i].time; b.o[i] = r[i].open; b.h[i] = r[i].high; b.l[i] = r[i].low; b.c[i] = r[i].close; b.v[i] = (double)r[i].tick_volume; b.a[i] = 0.0; } return true;
+   for(int i = 0; i < n; i++) { b.t[i] = (long)r[i].time + (tf == PERIOD_D1 ? 0 : KSkew(r[i].time)); b.o[i] = r[i].open; b.h[i] = r[i].high; b.l[i] = r[i].low; b.c[i] = r[i].close; b.v[i] = (double)r[i].tick_volume; b.a[i] = 0.0; } return true;
   }
 
 double BMove(const string sym, const datetime hour, const int back)                       // another market's move over its last closed hours, in percent
@@ -47,7 +55,7 @@ double BrainSize(const long from, const long to, const long me, const int side, 
    int f = FileOpen("kalpa_market.csv", FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE);      // the slow numbers the server already writes for the running bot
    if(f != INVALID_HANDLE) { string line = ""; while(!FileIsEnding(f)) { string s = FileReadString(f); if(StringLen(s) > 20) line = s; } FileClose(f); string p[]; if(StringSplit(line, ',', p) == 9) { long age = (long)TimeGMT() - (long)StringToTime(p[0]); if(age > -600 && age < 345600) for(int i = 1; i < 9; i++) if(p[i] != "nan" && p[i] != "") ctx[5 + i] = StringToDouble(p[i]); } }
    long utc = (long)TimeGMT(); utc -= utc % 60; ctx[14] = 720.0; ctx[15] = 720.0; for(int i = 0; i < ArraySize(G4_NEWS_UTC); i++) { if(G4_NEWS_UTC[i] <= utc) ctx[14] = MathMin(720.0, (utc - G4_NEWS_UTC[i]) / 3600.0); else { ctx[15] = MathMin(720.0, (G4_NEWS_UTC[i] - utc) / 3600.0); break; } }
-   BOwn(from, to, me, ctx); CFbInputs q; if(!q.Build(m1, h1, ctx, side, dist, (long)m0) || q.k != FB_NIN) return 1.0; for(int i = 0; i < q.k; i++) if(q.nm[i] != FB_NAMES[i]) { brainSaid = "brain: inputs don't match, normal size"; return 1.0; }
+   BOwn(from, to, me, ctx); CFbInputs q; if(!q.Build(m1, h1, ctx, side, dist, (long)m0 + KSkew(m0)) || q.k != FB_NIN) return 1.0; for(int i = 0; i < q.k; i++) if(q.nm[i] != FB_NAMES[i]) { brainSaid = "brain: inputs don't match, normal size"; return 1.0; }
    BrainNews(lotFile, "kalpa_brain_lot.bin", FB_NAMES, 1); double s = lotFile.on ? lotFile.Score(0, q.x) : CFbTrees::Score(0, q.x), x = s < FB_CUT1 ? 0.5 : s < FB_CUT2 ? 1.0 : 1.5; if(lotFile.on && lotFile.alarm) x = 1.0; brainSaid = StringFormat("brain %.1fx, score %+.3f%s", x, s, lotFile.on ? " (week of " + TimeToString(lotFile.monday, TIME_DATE) + ")" : ""); return x;
   }
 

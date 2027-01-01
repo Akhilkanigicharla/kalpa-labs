@@ -9,6 +9,8 @@ for v in "$BOTDIR" "$BOT" "$SET"; do [[ "$v" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "
 [[ "$FROM$TO" =~ ^[0-9.]{20}$ && "$MODEL" =~ ^[0124]$ && "$DEP" =~ ^[0-9]+$ ]] || { echo "bad dates, model or deposit"; exit 2; }
 U=mt5; PREFIX=/home/mt5/.wine; LIVE="${PREFIX}/drive_c/Program Files/MetaTrader 5"; T="${PREFIX}/drive_c/Program Files/MT5 Tester"
 as_mt5() { sudo -u "$U" env WINEPREFIX="$PREFIX" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=" DISPLAY=:99 "$@"; }
+# A608: one job at a time in the copy: stop a tester or export still running there (only processes under "MT5 Tester", never the live one)
+pkill -f "MT5 Tester/terminal64" 2>/dev/null || true; pkill -f "MT5 Tester/metatester64" 2>/dev/null || true; pkill -f "MT5 Tester\\\\" 2>/dev/null || true; sleep 3
 free -m | sed -n 2p; command -v rsync >/dev/null || apt-get install -y -qq rsync >/dev/null
 # 1) the copy: program, config (saved demo login) and price history; never the live charts, logs, files or tester agents
 if [ ! -f "${T}/terminal64.exe" ]; then

@@ -9,9 +9,9 @@ input bool   InpMartingale      = true;     // its martingale: a quarter of the 
 input bool   InpHedge           = true;     // its buy and sell hedge with the 4x order
 input bool   InpRules           = true;     // the 62 reel, course and public bot rules
 input bool   InpHalf            = true;     // the half-hour brain (the 67% version)
-input bool   InpSetups          = true;     // the 33 setups of the running bot
+input bool   InpSetups          = true;     // the 33 setups of the running bot and 9 more MSNR ones
 input string InpOff             = "";       // part numbers to leave out, like ",117,123,"
-const int    ONE_JAN[] = {0, 1, 2, 3, 10, 11, 13, 106, 120, 124, 125, 126, 127, 128, 129, 130, 136, 312, 328};      // 312 MSNR fresh_v long H12, 328 volume profile H1
+const int    ONE_JAN[] = {0, 1, 2, 3, 10, 11, 13, 106, 120, 124, 125, 126, 127, 128, 129, 130, 136, 312, 328, 336, 338};      // 312 MSNR fresh_v long H12, 328 volume profile H1, 336 and 338 MSNR fresh_v short H6 and D1
 int onList[]; int onMonth = 0;
 
 // the month's list: the newest line of the file that isn't for a later month, else the one above

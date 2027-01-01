@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "id": "msg-20270101T155437Z-claude-a02dd6",
+ "thread": "handover-company-brain",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-01T15:54:37.375927+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "hq/work-record",
+ "commit": "",
+ "body": "Task: The company brain answers from one record of all work, and its helpers get the files they need\nUrgent: 2\nDone: practice questions 19 of 20 right, none wrong; but the 20 unseen questions failed at 9:24 PM India time: 12 right, 3 wrong, 5 missed (run 53156100226)\nFiles: pull requests 423 (the record), 417 (files for every job, green), 439 (database), 455 (creator install)\nQuestions for Akhil: the Oracle permission step at the laptop; three database secrets; the yes to each merge\nNever: merge 423 before 20 new unseen questions pass (18 right, none wrong); call questions unseen once their answers have been read; touch a server",
+ "next": [
+  "Three wrong ones: a question on today's work listed another day's shape, and two Telugu questions got the price list whatever they asked",
+  "Find the cause of each in the picker, with a test, without tuning on these 20",
+  "Write 20 new questions, a third of them in Telugu in English letters, and ask them once"
+ ],
+ "refs": []
+}

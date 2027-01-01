@@ -4980,15 +4980,20 @@
   "owner": "Kalpa",
   "title": "Study tracker: one page that tells a student why to open it every day",
   "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:51+00:00",
-  "updated": "2027-01-01T12:51:32Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Study Tracker\n\nKeep your exam prep on track. This is a free tool for students (COMPANY FACTS).\n\nWhy open it every day:\n- It picks your study topics for the day (UNVERIFIED).\n- It manages your schedule if you miss a day (UNVERIFIED).\n- It works without an internet connection (UNVERIFIED).\n- Your data stays on your phone and never leaves the device (UNVERIFIED).\n\n[Open Tracker]\nFree tool for students (COMPANY FACTS).\n\n***\n\nKalpa Labs, Hyderabad, contact@kalpalabs.dpdns.org\nGrievance Officer: Akhil",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2027-01-01T13:27:55Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-tracker-parent-page.md"
  },
  {
   "id": "W-QUEST-b3e",
@@ -4997,7 +5002,7 @@
   "owner": "Kavi",
   "title": "Quest b3e: Exam kits: a week of channel posts and ten picture posts",
   "details": "Drafts only, nothing is posted. Seven short channel posts and ten texts for picture posts (title of at most 60 letters, two lines, the free tracker as the next step). Every fact comes from the files. No promise of marks or a job, and no kit offered for sale.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/README.md",
    "03-kits/ACCEPTANCE.md"
@@ -5006,8 +5011,17 @@
   "role": "mkt-community",
   "checker": "mkt-gate",
   "proof": "17 numbered drafts, each fact in the files",
-  "updated": "2027-01-01T12:52:30Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T13:31:40Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-QUEST-b3e.md"
  },
  {
   "id": "R-b3-tip-20270101",

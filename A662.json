@@ -1,0 +1,12 @@
+{
+ "id": "A662",
+ "title": "Gold bots: the broker's clock follows Europe's summer time dates",
+ "next": [
+  "before 14 March 2027: move the hour windows of the formula, the half hours and the rules by one hour in the weeks when only America or only Europe has changed its clock; check on the broker's prices of 26 to 30 October 2026"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-01T15:34:27+00:00",
+ "due": "2027-03-07",
+ "at": "2027-01-01T15:34:27+00:00"
+}

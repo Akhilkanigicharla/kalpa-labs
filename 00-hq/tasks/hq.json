@@ -3338,7 +3338,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
   "status": "todo",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2027-01-01T17:30:25Z",
+  "updated": "2027-01-01T18:16:42Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
@@ -3872,7 +3872,12 @@
   "title": "R&D: four tests from the company flaw list, each with one number",
   "details": "Experiment designer and statistician (R&D): write a one-page test plan for each, with sample size, the number to watch, the stop rule and who reads the result. 1) Jobs sent with their files against jobs without: rejected share, 59 percent today, target under 30 on 50 jobs. 2) A checker that must quote the line it judged: share of later-rejected jobs it gave full marks, 49 percent today, target under 10. 3) An email box on the closed pay page: emails per 100 visits. 4) Drafts read within 24 hours: used share of marketing drafts, 5 percent today. Checked by rnd-gate; no idea without a test plan enters the pipeline.\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
   "status": "todo",
-  "read": [],
+  "read": [
+   "00-hq/marketing/shorts/plan-percent.json",
+   "00-hq/brain-watch/test.mjs",
+   "00-hq/office/tests/test.mjs",
+   "00-hq/marketing/pipeline.py"
+  ],
   "created": "2026-12-31T14:11:20+00:00",
   "updated": "2027-01-01T17:33:57Z",
   "kind": "copy",

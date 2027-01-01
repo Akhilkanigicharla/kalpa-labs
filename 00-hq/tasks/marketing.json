@@ -9123,9 +9123,9 @@
   "owner": "Kalpa",
   "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
   "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-29T03:13:29+00:00",
-  "updated": "2027-01-01T21:56:49Z",
+  "updated": "2027-01-01T22:29:37Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -9136,17 +9136,15 @@
    "complete": 5,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
+  "tries": 2,
+  "vigil_notes": "Set aside after gemma-4-31b-it could not pass it: FIX:",
   "reopened": 1,
   "read": [
    "00-hq/site/map-story/index.html",
    "08-microapps/map-story/README.md",
    "00-hq/site/refunds.html"
   ],
-  "draft_prev": "What you get\nThe Map Story skill for Claude. You can make animated map videos for reels and YouTube in 9:16, 16:9, square, or 4:5 formats. The Claude app makes an MP4 where it can, otherwise an animated GIF. This skill requires a paid Claude plan with code execution turned on.\n\nWho it is for\nPeople who make reels, YouTube explainers, or exam content. Paid Claude users.\n\nReal uses\n1. The Salt March, 1930.\n2. Telangana's formation.\n3. Why the Suez Canal matters.\n\nWhat it cannot do\nThe videos are silent.\n\nWhat happens after paying\nUNVERIFIED.\n\nPrice and availability\nIndia: ₹299 via Razorpay UPI or card.\nOutside India: opens soon.",
-  "best_rank": 20,
-  "last_error": "no model answered"
+  "last_error": "same fix asked twice: the brief or the repo facts are missing"
  },
  {
   "id": "M-b3-tracker-2026w52-backcheck-r2",
@@ -11656,7 +11654,7 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-01T19:58:49Z",
+  "updated": "2027-01-01T22:30:53Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "facts_check",
   "lint_last": [

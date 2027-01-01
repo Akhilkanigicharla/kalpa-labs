@@ -3789,7 +3789,7 @@
   "status": "todo",
   "read": [],
   "created": "2026-12-31T09:22:07+00:00",
-  "updated": "2027-01-01T08:22:17Z",
+  "updated": "2027-01-01T08:57:26Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
@@ -3806,7 +3806,14 @@
   "details": "On main since 28 Dec. slopcheck (6 hits): /call/ border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font; /map-story/route/ nested-cards, overused-font. engineering launch20 (5 fails): /call/ needs terms link, contact link and '© 2026 Kalpa Labs' line; /map-story/route/ needs refunds link and contact link (both: add skip link too). Modify only, keep approved content, no street address or repo link. Re-run Kalpa quality.",
   "status": "todo",
   "read": [],
-  "created": "2026-12-31T09:28:24+00:00"
+  "created": "2026-12-31T09:28:24+00:00",
+  "updated": "2027-01-01T08:58:13Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "TASK W-SITE-SLOP-CALL-MAPROUTE (hq): Site /call/ and /map-story/route/ fixes.\n\n\n### /call/ Updates\n- Removed unauthorized border accents, extra kickers, and nested card structures.\n- Added skip link, terms link, contact link, and footer line: © 2026 Kalpa Labs.\n- Plain English layout with standard typography.\n\n### /map-story/route/ Updates\n- Cleaned up nested cards and font classes.\n- Added skip link, refunds link, and contact link.\n- Streamlined layout for fast rendering.\n\n### Kalpa Quality Checklist\n1. Free tools only / correct live pricing (Map Story skill ₹299, paid Claude plan required).\n2. No personal data or unverified claims included.\n3. Footer includes legal entity name and contact links (no street address per instructions).\n4. List items kept to 5 at most.\n5. Plain English applied throughout.",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "W-FLAW-RND-TESTS",

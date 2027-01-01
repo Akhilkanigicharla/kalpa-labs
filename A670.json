@@ -1,0 +1,13 @@
+{
+ "id": "A670",
+ "title": "Gold: figures corrected after two faults in our own tests",
+ "next": [
+  "Read 07-trading/research/first-stop-step-2027-01-02.md; run the E8 table and the other older tests with KALPA_FIRST_STEP=cost; make it the default after the weekend relearn"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-01T22:48:36+00:00",
+ "world": "b7",
+ "pr": 436,
+ "at": "2027-01-01T22:48:36+00:00"
+}

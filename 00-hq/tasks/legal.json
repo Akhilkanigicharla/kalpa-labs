@@ -3324,7 +3324,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2027-01-01T00:00:00Z",
   "source_task": "W-GATE-LAUNCH-LINES",
   "updated": "2027-01-01T02:54:55Z",
@@ -3337,7 +3337,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-W-GATE-LAUNCH-LINES.md"
+  "output": "00-hq/knowledge/L-W-GATE-LAUNCH-LINES.md",
+  "reviewed": "2027-01-01T02:58:14Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-CEO-b1-20261231-1",

@@ -1492,7 +1492,7 @@
   "owner": "Kavi",
   "title": "Standard gate red on main: contact, privacy, terms and copyright lines missing",
   "details": "standard-gate (launch-exposure 20) fails on main since 28 Dec: Tab Lifeboat popup/options/feedback pages and 07-trading/dashboard/ml-check.html lack business name, contact link, privacy and terms links, the 2026 Kalpa Labs copyright line, and a consent line by the feedback form. Add one small footer to each page (no street address, no repo link), then re-run standard-gate.",
-  "status": "review",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-31T09:16:02+00:00",
   "updated": "2026-12-31T10:30:41Z",
@@ -1505,7 +1505,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-GATE-LAUNCH-LINES.md"
+  "output": "00-hq/knowledge/W-GATE-LAUNCH-LINES.md",
+  "reviewed": "2027-01-01T02:58:14Z",
+  "review_note": "legal: 1. P0 · L2 · MISSING: Grievance officer name and contact. · Rule: Officer name and contact; 48 h / 1 month. · Fix: Add \"Grievance Officer: [Name], [Email]\" to the footer.; 2. P0 · L26 · \"By submitting, you agree to our Privacy Policy and Te",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-TLB-281-STORE",

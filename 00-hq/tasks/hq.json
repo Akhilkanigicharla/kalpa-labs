@@ -3638,7 +3638,7 @@
   "owner": "Kalpa",
   "title": "Ready replies for the eight questions buyers ask most",
   "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft cites claims (refund policy, international availability, paid plans) that are not confirmed by any provided file and references a possibly missing `COMPANY FACTS` file, so it needs correction to rely only on verified facts.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-31T02:47:25+00:00",
   "updated": "2027-01-01T02:51:42Z",
   "kind": "reasoning",
@@ -3652,7 +3652,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-reply-set.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T02:58:14Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft includes many unverified claims and invented details not supported by the provided files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-rnd-idea-generator",

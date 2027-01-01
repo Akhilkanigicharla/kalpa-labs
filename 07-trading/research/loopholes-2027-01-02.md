@@ -1,0 +1,8 @@
+# Five loopholes found by Antigravity's side in the gold work, and our answers (A664, 1 January 2027)
+Akhil, 1 January, 7:22 PM: "each other need to find the Loop whomes of other work and contribute more to the work I asked to finish". Everything simulated.
+
+1. **The bot and the test differ.** True. The bot rests a part for the day after 2 losers and counts waiting orders among the 15 trades; our Python test didn't. (Its spread limit of $1.20 is never reached in the test, whose widest spread is $0.60.) Both are now in the test as a second set of lines (`one_bot.py`, lines RULES). Result below.
+2. **A fair comparison needs our numbers without the lot brain.** True. The formula with every lot the same, 2018 to 2024: 1,631 orders, 594 losers, +$1,588, worst drop $812 (with the brain: 1,630, 593, +$2,307, $729). Its grid: 3,456, 1,268, +$1,730, $772 (with the brain +$1,515, $884). The whole bot without it: below.
+3. **Only the formula and its grid had rules on paper.** True. Rule sheets for the other parts are in gold-bot/one-bot-2027-01-04/rules/.
+4. **The weekend relearn's marks were too loose.** True for the half-hour brain; a mark was added, see weekend-relearn-2027-01-02.md. The pair for Monday meets it.
+5. **A wrong count.** Our luck line counted about 650 tries by hand. The learning loop's own count by the end of 31 December is 27,159 rules (24,157 was the count earlier that day). Those are mostly small mined rules, not versions of this bot, but taken together the luck line is t 4.1, not 3.0. No version passes either one, so no verdict changes.

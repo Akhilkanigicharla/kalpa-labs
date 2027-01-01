@@ -42,14 +42,20 @@ def dynamic(c, j, budget, size, last=True):
     one = c["risk"][j] + .2 * len(c["legs"]); n = int(budget * size / one + 1e-9); return min(n or int(one <= (FLOOR if last else 2.0) * budget * max(1.0, size)), 10)
 
 
-def account(bots, eq, most=15, days=None, both=True, last=None):
-    """As demo_versions.account, with the lot of each trade from its budget and the brain. last: a bot that stops for the day when all bots together have opened `most`. bots: {name: {part: (ways to play it, budget of each signal, size of each signal)}}"""
-    S = [(c[0]["a"][j], b, p, j) for b, P in bots.items() for p, (c, _, _) in P.items() for j in np.flatnonzero(c[0]["ok"])]; S.sort(key=lambda z: (z[0], z[1], z[2])); held, busy, live, took, day, pnl, closing, skip = [], {}, [], [], {}, {}, [], dict(limit=0, busy=0, day=0, small=0, opposite=0)
+def account(bots, eq, most=15, days=None, both=True, last=None, live_rules=False):
+    """As demo_versions.account, with the lot of each trade from its budget and the brain. last: a bot that stops for the day when all bots together have opened `most`. live_rules: as KalpaOne has it, a part rests for the day after 2 losers and orders that still wait count as trades of the day. bots: {name: {part: (ways to play it, budget of each signal, size of each signal)}}"""
+    S = [(c[0]["a"][j], b, p, j) for b, P in bots.items() for p, (c, _, _) in P.items() for j in np.flatnonzero(c[0]["ok"])]; S.sort(key=lambda z: (z[0], z[1], z[2])); held, busy, live, took, day, pnl, closing, skip = [], {}, [], [], {}, {}, [], dict(limit=0, busy=0, day=0, small=0, opposite=0); lost, fills, ladders = {}, {}, []
     for a, b, p, j in S:
         d = days[a]
-        while closing and closing[0][0] <= a: e, bb, u = heapq.heappop(closing); pnl[bb, days[e]] = pnl.get((bb, days[e]), 0) + u
+        while closing and closing[0][0] <= a:
+            e, bb, u, pp = heapq.heappop(closing); pnl[bb, days[e]] = pnl.get((bb, days[e]), 0) + u
+            if u < 0: lost[bb, pp, days[e]] = lost.get((bb, pp, days[e]), 0) + 1
         if busy.get((b, p), -1) >= a: skip["busy"] += 1; continue
-        if pnl.get((b, d), 0) <= -.01 * eq or day.get((b, d), 0) >= most: skip["day"] += 1; continue
+        if live_rules:
+            ladders = [z for z in ladders if z[1] > a]
+            if lost.get((b, p, d), 0) >= 2: skip["two losers"] = skip.get("two losers", 0) + 1; continue
+        opened = day.get((b, d), 0) if not live_rules else sum(x <= a for x in fills.get((b, d), ())) + sum((x > a).sum() for bb, _, x in ladders if bb == b)
+        if pnl.get((b, d), 0) <= -.01 * eq or opened >= most: skip["day"] += 1; continue
         if b == last and sum(day.get((x, d), 0) for x in bots) >= most: skip["day"] += 1; continue
         if not both and any(z[0] > a and z[1] != bots[b][p][0][0]["s"][j] for z in held): skip["opposite"] += 1; continue
         held = [z for z in held if z[0] > a]; live = [z for z in live if z[0] > a]; room = .02 * eq - sum(z[1] for z in live); cs, bud, size = bots[b][p]; pick = None; small = True
@@ -58,8 +64,10 @@ def account(bots, eq, most=15, days=None, both=True, last=None):
             if n and c["risk"][j] * n <= room + 1e-9: pick = (c, n); break
         if pick is None: skip["small" if small else "limit"] += 1; continue
         c, n = pick; live.append((c["safe"][j], c["risk"][j] * n)); busy[b, p] = c["end"][j]; held.append((c["end"][j], c["s"][j]))
+        if live_rules and len(c["legs"]) > 1: ladders.append((b, c["legs"][0].e[j], np.array([q.i[j] if q.on[j] else 1 << 60 for q in c["legs"]])))
         for q in c["legs"]:
-            if q.on[j]: took.append((b, p, q.i[j], q.e[j], c["s"][j], q.ent[j], q.usd[j] * n, q.r[j], n)); day[b, d] = day.get((b, d), 0) + 1; heapq.heappush(closing, (q.e[j], b, q.usd[j] * n))
+            if live_rules and q.on[j]: fills.setdefault((b, days[q.i[j]]), []).append(q.i[j])
+            if q.on[j]: took.append((b, p, q.i[j], q.e[j], c["s"][j], q.ent[j], q.usd[j] * n, q.r[j], n)); day[b, d] = day.get((b, d), 0) + 1; heapq.heappush(closing, (q.e[j], b, q.usd[j] * n, p))
     return pd.DataFrame(took, columns=["bot", "part", "i", "e", "s", "ent", "usd", "r", "lot"]), skip
 
 

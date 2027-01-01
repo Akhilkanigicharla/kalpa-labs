@@ -1,6 +1,7 @@
 // HalfLook.mqh - Kalpa Labs b7, A657/A659: the half-hour brain's look at the market, one source for KalpaHalf and KalpaOne. The bot says what HALF_ENTER(slot, side, distance, size) does.
 input int InpAsked = 30;                   // trades a day asked of the half-hour brain: 30 comes nearest to 10 real trades a day with the formula and the grid; 10 is the 67% version (about 5 a day)
 input bool InpLogInputs = false;             // write every input of the brain in the log (for checks)
+input bool InpAlarmRest = false;            // while the weekend relearn's drift alarm is on: false = half the lot, true = this brain opens nothing until a later weekend is better
 CBrainFile halfFile;                       // the brain of the weekend relearn, when there is a good one
 int      ask_ = -1;                        // which line of HalfCuts.mqh
 
@@ -38,6 +39,6 @@ void Look(const datetime t)
   {
    BrainNews(halfFile, "kalpa_brain_half.bin", HF_NAMES, 10); long ts = (long)t + KSkew(t); int slot = (int)(ts % 86400 / 1800); datetime h0 = t - t % 3600; SFbBars m1, h1, d1; double ctx[]; if(!BLoad(_Symbol, PERIOD_M1, t - 60, FB_M1, m1) || !BLoad(_Symbol, PERIOD_H1, h0 - 3600, FB_H1, h1) || !BLoad(_Symbol, PERIOD_D1, t - t % 86400 - 86400, 400, d1)) { Log("SEEN;" + SlotName(slot) + ";prices not ready"); return; }
    Outside(h0, ctx); CPapers p; if(!p.Build(m1, d1, ts, ctx[6])) { Log("SEEN;" + SlotName(slot) + ";too little history"); return; } double dist = MathMax(2.0 * HourRange(h1), 1.5), c1, g1, c2, g2; if(!Ask(1, m1, h1, ctx, p, dist, t, c1, g1) || !Ask(-1, m1, h1, ctx, p, dist, t, c2, g2)) { Log("SEEN;" + SlotName(slot) + ";too little history"); return; }
-   double v1 = g1 > 0 ? c1 : -1, v2 = g2 > 0 ? c2 : -1; int s = v1 >= v2 ? 1 : -1; double v = MathMax(v1, v2), g = s > 0 ? g1 : g2, size = g < HF_LOW[ask_] ? 0.5 : g < HF_HIGH[ask_] ? 1.0 : 1.5; if(halfFile.on && halfFile.alarm) size *= 0.5; bool go = v >= HF_CUT[ask_] && v > -1;
+   double v1 = g1 > 0 ? c1 : -1, v2 = g2 > 0 ? c2 : -1; int s = v1 >= v2 ? 1 : -1; double v = MathMax(v1, v2), g = s > 0 ? g1 : g2, size = g < HF_LOW[ask_] ? 0.5 : g < HF_HIGH[ask_] ? 1.0 : 1.5; if(halfFile.on && halfFile.alarm) size *= 0.5; bool go = v >= HF_CUT[ask_] && v > -1 && !(InpAlarmRest && halfFile.on && halfFile.alarm);
    Log(StringFormat("SEEN;%s;%lld;stop %.4f;buy %.6f %.6f;sell %.6f %.6f;%s", SlotName(slot), (long)t, dist, c1, g1, c2, g2, go ? StringFormat("%s %.1fx", s > 0 ? "BUY" : "SELL", size) : "no trade")); if(go) HALF_ENTER(slot, s, dist, size);
   }

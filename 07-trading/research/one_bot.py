@@ -60,10 +60,15 @@ def main(preds, fb, price, fx, ext, macro, gvz, out):
     pick = {k: only(p, on[k][np.maximum(at[p[0][0]["a"]], 0)]) for k, p in M.items()}; keep = {k: M[k] if k[0] == "formula" else p for k, p in pick.items()}
     versions = {"Formula alone": {k: p for k, p in M.items() if k[0] == "formula"}, "Formula and grid": {k: p for k, p in M.items() if k[0] in ("formula", "grid")}, "1 everything on": M, "2 the brain picks the parts": pick, "3 the brain picks, the formula always on": keep}; J = {}
 
-    def run(name, parts, cost=0.0):
-        P = parts if not cost else {k: ([dict(c, legs=[q.assign(usd=q.usd - cost * q.on, r=q.r - cost / np.maximum(c["risk"], .01)) for q in c["legs"]]) for c in ways], b, s) for k, (ways, b, s) in parts.items()}; k, skip = G.account({"one": {f"{a}|{b}": p for (a, b), p in P.items()}}, EQ, 15, D); return k, skip
+    def run(name, parts, cost=0.0, live=False):
+        P = parts if not cost else {k: ([dict(c, legs=[q.assign(usd=q.usd - cost * q.on, r=q.r - cost / np.maximum(c["risk"], .01)) for q in c["legs"]]) for c in ways], b, s) for k, (ways, b, s) in parts.items()}; k, skip = G.account({"one": {f"{a}|{b}": p for (a, b), p in P.items()}}, EQ, 15, D, live_rules=live); return k, skip
     for name, parts in versions.items():
         k, skip = run(name, parts); J[name] = T.show(m, k); say(f"ONE | {name} | orders, real wins, tiny wins, losers, dollars, worst drop, orders a day", J[name] | dict(skipped=skip)); say(f"MODULES | {name}", {b: V.table(m, q) for b, q in k.groupby(k.part.str.split("|").str[0])}); d = k.groupby(m.index[k.e.values].normalize()).usd.sum().reindex(pd.bdate_range("2013-01-01", "2024-12-31"), fill_value=0.0); wk = d.resample("W").sum(); say(f"T | {name} | weekly t 2013 to 2024; without its best 1% of trades", [round(float(wk.mean() / wk.std() * np.sqrt(len(wk))), 2), round(float(np.sort(k.usd.values)[:-max(1, len(k) // 100)].sum()))]); k.assign(t_in=ix[k.i.values], t_out=ix[k.e.values]).to_parquet(Path(out) / f"one-{name[0]}.parquet"); say(f"COSTS | {name} | $0.20 an ounce more", V.table(m, run(name, parts, .2)[0]))
+    # A664: as the bot has it (a part rests after 2 losers in a day, waiting orders count), and with every lot the same, for Antigravity's first numbers, which have no lot brain
+    flat = lambda P: {k: (ways, b, np.ones(len(s))) for k, (ways, b, s) in P.items()}; on0 = {k: picked(ix[result(p[0][0])[0]], result(p[0][0])[1], months) if k[0] != "half" else on[k] for k, p in M.items()}; pick0 = {k: only(p, on0[k][np.maximum(at[p[0][0]["a"]], 0)]) for k, p in M.items()}  # noqa: E731
+    plain = dict(zip(versions, ({k: p for k, p in M.items() if k[0] == "formula"}, {k: p for k, p in M.items() if k[0] in ("formula", "grid")}, M, pick0, {k: M[k] if k[0] == "formula" else p for k, p in pick0.items()})))
+    for name in versions:
+        for tag, parts, live in (("the bot's own day rules", versions[name], True), ("every lot the same", flat(plain[name]), False), ("the bot's own day rules, every lot the same", flat(plain[name]), True)): k, skip = run(name, parts, 0.0, live); say(f"RULES | {name} | {tag} | orders, real wins, tiny wins, losers, dollars, worst drop", V.table(m, k) | dict(skipped=skip, busiest_day=int(pd.Series(D[k.i.values]).value_counts().max())))
     s = {k: round(J[k]["2013-2021"][4] / max(J[k]["2013-2021"][5], 1), 2) for k in J}; say("PROFIT FOR EACH DOLLAR OF WORST DROP, 2013 to 2021", s); say("CHOSEN between 2 and 3", max([k for k in J if k[0] in "23"], key=s.get))
 
 

@@ -44,3 +44,10 @@ The demo broker's own 1-minute gold prices and hourly EURUSD, USDJPY and silver 
 | Drift alarm | off | **on: half size** |
 
 The bot's own reader took both files. The 32 losers and 12 winners are the real demo trades with a known stop; the demo's whole record is 47 closed, 15 won, 32 lost, -$222.74.
+
+## A tighter mark, added after the first two runs (1 January 2027, 9:35 PM IST)
+Antigravity's side asked whether the marks are too loose: the first run kept a half-hour brain whose own picks did worse (-0.055R a trade against -0.004R). They were: the marks looked at the ranking only. **This mark was added after both results were seen**, so it is no proof of anything, only a better guard.
+- New, for the half-hour brain: over the last 13 weeks the picks of the brain renewed each weekend made no more than 0.03R a trade less than those of the brain left alone. 0.03R is about one standard error of some 1,200 picks, so a smaller gap is noise.
+- **First run:** 0.051R worse, so it would have missed this mark and the old brain would have stayed. **Second run, on the broker's prices:** 0.012R worse (-0.014 against -0.003), ranking better (0.495 against 0.487); it meets the new mark too. So the pair for Monday doesn't change because of it.
+- **Half the lot or rest?** In A660 resting while the alarm is on did best (2022 to 2024 +$1,035 with 656 losers; half the lot -$1,261 with 1,629). It is one of ten lines and takes away most of his trades a day, so it is a switch (`InpAlarmRest`, off) and his choice.
+- The lot brain has no such mark: it takes no trades of its own.

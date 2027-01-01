@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Creates the free Oracle server kalpa-brain once, whenever Hyderabad has room (25 Dec 2026, Akhil: "whenever it is
 available it will create, after that share the IP address to the brain"). Runs every 10 minutes from kalpa-a1.timer on
-the brain's server (129.159.237.246), signed in as that server (oci_sign.py): no key or password anywhere.
+the brain's server, signed in as that server (oci_sign.py): no key or password anywhere.
 
 Rules, in order, on every run:
   * done before: switch the timer off and stop;
@@ -9,7 +9,7 @@ Rules, in order, on every run:
   * list the servers in the tenancy and in this server's compartment; a list that fails means no try;
   * any VM.Standard.A1.Flex in any state but TERMINATED means never create another: if it is running, take its address;
   * otherwise ask for exactly one: kalpa-brain, AD-1, 2 OCPU, 12 GB, 50 GB boot volume, public IP, the n8n subnet,
-    Ubuntu 24.04 aarch64, this server's own SSH key. Sized inside Oracle's Always Free A1 allowance (4 OCPU, 24 GB);
+    Ubuntu 24.04 aarch64, this server's own SSH key. Sized to Oracle's Always Free A1 allowance as its docs give it since June 2026 (2 OCPU, 12 GB);
     the job cannot read whether that allowance is still unused (the policy does not cover it), so it never makes a
     second A1 and relies on the account being Always Free.
 When the server exists: its IP goes to /etc/kalpa/brain.env as A1_HOST (owner-only, never the repo), port 22 is

@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "msg-20270101T151523Z-claude-007e15",
+ "thread": "handover-claude-setup",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-01T15:15:23.641663+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "agents/antigravity-savers",
+ "commit": "",
+ "body": "Task: The leanest way of working for Claude, Antigravity and the brain\nUrgent: 3\nDone: the code lookup tool and the savers are on main (448, 453); Antigravity's savers are pull request 458, which Akhil said yes to\nFiles: pull request 458; AGENTS.md; the savers page in 00-hq/research\nQuestions for Akhil: which unused apps and plugins to switch off in his Settings; the laptop trial of the saver tool\nNever: merge anything else; switch off an app or plugin; install on the laptop",
+ "next": [
+  "Read the section on spending less in AGENTS.md and follow it at each look",
+  "Say in the thread of that job how much was read and whether it helped"
+ ],
+ "refs": []
+}

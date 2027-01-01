@@ -1,17 +1,19 @@
 {
  "fetch": {
-  "found": 12,
-  "problems": [],
-  "at": "2026-12-31 22:41:37"
+  "found": 10,
+  "problems": [
+   "github: HTTPError HTTP Error 403: Forbidden"
+  ],
+  "at": "2027-01-01 08:18:14"
  },
  "build": {
-  "read": 12,
+  "read": 10,
   "left": 0,
-  "rules": 3,
-  "at": "2026-12-31 22:47:20"
+  "rules": 9,
+  "at": "2027-01-01 08:27:27"
  },
  "test": {
-  "read_rules": 3,
+  "read_rules": 9,
   "mixes": 1500,
   "passed_learning": 0,
   "looks": 0,
@@ -20,13 +22,13 @@
    "watch": 0,
    "fail": 0
   },
-  "at": "2026-12-31 22:49:39"
+  "at": "2027-01-01 08:29:26"
  },
  "shadow": {
   "in_shadow": 0,
   "ready": 0,
   "moves": [],
   "offered": 0,
-  "at": "2026-12-31 22:49:40"
+  "at": "2027-01-01 08:29:27"
  }
 }

@@ -71,7 +71,7 @@ int OnInit()
    lastM5 = iTime(_Symbol, PERIOD_M5, 0); lastH4 = iTime(_Symbol, PERIOD_H4, 0);      // a restart never acts on a bar that closed before it
    dayStart = AccountInfoDouble(ACCOUNT_EQUITY);
    PrintFormat("GOLD4 start: %s, lot %.2f, cap %.1f%%, spread %.2f", _Symbol, InpFixedLot, InpOpenRiskCapPct, Spread());
-   return INIT_SUCCEEDED;
+   BrainNews(lotFile, "kalpa_brain_lot.bin", FB_NAMES, 1); return INIT_SUCCEEDED;
   }
 
 double Spread() { return SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID); }

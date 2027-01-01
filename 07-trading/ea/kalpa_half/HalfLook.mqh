@@ -5,7 +5,7 @@ CBrainFile halfFile;                       // the brain of the weekend relearn, 
 int      ask_ = -1;                        // which line of HalfCuts.mqh
 
 string SlotName(const int i) { return StringFormat("half hour %02d:%02d", i / 2, i % 2 * 30); }
-bool HalfInit() { for(int i = 0; i < ArraySize(HF_ASKED); i++) if(HF_ASKED[i] == InpAsked) ask_ = i; if(ask_ < 0) Alert("InpAsked must be 10, 15, 20 or 30"); return ask_ >= 0; }
+bool HalfInit() { for(int i = 0; i < ArraySize(HF_ASKED); i++) if(HF_ASKED[i] == InpAsked) ask_ = i; if(ask_ < 0) Alert("InpAsked must be 10, 15, 20 or 30"); BrainNews(halfFile, "kalpa_brain_half.bin", HF_NAMES, 10); return ask_ >= 0; }
 
 // what the brain knows of other markets, yields, positions and news, as in KalpaBrain.mqh; it has no memory of its own trades
 void Outside(const datetime h0, double &ctx[])

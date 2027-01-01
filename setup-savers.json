@@ -2,10 +2,10 @@
  "id": "setup-savers",
  "title": "Best setup and token savers for Claude, Antigravity and the brain",
  "next": [
-  "All tests done; results on the page. Draft 448 (stuck drafts move again) waits for Akhil's yes to merge. Then ask about CodeGraph query as first code lookup. 427 and 426 can be closed on his word"
+  "448 merged and working. Open choices for Akhil: CodeGraph query as first code lookup (not installed), close drafts 426 (test bench) and 427 (brake, off), eight unused plugins in Settings, legal's rules for marketing packs"
  ],
  "waits": "akhil",
  "status": "open",
- "touched": "2027-01-01T10:28:18+00:00",
+ "touched": "2027-01-01T11:06:18+00:00",
  "at": "2026-12-31T11:11:29+00:00"
 }

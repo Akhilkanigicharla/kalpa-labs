@@ -30,3 +30,17 @@ Market closed since 31 December. Lessons are simulated trades, apart from the 44
 | Drift alarm | off | **on: it had no skill in the last 13 weeks, so it trades at half size** |
 
 Said plainly: renewing helped the lot brain a little and did not help the half-hour brain. The marks keep a broken brain out; they don't make a good one.
+
+## Second run, 1 January 2027, 9:07 PM IST, on the broker's own prices (run 53159296482): the pair for Monday
+The demo broker's own 1-minute gold prices and hourly EURUSD, USDJPY and silver now stand in for gold futures after 11 December. In 67,586 minutes that both sources have, the broker is between $0.32 under and $0.04 over the public file, middle $0.13 under.
+
+| | The lot brain | The half-hour brain |
+|---|---|---|
+| Learned from | 30,234 trades, 12 January 2009 to 30 December 2026: 4,115 of the formula, 26,075 of the other setups, 44 real demo trades (12 won, 32 lost) counted five times | 414,362 half-hour moments, 22 January 2009 to 30 December 2026 |
+| Last 13 weeks, renewed each weekend | ranks trades at 0.121 (0 is no skill) | ranks at 0.495 (0.5 is no skill), its picks made -0.014R each |
+| Last 13 weeks, left as it was | 0.107 | 0.487, -0.003R each |
+| Agrees with the brain before | 0.94 | 0.97 |
+| Kept | the new one, all marks met | the new one, all marks met |
+| Drift alarm | off | **on: half size** |
+
+The bot's own reader took both files. The 32 losers and 12 winners are the real demo trades with a known stop; the demo's whole record is 47 closed, 15 won, 32 lost, -$222.74.

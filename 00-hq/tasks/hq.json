@@ -3585,13 +3585,13 @@
   "owner": "Kalpa",
   "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
   "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-20b): The draft does not allocate the full ₹1,000 spend, references unverified product prices, and includes extraneous meta fields not required by the task.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-31T02:47:14+00:00",
-  "updated": "2027-01-01T01:00:09Z",
+  "updated": "2027-01-01T01:21:17Z",
   "kind": "extract",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "glm-4.7-flash",
-  "tries": 2,
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "facts_check",
+  "tries": 3,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -3599,7 +3599,11 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-mkt-ads.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "lint_last": [
+   "price ₹402 is not in the price files or the repo files given"
+  ],
+  "vigil_notes": "FIX:\n- price ₹402 is not in the price files or the repo files given"
  },
  {
   "id": "OW-first-product-gate",
@@ -3608,12 +3612,12 @@
   "owner": "Kalpa",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
   "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): It invents pricing and fee assumptions which are irrelevant to the task and violate the rule against inventing prices.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T02:47:17+00:00",
-  "updated": "2027-01-01T01:00:09Z",
+  "updated": "2027-01-01T01:23:20Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,

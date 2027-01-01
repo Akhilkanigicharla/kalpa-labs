@@ -65,7 +65,7 @@ jobs:
           npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
       - name: Tests first
         if: steps.gate.outputs.go == 'yes'
-        run: python3 08-microapps/map-story/tests/test_service.py && python3 08-microapps/map-story/tests/test_brief_file.py
+        run: python3 08-microapps/map-story/tests/test_service.py && python3 08-microapps/map-story/tests/test_brief_file.py && python3 08-microapps/map-story/tests/test_order_wait.py
       - name: Self test (sample brief, real free models, video kept as an artifact)
         if: steps.gate.outputs.go == 'yes' && github.event_name == 'workflow_dispatch' && inputs.self_test
         env:

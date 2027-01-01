@@ -41,7 +41,7 @@ sys.path.insert(0, HERE)
 
 from mapstory.geo import World  # noqa: E402
 from mapstory.story import StoryError, normalise  # noqa: E402
-from orders import cleanup, close, iso, money_back, ms, queue  # noqa: E402,F401
+from orders import cleanup, close, due_soon, iso, money_back, ms, out_of_models, queue  # noqa: E402,F401
 from brief_file import load_brief  # noqa: E402
 
 MAX_ORDERS = 3
@@ -411,8 +411,9 @@ def process(key, order, etag, blobs, env, world, post=http_post, now=None, log=p
         return "ready"
     except Exception as e:  # noqa: BLE001  any failure: put it back, or hand it to a person after MAX_ATTEMPTS
         why = f"{type(e).__name__}: {e}"[:300] if isinstance(e, Retry) else type(e).__name__
-        back = {**cur, "state": start_state, "last_error": why}
-        if tries >= MAX_ATTEMPTS:
+        wait = out_of_models(why) and not due_soon(order, now)   # the free models' day is used up: not a try, wait for 00:00 UTC
+        back = {**cur, "state": start_state, "last_error": why, **({"attempts": done_tries} if wait else {})}
+        if (tries >= MAX_ATTEMPTS and not wait) or (out_of_models(why) and due_soon(order, now)):
             back = hand_over(back, why, now)
             tell(tries, why)
         blobs.set(key, back)

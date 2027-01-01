@@ -1212,7 +1212,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.; read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json; proof: file sizes measured, not guessed; checked by: eng-code-reviewer; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents performance metrics and file sizes not present in the repository, violating the no‑invented‑data rule.",
   "status": "todo",
   "created": "2026-12-26T02:48:02+00:00",
-  "updated": "2027-01-01T18:09:25Z",
+  "updated": "2027-01-01T18:36:02Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1234,7 +1234,13 @@
    "00-hq/site/lighthouserc.json"
   ],
   "draft_prev": "Is the Map Story page fast on a cheap phone?\nCannot be confirmed from the provided files.\n\nTotal initial weight: UNVERIFIED. This data is not in 00-hq/site/map-story/index.html or 00-hq/site/lighthouserc.json.\n\nFive heaviest files: UNVERIFIED. File sizes are not listed in the provided repository files.\n\nSuggested changes to reduce load: UNVERIFIED. No performance data or optimization suggestions are present in the provided files.",
-  "best_rank": 20
+  "best_rank": 20,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Is the Map Story page fast on a cheap phone?\nBased on the available HTML, we cannot confirm the page's performance on low-end devices.\n\nTotal initial weight: The exact weight cannot be determined from `00-hq/site/map-story/index.html` or `00-hq/site/lighthouserc.json`.\n\nFive heaviest files: File sizes are not listed in `00-hq/site/map-story/index.html` or `00-hq/site/lighthouserc.json`.\n\nSuggested changes to reduce load: No optimization suggestions or data to identify the three most impactful changes are present in `00-hq/site/map-story/index.html` or `00-hq/site/lighthouserc.json`.",
+   "gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "OW-first-eng-accessibility",
@@ -1245,7 +1251,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.; read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md; proof: each miss quotes the tag; checked by: eng-code-reviewer; target: quality; product: Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific line numbers and code snippets that are not present in the provided context, violating the rule that facts not in the repo files must be marked UNVERIFIED without fabrication.",
   "status": "todo",
   "created": "2026-12-26T02:48:05+00:00",
-  "updated": "2027-01-01T18:14:10Z",
+  "updated": "2027-01-01T18:36:48Z",
   "kind": "code",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",

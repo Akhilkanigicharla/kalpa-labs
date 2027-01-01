@@ -8833,6 +8833,22 @@
    "rice": 0.0,
    "id": "IDEA0551",
    "at": "2027-01-01T06:56:16Z"
+  },
+  {
+   "title": "Automated Outreach Quality Gate & Template Library",
+   "kind": "process",
+   "why": "The Outreach writer role has the highest volume (39 tasks) and best performance (23 good, 4.0 stars), while other roles (Lead researcher, Account executive, etc.) have very low volume (1-2 tasks) and poor quality (0 good, 3.0-3.5 stars). This suggests the current outreach process is the only scalable asset, but it lacks a standardized, high-quality template library or quality gate that can be productized or used to improve the low-performing roles. Creating a sellable 'Outreach Quality Kit' or a",
+   "by": "sales-deal-desk",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0552",
+   "at": "2027-01-01T07:27:00Z"
   }
  ]
 }

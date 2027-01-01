@@ -532,4 +532,7 @@ void BankReady(const double balance)
    Logger.Info("CONFIG", StringFormat("TARGET: the next one is a balance of %.2f; %s", v, past ? "the account was already past the first, nothing closed" : "profit is banked there and trading goes on"));
 }
 
+//--- A666: the target the bot works to now. With banking on, a bot without a saved target first saves one
+double TargetNow(const double balance) { if(Config.AccountSizeOk) BankReady(balance); return inp_BankAtTarget ? BankNextTarget() : Config.ProfitTarget; }
+
 #endif // CCONFIG_MQH

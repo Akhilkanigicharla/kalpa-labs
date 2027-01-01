@@ -25,7 +25,7 @@ def test_a_refused_close_is_tried_again():
 
 def test_a_moved_terminal_sets_its_target_and_closes_nothing():
     c, g = src("Core/CConfig.mqh"), src("Guards/CPropFirmGuard.mqh"); r = c[c.index("void BankReady("):c.index("#endif // CCONFIG_MQH")]
-    assert "BankKept() > 0.0" in r and "BankMoveTarget(balance)" in r and "Close" not in r; assert g.index("BankReady(ctx.balance)") < g.index("BankNextTarget() : Config.ProfitTarget")
+    assert "BankKept() > 0.0" in r and "BankMoveTarget(balance)" in r and "Close" not in r; assert r.index("BankReady(balance)") < r.index("BankNextTarget() : Config.ProfitTarget") and "ctx.balance >= TargetNow(ctx.balance) && !m_target_reached" in g and g.count("\n") <= 350
 
 
 def test_a_grown_account_needs_the_kept_target_as_proof():

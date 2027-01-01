@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: gold-v29-min5, path: v29 }
+        with: { ref: 2fdd54f3357c75bd129d49022965a14e75a5b2da, path: v29 }   # v2.9 as tested; later versions add their own grid
       - name: Build KalpaEvery from the running bot's code
         shell: bash
         run: python 07-trading/ea/kalpa_everything/build_every.py v29/07-trading/ea/phase5/EA_XAUUSD v29/07-trading/ea/phase5/presets/Demo_v29_min5_10K.set every

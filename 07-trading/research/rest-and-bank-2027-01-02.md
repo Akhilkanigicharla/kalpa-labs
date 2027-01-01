@@ -19,7 +19,7 @@ Antigravity's bridge showed that the mark of 9:35 PM (at most 0.03R worse) was s
 - **What goes on the demo:** the first way, because he asked for it, whatever the test says: it is his choice. What it costs is shown in dollars.
 - A funded account's challenge must stop at its target, so there it stays as it is (bank off).
 
-## 4. Changed after the attack of Antigravity's bridge (11 PM IST, written before the result of the new condition)
+## 4. Changed after the attack of Antigravity's bridge (before 10:25 PM IST, written before the result of the new condition)
 The attack (rest-and-bank-attack.md) ran the bot's own code and was right on every point that matters.
 - **No valid file now means rest.** Before, a missing, damaged or refused file let the part trade at normal size, and the order to rest was lost with the file. Only a valid file that says "trade" switches it on.
 - **A yes counts for one week,** the week of the Monday the file was made for. If the weekend job stops working, the part rests from the next Monday on.
@@ -29,7 +29,7 @@ The attack (rest-and-bank-attack.md) ran the bot's own code and was right on eve
 - **Banking:** a refused close is tried again for an hour while the trade is still in profit; the message names what the open losing trades stand at; after a move to another machine the running bot sets its next target above the balance and closes nothing, as KalpaOne already did.
 - Shown beside the two ways: a target that counts only when the balance less open losses has reached it.
 
-## Result of part 1 and 4 (run 53169043071, 11:20 PM IST), simulated, $9,777, all costs
+## Result of part 1 and 4 (run 53169043071, before 10:25 PM IST), simulated, $9,777, all costs
 Orders / losers / dollars / worst drop. Months of rest in 2022 to 2024: 18 of 36 by ranking alone, 28 of 36 by both.
 
 | Line | 2013 to 2021 | 2022 to 2024 | 2018 to 2024 | 2025 to 2026 |
@@ -45,3 +45,22 @@ Orders / losers / dollars / worst drop. Months of rest in 2022 to 2024: 18 of 36
 ## Checks of the switch and the bank (simulated, the bots' own code, February 2020 to October 2021)
 - Six kinds of weekend file, in KalpaHalf and in KalpaOne: only a good file for this week that says "trade" let the part trade (3,406 trades). No skill, no profit, too old, no seal, no file: 0 trades each.
 - Banking with a low target for the test: the two trades that were in profit closed early, no losing trade was closed by the bot, the same 458 trades after 40 sudden restarts, and every refused close was done on a later try in 12 runs with a broker that refuses most closes.
+
+## Result of part 3 (run 53167700743), simulated, the one bot's own code from 2009, $9,777, its limits on
+Orders / losers / dollars / worst drop. The lot grows with the balance, so these dollars are larger than in our own test.
+
+| Parts | At the target | 2013 to 2021 | 2022 to 2024 | 2018 to 2024 | 2025 to 2026 |
+|---|---|---|---|---|---|
+| formula | no target | 2,021 / 700 / +$7,209 / $881 | 705 / 260 / +$805 / $1,247 | 1,628 / 592 / +$4,476 / $1,247 | 411 / 116 / +$6,470 / $1,024 |
+| formula | stopped for good at the first target (2013-04-15) | 63 / 25 / +$720 / $295 | no trade | no trade | no trade |
+| formula | banks, closes its trades in profit | 2,024 / 699 / +$7,519 / $891 | 709 / 261 / +$821 / $1,264 | 1,633 / 594 / +$4,600 / $1,264 | 414 / 115 / +$7,018 / $686 |
+| formula | banks, closes nothing | 2,021 / 700 / +$7,209 / $881 | 705 / 260 / +$805 / $1,247 | 1,628 / 592 / +$4,476 / $1,247 | 411 / 116 / +$6,470 / $1,024 |
+| formula and grid | no target | 6,941 / 2,758 / +$9,331 / $1,362 | 2,546 / 1,040 / +$1,902 / $2,457 | 5,771 / 2,333 / +$6,494 / $2,457 | 1,001 / 350 / +$13,568 / $1,434 |
+| formula and grid | stopped for good at the first target (2011-12-20) | no trade | no trade | no trade | no trade |
+| formula and grid | banks, closes its trades in profit | 7,004 / 2,763 / +$10,292 / $1,426 | 2,588 / 1,062 / +$1,651 / $2,531 | 5,856 / 2,364 / +$6,862 / $2,531 | 1,052 / 368 / +$14,308 / $1,570 |
+| formula and grid | banks, closes nothing | 6,941 / 2,758 / +$9,331 / $1,362 | 2,546 / 1,040 / +$1,902 / $2,457 | 5,771 / 2,333 / +$6,494 / $2,457 | 1,001 / 350 / +$13,568 / $1,434 |
+
+- **Stopping for good was the real loss:** with the old way the formula trades until April 2013 and never again; with its grid it stops in December 2011.
+- **Banking and carrying on costs next to nothing and earns next to nothing.** The formula: 2022 to 2024 +$821 with banking, +$805 without. With the grid: +$1,651 against +$1,902, 2018 to 2024 +$6,862 against +$6,494. The differences are far inside chance.
+- **The bot closed no losing trade in any line.** A version that counts open losses at the target is still to run.
+- His way goes in: bank the winners, leave the losers, carry on.

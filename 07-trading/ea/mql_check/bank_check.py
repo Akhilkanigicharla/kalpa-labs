@@ -7,7 +7,7 @@ from pathlib import Path
 import one_check as O
 import pandas as pd
 
-WAYS = {"no target": [], "banks, closes its trades in profit": ["InpTarget=10850.0"], "banks, closes nothing": ["InpTarget=10850.0", "InpTargetClose=false"]}
+WAYS = {"no target": [], "banks, closes its trades in profit": ["InpTarget=10850.0"], "banks, closes nothing": ["InpTarget=10850.0", "InpTargetClose=false"], "banks when the balance less open losses is there": ["InpTarget=10850.0", "InpTargetNet=true"]}
 SETS = {"formula": ["InpFormula"], "formula and grid": ["InpFormula", "InpGrid"]}
 
 

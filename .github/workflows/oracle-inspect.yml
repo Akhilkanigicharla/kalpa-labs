@@ -30,13 +30,10 @@ jobs:
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
-          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
-          echo "== A669 now"; date -u
-          echo "== A669 journal: account type (newest)"; J="$(sudo -n sh -c 'ls -t "$0"/logs/*.log' "$M" | head -1)"; sudo -n iconv -f UTF-16 -t UTF-8 "$J" | tr -d "\r" | grep -aiE "authoriz|demo account|real account|contest|hedging|netting" | tail -n 4 | cut -c1-200
-          echo "== A669 EA last start: balance and equity"; sudo -n sh -c 'grep -ah "Account state at startup" "$0"/MQL5/Files/*.log 2>/dev/null | tail -n 2' "$M" | cut -c1-200
-          echo "== A669 experts log: newest lines about positions"; E="$(sudo -n sh -c 'ls -t "$0"/MQL5/logs/*.log' "$M" | head -1)"; sudo -n iconv -f UTF-16 -t UTF-8 "$E" | tr -d "\r" | grep -aiE "position|open trades|equity" | tail -n 6 | cut -c1-200
-          echo "== A669 main bot file"; sudo -n sha256sum "$M/MQL5/Experts/EA_XAUUSD/EA_XAUUSD.ex5" /root/kalpa_prev_EA_XAUUSD.ex5 2>/dev/null | cut -c1-16,65-
-          echo "== A669 start file"; sudo -n grep -aE "^(ExpertParameters|Expert)=" /home/mt5/.wine/drive_c/kalpa_start.ini | tr -d "\r"
+          T="/home/mt5/.wine/drive_c/Program Files/MT5 Tester"
+          echo "== A670 now"; date -u
+          echo "== A670 tester log"; grep -av ALSA /home/ubuntu/kalpa-tester.log | grep -aE "tester start|tester end|count |lines|no room|REPORT" | tail -n 30 | cut -c1-220
+          echo "== A670 reports"; sudo -n ls -la "$T/reports/" | grep -a "htm" | cut -c30-200 | tail -n 6
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

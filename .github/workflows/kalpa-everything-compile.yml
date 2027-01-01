@@ -1,0 +1,75 @@
+# b7 A650: build and compile the everything version for the demo: KalpaEvery (a second copy of the running bot's code, all 33 setups on) and KalpaExtra (the other rules).
+# Free Windows runner, MetaQuotes' installer. No broker login, no secrets, no orders. Commits the .ex5 files and the logs back to this branch.
+name: Kalpa everything compile
+on:
+  push:
+    branches: [gold-hedge-90]
+    paths: ["07-trading/ea/kalpa_everything/*.py", "07-trading/ea/kalpa_everything/*.mq5", "07-trading/ea/kalpa_everything/*.mqh", ".github/workflows/kalpa-everything-compile.yml"]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: "kalpa-everything-compile-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  compile:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gold-v29-min5, path: v29 }
+      - name: Build KalpaEvery from the running bot's code
+        shell: bash
+        run: python 07-trading/ea/kalpa_everything/build_every.py v29/07-trading/ea/phase5/EA_XAUUSD v29/07-trading/ea/phase5/presets/Demo_v29_min5_10K.set every
+      - name: Install MetaTrader 5 (MetaQuotes installer)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $setup = Join-Path $env:RUNNER_TEMP "mt5setup.exe"
+          Invoke-WebRequest -Uri "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe" -OutFile $setup
+          Start-Process -FilePath $setup -ArgumentList "/auto"
+          $dir = "C:\Program Files\MetaTrader 5"
+          for ($i = 0; $i -lt 120 -and -not (Test-Path "$dir\MetaEditor64.exe"); $i++) { Start-Sleep -Seconds 5 }
+          if (-not (Test-Path "$dir\MetaEditor64.exe")) { throw "MetaEditor64.exe not found after 10 minutes" }
+          for ($i = 0; $i -lt 36 -and -not (Get-Process -Name terminal64 -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Seconds 5 }
+          Start-Sleep -Seconds 20
+          Get-Process -Name terminal64, mt5setup, metaeditor64 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+      - name: Unpack the standard library (start the terminal once, portable)
+        shell: pwsh
+        run: |
+          $dir = "C:\Program Files\MetaTrader 5"
+          $probe = "MQL5\Include\Trade\Trade.mqh"
+          if (-not (Test-Path "$dir\$probe")) {
+            Start-Process -FilePath "$dir\terminal64.exe" -ArgumentList "/portable"
+            for ($i = 0; $i -lt 48 -and -not (Test-Path "$dir\$probe"); $i++) { Start-Sleep -Seconds 5 }
+            Start-Sleep -Seconds 15
+            Get-Process -Name terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          }
+          $inc = "$dir\MQL5"
+          if (-not (Test-Path "$dir\$probe")) {
+            $hit = Get-ChildItem "$env:APPDATA\MetaQuotes\Terminal" -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName $probe) } | Select-Object -First 1
+            if (-not $hit) { throw "standard library (Trade.mqh) not found" }
+            $inc = Join-Path $hit.FullName "MQL5"
+          }
+          "MQL5_INC=$inc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "include folder: $inc"
+      - name: Compile
+        shell: pwsh
+        run: |
+          $dir = "C:\Program Files\MetaTrader 5"; $out = Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\kalpa_everything"; $bad = 0
+          $todo = @("$env:GITHUB_WORKSPACE\every\KalpaEvery.mq5"); if (Test-Path "$out\KalpaExtra.mq5") { $todo += "$out\KalpaExtra.mq5" }
+          foreach ($f in $todo) {
+            $n = [IO.Path]::GetFileNameWithoutExtension($f); $log = Join-Path $env:RUNNER_TEMP "$n.log"
+            Start-Process -FilePath "$dir\MetaEditor64.exe" -ArgumentList "/compile:`"$f`"", "/include:`"$env:MQL5_INC`"", "/log:`"$log`"" -Wait
+            $lines = Get-Content -Path $log -Encoding Unicode; $lines | Where-Object { $_ -match "error|warning|Result" } | Out-File -FilePath (Join-Path $out "$n-compile-log.txt") -Encoding utf8
+            $lines | Where-Object { $_ -match " : (error|warning) " } | Select-Object -First 100 | ForEach-Object { Write-Host $_ }
+            $result = $lines | Where-Object { $_ -match "Result" } | Select-Object -Last 1; Write-Host "RESULT ${n}: $result"
+            $ex = [IO.Path]::ChangeExtension($f, "ex5"); if (-not $result -or $result -notmatch "\b0 error" -or -not (Test-Path $ex)) { $bad = 1; continue }
+            if ($n -eq "KalpaEvery") { Copy-Item $ex "$out\KalpaEvery.ex5" -Force }
+          }
+          if ($bad) { exit 1 }
+      - name: Commit the .ex5 files and the logs to this branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f 07-trading/ea/kalpa_everything/*.ex5 07-trading/ea/kalpa_everything/*-compile-log.txt
+          git diff --cached --quiet || git commit -m "b7: A650 the everything version compiled by MetaEditor (workflow run ${GITHUB_RUN_ID})"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

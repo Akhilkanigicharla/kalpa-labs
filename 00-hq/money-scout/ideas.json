@@ -4244,6 +4244,50 @@
    "world": "b3",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0093": {
+   "id": "MS0093",
+   "concept": "Private repo subscription",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297",
+     "title": "Open source got me 0 contributors. Going private got me 130 users",
+     "text": "Open source got me 0 contributors. Going private got me 130 users In November I made my repo public and asked for help in the most obvious place I could think of....",
+     "signals": {
+      "upvotes": 104,
+      "comments": 71
+     },
+     "licence": "n/a",
+     "at": "2026-12-31T16:05:40Z",
+     "ok": true,
+     "concept": "Private repo subscription",
+     "who_pays": "Users needing the tool",
+     "how_earns": "Subscription fees",
+     "kalpa_angle": "Offer free open version, sell private hosted version via Kalpa platform",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Users needing the tool",
+   "how_earns": "Subscription fees",
+   "kalpa_angle": "Offer free open version, sell private hosted version via Kalpa platform",
+   "stage": "new",
+   "found": "2027-01-01T11:45:29.861973+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.284,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 35.4,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -4367,7 +4411,8 @@
   "http://arxiv.org/abs/2612.50228v1",
   "http://arxiv.org/abs/2612.50030v1",
   "http://arxiv.org/abs/2612.48039v2",
-  "https://dev.to/thethirdcup/2026-we-built-we-failed-we-learned-and-were-still-building-4gb4"
+  "https://dev.to/thethirdcup/2026-we-built-we-failed-we-learned-and-were-still-building-4gb4",
+  "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297"
  ],
  "stats": {
   "github": {
@@ -4381,7 +4426,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 26,
+   "finds": 27,
    "planned": 0,
    "wins": 0
   },
@@ -4402,5 +4447,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 92
+ "next_id": 93
 }

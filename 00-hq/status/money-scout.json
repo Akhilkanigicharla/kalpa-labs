@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T11:15:28.461039+00:00",
+ "at": "2027-01-01T11:45:29.861973+00:00",
  "funnel": {
-  "found": 121,
-  "ideas": 92,
-  "new": 77,
+  "found": 122,
+  "ideas": 93,
+  "new": 78,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1773,6 +1773,36 @@
    ]
   },
   {
+   "id": "MS0093",
+   "concept": "Private repo subscription",
+   "world": "hq",
+   "score": 35.4,
+   "features": {
+    "demand": 0.284,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Users needing the tool",
+   "how_earns": "Subscription fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297",
+     "title": "Open source got me 0 contributors. Going private got me 130 users",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0030",
    "concept": "Product Update Email Templates",
    "world": "b3",
@@ -1891,36 +1921,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0054",
-   "concept": "AI HireGuard",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "employers",
-   "how_earns": "subscription",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.38607v1",
-     "title": "Adversarial Hiring",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1945,7 +1945,7 @@
   {
    "name": "devto",
    "budget": 11,
-   "finds": 26,
+   "finds": 27,
    "planned": 0,
    "wins": 0
   },

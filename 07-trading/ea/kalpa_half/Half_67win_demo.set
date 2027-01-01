@@ -20,3 +20,4 @@ InpFirmFloor=0
 InpFirmDayPct=0
 InpLogInputs=false
 InpOff=
+InpBrainRests=true

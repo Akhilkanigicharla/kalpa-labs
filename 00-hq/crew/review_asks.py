@@ -10,6 +10,8 @@ import datetime as dt, re
 LEAST, AT_ONCE, LOOK, FRESH_DAYS, WAIT_DAYS = 60, 4, 30, 14, 3   # 60 = databases and up; 4 = one day of Antigravity's four runs
 ITS_OWN = re.compile(r"^(ag|agy)/")                               # Antigravity's own work is read by Claude, never by itself
 NOT_NOW = re.compile(r"do not merge|research only", re.I)
+GOLD = "07-trading/"   # gold keeps its own lane: Antigravity checks those rules blind, and these changes hold our results (1 Jan 2027: 3 of the
+                       # first 4 asks were gold, one of them the very change the blind check must not open)
 
 
 def when(text):
@@ -55,7 +57,10 @@ def run(root, bridge, api, risk_of, now, paused=False):
     if free <= 0:
         return []
     pulls = api("pulls?state=open&sort=updated&direction=desc&per_page=100")
-    risk = lambda no: risk_of([f["filename"] for f in api(f"pulls/{int(no)}/files?per_page=100")])  # noqa: E731
+
+    def risk(no):
+        files = [f["filename"] for f in api(f"pulls/{int(no)}/files?per_page=100")]
+        return 0 if any(f.startswith(GOLD) for f in files) else risk_of(files)
     did = []
     for pr, sha in choose(pulls, msgs, risk, now, free):
         for title in (True, False):   # a title the public inbox refuses is left out, not the ask

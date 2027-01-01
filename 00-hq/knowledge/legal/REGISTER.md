@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b3-tip-20270101 · Legal check of R-b3-tip-20270101 (b3): Daily study tip post for exam-kit students (English
+_2027-01-01T21:01:01Z · `00-hq/knowledge/L-R-b3-tip-20270101.md`_
+- Lawyer read: NEEDS LAWYER - consumer-facing marketing claims
+
 ### R-legal-sebi-data-20270102 · SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)
 _2027-01-01T18:38:45Z · `00-hq/knowledge/R-legal-sebi-data-20270102.md`_
 - 1. P0 · L2 · MISSING: <grievance officer name and contact> · Rule: Grievance officer and contact required · Fix: Add a named officer and contact email to the app privacy notice.

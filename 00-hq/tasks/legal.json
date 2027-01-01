@@ -3514,16 +3514,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "R-b3-tip-20270101",
-  "updated": "2027-01-01T20:25:03Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Scope: R-b3-tip-20270101.md · Daily study tip post for exam-kit students\n\nFindings: No issue found against checks L1-L30.\n\nFacts check: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\n\nLawyer read: NEEDS LAWYER - consumer-facing marketing claims",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2027-01-01T21:01:01Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b3-tip-20270101.md"
  },
  {
   "id": "L-W-QUEST-b3e",
@@ -3542,7 +3546,7 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-QUEST-b3e",
-  "updated": "2027-01-01T20:26:19Z",
+  "updated": "2027-01-01T21:01:56Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -3551,7 +3555,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
   "draft_prev": "Scope: W-QUEST-b3e.md · Marketing pack for upcoming exam kits\n\nFindings:\nNone\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "L-W-SITE-DESIGN-CLEAN",

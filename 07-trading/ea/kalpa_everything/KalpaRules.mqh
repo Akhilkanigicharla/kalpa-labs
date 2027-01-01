@@ -15,7 +15,7 @@ double   fibA[NFIB], fibB[NFIB]; int fibS[NFIB]; datetime fibT[NFIB];
 void Names()
   {
    string s = "LAB Asian break|LAB yesterday break|LAB 24h break|PropLens range|PropLens sweep|Samir first bar|H4 break on H1|H4 break on M15|H4 break on M5|EMA channel break|EMA channel pullback|CT 7-day low|CT breakout pullback|CT five-bar low|CT MA channel|CT Bollinger|CT twenty pct|CT Elder|CT engulfing|CT RSI2|CT harami|CT Williams R|CT month end|CT MA cross|";
-   s += "GR2 1h 48|GR2 1h 96|GR2 4h 30|GR2 1D 2|GR2 1D 5|GR2 1D 10|GR2 1D 20|GR 1h n3|GR 1h n6|GR 4h n3|GR 4h n6|GR 1D n2|GR 1D n4|Asia drift|Asian range|Asian range FB|Asian range TR|London range|Prior-day break|Intraday momentum|IB breakout|IB Madonna|VWAP wave|Unger|CRT|Market profile|Trade Father|Candle group|Fib OTE|Valid FVG|Asia EQ|Three candles|Vol wall fade|Vol wall follow|ATrain walls|Quick 2|Quick 3";
+   s += "GR2 1h 48|GR2 1h 96|GR2 4h 30|GR2 1D 2|GR2 1D 5|GR2 1D 10|GR2 1D 20|GR 1h n3|GR 1h n6|GR 4h n3|GR 4h n6|GR 1D n2|GR 1D n4|Asia drift|Asian range|Asian range FB|Asian range TR|London range|Prior-day break|Intraday momentum|IB breakout|IB Madonna|VWAP wave|Unger|CRT|Market profile|Trade Father|Candle group|Fib OTE|Valid FVG|Asia EQ|Three candles|Vol wall fade|Vol wall follow|ATrain walls|Quick 2|Quick 3|No-arbitrage";
    string f[]; int n = StringSplit(s, '|', f); for(int i = 0; i < NRULE; i++) RName[i] = i < n ? f[i] : "none"; for(int i = 0; i < 13; i++) { grU[i] = false; grD[i] = false; grBar[i] = 0; } for(int i = 0; i < NFIB; i++) fibS[i] = 0;
   }
 
@@ -57,8 +57,8 @@ void Break(const int rule, const ENUM_TIMEFRAMES t, const double goal = 0)      
 
 void DayReset(const datetime d)
   {
-   dailyDone = TimeCurrent() > d + 7200 + 1800; vwapTrades = 0; priorDone = 0; threeState = 0; threeSide = 0; gvz = 0; int h = FileOpen("gold4_gate.csv", FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE);
-   if(h != INVALID_HANDLE) { string q = ""; while(!FileIsEnding(h)) { string z = FileReadString(h); if(StringLen(z) > 10) q = z; } FileClose(h); string f[]; if(StringSplit(q, ';', f) > 3 && TimeCurrent() - StringToTime(f[0]) < 6 * 86400) gvz = StringToDouble(f[3]); }
+   dailyDone = TimeCurrent() > d + 7200 + 1800; vwapTrades = 0; priorDone = 0; threeState = 0; threeSide = 0; gvz = 0; vegaWay = 0; int h = FileOpen("gold4_gate.csv", FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE);
+   if(h != INVALID_HANDLE) { string q = ""; while(!FileIsEnding(h)) { string z = FileReadString(h); if(StringLen(z) > 10) q = z; } FileClose(h); string f[]; if(StringSplit(q, ';', f) > 3 && TimeCurrent() - StringToTime(f[0]) < 6 * 86400) { gvz = StringToDouble(f[3]); double v = ArraySize(f) > 4 ? StringToDouble(f[4]) : 0, m = C(PERIOD_D1, 1) - C(PERIOD_D1, 6); if(gvz > 0 && v > 0 && m != 0 && gvz != v) vegaWay = (gvz > v) == (m > 0) ? 1 : -1; } }
    // yesterday's time at each dollar (reel_methods.py, d_shape): most-used price, and the 70% area around it
    poc = 0; int cnt[2000]; ArrayInitialize(cnt, 0); datetime y = TM(PERIOD_D1, 1); double lo = L(PERIOD_D1, 1), hi = H(PERIOD_D1, 1); int base = (int)MathFloor(lo), all = 0, p = 0;
    for(int i = iBarShift(_Symbol, PERIOD_M1, d - 1, false); TM(PERIOD_M1, i) >= y && i < 5000; i++) { if(TM(PERIOD_M1, i) >= d) continue; int b = (int)MathFloor(C(PERIOD_M1, i)) - base; if(b >= 0 && b < 2000) { cnt[b]++; all++; } }

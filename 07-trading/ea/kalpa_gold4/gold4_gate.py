@@ -22,17 +22,17 @@ def fred(sid):
     return out
 
 
-def known(series, lag, today):
+def known(series, lag, today, back=0):
     """The last value that was public: gold's own volatility index, for the wall rules of KalpaExtra."""
-    v = [x for d, x in series if d + dt.timedelta(days=lag) <= today]; return v[-1] if v else 0.0
+    v = [x for d, x in series if d + dt.timedelta(days=lag) <= today]; return v[-1 - back] if len(v) > back else 0.0
 
 
 def main(path):
     today = dt.date.today(); a, b = falling(fred("DFII10"), 2, today), falling(fred("DTWEXBGS"), 5, today)
     if a is None or b is None: sys.exit("FRED gave too little data: the old file stays, and the bot stops H4 buys once it is too old")
-    try: g = known(fred("GVZCLS"), 2, today)
-    except OSError: g = 0.0                                       # only the wall rules wait
-    tmp = path + ".new"; open(tmp, "w", encoding="ascii").write(f"{today:%Y.%m.%d};{int(a)};{int(b)};{g:.2f}\n"); os.replace(tmp, path); print(today, "real yields falling:", a, "dollar falling:", b)
+    try: v = fred("GVZCLS"); g, g5 = known(v, 2, today), known(v, 2, today, 5)
+    except OSError: g = g5 = 0.0                                  # only the wall rules and the vega opinion wait
+    tmp = path + ".new"; open(tmp, "w", encoding="ascii").write(f"{today:%Y.%m.%d};{int(a)};{int(b)};{g:.2f};{g5:.2f}\n"); os.replace(tmp, path); print(today, "real yields falling:", a, "dollar falling:", b)
 
 
 if __name__ == "__main__":

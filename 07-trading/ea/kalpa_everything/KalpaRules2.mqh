@@ -122,8 +122,32 @@ void Quarter(const datetime d, const datetime now)
 
 void Half() { Break(59, PERIOD_M30, 2.2); Break(60, PERIOD_M30, 3.2); }                      // all_asks.py, quick +$2 and +$3 on the 30-minute breakout
 
+// fourteen_inputs.py, cross() and arb_trades(): gold in dollars against gold in euros, pounds and yen. Back to the fair price when the gap is over 3 of its usual swings and over $0.60
+double Gap(const datetime bar, const double gold)
+  {
+   static string g[3] = {"XAUEUR", "XAUGBP", "XAUJPY"}, f[3] = {"EURUSD", "GBPUSD", "USDJPY"}; double v[3]; int n = 0;
+   for(int i = 0; i < 3; i++)
+     {
+      if(!SymbolSelect(g[i], true) || !SymbolSelect(f[i], true)) continue; int p = iBarShift(g[i], PERIOD_H1, bar, true), q = iBarShift(f[i], PERIOD_H1, bar, true); if(p < 0 || q < 0) continue;
+      double x = iClose(g[i], PERIOD_H1, p), y = iClose(f[i], PERIOD_H1, q); if(x <= 0 || y <= 0) continue; double w = MathLog(gold / (i < 2 ? x * y : x / y)); if(MathAbs(w) < 0.01) v[n++] = w;
+     }
+   if(n == 0) return EMPTY_VALUE; if(n == 1) return v[0]; if(n == 2) return (v[0] + v[1]) / 2; return MathMax(MathMin(v[0], v[1]), MathMin(MathMax(v[0], v[1]), v[2]));
+  }
+
+void Arb(const datetime now)
+  {
+   double g[242], z[2]; for(int i = 1; i <= 242; i++) g[i - 1] = Gap(TM(PERIOD_H1, i), C(PERIOD_H1, i)); if(g[0] == EMPTY_VALUE || g[1] == EMPTY_VALUE) return;
+   for(int k = 0; k < 2; k++)
+     {
+      double a[240]; int n = 0; double m = 0, s = 0; for(int i = k + 1; i <= k + 240; i++) if(g[i] != EMPTY_VALUE) { a[n++] = g[i]; m += g[i]; } if(n < 60) return; m /= n; for(int i = 0; i < n; i++) s += (a[i] - m) * (a[i] - m); s = MathSqrt(s / (n - 1));
+      for(int i = 1; i < n; i++) { double x = a[i]; int j = i - 1; while(j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; } a[j + 1] = x; } double md = n % 2 == 1 ? a[n / 2] : (a[n / 2] + a[n / 2 - 1]) / 2; if(s <= 0) return; z[k] = (g[k] - md) / s;
+     }
+   if(MathAbs(z[0]) > 3 && MathAbs(z[1]) <= 3 && MathAbs(g[0]) * C(PERIOD_H1, 1) > 0.6) Enter(61, z[0] > 0 ? -1 : 1, 0, MathMax(1.5, 1.5 * Atr(PERIOD_H1, 14)), now + 4 * 3600);
+  }
+
 void Hour(const datetime now)
   {
+   Arb(now);
    ENUM_TIMEFRAMES t = PERIOD_H1; Break(6, t); double o = O(t, 2), h = H(t, 2), l = L(t, 2), c = C(t, 2), body = MathAbs(c - o), rg = h - l, up = h - MathMax(o, c), lw = MathMin(o, c) - l; bool k = rg > 0 && body >= 0.05 * rg;      // candle_group.py
    if(k && lw >= 2 * body && up <= body && C(t, 5) < C(t, 6) && C(t, 4) < C(t, 5) && C(t, 3) < C(t, 4) && C(t, 1) > h) Enter(51, 1, l - 0.1, 0, now + 86400);
    if(k && up >= 2 * body && lw <= body && C(t, 5) > C(t, 6) && C(t, 4) > C(t, 5) && C(t, 3) > C(t, 4) && C(t, 1) < l) Enter(51, -1, h + 0.1, 0, now + 86400);

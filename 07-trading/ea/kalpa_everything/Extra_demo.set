@@ -1,4 +1,4 @@
-; KalpaExtra, the 61 added rules of the everything version. Demo only. Dynamic lot picked by the brain; Akhil's exact stop steps.
+; KalpaExtra, the 62 added rules of the everything version. Demo only. Dynamic lot picked by the brain; Akhil's exact stop steps.
 InpDemoOnly=true
 InpFixedLot=0
 InpBrain=true
@@ -14,4 +14,5 @@ InpCost=0.50
 InpMagicBase=770800
 InpCountFrom=770700
 InpCountTo=770863
+InpVega=true
 InpOff=

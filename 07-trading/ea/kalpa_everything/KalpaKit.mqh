@@ -17,6 +17,7 @@ input double InpCost           = 0.50;     // dollars an ounce that "entry plus 
 input long   InpMagicBase      = 770800;   // magic = base + rule number
 input long   InpCountFrom      = 770700;   // the day's count covers magic numbers from here ...
 input long   InpCountTo        = 770863;   // ... to here
+input bool   InpVega           = true;     // row 11: 1.5x when gold's volatility moves with the trade, 0.5x against it (research/fourteen_inputs.py, greeks())
 input string InpOff            = "";       // rule numbers to leave out, like ",17,23,"
 
 #define NRULE 64
@@ -24,6 +25,7 @@ CTrade   T;
 datetime dayNow = 0, lastTry[NRULE];
 double   dayStart = 0;
 string   RName[NRULE];
+double   vegaWay = 0;                        // +1 good for buys, -1 good for sells, set once a day
 
 double Norm(const double x) { return NormalizeDouble(x, _Digits); }
 double Money() { return SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE) / SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE); }
@@ -73,10 +75,10 @@ void Enter(const int rule, const int side, double stop, const double dist = 0, c
    if(StringFind(InpOff, "," + IntegerToString(rule) + ",") >= 0 || Mine(rule) || TimeCurrent() - lastTry[rule] < 60) return; lastTry[rule] = TimeCurrent();
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid; if(stop <= 0) stop = e - side * dist;
    double R = side * (e - stop), eq = AccountInfoDouble(ACCOUNT_EQUITY), room = eq * InpOpenRiskCapPct / 100 - OpenRisk(), lot = InpFixedLot; int opened, lost; Today(opened, lost, rule);
-   string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= InpPartLosers ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";
-   if(why == "" && lot <= 0) { lot = DynamicLot(eq * InpRiskPct / 100, BrainSize(InpMagicBase, InpMagicBase + NRULE - 1, InpMagicBase + rule, side, R), R, Money(), InpMaxLot); if(lot <= 0) why = "0.01 lot is over twice the trade's budget"; }
+   string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= InpPartLosers ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : ""; brainSaid = "";
+   if(why == "" && lot <= 0) { lot = DynamicLot(eq * InpRiskPct / 100, BrainSize(InpMagicBase, InpMagicBase + NRULE - 1, InpMagicBase + rule, side, R) * (InpVega ? 1 + 0.5 * side * vegaWay : 1), R, Money(), InpMaxLot); if(lot <= 0) why = "0.01 lot is over twice the trade's budget"; }
    if(why == "" && R * Money() * lot > room) { lot = MathFloor(room / (R * Money()) / 0.01 + 1e-9) * 0.01; if(lot < 0.01) why = "2% limit"; }
-   string t = RName[rule] + (side > 0 ? ";buy" : ";sell") + StringFormat(";entry %.2f;stop %.2f;R %.2f;lot %.2f;%s", e, stop, R, lot, brainSaid); if(why != "") { if(why != "trades a day") Log("NOT TAKEN;" + t + ";" + why); return; }
+   string t = RName[rule] + (side > 0 ? ";buy" : ";sell") + StringFormat(";entry %.2f;stop %.2f;R %.2f;lot %.2f;%s", e, stop, R, lot, brainSaid + (InpVega && vegaWay != 0 ? side * vegaWay > 0 ? ", vega agrees" : ", vega against" : "")); if(why != "") { if(why != "trades a day") Log("NOT TAKEN;" + t + ";" + why); return; }
    double tp = goal > 0 ? Norm(e + side * goal) : 0; string c = "KX " + IntegerToString(rule) + " " + RName[rule]; if(StringLen(c) > 30) c = StringSubstr(c, 0, 30); T.SetExpertMagicNumber(InpMagicBase + rule);
    bool ok = side > 0 ? T.Buy(lot, _Symbol, 0, Norm(stop), tp, c) : T.Sell(lot, _Symbol, 0, Norm(stop), tp, c); ok = ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL);
    Log((ok ? "IN;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t); if(ok && until > 0) GlobalVariableSet("KXU_" + IntegerToString(InpMagicBase + rule), (double)until); else GlobalVariableDel("KXU_" + IntegerToString(InpMagicBase + rule));

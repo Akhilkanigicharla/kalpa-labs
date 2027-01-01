@@ -1,7 +1,7 @@
 //+------------------------------------------------------------------+
 //| KalpaExtra.mq5 - Kalpa Labs b7, A650 (1 Jan 2027)                 |
 //| The everything version, second half: the reel, course and public  |
-//| bot rules that the running bot's code doesn't hold, 61 of them,   |
+//| bot rules that the running bot's code doesn't hold, 62 of them,   |
 //| each with its own magic number. Written from the Python tests in  |
 //| 07-trading/research (names beside each rule). Demo only, 0.01 lot.|
 //| Clock = the broker's server time = New York + 7 hours.            |
@@ -16,7 +16,7 @@ int OnInit()
   {
    int r = KitInit(); if(r != INIT_SUCCEEDED) return r; if(StringFind(_Symbol, "XAU") < 0 && StringFind(_Symbol, "GOLD") < 0) { Alert("KalpaExtra: not gold"); return INIT_FAILED; }
    Names(); for(int i = 0; i < 7; i++) last[i] = iTime(_Symbol, TFs[i], 0);      // a restart never acts on a bar that closed before it
-   Print("KalpaExtra start: 61 rules, demo only"); return INIT_SUCCEEDED;
+   Print("KalpaExtra start: 62 rules, demo only"); return INIT_SUCCEEDED;
   }
 
 void OnTick()

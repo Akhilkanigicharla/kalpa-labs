@@ -4366,7 +4366,8 @@
   "http://arxiv.org/abs/2612.49363v1",
   "http://arxiv.org/abs/2612.50228v1",
   "http://arxiv.org/abs/2612.50030v1",
-  "http://arxiv.org/abs/2612.48039v2"
+  "http://arxiv.org/abs/2612.48039v2",
+  "https://dev.to/thethirdcup/2026-we-built-we-failed-we-learned-and-were-still-building-4gb4"
  ],
  "stats": {
   "github": {
@@ -4380,7 +4381,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 25,
+   "finds": 26,
    "planned": 0,
    "wins": 0
   },

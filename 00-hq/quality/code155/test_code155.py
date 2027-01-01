@@ -91,6 +91,14 @@ class TheChecks(unittest.TestCase):
         self.assertEqual(code155.new_faults(moved, self.bad), [])
         self.assertIn(24, [r["n"] for r, _ in code155.new_faults(self.bad, self.good)])
 
+    def test_taking_a_price_out_of_one_file_is_not_a_new_fault(self):
+        five = {f"web/p{i}.js": 'export const price = "₹199";\n' for i in range(5)}
+        def look(files): return {"129": code155.judge(Facts(PRODUCT, checkout({**GOOD, **files})), {})["129"]}
+        before = look(five)
+        self.assertEqual(before["129"][0], "miss")
+        self.assertEqual(code155.new_faults(look({**five, "web/p0.js": "export const price = null;\n"}), before), [])
+        self.assertEqual(len(code155.new_faults(look({**five, "web/p5.js": five["web/p0.js"]}), before)), 1)
+
 
 class TheReader(unittest.TestCase):
     x = Facts(PRODUCT, checkout(GOOD))

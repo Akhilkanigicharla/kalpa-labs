@@ -1,9 +1,9 @@
 {
- "at": "2026-12-31T10:21:16.896412+00:00",
+ "at": "2027-01-01T18:17:28.830033+00:00",
  "funnel": {
-  "found": 116,
-  "ideas": 89,
-  "new": 74,
+  "found": 126,
+  "ideas": 96,
+  "new": 81,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -303,6 +303,54 @@
    ]
   },
   {
+   "id": "MS0005",
+   "concept": "Agent Performance Optimizer",
+   "world": "b3",
+   "score": 62.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Developers and enterprises using LLMs",
+   "how_earns": "Subscription or usage fees for optimization services",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/affaan-m/ECC",
+     "title": "ECC",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/gi-dellav/zerostack",
+     "title": "zerostack",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+     "title": "Swift-Concurrency-Agent-Skill",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/EL4CTEO/fast-anything",
+     "title": "fast-anything",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0016",
    "concept": "SFO Live Replica",
    "world": "b4",
@@ -448,48 +496,6 @@
      "source": "hn",
      "url": "https://news.ycombinator.com/item?id=50724017",
      "title": "Code-driven AI illustrations are more useful than images from image models",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0005",
-   "concept": "Agent Performance Optimizer",
-   "world": "b3",
-   "score": 57.3,
-   "features": {
-    "demand": 1,
-    "revenue": 0.0,
-    "competition": 0.9,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "watch",
-   "money_quote": "",
-   "who_pays": "Developers and enterprises using LLMs",
-   "how_earns": "Subscription or usage fees for optimization services",
-   "blocked_why": "",
-   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "github",
-     "url": "https://github.com/affaan-m/ECC",
-     "title": "ECC",
-     "ok": true
-    },
-    {
-     "source": "github",
-     "url": "https://github.com/gi-dellav/zerostack",
-     "title": "zerostack",
-     "ok": true
-    },
-    {
-     "source": "github",
-     "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
-     "title": "Swift-Concurrency-Agent-Skill",
      "ok": true
     }
    ]
@@ -927,6 +933,36 @@
    ]
   },
   {
+   "id": "MS0095",
+   "concept": "RSS Social Hub",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Users or advertisers",
+   "how_earns": "Subscription or ad revenue",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51123718",
+     "title": "RSS is the modern web at a more sensible pace",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0006",
    "concept": "AI Plugin Marketplace",
    "world": "hq",
@@ -1132,6 +1168,36 @@
      "source": "hn",
      "url": "https://news.ycombinator.com/item?id=50840628",
      "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0096",
+   "concept": "Palm-Controlled Browser Games",
+   "world": "b4",
+   "score": 43.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Users (premium) or Advertisers",
+   "how_earns": "Ads or in-app purchases",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/markjeff/i-brake-earlier-with-my-palm-than-i-ever-did-with-keys-22ho",
+     "title": "I brake earlier with my palm than I ever did with keys",
      "ok": true
     }
    ]
@@ -1677,6 +1743,42 @@
    ]
   },
   {
+   "id": "MS0089",
+   "concept": "Cockpit Agent Benchmark",
+   "world": "hq",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Automotive manufacturers and AI developers",
+   "how_earns": "Dataset licensing and evaluation‑as‑a‑service subscriptions",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.48363v1",
+     "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
+     "ok": true
+    },
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.50228v1",
+     "title": "Safety $\\times$ Security: AgentS$^2$Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0025",
    "concept": "AI Gateway SaaS",
    "world": "b2",
@@ -1732,6 +1834,36 @@
      "source": "hn",
      "url": "https://news.ycombinator.com/item?id=50818115",
      "title": "Apple launches iPhone which can be restricted remotely for missed payments",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0093",
+   "concept": "Private repo subscription",
+   "world": "hq",
+   "score": 35.4,
+   "features": {
+    "demand": 0.284,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Users needing the tool",
+   "how_earns": "Subscription fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297",
+     "title": "Open source got me 0 contributors. Going private got me 130 users",
      "ok": true
     }
    ]
@@ -1795,126 +1927,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0051",
-   "concept": "FAERS Insight",
-   "world": "b1",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "pharmaceutical companies and regulatory agencies",
-   "how_earns": "data licensing and subscription",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.41316v1",
-     "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0052",
-   "concept": "AeroChat Designer",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "aerospace firms and design consultancies",
-   "how_earns": "subscription and consulting services",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.40937v1",
-     "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0054",
-   "concept": "AI HireGuard",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "employers",
-   "how_earns": "subscription",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.38607v1",
-     "title": "Adversarial Hiring",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0057",
-   "concept": "Agent Reputation Marketplace",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Clients hiring agents",
-   "how_earns": "Commission on agent hiring fees",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.38047v1",
-     "title": "Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1928,7 +1940,7 @@
   {
    "name": "hn",
    "budget": 18,
-   "finds": 23,
+   "finds": 25,
    "planned": 0,
    "wins": 0
   },
@@ -1939,7 +1951,7 @@
   {
    "name": "devto",
    "budget": 11,
-   "finds": 25,
+   "finds": 29,
    "planned": 0,
    "wins": 0
   },
@@ -1953,7 +1965,7 @@
   {
    "name": "arxiv",
    "budget": 7,
-   "finds": 31,
+   "finds": 35,
    "planned": 0,
    "wins": 0
   },

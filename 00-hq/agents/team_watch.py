@@ -20,6 +20,14 @@ WATCH_CAP = {"legal": 4, "advisory": 2}  # per IST day: free-model quota is shar
 # daily legal slots were used before it arrived, so no post could reach Akhil's Post/Skip card. Packs never use those 4 slots.
 PACK_CAP = 2
 MAX_OPEN = 8
+# 1 Jan 2027: the daily slots go to the newest drafts, so an older one was never reached: 35 public drafts of the product teams
+# (the oldest 58 days) waited for a legal check that nobody had made. This lane takes the oldest ones, on top of the 4.
+OLDEST_CAP = 2  # a day; KL_LEGAL_OLDEST=0 switches the lane off
+
+
+def oldest_cap(env=None):
+    raw = str((os.environ if env is None else env).get("KL_LEGAL_OLDEST", "")).strip()
+    return min(int(raw), 10) if raw.isdigit() else OLDEST_CAP
 SOURCE_WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "marketing"]  # marketing swarm packs (18 Dec 2026)
 CHECKLIST = "00-hq/agents/legal/CHECKLIST.md"
 PUBLIC = re.compile(r"\b(post|posts|page|landing|listing|offer|caption|email|emails|faq|script|ad|ads|reel|thread|newsletter|"
@@ -94,25 +102,33 @@ def watch(team, day, root=ROOT):
     prefix = "L-" if team == "legal" else "D-"
     today = f"{day:%Y-%m-%d}"
     packs_today = sum(1 for t in queue if t.get("id", "").startswith(prefix) and t.get("pack") and t.get("created", "").startswith(today))
-    room = min(WATCH_CAP[team] - (made_today(queue, day, prefix) - packs_today), MAX_OPEN - open_n)
+    oldest_today = sum(1 for t in queue if t.get("lane") == "oldest" and t.get("created", "").startswith(today))
+    room = min(WATCH_CAP[team] - (made_today(queue, day, prefix) - packs_today - oldest_today), MAX_OPEN - open_n)
     added, stamp = [], f"{day:%Y-%m-%d}T00:00:00Z"
     pack_room = PACK_CAP - packs_today if team == "legal" else 0
-    if room <= 0 and pack_room <= 0:
+    old_room = min(oldest_cap() - oldest_today, MAX_OPEN - open_n - max(room, 0)) if team == "legal" else 0
+    if room <= 0 and pack_room <= 0 and old_room <= 0:
         return queue, added, path
     if team == "legal":
         n_other = n_pack = 0
-        for t in legal_candidates(root):
-            tid = "L-" + t["id"]
+        drafts, lane = [t for t in legal_candidates(root) if "L-" + t["id"] not in ids], {}
+        for t in drafts:
             pack = bool(t.get("legal_gate"))
-            if tid in ids or (pack and n_pack >= pack_room) or (not pack and n_other >= room):
+            if (pack and n_pack >= pack_room) or (not pack and n_other >= room):
                 continue
             n_pack, n_other = n_pack + pack, n_other + (not pack)
+            lane[t["id"]] = "pack" if pack else "new"
+        for t in [t for t in reversed(drafts) if t["id"] not in lane and not t.get("legal_gate")][:max(0, old_room)]:
+            lane[t["id"]] = "oldest"
+        for t in (t for t in drafts if t["id"] in lane):
+            tid, pack = "L-" + t["id"], lane[t["id"]] == "pack"
             queue.append({"id": tid, "world": "legal", "priority": "P1", "owner": "Vidhi", "playbook": "legal-reviewer", "kind": "legal",
                           "title": f"Legal check of {t['id']} ({t.get('world', '?')}): {t.get('title', '')[:70]}",
                           "details": "Follow your SOP. The first file is the draft to check (written by "
                                      f"{t.get('owner', 'an agent')}); quote its exact words. Nothing is published or sent.",
                           "read": [t["output"], CHECKLIST], "context_chars": 16000, "status": "todo", "created": stamp,
-                          "source_task": t["id"], **({"pack": True} if pack else {})})
+                          "source_task": t["id"], **({"pack": True} if pack else {}),
+                          **({"lane": "oldest"} if lane[t["id"]] == "oldest" else {})})
             added.append(tid)
     else:
         for cid, ln, text in ceo_decisions(root):

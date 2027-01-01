@@ -69,7 +69,7 @@ def check(draft, context="", root=ROOT, allowed=None, kind=""):
         for label, pat in BANNED:
             m = re.search(pat, low, re.I)
             if m and m.group(0).strip() not in ctx_low:
-                issues.append(f"{label}: \"{m.group(0).strip()[:60]}\" is not backed by the repo files (cut it or mark it UNVERIFIED)")
+                issues.append(f"{label}: \"{m.group(0).strip()[:60]}\" is not backed by the repo files (cut it; only internal notes may mark it UNVERIFIED)")
         m = re.search(SALE_CLAIM, low)
         if m and re.search(PRICED, line, re.I):
             issues.append(f"sale claim: \"{m.group(0)}\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'")

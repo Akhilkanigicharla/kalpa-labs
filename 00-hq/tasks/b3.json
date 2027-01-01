@@ -4579,8 +4579,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ssc-gd Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ssc-gd (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for ssc-gd (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): Q1 uses UNVERIFIED as the actual question, options, answer and explanation, and all 15 syllabus fields are UNVERIFIED instead of the exact syllabus lines the task requires.",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/ssc-gd.json",
    "03-kits/ACCEPTANCE.md",
@@ -4590,18 +4590,25 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T08:23:31Z",
+  "updated": "2027-01-01T01:21:09Z",
   "kind": "long",
-  "model": "gemini-3.6-flash",
-  "vmodel": "glm-4.7-flash",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 3,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 2
   },
-  "tries": 1,
-  "output": "00-hq/knowledge/B3-Q17.md"
+  "tries": 3,
+  "output": "00-hq/knowledge/B3-Q17.md",
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- price ₹220 is not in the price files or the repo files given\n- price ₹240 is not in the price files or the repo files given\n- price ₹280 is not in the price files or the repo files given",
+  "lint_last": [
+   "price ₹220 is not in the price files or the repo files given",
+   "price ₹240 is not in the price files or the repo files given",
+   "price ₹280 is not in the price files or the repo files given"
+  ]
  },
  {
   "id": "B3-Q18",
@@ -4610,7 +4617,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ssc-mts Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ssc-mts (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/ssc-mts.json",
    "03-kits/ACCEPTANCE.md",
@@ -4620,21 +4627,20 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T10:29:29Z",
+  "updated": "2026-12-31T23:52:45Z",
   "kind": "long",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
   "lint_last": [
    "price ₹500 is not in the price files or the repo files given",
-   "price ₹4,000 is not in the price files or the repo files given",
-   "price ₹700 is not in the price files or the repo files given",
-   "price ₹800 is not in the price files or the repo files given"
+   "price ₹1200 is not in the price files or the repo files given",
+   "price ₹450 is not in the price files or the repo files given",
+   "price ₹750 is not in the price files or the repo files given",
+   "price ₹800 is not in the price files or the repo files given",
+   "price ₹120 is not in the price files or the repo files given"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- price ₹500 is not in the price files or the repo files given\n- price ₹4,000 is not in the price files or the repo files given\n- price ₹700 is not in the price files or the repo files given\n- price ₹800 is not in the price files or the repo files given",
-  "draft_prev": "```json\n{\n  \"exam\": \"ssc-mts\",\n  \"paper\": \"Session-I\",\n  \"section\": \"Numerical and Mathematical Ability and Reasoning Ability and Problem Solving\",\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"syllabus_topic\": \"Fundamental Arithmetic Operations and BODMAS\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"Simplify the following expression: $36 \\\\div 4 \\\\times (5 - 2) + 6$\",\n      \"options\": {\n        \"A\": \"27\",\n        \"B\": \"33\",\n        \"C\": \"30\",\n        \"D\": \"24\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1: Evaluate inside the parentheses: $(5 - 2) = 3$. Step 2: Perform division and multiplication from left to right. $36 \\\\div 4 = 9$. Step 3: Multiply by 3: $9 \\\\times 3 = 27$. Step 4: Add 6: $27 + 6 = 33$. Therefore, the correct option is B.\"\n    },\n    {\n      \"id\": 2,\n      \"syllabus_topic\": \"LCM and HCF\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"Find the least common multiple (LCM) of 12, 15, and 20.\",\n      \"options\": {\n        \"A\": \"60\",\n        \"B\": \"120\",\n        \"C\": \"90\",\n        \"D\": \"180\"\n      },\n      \"answer\": \"A\",\n      \"explanation\": \"Step 1: Find the prime factorizations: $12 = 2^2 \\\\times 3$, $15 = 3 \\\\times 5$, $20 = 2^2 \\\\times 5$. Step 2: Take the highest power of each prime number involved ($2^2, 3^1, 5^1$). Step 3: Multiply them together: $4 \\\\times 3 \\\\times 5 = 60$. Therefore, the correct option is A.\"\n    },\n    {\n      \"id\": 3,\n      \"syllabus_topic\": \"Percentage\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"If a number is increased by 20% and then decreased by 20%, what is the net percentage change in the number?\",\n      \"options\": {\n        \"A\": \"0%\",\n        \"B\": \"4% increase\",\n        \"C\": \"4% decrease\",\n        \"D\": \"2% decrease\"\n      },\n      \"answer\": \"C\",\n      \"explanation\": \"Step 1: Use the net percentage change formula for successive percentage changes: $x + y + \\\\frac{xy}{100}$. Step 2: Substitute $x = 20$ and $y = -20$. Step 3: $20 - 20 + \\\\frac{(20)(-20)}{100} = 0 - 4 = -4\\\\%$. Step 4: A negative sign indicates a decrease of 4%. Therefore, the correct option is C.\"\n    },\n    {\n      \"id\": 4,\n      \"syllabus_topic\": \"Profit and Loss\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"An article is bought for ₹500 and sold for ₹600. What is the profit percentage?\",\n      \"options\": {\n        \"A\": \"15%\",\n        \"B\": \"20%\",\n        \"C\": \"25%\",\n        \"D\": \"10%\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1: Calculate the profit: $\\\\text{Selling Price} - \\\\text{Cost Price} = 600 - 500 = ₹100$. Step 2: Apply the profit percentage formula: $(\\\\text{Profit} / \\\\text{Cost Price}) \\\\times 100$. Step 3: $(100 / 500) \\\\times 100 = 20\\\\%$. Therefore, the correct option is B.\"\n    },\n    {\n      \"id\": 5,\n      \"syllabus_topic\": \"Averages\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"The average of five numbers is 27. If one number is excluded, the average becomes 25. Find the excluded number.\",\n      \"options\": {\n        \"A\": \"25\",\n        \"B\": \"30\",\n        \"C\": \"35\",\n        \"D\": \"40\"\n      },\n      \"answer\": \"C\",\n      \"explanation\": \"Step 1: Find the sum of 5 numbers: $5 \\\\times 27 = 135$. Step 2: Find the sum of the remaining 4 numbers: $4 \\\\times 25 = 100$. Step 3: Subtract the sum of 4 numbers from the sum of 5 numbers: $135 - 100 = 35$. Therefore, the correct option is C.\"\n    },\n    {\n      \"id\": 6,\n      \"syllabus_topic\": \"Simple Interest\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"Find the simple interest on ₹4,000 at 5% per annum for 3 years.\",\n      \"options\": {\n        \"A\": \"₹500\",\n        \"B\": \"₹600\",\n        \"C\": \"₹700\",\n        \"D\": \"₹800\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1: Use the simple interest formula: $\\\\text{SI} = \\\\frac{P \\\\times R \\\\times T}{100}$. Step 2: Substitute $P = 4000$, $R = 5$, and $T = 3$. Step 3: $\\\\text{SI} = \\\\frac{4000 \\\\times 5 \\\\times 3}{100} = \\\\frac{60000}{100} = 600$. Therefore, the correct option is B.\"\n    },\n    {\n      \"id\": 7,\n      \"syllabus_topic\": \"Work and Time\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"A can complete a piece of work in 10 days, and B can complete it in 15 days. How many days will they take working together?\",\n      \"options\": {\n        \"A\": \"5 days\",\n        \"B\": \"6 days\",\n        \"C\": \"7 days\",\n        \"D\": \"8 days\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1: Find 1 day's work for A ($\\\\frac{1}{10}$) and B ($\\\\frac{1}{15}$). Step 2: Add their 1 day's work together: $\\\\frac{1}{10} + \\\\frac{1}{15} = \\\\frac{3 + 2}{30} = \\\\frac{5}{30} = \\\\frac{1}{6}$. Step 3: Invert to find the total days working together: 6 days. Therefore, the correct option is B.\"\n    },\n    {\n      \"id\": 8,\n      \"syllabus_topic\": \"Ratio and Proportions\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"If $A : B = 2 : 3$ and $B : C = 4 : 5$, find $A : B : C$.\",\n      \"options\": {\n        \"A\": \"8 : 12 : 15\",\n        \"B\": \"2 : 3 : 5\",\n        \"C\": \"6 : 9 : 10\",\n        \"D\": \"8 : 15 : 12\"\n      },\n      \"answer\": \"A\",\n      \"explanation\": \"Step 1: Make the value of $B$ equal in both ratios. $A : B = 2 : 3$ (multiply by 4 to get $B=12$) $\\\\rightarrow 8 : 12$. Step 2: $B : C = 4 : 5$ (multiply by 3 to get $B=12$) $\\\\rightarrow 12 : 15$. Step 3: Combine them: $A : B : C = 8 : 12 : 15$. Therefore, the correct option is A.\"\n    },\n    {\n      \"id\": 9,\n      \"syllabus_topic\": \"Area and Perimeter of Basic Geometric Figures\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"Find the area of a rectangle whose length is 12 cm and breadth is 7 cm.\",\n      \"options\": {\n        \"A\": \"38 cm²\",\n        \"B\": \"84 cm²\",\n        \"C\": \"74 cm²\",\n        \"D\": \"42 cm²\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1: Recall the formula for the area of a rectangle: $\\\\text{Length} \\\\times \\\\text{Breadth}$. Step 2: Substitute the values: $12 \\\\text{ cm} \\\\times 7 \\\\text{ cm} = 84 \\\\text{ cm}^2$. Therefore, the correct option is B.\"\n    },\n    {\n      \"id\": 10,\n      \"syllabus_topic\": \"Square and Square roots\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"Evaluate $\\\\sqrt{1024}$.\",\n      \"options\": {\n        \"A\": \"32\",\n        \"B\": \"34\",\n        \"C\": \"28\",\n        \"D\": \"36\"\n      },\n      \"answer\": \"A\",\n      \"explanation\": \"Step 1: Test the options by squaring them. $32 \\\\times 32 = 1024$. Step 2: Therefore, the square root of 1024 is 32. Therefore, the correct option is A.\"\n    },\n    {\n      \"id\": 11,\n      \"syllabus_topic\": \"Coding and Decoding\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"In a certain code language, 'PEN' is written as 'QFO'. How is 'BOX' written in that code language?\",\n      \"options\": {\n        \"A\": \"CPY\",\n        \"B\": \"AMW\",\n        \"C\": \"BPY\",\n        \"D\": \"CNY\"\n      },\n      \"answer\": \"A\",\n      \"explanation\": \"Step 1: Analyze the pattern between 'PEN' and 'QFO'. Each letter is shifted forward by 1 in the alphabet ($P \\\\rightarrow Q$, $E \\\\rightarrow F$, $N \\\\rightarrow O$). Step 2: Apply the same rule to 'BOX': $B \\\\rightarrow C$, $O \\\\rightarrow P$, $X \\\\rightarrow Y$. Step 3: The coded word is 'CPY'. Therefore, the correct option is A.\"\n    },\n    {\n      \"id\": 12,\n      \"syllabus_topic\": \"Alpha-Numeric Series\",\n      \"syllabus_source\": \"03-kits/exam-kits/exams/ssc-mts.json\",\n      \"question\": \"Find the missing term in the series: Z, X, V, T, ?\",\n      \"options\": {\n        \"A\": \"Q\",\n        \"B\": \"R\",\n        \"C\": \"S\",\n        \"D\": \"P\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1: Look at the alphabetical positions in reverse: Z (26), X (24), V (22), T (20). Step 2: Each term decreases by 2. Step 3: The next term is $20 - 2 = 18$, which corresponds to the letter R.",
-  "best_rank": -4,
-  "last_error": "no model answered"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- price ₹500 is not in the price files or the repo files given\n- price ₹1200 is not in the price files or the repo files given\n- price ₹450 is not in the price files or the repo files given\n- price ₹750 is not in the price files or the repo files given\n- price ₹800 is not in the price files or the repo files given"
  },
  {
   "id": "B3-Q19",
@@ -4774,8 +4780,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original tgpsc-group-4 Paper I General Studies questions",
-  "details": "Write 15 original practice questions for tgpsc-group-4 (Paper I General Studies) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "details": "Write 15 original practice questions for tgpsc-group-4 (Paper I General Studies) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft contains only 14 questions, question 14 is incomplete, and explanations lack step‑by‑step detail.",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/tgpsc-group-4.json",
    "03-kits/ACCEPTANCE.md",
@@ -4785,7 +4791,72 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T08:52:19Z",
+  "updated": "2027-01-01T02:23:51Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 1
+  },
+  "output": "00-hq/knowledge/B3-Q23.md",
+  "editor_fix": 1,
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Mark every factual claim (e.g., “Mission Bhagiratha”, “Mission Kakatiya”, “Vitamin C deficiency”, etc.) as **UNVERIFIED** or provide a verified source from the repo files.  \n- Add a citation reference in each explanation (e.g., `source: https://www.tgpsc.gov.in` or a relevant JSON line).  \n- Ensure each question has exactly one correct answer and that the answer is supported by a source.  \n- Complete the unfinished question 10: finish the question, options, answer, explanation, and syllabus line.  \n- Remove any informal “Step 1…Step 5” language; keep explanations concise and factual."
+ },
+ {
+  "id": "B3-Q24",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ts-dsc-sa Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ts-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "rejected",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sa.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2027-01-01T01:53:20Z",
+  "kind": "long",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/B3-Q24.md",
+  "reviewed": "2027-01-01T01:58:41Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): The requested files are not available in the repository.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "B3-Q25",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ts-dsc-sgt Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ts-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "review",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2027-01-01T08:51:15Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -4795,43 +4866,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q23.md"
- },
- {
-  "id": "B3-Q24",
-  "world": "b3",
-  "priority": "P1",
-  "owner": "Kavi",
-  "title": "Question bank author (Content): 15 original ts-dsc-sa Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ts-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "todo",
-  "read": [
-   "03-kits/exam-kits/exams/ts-dsc-sa.json",
-   "03-kits/ACCEPTANCE.md",
-   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
-  ],
-  "created": "2026-12-25T17:00:00+00:00",
-  "role": "content-qbank",
-  "checker": "content-fact-checker",
-  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
- },
- {
-  "id": "B3-Q25",
-  "world": "b3",
-  "priority": "P1",
-  "owner": "Kavi",
-  "title": "Question bank author (Content): 15 original ts-dsc-sgt Section 1 / Paper I questions",
-  "details": "Write 15 original practice questions for ts-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "todo",
-  "read": [
-   "03-kits/exam-kits/exams/ts-dsc-sgt.json",
-   "03-kits/ACCEPTANCE.md",
-   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
-  ],
-  "created": "2026-12-25T17:00:00+00:00",
-  "role": "content-qbank",
-  "checker": "content-fact-checker",
-  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+  "tries": 1,
+  "output": "00-hq/knowledge/B3-Q25.md"
  },
  {
   "id": "B3-Q26",
@@ -4900,8 +4936,20 @@
   "owner": "Kalpa",
   "title": "Question bank author (Content): Ten original practice questions for one GATE CS topic",
   "details": "From the open-work list (the brain handed it out). Steps: Ten new questions with answers, steps and the syllabus line each one tests. No question copied from any paper.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: every answer worked out in steps; checked by: content-fact-checker; target: quality; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-26T02:47:37+00:00"
+  "status": "review",
+  "created": "2026-12-26T02:47:37+00:00",
+  "updated": "2027-01-01T11:50:47Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-content-qbank.md"
  },
  {
   "id": "OW-first-product-pm-kits",
@@ -4910,8 +4958,20 @@
   "owner": "Kalpa",
   "title": "Product manager, exam kits (Product): What the first paid kit must have that the free tracker does not",
   "details": "From the open-work list (the brain handed it out). Steps: Sir said a kit goes on sale only when it is worth more than the free tracker. List what the tracker gives, what the GATE kit adds today, and the gaps, biggest first.; read: 03-kits/gate-2027/README.md, 03-kits/README.md, 03-kits/ACCEPTANCE.md; proof: a gap list with an accept or reject line for each; checked by: product-gate; target: money; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-27T02:48:22+00:00"
+  "status": "review",
+  "created": "2026-12-27T02:48:22+00:00",
+  "updated": "2027-01-01T11:51:36Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-product-pm-kits.md"
  },
  {
   "id": "OW-tracker-parent-page",
@@ -4921,7 +4981,31 @@
   "title": "Study tracker: one page that tells a student why to open it every day",
   "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
-  "created": "2026-12-27T02:48:51+00:00"
+  "created": "2026-12-27T02:48:51+00:00",
+  "updated": "2027-01-01T18:01:09Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- too thin: 75 words, at least 80 needed",
+  "reopened": 1,
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "lint_last": [
+   "too thin: 75 words, at least 80 needed"
+  ],
+  "draft_prev": "Study Tracker\n\nKeep your prep on track. This is a free study tracker for Indian government and GATE exams (`00-hq/site/llms.txt`).\n\nIt helps you manage your daily study goals.\nHow it picks today's topics: [UNVERIFIED]\nWhat happens if you miss a day: [UNVERIFIED]\nIt works offline [UNVERIFIED].\nYour data stays on your phone and nothing leaves the device [UNVERIFIED].\n\n[Open Tracker]\nOne day at a time.\n\n***\n\nKalpa Labs, Hyderabad (`00-hq/site/llms.txt`)\nEmail: [UNVERIFIED]\nGrievance Officer: [UNVERIFIED]",
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-QUEST-b3e",
@@ -4930,7 +5014,7 @@
   "owner": "Kavi",
   "title": "Quest b3e: Exam kits: a week of channel posts and ten picture posts",
   "details": "Drafts only, nothing is posted. Seven short channel posts and ten texts for picture posts (title of at most 60 letters, two lines, the free tracker as the next step). Every fact comes from the files. No promise of marks or a job, and no kit offered for sale.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/README.md",
    "03-kits/ACCEPTANCE.md"
@@ -4938,6 +5022,44 @@
   "created": "2026-12-31T09:17:17+00:00",
   "role": "mkt-community",
   "checker": "mkt-gate",
-  "proof": "17 numbered drafts, each fact in the files"
+  "proof": "17 numbered drafts, each fact in the files",
+  "updated": "2027-01-01T13:31:40Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-QUEST-b3e.md"
+ },
+ {
+  "id": "R-b3-tip-20270101",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "review",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2027-01-01T13:52:13Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20270101.md"
  }
 ]

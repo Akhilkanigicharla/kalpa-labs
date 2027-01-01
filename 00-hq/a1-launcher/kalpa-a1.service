@@ -1,0 +1,18 @@
+[Unit]
+Description=Kalpa: create the free Oracle A1 server once, when Hyderabad has room
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/kalpa-a1
+ExecStart=/usr/bin/python3 /opt/kalpa-a1/launcher.py
+Nice=19
+CPUQuota=25%
+MemoryMax=80M
+MemoryHigh=60M
+TimeoutStartSec=600
+PrivateTmp=true
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/var/lib/kalpa-a1 /etc/kalpa
+NoNewPrivileges=true

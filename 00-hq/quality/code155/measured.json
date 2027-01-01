@@ -94,19 +94,14 @@
  },
  "ledger": {
   "06-finops/app/js/pack.js": {
-   "covered": 0,
-   "caught": 0,
-   "line": 8
+   "covered": 99,
+   "caught": 38,
+   "line": 18
   },
   "06-finops/app/js/price.js": {
-   "covered": 95,
+   "covered": 100,
    "caught": 81,
    "line": 12
-  },
-  "06-finops/src/api/bench.js": {
-   "covered": 0,
-   "caught": 0,
-   "line": 4
   },
   "06-finops/src/api/ingest.js": {
    "covered": 100,

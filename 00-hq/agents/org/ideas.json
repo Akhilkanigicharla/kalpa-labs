@@ -9329,6 +9329,22 @@
    "rice": 0.0,
    "id": "IDEA0582",
    "at": "2027-01-01T15:56:35Z"
+  },
+  {
+   "title": "Renewals Scaling Framework",
+   "kind": "process",
+   "why": "The Renewals manager is the only role with a 100% success rate (1 good out of 1 task), suggesting a high-reliability area that can be scaled to secure more recurring revenue.",
+   "by": "sales-deal-desk",
+   "reach": 1.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0583",
+   "at": "2027-01-01T16:11:03Z"
   }
  ]
 }

@@ -4982,7 +4982,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-27T02:48:51+00:00",
-  "updated": "2027-01-01T16:54:26Z",
+  "updated": "2027-01-01T17:26:43Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",

@@ -3338,7 +3338,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
   "status": "todo",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2027-01-01T16:53:03Z",
+  "updated": "2027-01-01T17:30:25Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
@@ -3553,7 +3553,7 @@
   "owner": "Reel",
   "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
   "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/marketing/gtm/README.md"
@@ -3573,7 +3573,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-hq-youtube-20261231.md"
+  "output": "00-hq/knowledge/R-hq-youtube-20261231.md",
+  "reviewed": "2027-01-01T17:33:57Z",
+  "review_note": "claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-security-20261231",
@@ -3867,11 +3870,11 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "R&D: four tests from the company flaw list, each with one number",
-  "details": "Experiment designer and statistician (R&D): write a one-page test plan for each, with sample size, the number to watch, the stop rule and who reads the result. 1) Jobs sent with their files against jobs without: rejected share, 59 percent today, target under 30 on 50 jobs. 2) A checker that must quote the line it judged: share of later-rejected jobs it gave full marks, 49 percent today, target under 10. 3) An email box on the closed pay page: emails per 100 visits. 4) Drafts read within 24 hours: used share of marketing drafts, 5 percent today. Checked by rnd-gate; no idea without a test plan enters the pipeline.",
-  "status": "review",
+  "details": "Experiment designer and statistician (R&D): write a one-page test plan for each, with sample size, the number to watch, the stop rule and who reads the result. 1) Jobs sent with their files against jobs without: rejected share, 59 percent today, target under 30 on 50 jobs. 2) A checker that must quote the line it judged: share of later-rejected jobs it gave full marks, 49 percent today, target under 10. 3) An email box on the closed pay page: emails per 100 visits. 4) Drafts read within 24 hours: used share of marketing drafts, 5 percent today. Checked by rnd-gate; no idea without a test plan enters the pipeline.\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
+  "status": "todo",
   "read": [],
   "created": "2026-12-31T14:11:20+00:00",
-  "updated": "2027-01-01T13:51:01Z",
+  "updated": "2027-01-01T17:33:57Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -3881,7 +3884,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-FLAW-RND-TESTS.md"
+  "output": "00-hq/knowledge/W-FLAW-RND-TESTS.md",
+  "editor_fix": 1
  },
  {
   "id": "R-hq-goldfish-20270101",
@@ -3899,5 +3903,37 @@
   "recurring": "goldfish",
   "updated": "2027-01-01T15:52:29Z",
   "last_error": "no model answered"
+ },
+ {
+  "id": "TU-team-update-eng-0101",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "eng-frontend",
+  "role": "eng-frontend",
+  "checker": "eng-code-reviewer",
+  "title": "Team update (eng): what changed since your last job, what is blocked, what is next",
+  "details": "The brain's daily team check found no job from this department in two days. Steps: read your role cards and last jobs in the files; list each job since your last update with its result and proof; name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+  "status": "todo",
+  "created": "2027-01-01T17:55:37+00:00",
+  "read": [
+   "00-hq/status/company-map.json",
+   "00-hq/agents/org/roles.json"
+  ]
+ },
+ {
+  "id": "TU-team-update-customer-0101",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "cs-support",
+  "role": "cs-support",
+  "checker": "cs-gate",
+  "title": "Team update (customer): what changed since your last job, what is blocked, what is next",
+  "details": "The brain's daily team check found no job from this department in two days. Steps: read your role cards and last jobs in the files; list each job since your last update with its result and proof; name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+  "status": "todo",
+  "created": "2027-01-01T17:56:03+00:00",
+  "read": [
+   "00-hq/status/company-map.json",
+   "00-hq/agents/org/roles.json"
+  ]
  }
 ]

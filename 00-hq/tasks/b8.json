@@ -1212,7 +1212,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.; read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json; proof: file sizes measured, not guessed; checked by: eng-code-reviewer; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents performance metrics and file sizes not present in the repository, violating the no‑invented‑data rule.",
   "status": "todo",
   "created": "2026-12-26T02:48:02+00:00",
-  "updated": "2027-01-01T16:52:59Z",
+  "updated": "2027-01-01T17:26:50Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1234,7 +1234,8 @@
    "00-hq/site/lighthouserc.json"
   ],
   "draft_prev": "Is the Map Story page fast on a cheap phone?\nCannot be confirmed from the provided files.\n\nTotal initial weight: UNVERIFIED (not found in 00-hq/site/map-story/index.html or 00-hq/site/lighthouserc.json).\n\nFive heaviest files: UNVERIFIED (not found in 00-hq/site/map-story/index.html or 00-hq/site/lighthouserc.json).\n\nSuggested changes to reduce load:\n1. Compress /map-story/data/world-v1.json.\n2. Combine /map-story/tokens.css, /map-story/ms.css, and /tap.css.\n3. Minify /map-story/studio.js, /tap.js, and /region.js.",
-  "best_rank": 17
+  "best_rank": 17,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-eng-accessibility",

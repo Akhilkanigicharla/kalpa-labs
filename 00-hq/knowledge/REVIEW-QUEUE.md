@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-240 drafts wait for review: advisory 26, b1 10, b2 2, b3 6, b4 10, b5 2, b6 4, b8 8, hq 9, legal 29, marketing 134.
+235 drafts wait for review: advisory 26, b1 10, b2 2, b3 6, b4 8, b5 2, b6 3, b8 8, hq 7, legal 29, marketing 134.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -14,9 +14,9 @@
 | 7 | [CEO-b1-20270101-1](CEO-b1-20270101-1.md) Outreach drafts for BotBhai (first‑10‑customers plan) | b1 | Doot | 5/4/4/5 |  | 0 d |
 | 8 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 11 d |
 | 9 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 56 d |
-| 10 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 55 d |
-| 11 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 55 d |
+| 10 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 56 d |
+| 11 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 56 d |
 | 12 | [R-b5-post-20270101](R-b5-post-20270101.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/5/5/5 |  | 0 d |
 | 13 | [R-b6-insight-20270101](R-b6-insight-20270101.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 0 d |
 | 14 | [R-b6-outreach-20261231](R-b6-outreach-20261231.md) Outreach drafts for AI FinOps + guardrails (first-10-customers plan) | b6 | Doot | 5/5/5/5 |  | 1 d |
-| 15 | [R-b6-seo-20261230](R-b6-seo-20261230.md) SEO page draft for AI FinOps + guardrails: next 'todo' row in the cont | b6 | Sutra | 5/5/5/5 |  | 2 d |
+| 15 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 24 d |

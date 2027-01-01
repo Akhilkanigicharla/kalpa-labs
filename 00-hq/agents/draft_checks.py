@@ -84,7 +84,7 @@ def claims(draft, context=""):
             continue
         m = CLAIM.search(line)
         if m and m.group(0).strip().lower() not in ctx:
-            out.append(f"trust claim \"{m.group(0).strip()[:60]}\" needs proof in the repo files (cut it or mark it UNVERIFIED)")
+            out.append(f"trust claim \"{m.group(0).strip()[:60]}\" needs proof in the repo files (cut it: a public draft can't carry UNVERIFIED)")
     return out
 
 
@@ -167,9 +167,19 @@ def skill_plan(draft):
     return []
 
 
+# 25 Dec 2026: an outreach reply carrying "(UNVERIFIED)" and a FAQ with "NEEDS AKHIL" answers were scored 5/5. A
+# customer-facing draft with an open question in it is not finished, whatever a judge says.
+PLACEHOLDER = re.compile(r"\bUNVERIFIED\b|\bNEEDS AKHIL\b|\bTODO\b|\bTBD\b|\[\?\]|\bNEEDS (?:CHECK|REVIEW|SOURCE)\b", re.I)
+
+
+def placeholders(draft):
+    hits = sorted({m.group(0).upper() for m in PLACEHOLDER.finditer(draft or "")})
+    return [f"open question left in a public draft ({', '.join(hits)}): answer it from the fact sheet or cut the line"] if hits else []
+
+
 def check(draft, context="", kind=""):
     seen, out = set(), []
-    extra = (claims(draft, context) + free_claims(draft, context) + never_say(draft, context)
+    extra = (placeholders(draft) + claims(draft, context) + free_claims(draft, context) + never_say(draft, context)
              + numbers(draft, context) + skill_plan(draft)) if kind in PUBLIC_KINDS else []
     for issue in leaks(draft, kind) + extra:
         key = issue.split(":")[0]

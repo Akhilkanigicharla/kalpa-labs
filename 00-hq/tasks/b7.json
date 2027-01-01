@@ -1721,7 +1721,7 @@
   "playbook": "statistician",
   "kind": "reasoning",
   "context_chars": 30000,
-  "updated": "2027-01-01T18:54:04Z",
+  "updated": "2027-01-01T19:23:59Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

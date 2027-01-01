@@ -46,7 +46,6 @@ input bool   InpHedge4         = false;    // row 4: a buy and a sell together, 
 // each part's share and the median daily range, set each January from closed results (research/all_asks.py, SIZES)
 input double InpW_ASIA = 0.3886, InpW_H4 = 0.4822, InpW_MS = 1.4649, InpW_FIVE = 0.6643;
 input double InpMedianAtrPct   = 0.013588; // gold's usual daily range for 2027; 0 = no volatility scaling (only used when InpFixedLot is 0)
-#include "KalpaAccount.mqh"                // A604
 
 enum PART { P_ASIA = 0, P_H4, P_MS, P_FIVE, NPART };
 string   PName[NPART] = {"ASIA", "H4", "MS", "FIVE"};
@@ -57,6 +56,9 @@ datetime fiveBar = 0, lastTick = 0;
 double   dayStart = 0;
 bool     dayStartedLate = true;                // until the first tick after the start has marked touches that are already old
 
+#include "KalpaAccount.mqh"                // A604
+void KalpaReady() { dayStart = AccountInfoDouble(ACCOUNT_EQUITY); PrintFormat("GOLD4 start: %s, lot %.2f, cap %.1f%%, spread %.2f", _Symbol, InpFixedLot, InpOpenRiskCapPct, Spread()); BrainNews(lotFile, "kalpa_brain_lot.bin", FB_NAMES, 1); }
+
 int OnInit()
   {
    if(!KalpaStart(InpDemoOnly)) return INIT_FAILED;                                  // A604: checks the account when the broker has filled it in
@@ -66,7 +68,6 @@ int OnInit()
    lastM5 = iTime(_Symbol, PERIOD_M5, 0); lastH4 = iTime(_Symbol, PERIOD_H4, 0);      // a restart never acts on a bar that closed before it
    return INIT_SUCCEEDED;
   }
-void KalpaReady() { dayStart = AccountInfoDouble(ACCOUNT_EQUITY); PrintFormat("GOLD4 start: %s, lot %.2f, cap %.1f%%, spread %.2f", _Symbol, InpFixedLot, InpOpenRiskCapPct, Spread()); }
 
 double Spread() { return SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID); }
 double Norm(const double p) { double t = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE); return NormalizeDouble(MathRound(p / t) * t, _Digits); }

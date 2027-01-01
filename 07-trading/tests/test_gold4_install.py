@@ -94,3 +94,11 @@ def test_no_two_bots_share_a_magic_number():
     spans = sorted((b, b + (48 if "half" in f else 64 if "Extra" in f else 4)) for f, b in bases.items())
     assert all(a[1] <= b[0] for a, b in zip(spans, spans[1:])), spans
     assert all(not (770700 <= b < 770733) for b in bases.values())               # KalpaEvery's own setups
+
+
+def test_weekend_brain_file_falls_back_to_the_built_in_brain():
+    # A608: the weekend relearn's .bin is used only when its marks, inputs, sizes and three check rows all pass
+    bf = (G4 / "KalpaBrainFile.mqh").read_text()
+    for s in ('return "not a brain file"', 'return "made for other inputs"', 'return "its check rows come out wrong"', 'return "cut off"'):
+        assert s in bf
+    assert "lotFile.on ? lotFile.Score(0, q.x) : CFbTrees::Score(0, q.x)" in (G4 / "KalpaBrain.mqh").read_text()

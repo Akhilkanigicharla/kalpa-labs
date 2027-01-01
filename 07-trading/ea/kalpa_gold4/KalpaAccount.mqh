@@ -26,10 +26,12 @@ bool KalpaStart(const bool demoOnly)       // from OnInit; false = refuse now
    return true;
   }
 
+#ifndef KALPA_OWN_TIMER                    // KalpaOne has a timer of its own that does the same
 void OnTimer()
   {
    if(kAcct == 1) { EventKillTimer(); return; }
    kAcct = KalpaAccount(InpDemoOnly); if(kAcct < 0) return;
    EventKillTimer(); if(kAcct == 0) ExpertRemove(); else KalpaReady();
   }
+#endif
 #endif

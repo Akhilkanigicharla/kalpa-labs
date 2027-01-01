@@ -1077,7 +1077,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 06-finops (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "06-finops/design/eng-check.md",
    "06-finops/README.md"
@@ -1085,12 +1085,17 @@
   "created": "2027-01-02T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2027-01-01T20:22:24Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "| Row | Risk | Fix | Test |\n|---|---|---|---|\n| 2 | API abuse or DoS attacks | Add rate limiting at the API gateway or middleware | Send 50 requests in 1 second and verify a 429 status |\n| 6 | IDOR or unauthorized data access | Verify resource ownership in every database query | Attempt to read a record using another user's ID |\n| 7 | System crashes from malformed data | Use Pydantic for all request schema validation | Send a string in a numeric field and verify rejection |\n| 9 | Information leakage via stack traces | Implement a global exception handler for generic errors | Trigger a 500 error and check that no paths are leaked |\n| 13 | Permanent data loss | Enable automated daily database backups | Restore a backup to a staging instance and verify data |",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2027-01-01T20:57:19Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sec-appsec",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-security-20270102.md"
  }
 ]

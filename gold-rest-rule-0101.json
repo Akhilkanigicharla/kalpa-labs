@@ -1,0 +1,15 @@
+{
+ "id": "gold-rest-rule-0101",
+ "title": "Gold: the brain rests the half-hour brain by itself while it shows no skill (Sir, 1 Jan 9:59 PM IST: 'Both of these')",
+ "next": [
+  "Rule: the half-hour brain trades only when a fresh, undamaged weekend file says trade: its ranking over the last 13 weeks is 0.51 or more and its picks earned after costs; a yes lasts one week; no valid file means rest",
+  "Each switch is logged with its reason; for Monday 4 Jan it rests (ranking 0.495 on 1 Jan)",
+  "Also in the same answer: at the profit target the bot banks and carries on by itself, closing only trades in profit",
+  "Owner: gold ML thread; it is on the demo only after MetaTrader's own test passes"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-01T18:08:15+00:00",
+ "world": "b7",
+ "at": "2027-01-01T18:08:15+00:00"
+}

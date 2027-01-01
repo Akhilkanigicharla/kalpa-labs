@@ -121,6 +121,8 @@ def main(fb, price, fx_dir, ext, macro, vol, out, model, only=""):
     if only == "funded": return funded(m, D, lambda eq, r: {n: ([one[n]], eq * .005 * r * np.array([W.get(int(u), {}).get(n, 0) for u in myr[one[n]["a"]]]) * sc[one[n]["a"]], br[n]) for n in CORE})
     P = A.more_parts(tp, fb, fx_dir, vol); own = [n for n in P if n.startswith("Setup: ")]; P |= {n: I.as_part(tp, t) for n, t in I.msnr_signals(tp).items()} | I.top_bots(tp); P = {n: f for n, f in P.items() if len(f) >= 20}; ev = {n: V.outcomes(tp, f, 1) for n, f in P.items()}; eb = {n: brain(c, n) for n, c in ev.items()}; say("BRAIN SIZES of every part", {str(k): int(v) for k, v in pd.Series(np.concatenate(list(eb.values()))).value_counts().items()}); ways = {n: [V.outcomes(tp, F[n], 5), V.outcomes(tp, F[n], 3), one[n]] for n in CORE}
 
+    if only == "all": return dict(m=m, tp=tp, days=D, W=W, scale=sc, year=myr, one=one, brain=br, ways=ways, parts=ev, part_brain=eb, own=own)
+
     def bots(eq, r=1.0, flat=False):
         share = lambda n, c: eq * .005 * r * np.array([W.get(int(u), {}).get(n, 0) for u in myr[c["a"]]]) * sc[c["a"]]; plain = lambda c: np.full(len(c["a"]), eq * .0025 * r); z = (lambda v: np.ones(len(v))) if flat else (lambda v: v)  # noqa: E731
         f = {n: ([one[n]], share(n, one[n]), z(br[n])) for n in CORE}; g = {n: (ways[n], share(n, one[n]), z(br[n])) for n in CORE}; e = f | {n: ([c], plain(c), z(eb[n])) for n, c in ev.items()}; return f, g, e, {n: e[n] for n in own}

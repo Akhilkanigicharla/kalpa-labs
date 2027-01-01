@@ -73,18 +73,23 @@ def show(m, t):
     return V.table(m, t) | dict(years={str(k): round(float(v)) for k, v in y.items()}, **{f"days with 5 or more, days with 10 or more, weeks with 50 or more, {a}-{b}": [round(float(x), 3) for x in ((days[(z >= a) & (z <= b)] >= 5).mean(), (days[(z >= a) & (z <= b)] >= 10).mean(), (weeks[(weeks.index.year >= a) & (weeks.index.year <= b)] >= 50).mean())] for a, b in ((2013, 2021), (2022, 2024), (2025, 2026))})
 
 
+def half_parts(tp, i, slot, dist, n, row, w):
+    """The picked half hours as 48 parts of a bot, 0.25% of the account each before the brain's size."""
+    j = row % n; s = np.where(row < n, 1, -1); P = {}
+    for h in range(48):
+        k = np.flatnonzero(slot[j] == h)
+        if len(k): P[f"H{h:02d}"] = ([V.outcomes(tp, pd.DataFrame(dict(a=i[j[k]], x=np.minimum(i[j[k]] + 1440, len(tp.m) - 2), s=s[k], dist=dist[j[k]], stop=np.nan, goal=np.inf)), 1)], np.full(len(k), EQ * .0025), w[k])
+    return P
+
+
 def join(preds, fb, price, fx, ext, macro, gvz, out):
     V.PER = ((2013, 2021), (2022, 2024), (2025, 2026), (2018, 2024), (2013, 2024)); g = G.main(fb, price, fx, ext, macro, gvz, out, Path(out) / "lot.mqh", "parts"); m, tp, D = g["m"], g["tp"], g["days"]; i = H.moments(m, tp.g.wide); t = m.index[i]; dist = stops(C.hourly(m), t); n = len(i); v = np.full((2 * n, 2), np.nan)
     for f in sorted(Path(preds).rglob("*.npz")): z = np.load(f); v[z["k"]] = np.mean([z[f"quarter-recent-{s}"] for s in SEEDS], axis=0)
     share = lambda q: EQ * .005 * np.array([g["W"].get(int(u), {}).get(q, 0) for u in g["year"][g["one"][q]["a"]]]) * g["scale"][g["one"][q]["a"]]  # noqa: E731
     formula = {q: ([g["one"][q]], share(q), g["brain"][q]) for q in CORE}; grid = {q: ([V.outcomes(tp, tp.F[q], 5), V.outcomes(tp, tp.F[q], 3), g["one"][q]], share(q), g["brain"][q]) for q in CORE}; slot = t.hour * 2 + t.minute // 30
 
-    def half(row, w):
-        j = row % n; s = np.where(row < n, 1, -1); P = {}
-        for h in range(48):
-            k = np.flatnonzero(slot[j] == h)
-            if len(k): P[f"H{h:02d}"] = ([V.outcomes(tp, pd.DataFrame(dict(a=i[j[k]], x=np.minimum(i[j[k]] + 1440, len(m) - 2), s=s[k], dist=dist[j[k]], stop=np.nan, goal=np.inf)), 1)], np.full(len(k), EQ * .0025), w[k])
-        return P
+    half = lambda row, w: half_parts(tp, i, slot, dist, n, row, w)  # noqa: E731
+
     def line(name, bots):  # noqa: E306
         k, skip = G.account(bots, EQ, 15, D, last="half"); say(f"TEN | {name} | orders, real wins, tiny wins, losers, dollars, worst drop, orders a day", show(m, k) | dict(skipped=skip)); return k
     line("Formula alone", dict(formula=formula)); line("Formula and its grid", dict(formula=formula, grid=grid)); r = np.random.default_rng(0); ok = np.flatnonzero(t.year >= 2013)

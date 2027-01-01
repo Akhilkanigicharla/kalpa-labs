@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "msg-20270101T151450Z-claude-7c59cb",
+ "thread": "handover-gold-demo",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-01T15:14:50.636164+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Task: Keep the gold demo running with the versions Akhil asked for\nUrgent: 2\nDue: 2027-01-04\nDone: the installs and their proof are in the private Doc, part 2\nFiles: private gold folder: handover-gold, part 2; branch gold-v29-min5\nQuestions for Akhil: see the private Doc\nNever: reach the demo or its server; change a running bot; call a simulated number real; anything with real money\nPrivate Doc: handover-gold in the gold folder",
+ "next": [
+  "Hunt for faults in the bots' code, a test behind each (job 9)",
+  "Write each repair as a patch in the private Doc"
+ ],
+ "refs": []
+}

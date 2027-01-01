@@ -3,7 +3,7 @@ name: gold-demo-versions
 on:
   push:
     branches: [gold-hedge-90]
-    paths: ["07-trading/research/demo_versions.py", ".github/workflows/gold-demo-versions.yml"]
+    paths: [".github/workflows/gold-demo-versions.yml"]
 permissions: { contents: read, actions: read }
 concurrency: { group: gold-demo-versions, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }

@@ -1,4 +1,4 @@
-; DRAFT, 1 Jan 2027, not installed. The formula with the brain's dynamic lot for E8 Pro $10,000: goal 8%, a day 2.5%, whole 8% from the start balance.
+; DRAFT, 1 Jan 2027, not installed. The formula with the brain's dynamic lot for E8 Pro $10,000: goal 8%, a day 2.5%, whole 8% from the start balance. Its help page forbids a buy and a sell on gold at the same time.
 ; InpDemoOnly stays true, so the bot refuses a real-money account until Akhil changes that line himself.
 InpDemoOnly=true
 InpFixedLot=0
@@ -23,3 +23,4 @@ InpFirmSize=10000
 InpFirmFloor=9200
 InpFirmTrailPct=0
 InpFirmDayPct=2.5
+InpNoOpposite=true

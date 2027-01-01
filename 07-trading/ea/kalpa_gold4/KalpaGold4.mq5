@@ -30,6 +30,7 @@ input double InpDayStopPct     = 1.0;      // no new trade after losing this % i
 input double InpFirmFloor      = 0.0;      // funded account: the lowest equity the firm allows, in dollars (0 = off). No trade whose stop could take the account there
 input double InpFirmTrailPct   = 0.0;      // funded account: the firm's loss limit that follows the highest equity, in % of InpFirmSize (0 = off)
 input double InpFirmDayPct     = 0.0;      // funded account: the firm's daily loss limit in % (0 = off). No trade whose stop could pass it
+input bool   InpNoOpposite     = false;    // funded account: some firms forbid a buy and a sell on gold at the same time; then the later one is not taken
 input double InpFirmSize       = 10000;    // funded account: its size in dollars
 input int    InpMaxDay         = 10;       // most new trades a day
 input double InpMaxSpread      = 1.20;     // no entry while the spread is wider (dollars an ounce)
@@ -165,12 +166,19 @@ double FirmRoom(const double eq, const double open)
    return most;
   }
 
+bool OppositeOpen(const int side)
+  {
+   if(!InpNoOpposite) return false;
+   for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i); if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue; if((PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) != (side > 0)) return true; }
+   return false;
+  }
+
 void Enter(const int part, const int side, double stop, const double dist, const double goalR)
   {
    if(Mine(part)) return;
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid; if(stop <= 0) stop = e - side * dist;
    double R = side * (e - stop), w = part == P_ASIA ? InpW_ASIA : part == P_H4 ? InpW_H4 : part == P_MS ? InpW_MS : InpW_FIVE, eq = AccountInfoDouble(ACCOUNT_EQUITY); int opened, lost; Today(opened, lost, part);
-   string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= 2 ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";
+   string why = Killed() ? "kill switch" : OppositeOpen(side) ? "the firm forbids a buy and a sell at once" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= 2 ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";
    double lot = InpFixedLot, mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), per = MoneyPerDollar(), budget = 0, size = 1; int n = MathMax(1, InpGrid); double atRisk = OpenRisk(), room = MathMin(eq * InpOpenRiskCapPct / 100 - atRisk, FirmRoom(eq, atRisk));
    if(InpFixedLot <= 0 && R > 0)                                                        // dynamic lot: the part's share, a calm or wild month, and the brain's answer
      { double c1 = iClose(_Symbol, PERIOD_D1, 1), scale = InpMedianAtrPct > 0 && c1 > 0 ? MathMin(1.5, MathMax(0.5, InpMedianAtrPct / (DayAtr() / c1))) : 1.0; budget = eq * InpRiskPct / 100 * w * scale; if(why == "") size = BrainSize(InpMagicBase, InpMagicBase + NPART - 1, InpMagicBase + part, side, R); }

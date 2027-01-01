@@ -58,10 +58,10 @@ def path(m, t, lot=1.0):
     q = pd.Series(real + opn, index=m.index); g = q.groupby(m.index.normalize()); return pd.DataFrame(dict(low=g.min(), close=g.last()))
 
 
-def challenge(d, size, rule, months=12):
+def challenge(d, size, rule, months=12, one=False):
     """Started on every Monday since 2013: passed, broken by the day's limit, broken by the whole limit, or still running after a year."""
     goals, dl, ml, trail = rule; low, close = d.low.values, d.close.values; st = np.flatnonzero((d.index.weekday == 0) & (d.index >= "2013-01-01") & (d.index < d.index[-1] - pd.Timedelta(f"{31 * months}D"))); out = dict(passed=0, day_limit=0, whole_limit=0, running=0); took = []
-    for s in st:
+    for s in ([1] if one else st):
         base = close[s - 1]; step = 0; top = 0.0; last = np.searchsorted(d.index, d.index[s] + pd.Timedelta(f"{30.4 * months:.0f}D")); prev = 0.0; res = "running"
         for k in range(s, min(last, len(d))):
             lo, cl = low[k] - base, close[k] - base
@@ -73,6 +73,7 @@ def challenge(d, size, rule, months=12):
                 if step == len(goals): res = "passed"; took.append(k - s + 1); break
                 base = close[k]; prev = top = 0.0
         out[res] += 1
+    if one: return took[0] if took else None                                                     # only the first day of d: how many days it took to pass
     n = len(st); return {k: round(v / n, 3) for k, v in out.items()} | dict(starts=n, trading_days_to_pass=int(np.median(took)) if took else None)
 
 

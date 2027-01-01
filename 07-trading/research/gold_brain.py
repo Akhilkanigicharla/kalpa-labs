@@ -42,20 +42,21 @@ def dynamic(c, j, budget, size, last=True):
     one = c["risk"][j] + .2 * len(c["legs"]); n = int(budget * size / one + 1e-9); return min(n or int(one <= (FLOOR if last else 2.0) * budget * max(1.0, size)), 10)
 
 
-def account(bots, eq, most=15, days=None):
+def account(bots, eq, most=15, days=None, both=True):
     """As demo_versions.account, with the lot of each trade from its budget and the brain. bots: {name: {part: (ways to play it, budget of each signal, size of each signal)}}"""
-    S = [(c[0]["a"][j], b, p, j) for b, P in bots.items() for p, (c, _, _) in P.items() for j in np.flatnonzero(c[0]["ok"])]; S.sort(key=lambda z: (z[0], z[1], z[2])); busy, live, took, day, pnl, closing, skip = {}, [], [], {}, {}, [], dict(limit=0, busy=0, day=0, small=0)
+    S = [(c[0]["a"][j], b, p, j) for b, P in bots.items() for p, (c, _, _) in P.items() for j in np.flatnonzero(c[0]["ok"])]; S.sort(key=lambda z: (z[0], z[1], z[2])); held, busy, live, took, day, pnl, closing, skip = [], {}, [], [], {}, {}, [], dict(limit=0, busy=0, day=0, small=0, opposite=0)
     for a, b, p, j in S:
         d = days[a]
         while closing and closing[0][0] <= a: e, bb, u = heapq.heappop(closing); pnl[bb, days[e]] = pnl.get((bb, days[e]), 0) + u
         if busy.get((b, p), -1) >= a: skip["busy"] += 1; continue
         if pnl.get((b, d), 0) <= -.01 * eq or day.get((b, d), 0) >= most: skip["day"] += 1; continue
-        live = [z for z in live if z[0] > a]; room = .02 * eq - sum(z[1] for z in live); cs, bud, size = bots[b][p]; pick = None; small = True
+        if not both and any(z[0] > a and z[1] != bots[b][p][0][0]["s"][j] for z in held): skip["opposite"] += 1; continue
+        held = [z for z in held if z[0] > a]; live = [z for z in live if z[0] > a]; room = .02 * eq - sum(z[1] for z in live); cs, bud, size = bots[b][p]; pick = None; small = True
         for c in cs:
             n = dynamic(c, j, bud[j], size[j], c is cs[-1]); small &= n == 0; n = min(n, int(room / max(c["risk"][j], 1e-9) + 1e-9)) if c is cs[-1] else n
             if n and c["risk"][j] * n <= room + 1e-9: pick = (c, n); break
         if pick is None: skip["small" if small else "limit"] += 1; continue
-        c, n = pick; live.append((c["safe"][j], c["risk"][j] * n)); busy[b, p] = c["end"][j]
+        c, n = pick; live.append((c["safe"][j], c["risk"][j] * n)); busy[b, p] = c["end"][j]; held.append((c["end"][j], c["s"][j]))
         for q in c["legs"]:
             if q.on[j]: took.append((b, p, q.i[j], q.e[j], c["s"][j], q.ent[j], q.usd[j] * n, q.r[j], n)); day[b, d] = day.get((b, d), 0) + 1; heapq.heappush(closing, (q.e[j], b, q.usd[j] * n))
     return pd.DataFrame(took, columns=["bot", "part", "i", "e", "s", "ent", "usd", "r", "lot"]), skip
@@ -67,7 +68,30 @@ def path(m, t):
     q = pd.Series(real + dq[:n].cumsum() * c - de[:n].cumsum(), index=m.index); g = q.groupby(m.index.normalize()); return pd.DataFrame(dict(low=g.min(), close=g.last()))
 
 
-def main(fb, price, fx_dir, ext, macro, vol, out, model):
+def funded(m, D, formula):
+    """The formula in a challenge that forbids opposite trades on the same thing (E8's own help page, 1 January 2027), and the year after passing."""
+    firms = {**V.FIRMS, "E8 Pro 6% and 6%": ((.06,), .025, .06, False), "E8 Pro 10% and 10%": ((.10,), .025, .10, False)}
+    for both, tag in ((True, "opposite trades allowed"), (False, "never a buy and a sell at once")):
+        for r in (1.0, 2.0, 3.0):
+            t, skip = account(dict(formula=formula(10000.0, r)), 10000.0, 10, D, both); d = path(m, t); q = V.table(m, t); say(f"FUNDED FORMULA | {tag} | risk x{r:.0f} | orders, real wins, tiny wins, losers, dollars, worst drop, orders a day", q | dict(skipped=skip, months={str(k): round(float(x)) for k, x in t.assign(mo=m.index[t.e.values].year).groupby("mo").usd.sum().items()}))
+            for firm, rule in firms.items(): say(f"FUNDED {firm} | {tag} | risk x{r:.0f}", V.challenge(d, 10000.0, rule) | after(d, 10000.0, rule))
+
+
+def after(d, size, rule):
+    """From every day a challenge was passed: the account's next 12 months under the same limits."""
+    goals, dl, ml, trail = rule; low, close = d.low.values, d.close.values; out = []
+    for s in np.flatnonzero((d.index.weekday == 0) & (d.index >= "2013-01-01") & (d.index < d.index[-1] - pd.Timedelta("730D"))):
+        end = V.challenge(d.iloc[s - 1:], size, rule, one=True)
+        if end is None: continue
+        a = s - 1 + end; base = prev = close[a]; top = base; last = np.searchsorted(d.index, d.index[a] + pd.Timedelta("365D")); won = None
+        for k in range(a + 1, min(last, len(d))):
+            if low[k] <= prev - dl * size or low[k] <= (top if trail else base) - ml * size: won = -1e9; break
+            prev = close[k]; top = max(top, prev)
+        out.append(close[min(last, len(d)) - 1] - base if won is None else won)
+    o = np.array(out); return dict(passed_starts=len(o), lost_in_the_next_year=round(float((o < -1e8).mean()), 3) if len(o) else None, dollars_next_year=[round(float(v)) for v in np.quantile(np.maximum(o, 0), [.1, .5, .9])] if len(o) else None, average=round(float(np.maximum(o, 0).mean())) if len(o) else None)
+
+
+def main(fb, price, fx_dir, ext, macro, vol, out, model, only=""):
     global FLOOR
     rd = lambda p: pd.read_csv(p, parse_dates=["date"]).set_index("date").sort_index()  # noqa: E731
     out = Path(out); out.mkdir(parents=True, exist_ok=True); m = B.prices(price); tp = A.Test(m, rd(ext), rd(macro).ry); A.DAYS = tp.g.days; h1 = C.hourly(m); D = m.index.values.astype("datetime64[D]").astype(int); base = tp.book([tp.play(tp.F[n], name=n) for n in CORE]); w0, W = tp.size(base, CORE)
@@ -91,7 +115,9 @@ def main(fb, price, fx_dir, ext, macro, vol, out, model):
         q = pd.DataFrame(dict(t_in=m.index[c["a"][k]], name=name, side=c["s"][k], risk_px=np.maximum(c["risk"][k], .01), net=c["legs"][0].r.values[k])); q["end"] = m.index[c["end"][k]].values; f = C.inputs(m, h1, q.t_in, q.side.values, q.risk_px.values, A.ctx_for(q, fx_dir, macro))[cols].values.astype(float); yy = myr[c["a"][k]]; pr = np.full(len(k), np.nan)
         for u in np.unique(yy): pr[yy == u] = M.get(int(u), last).predict(f[yy == u])
         pr[~np.isfinite(f[:, cols.index("side")])] = np.nan; s[k] = size(pr, yy); return s
-    F = tp.F; one = {n: V.outcomes(tp, F[n], 1) for n in CORE}; br = {n: brain(one[n], n) for n in CORE}; P = A.more_parts(tp, fb, fx_dir, vol); own = [n for n in P if n.startswith("Setup: ")]; P |= {n: I.as_part(tp, t) for n, t in I.msnr_signals(tp).items()} | I.top_bots(tp); P = {n: f for n, f in P.items() if len(f) >= 20}; ev = {n: V.outcomes(tp, f, 1) for n, f in P.items()}; eb = {n: brain(c, n) for n, c in ev.items()}; say("BRAIN SIZES of every part", {str(k): int(v) for k, v in pd.Series(np.concatenate(list(eb.values()))).value_counts().items()}); ways = {n: [V.outcomes(tp, F[n], 5), V.outcomes(tp, F[n], 3), one[n]] for n in CORE}
+    F = tp.F; one = {n: V.outcomes(tp, F[n], 1) for n in CORE}; br = {n: brain(one[n], n) for n in CORE}
+    if only == "funded": return funded(m, D, lambda eq, r: {n: ([one[n]], eq * .005 * r * np.array([W.get(int(u), {}).get(n, 0) for u in myr[one[n]["a"]]]) * sc[one[n]["a"]], br[n]) for n in CORE})
+    P = A.more_parts(tp, fb, fx_dir, vol); own = [n for n in P if n.startswith("Setup: ")]; P |= {n: I.as_part(tp, t) for n, t in I.msnr_signals(tp).items()} | I.top_bots(tp); P = {n: f for n, f in P.items() if len(f) >= 20}; ev = {n: V.outcomes(tp, f, 1) for n, f in P.items()}; eb = {n: brain(c, n) for n, c in ev.items()}; say("BRAIN SIZES of every part", {str(k): int(v) for k, v in pd.Series(np.concatenate(list(eb.values()))).value_counts().items()}); ways = {n: [V.outcomes(tp, F[n], 5), V.outcomes(tp, F[n], 3), one[n]] for n in CORE}
 
     def bots(eq, r=1.0, flat=False):
         share = lambda n, c: eq * .005 * r * np.array([W.get(int(u), {}).get(n, 0) for u in myr[c["a"]]]) * sc[c["a"]]; plain = lambda c: np.full(len(c["a"]), eq * .0025 * r); z = (lambda v: np.ones(len(v))) if flat else (lambda v: v)  # noqa: E731

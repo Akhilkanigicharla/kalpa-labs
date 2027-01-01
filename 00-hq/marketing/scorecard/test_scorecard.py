@@ -117,6 +117,19 @@ class Card(unittest.TestCase):
         finally:
             sc.HISTORY = keep
 
+    def test_story_pages_counted_apart_from_tab_lifeboat(self):
+        stats = {"days": [{"day": "2027-01-01", "view": 10, "store": 3, "sources": {"direct": {"view": 10, "store": 3}},
+                           "pages": {"home": {"view": 6, "store": 1}, "map-story": {"view": 4, "store": 2}}}]}
+        old = sc.HTTP
+        sc.HTTP = lambda *a, **k: json.dumps(stats)
+        try:
+            t = sc.tl_visits()
+        finally:
+            sc.HTTP = old
+        self.assertEqual((t["views"], t["store"]), (6, 1))
+        self.assertEqual(t["stories"]["map-story"], {"view": 4, "store": 2})
+        self.assertEqual(t["stories"]["chart-story"], {"view": 0, "store": 0})
+
     def test_offline_reads_nothing_from_the_network(self):
         sc.build(ENV, NOW, None, None, offline=True)
         self.assertEqual(self.fake.calls, [])

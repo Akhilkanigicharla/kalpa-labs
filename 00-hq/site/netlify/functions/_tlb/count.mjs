@@ -6,7 +6,9 @@
 // The stats are public on purpose: they are only counts (no person in them), like a public download counter.
 export const EVENTS = new Set(["view", "store"]);
 export const PAGES = new Set(["home", "compare", "switch-onetab", "switch-session-buddy", "privacy", "terms", "invite",
-  "uninstall", "guide", "other"]);
+  "uninstall", "guide", "map-story", "chart-story", "other"]);
+// 1 Jan 2027: the Map Story and Chart Story pages use the same counter (stories-count.js); on them "store" counts a click on a
+// Buy button (/apps/pay/...), so the scorecard reads their views and buy clicks per page (goal: Rs 50,000 of sales by March).
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,31}$/;
 export const MAX_BODY = 400;
 export const KEEP_DAYS = 365;   // the privacy page says counts are kept up to 12 months: hits now and then clear older days

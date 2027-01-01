@@ -26,12 +26,30 @@ With both put right, same costs: the formula 2018 to 2024 +$2,754 in Python and 
 | The 67% version, 2022 to 2024 | -$2,479, 1,474 losers | -$2,377, 1,475 losers |
 | The same, resting by the rule | +$1,035, 656 losers | +$1,587, 700 losers |
 | The old grid beside the formula | +$1,515, 1,318 losers | +$2,025, 1,433 losers |
-| The real grid (see real-grid-2027-01-02.md) | +$7,446 | not to be used; the bot's own code decides |
+| The real grid by itself, Python, 5 orders, 1% | +$7,446, 1,226 losers, $1,951 (taken back) | +$7,128, 1,359 losers, $2,066; the bot's own code decides, next table |
+| The same, 2025 to 2026 | +$6,986, 214 losers (taken back) | +$7,881, 240 losers |
+| Formula alone in the bot's own code, account growing since 2009, normal costs | +$4,476, 592 losers, $1,247 | stands; not comparable with +$2,033, where the account does not grow and costs are doubled |
+| Formula with the real grid (5 orders, 1%), same test | +$4,065, 2,039 losers, $4,674 (taken back) | +$19,735, 1,816 losers, $6,563. Lots grow with the account, so this flatters: use the table below |
+| E8 Pro challenge, formula, normal risk | 36% of starts passed, 0.2% broke a limit, 64% still running | 34.8% passed, 1.2% broke, 64.0% still running |
+| E8 Pro, formula, double risk | see the earlier table | 63.4% passed, 10.4% broke, 26.3% still running |
+
+**The bot's own code, small price steps, the account held at $9,777, about double costs (run 53211240152).** These are the figures to compare with each other: orders, losers, dollars, worst drop.
+
+| | 2018 to 2024 | 2022 to 2024 | 2025 to 2026 | 2026 |
+|---|---|---|---|---|
+| Formula alone | 1,628, 725, +$1,919, $851 | 705, 311, -$21, $851 | 351, 125, +$4,052, $803 | 144, 49, +$2,122, $803 |
+| With a real grid: up to 3 orders, one at risk, 0.5% | 4,448, 2,058, +$4,668, $2,349 | 1,955, 908, +$33, $2,349 | 643, 247, +$5,461, $796 | 210, 69, +$2,435, $796 |
+| With a real grid: up to 5 orders, one at risk, 0.5% | 4,915, 2,235, +$5,611, $2,411 | 2,164, 983, -$160, $2,411 | 699, 272, +$5,530, $911 | 227, 77, +$2,412, $911 |
+| The demo as it runs now (formula and its copy) | 4,731, 2,176, +$2,737, $1,644 | 1,940, 899, +$389, $1,644 | 589, 244, +$6,918, $1,522 | 199, 80, +$3,348, $1,522 |
+
+The grid of 3 by itself made +$3,077 in 2018 to 2024, but without its best 1% of orders it loses $2,554, and in 2022 to 2024 it made $79. It is not proven. Its worst grid lost $72.40 where $49 was planned: gold opened 11 dollars past the stop on Monday 9 October 2023. The worst copy on the demo's present settings lost $174.
 
 No verdict changes: nothing passes the marks for real money, and relearning against never stays open. More trades count as losers because a trade that is stopped at entry plus $0.50 loses a little after about double costs.
 
+**MetaTrader agrees** once its missing four-hour buys are left out on all sides; the table is in real-grid-2027-01-02.md.
+
 **Not touched:** the 99% and 98% matches (the same bot code on both sides), MetaTrader's run of the formula, the real demo record, banking, the damage test. The 98% of the old grid proved only that both bots had the same fault (A669).
 
-**Still with the old step, not run again yet:** the E8 challenge table, the 14 rows, about 10 trades a day, the older rounds of the 67% version and self-updating. On half-hour trades the step changes about $100 in $2,500; on the formula's wide stops it matters more, so the E8 table comes first.
+**Still with the old step, not run again yet:** the 14 rows, about 10 trades a day, the older rounds of the 67% version and self-updating. On half-hour trades the step changes about $100 in $2,500; on the formula's wide stops it matters more, so the E8 table was run again first (run 53211841277).
 
 The weekend relearn of Saturday 7:10 AM still learns with the old step. It is changed after that run, so that nothing moves in the middle of it.

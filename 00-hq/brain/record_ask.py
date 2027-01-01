@@ -52,6 +52,10 @@ def answer(b, question):
         return None, WHY_NOT["unreadable"]
     out, how, state = pick.reply(question, idx, lambda m: model_ask(b, m),
                                  lambda m, fam: model_ask(b, m, avoid=(fam or ":").split(":")[0]))
+    if state == "no_model":  # every free model out: a list question or an exact match still answers, by code
+        out, how2, state = pick.reply(question, idx)
+        how = f"no free model answered; {how2}"
+        state = "answered" if state in ("exact", "answered") else "no_model"
     b.st.log("record", how=how)
     if state in ("answered", "unconfirmed"):
         return out + f"\n(From the work record: {how}. The words are printed by code from the record.)", None

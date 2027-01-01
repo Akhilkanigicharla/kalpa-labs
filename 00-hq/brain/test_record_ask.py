@@ -57,6 +57,10 @@ assert sum(1 for c in gh2.calls if "index.json" in c[1]) == 1
 # 3c. an unreadable record is said so, never "not in the record"
 b, _ = brain({}, [], {"GEMINI_API_KEY": "k"}, index=None)
 assert R.answer(b, "why is gold losing") == (None, "I couldn't read the work record just now")
+# 3c2. every model out: a list question is still answered by code, an exact match too
+b, _ = brain({}, [], {"GEMINI_API_KEY": "k"}, index=dict(IDX, lists={"sale": "On sale: Map Story Rs 299"}))
+out, why = R.answer(b, "what can people buy now")
+assert out and out.startswith("On sale") and "listed by code" in out, (out, why)
 # 3d. no model answers: said so
 b, _ = brain({}, [], {"GEMINI_API_KEY": "k"})
 assert R.answer(b, "why is gold losing")[1] == "No free model could search the work record just now"

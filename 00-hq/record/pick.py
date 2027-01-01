@@ -37,6 +37,8 @@ Rules:
 - What can be bought, what is on sale, or a product's price: pick only L:sale.
 - What waits on Akhil, what is pending on him: pick only L:pending.
 - A why question (why, enduku): pick items marked "cause of a problem" or "purpose of a change" about that thing.
+- A cause must be about the same event: a pause or a spent limit that keeps changes from going live is not the cause of
+  a run or test that failed, unless the item says that run failed.
 - Pick the item that is about the same thing the question asks about, even if its words differ (a second model checks
   your pick). Pick none only when no item is about that thing at all.
 Reply with JSON only: {"ids": ["#12"]} or {"ids": []}.
@@ -47,7 +49,8 @@ CHECK_SYS = "You check whether an answer answers a question. " + DATA.replace("o
 CHECK = """Which of the numbered ANSWERS below directly answer the QUESTION? The question may be in English, Telugu or
 Tenglish. An answer counts if it gives what the person asked for: the reason for a why question, the figure, the person,
 the state or the list asked about, even when it is bad news, a "no" or "not tested", and even with extra detail.
-It does not count if it is about a different thing, gives a cause for something else, or only shares a few words.
+It does not count if it is about a different thing, gives a cause for something else (a pause or a spent limit is not
+the cause of a run or test that failed unless the answer says that run failed), or only shares a few words.
 Reply with JSON only: {{"yes": [1]}} with the numbers that answer, or {{"yes": []}} when none does.
 
 <question>{q}</question>
@@ -90,8 +93,13 @@ def norm(s):
 
 
 def _title(e):
-    kind = " | cause of a problem" if e.get("cause") else " | purpose of a change" if e.get("purpose") else ""
-    return f"{e.get('when', e['at'])[:10]} | {A.writer_name(e)} | {e['changed'][:80]}{kind}"
+    """One line a picker reads: date, writer, what changed and, for a cause, the start of the cause itself (the cause is
+    what a why question matches: "different answers" is in the cause, not in "Work record started")."""
+    if e.get("cause"):
+        kind = f" | cause of a problem: {' '.join(e['cause'].split())[:150]}"
+    else:
+        kind = " | purpose of a change" if e.get("purpose") else ""
+    return f"{e.get('when', e['at'])[:10]} | {A.writer_name(e)} | {e['changed'][:45 if e.get('cause') else 80]}{kind}"
 
 
 def items(idx, question=""):

@@ -81,7 +81,12 @@ def add(e, root=ROOT, clock=None, past=False):
     if (at - now).total_seconds() > SKEW:
         raise ValueError(f"at {e['at']} is later than now")
     e = dict(e, at=at.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    e.setdefault("id", new_id(at, e.get("who") or {"kind": "unknown", "name": "x"}))
+    if not e.get("id"):  # two entries by one writer in one second: -2, -3 ... (never overwrites)
+        base, n = new_id(at, e.get("who") or {"kind": "unknown", "name": "x"}), 1
+        e["id"] = base
+        while os.path.exists(os.path.join(root, "00-hq/record/entries", e["at"][:10], e["id"] + ".json")):
+            n += 1
+            e["id"] = f"{base}-{n}"
     bad = problems(e)
     if bad:
         raise ValueError("; ".join(bad))

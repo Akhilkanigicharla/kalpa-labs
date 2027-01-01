@@ -1,0 +1,20 @@
+{
+ "asked": "Sir's plan for the gold bot's real money (his own step)",
+ "changed": "Gold bot: real-money trading planned by Sir from Mon 4 Jan 2027 through a funded (prop) account that he buys himself; every real-money step is his, the bots stay on the demo",
+ "where": [
+  "gold bot"
+ ],
+ "proof": [
+  "Sir's message relayed by the coordinator session, 1 Jan 2027"
+ ],
+ "result": "unknown",
+ "known": "seen",
+ "next": "The demo keeps running; nothing real-money is done by an agent",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "at": "2027-01-01T12:23:03Z",
+ "id": "20270101T122303Z-claude-c65a"
+}

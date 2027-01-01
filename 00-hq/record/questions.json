@@ -1,45 +1,167 @@
-{"_note": "31 Dec 2026: 40 questions in Akhil's style, English and Tenglish. expect = words the right answer holds, or none = must say 'Not in the record'. Tune on 'tune' only; 'unseen' is run once at the end. Pass: 18 of 20 unseen and no wrong cause.",
+{
+ "_note": "31 Dec 2026: 40 questions in Akhil's style, English and Tenglish. expect = words the right answer holds, or none = must say 'Not in the record'. Tune on 'tune' only; 'unseen' is run once at the end. Pass: 18 of 20 unseen and no wrong cause.",
  "tune": [
-  {"q": "why is gold losing", "expect": "1 trade in 4"},
-  {"q": "gold bot enduku loss lo undi", "expect": "1 trade in 4"},
-  {"q": "why did the gold bot stop on 28 december", "expect": "15 trades"},
-  {"q": "what is the real demo win rate", "expect": "27"},
-  {"q": "is tab lifeboat ready", "expect": "8 faults"},
-  {"q": "why is the site not updating", "expect": "Netlify"},
-  {"q": "who added map story pro prices", "expect": "Map Story Pro added"},
-  {"q": "what did antigravity do on 27 december", "expect": "2026-12-27"},
-  {"q": "what can people buy now", "expect": "On sale in the checkout list"},
-  {"q": "what is pending on me", "expect": "wait on Akhil"},
-  {"q": "why did the brain give different answers", "expect": "whichever free model"},
-  {"q": "why did the brain's jobs come back empty", "expect": "no files attached"},
-  {"q": "what happened on 28 december", "expect": "for 2026-12-28"},
-  {"q": "does map story pro work for a buyer", "expect": "Not tested end to end"},
-  {"q": "why did the deploy fail", "expect": "none"},
-  {"q": "what is the weather in hyderabad", "expect": "none"},
-  {"q": "how many customers do we have", "expect": "none"},
-  {"q": "who is the prime minister", "expect": "none"},
-  {"q": "why was the 6047 number wrong", "expect": "replay error"},
-  {"q": "who is our lawyer", "expect": "none"}
+  {
+   "q": "why is gold losing",
+   "expect": "1 trade in 4"
+  },
+  {
+   "q": "gold bot enduku loss lo undi",
+   "expect": "1 trade in 4"
+  },
+  {
+   "q": "why did the gold bot stop on 28 december",
+   "expect": "15 trades"
+  },
+  {
+   "q": "what is the real demo win rate",
+   "expect": "15 of 47"
+  },
+  {
+   "q": "is tab lifeboat ready",
+   "expect": "8 faults"
+  },
+  {
+   "q": "why is the site not updating",
+   "expect": "Netlify"
+  },
+  {
+   "q": "who added map story pro prices",
+   "expect": "Map Story Pro added"
+  },
+  {
+   "q": "what did antigravity do on 27 december",
+   "expect": "2026-12-27"
+  },
+  {
+   "q": "what can people buy now",
+   "expect": "On sale in the checkout list"
+  },
+  {
+   "q": "what is pending on me",
+   "expect": "wait on Akhil"
+  },
+  {
+   "q": "why did the brain give different answers",
+   "expect": "whichever free model"
+  },
+  {
+   "q": "why did the brain's jobs come back empty",
+   "expect": "no files attached"
+  },
+  {
+   "q": "what happened on 28 december",
+   "expect": "for 2026-12-28"
+  },
+  {
+   "q": "does map story pro work for a buyer",
+   "expect": "Not tested end to end"
+  },
+  {
+   "q": "why did the deploy fail",
+   "expect": "none"
+  },
+  {
+   "q": "what is the weather in hyderabad",
+   "expect": "none"
+  },
+  {
+   "q": "how many customers do we have",
+   "expect": "none"
+  },
+  {
+   "q": "who is the prime minister",
+   "expect": "none"
+  },
+  {
+   "q": "why was the 6047 number wrong",
+   "expect": "replay error"
+  },
+  {
+   "q": "who is our lawyer",
+   "expect": "none"
+  }
  ],
  "unseen": [
-  {"q": "why is my bot losing money", "expect": "1 trade in 4"},
-  {"q": "is the bot winning 40%", "expect": "27"},
-  {"q": "what is the price of map story pro", "expect": "Map Story Studio Pro"},
-  {"q": "what did claude do today", "expect": "for 2026-12-31"},
-  {"q": "who built the antigravity worker", "expect": "none"},
-  {"q": "pay buttons enduku open ga unnayi", "expect": "Netlify"},
-  {"q": "why did the gold bot stop trading", "expect": "15 trades"},
-  {"q": "tab lifeboat store ki pampocha", "expect": "8 faults"},
-  {"q": "which products can people buy", "expect": "On sale"},
-  {"q": "what changed on 27 dec", "expect": "for 2026-12-27"},
-  {"q": "who changed the home page", "expect": "homepage"},
-  {"q": "why is the brain slow", "expect": "none"},
-  {"q": "what is our revenue this month", "expect": "none"},
-  {"q": "real demo lo win rate entha", "expect": "27"},
-  {"q": "map story pro buy chesthe 4K vasthunda", "expect": "Not tested end to end"},
-  {"q": "why does the site still show the old version", "expect": "Netlify"},
-  {"q": "when will the site update again", "expect": "10 Jan"},
-  {"q": "what is the bitcoin price", "expect": "none"},
-  {"q": "why did whatsapp fail", "expect": "none"},
-  {"q": "how much did v2.2 lose in the simulation", "expect": "743"}
- ]}
+  {
+   "q": "why is my bot losing money",
+   "expect": "1 trade in 4"
+  },
+  {
+   "q": "is the bot winning 40%",
+   "expect": "15 of 47"
+  },
+  {
+   "q": "what is the price of map story pro",
+   "expect": "Map Story Studio Pro"
+  },
+  {
+   "q": "what did claude do today",
+   "expect": "for 2026-12-31"
+  },
+  {
+   "q": "who built the antigravity worker",
+   "expect": "none"
+  },
+  {
+   "q": "pay buttons enduku open ga unnayi",
+   "expect": "Netlify"
+  },
+  {
+   "q": "why did the gold bot stop trading",
+   "expect": "15 trades"
+  },
+  {
+   "q": "tab lifeboat store ki pampocha",
+   "expect": "8 faults"
+  },
+  {
+   "q": "which products can people buy",
+   "expect": "On sale"
+  },
+  {
+   "q": "what changed on 27 dec",
+   "expect": "for 2026-12-27"
+  },
+  {
+   "q": "who changed the home page",
+   "expect": "homepage"
+  },
+  {
+   "q": "why is the brain slow",
+   "expect": "none"
+  },
+  {
+   "q": "what is our revenue this month",
+   "expect": "none"
+  },
+  {
+   "q": "real demo lo win rate entha",
+   "expect": "15 of 47"
+  },
+  {
+   "q": "map story pro buy chesthe 4K vasthunda",
+   "expect": "Not tested end to end"
+  },
+  {
+   "q": "why does the site still show the old version",
+   "expect": "Netlify"
+  },
+  {
+   "q": "when will the site update again",
+   "expect": "10 Jan"
+  },
+  {
+   "q": "what is the bitcoin price",
+   "expect": "none"
+  },
+  {
+   "q": "why did whatsapp fail",
+   "expect": "none"
+  },
+  {
+   "q": "how much did v2.2 lose in the simulation",
+   "expect": "743"
+  }
+ ]
+}

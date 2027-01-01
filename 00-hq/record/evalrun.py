@@ -14,11 +14,18 @@ import pick
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GM = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+CF = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 MODELS = [  # (family, key, url, model): the picker is the first that answers; the checker the first of another family
     ("google", "GEMINI_API_KEY", GM, "gemini-3.8-flash"),
     ("google", "GEMINI_API_KEY", GM, "gemini-3.6-flash"),
     ("openai-oss", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b"),
     ("zhipu", "ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.7-flash"),
+    # 1 Jan 2027: more free families, so a used-up limit can't decide the result (run 53112120838: 42 of 63 calls refused)
+    ("zhipu", "CLOUDFLARE_API_TOKEN", CF, "@cf/zai-org/glm-4.7-flash"),
+    ("openai-oss", "CLOUDFLARE_API_TOKEN", CF, "@cf/openai/gpt-oss-120b"),
+    ("google", "GEMINI_API_KEY", GM, "gemini-3.5-flash-lite"),
+    ("zhipu", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions", "z-ai/glm-5.3:free"),
+    ("nvidia", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions", "nvidia/nemotron-3.5-lightning:free"),
 ]  # llama-4-scout left out: Groq answered 404 for it on every call (run 52954390296)
 PASS = 18
 CALLS = {"ok": 0, "failed": 0}
@@ -30,20 +37,24 @@ def post(key, url, model, messages):
         body["thinking"] = {"type": "disabled"}  # with thinking on it spends the answer on it
     if "generativelanguage" in url:
         body["reasoning_effort"] = "low"  # Gemini thinks inside max_tokens; a 300 limit left the pick empty
+    url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""))
     hdr = {"Authorization": f"Bearer {os.environ[key]}", "Content-Type": "application/json", "User-Agent": "kalpa-record-eval"}  # Groq refuses urllib's own name (403)
-    for attempt in (1, 2):
+    for attempt in (1, 2, 3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), hdr), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), hdr), timeout=90) as r:
                 return json.load(r)["choices"][0]["message"]["content"] or ""
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 2:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 3 or "day" in str(e.read()[:400]).lower():
+                raise  # a daily limit won't clear by waiting: the next family
+            time.sleep(15 * attempt)  # a per-minute limit or a busy model: wait and try again
+        except TimeoutError:
+            if attempt == 3:
                 raise
-            time.sleep(20)  # a free per-minute limit: wait once
 
 
 def call(messages, not_family=None):
     for fam, key, url, model in MODELS:
-        if fam == not_family or not os.environ.get(key):
+        if fam == not_family or not os.environ.get(key) or ("{CLOUDFLARE" in url and not os.environ.get("CLOUDFLARE_ACCOUNT_ID")):
             continue
         try:
             text = post(key, url, model, messages)
@@ -80,10 +91,25 @@ def main(which):
     return 1 if failed else 0
 
 
-def score(questions, idx, ask_=None, check_=None, pause=6):
-    n = {"right": 0, "wrong": 0, "missed": 0, "no result": 0}
+def score(questions, idx, ask_=None, check_=None, pause=6, rounds=3):
+    """Each question once; a question with no result (every model out) is asked again after a pause, up to rounds."""
+    n, todo = {"right": 0, "wrong": 0, "missed": 0, "no result": 0}, list(questions)
+    for r in range(rounds):
+        todo = _round(todo, idx, ask_, check_, pause, n, last=r == rounds - 1)
+        if not todo:
+            break
+        print(f"  {len(todo)} questions had no result; asking them again after a pause", flush=True)
+        time.sleep(pause * 10)
+    return n
+
+
+def _round(questions, idx, ask_, check_, pause, n, last):
+    again = []
     for item in questions:
         ans, how, state = pick.reply(item["q"], idx, ask_ or ask, check_ or check)
+        if state in ("no_model", "unconfirmed") and not last:
+            again.append(item)
+            continue
         none = ans.startswith("Not in the record")
         if state in ("no_model", "unconfirmed"):
             tag = "NO RESULT"  # an outage of the picker or of every second-family checker: neither right nor wrong
@@ -94,7 +120,7 @@ def score(questions, idx, ask_=None, check_=None, pause=6):
         n[{"NO RESULT": "no result"}.get(tag, tag.lower())] += 1
         print(f"[{tag}] {item['q']}\n  -> {ans[:400]}\n  ({how}; picker said: {LAST.get('pick')})", flush=True)
         time.sleep(pause)  # stay under the free per-minute limits
-    return n
+    return again
 
 
 if __name__ == "__main__":

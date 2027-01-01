@@ -14,7 +14,7 @@ e = {"who": who, "asked": "job OW-x", "changed": "grounding: jobs name their fil
 p = W.add(e, r, past=True)
 assert p.endswith("00-hq/record/entries/2026-12-31/20261231T100000Z-claude-c65a.json"), p
 try:
-    W.add(e, r, past=True); raise SystemExit("an entry was written twice")
+    W.add(dict(e, id="20261231T100000Z-claude-c65a"), r, past=True); raise SystemExit("an entry was written twice")
 except ValueError as x:
     assert "never edited" in str(x)
 for bad, why in ((dict(e, checked_by="C65a", at="2026-12-31T10:00:01Z"), "checked_by may not be the writer"),

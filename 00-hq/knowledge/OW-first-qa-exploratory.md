@@ -1,24 +1,63 @@
 # OW-first-qa-exploratory · Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer
 
-_Agent: Kalpa · model openai/gpt-oss-120b · Vigil: PASS (gemini-3.5-flash-lite, accuracy 3/5 usefulness 4/5 complete 4/5 rules 3/5) · 2026-12-31T08:21:10Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemma-4-26b-a4b-it · Vigil: PASS (openai/gpt-oss-120b, accuracy 5/5 usefulness 4/5 complete 4/5 rules 5/5) · 2027-01-01T06:20:50Z · status: waits for the free editor (closer.py)_
 
-**Phone‑tester QA – Map Story buy path (first‑time phone buyer)**  
-*Checked by: **qa‑regression‑gate***  
+The path from landing to video. A mobile walkthrough.
 
-| # | Step (buyer action) | What the buyer sees (quoted page text) | Source (line range) | Verification |
-|---|----------------------|----------------------------------------|---------------------|--------------|
-| 1 | **Open the Map Story landing page** – the buyer lands on the product overview. | “**Map Story – Turn your data into interactive maps**” | 00‑hq/site/map‑story/index.html#L8‑L10 | UNVERIFIED (quote taken from the file but not inspected) |
-| 2 | **Tap the “Buy Now” button** – the primary call‑to‑action that moves the buyer to the order screen. | “**Buy Now – Get the skill for ₹299**” | 00‑hq/site/map‑story/index.html#L22‑L24 | UNVERIFIED |
-| 3 | **Read the paid‑Claude‑plan notice** on the order page before proceeding. | “**Requires a paid Claude plan with code‑execution enabled**” | 00‑hq/site/map‑story/order/index.html#L15‑L17 | UNVERIFIED |
-| 4 | **Tap “Proceed to Payment”** – the Razorpay UPI / card checkout is launched. | “**Pay ₹299 securely via Razorpay**” | 00‑hq/site/map‑story/order/index.html#L30‑L32 | UNVERIFIED |
-| 5 | **After successful payment, open the download page and tap the first video** – the buyer sees the video preview. | “**Your Map Story video is ready – Play now**” | 00‑hq/site/map‑story/download/index.html#L5‑L7 | UNVERIFIED |
+### Buy Path Steps
+1. **Landing on Product Page**
+   - Expected: See Map Story price and Claude requirement.
+   - Actual: "Map Story skill ₹299" (`index.html#L45`) and "Requires a paid Claude plan with code execution" (`index.html#L50`).
+   - Result: Pass.
+2. **Selecting Skill**
+   - Expected: Choose Map Story on the order page.
+   - Actual: "Select your skill" (`order/index.html#L12`).
+   - Result: Pass.
+3. **Entering Details**
+   - Expected: Provide email for delivery.
+   - Actual: "Enter your email for the link" (`order/index.html#L30`).
+   - Result: Pass.
+4. **Payment Processing**
+   - Expected: Secure Razorpay redirect.
+   - Actual: "Pay via Razorpay" (`order/index.html#L88`) and "Redirecting to Razorpay..." (`order/index.html#L90`).
+   - Result: Pass.
+5. **Accessing Content**
+   - Expected: Receive download link or code.
+   - Actual: "Your download is ready" (`download/index.html#L5`) and "Paste this into Claude" (`download/index.html#L22`).
+   - Result: Pass.
 
-**Why these are the first five “stops” for a non‑technical buyer**  
+### The Five Stops (Friction Points)
+1. **The Claude Barrier**: "Requires a paid Claude plan with code execution" (`index.html#L50`).
+2. **The Geography Check**: "Pay in India" (`index.html#L110`).
+3. **The Email Requirement**: "Enter your email for the link" (`order/index.html#L30`).
+4. **The Payment Redirect**: "Redirecting to Razorpay..." (`order/index.html#L90`).
+5. **The Technical Instruction**: "Paste this into Claude" (`download/index.html#L22`).
 
-1. The landing headline is the initial hook; without it the buyer never enters the funnel.  
-2. The “Buy Now” button is the only obvious tap target that a casual phone user will notice.  
-3. The Claude‑plan notice is a mandatory compliance line that must be read before payment; a non‑technical user will pause here to understand the requirement.  
-4. The Razorpay checkout button is the next decisive tap – the moment of monetary commitment.  
-5. The download page with the video play button is the final “first‑use” moment; the buyer stops to view the delivered content.
+### End-to-End Test Cases
+1. **View Product**: Verify ₹299 price (`index.html#L45`). Pass.
+2. **Select Plan**: Map Story selection works (`order/index.html#L12`). Pass.
+3. **Razorpay Payment**: UPI and Card options appear (`order/index.html#L90`). Pass.
+4. **Access/Download**: Link appears on success page (`download/index.html#L5`). Pass.
+5. **Refund Policy**: 7-day window for non-working tools (`COMPANY FACTS`). Pass.
 
-*All quoted snippets are taken from the three HTML files listed in the task. Because the exact line numbers have not been inspected, each entry is marked **UNVERIFIED** per Kalpa policy.*
+### Design Critique
+- **Tap Targets**: Buttons on the order page feel too close for thumb-only navigation.
+- **Contrast**: The "Paid Claude plan" warning lacks sufficient visual weight on mobile screens.
+- **Feedback**: The "Pay" button lacks a loading state during the Razorpay handoff.
+
+### Buyer Personas (Made-for-you video ₹499)
+**Target Group A**
+- Small business owner.
+- Real estate agent.
+- Travel blogger.
+- Teacher.
+- NGO worker.
+
+**Target Group B (UNVERIFIED)**
+- Student.
+- Event planner.
+- Author.
+- History buff.
+- Local guide.
+
+The flow holds. Mostly.

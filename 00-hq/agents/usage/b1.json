@@ -4,7 +4,7 @@
   "GROQ_API_KEY|openai/gpt-oss-120b": 6,
   "GROQ_API_KEY|openai/gpt-oss-20b": 2,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 1,
-  "ZAI_API_KEY|glm-4.7-flash": 11
+  "ZAI_API_KEY|glm-4.7-flash": 13
  },
  "date": "2027-01-01",
  "google_date": "2027-01-01",

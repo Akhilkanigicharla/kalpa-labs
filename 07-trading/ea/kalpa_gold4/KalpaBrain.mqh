@@ -3,9 +3,17 @@
 // own trades and every setup's (Gold4Model.mqh, research/gold_brain.py), and answers 0.5, 1 or 1.5 times the normal size. It never skips a trade: when it can't read enough, the size is normal.
 #include "../phase5/EA_XAUUSD/Execution/CFinalBrainInputs.mqh"
 #include "Gold4Trees.mqh"
+#include "KalpaBrainFile.mqh"
 input bool   InpBrain          = true;     // the ML brain picks each trade's lot, 0.5x to 1.5x (false = the same risk for every trade)
 input double InpMinLotX        = 0.0;      // 0.01 lot is taken when it risks at most this many times the trade's budget (0 = always, inside the 2% limit)
-string brainSaid = "";
+input bool   InpWeekendBrain   = true;     // use the brain of the weekend relearn (kalpa_brain_lot.bin, kalpa_brain_half.bin); without a good file the one compiled in goes on
+string brainSaid = ""; CBrainFile lotFile;
+
+// looks for a new brain of the weekend relearn and says in the log what it did
+void BrainNews(CBrainFile &f, const string file, const string &names[], const int models)
+  {
+   if(!InpWeekendBrain || !f.Load(file, names, models)) return; Log(f.why == "" ? "NEW BRAIN;" + file + ";made for the week of " + TimeToString(f.monday, TIME_DATE) + (f.alarm ? ";drift alarm ON" : "") : "BRAIN FILE NOT USED;" + file + ";" + f.why);
+  }
 
 bool BLoad(const string sym, const ENUM_TIMEFRAMES tf, const datetime last, const int want, SFbBars &b)
   {
@@ -40,7 +48,7 @@ double BrainSize(const long from, const long to, const long me, const int side, 
    if(f != INVALID_HANDLE) { string line = ""; while(!FileIsEnding(f)) { string s = FileReadString(f); if(StringLen(s) > 20) line = s; } FileClose(f); string p[]; if(StringSplit(line, ',', p) == 9) { long age = (long)TimeGMT() - (long)StringToTime(p[0]); if(age > -600 && age < 345600) for(int i = 1; i < 9; i++) if(p[i] != "nan" && p[i] != "") ctx[5 + i] = StringToDouble(p[i]); } }
    long utc = (long)TimeGMT(); utc -= utc % 60; ctx[14] = 720.0; ctx[15] = 720.0; for(int i = 0; i < ArraySize(G4_NEWS_UTC); i++) { if(G4_NEWS_UTC[i] <= utc) ctx[14] = MathMin(720.0, (utc - G4_NEWS_UTC[i]) / 3600.0); else { ctx[15] = MathMin(720.0, (G4_NEWS_UTC[i] - utc) / 3600.0); break; } }
    BOwn(from, to, me, ctx); CFbInputs q; if(!q.Build(m1, h1, ctx, side, dist, (long)m0) || q.k != FB_NIN) return 1.0; for(int i = 0; i < q.k; i++) if(q.nm[i] != FB_NAMES[i]) { brainSaid = "brain: inputs don't match, normal size"; return 1.0; }
-   double s = CFbTrees::Score(0, q.x), x = s < FB_CUT1 ? 0.5 : s < FB_CUT2 ? 1.0 : 1.5; brainSaid = StringFormat("brain %.1fx, score %+.3f", x, s); return x;
+   BrainNews(lotFile, "kalpa_brain_lot.bin", FB_NAMES, 1); double s = lotFile.on ? lotFile.Score(0, q.x) : CFbTrees::Score(0, q.x), x = s < FB_CUT1 ? 0.5 : s < FB_CUT2 ? 1.0 : 1.5; if(lotFile.on && lotFile.alarm) x = 1.0; brainSaid = StringFormat("brain %.1fx, score %+.3f%s", x, s, lotFile.on ? " (week of " + TimeToString(lotFile.monday, TIME_DATE) + ")" : ""); return x;
   }
 
 // the lot of a trade (or of each of n orders that share its risk): budget x the brain's answer, never under 0.01 where the normal size would have allowed 0.01. 0 = the smallest lot is too big for the budget

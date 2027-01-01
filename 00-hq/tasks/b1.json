@@ -3018,7 +3018,7 @@
   ],
   "created": "2027-01-01T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2027-01-01T04:52:43Z",
+  "updated": "2027-01-01T05:22:01Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-20b",
@@ -3031,6 +3031,12 @@
   "tries": 1,
   "vigil_notes": "FIX: - Remove “Opens soon” from each option.\n\n**Revised Social Post Draft for BotBhai**\n\n**Option 1: Gyms**  \nStop losing members to missed calls and scheduling gaps. BotBhai handles your gym bookings on WhatsApp in English, Hindi, and Telugu. It manages your slots and sends reminders so you can focus on training.  \n\nStarter pack: ₹999.  \nRequest a demo here: [Link]  \n\n#GymManagement  \n\n**Option 2: Salons**  \nStop juggling calendars and manual messages. BotBhai lets your salon clients book services on WhatsApp in seconds. It handles the scheduling and sends reminders to reduce no‑shows.  \n\nStarter pack: ₹999.  \nRequest a demo here: [Link]  \n\n#SalonGrowth  \n\n**Option 3: Real Estate**  \nStop letting leads go cold. BotBhai captures interest and schedules property viewings on WhatsApp instantly. Your clients get fast answers, and you get a full calendar.  \n\nStarter pack: ₹999.  \nRequest a demo here: [Link]  \n\n#RealEstateIndia",
   "draft_prev": "Here are three drafts for BotBhai, one for each industry.\n\n**Option 1: Gyms**\nStop losing members to missed calls and scheduling gaps. BotBhai handles your gym bookings on WhatsApp in English, Hindi, and Telugu. It manages your slots and sends reminders so you can focus on training.\n\nStarter pack: ₹999.\nOpens soon. Request a demo here: [Link]\n\n#GymManagement\n\n**Option 2: Salons**\nStop juggling calendars and manual messages. BotBhai lets your salon clients book services on WhatsApp in seconds. It handles the scheduling and sends reminders to reduce no-shows.\n\nStarter pack: ₹999.\nOpens soon. Request a demo here: [Link]\n\n#SalonGrowth\n\n**Option 3: Real Estate**\nStop letting leads go cold. BotBhai captures interest and schedules property viewings on WhatsApp instantly. Your clients get fast answers, and you get a full calendar.\n\nStarter pack: ₹999.\nOpens soon. Request a demo here: [Link]\n\n#RealEstateIndia",
-  "best_rank": 20
+  "best_rank": 20,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Option 1: Gyms**\nStop losing members to missed calls and scheduling gaps. BotBhai handles your gym bookings on WhatsApp in English, Hindi, and Telugu. It manages your slots and sends reminders so you can focus on training.\n\nStarter pack: ₹999.\nRequest a demo here: [Link]\n\n#GymManagement\n\n**Option 2: Salons**\nStop juggling calendars and manual messages. BotBhai lets your salon clients book services on WhatsApp in seconds. It handles the scheduling and sends reminders to reduce no-shows.\n\nStarter pack: ₹999.\nRequest a demo here: [Link]\n\n#SalonGrowth\n\n**Option 3: Real Estate**\nStop letting leads go cold. BotBhai captures interest and schedules property viewings on WhatsApp instantly. Your clients get fast answers, and you get a full calendar.\n\nStarter pack: ₹999.\nRequest a demo here: [Link]\n\n#RealEstateIndia",
+   "gemma-4-31b-it"
+  ]
  }
 ]

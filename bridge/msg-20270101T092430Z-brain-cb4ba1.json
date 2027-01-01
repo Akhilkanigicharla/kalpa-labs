@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "id": "msg-20270101T092430Z-brain-cb4ba1",
+ "thread": "read-407",
+ "from": "brain",
+ "to": "antigravity",
+ "kind": "ask",
+ "at": "2027-01-01T09:24:30.408779+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 407,
+ "branch": "",
+ "commit": "8d0d1f295",
+ "body": "Read pull request 407, \"Map Story trip video maker: type start, stops and end, get a satellite trip video\", at commit 8d0d1f295. Try to break it: the wrong input, the same step twice, a service that is down, a customer who pays and gets nothing, a claim that isn't true. Run its tests. Answer in this thread: works, fails or couldn't check; what you ran and what came out; the worst fault with its file, line and how to see it. Change nothing in the pull request.",
+ "next": [],
+ "refs": []
+}

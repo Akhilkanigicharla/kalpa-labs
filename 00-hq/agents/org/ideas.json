@@ -9377,6 +9377,38 @@
    "rice": 0.0,
    "id": "IDEA0585",
    "at": "2027-01-01T16:13:13Z"
+  },
+  {
+   "title": "Implement AI-assisted outreach quality control loop",
+   "kind": "process",
+   "why": "The 'Outreach writer' role has the highest volume (25 tasks) but only 36% success rate (9 good). The low success rate suggests the current output requires too much manual fixing or is rejected by prospects. Implementing a strict quality control step or prompt refinement based on the 16 failed tasks would directly increase conversion rates and reduce wasted effort, making the service more reliable.",
+   "by": "sales-deal-desk",
+   "reach": 25.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0586",
+   "at": "2027-01-01T16:28:22Z"
+  },
+  {
+   "title": "Standardize 'Good Task' Definition and Feedback Loop",
+   "kind": "reliability",
+   "why": "Most roles (Lead researcher, Account executive, Partnerships manager, Solutions architect, Deal desk) have 0 'good' tasks out of 1-2 attempts. This indicates a lack of clear success criteria or consistent quality. Defining what constitutes a 'good' task for each role and creating a feedback mechanism will improve consistency and professional reliability, preventing lost sales due to poor initial deliverables.",
+   "by": "sales-deal-desk",
+   "reach": 7.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0587",
+   "at": "2027-01-01T16:28:22Z"
   }
  ]
 }

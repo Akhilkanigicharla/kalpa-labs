@@ -1,0 +1,12 @@
+{
+ "id": "MKT-DODO",
+ "title": "Dodo for buyers outside India (Dodo approved 26 Dec; draft PR 468)",
+ "next": [
+  "after Akhil creates the Dodo products and adds the Netlify settings: merge 468 on his yes, one site deploy on his yes, then the 5 dollar test payment and refund"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2027-01-01T18:54:56+00:00",
+ "pr": 468,
+ "at": "2027-01-01T18:54:56+00:00"
+}

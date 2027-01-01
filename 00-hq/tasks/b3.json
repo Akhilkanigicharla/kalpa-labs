@@ -4590,19 +4590,22 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2027-01-01T00:28:53Z",
+  "updated": "2027-01-01T00:51:06Z",
   "kind": "long",
-  "model": "gemini-3.6-flash",
-  "vmodel": "glm-4.7-flash",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 3,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 2
   },
-  "tries": 1,
+  "tries": 2,
   "output": "00-hq/knowledge/B3-Q17.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- The draft contains zero of the 15 required SSC-GD Section 1 / Paper I questions; write the full question bank instead of asking for a file schema.\n- Every question needs one correct answer, an explanation citing the source, and each claim marked verified / wrong / unproven.\n- Key claims need three sources; the repo shows ssc.gov.in and the kit JSON only, so do not invent sources—mark gaps UNVERIFIED.\n- Do not request or quote `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json`; it is not in the provided repo files.\n- Keep questions to Part-A topics from `ssc-gd.json` (analogies, similarities/differences, spatial visualization, etc.) in plain English.",
+  "draft_prev": "I need the exact JSON schema that the mock file **`03‑kits/exam‑kits/mocks/tgpsc‑group‑4‑paper2‑1.json`** follows.  \nCould you please provide the full contents of that file (or at least its structure)? Once I have the schema I can format the 15 original SSC‑GD Section 1 questions exactly as required.",
+  "best_rank": 7
  },
  {
   "id": "B3-Q18",
@@ -4785,18 +4788,22 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2027-01-01T00:28:53Z",
+  "updated": "2027-01-01T00:53:28Z",
   "kind": "long",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "glm-4.7-flash",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 2
   },
   "output": "00-hq/knowledge/B3-Q23.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark every fact not in the repo files as UNVERIFIED (e.g., G20 2023, UAE CEPA 2022, Godavari/Kaleshwaram, Article 14, Quit India 1942, Telangana Praja Samithi 1969, Perini Shivatandavam, Mission Kakatiya).\n- Complete all 15 questions; the draft stops mid-sentence at Q11 and is unfinished.\n- Remove meta notes about opening files/cannot browse; output only the question bank.\n- Add source citations and mark each claim verified/wrong/unproven; include three sources for key claims.\n- Ensure valid JSON with exactly one correct answer per question.",
+  "draft_prev": "We need to open 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json.\nWe cannot browse. But we can infer typical schema: maybe like:\n\n{\n \"exam\": \"tgpsc-group-4\",\n \"paper\": \"Paper I: General Studies\",\n \"section\": \"Paper-I: General Studies\",\n \"questions\": [\n   {\n     \"qno\": 1,\n     \"question\": \"....\",\n     \"options\": {\"A\":\"...\", \"B\":\"...\", \"C\":\"...\", \"D\":\"...\"},\n     \"answer\": \"B\",\n     \"explanation\": \"Step1... Step2... (source: ... )\",\n     \"syllabus\": \"6. Indian Constitution: Salient Features.\"\n   },\n   ...\n ]\n}\n\nWe need 15 questions.\n\nWe must cite exact syllabus line each tests, from topics list. Use lines from tgpsc-group-4.json topics list. Provide exact string like \"6. Indian Constitution: Salient Features.\"\n\nWe need step-by-step explanation.\n\nWe must ensure JSON is valid.\n\nWe must not include any sale info.\n\nWe must not claim anything not in repo.\n\nWe need to ensure each question is original, not copied.\n\nWe need to reference sources for explanation: we can cite the syllabus line as source, but also need factual content. We can use general knowledge (common knowledge) which is okay.\n\nWe need to ensure each answer is correct.\n\nLet's craft 15 questions across topics.\n\nWe'll include topics: Current affairs, International Relations, General Science, Environmental Issues, Geography/Economy, Indian Constitution, Indian Political System, Modern Indian History, History of Telangana, Society/Culture of Telangana, Policies of Telangana.\n\nWe'll produce 15.\n\nNow JSON schema: we need to match mocks file. Let's assume fields: \"name\", \"paper\", \"section\", \"questions\". Could also have \"exam_id\". But we can approximate.\n\nBetter to open a similar mock file for other exam.\n```json\n{\n  \"exam\": \"tgpsc-group-4\",\n  \"paper\": \"Paper I: General Studies\",\n  \"section\": \"Paper-I: General Studies\",\n  \"questions\": [\n    {\n      \"qno\": 1,\n      \"question\": \"Which of the following events took place in India in 2023?\",\n      \"options\": {\n        \"A\": \"India hosted the G20 summit\",\n        \"B\": \"India launched its first man‑made island in the Bay of Bengal\",\n        \"C\": \"India signed the Paris Climate Agreement\",\n        \"D\": \"India introduced the Goods and Services Tax (GST)\"\n      },\n      \"answer\": \"A\",\n      \"explanation\": \"Step 1 – Identify the year 2023. Step 2 – The only event among the options that actually occurred in 2023 is that India hosted the G20 summit in New Delhi (source: current‑affairs news reports). Step 3 – All other options refer to events in different years (e.g., GST in 2017). Therefore the correct answer is A.\",\n      \"syllabus\": \"1. Current affairs.\"\n    },\n    {\n      \"qno\": 2,\n      \"question\": \"In 2022, India signed a Comprehensive Economic Partnership Agreement (CEPA) with which country?\",\n      \"options\": {\n        \"A\": \"United Arab Emirates\",\n        \"B\": \"Australia\",\n        \"C\": \"South Korea\",\n        \"D\": \"Brazil\"\n      },\n      \"answer\": \"A\",\n      \"explanation\": \"Step 1 – Recall CEPA signings in 2022. Step 2 – The United Arab Emirates (UAE) concluded a CEPA with India in 2022 (government press release). Step 3 – No CEPA was signed with the other listed countries that year. Hence the answer is A.\",\n      \"syllabus\": \"2. International Relations and Events.\"\n    },\n    {\n      \"qno\": 3,\n      \"question\": \"The operation of a solar photovoltaic (PV) cell is based on which physical principle?\",\n      \"options\": {\n        \"A\": \"Thermoelectric effect\",\n        \"B\": \"Photoelectric effect\",\n        \"C\": \"Piezoelectric effect\",\n        \"D\": \"Hall effect\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1 – Identify the phenomenon that converts light into electricity. Step 2 – The photoelectric effect describes emission of electrons when photons strike a material, which is the basis of PV cells. Step 3 – The other effects relate to heat, mechanical stress, or magnetic fields, not light‑to‑electric conversion. Thus the correct answer is B.\",\n      \"syllabus\": \"3. General Science in everyday life.\"\n    },\n    {\n      \"qno\": 4,\n      \"question\": \"Which factor is a major cause of urban flooding in many Indian cities?\",\n      \"options\": {\n        \"A\": \"Excessive rainfall only\",\n        \"B\": \"Inadequate drainage and encroachment of water bodies\",\n        \"C\": \"High groundwater levels\",\n        \"D\": \"Use of concrete in construction\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1 – Urban flooding arises when water cannot flow away. Step 2 – Studies by the Ministry of Urban Development point to blocked or insufficient drainage and illegal encroachment of lakes and canals as primary reasons. Step 3 – While heavy rain is a trigger, without proper drainage the water accumulates, making B the most direct cause. Hence answer B.\",\n      \"syllabus\": \"4. Environmental Issues and Disaster Management.\"\n    },\n    {\n      \"qno\": 5,\n      \"question\": \"Which river basin provides the largest share of irrigation water for Telangana?\",\n      \"options\": {\n        \"A\": \"Krishna\",\n        \"B\": \"Godavari\",\n        \"C\": \"Kaveri\",\n        \"D\": \"Mahanadi\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1 – Review Telangana’s major irrigation projects. Step 2 – The Godavari basin, through projects like the Kaleshwaram Lift Irrigation Scheme, supplies the majority of the state’s irrigation water. Step 3 – The Krishna basin contributes less, while Kaveri and Mahanadi are outside the state. Thus the correct answer is B.\",\n      \"syllabus\": \"5. Geography and Economy of India and Telangana.\"\n    },\n    {\n      \"qno\": 6,\n      \"question\": \"Article ___ of the Indian Constitution guarantees the right to equality before law.\",\n      \"options\": {\n        \"A\": \"12\",\n        \"B\": \"14\",\n        \"C\": \"19\",\n        \"D\": \"21\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1 – Locate the article dealing with equality. Step 2 – Article 14 explicitly states that the State shall not deny any person equality before the law or equal protection of the laws. Step 3 – The other articles address different rights (e.g., Article 19 – protection of certain rights). Therefore the answer is B.\",\n      \"syllabus\": \"6. Indian Constitution: Salient Features.\"\n    },\n    {\n      \"qno\": 7,\n      \"question\": \"The principle of ‘collective responsibility’ is attached to which organ of the Indian government?\",\n      \"options\": {\n        \"A\": \"Parliament\",\n        \"B\": \"Supreme Court\",\n        \"C\": \"Council of Ministers\",\n        \"D\": \"President\"\n      },\n      \"answer\": \"C\",\n      \"explanation\": \"Step 1 – Understand the term ‘collective responsibility’. Step 2 – In the parliamentary system, the Council of Ministers is collectively responsible to the Lok Sabha for its policies and actions. Step 3 – No such collective responsibility is prescribed for the other bodies. Hence the answer is C.\",\n      \"syllabus\": \"7. Indian Political System and Government.\"\n    },\n    {\n      \"qno\": 8,\n      \"question\": \"The Quit India Movement was launched in which year?\",\n      \"options\": {\n        \"A\": \"1930\",\n        \"B\": \"1942\",\n        \"C\": \"1947\",\n        \"D\": \"1950\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1 – Recall major phases of the Indian freedom struggle. Step 2 – The Quit India Movement, also called the ‘August Movement’, was initiated by Mahatma Gandhi on 8 August 1942. Step 3 – The other years correspond to different events (e.g., Civil Disobedience 1930, Independence 1947). Thus the correct answer is B.\",\n      \"syllabus\": \"8. Modern Indian History with a focus on Indian National Movement.\"\n    },\n    {\n      \"qno\": 9,\n      \"question\": \"The first major agitation for a separate Telangana state, leading to the formation of the Telangana Praja Samithi, occurred in which year?\",\n      \"options\": {\n        \"A\": \"1952\",\n        \"B\": \"1969\",\n        \"C\": \"1975\",\n        \"D\": \"1990\"\n      },\n      \"answer\": \"B\",\n      \"explanation\": \"Step 1 – Identify the earliest organized Telangana movement. Step 2 – In 1969, widespread student and farmer protests demanded a separate Telangana stat",
+  "best_rank": 7
  },
  {
   "id": "B3-Q24",

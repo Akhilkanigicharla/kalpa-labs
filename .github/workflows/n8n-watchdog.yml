@@ -1,4 +1,5 @@
 # A445: 24/7 watchdog for n8n on Oracle. Telegrams Akhil (chat 1905524851) every 30 min while n8n is down.
+# 1 Jan 2027: it asked the backup on Render, which Render pauses when the free month is used up. Now it asks the main one.
 name: n8n-watchdog
 on:
   schedule:
@@ -12,23 +13,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Health check, alert on failure
+      - uses: actions/checkout@v4
+      - run: python3 00-hq/n8n-oracle/test_watch.py
+      - name: Ask the main n8n on Oracle and the backup on Render, alert only when the main one is down
         env:
+          KEY: ${{ secrets.ORACLE_SSH_KEY }}
+          U: ${{ vars.ORACLE_USER || 'ubuntu' }}
+          HOST_VAR: ${{ vars.N8N_ORACLE_HOST }}
           URL: ${{ vars.N8N_SELF_URL }}
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
-          ok=0
+          # The server's address is written once, in worlds-health.yml (same read-only look as there, every hour).
+          host=${HOST_VAR:-$(grep -oE "N8N_ORACLE_HOST \|\| '[0-9.]+'" .github/workflows/worlds-health.yml | grep -oE '[0-9]+(\.[0-9]+){3}' | head -1)}
+          [ -n "$KEY" ] && [ -n "$host" ] || { echo "::error::no server key or address, so n8n was not checked"; exit 1; }
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          main=""
           for i in 1 2 3; do
-            c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${URL%/}/healthz" || true)
-            echo "try $i -> $c"; [ "$c" = "200" ] && { ok=1; break; }
-            # 429 = Render answered but is limiting requests (19 Dec 2026: two false "n8n is DOWN" alerts). It is up.
-            [ "$c" = "429" ] && { echo "n8n answered 429 (rate limited, not down)"; ok=1; break; }
-            sleep 20
+            ssh-keyscan -T 20 "$host" >> ~/.ssh/known_hosts 2>/dev/null || true
+            main=$(ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$host" \
+              "sudo -n docker inspect -f '{{.State.Health.Status}}' kalpa-n8n-n8n-1" 2>/dev/null || true)
+            echo "try $i: main n8n '${main:-no answer}'"; [ "$main" = "healthy" ] && break; sleep 20
           done
-          [ "$ok" = 1 ] && exit 0
-          if [ -n "$TOKEN" ]; then
+          rm -f ~/.ssh/k
+          backup=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${URL%/}/healthz" || true)
+          msg=$(python3 00-hq/n8n-oracle/watch.py "$main" "$backup") && { echo "$msg"; exit 0; }
+          echo "$msg"
+          if [ -n "$TOKEN" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then   # a test run on a branch never sends
             curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
-              --data-urlencode chat_id=1905524851 \
-              --data-urlencode "text=⚠️ Kalpa n8n is DOWN (${URL}, last HTTP ${c}). Fix: Actions → n8n-oracle-deploy → Run workflow."
+              --data-urlencode chat_id=1905524851 --data-urlencode "text=${msg}"
           fi
           exit 1

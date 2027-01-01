@@ -104,3 +104,18 @@ Orders / losers / dollars / worst drop.
 - **Weekly against never, 2018 to 2024: not shown either way.** In risks -3.7, above zero in 35.5% of the redrawn weeks. In dollars weekly has $278 more, which is inside chance.
 - 2025 to 2026, looked at once, decides nothing: weekly +12.5 risks more, above zero in 99.2%. One possible reason: gold traded far above every price the never-brain had seen.
 - The lot brain itself does something: even the one that never learns again made more than the same lot for every trade, +23.4 risks in 2018 to 2024, above zero in 98.2%.
+
+### Result, the half-hour brain (run 53174704212), simulated, $10,000, half hours alone, never resting
+Orders / losers / dollars / worst drop.
+
+| Learns | 2018 to 2024 | 2022 to 2024 | 2025 to 2026 |
+|---|---|---|---|
+| never | 10,769 / 3,580 / +$11,997 / $4,319 | 4,365 / 1,512 / -$1,728 / $4,319 | 3,037 / 928 / +$12,097 / $1,902 |
+| weekly | 10,118 / 3,535 / +$1,853 / $6,200 | 3,929 / 1,455 / -$4,981 / $6,200 | 4,326 / 1,413 / +$16,404 / $3,137 |
+| monthly | 10,075 / 3,531 / +$4,930 / $4,589 | 3,769 / 1,337 / -$1,335 / $4,589 | 4,396 / 1,418 / +$17,468 / $2,565 |
+| quarterly | 10,214 / 3,542 / +$2,126 / $6,138 | 3,892 / 1,408 / -$3,485 / $6,138 | 4,307 / 1,409 / +$12,870 / $1,813 |
+
+- **Weekly against never, 2018 to 2024: not shown either way, and it leans against relearning.** 702.6 risks less (half hours are counted here without the account's limits, so the sum is large), above zero in 9.9% of the redrawn weeks; 5% or less would have meant that it costs.
+- **2025 to 2026, looked at once, decides nothing:** the other way round, 690.1 risks more, above zero in 88.2%.
+- The two periods disagree, so neither "relearning helps" nor "relearning hurts" may be said. The never-brain may not be put on the demo because of this table: that would be picking after seeing the result, its worst drop of $4,319 is over the $2,000 mark, and it loses in 2022 to 2024 too.
+- **What may be said to Akhil:** the weekend relearn is on because he ordered it; in simulated tests from 2018 to 2024 it didn't earn more than a brain that never learns again, and in 2025 to 2026 it did. For both brains the difference from 2018 to 2024 is inside chance.

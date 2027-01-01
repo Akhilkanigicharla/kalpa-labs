@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-403 drafts wait for review: advisory 26, b1 11, b2 2, b3 2, b4 10, b5 2, b6 5, b8 9, hq 7, legal 29, marketing 300.
+234 drafts wait for review: advisory 26, b1 10, b2 2, b3 2, b4 10, b5 2, b6 5, b8 10, hq 8, legal 29, marketing 130.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -17,6 +17,6 @@
 | 10 | [R-b6-outreach-20261231](R-b6-outreach-20261231.md) Outreach drafts for AI FinOps + guardrails (first-10-customers plan) | b6 | Doot | 5/5/5/5 |  | 1 d |
 | 11 | [R-b6-seo-20261230](R-b6-seo-20261230.md) SEO page draft for AI FinOps + guardrails: next 'todo' row in the cont | b6 | Sutra | 5/5/5/5 |  | 2 d |
 | 12 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 24 d |
-| 13 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 26 d |
-| 14 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 26 d |
-| 15 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 26 d |
+| 13 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 26 d |
+| 14 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 26 d |
+| 15 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 27 d |

@@ -1,44 +1,44 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-01T10:23:19Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-01T10:54:56Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 27 (27) | keep |
-| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 27 (27) | keep |
-| 3 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 27 (27) | keep |
-| 4 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 26 (26) | keep |
-| 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 26 (26) | keep |
-| 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 27 (26) | keep |
-| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 32 (30) | keep |
-| 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★½ 4.5 | 35 (32) | keep |
-| 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
-| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 96 (76) | keep |
-| 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 62 (37) | keep |
+| 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 16 (16) | keep |
+| 2 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 35 (32) | keep |
+| 3 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
+| 4 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 97 (77) | keep |
+| 5 | Product and UI designer (`design-ui`) | Design | ★★★★ 4.0 provisional | 8 (8) | keep |
+| 6 | Brand designer (`design-brand`) | Design | ★★★★ 4.0 provisional | 8 (8) | keep |
+| 7 | Voice and narration (`content-voice`) | Content | ★★★★ 4.0 provisional | 8 (8) | keep |
+| 8 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
+| 9 | Video producer and editor (`content-video`) | Content | ★★★★ 4.0 provisional | 9 (8) | keep |
+| 10 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★ 4.0 | 12 (10) | keep |
+| 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 63 (38) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
 | 13 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
-| 14 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 39 (23) | keep |
-| 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 102 (48) | keep |
-| 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
-| 17 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 49 (23) | keep |
-| 18 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
-| 19 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 20 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
-| 21 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 13 (6) | keep |
-| 22 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 23 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 24 | Product manager, apps and micro-apps (`product-pm-apps`) | Product | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 25 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 26 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 27 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 28 | Illustrator (`design-illustrator`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 29 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 30 | Renewals manager (`sales-renewals`) | Sales | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 31 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 32 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 33 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
-| 34 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
-| 35 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 18 (6) | keep |
+| 14 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
+| 15 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
+| 16 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
+| 17 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
+| 18 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 84 (29) | keep |
+| 19 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 13 (6) | keep |
+| 20 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (2) | keep |
+| 21 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
+| 22 | Product manager, apps and micro-apps (`product-pm-apps`) | Product | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 23 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 24 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 25 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 26 | Illustrator (`design-illustrator`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 27 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 28 | Renewals manager (`sales-renewals`) | Sales | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 29 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 30 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 31 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 25 (9) | keep |
+| 32 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
+| 33 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
+| 34 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 18 (6) | keep |
+| 35 | SEO specialist (`mkt-seo`) | Marketing | ★★★ 3.0 | 36 (10) | keep |
 | 36 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 4 (2) | keep |
 | 37 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
 | 38 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
@@ -53,44 +53,44 @@ _Updated 2027-01-01T10:23:19Z. Stars from reviewer scores, real outcomes and Sir
 | 47 | Question bank author (`content-qbank`) | Content | ★★½ 2.5 | 28 (3) | keep |
 | 48 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 49 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 6 (1) | keep |
-| 50 | Owner registry keeper (`exec-dri-keeper`) | Executive and PMO | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 51 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 52 | Product manager, APIs (`product-pm-api`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 53 | Product analyst (`product-analyst`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 54 | Product reviewer (`product-gate`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 55 | Idea generator (`rnd-idea-generator`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 56 | Market validation analyst (`rnd-market-validator`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 57 | Revenue modeller (`rnd-revenue-modeller`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 58 | Statistician (`rnd-statistician`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 59 | Backend engineer (`eng-backend`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 60 | Database engineer (`eng-database`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 61 | SRE and DevOps (`eng-sre`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 62 | Performance engineer (`eng-performance`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 63 | Accessibility engineer (`eng-accessibility`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 64 | Integration engineer (`eng-integration`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 65 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 66 | End-to-end test engineer (`qa-e2e`) | Quality assurance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 67 | Usability tester (`qa-usability`) | Quality assurance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 68 | Chart specialist (`design-charts`) | Design | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 69 | Store listing specialist (`mkt-store-listing`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 70 | YouTube manager (`mkt-social-youtube`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 71 | Reddit manager (`mkt-social-reddit`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 72 | Paid ads manager (`mkt-ads`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 73 | Email and lifecycle marketer (`mkt-email`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 74 | Lead researcher (`sales-lead-research`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 75 | Account executive (`sales-closer`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 76 | Partnerships manager (`sales-partnerships`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 77 | Deal desk (`sales-deal-desk`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 78 | Voice of customer analyst (`cs-voc`) | Customer | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 79 | Customer reviewer (`cs-gate`) | Customer | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 80 | AI cost advisor (`fin-ai-cost`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 81 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 82 | Billing and refunds (`fin-billing`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 83 | Tax (GST and VAT) (`fin-tax`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 84 | Product, IP and licensing (`legal-ip`) | Legal and compliance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 85 | Compliance officer (`legal-compliance`) | Legal and compliance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 105 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 8 (0) | keep |
-| 106 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 2 (0) | keep |
-| 107 | Solutions architect (`sales-solutions`) | Sales | ★★★ 3.0 provisional | 2 (0) | keep |
+| 50 | Product analyst (`product-analyst`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 51 | Product reviewer (`product-gate`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 52 | Market validation analyst (`rnd-market-validator`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 53 | Statistician (`rnd-statistician`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 54 | Accessibility engineer (`eng-accessibility`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 55 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 56 | End-to-end test engineer (`qa-e2e`) | Quality assurance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 57 | Chart specialist (`design-charts`) | Design | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 58 | Store listing specialist (`mkt-store-listing`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 59 | YouTube manager (`mkt-social-youtube`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 60 | Email and lifecycle marketer (`mkt-email`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 61 | Lead researcher (`sales-lead-research`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 62 | Partnerships manager (`sales-partnerships`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 63 | Deal desk (`sales-deal-desk`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 64 | Voice of customer analyst (`cs-voc`) | Customer | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 65 | Customer reviewer (`cs-gate`) | Customer | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 66 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 67 | Billing and refunds (`fin-billing`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 87 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 8 (0) | keep |
+| 88 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 2 (0) | keep |
+| 89 | Solutions architect (`sales-solutions`) | Sales | ★★★ 3.0 provisional | 2 (0) | keep |
+| 90 | Owner registry keeper (`exec-dri-keeper`) | Executive and PMO | ★★★ 3.0 provisional | 1 (0) | keep |
+| 91 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |
+| 92 | Product manager, APIs (`product-pm-api`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |
+| 93 | Idea generator (`rnd-idea-generator`) | R&D (money research) | ★★★ 3.0 provisional | 1 (0) | keep |
+| 94 | Revenue modeller (`rnd-revenue-modeller`) | R&D (money research) | ★★★ 3.0 provisional | 1 (0) | keep |
+| 95 | Backend engineer (`eng-backend`) | Engineering | ★★★ 3.0 provisional | 1 (0) | keep |
+| 96 | Database engineer (`eng-database`) | Engineering | ★★★ 3.0 provisional | 1 (0) | keep |
+| 97 | SRE and DevOps (`eng-sre`) | Engineering | ★★★ 3.0 provisional | 1 (0) | keep |
+| 98 | Performance engineer (`eng-performance`) | Engineering | ★★★ 3.0 provisional | 1 (0) | keep |
+| 99 | Integration engineer (`eng-integration`) | Engineering | ★★★ 3.0 provisional | 1 (0) | keep |
+| 100 | Usability tester (`qa-usability`) | Quality assurance | ★★★ 3.0 provisional | 1 (0) | keep |
+| 101 | Reddit manager (`mkt-social-reddit`) | Marketing | ★★★ 3.0 provisional | 1 (0) | keep |
+| 102 | Paid ads manager (`mkt-ads`) | Marketing | ★★★ 3.0 provisional | 1 (0) | keep |
+| 103 | Account executive (`sales-closer`) | Sales | ★★★ 3.0 provisional | 1 (0) | keep |
+| 104 | AI cost advisor (`fin-ai-cost`) | Finance | ★★★ 3.0 provisional | 1 (0) | keep |
+| 105 | Tax (GST and VAT) (`fin-tax`) | Finance | ★★★ 3.0 provisional | 1 (0) | keep |
+| 106 | Product, IP and licensing (`legal-ip`) | Legal and compliance | ★★★ 3.0 provisional | 1 (0) | keep |
+| 107 | Compliance officer (`legal-compliance`) | Legal and compliance | ★★★ 3.0 provisional | 1 (0) | keep |
 
 19 roles have no finished tasks yet (they start at the company average).

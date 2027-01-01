@@ -26,6 +26,9 @@ With both put right, same costs: the formula 2018 to 2024 +$2,754 in Python and 
 | The 67% version, 2022 to 2024 | -$2,479, 1,474 losers | -$2,377, 1,475 losers |
 | The same, resting by the rule | +$1,035, 656 losers | +$1,587, 700 losers |
 | The old grid beside the formula | +$1,515, 1,318 losers | +$2,025, 1,433 losers |
+| About 10 trades a day, the chosen version (8.6 a day) | -$7,794, 5,678 losers, $14,138 | -$7,167, 5,891 losers, $13,276 |
+| The same, 2022 to 2024 | -$7,955, 2,448 losers | -$6,976, 2,523 losers |
+| The same, 2025 to 2026 | +$19,655, 1,347 losers | +$19,295, 1,449 losers |
 | The real grid by itself, Python, 5 orders, 1% | +$7,446, 1,226 losers, $1,951 (taken back) | +$7,128, 1,359 losers, $2,066; the bot's own code decides, next table |
 | The same, 2025 to 2026 | +$6,986, 214 losers (taken back) | +$7,881, 240 losers |
 | Formula alone in the bot's own code, account growing since 2009, normal costs | +$4,476, 592 losers, $1,247 | stands; not comparable with +$2,033, where the account does not grow and costs are doubled |
@@ -50,6 +53,6 @@ No verdict changes: nothing passes the marks for real money, and relearning agai
 
 **Not touched:** the 99% and 98% matches (the same bot code on both sides), MetaTrader's run of the formula, the real demo record, banking, the damage test. The 98% of the old grid proved only that both bots had the same fault (A669).
 
-**Still with the old step, not run again yet:** the 14 rows, about 10 trades a day, the older rounds of the 67% version and self-updating. On half-hour trades the step changes about $100 in $2,500; on the formula's wide stops it matters more, so the E8 table was run again first (run 53211841277).
+**Run again with the same verdict (run 53216926335):** the ten self-updating lines (2022 to 2024: as it is -$2,479 becomes -$2,377; every month +$288 becomes +$257; resting while the alarm is on +$1,035 becomes +$1,587; the others move by less than $220) and about 10 trades a day, in the table. The 14 rows are still running in that run (job fourteen).
 
 The weekend relearn of Saturday 7:10 AM still learns with the old step. It is changed after that run, so that nothing moves in the middle of it.

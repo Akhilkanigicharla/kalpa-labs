@@ -25,19 +25,42 @@ TEAM_CAP_MODEL = {"gemini-3.5-flash-lite": 12, "gemini-3.6-flash": 12}
 DAILY_RX = re.compile(r"per[- ]?day|daily", re.I)
 # Customer orders first (2 Jan 2027). A paid Map Story video (08-microapps/map-story/service/worker.py: writer Groq gpt-oss-120b,
 # fact check Groq qwen3.8-27b, Cloudflare as backup) waited on 1 Jan night because the agents had spent every free model's day.
-# This part of each day is kept for paid orders, then samples: every agent, the builder, the CEO job and the brain stop short of
-# it (00-hq/brain/shared_quota.py keeps the same numbers; test_quota_share checks they match). Sized for ORDERS full videos a day,
-# each with one retry, plus SAMPLES 10-second samples, from PER_ORDER and PER_SAMPLE: what one measured on a GitHub runner.
-ORDERS, SAMPLES = 3, 2
+# A moving part of each day is kept for it, and no agent, builder, CEO job or brain job may use it (Akhil's own questions to the
+# brain always get through; 00-hq/brain/shared_quota.py keeps the same numbers):
+#   * always room for SPARE full videos, each with one retry, so a new order starts at once;
+#   * while paid orders are open (the site's count, LOAD_URL), room for every open order plus SPARE;
+#   * in the last RELEASE_HOURS before 00:00 UTC, when the day resets, only what open orders still need.
+# PER_ORDER = what one full video (writer, code checks, fact check) used on a GitHub runner: (calls, tokens) per key or model.
 PER_ORDER = {"GROQ_API_KEY|openai/gpt-oss-120b": (4, 24_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (2, 6_000), "CLOUDFLARE_API_TOKEN": (1, 0)}
-PER_SAMPLE = {"GROQ_API_KEY|openai/gpt-oss-120b": (1, 5_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (1, 2_000), "CLOUDFLARE_API_TOKEN": (0, 0)}
-RESERVE = {k: tuple(ORDERS * 2 * PER_ORDER[k][i] + SAMPLES * PER_SAMPLE[k][i] for i in (0, 1)) for k in PER_ORDER}
+SPARE, RELEASE_HOURS = 1, 3
+LOAD_URL = "https://kalpalabs.dpdns.org/map-story/api/load"
+KEPT = SPARE   # full videos (each with one retry) kept right now; refresh() sets it once per run
+
+
+def orders_kept(open_orders, hour_utc):
+    """Full videos to keep room for: open orders plus SPARE, or only the open ones close to the reset."""
+    return max(0, open_orders) + (0 if hour_utc >= 24 - RELEASE_HOURS else SPARE)
+
+
+def refresh(fetch=None, now=None):
+    """Read how many paid orders are open and set KEPT. If the count can't be read (the site is down, or not updated yet),
+    no open order is assumed, so SPARE still keeps room for one."""
+    global KEPT
+    import datetime, json as _json, urllib.request
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        body = fetch(LOAD_URL) if fetch else urllib.request.urlopen(urllib.request.Request(LOAD_URL, headers={"User-Agent": "kalpa-agents"}), timeout=5).read()
+        n = int(_json.loads(body)["open"])
+    except Exception:  # noqa: BLE001
+        n = 0
+    KEPT = orders_kept(n, now.hour)
+    return KEPT
 
 
 def reserved(key, model, kind="calls"):
-    """Calls (kind "calls") or tokens (kind "tokens") of this key and model's day kept for customer orders."""
-    r = RESERVE.get(f"{key}|{model}") or RESERVE.get(key) or (0, 0)
-    return r[0 if kind == "calls" else 1]
+    """Calls (kind "calls") or tokens (kind "tokens") of this key and model's day kept for customer orders right now."""
+    r = PER_ORDER.get(f"{key}|{model}") or PER_ORDER.get(key) or (0, 0)
+    return KEPT * 2 * r[0 if kind == "calls" else 1]
 
 
 def allowed(cap, world, key=None, model=None, kind="calls"):

@@ -76,5 +76,37 @@ class Share(unittest.TestCase):
         self.assertFalse(Q.gone_today(429, "per minute") or Q.gone_today(503, "daily"))
 
 
+class CustomerOrdersFirst(unittest.TestCase):
+    """2 Jan 2027: a moving part of each free day is kept for paid Map Story videos (quota_share.PER_ORDER)."""
+    def tearDown(self):
+        Q.KEPT = Q.SPARE
+
+    def test_room_for_one_video_at_all_times_and_every_open_order_plus_one(self):
+        self.assertEqual(Q.orders_kept(0, 10), 1)
+        self.assertEqual(Q.orders_kept(3, 10), 4)
+
+    def test_released_in_the_last_hours_before_the_reset(self):
+        self.assertEqual(Q.orders_kept(0, 21), 0)
+        self.assertEqual(Q.orders_kept(2, 23), 2)   # open orders keep their room to the end of the day
+
+    def test_count_from_the_site_and_no_false_alarm_when_it_cannot_be_read(self):
+        import datetime
+        ten = datetime.datetime(2027, 1, 2, 10, tzinfo=datetime.timezone.utc)
+        self.assertEqual(Q.refresh(fetch=lambda u: b'{"open": 2}', now=ten), 3)
+        def down(u):
+            raise OSError("down")
+        self.assertEqual(Q.refresh(fetch=down, now=ten), 1)
+
+    def test_every_user_stops_short_of_it(self):
+        Q.KEPT = 1
+        groq, day = "GROQ_API_KEY", 200_000
+        keep = 2 * Q.PER_ORDER[f"{groq}|openai/gpt-oss-120b"][1]
+        for world in ("b1", "marketing", "autoship", "brain", None):
+            self.assertLessEqual(Q.allowed(day, world, groq, "openai/gpt-oss-120b", "tokens"), day - keep, world)
+        self.assertEqual(Q.allowed(day, None, groq, "openai/gpt-oss-20b", "tokens"), day)   # a model the videos don't use
+        Q.KEPT = 0
+        self.assertEqual(Q.allowed(day, None, groq, "openai/gpt-oss-120b", "tokens"), day)
+
+
 if __name__ == "__main__":
     unittest.main()

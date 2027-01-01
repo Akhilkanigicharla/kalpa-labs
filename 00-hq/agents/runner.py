@@ -305,7 +305,7 @@ def day_totals(folder=USAGE_DIR, skip=None):
 
 
 def load_usage(world, folder=USAGE_DIR):
-    RUN_SKIP.clear()
+    RUN_SKIP.clear(); quota_share.refresh() if folder == USAGE_DIR else None  # customer orders first: how many are open
     own = {}
     try:
         own = json.load(open(os.path.join(folder, world + ".json"), encoding="utf-8"))

@@ -269,3 +269,21 @@ export async function skillFile(req, { env = process.env, store, ip, fetchImpl =
   return new Response(zip, { status: 200, headers: { "content-type": "application/zip", "cache-control": "private, no-store",
     "content-disposition": `attachment; filename="${name}"`, "x-content-type-options": "nosniff" } });
 }
+
+// GET /map-story/api/load -> {open, at}: how many paid video orders are waiting or being made (2 Jan 2027). The company's
+// agents and the brain read it to size the free model allowance they keep back for customer orders (00-hq/agents/quota_share.py).
+// Only a count: no order, brief or payment ID. One read of the order book a minute at most (cached), 30 asks a minute per visitor.
+const OPEN = new Set(["queued", "drafting", "rendering", "revise"]);
+let loadCache = null;
+export async function openLoad(req, { store, ip, now = Date.now() } = {}) {
+  if (limited(ip, now, "ms-load", 30)) return json(429, { error: "Too many checks. Please wait a minute." });
+  if (loadCache && now - loadCache.at < 60_000) return json(200, loadCache, { "cache-control": "public, max-age=60" });
+  let open = 0;
+  try {
+    const { blobs } = await store.list({ prefix: "order:" });
+    for (const b of (blobs || []).slice(0, 500)) { const o = (await getJson(store, b.key)).v; if (o && OPEN.has(o.state)) open += 1; }
+  } catch { return json(503, { error: "The order book can't be read just now." }); }
+  loadCache = { open, at: now };
+  return json(200, loadCache, { "cache-control": "public, max-age=60" });
+}
+export const _resetLoad = () => { loadCache = null; };

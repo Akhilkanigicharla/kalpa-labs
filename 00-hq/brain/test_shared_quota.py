@@ -23,7 +23,7 @@ def team(calls, tokens=None, date="2026-12-25", google="2026-12-24", closed=None
 def shared(files):
     s = S.Shared({}, call=Fake(), clock=lambda: NOW)
     s.read_at, s.files = NOW, files
-    s.day = S.team_day(files, NOW)
+    s.day, s.kept = S.team_day(files, NOW), 0   # no room kept for customer orders here: those cases are in CustomerOrders
     return s
 
 
@@ -95,7 +95,7 @@ class Refresh(unittest.TestCase):
         self.assertEqual(len(fake.calls), n)  # within 10 minutes: no new read
         t[0] = NOW + timedelta(minutes=11)
         s.refresh()
-        self.assertEqual(len(fake.calls), n + 1)  # listing only: b1.json's sha did not change
+        self.assertEqual(len(fake.calls), n + 2)  # the open-orders count and the listing: b1.json's sha did not change
         fake.table[0] = ("GET", r"contents/00-hq/agents/usage", (502, {}))
         t[0] = NOW + timedelta(minutes=22)
         self.assertEqual(s.refresh()["calls"]["GROQ_API_KEY|openai/gpt-oss-120b"], 7)
@@ -135,6 +135,38 @@ class InTheBrain(unittest.TestCase):
     def test_next_reset_on_each_clock(self):
         self.assertEqual(models.next_reset({}, NOW), 19 * 60 + 1)                      # 00:00 UTC
         self.assertEqual(models.next_reset({"resets": "pacific"}, NOW), 3 * 60 + 1)     # 08:00 UTC = midnight Pacific
+
+
+class CustomerOrders(unittest.TestCase):
+    """2 Jan 2027: room kept for paid Map Story videos; Akhil's questions always get through."""
+    def test_same_numbers_as_the_agents(self):
+        import importlib.util, os
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agents", "quota_share.py")
+        spec = importlib.util.spec_from_file_location("agents_quota_share", path)
+        q = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(q)
+        self.assertEqual((S.PER_ORDER, S.SPARE, S.RELEASE_HOURS, S.LOAD_URL), (q.PER_ORDER, q.SPARE, q.RELEASE_HOURS, q.LOAD_URL))
+
+    def test_background_jobs_leave_room_for_open_orders_plus_one_and_akhil_always_gets_through(self):
+        s = shared({"t.json": team({"GROQ_API_KEY|openai/gpt-oss-120b": 1}, {"GROQ_API_KEY|openai/gpt-oss-120b": [100_000, 0, 0]})})
+        keep = 2 * S.PER_ORDER["GROQ_API_KEY|openai/gpt-oss-120b"][1]
+        s.kept = 1
+        self.assertEqual(s.room(GQ, own(), quick=False), 100_000 < (200_000 - keep) * 0.85)
+        s.kept = 3   # two open orders plus one
+        self.assertEqual(s.room(GQ, own(), quick=False), 100_000 < (200_000 - 3 * keep) * 0.85)
+        self.assertTrue(s.room(GQ, own(), quick=True))
+
+    def test_open_count_from_the_site_and_released_before_the_reset(self):
+        fake = Fake([("GET", r"map-story/api/load", (200, {"open": 2})), ("GET", r"contents/00-hq/agents/usage", (200, []))])
+        s = S.Shared({}, call=fake, clock=lambda: NOW)
+        s.refresh()
+        self.assertEqual(s.kept, 3)
+        late = S.Shared({}, call=fake, clock=lambda: NOW.replace(hour=22))
+        late.refresh()
+        self.assertEqual(late.kept, 2)
+        down = S.Shared({}, call=Fake([("GET", r"contents/00-hq/agents/usage", (200, []))]), clock=lambda: NOW)
+        down.refresh()
+        self.assertEqual(down.kept, S.SPARE)
 
 
 if __name__ == "__main__":

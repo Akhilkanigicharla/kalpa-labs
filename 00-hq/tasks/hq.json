@@ -3808,7 +3808,7 @@
   "owner": "Kavi",
   "title": "Site /call/ and /map-story/route/: slopcheck + engineering red on main",
   "details": "On main since 28 Dec. slopcheck (6 hits): /call/ border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font; /map-story/route/ nested-cards, overused-font. engineering launch20 (5 fails): /call/ needs terms link, contact link and '© 2026 Kalpa Labs' line; /map-story/route/ needs refunds link and contact link (both: add skip link too). Modify only, keep approved content, no street address or repo link. Re-run Kalpa quality.\nEDITOR FIX (redo once): claim problems: number \"₹299,\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-  "status": "review",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-31T09:28:24+00:00",
   "updated": "2027-01-01T13:28:49Z",
@@ -3822,7 +3822,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-SITE-SLOP-CALL-MAPROUTE.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T13:34:12Z",
+  "review_note": "claim problems: number \"₹999\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-FLAW-RND-TESTS",

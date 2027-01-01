@@ -8,6 +8,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
@@ -30,6 +31,17 @@ def play(name, src, args, out, money, start="0"):
 def same(a, b, cols):
     """How many trades are the same in every one of these columns, and how many each side has alone."""
     k = [tuple(x) for x in a[cols].round(2).itertuples(index=False)]; q = [tuple(x) for x in b[cols].round(2).itertuples(index=False)]; x = pd.Series(k).value_counts(); y = pd.Series(q).value_counts(); both = int(pd.concat([x, y], axis=1).fillna(0).min(axis=1).sum()); return dict(one_bot=len(k), separate=len(q), same=both, share=round(both / max(len(k), len(q), 1), 4))
+
+
+def apart(a, b):
+    """A668: what the trades are that are not the same to the cent: the same order at a slightly other price or minute, or one that only one side has."""
+    key = ["part", "t_in", "side", "entry", "stop"]; f = lambda d: d.assign(n=d[key].round(2).groupby(key).cumcount(), **d[["entry", "stop"]].round(2))  # noqa: E731
+    x, y = f(a), f(b); m = x[[*key, "n"]].merge(y[[*key, "n"]], how="outer", indicator=True); A, B = (d.merge(m[m._merge == s][[*key, "n"]]) for d, s in ((x, "left_only"), (y, "right_only"))); free = B.sort_values("t_in").to_dict("records"); z = dict(same_minute_price_differs=0, within_an_hour=0, only_in_the_one_bot=0); gap = []
+    for r in A.sort_values("t_in").to_dict("records"):
+        c = [q for q in free if q["part"] == r["part"] and q["side"] == r["side"] and abs(q["t_in"] - r["t_in"]) <= 3600]
+        if not c: z["only_in_the_one_bot"] += 1; continue
+        q = min(c, key=lambda q: abs(q["t_in"] - r["t_in"])); free.remove(q); z["same_minute_price_differs" if q["t_in"] == r["t_in"] else "within_an_hour"] += 1; gap.append(abs(q["entry"] - r["entry"]))
+    return z | dict(only_in_the_separate_bot=len(free), middle_price_gap=round(float(np.median(gap)), 3) if gap else 0)
 
 
 def table(t, years=((2013, 2017), (2018, 2024), (2025, 2026), (2013, 2021), (2022, 2024))):
@@ -57,7 +69,7 @@ def main(work, start="0", *files):
         rd = lambda p: pd.read_csv(p, parse_dates=["date"]).set_index("date").sort_index(); m = K.B.prices(files[0]); tp = K.A.Test(m, rd(files[1]), rd(files[2]).ry); K.inputs(m, tp.sp, files[2], files[3], out)  # noqa: E731
     only = os.environ.get("ONLY", "")                # one part, or "full": the free machines do them side by side
     for name, res in ThreadPoolExecutor(3).map(pair, [(k, v, out, start) for k, v in PAIRS.items() if only in ("", k)]):
-        for tag, (x, y, bad, a, b) in res.items(): say(f"EQUAL | {name} | {tag} | entries; entries, exits and lots; losers the one bot closed itself", [x, y, bad]); say(f"TABLE | {name} | {tag} | one bot; separate", [table(a), table(b)])
+        for tag, (x, y, bad, a, b) in res.items(): say(f"EQUAL | {name} | {tag} | entries; entries, exits and lots; losers the one bot closed itself", [x, y, bad]); say(f"TABLE | {name} | {tag} | one bot; separate", [table(a), table(b)]); say(f"APART | {name} | {tag}", apart(a, b))
     if only not in ("", "full"): return
     sw = lambda *on: ["InpMode=ONE_SWITCHES", *[f"{x}=false" for x in OFF if x not in on]]  # noqa: E731
     say("FULL", "the one bot with these parts sharing one account of $9,777 and one 2% limit. Half hours are left out: the file's brain learned from these same years. Setups can't run here: MetaTrader's tester does them")

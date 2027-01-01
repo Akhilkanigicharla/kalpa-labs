@@ -3553,7 +3553,7 @@
   "owner": "Reel",
   "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
   "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/marketing/gtm/README.md"
@@ -3573,7 +3573,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-hq-youtube-20261231.md"
+  "output": "00-hq/knowledge/R-hq-youtube-20261231.md",
+  "reviewed": "2027-01-01T17:33:57Z",
+  "review_note": "claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-security-20261231",
@@ -3867,11 +3870,11 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "R&D: four tests from the company flaw list, each with one number",
-  "details": "Experiment designer and statistician (R&D): write a one-page test plan for each, with sample size, the number to watch, the stop rule and who reads the result. 1) Jobs sent with their files against jobs without: rejected share, 59 percent today, target under 30 on 50 jobs. 2) A checker that must quote the line it judged: share of later-rejected jobs it gave full marks, 49 percent today, target under 10. 3) An email box on the closed pay page: emails per 100 visits. 4) Drafts read within 24 hours: used share of marketing drafts, 5 percent today. Checked by rnd-gate; no idea without a test plan enters the pipeline.",
-  "status": "review",
+  "details": "Experiment designer and statistician (R&D): write a one-page test plan for each, with sample size, the number to watch, the stop rule and who reads the result. 1) Jobs sent with their files against jobs without: rejected share, 59 percent today, target under 30 on 50 jobs. 2) A checker that must quote the line it judged: share of later-rejected jobs it gave full marks, 49 percent today, target under 10. 3) An email box on the closed pay page: emails per 100 visits. 4) Drafts read within 24 hours: used share of marketing drafts, 5 percent today. Checked by rnd-gate; no idea without a test plan enters the pipeline.\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
+  "status": "todo",
   "read": [],
   "created": "2026-12-31T14:11:20+00:00",
-  "updated": "2027-01-01T13:51:01Z",
+  "updated": "2027-01-01T17:33:57Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -3881,7 +3884,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-FLAW-RND-TESTS.md"
+  "output": "00-hq/knowledge/W-FLAW-RND-TESTS.md",
+  "editor_fix": 1
  },
  {
   "id": "R-hq-goldfish-20270101",

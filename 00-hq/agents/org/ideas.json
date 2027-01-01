@@ -9425,6 +9425,22 @@
    "rice": 0.0,
    "id": "IDEA0588",
    "at": "2027-01-01T16:56:30Z"
+  },
+  {
+   "title": "Renewals Management Activation",
+   "kind": "process",
+   "why": "The Renewals manager has 0 tasks, indicating a complete lack of activity in customer retention, which is a critical missed opportunity for recurring revenue.",
+   "by": "sales-deal-desk",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 1.0,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0589",
+   "at": "2027-01-01T17:37:09Z"
   }
  ]
 }

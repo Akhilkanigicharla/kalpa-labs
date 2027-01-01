@@ -33,7 +33,7 @@ bool Gate()
 
 bool FormulaEnd(const int part, const int side, const datetime opened)
   {
-   if(part == 0 || part == 2) return TimeCurrent() >= opened - opened % 86400 + 22 * 3600; if(part != 1) return false;
+   if(part == 0 || part == 2) return TimeCurrent() >= opened - opened % 86400 + 22 * 3600 - KSkew(opened); if(part != 1) return false;
    for(int i = 1; i < 400; i++)                                                                                        // any H4 close since the entry beyond its last 10 bars
      {
       if(iTime(_Symbol, PERIOD_H4, i) + 4 * 3600 <= opened) break; double c = iClose(_Symbol, PERIOD_H4, i); if(side > 0 && c < iLow(_Symbol, PERIOD_H4, iLowest(_Symbol, PERIOD_H4, MODE_LOW, 10, i + 1))) return true; if(side < 0 && c > iHigh(_Symbol, PERIOD_H4, iHighest(_Symbol, PERIOD_H4, MODE_HIGH, 10, i + 1))) return true;
@@ -57,7 +57,7 @@ void FourHours()
 
 void MonthStart(const datetime d)
   {
-   if(msDay == d || TimeCurrent() < d + 8 * 3600) return; msDay = d; if(TimeCurrent() > d + 8 * 3600 + 900) return;      // started late: not today
+   datetime at = d + 8 * 3600 - KSkew(d); if(msDay == d || TimeCurrent() < at) return; msDay = d; if(TimeCurrent() > at + 900) return;      // started late: not today
    MqlDateTime x; TimeToStruct(d, x); int n = 1; for(int i = 1; i < 6; i++) { MqlDateTime y; TimeToStruct(iTime(_Symbol, PERIOD_D1, i), y); if(y.mon != x.mon) break; if(y.day_of_week > 0 && y.day_of_week < 6) n++; } if(n <= 2) Signal(2, 1, 0, iHigh(_Symbol, PERIOD_D1, 1) - iLow(_Symbol, PERIOD_D1, 1), 0);
   }
 

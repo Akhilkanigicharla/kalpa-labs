@@ -66,6 +66,6 @@ void OnTick()
    if(kAcct != 1) return;
    datetime d = iTime(_Symbol, PERIOD_D1, 0); if(d == 0) return; if(d != dayNow) { NewDay(d); PartsNews(); } if(setupsOn) SetupsTick(); if(Bars(_Symbol, PERIOD_D1) < 60 || Bars(_Symbol, PERIOD_H4) < 60) return;
    datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); if(OrdersTotal() > 0) CleanOrders(); if(InpHedge) Hedge();
-   MqlDateTime x; TimeToStruct(d, x); if(x.day_of_week == 0 || x.day_of_week == 6) return; if(InpFormula || InpGrid || InpMartingale || InpHedge) { FiveDays(d); dayStartedLate = false; if(n5) Asia(d); if(n4) FourHours(); MonthStart(d); } if(InpRules) RulesTick(d); if(InpHalf) HalfTick();
+   MqlDateTime x; TimeToStruct(d, x); if(x.day_of_week == 0 || x.day_of_week == 6) return; if(InpFormula || InpGrid || InpMartingale || InpHedge) { FiveDays(d); dayStartedLate = false; if(n5) Asia(d - KSkew(d)); if(n4) FourHours(); MonthStart(d); } if(InpRules) RulesTick(d); if(InpHalf) HalfTick();
   }
 //+------------------------------------------------------------------+

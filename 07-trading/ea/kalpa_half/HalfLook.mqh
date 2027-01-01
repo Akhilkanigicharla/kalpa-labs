@@ -25,7 +25,7 @@ double HourRange(const SFbBars &h)
 // the brain's two answers for one side: the chance to end above zero, and the expected result in risks
 bool Ask(const int side, const SFbBars &m1, const SFbBars &h1, const double &ctx[], CPapers &p, const double dist, const datetime t, double &chance, double &gain)
   {
-   CFbInputs q; if(!q.Build(m1, h1, ctx, side, dist, (long)t)) return false; double x[]; ArrayResize(x, HF_NIN); int j = 0;
+   CFbInputs q; if(!q.Build(m1, h1, ctx, side, dist, (long)t + KSkew(t))) return false; double x[]; ArrayResize(x, HF_NIN); int j = 0;
    for(int i = 0; i < HF_NIN; i++)
      {
       if(StringFind(HF_NAMES[i], "p_") == 0) { x[i] = PaperSide(p, HF_NAMES[i], side); continue; } while(j < q.k && q.nm[j] != HF_NAMES[i]) j++; if(j >= q.k) { Log("the brain's inputs don't match"); return false; } x[i] = q.x[j];
@@ -36,8 +36,8 @@ bool Ask(const int side, const SFbBars &m1, const SFbBars &h1, const double &ctx
 
 void Look(const datetime t)
   {
-   BrainNews(halfFile, "kalpa_brain_half.bin", HF_NAMES, 10); int slot = (int)(t % 86400 / 1800); datetime h0 = t - t % 3600; SFbBars m1, h1, d1; double ctx[]; if(!BLoad(_Symbol, PERIOD_M1, t - 60, FB_M1, m1) || !BLoad(_Symbol, PERIOD_H1, h0 - 3600, FB_H1, h1) || !BLoad(_Symbol, PERIOD_D1, t - t % 86400 - 86400, 400, d1)) { Log("SEEN;" + SlotName(slot) + ";prices not ready"); return; }
-   Outside(h0, ctx); CPapers p; if(!p.Build(m1, d1, (long)t, ctx[6])) { Log("SEEN;" + SlotName(slot) + ";too little history"); return; } double dist = MathMax(2.0 * HourRange(h1), 1.5), c1, g1, c2, g2; if(!Ask(1, m1, h1, ctx, p, dist, t, c1, g1) || !Ask(-1, m1, h1, ctx, p, dist, t, c2, g2)) { Log("SEEN;" + SlotName(slot) + ";too little history"); return; }
+   BrainNews(halfFile, "kalpa_brain_half.bin", HF_NAMES, 10); long ts = (long)t + KSkew(t); int slot = (int)(ts % 86400 / 1800); datetime h0 = t - t % 3600; SFbBars m1, h1, d1; double ctx[]; if(!BLoad(_Symbol, PERIOD_M1, t - 60, FB_M1, m1) || !BLoad(_Symbol, PERIOD_H1, h0 - 3600, FB_H1, h1) || !BLoad(_Symbol, PERIOD_D1, t - t % 86400 - 86400, 400, d1)) { Log("SEEN;" + SlotName(slot) + ";prices not ready"); return; }
+   Outside(h0, ctx); CPapers p; if(!p.Build(m1, d1, ts, ctx[6])) { Log("SEEN;" + SlotName(slot) + ";too little history"); return; } double dist = MathMax(2.0 * HourRange(h1), 1.5), c1, g1, c2, g2; if(!Ask(1, m1, h1, ctx, p, dist, t, c1, g1) || !Ask(-1, m1, h1, ctx, p, dist, t, c2, g2)) { Log("SEEN;" + SlotName(slot) + ";too little history"); return; }
    double v1 = g1 > 0 ? c1 : -1, v2 = g2 > 0 ? c2 : -1; int s = v1 >= v2 ? 1 : -1; double v = MathMax(v1, v2), g = s > 0 ? g1 : g2, size = g < HF_LOW[ask_] ? 0.5 : g < HF_HIGH[ask_] ? 1.0 : 1.5; if(halfFile.on && halfFile.alarm) size *= 0.5; bool go = v >= HF_CUT[ask_] && v > -1;
    Log(StringFormat("SEEN;%s;%lld;stop %.4f;buy %.6f %.6f;sell %.6f %.6f;%s", SlotName(slot), (long)t, dist, c1, g1, c2, g2, go ? StringFormat("%s %.1fx", s > 0 ? "BUY" : "SELL", size) : "no trade")); if(go) HALF_ENTER(slot, s, dist, size);
   }

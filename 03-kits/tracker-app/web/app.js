@@ -849,8 +849,8 @@
       h('button', { type: 'button', class: 'btn wide', text: t('restore'), on: { click: function () { file.click(); } } }), file]));
     if (kit.contact) out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('help_title') }), h('p', { class: 'muted', text: t('help_note') }), mailLink(kit.contact, 'btn wide')]));
     out.appendChild(h('button', { type: 'button', class: 'btn danger wide', text: t('reset'), on: { click: resetAll } }));
-    out.appendChild(h('p', { class: 'foot', text: t('privacy') + ' ' + t('not_official', { body: kit.body }) }));
-    out.appendChild(h('p', { class: 'foot', text: 'Kalpa Labs · Udyam UDYAM-TS-02-0382711' }));
+    out.append(h('p', { class: 'foot', text: t('privacy') + ' ' + t('not_official', { body: kit.body }) }), h('p', { class: 'foot', text: 'Kalpa Labs · Udyam UDYAM-TS-02-0382711' }),
+      h('p', { class: 'foot legal' }, ['Privacy', 'Terms', 'Refunds', 'Cookies'].map(function (x) { return h('a', { href: 'https://kalpalabs.dpdns.org/' + x.toLowerCase(), target: '_blank', rel: 'noopener noreferrer', text: x }); })));
     return out;
   }
   function mailLink(email, cls) {

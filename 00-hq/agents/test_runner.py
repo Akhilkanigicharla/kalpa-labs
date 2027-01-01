@@ -170,7 +170,7 @@ class Runner(unittest.TestCase):
         self.assertGreater(len(ids), 0)
         self.assertEqual(len(ids), len(set(ids)))
         for t in q:
-            self.assertIn(t["status"], ("todo", "review", "rejected", "done"))
+            self.assertIn(t["status"], ("todo", "review", "rejected", "done", "replaced"))
             self.assertIn(t["priority"], ("P0", "P1", "P2"))
 
     def test_context_limit_per_task(self):

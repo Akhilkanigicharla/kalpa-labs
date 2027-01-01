@@ -1,5 +1,4 @@
 """b8 Map Story order worker tests (service/worker.py + service/blobs.mjs). No network, no real models.
-
 Run: python3 08-microapps/map-story/tests/test_service.py
 The Blobs bridge test starts the local @netlify/blobs test server and skips when node or 00-hq/site/node_modules is missing.
 """
@@ -38,7 +37,8 @@ GOOD = {"title": "The Godavari", "scenes": [
 
 class FakeBlobs:
     def __init__(self, items=None):
-        self.d, self.n, self.files, self.calls = {}, 0, {}, []
+        self.d, self.n, self.files, self.calls, self.sales = {}, 0, {}, [], {}
+        self.sale_state = self.sales.get   # payment id -> "paid", "refunded", "disputed"
         for k, v in (items or {}).items():
             self._put(k, v)
 

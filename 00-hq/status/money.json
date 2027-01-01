@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "money": {
   "today": {},
   "d7": {},
@@ -57,7 +57,8 @@
  ],
  "deals_posted_7d": 6,
  "assigned": [
-  "CEO-b1-20261231-1"
+  "CEO-b1-20270101-1",
+  "CEO-b1-20270101-2"
  ],
- "model": "qwen/qwen3.8-27b"
+ "model": "openai/gpt-oss-120b"
 }

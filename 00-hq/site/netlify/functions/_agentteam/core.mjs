@@ -7,7 +7,7 @@
 // The zip is uploaded by 08-microapps/agent-team/tools/upload_zip.mjs from the private pack (never from this public repo).
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { limited, unlockKey, SUPPORT } from "../_apps/pay-core.mjs";
-import { readJson, BIG, json, unlockOk } from "../_mapstory/core.mjs";
+import { readJson, BIG, json, unlockRefusal } from "../_mapstory/core.mjs";
 
 export const UNLOCKS = ["agentteam", "agentteam-setup"];   // the template alone, or with the 20-minute setup call
 export const LINK_MS = 10 * 60_000;
@@ -49,9 +49,8 @@ export async function makeLink(req, { env = process.env, ip, fetchImpl = fetch, 
   if (limited(ip, now, "at-link", 20)) return json(429, { error: "Too many tries. Please wait a minute." });
   const b = await readJson(req);
   if (b === BIG) return json(413, { error: "That is too long." });
-  if (!b || !(await unlockOk(b.unlock, UNLOCKS, { env, store: salesStore, ip, fetchImpl }))) {
-    return json(402, { error: "We could not find a paid Agent Team Template in this browser. Use 'Paid already? Restore' with the payment ID from your receipt." });
-  }
+  const no = await unlockRefusal(b && b.unlock, UNLOCKS, "We could not find a paid Agent Team Template in this browser. Use 'Paid already? Restore' with the payment ID from your receipt.", { env, store: salesStore, ip, fetchImpl });
+  if (no) return no;
   const t = makeToken(env, now);
   if (!t) return json(503, { error: `Downloads are not switched on yet. Please write to ${SUPPORT} with your payment ID.` });
   return json(200, { url: `/agent-team/api/file?t=${t.token}`, expires: new Date(t.exp).toISOString(), setup_call: b.unlock.item === "agentteam-setup" });

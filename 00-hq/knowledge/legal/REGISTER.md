@@ -2,6 +2,51 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-hq-book1-part107-launch-pack-r2 · Legal check of M-hq-book1-part107-launch-pack-r2 (marketing): Marketing pack for legal rev
+_2027-01-01T09:21:06Z · `00-hq/knowledge/L-M-hq-book1-part107-launch-pack-r2.md`_
+- 1. P0 · L1 · "We are Kalpa Labs. We are introducing the FAA Part 107 Remote Pilot Study Guide 2027." · Rule: Must provide complete legal identity, support and grievance officer details in outreach · Fix: Add Kalpa Labs, Hyderabad, grievance officer designation and email, with 48h/1 month response ti
+- 2. P1 · L26 · MISSING · Rule: Missing privacy notice stating data purpose, retention, deletion route and contact for outreach/opt-in · Fix: Include a link to https://kalpalabs.dpdns.org/privacy detailing data handling.
+- 3. P1 · L27 · "Reply STOP and we won't write again." · Rule: Must provide an explicit separate consent mechanism for messaging opt-in · Fix: State clear prior consent collection terms before sending outreach.
+- Lawyer read: NEEDS LAWYER - outreach opt-in compliance and grievance display rules | none needed for these findings
+
+### L-CEO-b1-20261231-1 · Legal check of CEO-b1-20261231-1 (b1): BotBhai Salon Outreach Draft
+_2027-01-01T03:23:41Z · `00-hq/knowledge/L-CEO-b1-20261231-1.md`_
+- 1. P0 · L3 · "Fixed monthly price after the pilot (₹1,499 / month for Standard, ₹999 / month for Lite)" · Rule: One final price; billing interval clear · Fix: Include setup fees (₹2,999 for Standard, ₹1,999 for Lite) as per COMPANY FACTS.
+- 2. P0 · L23 · "GST-ready receipts" · Rule: No GST wording without a GSTIN · Fix: Remove "GST-ready".
+- 3. P0 · L17 · "Instant booking via WhatsApp" · Rule: Claims must be true and dated · Fix: Remove WhatsApp (COMPANY FACTS: number is parked).
+- 4. P1 · L17 · "No-shows drop by ~25 %" · Rule: Superlatives/results only with dated source · Fix: Remove the percentage or provide a dated source.
+- Lawyer read: NEEDS LAWYER - GST claims and pricing structures.
+
+### L-W-GATE-LAUNCH-LINES · Legal check of W-GATE-LAUNCH-LINES (b4): Standard gate red on main: contact, privacy, term
+_2027-01-01T02:54:55Z · `00-hq/knowledge/L-W-GATE-LAUNCH-LINES.md`_
+- 1. P0 · L2 · MISSING: Grievance officer name and contact. · Rule: Officer name and contact; 48 h / 1 month. · Fix: Add "Grievance Officer: [Name], [Email]" to the footer.
+- 2. P0 · L26 · "By submitting, you agree to our Privacy Policy and Terms." · Rule: Consent for data collection must include purpose, retention, and deletion route. · Fix: "By submitting, you agree to our Privacy Policy (regarding data purpose, retention, and deletion) and Terms."
+- Lawyer read: NEEDS LAWYER - grievance officer details and privacy consent wording
+
+### L-W-TLB-281-STORE · Legal check of W-TLB-281-STORE (b4): Tab Lifeboat 2.8.1 to the Chrome store (waits on Sir'
+_2027-01-01T02:21:07Z · `00-hq/knowledge/L-W-TLB-281-STORE.md`_
+- 1. **P1 · L5** · *"Update the Chrome Dashboard with the description, privacy URL, and Location box."* · **Rule:** Delivery information must tell the user how and when the digital item will be delivered/installed after purchase/download. · **Fix:** Add a line such as *"After approval, the extension w
+
+### L-W-TLB-SYNC-KEEP-OLDER · Legal check of W-TLB-SYNC-KEEP-OLDER (b4): Tab Lifeboat sync: keep the older edit as a cop
+_2027-01-01T01:53:54Z · `00-hq/knowledge/L-W-TLB-SYNC-KEEP-OLDER.md`_
+- 1. P0 · L26 · "Sync drops older edits" · Rule: Data retention and deletion route must be clear. · Fix: Link to privacy policy explaining how sync conflicts and data deletion are handled.
+- 2. P0 · L26 · MISSING: Privacy URL stating purpose, retention, deletion route and contact. · Rule: Privacy notice requirements. · Fix: Add the privacy policy link to the footer.
+- Lawyer read: NEEDS LAWYER - data loss and deletion logic (Sync-01) affects user data retention.
+
+### R-legal-claims-lifeboat-20270101 · Claims and subscription-trap check: Tab Lifeboat store listing (Friday)
+_2027-01-01T00:25:17Z · `00-hq/knowledge/R-legal-claims-lifeboat-20270101.md`_
+- 1. P0 · L8 · "every install starts with a 14-day Pro trial" · Rule: Auto-renewal must be shown at the price with easy cancel. · Fix: Remove the trial claim or add exact renewal price, billing interval, and cancel steps before launch.
+- 2. P0 · L9 · "Once Pro goes on sale, you get a free month of Pro for each friend who pays (up to 12 a year)" · Rule: No later charges or hidden drip fees. · Fix: Remove referral reward promise until Pro pricing and terms are live and verified.
+- 3. P1 · L3 · "Pro adds the focus timer, up to 20 schedules and up to 100 tabs per link" · Rule: One final price with clear billing interval. · Fix: State "Pro pricing opens soon" or list exact price and interval if live.
+- Lawyer read: NEEDS LAWYER - Subscription trial and referral reward terms require legal review before launch to ensure compliance with CCPA dark pattern guidelines and consumer protection laws.
+
+### L-OW-first-exec-chief-of-staff · Legal check of OW-first-exec-chief-of-staff (hq): Chief of staff (Executive and PMO): One 
+_2026-12-31T13:22:59Z · `00-hq/knowledge/L-OW-first-exec-chief-of-staff.md`_
+- 1. P0 · L24 · "Payment keys and the Terms, Refund, and Shipping pages are not live" · Rule: 6 Razorpay pages must be live and consistent · Fix: Deploy the required legal pages before launching paid items.
+- 2. P1 · L4 · MISSING: Refund conditions for paid skills/videos · Rule: Refund conditions and timeline must be clear · Fix: Define and link refund terms for these items.
+- 3. P1 · L5 · MISSING: Delivery method for paid skills/videos · Rule: How and when the digital item arrives must be stated · Fix: Define and link delivery terms for these items.
+- Lawyer read: NEEDS LAWYER - The draft tracks the status of legal contracts (Terms, Refund, and Shipping pages).
+
 ### L-OW-first-mkt-email · Legal check of OW-first-mkt-email (b8): Email and lifecycle marketer (Marketing): The thre
 _2026-12-31T10:02:23Z · `00-hq/knowledge/L-OW-first-mkt-email.md`_
 - 1. P0 · L1 · MISSING: legal name, city, and email in the footer. · Rule: Website footer only (never posts): legal name, city, email. · Fix: Add "Kalpa Labs, Hyderabad, [email]" to the footer of each email.
@@ -120,37 +165,3 @@ _2026-12-27T09:00:59Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r2.md
 - 3. P1 · L4 · "The basic version is free today. It includes saving, restoring, imports, the backup file, and one schedule." · Rule: Refund eligibility and terms must be clearly stated (CHECK L4). · Fix: Add a refund policy statement for the extension.
 - 4. P1 · L5 · "1. Install Tab Lifeboat, a free Chrome extension, from https://kalpalabs.dpdns.org/tab-lifeboat/." · Rule: Delivery method for digital goods must be clearly described (CHECK L5). · Fix: Clarify that the extension is installed instantly via the Chrome Web Store link.
 - Lawyer read: NEEDS LAWYER - Identity and grievance contact details (L1/L2) require final verification; refund wording (L4) also needs legal sign-off.
-
-### L-R-b4-faq-20261226 · Legal check of R-b4-faq-20261226 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
-_2026-12-27T01:24:54Z · `00-hq/knowledge/L-R-b4-faq-20261226.md`_
-- 1. P0 · L1 · MISSING: legal name, city and email · Rule: Identity details must appear on the platform · Fix: Add “Kalpa Labs, Hyderabad, contact@kalpalabs.com” in the footer of the FAQ page.
-- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact and 48 h / 1 month timeline · Fix: Insert “Grievance Officer: Anita Reddy, grievance@kalpalabs.com (response within 48 h, resolution within 1 month).”
-- 3. P0 · L3 · "Pro plan – $4 / month, $19 / year or $36 lifetime (₹149 / ₹599 / ₹1,299) for up to 12 spaces." · Rule: One final price; billing interval clear · Fix: Show each option as a single final price, e.g. “$4 per month”, “$19 per year”, “$36 one‑time”. Remove INR equivalents.
-- 4. P0 · L4 · MISSING: refund conditions and timeline for Tab Lifeboat · Rule: Conditions and timeline; no “discretion” · Fix: Add “Full refund available within 7 days of purchase if the extension does not work as described.”
-- 5. P0 · L5 · MISSING: how the digital extension is delivered/installed after purchase · Rule: How and when the digital item arrives · Fix: Add “After payment, the extension is delivered instantly via a download link; install by adding it to Chrome from the Chrome Web Store.”
-- 6. P0 · L7 · MISSING: urgency claim (e.g., “opens soon”) if used · Rule: “Limited/ends/opens soon” is true and dated · Fix: If any urgency wording is added, include a date, e.g., “Opens 30 Dec 2026 – limited slots.” (No urgency claim currently present).
-- 7. P0 · L8 · MISSING: auto‑renewal terms and price · Rule: Auto‑renewal must be disclosed at the price · Fix: Add “Pro plan auto‑renews at the same price at the end of each billing cycle; you may cancel anytime before renewal.”
-- 8. P0 · L9 · MISSING: renewal reminder before automatic renewal · Rule: SaaS subscriptions need a renewal reminder · Fix: Add “We will email a renewal reminder 7 days before each auto‑renewal.”
-- 9. P0 · L26 · MISSING: data purpose, retention, deletion route and contact for tab data · Rule: Privacy notice must cover data purpose, retention, deletion route and contact · Fix: Add “Tab data is stored solely to restore sessions, retained for 30 days, deletable via the extension settings, contact
-- Lawyer read: NEEDS LAWYER – L26 privacy details, L23 GST context (now removed), and any future contract or tax wording.
-
-### L-R-b4-store-listing-20261226 · Legal check of R-b4-store-listing-20261226 (b4): Store listing check: Tab Lifeboat on the 
-_2026-12-27T00:26:08Z · `00-hq/knowledge/L-R-b4-store-listing-20261226.md`_
-- 1. P0 · L26 · **"Your tabs stay on your computer."** · Rule: Every page that makes a data‑handling claim must disclose purpose, retention period, deletion route and a contact point (Checklist L26). · Fix: Add a concise privacy notice or link, e.g.: *“We do not collect or store your browsing data; ta
-
-### R-legal-claims-deals-20261227 · Affiliate and deal-price check: Telugu Deals site (Sunday)
-_2026-12-26T19:54:10Z · `00-hq/knowledge/R-legal-claims-deals-20261227.md`_
-- 1. P0 · L1 · MISSING: legal name, city, email · Rule: Website footer must show identity · Fix: Add footer with Kalpa Labs, Hyderabad, and email.
-- 2. P0 · L2 · MISSING: Grievance Officer name and contact · Rule: Grievance officer details required · Fix: Add officer name and contact with 48h response.
-- Lawyer read: NEEDS LAWYER - L1 (street address and phone omitted per founder decision)
-
-### L-R-b8-seo-20261224 · Legal check of R-b8-seo-20261224 (b8): SEO page draft for Kalpa QR: next 'todo' row in the
-_2026-12-26T06:53:55Z · `00-hq/knowledge/L-R-b8-seo-20261224.md`_
-- 1. P0 · L2 · "Grievance Officer: [UNVERIFIED]" · Rule: Officer name and contact required · Fix: Provide name and contact details.
-- 2. P0 · L1 · "Phone: [UNVERIFIED]" · Rule: No phone anywhere · Fix: Remove phone line.
-- 3. P0 · L1 · "Email: [UNVERIFIED]" · Rule: Website footer must have email · Fix: Provide actual email address.
-- Lawyer read: NEEDS LAWYER - Grievance officer and identity details are required for compliance.
-
-### L-R-b1-post-20261225 · Legal check of R-b1-post-20261225 (b1): One social post draft for BotBhai (gyms, salons or
-_2026-12-26T06:24:39Z · `00-hq/knowledge/L-R-b1-post-20261225.md`_
-- 1. P0 · L7 · "Free 14-day pilot opens soon" · Rule: Urgency claims must be true and dated. · Fix: Add a specific date (e.g., "opens 1 Jan 2027") or remove "opens soon" if no date is set.

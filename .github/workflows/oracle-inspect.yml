@@ -31,11 +31,10 @@ jobs:
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
           M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; T="/home/mt5/.wine/drive_c/Program Files/MT5 Tester"
-          echo "== A605b copy folders"; sudo -n ls "$T" "$T/Tester" "$T/logs" 2>&1 | head -30
-          for f in $(sudo -n ls -t "$T/logs/" 2>/dev/null | head -1); do echo "--- journal $f"; sudo -n iconv -f UTF-16 -t UTF-8 "$T/logs/$f" 2>/dev/null | tr -d "\r" | tail -n 40 | cut -c1-220; done
-          for f in $(sudo -n ls -t "$T/Tester/logs/" 2>/dev/null | head -1); do echo "--- tester $f"; sudo -n iconv -f UTF-16 -t UTF-8 "$T/Tester/logs/$f" 2>/dev/null | tr -d "\r" | tail -n 40 | cut -c1-220; done
-          echo "== A605b ini used"; sudo -n cat /home/mt5/.wine/drive_c/kalpa_tester.ini
-          echo "== A605b live terminal still fine"; sudo -n iconv -f UTF-16 -t UTF-8 "$M/logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d "\r" | tail -n 5 | cut -c1-200; pgrep -af terminal64 | cut -c1-160
+          echo "== A607 now"; date -u; free -m | sed -n 2,3p; uptime
+          echo "== A607 tester log"; grep -av ALSA /home/ubuntu/kalpa-tester.log | tail -n 20 | cut -c1-200
+          echo "== A607 reports"; sudo -n ls -la "$T/reports/" | grep -a "htm" | cut -c30-200
+          echo "== A607 live terminal still running"; pgrep -af "MetaTrader 5/terminal64" | cut -c1-120
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

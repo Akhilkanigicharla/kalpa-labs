@@ -9041,6 +9041,38 @@
    "rice": 0.0,
    "id": "IDEA0564",
    "at": "2027-01-01T11:25:21Z"
+  },
+  {
+   "title": "Automated Outreach Quality Gate",
+   "kind": "process",
+   "why": "The Outreach writer role has the highest volume (25 tasks) but only a 36% success rate (9 good). Implementing an automated quality check or template optimization process before sending can increase the 'good' task ratio, directly improving lead conversion and reducing wasted sales effort.",
+   "by": "sales-deal-desk",
+   "reach": 25.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0565",
+   "at": "2027-01-01T11:53:53Z"
+  },
+  {
+   "title": "Solutions Architect Pre-Sales Support",
+   "kind": "service",
+   "why": "The Solutions architect role has a 0% success rate (0 good out of 2 tasks) and a low 3.0 star rating. This indicates a gap in technical validation or proposal quality that is likely causing lost deals. Fixing this bottleneck ensures that qualified leads are not lost due to technical or proposal errors.",
+   "by": "sales-deal-desk",
+   "reach": 2.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0566",
+   "at": "2027-01-01T11:53:53Z"
   }
  ]
 }

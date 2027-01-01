@@ -1670,15 +1670,20 @@
   "owner": "Kalpa",
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T02:47:31+00:00",
-  "updated": "2027-01-01T10:21:23Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Buyer personas for the ₹499 made-for-you map video.\n\n1. Exam Teachers: Simplifies geography for students. Search: \"geography teaching aids\". Rank 1. UNVERIFIED.\n2. Local News Pages: Marks incident locations. Search: \"location animation\". Rank 2. UNVERIFIED.\n3. Travel Creators: Maps trip itineraries. Search: \"travel route animation\". Rank 3. UNVERIFIED.\n4. History Channels: Visualizes empire changes. Search: \"animated history map\". Rank 4. UNVERIFIED.\n5. Real Estate Marketers: Shows project proximity. Search: \"location map video\". Rank 5. UNVERIFIED.\n\n6. Political Campaigners: Maps rally paths. Search: \"political route map\". Rank 6. UNVERIFIED.\n7. Tourism Boards: Promotes local circuits. Search: \"tourism map video\". Rank 7. UNVERIFIED.\n8. Logistics Bloggers: Visualizes shipping routes. Search: \"supply chain map\". Rank 8. UNVERIFIED.\n9. Sports Analysts: Maps team travel. Search: \"sports travel map\". Rank 9. UNVERIFIED.\n10. Indie Filmmakers: Sets regional scenes. Search: \"documentary map animation\". Rank 10. UNVERIFIED.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2027-01-01T10:51:45Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-lead-research.md"
  },
  {
   "id": "OW-first-sales-partnerships",
@@ -1689,7 +1694,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:38+00:00",
-  "updated": "2027-01-01T10:22:08Z",
+  "updated": "2027-01-01T10:53:01Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

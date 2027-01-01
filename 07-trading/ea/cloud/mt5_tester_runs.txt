@@ -4,6 +4,8 @@
 # then KalpaOne's README runs 4 to 6.
 bank_test EA_XAUUSD Bank_low_on.set 2025.01.01 2026.12.31 1 10000
 bank_test EA_XAUUSD Bank_low_off.set 2025.01.01 2026.12.31 1 10000
+# lost saved state: starts at $10,600, above the $10,100 target, with no saved next target (what a move to another machine looks like)
+bank_test EA_XAUUSD Bank_low_on.set 2025.01.01 2025.03.31 1 10600
 kalpa_one KalpaOne One_t4_all.set 2022.01.01 2026.12.31 1 9777
 kalpa_one KalpaOne One_demo.set 2022.01.01 2026.12.31 1 9777
 kalpa_one KalpaOne DRAFT_One_E8_Pro_10K.set 2022.01.01 2026.12.31 1 10000

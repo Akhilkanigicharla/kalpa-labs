@@ -1671,7 +1671,14 @@
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2027-01-01T02:47:31+00:00"
+  "created": "2027-01-01T02:47:31+00:00",
+  "updated": "2027-01-01T09:53:20Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Buyer personas for the ₹499 made-for-you map video.\n\n1. Exam Teachers: Simplifies geography for students. Search: \"geography teaching aids\". Rank 1. UNVERIFIED.\n2. Local News Pages: Marks incident locations. Search: \"location animation\". Rank 2. UNVERIFIED.\n3. Travel Creators: Maps trip itineraries. Search: \"travel route animation\". Rank 3. UNVERIFIED.\n4. History Channels: Visualizes empire changes. Search: \"animated history map\". Rank 4. UNVERIFIED.\n5. Real Estate Marketers: Shows project proximity. Search: \"location map video\". Rank 5. UNVERIFIED.\n\n6. Political Campaigners: Maps rally paths. Search: \"political route map\". Rank 6. UNVERIFIED.\n7. Tourism Boards: Promotes local circuits. Search: \"tourism map video\". Rank 7. UNVERIFIED.\n8. Logistics Bloggers: Visualizes shipping routes. Search: \"supply chain map\". Rank 8. UNVERIFIED.\n9. Sports Analysts: Maps team travel. Search: \"sports travel map\". Rank 9. UNVERIFIED.\n10. Indie Filmmakers: Sets regional scenes. Search: \"documentary map animation\". Rank 10. UNVERIFIED.",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-first-sales-partnerships",
@@ -1681,7 +1688,14 @@
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2027-01-01T02:47:38+00:00"
+  "created": "2027-01-01T02:47:38+00:00",
+  "updated": "2027-01-01T09:54:53Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "# Partner Note: Map Story\n\nThis note is for exam teachers and video editors who want to partner with Kalpa Labs.\n\n## What you get\n* Commission: [To be decided by Akhil]\n* A tool to give your students or clients professional map visuals.\n* A way to turn data into visual stories quickly.\n\n## What you may say\n* The Map Story skill costs ₹299 in India.\n* The skill requires a paid Claude plan with code execution turned on.\n* A made-for-you map video costs ₹499 in India.\n* The made-for-you video does not require a Claude plan.\n* It turns data and stories into a map.\n\n## What you may not say\n* Do not promise guaranteed results or sales.\n* Do not say the skill works on the free Claude plan.\n* Do not offer discounts that Akhil has not approved.\n* Do not claim Kalpa Labs gives trading tips.\n* Do not mention WhatsApp Business API.",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-qr-help-pages",

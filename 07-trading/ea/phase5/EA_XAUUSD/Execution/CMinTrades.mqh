@@ -18,6 +18,7 @@
 #include "../Include/Defines.mqh"
 
 input int      inp_MinDailyTrades = 0;       // A596: when the day runs behind this many mix trades, take setups that only the ML filters would skip (0 = off)
+input bool     inp_MixCapAll = false;         // A601: the 2% open-risk cap counts every gold order of the account (other bots too), not only this bot's
 
 class CMinTrades
 {

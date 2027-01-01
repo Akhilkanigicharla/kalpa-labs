@@ -999,7 +999,7 @@ private:
          ulong tk = PositionGetTicket(p);
          if(!tk || PositionGetString(POSITION_SYMBOL) != EA_SYMBOL) continue;
          long mg = PositionGetInteger(POSITION_MAGIC);
-         if(mg < Config.MagicNumber + MIX_MAGIC_OFFSET || mg >= Config.MagicNumber + MIX_MAGIC_OFFSET + MIX_N) continue;
+         if(!inp_MixCapAll && (mg < Config.MagicNumber + MIX_MAGIC_OFFSET || mg >= Config.MagicNumber + MIX_MAGIC_OFFSET + MIX_N)) continue;   // A601
          double sl = PositionGetDouble(POSITION_SL), op = PositionGetDouble(POSITION_PRICE_OPEN);
          if(sl <= 0)                                                         // A336 (#24): no SL = big risk
          {
@@ -1016,7 +1016,7 @@ private:
          ulong tk = OrderGetTicket(p);
          if(!tk || OrderGetString(ORDER_SYMBOL) != EA_SYMBOL) continue;
          long mg = OrderGetInteger(ORDER_MAGIC);
-         if(mg < Config.MagicNumber + MIX_MAGIC_OFFSET || mg >= Config.MagicNumber + MIX_MAGIC_OFFSET + MIX_N) continue;
+         if(!inp_MixCapAll && (mg < Config.MagicNumber + MIX_MAGIC_OFFSET || mg >= Config.MagicNumber + MIX_MAGIC_OFFSET + MIX_N)) continue;   // A601
          double osl = OrderGetDouble(ORDER_SL);
          if(osl <= 0) { risk += AccountInfoDouble(ACCOUNT_EQUITY) * 0.01; continue; }   // A336 (#24)
          risk += MathAbs(OrderGetDouble(ORDER_PRICE_OPEN) - osl) * OrderGetDouble(ORDER_VOLUME_CURRENT) * vpp;

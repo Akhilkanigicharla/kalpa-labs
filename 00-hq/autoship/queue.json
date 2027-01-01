@@ -607,7 +607,7 @@
    "product": "b1",
    "priority": "P1",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "01-botbhai/botbhai/web/dashboard.html: SEARCH text found 0 times, it must appear exactly once: '.tb-name h1{font:400 20px/1.25 var(--f-display);margin:0;overflow:hidden;text-ov'",
    "title": "BotBhai owner dashboard: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -624,7 +624,10 @@
     "python3 01-botbhai/botbhai/web/test_type_dashboard.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": "local/gpt-oss-20b",
+   "last_try": "2027-01-01T20:40:43Z",
+   "quota_day": "2027-01-01"
   },
   {
    "id": "T-bb-inbox-type",

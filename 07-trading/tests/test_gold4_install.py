@@ -29,7 +29,7 @@ def test_never_stops_the_main_bot():
 
 
 def test_two_m5_charts_with_their_own_settings():
-    assert "period_type=0\\nperiod_size=5" in INST and "name=KalpaGold4" in INST and "expertmode=5" in INST
+    assert "period_type=0\\nperiod_size=5" in INST and "name=%s" in INST and 'bot="${4:-KalpaGold4}"' in INST and "expertmode=5" in INST
     assert "g4_chart chart02.chr" in INST and "Gold4_formula_demo.set" in INST
     assert "g4_chart chart03.chr" in INST and "Gold4_grid_demo.set" in INST
     assert "printf '\\xff\\xfe'; iconv -f UTF-8 -t UTF-16LE" in INST   # MT5's own chart file encoding
@@ -40,12 +40,12 @@ def test_demo_only_two_percent_and_own_magic():
     for s in (f, g):
         assert s["InpDemoOnly"] == "true" and float(s["InpOpenRiskCapPct"]) <= 2.0
     assert f["InpMagicBase"] == "770400" and g["InpMagicBase"] == "770500"
-    assert "GOLD4 refuses: this is not a demo account" in SRC and "return INIT_FAILED" in SRC
+    assert "Kalpa refuses: this is not a demo account" in (G4 / "KalpaAccount.mqh").read_text() and "return INIT_FAILED" in SRC
 
 
 def test_daily_gate_and_start_check():
     assert "kalpa-gold4-gate.timer" in INST and "OnCalendar=*-*-* 00:30:00 UTC" in INST and "python3 -I" in INST
-    assert 'grep -c "GOLD4 start: XAUUSD"' in WF and 'cp -r 07-trading/ea/kalpa_gold4 "$K/"' in WF
+    assert 'grep -c "GOLD4 start: XAUUSD"' in WF and 'cp -r 07-trading/ea/kalpa_gold4 07-trading/ea/kalpa_half "$K/"' in WF
 
 
 def test_dynamic_lot_no_fixed_lot():
@@ -54,7 +54,7 @@ def test_dynamic_lot_no_fixed_lot():
         s = _sets(n)
         assert float(s["InpFixedLot"]) == 0.0 and s["InpBrain"] == "true" and float(s["InpMaxLot"]) <= 0.10
         assert float(s["InpRiskPct"]) <= 1.0
-    assert "if(InpFixedLot <= 0) lot = DynamicLot(" in SRC and "LadderRisk(R, n) * per * lot > room" in SRC
+    assert "if(InpFixedLot <= 0) lot = DynamicLot(" in SRC and "LadderRisk(R, n) * per * lot * units > room" in SRC
 
 
 def test_bot_file_built_by_ci_not_on_server():
@@ -62,10 +62,35 @@ def test_bot_file_built_by_ci_not_on_server():
 
 
 def test_waits_for_the_account_before_any_check_or_trade():
-    # A603: on the demo (1 Jan 13:17 UTC) both charts started 1.5 s before the broker named the account, so the
-    # hedging check read a blank account and refused. The bot now waits, checks every 5 s, and trades nothing before.
-    assert "if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0) return -1;" in SRC
-    assert "acct = AccountCheck(); if(acct == 0) return INIT_FAILED;" in SRC
-    assert "if(acct == 0) { ExpertRemove(); return; }" in SRC
-    tick = SRC[SRC.index("void OnTick()"):]
-    assert tick.index("if(acct != 1) return;") < tick.index("Manage(")
+    # A603/A604: on the demo (1 Jan 13:17 UTC) KalpaGold4 read "not hedging" 1.5 s before the broker filled in the account and
+    # refused. Every Kalpa bot now checks every 5 s, trades nothing before, and refuses only if still wrong after 60 s.
+    acc = (G4 / "KalpaAccount.mqh").read_text()
+    assert "if(TimeLocal() - kStart < 60) return -1;" in acc and "Kalpa refuses: this is not a demo account" in acc
+    assert "EventSetTimer(5)" in acc and "if(kAcct == 0) ExpertRemove(); else KalpaReady();" in acc
+    kit = (ROOT / "07-trading/ea/kalpa_everything/KalpaKit.mqh").read_text()
+    for src in (SRC, kit):
+        assert "if(!KalpaStart(InpDemoOnly)) return INIT_FAILED;" in src and "Sleep(" not in src
+    for f in ("kalpa_gold4/KalpaGold4.mq5", "kalpa_half/KalpaHalf.mq5", "kalpa_everything/KalpaExtra.mq5"):
+        s = (ROOT / "07-trading/ea" / f).read_text(); tick = s[s.index("void OnTick()"):]
+        assert tick.index("if(kAcct != 1) return;") < tick.index("\n", tick.index("if(kAcct != 1) return;")) < len(tick)
+        assert tick.find("if(kAcct != 1) return;") < 40
+
+
+def test_kalpahalf_ten_a_day_on_its_own_chart():
+    h = {l.split("=", 1)[0]: l.split("=", 1)[1].strip() for l in (ROOT / "07-trading/ea/kalpa_half/Half_ten_a_day_demo.set").read_text().splitlines() if "=" in l and not l.startswith(";")}
+    assert h["InpDemoOnly"] == "true" and float(h["InpFixedLot"]) == 0.0 and float(h["InpMaxLot"]) <= 0.10
+    assert float(h["InpOpenRiskCapPct"]) <= 2.0 and int(h["InpMaxDay"]) <= 15 and h["InpMagicBase"] == "770900"
+    assert h["InpCountFrom"] == "770400" and h["InpCountTo"] == "770599"           # the formula and the grid count in its 15 a day
+    assert "g4_chart chart04.chr 133000000000000404 Half_ten_a_day_demo.set KalpaHalf" in INST
+    assert 'grep -q "KalpaHalf start: asked for"' in WF and "07-trading/ea/kalpa_half" in WF
+
+
+def test_no_two_bots_share_a_magic_number():
+    bases = {}
+    for f in ("kalpa_gold4/Gold4_formula_demo.set", "kalpa_gold4/Gold4_grid_demo.set", "kalpa_gold4/Gold4_martingale_demo.set",
+              "kalpa_gold4/Gold4_hedge4x_demo.set", "kalpa_half/Half_ten_a_day_demo.set", "kalpa_everything/Extra_demo.set"):
+        for l in (ROOT / "07-trading/ea" / f).read_text().splitlines():
+            if l.startswith("InpMagicBase="): bases[f] = int(l.split("=")[1])
+    spans = sorted((b, b + (48 if "half" in f else 64 if "Extra" in f else 4)) for f, b in bases.items())
+    assert all(a[1] <= b[0] for a, b in zip(spans, spans[1:])), spans
+    assert all(not (770700 <= b < 770733) for b in bases.values())               # KalpaEvery's own setups

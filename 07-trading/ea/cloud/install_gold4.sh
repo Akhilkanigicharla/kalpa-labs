@@ -16,14 +16,15 @@ run cp -f "${G4_SRC}"/Gold4_*.set "${MT5_DIR}/MQL5/Presets/"
 chown -R "${MT5_USER}:${MT5_USER}" "$G4_DIR" "${MT5_DIR}/MQL5/Presets" "${MT5_DIR}/MQL5/Profiles"
 ok "KalpaGold4.ex5 in place ($(stat -c %s "${G4_DIR}/KalpaGold4.ex5") bytes)"
 
-# one chart file: $1 file name, $2 chart id, $3 settings file (name=value lines become the chart's inputs)
+# one chart file: $1 file name, $2 chart id, $3 settings file (name=value lines become the chart's inputs), $4 bot (default KalpaGold4), $5 its folder
 g4_chart() {
+  local bot="${4:-KalpaGold4}" dir="${5:-$G4_SRC}"
   local out="${MT5_DIR}/MQL5/Profiles/Charts/Default/$1" tmp; tmp="$(mktemp)"
   {
     printf '<chart>\nid=%s\nsymbol=XAUUSD\ndescription=Gold vs US Dollar\nperiod_type=0\nperiod_size=5\ndigits=2\n' "$2"
     printf 'scale=4\nmode=1\nfore=0\ngrid=0\nvolume=0\nscroll=1\nshift=1\nshift_size=20.000000\nohlc=0\ntradelines=1\ntradehistory=1\nwindow_type=1\n'
-    printf '\n<expert>\nname=KalpaGold4\npath=Experts\\KalpaGold4\\KalpaGold4.ex5\nexpertmode=5\n<inputs>\n'
-    grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "${G4_SRC}/$3" | tr -d '\r'
+    printf '\n<expert>\nname=%s\npath=Experts\\%s\\%s.ex5\nexpertmode=5\n<inputs>\n' "$bot" "$bot" "$bot"
+    grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "${dir}/$3" | tr -d '\r'
     printf '</inputs>\n</expert>\n\n<window>\nheight=100\n<indicator>\nname=Main\npath=\napply=1\nshow_data=1\n</indicator>\n</window>\n</chart>\n'
   } | sed 's/$/\r/' > "$tmp"
   { printf '\xff\xfe'; iconv -f UTF-8 -t UTF-16LE "$tmp"; } > "$out"; rm -f "$tmp"
@@ -32,6 +33,15 @@ g4_chart() {
 g4_chart chart02.chr 133000000000000402 Gold4_formula_demo.set
 g4_chart chart03.chr 133000000000000403 Gold4_grid_demo.set
 ok "KalpaGold4 on two XAUUSD M5 charts: formula (magic 770400-03) and grid (770500-03)"
+
+# A604: KalpaHalf (about 10 trades a day with the formula and the grid), its own XAUUSD M5 chart, magic 770900-770947
+H_SRC="$(dirname "${SRC_DIR}")/kalpa_half"
+if [ -f "${H_SRC}/KalpaHalf.ex5" ]; then
+  run mkdir -p "${MT5_DIR}/MQL5/Experts/KalpaHalf"; run cp -f "${H_SRC}/KalpaHalf.ex5" "${MT5_DIR}/MQL5/Experts/KalpaHalf/"
+  run cp -f "${H_SRC}"/Half_*.set "${MT5_DIR}/MQL5/Presets/"; chown -R "${MT5_USER}:${MT5_USER}" "${MT5_DIR}/MQL5/Experts/KalpaHalf" "${MT5_DIR}/MQL5/Presets"
+  g4_chart chart04.chr 133000000000000404 Half_ten_a_day_demo.set KalpaHalf "$H_SRC"
+  ok "KalpaHalf on its own XAUUSD M5 chart (magic 770900-770947, settings Half_ten_a_day_demo.set)"
+else echo "    KalpaHalf NOT installed: no KalpaHalf.ex5 in the kit"; fi
 
 # daily gate file (two public FRED files, no key); the bot reads MQL5/Files/gold4_gate.csv
 install -m 0755 "${G4_SRC}/gold4_gate.py" /usr/local/bin/kalpa-gold4-gate.py

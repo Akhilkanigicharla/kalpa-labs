@@ -1,0 +1,22 @@
+; KalpaHalf, the half-hour part of the version for about 10 trades a day. It runs beside the formula and the grid. Demo only. Dynamic lot picked by its own brain; Akhil's exact stop steps.
+InpDemoOnly=true
+InpAsked=30
+InpFixedLot=0
+InpRiskPct=0.25
+InpMaxLot=0.10
+InpMinLotX=0
+InpOpenRiskCapPct=2.0
+InpDayStopPct=1.0
+InpDayStopOwn=true
+InpMaxDay=15
+InpMaxSpread=1.20
+InpCost=0.50
+InpMagicBase=770900
+InpCountFrom=770400
+InpCountTo=770599
+InpVega=false
+InpNoOpposite=false
+InpFirmFloor=0
+InpFirmDayPct=0
+InpLogInputs=false
+InpOff=

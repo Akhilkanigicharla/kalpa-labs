@@ -6,6 +6,8 @@ on:
     branches: [gold-hedge-90, gold-v29-min5]
     paths:
       - "07-trading/ea/kalpa_gold4/*.mq*"
+      - "07-trading/ea/kalpa_half/*.mq*"
+      - "07-trading/ea/kalpa_everything/*.mq*"
       - ".github/workflows/kalpa-gold4-compile.yml"
   workflow_dispatch:
 permissions:
@@ -51,27 +53,27 @@ jobs:
           }
           "MQL5_INC=$inc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           Write-Host "include folder: $inc"
-      - name: Compile KalpaGold4
+      - name: Compile KalpaGold4, KalpaHalf and KalpaExtra (A604)
         shell: pwsh
         run: |
-          $dir = "C:\Program Files\MetaTrader 5"
-          $src = Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\kalpa_gold4"
-          $log = Join-Path $src "compile.log"
-          Start-Process -FilePath "$dir\MetaEditor64.exe" -ArgumentList "/compile:`"$src\KalpaGold4.mq5`"", "/include:`"$env:MQL5_INC`"", "/log:`"$log`"" -Wait
-          if (-not (Test-Path $log)) { throw "MetaEditor wrote no log" }
-          $lines = Get-Content -Path $log -Encoding Unicode
-          $lines | Out-File -FilePath (Join-Path $src "compile-log.txt") -Encoding utf8
-          Remove-Item $log
-          $lines | Where-Object { $_ -match " : (error|warning) " } | Select-Object -First 150 | ForEach-Object { Write-Host $_ }
-          $result = $lines | Where-Object { $_ -match "Result" } | Select-Object -Last 1
-          Write-Host "RESULT: $result"
-          if (-not $result -or $result -notmatch "\b0 error") { Write-Host "compile failed"; exit 1 }
-          if (-not (Test-Path "$src\KalpaGold4.ex5")) { throw "no KalpaGold4.ex5 produced" }
-          Write-Host ("ex5 bytes: " + (Get-Item "$src\KalpaGold4.ex5").Length)
+          $dir = "C:\Program Files\MetaTrader 5"; $bad = 0
+          foreach ($b in @("kalpa_gold4\KalpaGold4", "kalpa_half\KalpaHalf", "kalpa_everything\KalpaExtra")) {
+            $src = Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\$b.mq5"; $log = Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\$b.log"
+            Start-Process -FilePath "$dir\MetaEditor64.exe" -ArgumentList "/compile:`"$src`"", "/include:`"$env:MQL5_INC`"", "/log:`"$log`"" -Wait
+            if (-not (Test-Path $log)) { Write-Host "$b : MetaEditor wrote no log"; $bad = 1; continue }
+            $lines = Get-Content -Path $log -Encoding Unicode
+            $lines | Out-File -FilePath (Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\$b-compile-log.txt") -Encoding utf8; Remove-Item $log
+            $lines | Where-Object { $_ -match " : (error|warning) " } | Select-Object -First 60 | ForEach-Object { Write-Host $_ }
+            $result = $lines | Where-Object { $_ -match "Result" } | Select-Object -Last 1
+            $ex5 = Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\$b.ex5"
+            Write-Host "RESULT $b : $result"
+            if (-not $result -or $result -notmatch "\b0 error" -or -not (Test-Path $ex5)) { $bad = 1 } else { Write-Host ("$b ex5 bytes: " + (Get-Item $ex5).Length) }
+          }
+          if ($bad) { exit 1 }
       - name: Commit the .ex5 and the log to this branch
         shell: bash
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f 07-trading/ea/kalpa_gold4/KalpaGold4.ex5 07-trading/ea/kalpa_gold4/compile-log.txt
-          git diff --cached --quiet || git commit -m "b7: A648 KalpaGold4.ex5 compiled by MetaEditor (workflow run ${GITHUB_RUN_ID})"
+          git add -f 07-trading/ea/kalpa_gold4/KalpaGold4.ex5 07-trading/ea/kalpa_half/KalpaHalf.ex5 07-trading/ea/kalpa_everything/KalpaExtra.ex5 07-trading/ea/*/*-compile-log.txt
+          git diff --cached --quiet || git commit -m "A604: KalpaGold4, KalpaHalf, KalpaExtra .ex5 compiled by MetaEditor (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

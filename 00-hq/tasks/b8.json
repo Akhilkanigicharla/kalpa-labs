@@ -1379,25 +1379,22 @@
   "owner": "Kalpa",
   "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
   "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The note invents a paid Claude plan requirement and the old lines cannot be verified against the download page file, so the draft contains unverified claims.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:30+00:00",
-  "updated": "2027-01-01T02:21:46Z",
+  "updated": "2027-01-01T02:51:26Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 3
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-qa-usability.md",
   "editor_fix": 1,
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the statement “A layman can finish this in under 5 minutes.” as UNVERIFIED (or remove it) because the claim isn’t verified in the repo.",
-  "draft_prev": "**QA Usability Report: Map Story Setup**\n**Date:** 25 Dec\n**Product:** Map Story (₹299 - Pay in India)\n**Requirement:** Requires a paid Claude plan with code execution turned on.\n\n*Note: Original text from 00-hq/site/map-story/download/index.html and 08-microapps/map-story/README.md is UNVERIFIED.*\n\n**Setup Refinement**\n\n- Old: Download files | New: Click the 'Download Map Story' button to save the .zip file | You see 'map-story.zip' in your downloads folder.\n- Old: Open Claude | New: Go to claude.ai in your web browser | The Claude chat screen appears.\n- Old: Upload zip | New: Click the paperclip icon in Claude and select 'map-story.zip' | The file name appears in the chat box.\n- Old: Run command | New: Type 'Run Map Story' in the chat and press Enter | Claude starts building your map.\n\n**Usability Verdict**\nPass. A layman can finish this in under 5 minutes.\n\nSetup is simple—no more guesswork.",
-  "best_rank": 19
+  "tries": 2
  },
  {
   "id": "OW-first-cs-voc",
@@ -1408,7 +1405,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft invents a ₹299 price and claims Claude code execution solves ease of use without support from the research notes or company facts.",
   "status": "todo",
   "created": "2026-12-30T02:47:31+00:00",
-  "updated": "2027-01-01T00:28:53Z",
+  "updated": "2027-01-01T02:54:11Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1421,7 +1418,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-cs-voc.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-design-illustrator",

@@ -29,17 +29,19 @@
 
 datetime slotNow = 0;                      // the half hour that was already looked at
 
+void KalpaReady() { if(ask_ >= 0) PrintFormat("KalpaHalf start: asked for %d trades a day, least chance %.4f, slow trend %.6f +/- %.6f", InpAsked, HF_CUT[ask_], HF_TREND_MEAN, HF_TREND_SD); }
+
 int OnInit()
   {
    int r = KitInit(); if(r != INIT_SUCCEEDED) return r; if(StringFind(_Symbol, "XAU") < 0 && StringFind(_Symbol, "GOLD") < 0) { Alert("KalpaHalf: not gold"); return INIT_FAILED; }
-   if(!HalfInit()) return INIT_PARAMETERS_INCORRECT; for(int i = 0; i < 48; i++) RName[i] = SlotName(i);
-   PrintFormat("KalpaHalf start: asked for %d trades a day, least chance %.4f, slow trend %.6f +/- %.6f", InpAsked, HF_CUT[ask_], HF_TREND_MEAN, HF_TREND_SD); return INIT_SUCCEEDED;
+   if(!HalfInit()) return INIT_PARAMETERS_INCORRECT; for(int i = 0; i < 48; i++) RName[i] = SlotName(i); if(kAcct == 1) KalpaReady(); return INIT_SUCCEEDED;      // A604: the start line needs ask_
   }
 
 bool OwnExit(const int rule, const int side, const double entry, const datetime opened) { return iBarShift(_Symbol, PERIOD_M1, opened, false) >= 1440; }
 
 void OnTick()
   {
+   if(kAcct != 1) return;                                                          // A604
    datetime d = iTime(_Symbol, PERIOD_D1, 0), t = iTime(_Symbol, PERIOD_M1, 0); if(d == 0 || t == 0 || Bars(_Symbol, PERIOD_D1) < 130 || Bars(_Symbol, PERIOD_H1) < 800) return; if(d != dayNow) NewDay(d); static datetime five = 0; datetime m5 = iTime(_Symbol, PERIOD_M5, 0); Manage(m5 != five); five = m5;
    MqlDateTime x; TimeToStruct(TimeCurrent(), x); if(x.day_of_week == 0 || x.day_of_week == 6) return; datetime slot = t - t % 1800; if(slot == slotNow) return;
    if(t - slot >= 300) { slotNow = slot; return; }                                         // started late in this half hour: the next one

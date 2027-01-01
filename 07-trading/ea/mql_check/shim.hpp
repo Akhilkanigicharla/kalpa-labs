@@ -110,3 +110,4 @@ enum { ACCOUNT_MARGIN_FREE = 900, ORDER_TYPE_BUY = 0, ORDER_TYPE_SELL = 1, TERMI
 inline bool OrderCalcMargin(int, const string&, double, double, double& m) { m = 0; return true; } inline int TerminalInfoInteger(int) { return 1; } inline int MQLInfoInteger(int) { return 1; } inline bool SendNotification(const string&) { return true; } inline long long ChartID() { return 1; } inline datetime TimeLocal() { return sh::now; } inline datetime TimeTradeServer() { return sh::now; }
 inline bool SymbolInfoSessionTrade(const string&, ENUM_DAY_OF_WEEK, uint, datetime&, datetime&) { return false; } inline void EventSetTimer(int) {} inline void EventKillTimer() {} inline string HistoryDealGetString(ulong, int) { return _Symbol; } inline int StringReplace(string&, const char*, const char*) { return 0; }
 static const double EMPTY_VALUE = 1.7976931348623157e308;
+enum { MQL_TESTER = 906 }; inline void ExpertRemove() {}

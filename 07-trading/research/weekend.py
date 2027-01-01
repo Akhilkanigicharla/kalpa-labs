@@ -33,6 +33,16 @@ def to_utc(srv):
     ny = pd.DatetimeIndex(srv) - pd.Timedelta("7h"); return ny.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
 
 
+def broker(price, folder, out):
+    """The same with the broker's own 1-minute prices (branch mt5-tester-results, written by the demo server) after the public file's last minute; None when they aren't there or aren't newer."""
+    f = Path(folder) / "prices_XAUUSD_M1.csv"
+    if not f.exists(): return None
+    b = pd.read_csv(f); b.index = pd.to_datetime(b.time_server, format="%Y.%m.%d %H:%M"); b = b[~b.index.duplicated()].sort_index(); m = B.prices(price); j = m.index.intersection(b.index); add = b[b.index > m.index[-1]]
+    if len(add) < 300 or len(j) < 1000: return None
+    off = (b.close[j] - m.close[j]); d = pd.read_parquet(price); n = add[["open", "high", "low", "close"]].copy(); n["vol"] = add.tick_volume.values * float(m.vol[j].sum() / max(b.tick_volume[j].sum(), 1)); n.insert(0, "time_utc", to_utc(add.index)); n = n.dropna(); n["time_utc"] = n.time_utc.astype(d.time_utc.dtype) if d.time_utc.dt.tz is not None else n.time_utc.dt.tz_localize(None).astype(d.time_utc.dtype)
+    p = Path(out) / "m1.parquet"; pd.concat([d, n[[c for c in d.columns if c in n]]], ignore_index=True).to_parquet(p, index=False); back = B.prices(p); say("PRICES", dict(source="the broker's own 1-minute prices after the public file's last minute", public_file_ends=str(m.index[-1]), minutes_added=len(n), last=str(back.index[-1]), minutes_in_both=len(j), broker_minus_public_in_dollars=[round(float(off.quantile(q)), 2) for q in (.05, .5, .95)])); return p
+
+
 def newest(price, gc, out):
     """The price file with the days the public source does not reach, in the same form, so every test reads it unchanged."""
     m = B.prices(price); z, info = DD.splice(m, gc, DA.real_trades()); add = z[z.index > m.index[-1]]; d = pd.read_parquet(price); n = add[["open", "high", "low", "close", "vol"]].copy(); n.insert(0, "time_utc", to_utc(add.index)); n = n.dropna(); n["time_utc"] = n.time_utc.astype(d.time_utc.dtype) if d.time_utc.dt.tz is not None else n.time_utc.dt.tz_localize(None).astype(d.time_utc.dtype)
@@ -72,8 +82,8 @@ def lot(fb, fx, price, ext, macro, at, old, out):
     say("LOT BRAIN", dict(learned_from=f"{len(tr)} trades, {str(tin[tr].min())[:10]} to {str(tin[tr].max())[:10]}: {int((tr < nb).sum())} of the formula, {int(((tr >= nb) & (tr < nb + ok.sum())).sum())} of the other setups, {int((tr >= nb + ok.sum()).sum())} real demo trades ({int((own.net > 0).sum())} won, {int((own.net <= 0).sum())} lost) counted {OWN:.0f} times", newest_setup_trade=str(ns(fbt.t_in)[ok].max())[:10], last_13_weeks=f"{len(k)} trades", ranking_renewed_each_weekend=round(f, 4), ranking_left_as_it_was=round(s, 4), agrees_with_old=round(same, 3), reader_gap=gap)); return new, marks, not f > 0, big[k][:3], cols
 
 
-def main(fb, price, fx, ext, macro, gc, old, out, monday=""):
-    out = Path(out); out.mkdir(parents=True, exist_ok=True); d = dt.date.today(); at = np.datetime64(monday or str(d + dt.timedelta(days=(7 - d.weekday()) % 7 or 7)), "ns"); price = newest(price, gc, out); lines = [f"# The gold brain's weekend relearn for Monday {str(at)[:10]}", f"Made {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.", ""]
+def main(fb, price, fx, ext, macro, gc, old, out, monday="", prices_of_broker="/tmp/broker"):
+    out = Path(out); out.mkdir(parents=True, exist_ok=True); d = dt.date.today(); at = np.datetime64(monday or str(d + dt.timedelta(days=(7 - d.weekday()) % 7 or 7)), "ns"); price = broker(price, prices_of_broker, out) or newest(price, gc, out); lines = [f"# The gold brain's weekend relearn for Monday {str(at)[:10]}", f"Made {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.", ""]
     for name, run in (("lot", lambda o: lot(fb, fx, price, ext, macro, at, o, out)), ("half", lambda o: half(fx, price, ext, macro, at, o, out))):
         p = Path(old) / f"kalpa_brain_{name}.bin"; o = BF.read(p) if p.exists() else None; new, marks, alarm, rows, names = run(o); good = all(marks.values()); q = new if good else o or (BF.from_mqh(EA / "kalpa_gold4/Gold4Model.mqh", "FB_") if name == "lot" else BF.from_mqh(EA / "kalpa_half/HalfModel.mqh", "HF_")); BF.write(out / f"kalpa_brain_{name}.bin", q, names, rows, int((at - np.datetime64(0, "ns")) / np.timedelta64(1, "s")), alarm); BF.write(out / f"kalpa_brain_{name}_new.bin", new, names, rows, int((at - np.datetime64(0, "ns")) / np.timedelta64(1, "s")), alarm)
         say(f"MARKS {name}", marks | dict(kept="new" if good else "old", alarm=bool(alarm))); lines += [f"## {'The brain that picks the lot' if name == 'lot' else 'The half-hour brain (the 67% version)'}", f"- Kept for Monday: **the {'new' if good else 'old'} brain**" + ("" if good else ", because it missed: " + ", ".join(k for k, v in marks.items() if not v)), *[f"- {k}: {'yes' if v else 'no'}" for k, v in marks.items()], f"- Drift alarm: {'ON' if alarm else 'off'}", ""]

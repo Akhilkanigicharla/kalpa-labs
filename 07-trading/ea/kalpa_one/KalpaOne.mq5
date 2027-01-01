@@ -38,10 +38,16 @@ bool SetupMay(const int i)
 
 int OnInit()
   {
-   int r = CoreInit(); if(r != INIT_SUCCEEDED) return r; if(!HalfInit()) return INIT_PARAMETERS_INCORRECT; if(!LockIn()) return INIT_FAILED; EventSetTimer(1); RulesStart();
+   int r = CoreInit(); if(r != INIT_SUCCEEDED) return r; if(!HalfInit()) return INIT_PARAMETERS_INCORRECT; if(!LockIn()) return INIT_FAILED; EventSetTimer(1); kAcct = KalpaAccount(InpDemoOnly); if(kAcct == 0) return INIT_FAILED;
+   if(kAcct == 1) KalpaReady(); else Log("WAIT;the broker has not filled in the account yet; checked every second, no trade before"); return INIT_SUCCEEDED;
+  }
+
+void KalpaReady()                                                                                                      // once the account is there and checked
+  {
+   RulesStart();
    lastM5 = iTime(_Symbol, PERIOD_M5, 0); lastH4 = iTime(_Symbol, PERIOD_H4, 0); dayStart = AccountInfoDouble(ACCOUNT_EQUITY); PartsNews();
    if(InpSetups) { setupsOn = SetupsInit() == INIT_SUCCEEDED; EventSetTimer(1); if(!setupsOn) Say("the 33 setups did not start; every other part runs without them"); }
-   Log(StringFormat("START;mode %d;most open risk %.1f%%;most trades a day %d;setups %s;spread %.2f", (int)InpMode, InpOpenRiskCapPct, InpMaxDay, setupsOn && ONE_WITH_SETUPS ? "in" : "out", SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID))); return INIT_SUCCEEDED;
+   Log(StringFormat("START;mode %d;most open risk %.1f%%;most trades a day %d;setups %s;spread %.2f", (int)InpMode, InpOpenRiskCapPct, InpMaxDay, setupsOn && ONE_WITH_SETUPS ? "in" : "out", SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID)));
   }
 
 void OnDeinit(const int reason)
@@ -49,10 +55,15 @@ void OnDeinit(const int reason)
    if(setupsOn) SetupsEnd(reason); EventKillTimer(); if(lockMine) { GlobalVariableDel(GV("LC", InpMagicBase)); GlobalVariableDel(GV("LT", InpMagicBase)); GlobalVariablesFlush(); Log("STOP;reason " + IntegerToString(reason) + ";open trades keep their stops at the broker"); }
   }
 
-void OnTimer() { WatchTimer(); if(setupsOn) SetupsTimer(); }
+void OnTimer()
+  {
+   if(kAcct != 1) { kAcct = KalpaAccount(InpDemoOnly); if(kAcct < 0) return; if(kAcct == 0) { Alert("KalpaOne: not a demo hedging account"); ExpertRemove(); return; } KalpaReady(); }
+   WatchTimer(); if(setupsOn) SetupsTimer();
+  }
 
 void OnTick()
   {
+   if(kAcct != 1) return;
    datetime d = iTime(_Symbol, PERIOD_D1, 0); if(d == 0) return; if(d != dayNow) { NewDay(d); PartsNews(); } if(setupsOn) SetupsTick(); if(Bars(_Symbol, PERIOD_D1) < 60 || Bars(_Symbol, PERIOD_H4) < 60) return;
    datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); if(OrdersTotal() > 0) CleanOrders(); if(InpHedge) Hedge();
    MqlDateTime x; TimeToStruct(d, x); if(x.day_of_week == 0 || x.day_of_week == 6) return; if(InpFormula || InpGrid || InpMartingale || InpHedge) { FiveDays(d); dayStartedLate = false; if(n5) Asia(d); if(n4) FourHours(); MonthStart(d); } if(InpRules) RulesTick(d); if(InpHalf) HalfTick();

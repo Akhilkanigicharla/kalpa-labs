@@ -24,6 +24,8 @@ input double InpMaxLot         = 0.10;     // largest lot of one order
 
 #define ONE_N    400                       // room for every part's number
 #define ONE_LOG  "kalpa_one"
+#define KALPA_OWN_TIMER
+#include "../kalpa_gold4/KalpaAccount.mqh"      // A604: nothing starts on an account that the broker has not filled in yet
 struct SWant { int id, side, orders; double stop, dist, budget, size, goalR, goal, units; datetime until; bool both; };
 CTrade   T;
 datetime dayNow = 0, lastTry[ONE_N], lastTick = 0, pauseTill = 0, lastModify = 0;
@@ -122,11 +124,6 @@ SWant Want(const int id, const int side, const double stop, const double dist, c
 
 int CoreInit()
   {
-   // right after a start the broker hasn't answered yet and the account reads as empty: wait up to 30 seconds, then refuse
-   for(int i = 0; i < 60 && (AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0); i++) Sleep(500);
-   if(AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0) { Print("KalpaOne: no answer from the broker yet, start it again"); return INIT_FAILED; }
-   if(InpDemoOnly && AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO) { Alert("KalpaOne is set to demo accounts only"); return INIT_FAILED; }
-   if(AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Alert("KalpaOne needs a hedging account"); return INIT_FAILED; }
    if(StringFind(_Symbol, "XAU") < 0 && StringFind(_Symbol, "GOLD") < 0) { Alert("KalpaOne: not gold"); return INIT_FAILED; }
    if(InpOpenRiskCapPct > 2.0 || InpFixedLot < 0 || InpMaxLot <= 0) { Alert("KalpaOne: limits above Akhil's 2%"); return INIT_PARAMETERS_INCORRECT; }
    T.SetDeviationInPoints(50); T.SetTypeFillingBySymbol(_Symbol); for(int i = 0; i < ONE_N; i++) lastTry[i] = 0; return INIT_SUCCEEDED;

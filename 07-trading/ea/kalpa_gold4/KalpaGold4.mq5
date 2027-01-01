@@ -56,22 +56,17 @@ datetime fiveBar = 0, lastTick = 0;
 double   dayStart = 0;
 bool     dayStartedLate = true;                // until the first tick after the start has marked touches that are already old
 
+#include "KalpaAccount.mqh"                // A604
+void KalpaReady() { dayStart = AccountInfoDouble(ACCOUNT_EQUITY); PrintFormat("GOLD4 start: %s, lot %.2f, cap %.1f%%, spread %.2f", _Symbol, InpFixedLot, InpOpenRiskCapPct, Spread()); BrainNews(lotFile, "kalpa_brain_lot.bin", FB_NAMES, 1); }
+
 int OnInit()
   {
-   // right after a start the broker hasn't answered yet and the account reads as empty: wait up to 30 seconds, then refuse
-   for(int i = 0; i < 60 && (AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0); i++) Sleep(500);
-   if(AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0) { Print("GOLD4: no answer from the broker yet, start it again"); return INIT_FAILED; }
-   if(InpDemoOnly && AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO)
-     { Print("GOLD4 refuses: this is not a demo account"); return INIT_FAILED; }
-   if(AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)
-     { Print("GOLD4 refuses: it needs a hedging account, so its trades stay apart from the other bot's"); return INIT_FAILED; }
+   if(!KalpaStart(InpDemoOnly)) return INIT_FAILED;                                  // A604: checks the account when the broker has filled it in
    if(StringFind(_Symbol, "XAU") < 0 && StringFind(_Symbol, "GOLD") < 0) { Print("GOLD4 refuses: not gold"); return INIT_FAILED; }
    if(InpOpenRiskCapPct > 2.0 || InpFixedLot < 0 || InpRiskPct > 1.0) { Print("GOLD4 refuses: limits above Akhil's 2%"); return INIT_PARAMETERS_INCORRECT; }
    T.SetTypeFillingBySymbol(_Symbol); T.SetDeviationInPoints(50);
    lastM5 = iTime(_Symbol, PERIOD_M5, 0); lastH4 = iTime(_Symbol, PERIOD_H4, 0);      // a restart never acts on a bar that closed before it
-   dayStart = AccountInfoDouble(ACCOUNT_EQUITY);
-   PrintFormat("GOLD4 start: %s, lot %.2f, cap %.1f%%, spread %.2f", _Symbol, InpFixedLot, InpOpenRiskCapPct, Spread());
-   BrainNews(lotFile, "kalpa_brain_lot.bin", FB_NAMES, 1); return INIT_SUCCEEDED;
+   return INIT_SUCCEEDED;
   }
 
 double Spread() { return SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID); }
@@ -283,6 +278,7 @@ void FiveDays(const datetime d)
 
 void OnTick()
   {
+   if(kAcct != 1) return;                                                          // A604: nothing before the account is checked
    datetime d = iTime(_Symbol, PERIOD_D1, 0); if(d == 0 || Bars(_Symbol, PERIOD_D1) < 60 || Bars(_Symbol, PERIOD_H4) < 60) return; MqlDateTime x; TimeToStruct(d, x);
    if(d != dayNow)                                                                // the day's first balance outlives a restart
      {

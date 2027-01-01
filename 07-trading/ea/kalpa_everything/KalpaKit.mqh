@@ -30,6 +30,7 @@ input string InpOff            = "";       // rule numbers to leave out, like ",
 input bool   InpNoOpposite     = false;    // funded account: some firms forbid a buy and a sell on gold at the same time; then the later one is not taken
 input double InpFirmFloor      = 0.0;      // funded account: the lowest equity the firm allows, in dollars (0 = off). No trade whose stop could take the account near it
 input double InpFirmDayPct     = 0.0;      // funded account: the firm's daily loss limit in % (0 = off). No trade whose stop could pass 80% of it
+#include "../kalpa_gold4/KalpaAccount.mqh"   // A604
 
 #define NRULE 64
 CTrade   T;
@@ -128,11 +129,7 @@ void Manage(const bool newM5)
 
 int KitInit()
   {
-   // right after a start the broker hasn't answered yet and the account reads as empty: wait up to 30 seconds, then refuse
-   for(int i = 0; i < 60 && (AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0); i++) Sleep(500);
-   if(AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0) { Print("Kalpa: no answer from the broker yet, start it again"); return INIT_FAILED; }
-   if(InpDemoOnly && AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO) { Alert("This Kalpa bot is for demo accounts only"); return INIT_FAILED; }
-   if(AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Alert("This Kalpa bot needs a hedging account"); return INIT_FAILED; }
+   if(!KalpaStart(InpDemoOnly)) return INIT_FAILED;                              // A604: checks the account when the broker has filled it in
    T.SetDeviationInPoints(50); T.SetTypeFillingBySymbol(_Symbol); for(int i = 0; i < NRULE; i++) lastTry[i] = 0; return INIT_SUCCEEDED;
   }
 

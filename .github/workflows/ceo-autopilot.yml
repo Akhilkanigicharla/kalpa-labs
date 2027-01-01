@@ -74,7 +74,7 @@ jobs:
             python3 00-hq/tools/company_map.py --print  # role cards for the brain's /agent and the control room's map
             git add 00-hq/tasks/*.json 00-hq/log/ceo 00-hq/status/money.json 00-hq/status/company-map.json
             git diff --cached --quiet && { echo "nothing new to save"; exit 0; }
-            git commit -q -m "ceo-autopilot: money note + tasks $(TZ=Asia/Kolkata date +%F)"
+            git commit -q -m "ceo-autopilot: money note + tasks $(TZ=Asia/Kolkata date +%F) [skip render]"
             git push -q origin HEAD:main && exit 0
             sleep $((i * 15))
           done; exit 1

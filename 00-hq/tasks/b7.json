@@ -1703,5 +1703,30 @@
   "reviewed": "2027-01-01T01:27:05Z",
   "review_note": "free editor accepted (gemma-4-31b-it): The draft follows all formatting and content constraints, including the UNVERIFIED marker and the required disclaimer.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b7-stat-check-20270102",
+  "world": "b7",
+  "priority": "P1",
+  "owner": "Pramana",
+  "title": "Statistics check: the main number in the final gold bot report",
+  "details": "Follow your SOP for the headline profit figure in the report. Count every version tried before this one was picked. Research only: no trading advice, and nothing is changed in the bot.",
+  "status": "todo",
+  "read": [
+   "07-trading/research/final-gold-bot-2026-12-23.md"
+  ],
+  "created": "2027-01-02T00:00:00Z",
+  "recurring": "stat-check",
+  "role": "rnd-statistician",
+  "playbook": "statistician",
+  "kind": "reasoning",
+  "context_chars": 30000,
+  "updated": "2027-01-01T18:34:44Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Claim: \"Profit, costs twice | v2.0 (v1.9 + desk rule) | **$10,775**\"\n\nChain:\n- Measured total profit for v2.0 from 2017 to Dec 2026.\n- 1 backtest run (run 51310637708).\n- Real-money execution data is missing.\n- Compared against v1.9 profit of $9,498.\n- 9 versions/trials (v1.9 plus trials T0111-T0118).\n- Monte Carlo shows a 29.8% chance of a losing year.\n\nEffect and range: $10,775; range not given.\n\nWeakest link: Reliance on a single historical backtest path.\n\nNext test: 1 real-money month, 20 trades, profit > 0 after slippage.\n\nVerdict: WEAK - High annual variance and single-path backtest.\n\nSources: `07-trading/research/final-gold-bot-2026-12-23.md`",
+   "gemma-4-31b-it"
+  ]
  }
 ]

@@ -5,7 +5,8 @@ on:
   push:
     branches: [gold-hedge-90]
     paths:
-      - "07-trading/ea/kalpa_gold4/KalpaGold4.mq5"
+      - "07-trading/ea/kalpa_gold4/*.mq5"
+      - "07-trading/ea/kalpa_gold4/*.mqh"
       - ".github/workflows/kalpa-gold4-compile.yml"
   workflow_dispatch:
 permissions:
@@ -20,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install MetaTrader 5 (MetaQuotes installer)
+        if: hashFiles('07-trading/ea/kalpa_gold4/Gold4Model.mqh') != ''   # the brain's file comes from gold-brain.yml
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -33,6 +35,7 @@ jobs:
           Start-Sleep -Seconds 20
           Get-Process -Name terminal64, mt5setup, metaeditor64 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
       - name: Unpack the standard library (start the terminal once, portable)
+        if: hashFiles('07-trading/ea/kalpa_gold4/Gold4Model.mqh') != ''   # the brain's file comes from gold-brain.yml
         shell: pwsh
         run: |
           $dir = "C:\Program Files\MetaTrader 5"
@@ -52,6 +55,7 @@ jobs:
           "MQL5_INC=$inc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           Write-Host "include folder: $inc"
       - name: Compile KalpaGold4
+        if: hashFiles('07-trading/ea/kalpa_gold4/Gold4Model.mqh') != ''   # the brain's file comes from gold-brain.yml
         shell: pwsh
         run: |
           $dir = "C:\Program Files\MetaTrader 5"
@@ -69,6 +73,7 @@ jobs:
           if (-not (Test-Path "$src\KalpaGold4.ex5")) { throw "no KalpaGold4.ex5 produced" }
           Write-Host ("ex5 bytes: " + (Get-Item "$src\KalpaGold4.ex5").Length)
       - name: Commit the .ex5 and the log to this branch
+        if: hashFiles('07-trading/ea/kalpa_gold4/Gold4Model.mqh') != ''   # the brain's file comes from gold-brain.yml
         shell: bash
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

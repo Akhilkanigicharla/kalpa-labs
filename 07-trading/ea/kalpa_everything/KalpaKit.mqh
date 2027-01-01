@@ -2,9 +2,12 @@
 // +0.5R stop to entry plus costs, +1.5R to +0.5R, +2.5R to +1.5R, from +4R 60% of the best. Only the stop closes a losing trade: a rule's
 // own exit closes a trade only once it covers its costs, otherwise the stop keeps it. Every trade has its stop at the broker from the start.
 #include <Trade/Trade.mqh>
+#include "../kalpa_gold4/KalpaBrain.mqh"
 
 input bool   InpDemoOnly       = true;     // refuse to start on a real-money account
-input double InpLot            = 0.01;     // lot of every trade
+input double InpFixedLot       = 0.0;      // 0 = dynamic lot: sized by risk, and the brain picks 0.5x to 1.5x (above 0 = that lot for every trade)
+input double InpRiskPct        = 0.25;     // % of equity at risk in a trade of normal size
+input double InpMaxLot         = 0.10;     // largest lot of one order
 input double InpOpenRiskCapPct = 2.0;      // most % of equity at risk in every open gold trade of this account, other bots' too
 input double InpDayStopPct     = 1.0;      // no new trade after the account loses this % in a day
 input int    InpMaxDay         = 15;       // most new trades a day of the everything version (KalpaEvery's trades count too)
@@ -69,11 +72,13 @@ void Enter(const int rule, const int side, double stop, const double dist = 0, c
   {
    if(StringFind(InpOff, "," + IntegerToString(rule) + ",") >= 0 || Mine(rule) || TimeCurrent() - lastTry[rule] < 60) return; lastTry[rule] = TimeCurrent();
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid; if(stop <= 0) stop = e - side * dist;
-   double R = side * (e - stop), eq = AccountInfoDouble(ACCOUNT_EQUITY), risk = R * Money() * InpLot; int opened, lost; Today(opened, lost, rule);
-   string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= InpPartLosers ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : OpenRisk() + risk > eq * InpOpenRiskCapPct / 100 ? "2% limit" : "";
-   string t = RName[rule] + (side > 0 ? ";buy" : ";sell") + StringFormat(";entry %.2f;stop %.2f;R %.2f", e, stop, R); if(why != "") { if(why != "trades a day") Log("NOT TAKEN;" + t + ";" + why); return; }
+   double R = side * (e - stop), eq = AccountInfoDouble(ACCOUNT_EQUITY), room = eq * InpOpenRiskCapPct / 100 - OpenRisk(), lot = InpFixedLot; int opened, lost; Today(opened, lost, rule);
+   string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= InpPartLosers ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";
+   if(why == "" && lot <= 0) { lot = DynamicLot(eq * InpRiskPct / 100, BrainSize(InpMagicBase, InpMagicBase + NRULE - 1, InpMagicBase + rule, side, R), R, Money(), InpMaxLot); if(lot <= 0) why = "0.01 lot is over twice the trade's budget"; }
+   if(why == "" && R * Money() * lot > room) { lot = MathFloor(room / (R * Money()) / 0.01 + 1e-9) * 0.01; if(lot < 0.01) why = "2% limit"; }
+   string t = RName[rule] + (side > 0 ? ";buy" : ";sell") + StringFormat(";entry %.2f;stop %.2f;R %.2f;lot %.2f;%s", e, stop, R, lot, brainSaid); if(why != "") { if(why != "trades a day") Log("NOT TAKEN;" + t + ";" + why); return; }
    double tp = goal > 0 ? Norm(e + side * goal) : 0; string c = "KX " + IntegerToString(rule) + " " + RName[rule]; if(StringLen(c) > 30) c = StringSubstr(c, 0, 30); T.SetExpertMagicNumber(InpMagicBase + rule);
-   bool ok = side > 0 ? T.Buy(InpLot, _Symbol, 0, Norm(stop), tp, c) : T.Sell(InpLot, _Symbol, 0, Norm(stop), tp, c); ok = ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL);
+   bool ok = side > 0 ? T.Buy(lot, _Symbol, 0, Norm(stop), tp, c) : T.Sell(lot, _Symbol, 0, Norm(stop), tp, c); ok = ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL);
    Log((ok ? "IN;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t); if(ok && until > 0) GlobalVariableSet("KXU_" + IntegerToString(InpMagicBase + rule), (double)until); else GlobalVariableDel("KXU_" + IntegerToString(InpMagicBase + rule));
   }
 
@@ -86,7 +91,7 @@ void Manage(const bool newM5)
       ulong k = PositionGetTicket(i); if(k == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue; long m = PositionGetInteger(POSITION_MAGIC); if(m < InpMagicBase || m >= InpMagicBase + NRULE) continue;
       int rule = (int)(m - InpMagicBase), s = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1; double e = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL), tp = PositionGetDouble(POSITION_TP), px = s > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK);
       string id = IntegerToString((long)k), gr = "KXR_" + id, gb = "KXB_" + id, gw = "KXW_" + id, gu = "KXU_" + IntegerToString(m);
-      if(!GlobalVariableCheck(gr)) { if(sl <= 0 || s * (e - sl) <= 0) continue; GlobalVariableSet(gr, s * (e - sl)); GlobalVariablesFlush(); }
+      if(!GlobalVariableCheck(gr)) { if(sl <= 0 || s * (e - sl) <= 0) continue; GlobalVariableSet(gr, s * (e - sl)); BrainKeep(k, s * (e - sl), PositionGetDouble(POSITION_VOLUME), Money()); GlobalVariablesFlush(); }
       double R = GlobalVariableGet(gr), best = MathMax(GlobalVariableCheck(gb) ? GlobalVariableGet(gb) : 0, s * (px - e) / R), w = -1; GlobalVariableSet(gb, best);
       if(best >= 0.5) w = InpCost / R; if(best >= 1.5) w = MathMax(w, 0.5); if(best >= 2.5) w = MathMax(w, 1.5); if(best >= 4.0) w = MathMax(w, 0.6 * best);
       double gap = (SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point, ns = Norm(e + s * w * R);

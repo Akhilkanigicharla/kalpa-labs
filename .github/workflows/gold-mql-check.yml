@@ -1,9 +1,10 @@
+# The brain's yearly files come from the gold-brain run named below; gold-brain.yml runs this check by itself after training.
 # A651 (1 Jan 2027): runs the demo bots' own MQL5 code over every 1-minute price and compares it with the Python test, signal by signal. Research only: no server, no orders.
 name: gold-mql-check
 on:
   push:
     branches: [gold-hedge-90]
-    paths: ["07-trading/ea/mql_check/*", "07-trading/ea/kalpa_gold4/*.mq5", "07-trading/ea/kalpa_everything/*.mq5", "07-trading/ea/kalpa_everything/*.mqh", ".github/workflows/gold-mql-check.yml"]
+    paths: [".github/workflows/gold-mql-check.yml"]
 permissions: { contents: read, actions: read }
 concurrency: { group: gold-mql-check, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }

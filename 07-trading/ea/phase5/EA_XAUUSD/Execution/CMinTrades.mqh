@@ -23,7 +23,8 @@ class CMinTrades
 {
    static datetime s_day;        // server day the counters below belong to
    static datetime s_read;       // last count from history (once a minute)
-   static int      s_count;      // mix trades opened today + mix orders waiting
+   static int      s_count;      // mix trades opened today + mix orders waiting (for the maximum)
+   static int      s_open;       // mix trades opened today (for the minimum; A600: waiting grid orders are not trades)
    static int      s_taken;      // setups taken past an ML filter today
    static int      s_capped;     // setups refused at the daily maximum today
    static int      s_filtered;   // ML filter skips seen today
@@ -49,7 +50,7 @@ class CMinTrades
          Logger.Info("MIX", StringFormat("MIN_TRADES %s: %d mix trades (at least %d, at most %d) %s; taken past an ML filter %d of %d skips; refused at the maximum %d",
                      TimeToString(s_day, TIME_DATE), n, inp_MinDailyTrades, Config.MaxDailyTrades, why, s_taken, s_filtered, s_capped));
       }
-      s_day = d; s_read = 0; s_count = 0; s_taken = 0; s_capped = 0; s_filtered = 0;
+      s_day = d; s_read = 0; s_count = 0; s_open = 0; s_taken = 0; s_capped = 0; s_filtered = 0;
    }
 
    //--- mix trades opened in [from, to) on this symbol (entry deals)
@@ -72,7 +73,7 @@ class CMinTrades
       Roll();
       datetime now = TimeTradeServer();
       if(s_read != 0 && now - s_read < 60) return s_count;
-      int n = Opened(s_day, now + 60);
+      int n = Opened(s_day, now + 60); s_open = n;
       for(int k = OrdersTotal() - 1; k >= 0; k--)
       {
          ulong t = OrderGetTicket(k);
@@ -107,7 +108,7 @@ public:
    static bool Take(const string name, const string filter)
    {
       if(inp_MinDailyTrades <= 0) return false;
-      int n = Count(), due = Due();
+      Count(); int n = s_open, due = Due();
       s_filtered++;
       if(n >= due || n >= Config.MaxDailyTrades) return false;
       s_taken++;
@@ -129,6 +130,7 @@ public:
 datetime CMinTrades::s_day = 0;
 datetime CMinTrades::s_read = 0;
 int      CMinTrades::s_count = 0;
+int      CMinTrades::s_open = 0;
 int      CMinTrades::s_taken = 0;
 int      CMinTrades::s_capped = 0;
 int      CMinTrades::s_filtered = 0;

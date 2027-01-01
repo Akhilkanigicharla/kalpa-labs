@@ -65,6 +65,13 @@ input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, 
 input double   inp_W_FriendSMC       = 0.0;    // A468: friend's sweep -> CHoCH -> FVG M15 entry with our 24 h exit (F1: passed the money test on FTMO 2-Step and The5ers High Stakes only)
 input double   inp_W_OBStrong        = 0.0;    // A463: strong order-block first retest, H1 zones (A462: +0.211R, last two years -0.037R; on by Akhil's decision 9 Dec 2026)
 input double   inp_W_VwapFail        = 0.0;    // A491: VWAP band breakout fail, M5 (research/vwap_breakout_fail.py, trial 603); off unless a preset turns it on
+input double   inp_W_Grid            = 0.0;    // A600: grid M15 on (> 0) or off (0); the lot is inp_GridLot, not this weight
+input int      inp_GridLevels        = 2;      // A600: limit orders each side of price (1-5)
+input double   inp_GridStepAtr       = 1.0;    // A600: gap between levels = this x ATR(14, M15)
+input double   inp_GridStopSteps     = 1.5;    // A600: each order's stop, in gaps beyond its entry (at the broker)
+input double   inp_GridTpSteps       = 1.0;    // A600: each order's target, in gaps (the grid takes one gap back)
+input int      inp_GridMaxOpen       = 2;      // A600: most grid trades open at once (no averaging down past this)
+input double   inp_GridLot           = 0.01;   // A600: fixed lot per grid order (smallest)
 input bool     inp_MixBrainAll       = false;  // A491: the ML brain (CBrainAll) checks every entry outside the A443 gate; it blocks only the setups where its skips made money in the replay, and logs its view on the rest; no price history = no trade
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
@@ -73,7 +80,7 @@ input double   inp_MixTargetR        = 2.0;    // A387: target of the limit-orde
 input bool     inp_MixKeepSlow       = false;  // A389: true = 12h+ limit orders rest through rollover/news/spike gates (A376). Off: the live-matched backtests (A386, A388) cancel on every gate, and that tested better
 input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Above 0 = place a limit order only when the brain's score is at least this (0 = off)
 
-#define MIX_N 33
+#define MIX_N 34
 #define MIX_FRESH 0
 #define MIX_QM    1
 #define MIX_EMA9  2
@@ -86,6 +93,7 @@ input double   inp_BrainMin          = 0.0;    // A394: quant brain filter. Abov
 #define MIX_SMC  10   // A468: friend's A+ SMC entry (research/friend_smc.py + friend_smc_enh.py F1)
 #define MIX_OB    9   // A463: strong order-block first retest (research/ob_strength.py, strong tier)
 #define MIX_WILL  6   // A434: Williams volatility breakout: day open +/- 0.5 x previous day range, stop 0.5 x range, bailout at the first profitable day open, 6-day cap
+#define MIX_GRID 12   // A600: grid M15 (Akhil 1 Jan 2027: "Deploy grid trading"): ladder of 0.01 limits, each with its own stop and target, his steps, inside the 2% cap
 
 struct MixStrat
 {
@@ -427,7 +435,6 @@ private:
       int q = n; while(q > 0 && m_hist_t[q - 1] > t) { m_hist_t[q] = m_hist_t[q - 1]; m_hist_i[q] = m_hist_i[q - 1]; m_hist_r[q] = m_hist_r[q - 1]; q--; }
       m_hist_t[q] = t; m_hist_i[q] = i; m_hist_r[q] = r;
    }
-
    //--- ml_meta.past_mean: mean R of the last 20 closed trades (of strategy i, or all when i < 0) that closed before ti; 0 when none
    double PastMean(datetime ti, int i)
    {
@@ -440,7 +447,6 @@ private:
       }
       return (k > 0) ? s / k : 0.0;
    }
-
    //--- the account's closed mix trades from history, at start (R = net P&L / risk $ in the entry comment, as OnTransaction)
    void HistRebuild()
    {
@@ -471,7 +477,6 @@ private:
       }
       Logger.Info("MIX", StringFormat("ML gate: %d closed mix trades loaded for the track-record inputs", ArraySize(m_hist_t)));
    }
-
    //--- A443: research/ml_meta.py features() at entry minute ti (bar close of the signal), member code mc, side, stop distance
    bool MlFeatures(int i, int mc, int side, double dist, datetime ti, double &x[], bool &nan[])
    {
@@ -552,7 +557,6 @@ private:
       x[21] = PastMean(ti, i); x[22] = PastMean(ti, -1);
       return true;
    }
-
    //--- A517-A519 (v1.9): wild-gold skip. Donchian H1 (member 2) and pullback M15 (member 4) lost money on days when
    //    gold's daily range runs far above normal. Ratio = ATR14 of the last completed day / median of that ATR over the
    //    last 100 completed days (research/brain_findings.py vol_ratio). Not enough history = trade as v1.8.
@@ -575,7 +579,6 @@ private:
       if(!ok) Logger.Info("MIX", StringFormat("%s wild-gold skip: day ATR %.2f / 100-day median %.2f = %.2f > %.2f", m_s[i].name, now, med, ratio, inp_WildGoldCut));
       return ok;
    }
-
    //--- A443: true = trade allowed (gate off, not a gated member, or p >= base)
    bool MlPass(int i, int side, double dist, datetime bar)
    {
@@ -599,7 +602,6 @@ private:
       Logger.Info("MIX", StringFormat("%s ML p=%.3f base=%.3f%s -> %s", m_s[i].name, p, b, src, ok ? "take" : "skip"));
       return ok || CMinTrades::Take(m_s[i].name, "ML gate");   // A596: minimum trades a day
    }
-
    //--- A450/A461/A463: market order with stop AND target, behind the same sizing, risk-room, order and dry-run checks
    void SendBracket(int i, datetime bar, int side, double stop_px, double tp_px, double min_dist = 1.5)
    {
@@ -625,7 +627,6 @@ private:
                             : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(stop_px, _Digits), NormalizeDouble(tp_px, _Digits), cm);
       { string al = StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, stop_px, tp_px, (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); CForecastGate::TradeAlert(al); }
    }
-
    //--- Wilder ATR(14) (pandas ewm alpha 1/14, adjust False, from the oldest bar loaded) of rates[] oldest-first, value at index k
    double WilderAtr(const MqlRates &r[], int k)
    {
@@ -639,7 +640,6 @@ private:
       }
       return a;
    }
-
    //--- A450: research/volume_profile.py signals(), trial 596 (time at price). The H1 bar that just closed is k.
    bool VpSignal(datetime bar, int &side, double &stop, double &tp)
    {
@@ -678,7 +678,6 @@ private:
       stop = poc; tp = c + side * rg;
       return true;
    }
-
 
    //--- A468: research/friend_smc.py signals(): the friend's M15 state machine replayed over the last 400 bars; q = the bar that just closed
    bool SmcSignal(datetime bar, int &side, double &stop)
@@ -739,7 +738,6 @@ private:
       if(chS && e9 < e21 && !h1Bull && fvgS) { side = -1; stop = runHi + 0.10 * a; return true; }
       return false;
    }
-
    //--- A491: session VWAP of the typical price and +/- 2 standard deviations (equal weight per M1 bar) from the
    //--- server day's first minute through the M1 bar starting at `last` (research/vwap_wave.py bands)
    bool VwapBands(datetime day, datetime last, double &vw, double &up, double &dn)
@@ -753,7 +751,6 @@ private:
       up = vw + 2.0 * sd; dn = vw - 2.0 * sd;
       return true;
    }
-
    //--- A491: research/vwap_breakout_fail.py, trial 603. q = the M5 bar that just closed, k = the one before it.
    bool VwfSignal(datetime bar, int &side, double &stop, double &tp)
    {
@@ -779,7 +776,6 @@ private:
       stop = (s == -1) ? MathMax(f[0].high, f[1].high) + 0.10 : MathMin(f[0].low, f[1].low) - 0.10;
       return true;
    }
-
    //--- A461: research/exhaustion_mean.py, trial 605. q = the M5 bar that just closed.
    bool EmtSignal(datetime bar, int &side, double &stop, double &tp)
    {
@@ -814,7 +810,6 @@ private:
       }
       return false;
    }
-
    int EmtSetup(const MqlRates &f[], const double &atr[], int k)
    {
       if(atr[k] <= 0) return 0;
@@ -837,7 +832,6 @@ private:
       if(dns >= 6 && f[k].close <= vw - 2.0 * atr[k] && f[k].low <= ll && low_w >= 0.5 * rg) return 1;
       return 0;
    }
-
    //--- A463: research/ob_strength.py strong tier. Called on each closed M1 bar: does it make the FIRST touch of a live strong zone?
    bool ObSignal(datetime bar, int &side, double &stop, double &tp_r)
    {
@@ -876,7 +870,6 @@ private:
       }
       return false;
    }
-
    bool ObStrong(const MqlRates &h[], const double &atr[], int k, int s)
    {
       if(atr[k] <= 0) return false;
@@ -895,7 +888,6 @@ private:
       }
       return (mv >= 2.0 * atr[k] && allc);
    }
-
    bool Ema9Signal(const MixBars &b, int &side, double &stop)
    {
       MixLv lv[];
@@ -954,7 +946,6 @@ private:
       }
       return false;
    }
-
    //--- open positions / pendings of strategy i
    //--- A438: is any lower-timeframe trend trade open (Donchian H1/M30, pullback M15/M5)?
    bool LowerBusy()
@@ -966,7 +957,6 @@ private:
       }
       return false;
    }
-
    //--- A497: how many trades of setup i may be open at once (only the four lower trend setups may stack)
    int MaxPerSetup(int i)
    {
@@ -974,7 +964,6 @@ private:
                    (m_s[i].kind == MIX_PULL  && (m_s[i].tf == PERIOD_M15 || m_s[i].tf == PERIOD_M5));
       return stack ? MathMax(1, MathMin(5, inp_MixMaxPerSetup)) : 1;
    }
-
    int Positions(int i)
    {
       int k = 0;
@@ -995,14 +984,12 @@ private:
       }
       return k;
    }
-
    double ValuePerPriceLot() const
    {
       double tv = SymbolInfoDouble(EA_SYMBOL, SYMBOL_TRADE_TICK_VALUE);
       double ts = SymbolInfoDouble(EA_SYMBOL, SYMBOL_TRADE_TICK_SIZE);
       return (ts > 0) ? tv / ts : 0.0;
    }
-
    //--- risk $ of all open mix positions + pendings
    double OpenRisk()
    {
@@ -1036,7 +1023,6 @@ private:
       }
       return risk;
    }
-
    //--- lot for a stop distance; min lot used only if real risk stays <= 1.5x target, else 0 (skip)
    //    A336 (#3/#4): spread added to the stop distance, minimum stop distance, hard lot cap
    // A421 cushion sizing (CPPI): 1.0 at or above the start size, 0 at the firm's loss limit, straight line between.
@@ -1048,7 +1034,6 @@ private:
       double left = AccountInfoDouble(ACCOUNT_EQUITY) - (inp_AccountSize - room);
       return MathMax(0.0, MathMin(1.0, left / room));
    }
-
    double Lot(int i, double dist, double &risk_usd)
    {
       double eq = AccountInfoDouble(ACCOUNT_EQUITY);
@@ -1092,7 +1077,6 @@ private:
       risk_usd = lot * eff * vpp;
       return NormalizeDouble(lot, 2);
    }
-
    //--- A336 (#25): retry a failed delete/close of the same ticket at most every 10 s
    bool Throttled(ulong tk)
    {
@@ -1107,7 +1091,6 @@ private:
       m_thr_tk[m_thr_i] = tk; m_thr_t[m_thr_i] = TimeCurrent();
       m_thr_i = (m_thr_i + 1) % 32;
    }
-
    //--- A336 (#7): a pending of strategy i placed for this bar already exists (bar time in comment)
    bool PendingForBar(int i, datetime bar)
    {
@@ -1120,7 +1103,6 @@ private:
       }
       return false;
    }
-
    //--- A336 (#5/#6/#16): the mix passes the same guards as the main entry. Cached 1 s.
    //    Rollover, session hard rules (weekend / Monday grace / Friday cutoff), spread,
    //    circuit breaker, news guard (post-news buffer), cooldown, daily limits, calendar
@@ -1148,7 +1130,6 @@ private:
       m_gate_ok = ok; m_gate_why = why; m_gate_hard = hard;
       return ok;
    }
-
    bool RoomFor(double risk_usd)
    {
       double cap = AccountInfoDouble(ACCOUNT_EQUITY) * inp_MixMaxOpenRiskPct / 100.0;
@@ -1173,7 +1154,6 @@ private:
       }
       return true;
    }
-
    //--- A335: no new entries while the spread is too wide or right after a spike bar
    bool MarketCalm(string &why)
    {
@@ -1191,7 +1171,6 @@ private:
       else { why = "atr_unavailable"; return false; }          // A336 (#16): fail closed
       return true;
    }
-
    //--- A336 (#26): a limit order rejected for its filling mode is retried once with RETURN
    bool SendLimit(bool buy, double lot, double en, double sl, double tp, string cm)
    {
@@ -1208,7 +1187,6 @@ private:
       }
       return ok;
    }
-
    //--- A394: the brain's 15 inputs for the setup found on the last closed bar, then its score (0..1).
    //    Mirrors research/brain_mt5.py inputs() line by line; -1 = not enough bars (the setup is then skipped).
    double BrainScoreOf(const MixBars &b, int i, datetime bar, double top, double stop)
@@ -1250,9 +1228,39 @@ private:
       x[14] = (top - stop) / top;                              // stop_pct
       return BrainScore(x);
    }
-
+   //--- A600: grid M15. Each new M15 bar with no grid order waiting: buy limits k gaps below and sell limits k gaps above the
+   //    price (k = 1..inp_GridLevels), gap = inp_GridStepAtr x ATR(14, M15), fixed inp_GridLot. Every order carries its stop
+   //    (inp_GridStopSteps gaps) and target (inp_GridTpSteps gaps) at the broker; his steps (CProfitLock) and the no-loss-close
+   //    rule apply as to every mix trade; each order passes the daily maximum, the 2% open-risk cap (RoomFor) and OrderAllowed.
+   //    No averaging down: at most inp_GridMaxOpen grid trades open, and never a second order within half a gap of an open one.
+   void ActGrid(int i, datetime bar)
+   {
+      if(Pendings(i) > 0 || Positions(i) >= MathMax(1, MathMin(5, inp_GridMaxOpen))) return;
+      string why; if(!GateOk(why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
+      double a[1]; MqlTick tk;
+      if(m_atr15 == INVALID_HANDLE || CopyBuffer(m_atr15, 0, 1, 1, a) != 1 || a[0] <= 0 || !SymbolInfoTick(EA_SYMBOL, tk)) return;
+      double gap = MathMax(0.5, MathMin(3.0, inp_GridStepAtr)) * a[0], vpp = ValuePerPriceLot(), spread = MathMax(0.0, tk.ask - tk.bid);
+      double dist = MathMax(0.5, inp_GridStopSteps) * gap, tpd = MathMax(0.25, inp_GridTpSteps) * gap, lot = MathMax(0.01, inp_GridLot), mid = (tk.ask + tk.bid) / 2.0;
+      if(dist < MathMax(inp_MinStopUsd, 3.0 * spread)) { Logger.Info("MIX", StringFormat("%s skipped: stop %.2f < min", m_s[i].name, dist)); return; }
+      for(int k = 1; k <= MathMax(1, MathMin(5, inp_GridLevels)); k++)
+         for(int s = 1; s >= -1; s -= 2)
+         {
+            double en = mid - s * k * gap, sl = en - s * dist, tp = en + s * tpd, r_usd = lot * (dist + spread) * vpp; bool near = false;
+            for(int p = PositionsTotal() - 1; p >= 0; p--)
+               if(PositionGetTicket(p) && PositionGetInteger(POSITION_MAGIC) == Magic(i) && MathAbs(PositionGetDouble(POSITION_PRICE_OPEN) - en) < 0.5 * gap) near = true;
+            if(near || CMinTrades::AtMax(m_s[i].name) || !RoomFor(r_usd)) continue;
+            if(!OrderAllowed(s, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); continue; }
+            string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
+            if(Config.DryRun) { Logger.Info("MIX", StringFormat("DRY-RUN %s %s limit %.2f (not sent)", m_s[i].name, s > 0 ? "BUY" : "SELL", en)); continue; }
+            m_trade.SetExpertMagicNumber(Magic(i));
+            bool ok = SendLimit(s > 0, lot, en, sl, tp, cm);
+            string al = StringFormat("%s %s limit %.2f lot=%.2f sl=%.2f tp=%.2f gap=%.2f ok=%d rc=%d", m_s[i].name, s > 0 ? "BUY" : "SELL", en, lot, sl, tp, gap, (int)ok, m_trade.ResultRetcode());
+            Logger.Info("MIX", al); CForecastGate::TradeAlert(al);
+         }
+   }
    void Act(int i, datetime bar)
    {
+      if(m_s[i].kind == MIX_GRID) { ActGrid(i, bar); return; }   // A600
       if(Positions(i) >= MaxPerSetup(i) || Pendings(i) > 0) return;   // A336 (#7): one trade OR one pending per strategy; A497: the four lower trend setups may stack
       if(PendingForBar(i, bar) || CSetupDayStop::Off(i, m_s[i].name)) return;   // A336 (#7): never twice for the same bar; A565: setup day stop
       string why;
@@ -1476,7 +1484,6 @@ private:
       { string al = StringFormat("%s %s limit %.2f lot=%.2f sl=%.2f tp=%.2f until %s ok=%d rc=%d", m_s[i].name,
                   mirror ? "SELL" : "BUY", en, lot, sl, tp, TimeToString(exp), (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); CForecastGate::TradeAlert(al); }
    }
-
    //--- expire pendings after `wait` bars, close trades after `hold` bars, first fill cancels other pendings
    void Housekeep()
    {
@@ -1487,7 +1494,7 @@ private:
          int i = (int)(OrderGetInteger(ORDER_MAGIC) - Config.MagicNumber - MIX_MAGIC_OFFSET);
          if(i < 0 || i >= MIX_N) continue;
          datetime placed = (datetime)OrderGetInteger(ORDER_TIME_SETUP);
-         if(TimeCurrent() - placed >= m_s[i].wait * PeriodSeconds(m_s[i].tf) || Positions(i) > 0)
+         if(TimeCurrent() - placed >= m_s[i].wait * PeriodSeconds(m_s[i].tf) || (Positions(i) > 0 && m_s[i].kind != MIX_GRID))   // A600: a grid fill keeps its other levels
          {
             if(Throttled(tk)) continue;                               // A336 (#25)
             MarkTry(tk);
@@ -1597,7 +1604,6 @@ private:
          }
       }
    }
-
 public:
    CMixEngine() : m_atr15(INVALID_HANDLE), m_ready(false), m_last_news_check(0),
                   m_gate_time(0), m_gate_ok(false), m_gate_hard(true), m_keep_slow(false), m_gate_why(""), m_gate_logged(""), m_thr_i(0), m_vp_next(0), m_emt_busy(0), m_vwf_day(0), m_vwf_n(0), m_vwf_last(0), m_smc_day(0), m_smc_n(0)
@@ -1605,14 +1611,12 @@ public:
       ArrayInitialize(m_thr_tk, 0);
       ArrayInitialize(m_thr_t, 0);
    }
-
    //--- A336 (#28)
    void Shutdown()
    {
       if(m_atr15 != INVALID_HANDLE) { IndicatorRelease(m_atr15); m_atr15 = INVALID_HANDLE; }
       m_ready = false;
    }
-
    //--- A336 (#7): bar times known? (iTime returns 0 until history is loaded)
    bool TryReady()
    {
@@ -1628,7 +1632,6 @@ public:
       Logger.Info("MIX", "Mix engine ready (bar history loaded)");
       return true;
    }
-
    //--- A336 (#29): streak sizing survives a restart (sign of each strategy's last closed trade)
    void RebuildStreaks()
    {
@@ -1652,7 +1655,6 @@ public:
          m_s[i].last_r = (pnl > 0) ? 1.0 : -1.0;
       }
    }
-
    bool Init()
    {
       m_fcMult = 1.0; m_szSide = 0; CForecastGate::LogBrokerCosts(); CFinalBrain::Start(); CMinTrades::Start();                         // A562: broker swap / spread for the real-money check                               // A562: swap, spread, contract for the real-money check
@@ -1690,6 +1692,7 @@ public:
       Def(30, "Order block strong",     PERIOD_M1,  MIX_OB,     0,  1, 1440,  inp_W_OBStrong);      // A463: 24 h time exit
       Def(31, "Friend SMC M15",         PERIOD_M15, MIX_SMC,    0,  1, 96,    inp_W_FriendSMC);     // A468: 24 h time exit (96 M15 bars)
       Def(32, "VWAP fail M5",           PERIOD_M5,  MIX_VWF,    0,  1, 0,     inp_W_VwapFail);      // A491: exit at 23:45 in Housekeep
+      Def(33, "Grid M15",               PERIOD_M15, MIX_GRID,   0,  4, 96,    inp_W_Grid);          // A600: orders live 1 hour, 24 h time exit (in profit only)
       m_atr15 = iATR(EA_SYMBOL, PERIOD_M15, 14);
       m_trade.SetTypeFillingBySymbol(EA_SYMBOL);
       m_trade.SetDeviationInPoints((ulong)MathMax(1.0, MathRound(Config.PipsToPoints(Config.SlippageMax))));
@@ -1701,7 +1704,6 @@ public:
                   MIX_N, inp_MixRiskPct, inp_MixMaxOpenRiskPct, inp_MixMaxLot, inp_MinStopUsd, (int)Config.DryRun, (int)m_ready));
       return true;
    }
-
    //--- every tick while trading is allowed
    void OnTick()
    {
@@ -1729,7 +1731,6 @@ public:
          Act(i, bar);
       }
    }
-
    //--- while suspended: keep time exits, no new orders
    void Manage() { if(m_ready) Housekeep(); }
 
@@ -1754,7 +1755,6 @@ public:
          }
       }
    }
-
    //--- streak sizing: R of a strategy's closed trade = net P&L / risk $ stored in the entry comment
    void OnTransaction(const MqlTradeTransaction &trans)
    {

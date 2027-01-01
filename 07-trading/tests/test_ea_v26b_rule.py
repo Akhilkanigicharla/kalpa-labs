@@ -46,7 +46,7 @@ def test_every_mix_trade_goes_through_the_lock():
     manage = LOCK[LOCK.index("static void Manage("):]
     assert "name ==" not in manage and "kind" not in manage   # no setup is exempt
     # every order the mix engine sends carries its risk in the comment, which Manage needs
-    assert len(re.findall(r'StringFormat\("m%d\|%\.2f\|%I64d"', MIX)) == 6
+    assert len(re.findall(r'StringFormat\("m%d\|%\.2f\|%I64d"', MIX)) == 7   # A600: + grid
 
 
 def _manage(sl, px, best, open_, r, spr=0.20, s=1):

@@ -80,7 +80,7 @@ def test_source_has_the_transcribed_lines_and_is_off_by_default():
     hk = hk[:hk.index("datetime opened = (datetime)PositionGetInteger(POSITION_TIME);")]
     for line in ("bool bail = (wpos == 1) ? (wop > wen) : (wop + (wtk.ask - wtk.bid) < wen);", "if(!bail && wk < 6) { m_s[i].exit_bar = dbar; continue; }", "if(wk < 1) { m_s[i].exit_bar = dbar; continue; }"):
         assert line in hk, line
-    assert re.search(r"input double\s+inp_W_Williams\s*=\s*0\.0;", MIX) and "#define MIX_N 33" in MIX and "#define MIX_WILL  6" in MIX
+    assert re.search(r"input double\s+inp_W_Williams\s*=\s*0\.0;", MIX) and "#define MIX_N 34" in MIX and "#define MIX_WILL  6" in MIX
     assert re.search(r'Def\(27, "Williams breakout",\s*PERIOD_M1,\s*MIX_WILL,\s*0,\s*1, 0,\s*inp_W_Williams\);', MIX)
     act = MIX[MIX.index("void Act(int i, datetime bar)"):MIX.index("void Housekeep()")]
     assert act.index("GateOk(why)") < act.index("if(m_s[i].kind == MIX_WILL)") and "SendMarket(i, bar, wside, wdist);" in act

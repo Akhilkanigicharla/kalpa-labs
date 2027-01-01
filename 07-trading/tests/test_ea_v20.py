@@ -35,7 +35,7 @@ def test_every_lot_call_is_behind_the_desk_rule():
 
 
 def test_every_order_and_close_can_alert():
-    assert MIX.count("CForecastGate::TradeAlert(al)") == 6 and 'TradeAlert(StringFormat("trade closed:' in MIX
+    assert MIX.count("CForecastGate::TradeAlert(al)") == 7 and 'TradeAlert(StringFormat("trade closed:' in MIX
     assert re.search(r"input bool\s+inp_TradeAlerts\s*=\s*false;", GATE)
 
 

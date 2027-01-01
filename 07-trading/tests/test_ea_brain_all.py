@@ -102,4 +102,4 @@ def test_v15_preset_is_v14_plus_the_brain_switch():
     assert {k: v for k, v in b.items() if k not in a} == {"inp_MixBrainAll": "true", "inp_W_VwapFail": "0.0"}   # VWAP fail lost on the MetaQuotes list
     assert {k: v for k, v in b.items() if k in a} == a
     span = int(re.search(r"#define MIX_MAGIC_SPAN\s+(\d+)", (EA / "Include" / "Defines.mqh").read_text()).group(1))
-    assert span >= 33 and "#define MIX_N 33" in MIX
+    assert span >= 33 and "#define MIX_N 34" in MIX

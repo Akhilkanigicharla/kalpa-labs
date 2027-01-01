@@ -11573,7 +11573,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-01T13:52:43Z",
+  "updated": "2027-01-01T14:22:37Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
@@ -11604,6 +11604,13 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
+  ],
+  "updated": "2027-01-01T14:24:30Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "POST 1 HI | channels: telegram\nमैप एनिमेशन बनाना अब महंगा या मुश्किल नहीं रहा।\n1. Claude app के अंदर Map Story skill जोड़ें, कुछ भी इंस्टॉल करने की ज़रूरत नहीं है।\n2. विंटेज मैप वीडियो बनाने के लिए paid Claude plan पर code execution ऑन करें।\n3. अगर आपके पास paid Claude plan नहीं है, तो made-for-you वीडियो चुनें।\nClaude, Anthropic का ट्रेडमार्क है।\nhttps://kalpalabs.dpdns.org/map-story\n\nPOST 2 HI | channels: telegram\nअपने चैनल के लिए विंटेज मैप वीडियो पाने के दो तरीके।\n1. अपने एनिमेटेड मैप पर शब्द-दर-शब्द सबटाइटल के लिए English, Telugu या Hindi चुनें।\n2. paid Claude plan पर code execution ऑन करके Map Story skill चलाएं।\n3. या फिर made-for-you वीडियो के लिए रिक्वेस्ट करें, इसके लिए किसी Claude plan की ज़रूरत नहीं है।\nClaude, Anthropic का ट्रेडमार्क है।\nhttps://kalpalabs.dpdns.org/map-story\n\nPOST 3 HI | channels: telegram\nसाधारण मैप एक्सप्लेनर के लिए भारी फीस न दें।\n1. दांडी मार्च (Salt March) जैसे इतिहास के विषयों के लिए एनिमेटेड विंटेज-मैप एक्सप्लेनर बनाएं।\n2. paid Claude plan पर code execution ऑन करके Map Story skill का इस्तेमाल करें।\n3. या फिर English, Telugu या Hindi सबटाइटल के साथ made-for-you वीडियो ऑर्डर करें।\nhttps://kalpalabs.dpdns.org/map-story",
+   "gemma-4-31b-it"
   ]
  },
  {

@@ -1,3 +1,3 @@
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainCore.mqh(111,14) : warning 62: declaration of 'poc' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh(10,71) : warning 62: declaration of 'last' hides global variable
-Result: 0 errors, 2 warnings, 2784 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 2 warnings, 3067 ms elapsed, cpu='X64 Regular'

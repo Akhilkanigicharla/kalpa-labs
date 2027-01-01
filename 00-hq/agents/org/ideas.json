@@ -9297,6 +9297,38 @@
    "rice": 0.0,
    "id": "IDEA0580",
    "at": "2027-01-01T15:47:40Z"
+  },
+  {
+   "title": "Automated Outreach Quality Gate & Template Refinement",
+   "kind": "process",
+   "why": "The Outreach writer role has the highest volume (25 tasks) but only a 36% success rate (9 good) with a 3.5-star rating. Implementing a strict quality gate or refining templates based on the 16 failed tasks would directly improve conversion reliability and reduce wasted effort.",
+   "by": "sales-deal-desk",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0581",
+   "at": "2027-01-01T15:56:35Z"
+  },
+  {
+   "title": "Lead Researcher Data Enrichment API",
+   "kind": "api",
+   "why": "The Lead researcher role has a 0% success rate (0 good out of 1 task) and a 3.5-star rating, indicating the current manual or basic process is failing to deliver usable leads. Productizing a reliable, enriched lead data API would fix this reliability gap and create a new sellable revenue stream.",
+   "by": "sales-deal-desk",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0582",
+   "at": "2027-01-01T15:56:35Z"
   }
  ]
 }

@@ -20,14 +20,14 @@ import high_win_papers as P  # noqa: E402
 say, CORE, STOP, N = A.say, A.CORE, 2.0, 10; SEEDS = range(5)
 
 
-def ready(fx, price, ext, macro, inputs=True):
+def ready(fx, price, ext, macro, inputs=True, names=False):
     rd = lambda p: pd.read_csv(p, parse_dates=["date"]).set_index("date").sort_index(); m = B.prices(price); tp = A.Test(m, rd(ext), rd(macro).ry); g = tp.g; A.DAYS = g.days; h1 = C.hourly(m)  # noqa: E731
     tr = pd.concat([h1.high - h1.low, (h1.high - h1.close.shift()).abs(), (h1.low - h1.close.shift()).abs()], axis=1).max(axis=1); atr = tr.ewm(alpha=1 / 14, adjust=False).mean(); atr.index = atr.index + pd.Timedelta(hours=1); i = H.moments(m, g.wide); t = m.index[i]; n = len(i); dist = np.maximum(STOP * atr.reindex(t, method="ffill").values, 1.5); R = []
     for s in (1, -1): R.append(tp.play(pd.DataFrame(dict(a=i, x=np.minimum(i + 1440, len(m) - 2), s=s, dist=dist, stop=np.nan, goal=np.inf, name="HIGH")), one=False, name="HIGH"))
     Z = pd.concat(R, ignore_index=True); X = None
     if inputs:
-        q = pd.DataFrame(dict(t_in=np.r_[t, t], end=np.r_[t, t], side=np.r_[np.ones(n), -np.ones(n)].astype(int), net=0.0)); B.own = lambda *_: np.full((2 * n, 4), np.nan); F = pd.concat([C.inputs(m, h1, q.t_in, q.side.values, np.r_[dist, dist], A.ctx_for(q, fx, macro)).reset_index(drop=True), P.turned(P.features(m, i, macro), n)], axis=1); X = F.drop(columns=[c for c in F if c.startswith("own")]).values.astype(np.float32)
-    return m, tp, t, n, Z, X
+        q = pd.DataFrame(dict(t_in=np.r_[t, t], end=np.r_[t, t], side=np.r_[np.ones(n), -np.ones(n)].astype(int), net=0.0)); B.own = lambda *_: np.full((2 * n, 4), np.nan); F = pd.concat([C.inputs(m, h1, q.t_in, q.side.values, np.r_[dist, dist], A.ctx_for(q, fx, macro)).reset_index(drop=True), P.turned(P.features(m, i, macro), n)], axis=1); F = F.drop(columns=[c for c in F if c.startswith("own")]); X = F.values.astype(np.float32)
+    return (m, tp, t, n, Z, X) + ((list(F),) if names else ())
 
 
 def fit(year, fx, price, ext, macro, out):

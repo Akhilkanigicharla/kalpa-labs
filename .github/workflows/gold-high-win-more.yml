@@ -3,7 +3,7 @@ name: gold-high-win-more
 on:
   push:
     branches: [gold-hedge-90]
-    paths: ["07-trading/research/high_win_more.py", ".github/workflows/gold-high-win-more.yml"]
+    paths: [".github/workflows/gold-high-win-more.yml"]
 permissions: { contents: read, actions: read }
 concurrency: { group: gold-high-win-more, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }

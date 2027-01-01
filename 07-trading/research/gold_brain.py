@@ -42,14 +42,15 @@ def dynamic(c, j, budget, size, last=True):
     one = c["risk"][j] + .2 * len(c["legs"]); n = int(budget * size / one + 1e-9); return min(n or int(one <= (FLOOR if last else 2.0) * budget * max(1.0, size)), 10)
 
 
-def account(bots, eq, most=15, days=None, both=True):
-    """As demo_versions.account, with the lot of each trade from its budget and the brain. bots: {name: {part: (ways to play it, budget of each signal, size of each signal)}}"""
+def account(bots, eq, most=15, days=None, both=True, last=None):
+    """As demo_versions.account, with the lot of each trade from its budget and the brain. last: a bot that stops for the day when all bots together have opened `most`. bots: {name: {part: (ways to play it, budget of each signal, size of each signal)}}"""
     S = [(c[0]["a"][j], b, p, j) for b, P in bots.items() for p, (c, _, _) in P.items() for j in np.flatnonzero(c[0]["ok"])]; S.sort(key=lambda z: (z[0], z[1], z[2])); held, busy, live, took, day, pnl, closing, skip = [], {}, [], [], {}, {}, [], dict(limit=0, busy=0, day=0, small=0, opposite=0)
     for a, b, p, j in S:
         d = days[a]
         while closing and closing[0][0] <= a: e, bb, u = heapq.heappop(closing); pnl[bb, days[e]] = pnl.get((bb, days[e]), 0) + u
         if busy.get((b, p), -1) >= a: skip["busy"] += 1; continue
         if pnl.get((b, d), 0) <= -.01 * eq or day.get((b, d), 0) >= most: skip["day"] += 1; continue
+        if b == last and sum(day.get((x, d), 0) for x in bots) >= most: skip["day"] += 1; continue
         if not both and any(z[0] > a and z[1] != bots[b][p][0][0]["s"][j] for z in held): skip["opposite"] += 1; continue
         held = [z for z in held if z[0] > a]; live = [z for z in live if z[0] > a]; room = .02 * eq - sum(z[1] for z in live); cs, bud, size = bots[b][p]; pick = None; small = True
         for c in cs:
@@ -116,6 +117,7 @@ def main(fb, price, fx_dir, ext, macro, vol, out, model, only=""):
         for u in np.unique(yy): pr[yy == u] = M.get(int(u), last).predict(f[yy == u])
         pr[~np.isfinite(f[:, cols.index("side")])] = np.nan; s[k] = size(pr, yy); return s
     F = tp.F; one = {n: V.outcomes(tp, F[n], 1) for n in CORE}; br = {n: brain(one[n], n) for n in CORE}
+    if only == "parts": return dict(m=m, tp=tp, days=D, W=W, scale=sc, year=myr, one=one, brain=br)
     if only == "funded": return funded(m, D, lambda eq, r: {n: ([one[n]], eq * .005 * r * np.array([W.get(int(u), {}).get(n, 0) for u in myr[one[n]["a"]]]) * sc[one[n]["a"]], br[n]) for n in CORE})
     P = A.more_parts(tp, fb, fx_dir, vol); own = [n for n in P if n.startswith("Setup: ")]; P |= {n: I.as_part(tp, t) for n, t in I.msnr_signals(tp).items()} | I.top_bots(tp); P = {n: f for n, f in P.items() if len(f) >= 20}; ev = {n: V.outcomes(tp, f, 1) for n, f in P.items()}; eb = {n: brain(c, n) for n, c in ev.items()}; say("BRAIN SIZES of every part", {str(k): int(v) for k, v in pd.Series(np.concatenate(list(eb.values()))).value_counts().items()}); ways = {n: [V.outcomes(tp, F[n], 5), V.outcomes(tp, F[n], 3), one[n]] for n in CORE}
 

@@ -207,6 +207,8 @@ def sales(brain, since):
 SOURCES = (("merges", merges), ("failed runs", failed_runs), ("missed jobs", missed_jobs), ("decisions", decisions),
            ("open work", open_work), ("installs and deploys", deploys), ("tests", tests), ("waiting on Akhil", waiting),
            ("sales", sales))
+import feeds  # noqa: E402  1 Jan 2027: the brain is the hub (shared record, posts, wiki): feeds.py
+SOURCES += feeds.SOURCES
 
 
 def collect(brain, now=None):

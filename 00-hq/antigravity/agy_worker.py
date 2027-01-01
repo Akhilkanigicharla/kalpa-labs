@@ -13,7 +13,8 @@ import base64, datetime as dt, fcntl, json, os, re, shutil, subprocess, sys, tem
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "oracle-coder")]   # install.sh puts kalpa_coder.py beside this file
 import kalpa_coder as K  # noqa: E402
-from agy_list import GOOGLE_KEY, bridge_send, entry_for, hide, jobs, put, safe_push_ok, save_result, started  # noqa: E402
+import agy_read  # noqa: E402
+from agy_list import GOOGLE_KEY, bridge_send, entry_for, hide, jobs, keep, put, safe_push_ok, save_result, started  # noqa: E402
 
 STATE_DIR = "/var/lib/kalpa-agy"
 USER, HOME, CHECKER = "kalpaagy", "/home/kalpaagy", "kalpacheck"
@@ -74,20 +75,24 @@ def newest():
     git(["clean", "-qfdx"])
 
 
+def copy_out(what="HEAD"):
+    """The agent's copy of root's clone: no remote, no token, owned by the agent's user."""
+    shutil.rmtree(WORK, ignore_errors=True)
+    os.makedirs(WORK)
+    with subprocess.Popen(["git", "archive", what], cwd=REPO, stdout=subprocess.PIPE) as tar:   # streamed: 200 MB on a 1 GB server
+        subprocess.run(["tar", "-x", "-C", WORK], stdin=tar.stdout, check=True)
+    K.sh(["git", "init", "-q", WORK])
+    if AS:
+        K.sh(["chown", "-R", f"{USER}:{USER}", WORK])
+
+
 def fresh():
-    """Root's clone at the newest main, and the agent's copy of it: no remote, no token, owned by the agent's user."""
     try:
         newest()
     except (RuntimeError, subprocess.SubprocessError):   # a run that was cut off can leave a lock or half a clone
         shutil.rmtree(REPO, ignore_errors=True)
         newest()
-    shutil.rmtree(WORK, ignore_errors=True)
-    os.makedirs(WORK)
-    with subprocess.Popen(["git", "archive", "HEAD"], cwd=REPO, stdout=subprocess.PIPE) as tar:   # streamed: 200 MB on a 1 GB server
-        subprocess.run(["tar", "-x", "-C", WORK], stdin=tar.stdout, check=True)
-    K.sh(["git", "init", "-q", WORK])
-    if AS:
-        K.sh(["chown", "-R", f"{USER}:{USER}", WORK])
+    copy_out()
 
 
 def end_all(user):
@@ -215,12 +220,6 @@ def work(token, job, J, A, B, door):
     return "failed: " + words[:500], door
 
 
-def keep(path, st):
-    with open(path + ".new", "w", encoding="utf-8") as f:
-        json.dump(st, f)
-    os.replace(path + ".new", path)
-
-
 def main(mode="run"):
     if mode in ("signin", "settings", "link"):
         import agy_hand
@@ -269,7 +268,8 @@ def go(mode):
         for j in [j for j in waiting if j.get("running")]:   # we hold the lock, so nothing runs: that one was cut off (memory, restart)
             save_result(token, j, "failed: cut off in the middle")
             waiting.remove(j)
-        if waiting:
+        what, door = agy_read.turn(sys.modules[__name__], token, J, door, st, path)   # a waiting second read goes first, four a day
+        if waiting and not what:
             st["runs"] += 1
             keep(path, st)   # before the work: a run that is cut off still counts
             put(token, J.DOOR, lambda old: door, "open work: Antigravity takes a job")

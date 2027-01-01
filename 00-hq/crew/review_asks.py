@@ -19,8 +19,9 @@ def when(text):
 def words(pr, sha, title=True):
     name = f", \"{pr['title'][:140]}\"," if title else ""
     return (f"Read pull request {pr['number']}{name} at commit {sha}. Try to break it: the wrong input, the same step twice, a service that is "
-            "down, a customer who pays and gets nothing, a claim that isn't true. Run its tests. Answer in this thread: works, fails or couldn't "
-            "check; what you ran and what came out; the worst fault with its file, line and how to see it. Change nothing in the pull request.")
+            "down, a customer who pays and gets nothing, a claim that isn't true. Run its tests. Change nothing in the pull request. Answer in this thread "
+            "and end with three lines. Result: works, fails or couldn't check. Ran: the exact commands and what came out (without a run the result is "
+            "couldn't check). Worst fault: file:line and how to see it, or none found.")
 
 
 def open_asks(msgs, now):

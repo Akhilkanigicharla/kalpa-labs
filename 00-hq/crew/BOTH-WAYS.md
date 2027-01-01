@@ -39,12 +39,20 @@ The builder's own entry then names the reader in `checked_by`. A read that found
 
 ## Where the notes go
 - **The shared inbox** (`BRIDGE.md`), on the branch `open-work`: public, so no private word goes there.
-- **The private Drive Doc**, for patches and for as long as Antigravity can't write to GitHub. Claude copies the result into the record.
+- **The private Drive Doc**, for patches and for as long as Antigravity can't write to GitHub. `doc_notes.py NOTES.txt` files its notes in the
+  inbox, each one once; gold, and anything private, only as "the answer is in the Doc".
+- **The shared record** reads the inbox: `answers.py` gives every ask and answer in the record's own form, so nobody writes them twice. An ask
+  without an answer after three days stands there as "not checked".
+
+## What an answer is worth (`answers.py`, twice an hour, no model)
+"Works" counts when it names what was run. "Fails" counts with a run, or a file and its line. Everything else is "not checked", however sure it
+sounds, and is asked for once more. A fault becomes a job for Claude on the open work list. Every answer gets the brain's receipt.
 
 ## When Claude is out of time
 The brain's heartbeat runs twice an hour without any model. `review_asks.py` looks at the open changes, riskiest first, and leaves the asks in the
 inbox: four at a time, one per commit. Antigravity's own daily runs take them from there. `agy_jobs.py` hands out building jobs the same way
-once Antigravity is signed in on the server. The answers wait in the inbox and the Doc until Claude is back; nothing merges meanwhile.
+once Antigravity is signed in on the server, and from then on `agy_read.py` there takes the waiting reads too, four a day, and writes each answer
+into the inbox by itself. Until that sign-in the answers come through the Doc. `answers.py` collects them either way; nothing merges meanwhile.
 
 ## R&D, one product a day
 `research_desk.py` (same heartbeat, no model) asks Antigravity for one product a day from `research-desk.json`, the products closest to a sale first: five

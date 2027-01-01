@@ -14,7 +14,7 @@ jobs:
   models:
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { mode: [models, reader] } }
+    strategy: { fail-fast: false, matrix: { mode: [models] } }
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -25,13 +25,14 @@ jobs:
           ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
           KL_RETRY_WAIT: "20"
           KL_EVAL_WAIT: "15"
-          KL_SETUP_MODELS: "glm,gemma"  # 31 Dec: the other free caps were used up by 5 PM IST; empty = all five models
+          KL_SETUP_MODELS: ""  # empty = all five models (1 Jan 2027, just after Google's free day reset); "glm,gemma" = only those
           MODE: ${{ matrix.mode }}
         run: python3 00-hq/agents/eval_setup.py "$MODE"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "setup-${{ matrix.mode }}", path: 00-hq/agents/evals/results/setup-*.json, if-no-files-found: ignore, retention-days: 14 }
   lookup:
+    if: github.event_name == 'workflow_dispatch'  # done on 31 Dec 2026, and so is reader: not paid for twice
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

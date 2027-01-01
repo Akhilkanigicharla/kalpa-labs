@@ -45,10 +45,14 @@ def keep(models):
     return [m for m in models if not ONLY or any(o in m[2] for o in ONLY)]
 
 
-def patient(fn):
-    """A busy answer (429 overloaded, 503) takes a model out of a live run; a test waits and asks again instead."""
+def patient(fn, model=None):
+    """A busy answer (429 overloaded, 503) takes a model out of a live run; a test waits and asks again instead. A model whose
+    free day is used up is left alone: the test stops there, it never works round a limit."""
     out = None
     for n in range(TRIES):
+        if model and R.at_cap(model[0], model[2]):
+            print(f"  {model[2]}: free day used up, stopping this model", flush=True)
+            return out
         R.RUN_SKIP.clear()
         try:
             out = fn()
@@ -73,7 +77,7 @@ def one(task, env, model, short):
         R.style_rules = lambda root=R.ROOT: old_style(root) + SHORT_RULE
     t0 = time.time()
     try:
-        res = patient(lambda: R.work(E.clean(task), env, post, models=[model]))
+        res = patient(lambda: R.work(E.clean(task), env, post, models=[model]), model)
     finally:
         R.style_rules = old_style
     sc = scores((res or {}).get("verdict"))

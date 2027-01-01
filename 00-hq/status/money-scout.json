@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T17:56:01.324770+00:00",
+ "at": "2027-01-01T18:17:28.830033+00:00",
  "funnel": {
-  "found": 125,
-  "ideas": 95,
-  "new": 80,
+  "found": 126,
+  "ideas": 96,
+  "new": 81,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1173,6 +1173,36 @@
    ]
   },
   {
+   "id": "MS0096",
+   "concept": "Palm-Controlled Browser Games",
+   "world": "b4",
+   "score": 43.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Users (premium) or Advertisers",
+   "how_earns": "Ads or in-app purchases",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/markjeff/i-brake-earlier-with-my-palm-than-i-ever-did-with-keys-22ho",
+     "title": "I brake earlier with my palm than I ever did with keys",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0015",
    "concept": "Backlink Submission Toolkit",
    "world": "hq",
@@ -1897,36 +1927,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0051",
-   "concept": "FAERS Insight",
-   "world": "b1",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "pharmaceutical companies and regulatory agencies",
-   "how_earns": "data licensing and subscription",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.41316v1",
-     "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1951,7 +1951,7 @@
   {
    "name": "devto",
    "budget": 11,
-   "finds": 28,
+   "finds": 29,
    "planned": 0,
    "wins": 0
   },

@@ -679,7 +679,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Tab Lifeboat site: no text under 12 px",
    "why": "Two labels in the product pictures are 10 and 11 px, too small to read on a phone.",
@@ -697,7 +697,13 @@
     "python3 04-extensions/site/test_type_site.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-31T23:37:52Z",
+   "pr": 444,
+   "merged_at": "2027-01-01 05:31 IST",
+   "merged_sha": "99b630173e66292b8c5e036b7eb1f1bd6bb6f9c0",
+   "tested_sha": "fbbede899571d79463a077abb47a8013c68207b5"
   },
   {
    "id": "T-tlb-site-corners",

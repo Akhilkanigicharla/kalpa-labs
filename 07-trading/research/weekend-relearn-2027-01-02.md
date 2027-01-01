@@ -65,3 +65,12 @@ Asked by the attack of 1 January. The mark assumes that a renewed brain which di
 - 2022 to 2024 is looked at once, in the same run, and decides nothing.
 - It counts as one try. It changes no trade for Monday: the half-hour part rests anyway.
 
+### Result (run 53171403199), simulated
+| Years | Quarter ends | The mark fired | Right in the next quarter | The old 0.03R mark | The renewed brain did worse in the next quarter, mark or no mark |
+|---|---|---|---|---|---|
+| 2013 to 2021 | 35 | 4 | 2 | 19 times, right 11 | 25 of 35 |
+| 2022 to 2024 (decides nothing) | 12 | 0 | 0 | 5 times, right 3 | 6 of 12 |
+
+- **Decision by the rule above:** it fired fewer than 8 times, so it can't be judged. It stays only as a guard against a broken brain, not as proof that a new brain is better.
+- **Last quarter says nothing about the next one:** the rank link is -0.37 in 2013 to 2021 and +0.24 in 2022 to 2024. The attack was right to doubt the mark.
+- **What else it shows:** the brain renewed every month did worse a trade than the one left alone for the quarter in 25 of 35 quarters of 2013 to 2021 (by luck alone about 1 in 60), and in 6 of 12 after that. Relearning every weekend stays because Akhil asked for it; on these numbers it keeps the brain up to date, it doesn't make it earn more.

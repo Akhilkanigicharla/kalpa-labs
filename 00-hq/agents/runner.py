@@ -23,7 +23,7 @@ from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TASKS = os.path.join(ROOT, "00-hq/tasks")  # one queue file per world: b1.json … b8.json, hq.json
-WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "legal", "advisory", "marketing"]  # A491: legal + advisory teams have own queues
+WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "legal", "advisory", "marketing", "recipes"]  # A491; recipes: written jobs (417)
 KNOW = os.path.join(ROOT, "00-hq/knowledge")
 MAX_TASKS = 3
 MAX_CONTEXT_CAP = 40000  # a task may ask for more ("context_chars"), e.g. EGM goldfish reviews of a whole PLAN.md; Groq 413s then fall back to Gemini

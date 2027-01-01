@@ -30,6 +30,10 @@ OR_DAY = 50                 # requests; whole key
 BACKGROUND = 0.85           # the brain's own jobs stop here; the rest of the day is Akhil's
 EVERY = timedelta(minutes=10)
 CF_GUESS = 360              # neurons for a call whose tokens nobody wrote down (a 7K-in / 2K-out gpt-oss-120b answer)
+# Customer orders first (2 Jan 2027): (calls, tokens) of each day kept for paid Map Story videos and samples, which nobody else
+# may use, Akhil's chat included. A copy of RESERVE in 00-hq/agents/quota_share.py (the brain is installed without that folder);
+# test_shared_quota.py checks the two match.
+CUSTOMER_RESERVE = {"GROQ_API_KEY|openai/gpt-oss-120b": (26, 154000), "GROQ_API_KEY|qwen/qwen3.8-27b": (14, 40000), "CLOUDFLARE_API_TOKEN": (6, 0)}
 NEURONS = {  # per million tokens: (in, out)
     "@cf/openai/gpt-oss-120b": (31818, 68182), "@cf/openai/gpt-oss-20b": (18182, 27273),
     "@cf/zai-org/glm-4.7-flash": (5500, 36400), "@cf/google/gemma-4-26b-a4b-it": (9091, 27273),
@@ -135,9 +139,10 @@ class Shared:
         if prov == GROQ:
             t = day["tokens"].get(f"{key}|{name}", [0, 0])
             used_tok = sum(t) + sum(own.get("tok", {}).get(name, [0, 0]))
-            return mine + day["calls"].get(f"{key}|{name}", 0) < GROQ_DAY[0] * share and used_tok < GROQ_DAY[1] * share
+            rc, rt = CUSTOMER_RESERVE.get(f"{key}|{name}", (0, 0))
+            return mine + day["calls"].get(f"{key}|{name}", 0) < (GROQ_DAY[0] - rc) * share and used_tok < (GROQ_DAY[1] - rt) * share
         if prov == CF:
-            return own.get("cf_neurons", 0) + day["neurons"] < CF_DAY * share
+            return own.get("cf_neurons", 0) + day["neurons"] < (CF_DAY - CUSTOMER_RESERVE[CF][0] * CF_GUESS) * share
         if prov == OR:
             return own.get("or_calls", 0) + day["or_calls"] < OR_DAY * share
         if m.get("real_cap"):

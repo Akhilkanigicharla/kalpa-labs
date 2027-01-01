@@ -23,16 +23,39 @@ OTHER_SHARE = 0.45
 TEAM_CAP = {"CLOUDFLARE_API_TOKEN": 16}
 TEAM_CAP_MODEL = {"gemini-3.5-flash-lite": 12, "gemini-3.6-flash": 12}
 DAILY_RX = re.compile(r"per[- ]?day|daily", re.I)
+# Customer orders first (2 Jan 2027). A paid Map Story video (08-microapps/map-story/service/worker.py: writer Groq gpt-oss-120b,
+# fact check Groq qwen3.8-27b, Cloudflare as backup) waited on 1 Jan night because the agents had spent every free model's day.
+# This part of each day is kept for paid orders, then samples: every agent, the builder, the CEO job and the brain stop short of
+# it (00-hq/brain/shared_quota.py keeps the same numbers; test_quota_share checks they match). Sized for ORDERS full videos a day,
+# each with one retry, plus SAMPLES 10-second samples, from PER_ORDER and PER_SAMPLE: what one measured on a GitHub runner.
+ORDERS, SAMPLES = 3, 2
+PER_ORDER = {"GROQ_API_KEY|openai/gpt-oss-120b": (4, 24_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (2, 6_000), "CLOUDFLARE_API_TOKEN": (1, 0)}
+PER_SAMPLE = {"GROQ_API_KEY|openai/gpt-oss-120b": (1, 5_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (1, 2_000), "CLOUDFLARE_API_TOKEN": (0, 0)}
+RESERVE = {k: tuple(ORDERS * 2 * PER_ORDER[k][i] + SAMPLES * PER_SAMPLE[k][i] for i in (0, 1)) for k in PER_ORDER}
 
 
-def allowed(cap, world):
-    """The part of a daily cap this world may use."""
-    if world is None or cap >= 10**9:
+def reserved(key, model, kind="calls"):
+    """Calls (kind "calls") or tokens (kind "tokens") of this key and model's day kept for customer orders."""
+    r = RESERVE.get(f"{key}|{model}") or RESERVE.get(key) or (0, 0)
+    return r[0 if kind == "calls" else 1]
+
+
+def allowed(cap, world, key=None, model=None, kind="calls"):
+    """The part of a daily cap this world may use: never the customer orders' reserve, then its own share of the rest."""
+    if cap >= 10**9:
+        return cap
+    cap = max(0, cap - reserved(key, model, kind))
+    if world is None:
         return cap
     return int(cap * (PRIORITY_SHARE if world in PRIORITY else TEAM_SHARE if world in MARKETING else OTHER_SHARE))
 
 
+POOL_DAY = {"CLOUDFLARE_API_TOKEN": 28}   # the whole account's answers a day (see TEAM_CAP), for every user
+
+
 def team_full(key, model, model_calls, provider_calls, world):
+    if provider_calls >= POOL_DAY.get(key, 10**9) - reserved(key, model):
+        return True   # everyone stops short of the customer orders' part of a shared pool
     if world in PRIORITY or world is None:
         return False
     return provider_calls >= TEAM_CAP.get(key, 10**9) or model_calls >= TEAM_CAP_MODEL.get(model, 10**9)

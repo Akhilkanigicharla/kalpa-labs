@@ -1,0 +1,20 @@
+# A647 (1 Jan 2027): small accounts, one month, and how many trades a proof needs, from the trade list of the 14-row test. Research only: no server, no orders.
+name: gold-ready-check
+on:
+  push:
+    branches: [gold-hedge-90]
+    paths: ["07-trading/research/ready_check.py", ".github/workflows/gold-ready-check.yml"]
+permissions: { contents: read, actions: read }
+defaults: { run: { working-directory: 07-trading } }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: gold-fourteen-fast, path: /tmp/out, run-id: "53122939873", github-token: "${{ github.token }}" }
+      - run: python3 -u -W ignore research/ready_check.py /tmp/out/formula-trades.csv

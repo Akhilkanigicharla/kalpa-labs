@@ -1,14 +1,15 @@
 {
  "id": "fix-409",
- "title": "n8n: see the repaired 7:30 AM note on its own clock, then refresh the backup copy",
+ "title": "n8n: refresh the backup copy, then the small repairs",
  "next": [
-  "after 7:30 AM IST on 1 Jan: n8n-oracle-deploy.yml action=status must show one success for Kalpa Morning Councils at 02:00 UTC",
-  "when Render's free month has started again, run n8n-sync.yml: it failed on 31 Dec because Render had paused the backup n8n, so that copy still has the old councils job",
+  "the 7:30 AM note is proven: success on its own clock on 1 Jan, 02:00 to 02:01 UTC",
+  "Render is back since 00:55 UTC on 1 Jan: run n8n-sync.yml so the backup n8n gets the repaired councils job (asked Sir first)",
+  "Render rebuilds kalpa-llm-router on every commit to main (18 builds in one hour on 1 Jan), which used up December's free build minutes: limit its build filter to 00-hq/llm-router/** (a dashboard setting)",
   "Stop handing out the same team job twice: feeder.py adds W-<id> and the brain's task_intake.py adds OW-<id>",
   "n8n: let the Telegram send step try again after a dropped connection (29 Dec's 9 PM note was lost that way)"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-31T19:05:38+00:00",
+ "touched": "2027-01-01T02:18:27+00:00",
  "at": "2026-12-31T10:06:29+00:00"
 }

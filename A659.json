@@ -1,0 +1,15 @@
+{
+ "id": "A659",
+ "title": "Gold: one final bot with every part, demo only",
+ "next": [
+  "read the result of workflow gold-one-bot and write it into 07-trading/research/one-bot-2027-01-02.md",
+  "build 07-trading/ea/kalpa_one/KalpaOne.mq5 from kalpa_gold4, kalpa_everything and kalpa_half",
+  "check it part by part with ea/mql_check against the separate bots",
+  "one results file with Python, Antigravity and MetaTrader tester numbers side by side"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-01T14:28:11+00:00",
+ "pr": 436,
+ "at": "2027-01-01T14:28:11+00:00"
+}

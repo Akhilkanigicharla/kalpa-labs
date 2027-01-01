@@ -31,12 +31,9 @@ jobs:
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
           M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
-          echo "== A603c now"; date -u
-          echo "== A603c experts logs"; sudo -n ls -la "$M/MQL5/Logs/"
-          for f in $(sudo -n ls -t "$M/MQL5/Logs/" | head -1); do echo "--- $f (first bytes)"; sudo -n head -c 64 "$M/MQL5/Logs/$f" | od -c | head -3; sudo -n python3 -I -c 'import sys;b=open(sys.argv[1],"rb").read();t=b.decode("utf-16") if b[:2]==b"\xff\xfe" or b"\x00" in b[:200] else b.decode("utf-8","replace");print("\n".join(t.replace("\r","").splitlines()[-40:]))' "$M/MQL5/Logs/$f" | cut -c1-240; done
-          echo "== A603c journal since 13:30"; J=$(sudo -n ls -t "$M/logs/" | head -1); sudo -n iconv -f UTF-16 -t UTF-8 "$M/logs/$J" 2>/dev/null | tr -d "\r" | awk -F"\t" '$3>="13:30"' | cut -c1-200 | head -n 40
-          echo "== A603c who restarted at 13:35"; sudo -n journalctl -u kalpa-mt5 --since "2027-01-01 13:30" --until "2027-01-01 13:40" --no-pager | tail -n 8 | cut -c1-200; ls -la --time-style=full-iso /home/ubuntu/kalpa-deploy.log 2>/dev/null
-          echo "== A603c gold4 log"; sudo -n tail -n 10 "$M/MQL5/Files/gold4_log.csv" 2>/dev/null
+          echo "== A603d now"; date -u
+          echo "== A603d files changed in the last 25 min that hold GOLD4 (either text kind)"
+          sudo -n find "$M" -type f -mmin -25 -size -20M 2>/dev/null | while read -r f; do sudo -n python3 -I -c 'import sys;b=open(sys.argv[1],"rb").read();k="GOLD4";h=[t for t in (b.decode("utf-16","ignore") if b"G\x00O\x00L\x00D\x004" in b else b.decode("utf-8","ignore") if b"GOLD4" in b else "").replace("\r","").splitlines() if k in t];print(sys.argv[1]) if h else None;[print("   ",x[:220]) for x in h[-8:]]' "$f"; done
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

@@ -14,13 +14,13 @@ def test_off_unless_the_new_preset_asks_and_nothing_else_changes():
 
 
 def test_losers_stay_and_the_target_moves_first():
-    c = src("Guards/CGuardCoordinator.mqh"); one = c[c.index("int BankOne("):c.index("void BankAtTarget()")]; b = c[c.index("void BankAtTarget()"):c.index("void BankAgain()")]
+    c = src("Guards/CGuardCoordinator.mqh"); one = c[c.index("int BankOne("):c.index("void BankAtTarget()")]; b = c[c.index("void BankAtTarget()"):c.index("bool CloseOpenPositionSafely(string reason)")]
     assert one.index("return 0;") < one.index("ClosePositionByTicket("); assert b.index("BankMoveTarget(bal)") < b.index("BankOne(t)") and "IsOurMagic(" in b
     assert c.index("if(inp_BankAtTarget) { BankAtTarget(); return; }") < c.index("StateManager.Transition(STATE_PROFIT_TARGET")
 
 
 def test_a_refused_close_is_tried_again():
-    c = src("Guards/CGuardCoordinator.mqh"); assert "BankOne(m_bank_again[i]) <= 0" in c and src("EA_XAUUSD.mq5").count("GuardCoordinator.BankAgain();") == 2
+    c = src("Guards/CGuardCoordinator.mqh"); assert "BankOne(m_bank_again[i]) <= 0" in c and c.rfind("\npublic:", 0, c.index("void BankAgain()")) > c.rfind("\nprivate:", 0, c.index("void BankAgain()")) and src("EA_XAUUSD.mq5").count("GuardCoordinator.BankAgain();") == 2
 
 
 def test_a_moved_terminal_sets_its_target_and_closes_nothing():

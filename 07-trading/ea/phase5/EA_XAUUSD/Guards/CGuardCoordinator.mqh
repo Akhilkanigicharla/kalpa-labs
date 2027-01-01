@@ -348,15 +348,6 @@ private:
       Logger.Info("GUARD_COORD", s); Alert(EA_NAME, ": ", s); Notify(s);
    }
 
-   //--- A666: closes that the broker refused are tried again every 10 seconds for an hour, while the trade is still in profit
-   void BankAgain()
-   {
-      if(ArraySize(m_bank_again) == 0 || TimeCurrent() - m_bank_last < 10) return;
-      m_bank_last = TimeCurrent(); int n = 0;
-      for(int i = 0; i < ArraySize(m_bank_again) && TimeCurrent() < m_bank_till; i++) if(BankOne(m_bank_again[i]) <= 0) m_bank_again[n++] = m_bank_again[i];
-      ArrayResize(m_bank_again, n);
-   }
-
    bool CloseOpenPositionSafely(string reason)
    {
       bool ok = true;
@@ -596,6 +587,15 @@ public:
       if(last_try != 0 && TimeCurrent() - last_try < 5) return false;
       last_try = TimeCurrent();
       return CloseOpenPositionSafely(reason);
+   }
+
+   //--- A666: closes that the broker refused are tried again every 10 seconds for an hour, while the trade is still in profit
+   void BankAgain()
+   {
+      if(ArraySize(m_bank_again) == 0 || TimeCurrent() - m_bank_last < 10) return;
+      m_bank_last = TimeCurrent(); int n = 0;
+      for(int i = 0; i < ArraySize(m_bank_again) && TimeCurrent() < m_bank_till; i++) if(BankOne(m_bank_again[i]) <= 0) m_bank_again[n++] = m_bank_again[i];
+      ArrayResize(m_bank_again, n);
    }
 
    void CancelAllOurPendings(string reason) { CancelAllPendingOrders(reason); }

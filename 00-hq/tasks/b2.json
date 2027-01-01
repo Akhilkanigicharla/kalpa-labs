@@ -964,7 +964,7 @@
   "owner": "Kavi",
   "title": "Store listing draft for one b2 app (rotate: Photo Studio, Jyotish, Bhasha Kids)",
   "details": "Take the app whose store draft in 00-hq/knowledge is oldest or missing. Write a Play Store listing draft: name up to 30 chars, short description up to 80 chars, full description up to 4,000 chars, 5 screenshot captions. Claim only what that app's README says is built; no price, no ratings, no 'best', no 'guaranteed'. English first, then Telugu and Hindi. Draft only: publishing needs Akhil's Play Console account and his go.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "02-jobcard/apps/photo-studio/README.md",
    "02-jobcard/apps/jyotish/README.md",
@@ -972,12 +972,16 @@
   ],
   "created": "2027-01-02T00:00:00Z",
   "recurring": "store-copy",
-  "updated": "2027-01-01T20:20:56Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "**English**\n\n**Name:** Kalpa Photo Studio\n**Short description:** Passport and visa photos made on your phone.\n**Full description:**\nPassport and visa photos, made on your phone.\n\nPrivacy matters. Photos never leave your device. No uploads. No analytics. No external requests.\n\nFeatures:\n- 14 official document rules.\n- On-device face finder.\n- Lighting and alignment guide.\n- Rotation and white balance tools.\n- Print sheets on one phone.\n\nYou decide. No auto-reject. Save your photo your way.\n\n**Screenshots:**\n1. Passport and visa photo maker.\n2. 14 official document rules.\n3. On-device face finder.\n4. Lighting and alignment guide.\n5. Photos stay on your phone.\n\n***\n\n**Telugu**\n\n**Name:** కల్ప ఫోటో స్టూడియో\n**Short description:** మీ ఫోన్‌లో పాస్‌పోర్ట్ మరియు వీసా ఫోటోలను తయారు చేయండి.\n**Full description:**\nమీ ఫోన్‌లో పాస్‌పోర్ట్ మరియు వీసా ఫోటోలు.\n\nగోప్యత ముఖ్యం. ఫోటోలు మీ పరికరం నుండి బయటకు వెళ్లవు. అప్‌లోడ్‌లు లేవు. అనలిటిక్స్ లేవు. ఎటువంటి బాహ్య అభ్యర్థనలు లేవు.\n\nఫీచర్లు:\n- 14 అధికారిక డాక్యుమెంట్ నిబంధనలు.\n- పరికరంపైనే ఫేస్ ఫైండర్.\n- లైటింగ్ మరియు అలైన్‌మెంట్ గైడ్.\n- రొటేషన్ మరియు వైట్ బ్యాలెన్స్ టూల్స్.\n- ఫోన్‌లోనే ప్రింట్ షీట్లు.\n\nమీరే నిర్ణయించుకోండి. ఆటో-రిజెక్ట్ లేదు. మీ ఫోటోను మీ పద్ధతిలో సేవ్ చేయండి.\n\n**Screenshots:**\n1. పాస్‌పోర్ట్ మరియు వీసా ఫోటో మేకర్.\n2. 14 అధికారిక నిబంధనలు.\n3. ఆన్-డివైస్ ఫేస్ ఫైండర్.\n4. లైటింగ్ మరియు అలైన్‌మెంట్ గైడ్.\n5. ఫోటోలు మీ ఫోన్‌లోనే ఉంటాయి.\n\n***\n\n**Hindi**\n\n**Name:** कल्पना फोटो स्टूडियो\n**Short description:** अपने फोन पर पासपोर्ट और वीज़ा फोटो बनाएं।\n**Full description:**\nआपके फोन पर पासपोर्ट और वीज़ा फोटो।\n\nगोपनीयता महत्वपूर्ण है। फोटो आपके डिवाइस से बाहर नहीं जाते हैं। कोई अपलोड नहीं। कोई एनालिटिक्स नहीं। कोई बाहरी अनुरोध नहीं।\n\nविशेषताएं:\n- 14 आधिकारिक दस्तावेज़ नियम।\n- ऑन-डिवाइस फेस फाइंडर।\n- लाइटिंग और अलाइनमेंट गाइड।\n- रोटेशन और व्हाइट बैलेंस टूल्स।\n- फोन पर ही प्रिंट शीट।\n\nआप तय करते हैं। कोई ऑटो-रिजेक्ट नहीं। अपनी फोटो अपने तरीके से सेव करें।\n\n**Screenshots:**\n1. पासपोर्ट और वीज़ा फोटो मेकर।\n2. 14 आधिकारिक नियम।\n3. ऑन-डिवाइस फेस फाइंडर।\n4. लाइटिंग और अलाइनमेंट गाइड।\n5. फोटो आपके फोन में ही रहते हैं।",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2027-01-01T20:53:08Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-store-copy-20270102.md"
  }
 ]

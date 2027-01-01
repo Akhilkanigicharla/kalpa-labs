@@ -9345,6 +9345,38 @@
    "rice": 0.0,
    "id": "IDEA0583",
    "at": "2027-01-01T16:11:03Z"
+  },
+  {
+   "title": "Implement Automated Lead Qualification & Handoff Protocol",
+   "kind": "process",
+   "why": "The 'Lead researcher' and 'Account executive' roles show 0 'good' outcomes despite tasks being assigned, indicating a broken handoff or poor lead quality. A standardized process ensures only qualified leads reach the AE, reducing wasted effort and improving conversion reliability.",
+   "by": "sales-deal-desk",
+   "reach": 25.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0584",
+   "at": "2027-01-01T16:13:13Z"
+  },
+  {
+   "title": "Standardize Outreach Templates Based on High-Performance Data",
+   "kind": "kit",
+   "why": "The 'Outreach writer' has the highest volume (25 tasks) and the most 'good' outcomes (9), suggesting their current approach works better than others. Codifying these successful patterns into a reusable kit or API endpoint for other teams can increase overall sales efficiency and revenue.",
+   "by": "sales-deal-desk",
+   "reach": 25.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0585",
+   "at": "2027-01-01T16:13:13Z"
   }
  ]
 }

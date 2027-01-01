@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "id": "msg-20270101T151540Z-claude-3b5046",
+ "thread": "handover-crew-loop",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-01T15:15:40.026705+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "crew/handover",
+ "commit": "",
+ "body": "Task: Claude, Antigravity and the brain check and improve each other's work\nUrgent: 2\nDone: inbox, answers, standard and daily asks are on main (450, 454, 456); 433 and 441 read, their faults repaired\nFiles: 00-hq/crew/*.py, BOTH-WAYS.md; branch crew/handover (pull request 457)\nQuestions for Akhil: the yes to merge 457, 433 and 441; the laptop sign-in\nNever: merge 423 before its question test passes (18 of 20, none wrong)",
+ "next": [
+  "Answer the open read asks: 407, 420, 423, 449",
+  "See that each answer has the five lines",
+  "File the Doc's notes with doc_notes.py when Claude can't"
+ ],
+ "refs": []
+}

@@ -66,6 +66,15 @@ inbox: four at a time, one per commit. Antigravity's own daily runs take them fr
 once Antigravity is signed in on the server, and from then on `agy_read.py` there takes the waiting reads too, four a day, and writes each answer
 into the inbox by itself. Until that sign-in the answers come through the Doc. `answers.py` collects them either way; nothing merges meanwhile.
 
+## The handover, when Claude runs out (`handover.py`)
+Akhil, 1 January 2027: if Claude is out of tokens, Antigravity takes the work over, for all tasks. The notes are written while Claude still works, one per
+piece of work, and saved again after each finished step: task, urgent (1 first), due day, done, files, next steps, questions for Akhil, what must
+never be done, and the private Doc where the private part stands.
+
+After three hours without a sign of Claude on GitHub the brain's heartbeat leaves one ask in Antigravity's inbox, most urgent first, and one more for
+each further day. When Claude is back, the heartbeat takes the ask back. Antigravity saves what it did in the same thread, and Claude then attacks and
+improves it, like any other work. The handover gives no new rights: everything that waits for Akhil's yes keeps waiting.
+
 ## R&D, one product a day
 `research_desk.py` (same heartbeat, no model) asks Antigravity for one product a day from `research-desk.json`, the products closest to a sale first: five
 rivals, the most used open projects, papers and the month's news, answered as at most three proposals in a fixed form.

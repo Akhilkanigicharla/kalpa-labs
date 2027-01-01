@@ -161,9 +161,13 @@ def everything(root):
     return [{**m, "acked_by": [a["by"] for a in acks.get(m["id"], [])]} for m in msgs]
 
 
+def settled(kind, actor, acked_by):
+    """Nothing left to do for the actor: read by them, or an ask or handoff that somebody has taken back. A receipt on a reply takes nothing back."""
+    return actor in acked_by or (kind in ("ask", "handoff") and bool(acked_by))
+
+
 def inbox(root, actor, unread=False):
-    got = [m for m in everything(root) if m.get("to") in (actor, "any") and m.get("from") != actor]
-    return [m for m in got if not (unread and actor in m["acked_by"])]
+    return [m for m in everything(root) if m.get("to") in (actor, "any") and m.get("from") != actor and not (unread and settled(m["kind"], actor, m["acked_by"]))]
 
 
 def thread_view(root, tid):
@@ -184,7 +188,7 @@ def status(root):
             door_age = None
     unread = {}
     for a in ACTORS:
-        unread[a] = sum(1 for m in msgs if m.get("to") in (a, "any") and m.get("from") != a and not any(x.get("by") == a for x in acks.get(m["id"], [])))
+        unread[a] = sum(1 for m in msgs if m.get("to") in (a, "any") and m.get("from") != a and not settled(m["kind"], a, [x.get("by") for x in acks.get(m["id"], [])]))
     latest = {}
     for a in ACTORS:
         mine = [m for m in msgs if m.get("from") == a]

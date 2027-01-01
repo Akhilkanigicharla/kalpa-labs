@@ -5,13 +5,12 @@ input bool InpBrainRests = true;            // A666, Akhil: the brain rests this
 CBrainFile halfFile;                       // the brain of the weekend relearn, when there is a good one
 int      ask_ = -1;                        // which line of HalfCuts.mqh
 
-// the decision of the last good weekend file; with no file the last one stands. Every start and every switch is in the log with its reason
+// only a good file for this week that says "trade" lets this part trade: no file, a damaged one or last week's means rest. Every start and every switch is in the log with its reason
 bool HalfRests()
   {
-   static int said = -1; string g = "KHF_REST"; if(halfFile.on) { double v = halfFile.alarm ? 1 : 0; if(!GlobalVariableCheck(g) || GlobalVariableGet(g) != v) { GlobalVariableSet(g, v); GlobalVariablesFlush(); } }
-   bool rest = InpBrainRests && GlobalVariableCheck(g) && GlobalVariableGet(g) > 0; if(said == (int)rest) return rest; said = (int)rest;
-   string week = halfFile.on ? "week of " + TimeToString(halfFile.monday, TIME_DATE) : "no new file, the last decision stands", rank = halfFile.on && halfFile.skill > 0 ? StringFormat(" (%.3f)", halfFile.skill) : "";
-   Log(rest ? "HALF-HOUR PART RESTS;its ranking over the last 13 weeks is under 0.51" + rank + ", 0.5 is no skill;" + week + ";open trades keep their stops" : "HALF-HOUR PART TRADES;" + (halfFile.on && !halfFile.alarm ? "its ranking over the last 13 weeks is 0.51 or more" : !InpBrainRests && halfFile.alarm ? "no skill" + rank + ", at half the lot: resting is switched off" : "no weekend test says that it must rest") + ";" + week); return rest;
+   static int said = -1; if(!InpBrainRests) { if(said != 2) Log("HALF-HOUR PART TRADES;resting is switched off in the settings"); said = 2; return false; }
+   bool old = halfFile.on && TimeCurrent() >= halfFile.monday + 7 * 86400; int now = !halfFile.on ? 3 : old ? 4 : !halfFile.alarm ? 0 : halfFile.skill >= 0.51 ? 5 : 6; if(said == now) return now > 0; said = now; string rank = halfFile.skill > 0 ? StringFormat(" (%.3f)", halfFile.skill) : "", week = halfFile.on ? ";week of " + TimeToString(halfFile.monday, TIME_DATE) : "";
+   Log(now == 0 ? "HALF-HOUR PART TRADES;over the last 13 weeks it ranked at 0.51 or more and its picks made money after costs" + week : "HALF-HOUR PART RESTS;" + (now == 3 ? "there is no good file of the weekend's test" : now == 4 ? "the weekend's test is more than a week old" : now == 5 ? "its picks of the last 13 weeks made nothing after costs, ranking" + rank : "no skill: its ranking over the last 13 weeks is under 0.51" + rank) + week + ";open trades keep their stops"); return now > 0;
   }
 
 string SlotName(const int i) { return StringFormat("half hour %02d:%02d", i / 2, i % 2 * 30); }

@@ -1,0 +1,60 @@
+
+
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaExtra.mq5 : information: compiling D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaExtra.mq5
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaExtra.mq5 : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaKit.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaKit.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh
+C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Object.mqh
+C:\Program Files\MetaTrader 5\MQL5\Include\Object.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\StdLibErr.mqh
+C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\OrderInfo.mqh
+C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\HistoryOrderInfo.mqh
+C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\PositionInfo.mqh
+C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\DealInfo.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaKit.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainInputs.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainInputs.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainCore.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Trees.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Trees.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Model.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaKit.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaAccount.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaExtra.mq5 : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules2.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules2.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaDaily.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainCore.mqh(111,14) : warning 62: declaration of 'poc' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'poc'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh(10,71) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+ : information: generating code
+ : information: generating code 3%
+ : information: generating code 6%
+ : information: generating code 9%
+ : information: generating code 12%
+ : information: generating code 15%
+ : information: generating code 18%
+ : information: generating code 21%
+ : information: generating code 24%
+ : information: generating code 27%
+ : information: generating code 30%
+ : information: generating code 33%
+ : information: generating code 36%
+ : information: generating code 39%
+ : information: generating code 42%
+ : information: generating code 45%
+ : information: generating code 48%
+ : information: generating code 51%
+ : information: generating code 54%
+ : information: generating code 57%
+ : information: generating code 60%
+ : information: generating code 63%
+ : information: generating code 66%
+ : information: generating code 69%
+ : information: generating code 72%
+ : information: generating code 75%
+ : information: generating code 78%
+ : information: generating code 81%
+ : information: generating code 84%
+ : information: generating code 87%
+ : information: generating code 90%
+ : information: generating code 93%
+ : information: generating code 95%
+ : information: generating code 100%
+ : information: code generated
+Result: 0 errors, 2 warnings, 3109 ms elapsed, cpu='X64 Regular'

@@ -1373,36 +1373,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-sales-partnerships",
-  "world": "b8",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
-  "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It lists specific prices and claims about Chart Story, Claude plans, Telegram support, and international timing that cannot be verified from the provided files and may be invented or off-task.",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:29+00:00",
-  "updated": "2027-01-01T01:51:50Z",
-  "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "glm-4.7-flash",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-first-sales-partnerships.md",
-  "editor_fix": 1,
-  "lint_last": [
-   "guarantee: \"guaranteed sales\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
-  ],
-  "tries": 1,
-  "reviewed": "2027-01-01T01:58:41Z",
-  "review_note": "claim problems: guarantee: \"guaranteed sales\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-qa-usability",
   "world": "b8",
   "priority": "P1",
@@ -1673,5 +1643,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:31+00:00"
+ },
+ {
+  "id": "OW-first-sales-partnerships",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
+  "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2027-01-01T02:47:38+00:00"
  }
 ]

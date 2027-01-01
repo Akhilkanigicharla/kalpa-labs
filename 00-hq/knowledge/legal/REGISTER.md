@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### R-legal-sebi-data-20270102 · SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)
+_2027-01-01T18:38:45Z · `00-hq/knowledge/R-legal-sebi-data-20270102.md`_
+- 1. P0 · L2 · MISSING: <grievance officer name and contact> · Rule: Grievance officer and contact required · Fix: Add a named officer and contact email to the app privacy notice.
+- 2. P0 · L26 · MISSING: <data retention and deletion route> · Rule: Privacy notice must include retention and delete route · Fix: Define and publish data retention periods and a deletion request process.
+- 3. P1 · L28 · "Grown-ups button, behind a parent gate (two-digit × one-digit sum)" · Rule: Verifiable parental consent required for kids · Fix: Replace the math sum gate with a verifiable consent method like email confirmation.
+- Lawyer read: NEEDS LAWYER - Bhasha Kids handles data of children under 10, requiring specific DPDP consent frameworks | none needed for these findings
+
 ### L-K014 · Legal check of K014 (b6): Ledger Peaks free AI-cost X-ray: one-page offer + LinkedIn messa
 _2027-01-01T11:22:14Z · `00-hq/knowledge/L-K014.md`_
 - 1. P0 · L11 · "Free AI-cost X-ray for Indian AI startups." · Rule: Disguised ads: Ads styled as services or organic offers must be clearly identifiable as promotional content · Fix: Label the post clearly as a promotional service offer from Kalpa Labs.
@@ -155,9 +162,3 @@ _2026-12-28T01:27:17Z · `00-hq/knowledge/L-W-mapstory-buyer-page.md`_
 - 4. P0 · L5 · MISSING: How and when the digital item arrives · Rule: How and when the digital item arrives · Fix: Add delivery details (e.g., "Access is granted immediately after payment via email")
 - 5. P0 · L26 · MISSING: Data, purpose, retention, delete route, contact · Rule: Data, purpose, retention, delete route, contact · Fix: Add privacy section explaining data collection, usage, retention, and deletion process
 - Lawyer read: NEEDS LAWYER - Missing mandatory consumer protection elements (Identity, Grievance, Refunds, Privacy) required for a buyer-facing page.
-
-### R-legal-pages-privacy-20261228 · Privacy notice and site footer vs company facts (Monday)
-_2026-12-28T00:56:17Z · `00-hq/knowledge/R-legal-pages-privacy-20261228.md`_
-- 1. **P0 · L1** · “© 2026 Kalpa Labs · Hyderabad ·” · Rule: footer must display **legal name, city, email** (§1) · Fix: replace footer text with
-- 2. **P0 · L2** · *Missing grievance‑officer line in footer* · Rule: site‑wide grievance officer name + contact (email/phone) required (§1, 3) · Fix: add to footer
-- 3. **P1 · L27** · “your tick on the consent box” · Rule: marketing opt‑in and WhatsApp opt‑in must be **separate** and never pre‑ticked (§3, 8; also L6) · Fix: add two unchecked boxes after the contact‑form consent, e.g.

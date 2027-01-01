@@ -3324,11 +3324,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "source_task": "W-GATE-LAUNCH-LINES",
-  "updated": "2027-01-01T02:24:28Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T02:54:55Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-GATE-LAUNCH-LINES.md"
  },
  {
   "id": "L-CEO-b1-20261231-1",
@@ -3346,6 +3355,8 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2027-01-01T00:00:00Z",
-  "source_task": "CEO-b1-20261231-1"
+  "source_task": "CEO-b1-20261231-1",
+  "updated": "2027-01-01T02:57:40Z",
+  "last_error": "no model answered"
  }
 ]

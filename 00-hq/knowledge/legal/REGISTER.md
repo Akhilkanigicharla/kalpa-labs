@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-W-GATE-LAUNCH-LINES · Legal check of W-GATE-LAUNCH-LINES (b4): Standard gate red on main: contact, privacy, term
+_2027-01-01T02:54:55Z · `00-hq/knowledge/L-W-GATE-LAUNCH-LINES.md`_
+- 1. P0 · L2 · MISSING: Grievance officer name and contact. · Rule: Officer name and contact; 48 h / 1 month. · Fix: Add "Grievance Officer: [Name], [Email]" to the footer.
+- 2. P0 · L26 · "By submitting, you agree to our Privacy Policy and Terms." · Rule: Consent for data collection must include purpose, retention, and deletion route. · Fix: "By submitting, you agree to our Privacy Policy (regarding data purpose, retention, and deletion) and Terms."
+- Lawyer read: NEEDS LAWYER - grievance officer details and privacy consent wording
+
 ### L-W-TLB-281-STORE · Legal check of W-TLB-281-STORE (b4): Tab Lifeboat 2.8.1 to the Chrome store (waits on Sir'
 _2027-01-01T02:21:07Z · `00-hq/knowledge/L-W-TLB-281-STORE.md`_
 - 1. **P1 · L5** · *"Update the Chrome Dashboard with the description, privacy URL, and Location box."* · **Rule:** Delivery information must tell the user how and when the digital item will be delivered/installed after purchase/download. · **Fix:** Add a line such as *"After approval, the extension w

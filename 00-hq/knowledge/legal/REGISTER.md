@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-K004 · Legal check of K004 (b1): BotBhai objection handling: the 12 things a Hyderabad salon owne
+_2027-01-01T10:51:34Z · `00-hq/knowledge/L-K004.md`_
+- 1. P0 · L3 · "Standard ₹2,999 setup + ₹1,499 a month, Lite ₹1,999 + ₹999 a month, or a ₹999 one-time Starter pack." · Rule: One final price; billing interval clear · Fix: State the exact billing terms and trial transition clearly.
+
 ### L-M-hq-book1-part107-launch-pack-r2 · Legal check of M-hq-book1-part107-launch-pack-r2 (marketing): Marketing pack for legal rev
 _2027-01-01T09:21:06Z · `00-hq/knowledge/L-M-hq-book1-part107-launch-pack-r2.md`_
 - 1. P0 · L1 · "We are Kalpa Labs. We are introducing the FAA Part 107 Remote Pilot Study Guide 2027." · Rule: Must provide complete legal identity, support and grievance officer details in outreach · Fix: Add Kalpa Labs, Hyderabad, grievance officer designation and email, with 48h/1 month response ti
@@ -157,11 +161,3 @@ _2026-12-28T00:33:13Z · `00-hq/knowledge/L-OW-first-mkt-pr.md`_
 - 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact and 48 h / 1 month timeline must be shown. · Fix: Add grievance officer details.
 - 3. P0 · L7 · "Pro version: Opens soon." · Rule: Urgency or "opens soon" claim must be true and dated. · Fix: Replace with a dated launch line set by Akhil, or remove "Opens soon".
 - 4. P0 · L26 · "Data retention and deletion are handled locally by your browser storage." · Rule: Privacy notice must state retention and a user delete route. · Fix: Add how long tabs are kept and how a user deletes them.
-
-### L-M-b4-tab-lifeboat-2026w52-pack-r2 · Legal check of M-b4-tab-lifeboat-2026w52-pack-r2 (marketing): Marketing pack for legal rev
-_2026-12-27T09:00:59Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r2.md`_
-- 1. P0 · L1 · "Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy (policy pages 1.0, merged 19 Dec 2026). No street address (owner's rule) and no phone." · Rule: 
-- 2. P0 · L2 · "Subject: Never lose your browser tabs again" · Rule: All outward-facing communications must contain seller identity and contact (CHECK L2). · Fix: Add seller name and contact email to the outreach message body.
-- 3. P1 · L4 · "The basic version is free today. It includes saving, restoring, imports, the backup file, and one schedule." · Rule: Refund eligibility and terms must be clearly stated (CHECK L4). · Fix: Add a refund policy statement for the extension.
-- 4. P1 · L5 · "1. Install Tab Lifeboat, a free Chrome extension, from https://kalpalabs.dpdns.org/tab-lifeboat/." · Rule: Delivery method for digital goods must be clearly described (CHECK L5). · Fix: Clarify that the extension is installed instantly via the Chrome Web Store link.
-- Lawyer read: NEEDS LAWYER - Identity and grievance contact details (L1/L2) require final verification; refund wording (L4) also needs legal sign-off.

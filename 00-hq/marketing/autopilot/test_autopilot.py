@@ -289,7 +289,7 @@ class Approvals(Base):
 
     def tap(self, data, who=BOSS):
         self.fake.updates.append({"update_id": len(self.fake.calls) + 1, "callback_query": {
-            "id": "cq", "from": {"id": int(who)}, "data": data, "message": {"message_id": 5, "chat": {"id": int(BOSS)}}}})
+            "id": "cq", "from": {"id": int(who)}, "data": data, "message": {"message_id": next((i.get("card") for i in self.items() if i.get("card") and i["id"].startswith(data.split(":", 2)[-1])), 5), "chat": {"id": int(BOSS)}}}})
         return ap.poll()
 
     def test_cards_go_only_to_the_private_chat(self):

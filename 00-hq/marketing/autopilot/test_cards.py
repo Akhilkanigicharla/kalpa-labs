@@ -39,6 +39,22 @@ class Cards(T.Approvals):
         self.assertRegex(photos[0]["caption"], r"^Picture for post \d$")
 
 
+    def test_an_old_untapped_card_is_renewed_and_only_the_new_card_counts(self):
+        import os
+        ap.ask_cards()
+        it = next(i for i in self.items() if i["status"] == "waiting")
+        old_card = it["card"]
+        os.environ["KL_NOW"] = "2026-12-13T21:30:00+00:00"  # 20.5 h after the card, the post still due next morning
+        ap.ask_cards()
+        now = {i["id"]: i for i in self.items()}[it["id"]]
+        self.assertNotEqual(now["card"], old_card, "a fresh card went out")
+        self.fake.updates.append({"update_id": 900, "callback_query": {"id": "cq", "from": {"id": int(T.BOSS)}, "data": f"ap:y:{it['id']}",
+                                  "message": {"message_id": old_card, "chat": {"id": int(T.BOSS)}}}})
+        ap.poll()
+        self.assertEqual({i["id"]: i for i in self.items()}[it["id"]]["status"], "waiting", "a tap on the old card changes nothing")
+        self.tap(f"ap:y:{it['id']}")
+        self.assertEqual({i["id"]: i for i in self.items()}[it["id"]]["status"], "approved")
+
 for _name in [n for n in dir(T.Approvals) if n.startswith("test_") and n not in vars(Cards)]:
     setattr(Cards, _name, None)  # inherited tests already run in test_autopilot.py
 

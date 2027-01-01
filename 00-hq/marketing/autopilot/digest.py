@@ -13,6 +13,9 @@ import hashlib
 import json
 from datetime import datetime
 
+RENEW_HOURS = 20  # an untapped card this old gets a fresh card, while the post is still more than MIN_LEAD_HOURS away
+MIN_LEAD_HOURS = 2
+TAPPED = None  # message id of the card being tapped (set by autopilot.poll); a tap counts only on the post's newest card
 LIMIT = 4000  # Telegram's message limit is 4096 characters
 HEAD = "📣 Posts for approval. Nothing goes out unless you tap ✅.\n\n"
 
@@ -23,8 +26,20 @@ def fingerprint(it):
     return hashlib.sha256(json.dumps(keep, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
+def renew(it, now):
+    """True when a waiting post's card went out more than RENEW_HOURS ago and the post is still due later than MIN_LEAD_HOURS:
+    it gets a new card (25 Dec 2026: 13 posts expired because their only card was days old). Only a tap on the new card counts."""
+    if it.get("status") != "waiting" or not it.get("asked_at"):
+        return False
+    asked, due = datetime.fromisoformat(it["asked_at"]), datetime.fromisoformat(it["due"])
+    return (now - asked).total_seconds() > RENEW_HOURS * 3600 and (due - now).total_seconds() > MIN_LEAD_HOURS * 3600
+
+
 def decide(it, new):
-    """The status a tap sets. An approval of words that changed after the card went out doesn't count: back to draft."""
+    """The status a tap sets. An approval of words that changed after the card went out doesn't count: back to draft.
+    A tap on an older card of the post (not its newest) changes nothing."""
+    if TAPPED is not None and it.get("card") not in (None, TAPPED):
+        return it["status"]
     if new == "approved" and it.get("card_fp") and it["card_fp"] != fingerprint(it):
         return "draft"
     return new

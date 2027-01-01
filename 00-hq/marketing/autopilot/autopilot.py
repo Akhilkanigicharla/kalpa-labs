@@ -661,7 +661,7 @@ def ask_cards() -> int:
         return 0
     fresh, touched = [], {}
     for qf, q, it in waiting_items():
-        if it["status"] == "draft":
+        if it["status"] == "draft" or digest.renew(it, now_utc()):  # an untapped card older than a day gets a fresh one
             touched[qf] = q
             if datetime.fromisoformat(it["due"]) < now_utc():
                 it["status"] = "expired"
@@ -730,7 +730,7 @@ def poll(st: dict | None = None) -> dict:
                 if parts[0] == "sd" and parts[1] in "ynrwl":
                     st.setdefault("sales_taps", []).append({"tap": cq["id"], "action": parts[1], "lead": parts[2][:16], "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}); del st["sales_taps"][:-300]
             elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
-                ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
+                digest.TAPPED = (cq.get("message") or {}).get("message_id"); ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
                 done[key] += ids
                 note = f"{len(ids)} {key}" if parts[1] in "YN" else ({"approved": "Approved: it goes out at its time",

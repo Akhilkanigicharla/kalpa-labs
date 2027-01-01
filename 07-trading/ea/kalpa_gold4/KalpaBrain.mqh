@@ -4,7 +4,7 @@
 #include "../phase5/EA_XAUUSD/Execution/CFinalBrainInputs.mqh"
 #include "Gold4Trees.mqh"
 input bool   InpBrain          = true;     // the ML brain picks each trade's lot, 0.5x to 1.5x (false = the same risk for every trade)
-input double InpMinLotX        = 2.0;      // 0.01 lot is taken when it risks at most this many times the trade's budget (0 = always, inside the 2% limit)
+input double InpMinLotX        = 0.0;      // 0.01 lot is taken when it risks at most this many times the trade's budget (0 = always, inside the 2% limit)
 string brainSaid = "";
 
 bool BLoad(const string sym, const ENUM_TIMEFRAMES tf, const datetime last, const int want, SFbBars &b)
@@ -47,7 +47,8 @@ double BrainSize(const long from, const long to, const long me, const int side, 
 double DynamicLot(const double budget, const double size, const double R, const double perDollar, const double most, const int n = 1)
   {
    double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), one = (R + 0.2) * perDollar * n, lot = MathFloor(budget * size / one / step + 1e-9) * step;
-   if(lot < mn - 1e-9) lot = InpMinLotX <= 0 || mn * one <= InpMinLotX * budget * MathMax(1.0, size) ? mn : 0; return NormalizeDouble(MathMin(lot, most), 2);
+   double x = InpMinLotX > 0 ? InpMinLotX : (n > 1 ? 2.0 : 0.0);   // a grid that is too big gets fewer orders first; a single order is never left out for its size
+   if(lot < mn - 1e-9) lot = x <= 0 || mn * one <= x * budget * MathMax(1.0, size) ? mn : 0; return NormalizeDouble(MathMin(lot, most), 2);
   }
 
 void BrainKeep(const ulong ticket, const double R, const double lot, const double perDollar) { if(R > 0 && lot > 0) GlobalVariableSet("KBR_" + IntegerToString((long)ticket), R * lot * perDollar); }      // each trade's own risk, for BOwn

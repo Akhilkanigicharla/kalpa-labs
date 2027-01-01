@@ -1,0 +1,17 @@
+; KalpaExtra, the 61 added rules of the everything version. Demo only. Dynamic lot picked by the brain; Akhil's exact stop steps.
+InpDemoOnly=true
+InpFixedLot=0
+InpBrain=true
+InpRiskPct=0.25
+InpMaxLot=0.10
+InpMinLotX=0
+InpOpenRiskCapPct=2.0
+InpDayStopPct=1.0
+InpMaxDay=15
+InpPartLosers=2
+InpMaxSpread=1.20
+InpCost=0.50
+InpMagicBase=770800
+InpCountFrom=770700
+InpCountTo=770863
+InpOff=

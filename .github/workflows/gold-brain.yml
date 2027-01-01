@@ -5,7 +5,7 @@ on:
     branches: [gold-hedge-90]
     paths: ["07-trading/research/gold_brain.py", ".github/workflows/gold-brain.yml"]
 permissions: { contents: write, actions: read }
-concurrency: { group: gold-brain, cancel-in-progress: true }
+concurrency: { group: "gold-brain-${{ github.sha }}" }
 defaults: { run: { working-directory: 07-trading } }
 jobs:
   brain:

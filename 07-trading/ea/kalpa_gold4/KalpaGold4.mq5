@@ -37,8 +37,8 @@ input int    InpGrid           = 1;        // orders for each signal (1 = no gri
 input int    InpGridWay        = 1;        // +1: stop orders added as gold moves the right way. -1: limit orders on the way to the stop
 input bool   InpGridFit        = true;     // when InpGrid orders don't fit the 2% limit, try 3, then 1
 // each part's share and the median daily range, set each January from closed results (research/all_asks.py, SIZES)
-input double InpW_ASIA = 0.3875, InpW_H4 = 0.4853, InpW_MS = 1.4553, InpW_FIVE = 0.6719;
-input double InpMedianAtrPct   = 0.0;      // 0 = no volatility scaling (only used when InpFixedLot is 0)
+input double InpW_ASIA = 0.3886, InpW_H4 = 0.4822, InpW_MS = 1.4649, InpW_FIVE = 0.6643;
+input double InpMedianAtrPct   = 0.013588; // gold's usual daily range for 2027; 0 = no volatility scaling (only used when InpFixedLot is 0)
 
 enum PART { P_ASIA = 0, P_H4, P_MS, P_FIVE, NPART };
 string   PName[NPART] = {"ASIA", "H4", "MS", "FIVE"};

@@ -10,7 +10,7 @@ S = importlib.util.spec_from_file_location("build_every", P); M = importlib.util
 
 def test_preset_turns_every_setup_on_and_keeps_his_steps():
     v = dict(x.split("=", 1) for x in M.preset("; note\ninp_W_A=0.0\ninp_MixLockAtR=0.5\ninp_MixMLGate=true\n", ["inp_W_A", "inp_W_B"]).splitlines()[1:])
-    assert v["inp_W_A"] == v["inp_W_B"] == "1.0" and v["inp_MixLockAtR"] == "0.5" and v["inp_MixMLGate"] == "false" and v["inp_MixMaxLot"] == "0.01" and v["inp_MagicNumber"] == "770600" and v["inp_NoLossClose"] == "1"
+    assert v["inp_W_A"] == v["inp_W_B"] == "1.0" and v["inp_MixLockAtR"] == "0.5" and v["inp_MixMLGate"] == "false" and v["inp_MixMaxLot"] == "0.1" and v["inp_FinalBrain"] == "1" and v["inp_MagicNumber"] == "770600" and v["inp_NoLossClose"] == "1"
 
 
 def test_the_build_stops_when_a_line_moved():

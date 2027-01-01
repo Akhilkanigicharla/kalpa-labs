@@ -16,7 +16,7 @@ def convert(text, inputs):
         s, n = re.subn(rf"^(input\s+\w+\s+{k}\s*=\s*)[^;]+;", rf"\g<1>{v};", s, flags=re.M); assert n == 1, k
     s = re.sub(r"^input\s+", "static ", s, flags=re.M); s = re.sub(r"(const\s+)?\b(double|long|int|string|bool|MqlRates)\s*&(\w+)\[\]", r"\1Arr<\2> &\3", s); s = re.sub(r"\b(double|long|int|string|bool|MqlRates) (\w+)\[\];", r"Arr<\1> \2;", s); s = s.replace("CFbTrees::Score(0, q.x)", "CFbTrees::Score(year_model(), q.x)").replace("FB_CUT1 ?", "year_value(5) ?").replace("FB_CUT2 ?", "year_value(6) ?"); s = re.sub(r"input double InpW_ASIA[^;]*;", "\n".join(f"#define InpW_{n} year_value({i})" for i, n in enumerate(("ASIA", "H4", "MS", "FIVE"))), s); s = re.sub(r"input double InpMedianAtrPct[^;]*;", "#define InpMedianAtrPct year_value(4)", s); s = s.replace("SEEK_END", "SEEK_END_"); body = r"^((?:bool|int|double|void|string|datetime)\s+\w+\(([^;{}()\n]*)\))((?:[ \t]*//[^\n]*)?\s*\{)"; heads = [m[1] for m in re.finditer(body, s, re.M)]
     s = re.sub(body, lambda m: re.sub(r"\s*=\s*[^,()]+(?=[,)])", "", m[1]) + m[3], s, flags=re.M)                 # a default value may stand in the first mention only
-    s = re.sub(r"^bool OwnExit\([^;{]*\);.*$", "", s, flags=re.M); k = re.search(r"^(?:bool|int|double|void)\s+\w+\(", s, re.M).start(); return '#include "shim.hpp"\n' + s[:k] + "\n".join(h + ";" for h in heads) + "\n" + s[k:] + '\n#include "main.inc"\n'
+    s = re.sub(r"^bool OwnExit\([^;{]*\);.*$", "", s, flags=re.M); k = re.search(r"^(?:bool|int|double|void)\s+\w+\(", s, re.M).start(); return '#include "shim.hpp"\n' + s[:k] + "".join(f"class {c};\n" for c in re.findall(r"^class (\w+)", s[k:], re.M)) + "\n".join(h + ";" for h in heads) + "\n" + s[k:] + '\n#include "main.inc"\n'
 
 
 if __name__ == "__main__":

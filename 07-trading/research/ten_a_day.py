@@ -24,10 +24,9 @@ import high_win_more as M5  # noqa: E402
 say, CORE, STOP = A.say, A.CORE, 2.0; SEEDS = range(5); ASKED = (10, 15, 20, 30); EQ = 9777.0; ns = lambda v: np.asarray(v).astype("datetime64[ns]")  # noqa: E731
 
 
-def places(m, wide):
-    """The half hours, and the stop of each: 2 times the hourly range."""
-    h1 = C.hourly(m); tr = pd.concat([h1.high - h1.low, (h1.high - h1.close.shift()).abs(), (h1.low - h1.close.shift()).abs()], axis=1).max(axis=1); atr = tr.ewm(alpha=1 / 14, adjust=False).mean(); atr.index = atr.index + pd.Timedelta(hours=1)
-    i = H.moments(m, wide); t = m.index[i]; return h1, i, t, np.maximum(STOP * atr.reindex(t, method="ffill").values, 1.5)
+def stops(h1, t):
+    """2 times the hourly range (Wilder), from hours that had closed."""
+    tr = pd.concat([h1.high - h1.low, (h1.high - h1.close.shift()).abs(), (h1.low - h1.close.shift()).abs()], axis=1).max(axis=1); atr = tr.ewm(alpha=1 / 14, adjust=False).mean(); atr.index = atr.index + pd.Timedelta(hours=1); return np.maximum(STOP * atr.reindex(t, method="ffill").values, 1.5)
 
 
 def brains(x, net, tin, at):
@@ -65,7 +64,7 @@ def show(m, t):
 
 
 def join(preds, fb, price, fx, ext, macro, gvz, out):
-    V.PER = ((2013, 2021), (2022, 2024), (2025, 2026), (2018, 2024), (2013, 2024)); g = G.main(fb, price, fx, ext, macro, gvz, out, Path(out) / "lot.mqh", "parts"); m, tp, D = g["m"], g["tp"], g["days"]; h1, i, t, dist = places(m, tp.g.wide); n = len(i); v = np.full((2 * n, 2), np.nan)
+    V.PER = ((2013, 2021), (2022, 2024), (2025, 2026), (2018, 2024), (2013, 2024)); g = G.main(fb, price, fx, ext, macro, gvz, out, Path(out) / "lot.mqh", "parts"); m, tp, D = g["m"], g["tp"], g["days"]; i = H.moments(m, tp.g.wide); t = m.index[i]; dist = stops(C.hourly(m), t); n = len(i); v = np.full((2 * n, 2), np.nan)
     for f in sorted(Path(preds).rglob("*.npz")): z = np.load(f); v[z["k"]] = np.mean([z[f"quarter-recent-{s}"] for s in SEEDS], axis=0)
     share = lambda q: EQ * .005 * np.array([g["W"].get(int(u), {}).get(q, 0) for u in g["year"][g["one"][q]["a"]]]) * g["scale"][g["one"][q]["a"]]  # noqa: E731
     formula = {q: ([g["one"][q]], share(q), g["brain"][q]) for q in CORE}; grid = {q: ([V.outcomes(tp, tp.F[q], 5), V.outcomes(tp, tp.F[q], 3), g["one"][q]], share(q), g["brain"][q]) for q in CORE}; slot = t.hour * 2 + t.minute // 30

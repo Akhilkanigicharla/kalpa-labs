@@ -4,7 +4,7 @@ name: Kalpa everything compile
 on:
   push:
     branches: [gold-hedge-90]
-    paths: ["07-trading/ea/kalpa_everything/*.py", "07-trading/ea/kalpa_everything/*.mq5", "07-trading/ea/kalpa_everything/*.mqh", ".github/workflows/kalpa-everything-compile.yml"]
+    paths: ["07-trading/ea/kalpa_everything/*.py", "07-trading/ea/kalpa_everything/*.mq5", "07-trading/ea/kalpa_everything/*.mqh", "07-trading/ea/kalpa_half/*.mq5", "07-trading/ea/kalpa_half/*.mqh", ".github/workflows/kalpa-everything-compile.yml"]
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: "kalpa-everything-compile-${{ github.ref }}", cancel-in-progress: true }
@@ -55,7 +55,7 @@ jobs:
         shell: pwsh
         run: |
           $dir = "C:\Program Files\MetaTrader 5"; $out = Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\kalpa_everything"; $bad = 0
-          $todo = @("$env:GITHUB_WORKSPACE\every\KalpaEvery.mq5"); if (Test-Path "$out\KalpaExtra.mq5") { $todo += "$out\KalpaExtra.mq5" }
+          $todo = @("$env:GITHUB_WORKSPACE\every\KalpaEvery.mq5"); if (Test-Path "$out\KalpaExtra.mq5") { $todo += "$out\KalpaExtra.mq5" }; $h = "$env:GITHUB_WORKSPACE\07-trading\ea\kalpa_half\KalpaHalf.mq5"; if (Test-Path $h) { $todo += $h }
           foreach ($f in $todo) {
             $n = [IO.Path]::GetFileNameWithoutExtension($f); $log = Join-Path $env:RUNNER_TEMP "$n.log"
             Start-Process -FilePath "$dir\MetaEditor64.exe" -ArgumentList "/compile:`"$f`"", "/include:`"$env:MQL5_INC`"", "/log:`"$log`"" -Wait
@@ -70,6 +70,6 @@ jobs:
         shell: bash
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f 07-trading/ea/kalpa_everything/*.ex5 07-trading/ea/kalpa_everything/*-compile-log.txt
+          git add -f 07-trading/ea/kalpa_half/*.ex5 07-trading/ea/kalpa_everything/*.ex5 07-trading/ea/kalpa_everything/*-compile-log.txt
           git diff --cached --quiet || git commit -m "b7: A650 the everything version compiled by MetaEditor (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

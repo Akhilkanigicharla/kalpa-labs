@@ -27,6 +27,10 @@ input double InpMaxLot         = 0.10;     // largest lot of one order
 input double InpRiskPct        = 0.50;     // % of equity for a trade of size 1 when InpFixedLot is 0
 input double InpOpenRiskCapPct = 2.0;      // most % of equity at risk in all open trades of this account and symbol
 input double InpDayStopPct     = 1.0;      // no new trade after losing this % in a day
+input double InpFirmFloor      = 0.0;      // funded account: the lowest equity the firm allows, in dollars (0 = off). No trade whose stop could take the account there
+input double InpFirmTrailPct   = 0.0;      // funded account: the firm's loss limit that follows the highest equity, in % of InpFirmSize (0 = off)
+input double InpFirmDayPct     = 0.0;      // funded account: the firm's daily loss limit in % (0 = off). No trade whose stop could pass it
+input double InpFirmSize       = 10000;    // funded account: its size in dollars
 input int    InpMaxDay         = 10;       // most new trades a day
 input double InpMaxSpread      = 1.20;     // no entry while the spread is wider (dollars an ounce)
 input double InpCost           = 0.50;     // dollars an ounce that "entry plus costs" adds
@@ -151,13 +155,23 @@ void Log(const string what)
    FileSeek(h, 0, SEEK_END); FileWriteString(h, TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS) + ";" + what + "\r\n"); FileClose(h); Print("GOLD4 ", what);
   }
 
+// how much may still be lost before one of the firm's limits, if every open trade went to its stop; 2% is kept back for gaps
+double FirmRoom(const double eq, const double open)
+  {
+   double most = 1e12, keep = 0.02 * InpFirmSize * (InpFirmFloor > 0 || InpFirmTrailPct > 0 ? 1 : 0); string g = "G4P_" + (string)InpMagicBase;
+   if(InpFirmFloor > 0) most = eq - open - InpFirmFloor - keep;
+   if(InpFirmTrailPct > 0) { double top = MathMax(InpFirmSize, MathMax(eq, GlobalVariableCheck(g) ? GlobalVariableGet(g) : 0.0)); GlobalVariableSet(g, top); most = MathMin(most, eq - open - (top - InpFirmTrailPct / 100 * InpFirmSize) - keep); }
+   if(InpFirmDayPct > 0) most = MathMin(most, eq - open - dayStart * (1 - 0.8 * InpFirmDayPct / 100));
+   return most;
+  }
+
 void Enter(const int part, const int side, double stop, const double dist, const double goalR)
   {
    if(Mine(part)) return;
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid; if(stop <= 0) stop = e - side * dist;
    double R = side * (e - stop), w = part == P_ASIA ? InpW_ASIA : part == P_H4 ? InpW_H4 : part == P_MS ? InpW_MS : InpW_FIVE, eq = AccountInfoDouble(ACCOUNT_EQUITY); int opened, lost; Today(opened, lost, part);
    string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= 2 ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";
-   double lot = InpFixedLot, mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), per = MoneyPerDollar(), budget = 0, size = 1; int n = MathMax(1, InpGrid); double room = eq * InpOpenRiskCapPct / 100 - OpenRisk();
+   double lot = InpFixedLot, mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), per = MoneyPerDollar(), budget = 0, size = 1; int n = MathMax(1, InpGrid); double atRisk = OpenRisk(), room = MathMin(eq * InpOpenRiskCapPct / 100 - atRisk, FirmRoom(eq, atRisk));
    if(InpFixedLot <= 0 && R > 0)                                                        // dynamic lot: the part's share, a calm or wild month, and the brain's answer
      { double c1 = iClose(_Symbol, PERIOD_D1, 1), scale = InpMedianAtrPct > 0 && c1 > 0 ? MathMin(1.5, MathMax(0.5, InpMedianAtrPct / (DayAtr() / c1))) : 1.0; budget = eq * InpRiskPct / 100 * w * scale; if(why == "") size = BrainSize(InpMagicBase, InpMagicBase + NPART - 1, InpMagicBase + part, side, R); }
    while(true)                                                                          // a grid shares one trade's risk: as many orders as fit, 5, then 3, then 1
@@ -165,7 +179,7 @@ void Enter(const int part, const int side, double stop, const double dist, const
       if(InpFixedLot <= 0) lot = DynamicLot(budget, size, R, per, InpMaxLot, n); if(n == 1 || !InpGridFit || (lot >= mn && LadderRisk(R, n) * per * lot <= room && opened + n <= InpMaxDay)) break; n = n > 3 ? 3 : 1;
      }
    if(why == "" && lot < mn) why = "0.01 lot is over twice the trade's budget";
-   if(why == "" && LadderRisk(R, n) * per * lot > room) { lot = MathFloor(room / (LadderRisk(R, n) * per) / 0.01 + 1e-9) * 0.01; if(lot < mn) why = "2% limit"; }
+   if(why == "" && LadderRisk(R, n) * per * lot > room) { lot = MathFloor(room / (LadderRisk(R, n) * per) / 0.01 + 1e-9) * 0.01; if(lot < mn) why = "2% limit or the firm's limit"; }
    string t = StringFormat("%s;%s;entry %.2f;stop %.2f;R %.2f;lot %.2f;spread %.2f;orders %d;%s", PName[part], side > 0 ? "buy" : "sell", e, stop, R, lot, ask - bid, n, brainSaid);
    if(why != "") { Log("NOT TAKEN;" + t + ";" + why); return; }
    double tp = goalR > 0 ? Norm(e + side * goalR * R) : 0; T.SetExpertMagicNumber(InpMagicBase + part);

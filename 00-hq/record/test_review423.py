@@ -150,6 +150,12 @@ assert P.same_trouble("why is the site not updating", ("entry", {"changed": "pau
 assert P.route("map story pro buy chesthe 4K vasthunda", now) is None and P.route("tab lifeboat store ki pampocha", now) is None
 assert P.route("which products can people buy", now) == "L:sale" and not P.sale_question("real demo lo win rate entha")
 assert E.asked_on({"asked_on": "2026-12-31"}).date().isoformat() == "2026-12-31" and E.asked_on({}) is None
+# unseen2 run 53173186961: a second look by code, confirmed by a checker, when the picker's choice gave nothing
+import guards as G  # noqa: E402
+b2 = {"#1": ("fact", {"key": "gold.demo.result_real", "label": "Gold bot, real demo result"}), "#2": ("entry", {"changed": "Map Story price"})}
+assert G.best("what is the real result of the gold demo", b2) == "#1" and G.best("hello there", b2) is None
+assert G.best("gold demo", {"#1": b2["#1"], "#3": ("fact", {"key": "gold.demo.other"})}) is None  # a tie is no guess
+assert P.same_trouble("brain mundu wrong answers enduku ichindi", ("entry", {"changed": "answers from whichever free model", "cause": ""}))
 # 13. the back-fill reads to the last second of its day
 assert "T23:59:59Z" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "backfill.py")).read()
 print("review of PR 423: all checks passed")

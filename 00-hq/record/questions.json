@@ -1,5 +1,5 @@
 {
- "_note": "31 Dec 2026: 40 questions in Akhil's style, English and Tenglish. expect = words the right answer holds, or none = must say 'Not in the record'. Tune on 'tune' only; 'unseen' is run once at the end. Pass: 18 of 20 unseen and no wrong cause. asked_on: 'today' in a question means that day (unseen run 53156100226 read 'today' as 1 Jan). unseen2: 20 new questions written 1 Jan 2027 after the first unseen run (12 of 20) was spent; run once.",
+ "_note": "31 Dec 2026: 40 questions in Akhil's style, English and Tenglish. expect = words the right answer holds, or none = must say 'Not in the record'. Tune on 'tune' only; 'unseen' is run once at the end. Pass: 18 of 20 unseen and no wrong cause. asked_on: 'today' in a question means that day (unseen run 53156100226 read 'today' as 1 Jan). unseen2: 20 new questions written 1 Jan 2027 after the first unseen run (12 of 20) was spent; run once. unseen3: 20 new questions written 2 Jan 2027 after unseen2 (17 of 20, 0 wrong) was spent; run once.",
  "asked_on": "2026-12-31",
  "tune": [
   {
@@ -244,6 +244,88 @@
   },
   {
    "q": "how many users does tab lifeboat have",
+   "expect": "none"
+  }
+ ],
+ "unseen3": [
+  {
+   "q": "who redirected the old botbhai demo site",
+   "expect": "redirect the old demo site"
+  },
+  {
+   "q": "what happened with the kdp paperback",
+   "expect": "Book 1 Paperback KDP submission"
+  },
+  {
+   "q": "what does the money scout do",
+   "expect": "money scout"
+  },
+  {
+   "q": "how does the brain check scheduled jobs",
+   "expect": "every scheduled job planned against what ran"
+  },
+  {
+   "q": "bhasha kids family pack lo emi chesaru",
+   "expect": "family pack lock"
+  },
+  {
+   "q": "who added the kaggle tpu workflow",
+   "expect": "kaggle-tpu.yml"
+  },
+  {
+   "q": "what happened on 27 december",
+   "expect": "for 2026-12-27"
+  },
+  {
+   "q": "what is left on the gold final brain",
+   "expect": "Gold final brain"
+  },
+  {
+   "q": "what does the pinveil rebuild include",
+   "expect": "live dashboard"
+  },
+  {
+   "q": "gold demo bot eppudu restart chesaru",
+   "expect": "restarted 31 Dec"
+  },
+  {
+   "q": "when does real money trading start",
+   "expect": "Mon 4 Jan"
+  },
+  {
+   "q": "what stops a placeholder address going live",
+   "expect": "no placeholder address"
+  },
+  {
+   "q": "how many free keys does the brain keep for akhil",
+   "expect": "last 15% kept for Akhil"
+  },
+  {
+   "q": "what is the win rate of the gold profit rule in the simulation",
+   "expect": "20.5"
+  },
+  {
+   "q": "is v2.2 profitable at double costs",
+   "expect": "-$743"
+  },
+  {
+   "q": "what is the weather in delhi tomorrow",
+   "expect": "none"
+  },
+  {
+   "q": "who won the last cricket world cup",
+   "expect": "none"
+  },
+  {
+   "q": "how many customers bought botbhai",
+   "expect": "none"
+  },
+  {
+   "q": "why did the razorpay payout fail",
+   "expect": "none"
+  },
+  {
+   "q": "what is our instagram follower count",
    "expect": "none"
   }
  ]

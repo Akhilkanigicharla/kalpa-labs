@@ -19,7 +19,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 import ask as A
-from guards import SALE_Q, same_trouble, sale_question
+from guards import SALE_Q, best, same_trouble, sale_question
 import work as W
 
 BUDGET = 11000  # characters of list; the smallest free model on the brain's ask route takes 14,000 in all
@@ -234,7 +234,7 @@ def reply(question, idx, ask=None, check=None, lists=None, now=None):
     ids = sorted(ids, key=lambda p: _sim(p, by))  # a real figure before a simulated one
     shown = [s for s in (show(p, by, question, lists, now, idx) for p in ids) if s]
     if not shown:
-        return "Not in the record.", f"picked by {fam}: none fits", "none"
+        return second(question, by, ids, lists, now, idx, fam, check) or ("Not in the record.", f"picked by {fam}: none fits", "none")
     numbered = "\n".join(f"[{i}] {a}" for i, a in enumerate(shown, 1))
     verdict, fam2 = check([{"role": "system", "content": CHECK_SYS}, {"role": "user", "content": CHECK.format(q=question, a=numbered)}],
                           fam) if check else (None, None)
@@ -242,8 +242,22 @@ def reply(question, idx, ask=None, check=None, lists=None, now=None):
         return "\n".join(shown) + "\n(Not confirmed: no model of a second family answered.)", f"picked by {fam}; not confirmed", "unconfirmed"
     keep = [shown[n - 1] for n in yes_numbers(verdict, len(shown))]  # each picked item is confirmed on its own
     if not keep:
-        return "Not in the record.", f"picked by {fam}, refused by {fam2} ({str(verdict or '')[:40]!r})", "refused"
+        return (second(question, by, ids, lists, now, idx, fam, check)
+                or ("Not in the record.", f"picked by {fam}, refused by {fam2} ({str(verdict or '')[:40]!r})", "refused"))
     return "\n".join(keep), f"picked by {fam}, confirmed by {fam2}" + ("" if len(keep) == len(shown) else f" ({len(keep)} of {len(shown)})"), "answered"
+
+
+def second(question, by, ids, lists, now, idx, fam, check):
+    """The best word match by code, confirmed by a checker of another family, when the picker's choice gave nothing."""
+    pid = best(question, by, exclude=set(ids))
+    if not pid or not check or (WHY.search(question) and not same_trouble(question, by[pid])):
+        return None
+    out = show(pid, by, question, lists, now, idx)
+    verdict, fam2 = check([{"role": "system", "content": CHECK_SYS}, {"role": "user", "content": CHECK.format(q=question, a=f"[1] {out}")}],
+                          fam) if out else (None, None)
+    if fam2 and fam2.split(":")[0] != fam.split(":")[0] and yes_numbers(verdict, 1) == [1]:
+        return out, f"picked by {fam}; second look by code ({pid}), confirmed by {fam2}", "answered"
+    return None
 
 
 def yes_numbers(text, n):

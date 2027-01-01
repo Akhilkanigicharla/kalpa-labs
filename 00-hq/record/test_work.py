@@ -63,7 +63,8 @@ say = lambda ids_: (lambda m: (json.dumps({"ids": [i.replace("#", "") if i.start
 yes, no = (lambda m, f: ("yes", "fam-b")), (lambda m, f: ("no", "fam-b"))
 out, how, _ = P.reply("gold bot win rate entha", idx, say([fact_id]), yes)
 assert "Disputed, both shown" in out and "confirmed by fam-b" in how
-assert P.reply("gold bot win rate", idx, say(["e999", "rm -rf"]), yes)[0] == "Not in the record."  # ids not in the list
+junk = P.reply("gold bot win rate", idx, say(["e999", "rm -rf"]), yes)  # ids not in the list are never followed:
+assert "rm -rf" not in junk[0] and ("second look by code" in junk[1] or junk[0] == "Not in the record."), junk  # code's own match, checked
 assert P.reply("gold bot win rate", idx, say([fact_id]), no)[0] == "Not in the record."  # the second family says no
 assert P.reply("why did the site fail", idx, say([ids["site: home page white"]]), yes)[0] == "Not in the record."  # purpose, not a failure cause
 assert "Why: From the PR's own text" in P.reply("why is the page white now", idx, say([ids["site: home page white"]]), yes)[0]

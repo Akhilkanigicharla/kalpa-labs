@@ -1,0 +1,21 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "c65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "The brain must give one right answer from the work record (18 of 20 on questions it has never seen, none wrong)",
+ "changed": "Record answers: when the picker's choice gives nothing, code's best word match (two words or more, no tie) is put to a checker of another family; 'wrong' no longer counts as a kind of trouble; 20 new unseen questions (unseen3) written before any run",
+ "where": [
+  "PR423"
+ ],
+ "proof": [
+  "run:53173186961"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "cause": "Unseen2 run 53173186961 scored 17 of 20 with none wrong: a wrong-answers question lost its right entry to the trouble check, and the picker chose an entry over the fact or nothing",
+ "next": "Tune again, then unseen3 once",
+ "at": "2027-01-01T18:56:51Z",
+ "id": "20270101T185651Z-claude-c65a"
+}

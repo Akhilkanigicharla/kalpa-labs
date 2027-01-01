@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T20:28:41Z",
+ "at": "2027-01-01T21:05:35Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -350,7 +350,7 @@
    "role": "sec-appsec",
    "dept": "security",
    "stars": 3.0,
-   "n": 28,
+   "n": 29,
    "rejected": 21
   },
   {
@@ -519,7 +519,7 @@
    "dept": "content",
    "stars": 3.5,
    "n": 115,
-   "rejected": 45
+   "rejected": 46
   },
   {
    "agent": "Syllabus verifier",
@@ -582,7 +582,7 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 86,
+   "n": 87,
    "rejected": 53
   },
   {
@@ -830,7 +830,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 98,
+   "n": 99,
    "rejected": 16
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-01T20:28:41Z",
+ "updated": "2027-01-01T21:05:35Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -963,7 +963,7 @@
    "tasks": 3,
    "good": 2,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.36,
    "rank_score": 0.2077,
    "provisional": true,
    "action": "keep",
@@ -1071,7 +1071,7 @@
    "tasks": 49,
    "good": 21,
    "stars": 3.0,
-   "score": 2.88,
+   "score": 2.89,
    "rank_score": 0.3002,
    "provisional": false,
    "action": "keep",
@@ -1215,7 +1215,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1380,11 +1380,11 @@
   "sec-appsec": {
    "name": "Application security reviewer",
    "dept": "security",
-   "tasks": 28,
-   "good": 5,
+   "tasks": 29,
+   "good": 6,
    "stars": 3.0,
-   "score": 2.91,
-   "rank_score": 0.0788,
+   "score": 2.97,
+   "rank_score": 0.0985,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1419,7 +1419,7 @@
    "tasks": 5,
    "good": 3,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.41,
    "rank_score": 0.2307,
    "provisional": true,
    "action": "keep",
@@ -1633,10 +1633,10 @@
    "name": "Exam subject expert",
    "dept": "content",
    "tasks": 115,
-   "good": 63,
+   "good": 62,
    "stars": 3.5,
-   "score": 3.34,
-   "rank_score": 0.4568,
+   "score": 3.32,
+   "rank_score": 0.4482,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1728,11 +1728,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 86,
-   "good": 30,
+   "tasks": 87,
+   "good": 31,
    "stars": 3.0,
-   "score": 3.03,
-   "rank_score": 0.2565,
+   "score": 3.05,
+   "rank_score": 0.2637,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1755,7 +1755,7 @@
    "tasks": 10,
    "good": 10,
    "stars": 4.0,
-   "score": 4.07,
+   "score": 4.08,
    "rank_score": 0.7225,
    "provisional": false,
    "action": "keep",
@@ -2031,7 +2031,7 @@
    "tasks": 9,
    "good": 3,
    "stars": 3.0,
-   "score": 3.13,
+   "score": 3.14,
    "rank_score": 0.1206,
    "provisional": true,
    "action": "keep",
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 98,
-   "good": 78,
+   "tasks": 99,
+   "good": 79,
    "stars": 4.0,
-   "score": 4.02,
-   "rank_score": 0.7057,
+   "score": 4.03,
+   "rank_score": 0.7085,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2262,13 +2262,13 @@
   "rnd": 0.519,
   "eng": 0.425,
   "quality": 0.442,
-  "security": 0.473,
+  "security": 0.488,
   "design": 0.866,
-  "content": 0.588,
-  "marketing": 0.583,
+  "content": 0.586,
+  "marketing": 0.585,
   "sales": 0.554,
   "customer": 0.507,
   "finance": 0.452,
-  "legal": 0.732
+  "legal": 0.735
  }
 }

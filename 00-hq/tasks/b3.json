@@ -5039,7 +5039,7 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -5057,7 +5057,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-tip-20270101.md"
+  "output": "00-hq/knowledge/R-b3-tip-20270101.md",
+  "reviewed": "2027-01-01T21:05:34Z",
+  "review_note": "legal: Lawyer read: NEEDS LAWYER - consumer-facing marketing claims",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-tip-20270102",

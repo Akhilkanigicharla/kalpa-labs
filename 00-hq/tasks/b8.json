@@ -1373,31 +1373,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-rnd-experiment",
-  "world": "b8",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
-  "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents a price (₹299) not verified in the provided files, violating the no‑invented‑prices rule.",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:18+00:00",
-  "updated": "2026-12-31T04:51:25Z",
-  "kind": "extract",
-  "model": "openai/gpt-oss-20b",
-  "vmodel": "glm-4.7-flash",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 5
-  },
-  "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
-  "editor_fix": 1,
-  "reviewed": "2026-12-31T05:29:06Z",
-  "review_note": "free editor (gemma-4-31b-it): The draft invents specific dates (31 Dec 2026 and 25 Dec 2026), violating the rule against inventing dates.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-sales-closer",
   "world": "b8",
   "priority": "P1",
@@ -1720,5 +1695,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:23+00:00"
+ },
+ {
+  "id": "OW-first-rnd-experiment",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
+  "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2027-01-01T02:47:28+00:00"
  }
 ]

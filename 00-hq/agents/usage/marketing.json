@@ -2,8 +2,9 @@
  "calls": {
   "GEMINI_API_KEY|gemini-3.5-flash-lite": 2,
   "GEMINI_API_KEY|gemini-4-hydrogen": 18,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 20,
-  "GEMINI_API_KEY|gemma-4-31b-it": 28,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 22,
+  "GEMINI_API_KEY|gemma-4-31b-it": 29,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1,
   "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 1
  },
  "date": "2027-01-01",
@@ -24,13 +25,18 @@
    0
   ],
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
-   20568,
-   1002,
+   27347,
+   1521,
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
    39928,
    2195,
+   0
+  ],
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [
+   5512,
+   2204,
    0
   ],
   "OPENROUTER_API_KEY|z-ai/glm-5.3:free": [

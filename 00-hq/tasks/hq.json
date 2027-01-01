@@ -3666,25 +3666,22 @@
   "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft relies on unverified file references and lacks concrete evidence from the provided repo files.",
   "status": "todo",
   "created": "2026-12-31T02:47:28+00:00",
-  "updated": "2027-01-01T02:53:02Z",
+  "updated": "2027-01-01T03:21:01Z",
   "kind": "extract",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
   },
-  "tries": 1,
+  "tries": 2,
   "output": "00-hq/knowledge/OW-first-rnd-idea-generator.md",
   "editor_fix": 1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "```json\n[\n  {\n    \"product_name\": \"Global Exam Kit Bundle\",\n    \"buyer\": \"Educational institutions and exam‑prep centers worldwide\",\n    \"parts_reused\": [\n      {\n        \"name\": \"Exam kits\",\n        \"file\": \"00-hq/research/money-ways-2026-11-11.md\"\n      }\n    ],\n    \"price_range\": \"₹199 – ₹499\",\n    \"cheapest_test\": \"Single exam kit purchase ₹199\",\n    \"evidence\": [\n      \"00-hq/research/money-ways-2026-11-11.md: Exam kits section lists ₹199 per kit and ₹499 bundle\"\n    ]\n  },\n  {\n    \"product_name\": \"BotBhai AI Assistant\",\n    \"buyer\": \"SMEs and startups worldwide seeking AI chatbot integration\",\n    \"parts_reused\": [\n      {\n        \"name\": \"BotBhai core\",\n        \"file\": \"08-microapps/README.md\"\n      }\n    ],\n    \"price_range\": \"₹999 – ₹9,999\",\n    \"cheapest_test\": \"14‑day free pilot\",\n    \"evidence\": [\n      \"08-microapps/README.md: BotBhai section describes 14‑day pilot and pricing tiers\",\n      \"Company facts: BotBhai pricing tiers\"\n    ]\n  },\n  {\n    \"product_name\": \"Tab Lifeboat Collaboration Suite\",\n    \"buyer\": \"Remote teams and distributed organizations worldwide\",\n    \"parts_reused\": [\n      {\n        \"name\": \"Tab Lifeboat\",\n        \"file\": \"08-microapps/README.md\"\n      }\n    ],\n    \"price_range\": \"$4 – $36\",\n    \"cheapest_test\": \"Free plan with 3 spaces\",\n    \"evidence\": [\n      \"08-microapps/README.md: Tab Lifeboat free plan details\",\n      \"Company facts: Tab Lifeboat Pro pricing\"\n    ]\n  }\n]\n```",
-   "openai/gpt-oss-20b"
-  ]
+  "vigil_notes": "FIX:\n- Remove \"worldwide\" claims; BotBhai and Tab Lifeboat are not on sale, so no global sales pitch is allowed.\n- Mark BotBhai and Tab Lifeboat as \"opens soon\" or \"not on sale yet\" per company facts.\n- Do not list prices for products not currently on sale (BotBhai, Tab Lifeboat Pro).\n- Exam kits are not confirmed for worldwide sale; limit to \"India only\" or mark as UNVERIFIED for global reach.\n- Ensure no \"buy now\" or payment links for non-live products.",
+  "draft_prev": "```json\n[\n  {\n    \"product_name\": \"Global Exam Kit Bundle\",\n    \"buyer\": \"Educational institutions and exam‑prep centers worldwide\",\n    \"parts_reused\": [\n      {\n        \"name\": \"Exam kits\",\n        \"file\": \"00-hq/research/money-ways-2026-11-11.md\"\n      }\n    ],\n    \"price_range\": \"₹199 – ₹499\",\n    \"cheapest_test\": \"Single exam kit purchase ₹199\",\n    \"evidence\": [\n      \"00-hq/research/money-ways-2026-11-11.md: Exam kits section lists ₹199 per kit and ₹499 bundle\"\n    ]\n  },\n  {\n    \"product_name\": \"BotBhai AI Assistant\",\n    \"buyer\": \"SMEs and startups worldwide seeking AI chatbot integration\",\n    \"parts_reused\": [\n      {\n        \"name\": \"BotBhai core\",\n        \"file\": \"08-microapps/README.md\"\n      }\n    ],\n    \"price_range\": \"₹999 – ₹9,999\",\n    \"cheapest_test\": \"14‑day free pilot\",\n    \"evidence\": [\n      \"08-microapps/README.md: BotBhai section describes 14‑day pilot and pricing tiers\",\n      \"Company facts: BotBhai pricing tiers\"\n    ]\n  },\n  {\n    \"product_name\": \"Tab Lifeboat Collaboration Suite\",\n    \"buyer\": \"Remote teams and distributed organizations worldwide\",\n    \"parts_reused\": [\n      {\n        \"name\": \"Tab Lifeboat\",\n        \"file\": \"08-microapps/README.md\"\n      }\n    ],\n    \"price_range\": \"$4 – $36\",\n    \"cheapest_test\": \"Free plan with 3 spaces\",\n    \"evidence\": [\n      \"08-microapps/README.md: Tab Lifeboat free plan details\",\n      \"Company facts: Tab Lifeboat Pro pricing\"\n    ]\n  }\n]\n```",
+  "best_rank": 10
  },
  {
   "id": "OW-first-sale-gaps",
@@ -3695,7 +3692,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft omits product names, file references, ranking, and may contain inaccurate stuck points or fixes.",
   "status": "todo",
   "created": "2026-12-31T02:47:30+00:00",
-  "updated": "2027-01-01T01:00:09Z",
+  "updated": "2027-01-01T03:25:46Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3707,7 +3704,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-sale-gaps.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-sales-deal-desk",

@@ -1183,7 +1183,8 @@
    "created": "2026-12-28T04:28:39Z",
    "tries": 0,
    "coder_model": null,
-   "last_try": "2026-12-31T12:46:13Z"
+   "last_try": "2027-01-01T12:29:53Z",
+   "quota_day": "2027-01-01"
   },
   {
    "id": "S9cfd5cc5",

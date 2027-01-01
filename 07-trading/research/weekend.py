@@ -3,6 +3,8 @@ Usage: weekend.py FB_DIR M1_VOL.parquet FX_DIR OUTSIDE.csv MACRO.csv GC_1M.csv O
 from __future__ import annotations
 
 import datetime as dt
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -96,10 +98,23 @@ def lot(fb, fx, price, ext, macro, at, old, out):
     say("LOT BRAIN", dict(learned_from=f"{len(tr)} trades, {str(tin[tr].min())[:10]} to {str(tin[tr].max())[:10]}: {int((tr < nb).sum())} of the formula, {int(((tr >= nb) & (tr < nb + ok.sum())).sum())} of the other setups, {int((tr >= nb + ok.sum()).sum())} real demo trades ({int((own.net > 0).sum())} won, {int((own.net <= 0).sum())} lost) counted {OWN:.0f} times", newest_setup_trade=str(ns(fbt.t_in)[ok].max())[:10], last_13_weeks=f"{len(k)} trades", ranking_renewed_each_weekend=round(f, 4), ranking_left_as_it_was=round(s, 4), agrees_with_old=round(same, 3), reader_gap=gap)); return new, marks, not f > 0, big[k][:3], cols
 
 
+def before(name, at, branch="gold-weekend", tmp="/tmp/old-brain"):
+    """A668: the brain this one is compared with is the newest one made for an EARLIER Monday. A second run in one weekend must not meet its own twin. None: there is no earlier one yet, so the brain built into the bots is used."""
+    git = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, check=True).stdout  # noqa: E731
+    try: git("fetch", "-q", "origin", branch); tip = git("rev-parse", "FETCH_HEAD").decode().strip(); days = sorted((d for d in git("ls-tree", "-d", "--full-tree", "--name-only", tip).decode().split() if re.fullmatch(r"\d{4}-\d\d-\d\d", d)), reverse=True)
+    except subprocess.CalledProcessError as x: say(f"OLD {name}", f"the branch {branch} can't be read: {x.stderr.decode()[:200]}"); return None
+    for d in days:
+        try: p = Path(tmp) / f"{d}-{name}.bin"; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(git("show", f"{tip}:{d}/kalpa_brain_{name}.bin")); q = BF.read(p)
+        except (subprocess.CalledProcessError, AssertionError, ValueError, IndexError) as x: say(f"OLD {name}", f"{d} left out: {repr(x)[:200]}"); continue
+        made_for = np.datetime64(q["monday"], "s")
+        if made_for < at: say(f"OLD {name}", f"compared with the brain made for Monday {str(made_for)[:10]}, folder {d}"); return q
+    say(f"OLD {name}", "no brain of an earlier Monday yet: compared with the one built into the bots"); return None
+
+
 def main(fb, price, fx, ext, macro, gc, old, out, monday="", prices_of_broker="/tmp/broker"):
     out = Path(out); out.mkdir(parents=True, exist_ok=True); d = dt.date.today(); at = np.datetime64(monday or str(d + dt.timedelta(days=(7 - d.weekday()) % 7 or 7)), "ns"); price = broker(price, prices_of_broker, out) or newest(price, gc, out); lines = [f"# The gold brain's weekend relearn for Monday {str(at)[:10]}", f"Made {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.", ""]
     for name, run in (("lot", lambda o: lot(fb, fx, price, ext, macro, at, o, out)), ("half", lambda o: half(fx, price, ext, macro, at, o, out))):
-        p = Path(old) / f"kalpa_brain_{name}.bin"; o = BF.read(p) if p.exists() else None; new, marks, alarm, rows, names = run(o); good = all(marks.values()); q = new if good else o or (BF.from_mqh(EA / "kalpa_gold4/Gold4Model.mqh", "FB_") if name == "lot" else BF.from_mqh(EA / "kalpa_half/HalfModel.mqh", "HF_")); BF.write(out / f"kalpa_brain_{name}.bin", q, names, rows, int((at - np.datetime64(0, "ns")) / np.timedelta64(1, "s")), alarm); BF.write(out / f"kalpa_brain_{name}_new.bin", new, names, rows, int((at - np.datetime64(0, "ns")) / np.timedelta64(1, "s")), alarm)
+        o = before(name, at); new, marks, alarm, rows, names = run(o); good = all(marks.values()); q = new if good else o or (BF.from_mqh(EA / "kalpa_gold4/Gold4Model.mqh", "FB_") if name == "lot" else BF.from_mqh(EA / "kalpa_half/HalfModel.mqh", "HF_")); BF.write(out / f"kalpa_brain_{name}.bin", q, names, rows, int((at - np.datetime64(0, "ns")) / np.timedelta64(1, "s")), alarm); BF.write(out / f"kalpa_brain_{name}_new.bin", new, names, rows, int((at - np.datetime64(0, "ns")) / np.timedelta64(1, "s")), alarm)
         say(f"MARKS {name}", marks | dict(kept="new" if good else "old", alarm=bool(alarm))); lines += [f"## {'The brain that picks the lot' if name == 'lot' else 'The half-hour brain (the 67% version)'}", f"- Kept for Monday: **the {'new' if good else 'old'} brain**" + ("" if good else ", because it missed: " + ", ".join(k for k, v in marks.items() if not v)), *[f"- {k}: {'yes' if v else 'no'}" for k, v in marks.items()], (f"- Skill test: {'RESTS' if alarm else 'TRADES'} until the next weekend, because over the last 13 weeks {'it ranked under 0.51' if alarm < 5100 and alarm else 'its picks made nothing after costs' if alarm else 'it ranked at 0.51 or more and its picks made money after costs'}{f' (ranking {alarm / 1e4:.4f}, 0.5 is no skill)' if alarm > 1 else ''}" if name == "half" else f"- Drift alarm: {'ON, normal size for every trade' if alarm else 'off'}"), ""]
     (out / "log.md").write_text("\n".join([*lines, "## The numbers", *[f"- {s}" for s in LOG]]) + "\n", encoding="utf-8")
 

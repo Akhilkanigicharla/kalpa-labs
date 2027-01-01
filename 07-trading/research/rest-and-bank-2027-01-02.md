@@ -62,5 +62,5 @@ Orders / losers / dollars / worst drop. The lot grows with the balance, so these
 
 - **Stopping for good was the real loss:** with the old way the formula trades until April 2013 and never again; with its grid it stops in December 2011.
 - **Banking and carrying on costs next to nothing and earns next to nothing.** The formula: 2022 to 2024 +$821 with banking, +$805 without. With the grid: +$1,651 against +$1,902, 2018 to 2024 +$6,862 against +$6,494. The differences are far inside chance.
-- **The bot closed no losing trade in any line.** A version that counts open losses at the target is still to run.
+- **The bot closed no losing trade in any line.** A fourth way, that banks only when the balance less the open losses is at the target, gave exactly the same trades and dollars as banking on the balance (run 53170000329), so the simpler one stays.
 - His way goes in: bank the winners, leave the losers, carry on.

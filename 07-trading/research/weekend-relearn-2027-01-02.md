@@ -74,3 +74,18 @@ Asked by the attack of 1 January. The mark assumes that a renewed brain which di
 - **Decision by the rule above:** it fired fewer than 8 times, so it can't be judged. It stays only as a guard against a broken brain, not as proof that a new brain is better.
 - **Last quarter says nothing about the next one:** the rank link is -0.37 in 2013 to 2021 and +0.24 in 2022 to 2024. The attack was right to doubt the mark.
 - **What else it shows:** the brain renewed every month did worse a trade than the one left alone for the quarter in 25 of 35 quarters of 2013 to 2021 (by luck alone about 1 in 60), and in 6 of 12 after that. Relearning every weekend stays because Akhil asked for it; on these numbers it keeps the brain up to date, it doesn't make it earn more.
+
+**Correction, 1 January, 11:20 PM IST.** The table above compares a brain renewed every month with one renewed every quarter. Both relearn, so "left alone" said too much. The quarterly one had also been picked as the best of seven on 2013 to 2021, the gap is small (0.032R a trade, give or take 0.017R), and in dollars the two are level in 2018 to 2024 (+$2,435 monthly, +$2,310 quarterly). Fair sentence: relearning every month was no better than every quarter; whether relearning beats never relearning was not tested. The test below does that.
+
+## Fault: a second run in one weekend met its own twin (A668)
+The job took its old brain from the branch's `latest` folder, where the first run of the same weekend had just put the new one. Today's last log shows it: agreement 1.0, 1,219 half hours against 1,219. So "agrees with the old brain" and "trades about as often" could not fail on Sunday. Now the old brain is the newest one made for an EARLIER Monday, read from the branch's dated folders; the log names it. This first weekend there is none, so the brain built into the bots is the old one.
+
+## Never against weekly (A668). Written before the result, 1 January 2027, before 11:45 PM IST
+Does a brain that learns again earn more than one that learned once and never again? Two brains, each judged apart: the half-hour brain, and the one that picks the lot of the formula.
+
+- **Never:** learned once from everything that had ended before 1 January 2018. **Weekly:** learned again every Monday from everything that had ended. Every month and every quarter stand beside them for context and decide nothing.
+- **Plain settings:** the same trees, inputs, three seeds (half-hour) and one (lot), no extra weight for newer trades, because that weight had been picked on these years. The bot's own brain does use that weight (half for every 3 years), so this tests learning again, not the exact brain on the demo. The demo's own trades are left out.
+- **Picks and sizes** as in the bots: the half-hour limit and the three sizes move once a year from the answers of the two years before. Answers of 2016 and 2017 come from the same quarterly brain for all lines.
+- **The decision, years 2018 to 2024:** the results in risks are summed by week, weekly minus never, and the weeks drawn again 10,000 times. At least 95% above zero: learning again earns more. At most 5%: it costs. Between: not shown either way. 2025 to 2026 is looked at once and decides nothing.
+- Dollars, winners, losers and worst drop are shown for every line. Two tries counted (one a brain).
+- Whatever comes out, the weekend relearn stays on, because Akhil ordered it. The result only decides what may be said about it.

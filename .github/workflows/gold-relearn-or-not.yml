@@ -1,0 +1,78 @@
+# A668 (1 Jan 2027): does a brain that learns again every weekend earn more than one that never does? Research only: no server, no orders.
+name: gold-relearn-or-not
+on:
+  push:
+    branches: [gold-hedge-90]
+    paths: [".github/workflows/gold-relearn-or-not.yml", "07-trading/research/relearn_or_not.py"]
+permissions: { contents: read, actions: read }
+concurrency: { group: gold-relearn-or-not, cancel-in-progress: true }
+defaults: { run: { working-directory: 07-trading } }
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, matrix: { year: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in, run-id: "53115945368", github-token: "${{ github.token }}" }
+      - name: News times for the bot's pause (jobs report by rule, as in the other tests; the rest comes from live_gates)
+        run: |
+          python3 - <<'PY'
+          import os, pandas as pd
+          p = "/tmp/hfdata/data/events/high_impact_events.csv"; os.makedirs(os.path.dirname(p), exist_ok=True); rows = []
+          for m in pd.period_range("2009-01", "2026-12", freq="M"):
+              fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4); rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
+          pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False)
+          PY
+      - run: python3 -u -W ignore research/relearn_or_not.py fit ${{ matrix.year }} /tmp/in/fx /tmp/in/oanda_m1_vol.parquet /tmp/in/outside.csv /tmp/in/macro.csv /tmp/out
+      - uses: actions/upload-artifact@v4
+        with: { name: "relearn-${{ matrix.year }}", path: /tmp/out, retention-days: 30 }
+  lot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in, run-id: "53115945368", github-token: "${{ github.token }}" }
+      - name: News times for the bot's pause (jobs report by rule, as in the other tests; the rest comes from live_gates)
+        run: |
+          python3 - <<'PY'
+          import os, pandas as pd
+          p = "/tmp/hfdata/data/events/high_impact_events.csv"; os.makedirs(os.path.dirname(p), exist_ok=True); rows = []
+          for m in pd.period_range("2009-01", "2026-12", freq="M"):
+              fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4); rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
+          pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False)
+          PY
+      - run: python3 -u -W ignore research/relearn_or_not.py lot /tmp/in/fb /tmp/in/fx /tmp/in/oanda_m1_vol.parquet /tmp/in/outside.csv /tmp/in/macro.csv
+  join:
+    needs: fit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in, run-id: "53115945368", github-token: "${{ github.token }}" }
+      - name: News times for the bot's pause (jobs report by rule, as in the other tests; the rest comes from live_gates)
+        run: |
+          python3 - <<'PY'
+          import os, pandas as pd
+          p = "/tmp/hfdata/data/events/high_impact_events.csv"; os.makedirs(os.path.dirname(p), exist_ok=True); rows = []
+          for m in pd.period_range("2009-01", "2026-12", freq="M"):
+              fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4); rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
+          pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False)
+          PY
+      - uses: actions/download-artifact@v4
+        with: { pattern: "relearn-20*", path: /tmp/new }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "more-20*", path: /tmp/old, run-id: "53143523969", github-token: "${{ github.token }}" }
+      - run: python3 -u -W ignore research/relearn_or_not.py join /tmp/old /tmp/new /tmp/in/fx /tmp/in/oanda_m1_vol.parquet /tmp/in/outside.csv /tmp/in/macro.csv

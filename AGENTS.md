@@ -24,6 +24,16 @@ Claude Code reads `CLAUDE.md` and skips this file; every other agent reads this 
   and reuse it instead of making a second copy.
 - Big clean-ups: one folder per commit, tests after each one, so any step can be reverted alone.
 
+## Spend fewer tokens (Akhil, 1 January 2027: "Not only Claude both Claude and antigravity")
+- Look up before you open files: `python3 00-hq/tools/code_lookup.py <word>`, on cloud machines only. On Akhil's own computer set `KL_CODE_LOOKUP=grep`:
+  the index tools download themselves on first use, and nothing is installed there without his yes.
+- Never print a whole file, long JSON or a full test log. Read the lines you need (`sed -n 'A,Bp'`, `grep -n`, `head`, `tail`).
+- Put commands that don't depend on each other into one step. Every step reads the whole conversation again, so steps cost more than words.
+- Keep reports short: the result, what was run, what is still open.
+- Check a lookup's answer against the file before you rely on it. Measured on Claude on 1 Jan 2027, two code jobs done with and without these rules:
+  9% fewer tokens and 15 steps in place of 19, but one of six answers was wrong with the rules on (`00-hq/research/token-savers.md`).
+- Antigravity shows no token counts, only the quota left per model group (Settings > Usage, or `agy usage`). To see a saving, note it before and after the same job.
+
 ## Working beside the others (24 Dec 2026)
 Claude, a free builder and, since 31 December 2026, Google Antigravity do the building. `00-hq/crew/README.md` has the whole loop.
 - **If you are Antigravity**, three cases:

@@ -52,3 +52,21 @@ Risks read in the source (1 Jan 2027): codebase-memory-mcp downloads a ready-bui
 checks it against the release's SHA-256 list (so it is as trustworthy as that release), starts a small background helper
 that stops when idle, keeps about 230 MB in `~/.cache`, and sends no usage reports. CodeGraph sends anonymous usage
 reports unless told not to; `code_lookup.py` switches them off on every call.
+
+## 1 Jan 2027, evening: all savers on against off, and where Claude's tokens go (Akhil: "what if we used that at full potential", "Not only Claude both Claude and antigravity")
+
+Two real code questions about this repo, each answered once without the savers and once with them (code_lookup.py first, no whole files, several commands a step, answer under 120 words), by fresh helpers. Numbers are the helper tool's own counts.
+
+| Job | Without: tokens, steps | With: tokens, steps |
+|---|---|---|
+| Daily cap, retired rounds, lookup order | 187,178, 8 | 175,206, 5 |
+| Groq cap, legal's oldest lane, Google's reset | 206,311, 11 | 181,504, 10 |
+| Both | 393,489, 19 | 356,710, 15 |
+
+9% fewer tokens, 21% fewer steps. Answers right: 6 of 6 without, 5 of 6 with (one named the wrong function). Two jobs are a small sample.
+
+Why the saving is small: a Claude work session is already large before any work. Three sessions that each did a 3-step task ended at 316,164 (24 Dec), 370,501 and 373,373 tokens (1 Jan) of context, and every step reads all of it again. Of 24.1 billion tokens in 134 sessions since 10 Dec, 97% was context read again, 2.3% new input and 0.26% written. Savers that trim lookups, file reads and answers reach only the part above the start load.
+
+What this means for the rules: fewer steps matter more than shorter text; a restart in a fresh session pays only above about 450,000 tokens; plugins and connected apps are a small part of the start load (an estimated 19,000 tokens for the 32 with no clear sign of use, by text size).
+
+Not measured: TokenEconomizer (a Claude Code plugin for a local computer; not usable in cloud sessions), Antigravity (it shows only quota left, no token counts).

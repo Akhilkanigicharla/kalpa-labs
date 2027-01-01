@@ -8,6 +8,11 @@ C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: includ
 C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\HistoryOrderInfo.mqh
 C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\PositionInfo.mqh
 C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: including C:\Program Files\MetaTrader 5\MQL5\Include\Trade\DealInfo.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaGold4.mq5 : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainInputs.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainInputs.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainCore.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Trees.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Trees.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Model.mqh
  : information: generating code
  : information: generating code 3%
  : information: generating code 6%
@@ -43,4 +48,4 @@ C:\Program Files\MetaTrader 5\MQL5\Include\Trade\Trade.mqh : information: includ
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 0 warnings, 1637 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 0 warnings, 2488 ms elapsed, cpu='X64 Regular'

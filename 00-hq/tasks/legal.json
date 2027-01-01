@@ -3549,7 +3549,7 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-QUEST-b3e",
-  "updated": "2027-01-01T21:01:56Z",
+  "updated": "2027-01-01T21:24:01Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -3559,7 +3559,12 @@
   "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
   "draft_prev": "Scope: W-QUEST-b3e.md · Marketing pack for upcoming exam kits\n\nFindings:\nNone\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
   "best_rank": -1,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Scope: W-QUEST-b3e.md · Marketing pack for upcoming exam kits\n\nFindings:\nNo issues found against checks L1-L30\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "L-W-SITE-DESIGN-CLEAN",
@@ -3577,7 +3582,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
-  "source_task": "W-SITE-DESIGN-CLEAN"
+  "source_task": "W-SITE-DESIGN-CLEAN",
+  "updated": "2027-01-01T21:26:47Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-CEO-b1-20270101-2",

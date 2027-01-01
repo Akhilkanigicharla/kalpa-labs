@@ -23,6 +23,8 @@ describe("small savings rates (PPF, post office RD)", () => {
   it("todayIst uses India's date near midnight UTC", () => {
     expect(todayIst(new Date("2026-12-31T18:29:00Z"))).toBe("2026-12-31");
     expect(todayIst(new Date("2026-12-31T18:31:00Z"))).toBe("2027-01-01");
-    expect(ratesCurrent("2027-01-01")).toBe(false);
+    const after = new Date(Date.parse(`${SMALL_SAVINGS.validUntil}T00:00:00Z`) + 86400e3).toISOString().slice(0, 10);
+    expect(ratesCurrent(after)).toBe(false); // the day after the quarter ends, whichever quarter rates.ts holds
+    expect(ratesCurrent(SMALL_SAVINGS.validUntil)).toBe(true);
   });
 });

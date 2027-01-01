@@ -57,7 +57,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Turn store reviews and goodbye answers into a weekly fix list",
    "why": "Tab Lifeboat gets feedback from three places and nobody turns it into work. A ranked list tells the builder what users actually want fixed first.",
@@ -78,15 +78,21 @@
     "python3 04-extensions/feedback-loop/test_fixlist.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-26b-a4b-it",
+   "last_try": "2027-01-01T06:30:57Z",
+   "pr": 447,
+   "merged_at": "2027-01-01 12:24 IST",
+   "merged_sha": "ec5eaa21655e3284d0022f0ad59934c44dc7c00d",
+   "tested_sha": "0369667b0748b04116047eb22b6b7271d1471eb1"
   },
   {
    "id": "T-A111-policy-lint",
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "d `test_js_import_scripts_http_forbidden` contain hardcoded external URLs (`http://kalpalabs.dpdns.org`) which violates the constraint against adding outside script references or network-related text in tests.; Th; gates: rules success, checks success, review failure, merge skipped (run 53112805272)",
    "title": "Chrome store rule check for a built extension folder",
    "why": "A rejected upload costs days. A check that reads the built extension catches the usual refusal reasons before anyone uploads.",
    "evidence": "ROADMAP A111",
@@ -104,7 +110,12 @@
     "python3 04-extensions/store-check/test_store_rules.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 2,
+   "coder_model": "qwen/qwen3.8-27b",
+   "last_try": "2027-01-01T10:31:26Z",
+   "merged_at": "2027-01-01 16:24 IST",
+   "merged_sha": "71cd3bd71be9d38ce96ee66219d17225881e6a65",
+   "tested_sha": "2398a1f1158f0738fc52521327f524f439e10f96"
   },
   {
    "id": "T-b6-spend-jump",
@@ -139,7 +150,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Know when a lead asks us to stop, in five languages",
    "why": "A lead who says stop must never hear from us again, also when they say it in Telugu, Hindi, Tenglish or Hinglish.",
@@ -158,7 +169,13 @@
     "python3 01-botbhai/botbhai/leadfinder/test_opt_out.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "openai/gpt-oss-120b",
+   "last_try": "2027-01-01T10:57:18Z",
+   "pr": 452,
+   "merged_at": "2027-01-01 16:51 IST",
+   "merged_sha": "db4970553a9de68d302137673f9c2408f0680b2d",
+   "tested_sha": "e0759a32bbef63b5d157e6b989977f1d0f3d768c"
   },
   {
    "id": "T-A543-1225",
@@ -370,8 +387,8 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "04-extensions/src/entrypoints/popup/index.html: SEARCH text found 0 times, it must appear exactly once: '<li class=\"sk-row kl-m-skel\" aria-hidden=\"true\"></li><li class=\"sk-row kl-m-skel'; 04-extensions/src/entrypoints/options/index.html: SEARCH text found 0 times, it must appear exactly once: '<li class=\"empty\">Loading…</li>'; 04-extensions/src/entrypoints/popup/style.css: SEARCH text found 0 times, it must appear exactly once: '/* Existing rules */'",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53060127990)",
    "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
    "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
    "evidence": "open work list",
@@ -390,9 +407,9 @@
     "python3 04-extensions/src/tests/test_loading_shapes.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 1,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-31T15:31:00Z",
+   "tries": 2,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2027-01-01T00:19:34Z",
    "quota_day": "2026-12-31"
   },
   {
@@ -434,8 +451,8 @@
    "kind": "task",
    "product": "b3",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "03-kits/tracker-app/web/app.css: SEARCH text found 0 times, it must appear exactly once: '.banner{max-width:640px;margin:12px auto 0;padding:12px 14px;border-radius:var(-'",
+   "status": "merged",
+   "why_status": "no free reviewer answered; the next run asks again; gates: rules success, checks success, review failure, merge skipped (run 53088147574)",
    "title": "Study tracker: one set of text sizes instead of thirteen",
    "why": "The tracker uses 13 different text sizes. Other Kalpa products use 13, 14, 16, 18, 20, 24, 30 and 36 px, and that is part of why the products look as if different people made them.",
    "evidence": "open work list",
@@ -452,10 +469,14 @@
     "python3 03-kits/tracker-app/tests/test_type_scale.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-31T18:52:17Z",
-   "quota_day": "2026-12-31"
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-01T02:35:00Z",
+   "quota_day": "2026-12-31",
+   "pr": 446,
+   "merged_at": "2027-01-01 11:56 IST",
+   "merged_sha": "763b558f88b81cb845f4034d054676b4238fe50c",
+   "tested_sha": "4cbc295aee8cf0a7628b1ac0b6b7e26b49a82657"
   },
   {
    "id": "T-A106-1225",
@@ -541,16 +562,15 @@
    "created": "2026-12-25T09:33:17Z",
    "tries": 2,
    "coder_model": "gemma-4-31b-it",
-   "last_try": "2026-12-31T21:01:34Z",
-   "parked": ""
+   "last_try": "2026-12-31T21:01:34Z"
   },
   {
    "id": "T-bb-buttons-font",
    "kind": "task",
    "product": "b1",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "tests failed: $ python3 01-botbhai/botbhai/web/test_button_font.py\nexit 1\nTraceback (most recent call last):\n  File \"/tmp/kl-build-9d2och25/01-botbhai/botbhai/web/test_button_font.py\", line 7, in <module>\n    import index_src_html\nModuleNotFoundError: No module named 'index_src_html'\n",
    "title": "BotBhai home: buttons in our own font, not Arial",
    "why": "The demo's Chat button shows in Arial, a font we never chose.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -567,7 +587,13 @@
     "python3 01-botbhai/botbhai/web/test_button_font.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-31T22:35:10Z",
+   "pr": 443,
+   "merged_at": "2027-01-01 04:28 IST",
+   "merged_sha": "b0afcffdf129621c068be8ee801d497e1a8ee181",
+   "tested_sha": "b8168a94f555c86ccef8f3cfd393179586fd6275"
   },
   {
    "id": "T-bb-dashboard-type",
@@ -674,7 +700,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Tab Lifeboat site: no text under 12 px",
    "why": "Two labels in the product pictures are 10 and 11 px, too small to read on a phone.",
@@ -692,7 +718,13 @@
     "python3 04-extensions/site/test_type_site.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-31T23:37:52Z",
+   "pr": 444,
+   "merged_at": "2027-01-01 05:31 IST",
+   "merged_sha": "99b630173e66292b8c5e036b7eb1f1bd6bb6f9c0",
+   "tested_sha": "fbbede899571d79463a077abb47a8013c68207b5"
   },
   {
    "id": "T-tlb-site-corners",
@@ -1151,7 +1183,8 @@
    "created": "2026-12-28T04:28:39Z",
    "tries": 0,
    "coder_model": null,
-   "last_try": "2026-12-31T12:46:13Z"
+   "last_try": "2027-01-01T12:29:53Z",
+   "quota_day": "2027-01-01"
   },
   {
    "id": "S9cfd5cc5",

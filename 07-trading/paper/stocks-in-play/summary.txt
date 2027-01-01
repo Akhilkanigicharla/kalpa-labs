@@ -1,7 +1,5 @@
-Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-31 · Rs 5,000
-Busiest sectors by opening volume (x normal): Metals 3.53x, Energy 2.33x, Financials 1.67x
-  HINDALCO   Metals     long  vol 5.99x in 09:25 @ 910.73 out 13:10 @ 908.78 (stop) -0.32%
-  ONGC       Energy     short vol 3.2x in 09:35 @ 215.51 out 09:45 @ 215.86 (stop) -0.27%
-  HDFCLIFE   Financials short vol 1.99x in 09:55 @ 571.09 out 09:55 @ 572.54 (stop) -0.36%
-Running: 30 trades over 29 sessions, win 10%, net -1.44% of capital
+Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2027-01-01 · Rs 5,000
+Busiest sectors by opening volume (x normal): Auto 2.34x, Financials 1.91x
+  no breakout today
+Running: 30 trades over 30 sessions, win 10%, net -1.44% of capital
 REJECTED on Aug-Nov 2026 data (-3.7% after costs). Paper only. Not advice.

@@ -4,6 +4,8 @@
 :root{--world:var(--accent);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+/* [hidden] must beat .btn { display: inline-flex } so region.js shows only the right checkout button. */
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-base,16px)/1.55 var(--f-body)}
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}

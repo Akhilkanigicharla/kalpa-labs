@@ -2,7 +2,7 @@
 
 **Since 31 Dec 2026 Antigravity may build as well** (Akhil: "I want brain to work with and antigravity"): jobs from the open work list, back as
 drafts. Design, Google's rules and the Google tools table: `00-hq/antigravity/README.md`. Its own work is reviewed by somebody else,
-and it signs what it does in the shared record (`AGENTS.md`).
+and it signs what it does in the shared record (`AGENTS.md`). The rule for reading each other's work, for all of Kalpa: `BOTH-WAYS.md`.
 
 Akhil, 24 Dec 2026: "Work like this you do all the work antigravity act as review or adult or person who always finds problems or
 loopholes is your code or system what ever and enhance it pass my instructions what I asked to antigravity you work and verify and
@@ -69,7 +69,8 @@ that, so the rule is: **before merge** for payments, licences, customer messages
 This repo is public, and so are its Actions logs, downloads and caches.
 - Job files, packs and answers never go into git, logs or pull requests until their security findings are fixed.
 - The stand-in prints its answer only encrypted, for the session that asked (its public key is in the request).
-- Antigravity gets a **private** repo with review packs only, never this repo's settings, secrets, Gmail, Drive or Telegram.
+- Antigravity gets the public code, review packs and one private Drive folder for notes and patches (Akhil set it up on 31 Dec 2026), never this
+  repo's settings, secrets, Gmail or Telegram.
 
 ## The stand-in reviewer
 

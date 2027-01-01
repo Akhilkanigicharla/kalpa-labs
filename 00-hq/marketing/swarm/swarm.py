@@ -693,7 +693,7 @@ def advance(day, dry=False):
     legal_q = load(LEGAL_Q, [])
     log = []
     restart_stale(queue, log)  # before ids, so a restarted campaign can reuse its task ids
-    reopen_optional_stops(queue, log, load(LEGAL_Q, []))
+    reopen_optional_stops(queue, log, load(LEGAL_Q, [])); focus.retire(queue)  # old rounds stop counting as waiting
     ids = {t["id"] for t in queue}
 
     def add(t):

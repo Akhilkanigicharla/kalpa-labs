@@ -1,0 +1,62 @@
+{
+ "items": [
+  {
+   "id": "20270103-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-03T03:00:00+00:00",
+   "text": "పరీక్షా సిద్ధతలో ట్రాకింగ్ సమస్య ఉందా?  \n1. యాప్‌ను డౌన్‌లోడ్ చేయండి.  \n2. మీరు చదివిన అంశాలు, మిగిలినవి రాయండి.  \n3. రేపు ప్లాన్‌ను చూసి సవరించండి.  \n\nమీ అధ్యయనాన్ని సక్రమంగా నిర్వహించండి.  \nhttps://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #StudyTracker #Telugu  \n\n---\n\nStruggling to keep track of your exam prep?  \n1. Download the app.  \n2. Write down what you studied and what’s left.  \n3. Review your plan tomorrow and adjust.  \n\nStay organized with your study routine.  \nhttps://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #StudyTracker #Telugu",
+   "image": null,
+   "problems": [
+    "legal: 1. P0 · L25 · \"Struggling to keep track of your exam prep?\" · Rule: No misleading exam prep or outcome guarantees/pressure claims · Fix: <none needed for L25 specifically, wait>"
+   ],
+   "status": "legal_hold",
+   "tries": 2,
+   "results": {},
+   "card": null,
+   "made_at": "2027-01-01T12:30:34.837464+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.5-flash-lite",
+    "state": "blocked",
+    "notes": "1. P0 · L25 · \"Struggling to keep track of your exam prep?\" · Rule: No misleading exam prep or outcome guarantees/pressure claims · Fix: <none needed for L25 specifically, wait>"
+   }
+  },
+  {
+   "id": "20270103-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-03T14:00:00+00:00",
+   "text": "ఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్. ఇది UPSC, SSC, TGPSC, GATE, బ్యాంకింగ్, RRB వంటి రాష్ట్ర, కేంద్ర పరీక్షల కోసం. ఇది తెలుగులో, ఇంగ్లీషులో, హిందీలో అందుబాటులో. ఇది మీ చదువు పథకాన్ని సులభంగా నిర్వహించడానికి సహాయపడుతుంది.  \n\n1. మీ చదువు షెడ్యూల్‌ని సెట్ చేయండి.  \n2. ప్రతి రోజు లక్ష్యాలను గుర్తించండి.  \n3. పురోగతిని ట్రాక్ చేయండి.  \n\nఈ టూల్‌ని ప్రయత్నించండి!  \n\n#KalpaKits #StudyTracker #Education  \n\nFree offline study tracker. It is for UPSC, SSC, TGPSC, GATE, Banking, RRB state and central exams. It is available in Telugu, English and Hindi. It helps you manage your study plan easily.  \n\n1. Set your study schedule.  \n2. Note daily targets.  \n3. Track your progress.  \n\n#KalpaKits #StudyTracker #Education  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 617,
+   "made_at": "2027-01-01T00:31:41.258002+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2027-01-01T00:32:21.577623+00:00"
+  }
+ ]
+}

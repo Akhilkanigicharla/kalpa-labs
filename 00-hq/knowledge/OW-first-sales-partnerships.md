@@ -1,41 +1,26 @@
 # OW-first-sales-partnerships · Partnerships manager (Sales): A partner note for exam teachers and video editors
 
-_Agent: Kalpa · model gemini-3.8-flash · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-31T09:55:52Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemma-4-31b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2027-01-01T11:21:41Z · status: waits for the free editor (closer.py)_
 
-Question: How should exam teachers and video editors partner with Kalpa Labs to promote Map Story and Chart Story?
+# Partner Note: Map Story
 
-Numbers from COMPANY FACTS:
-- Map Story skill: ₹299 (India only, Razorpay).
-- Chart Story skill: ₹299 (India only, Razorpay).
-- Both skills together: ₹499 (India only, Razorpay).
-- Made-for-you video: ₹499 (India only, Razorpay).
-- Exam kits institute tier: ₹99 per copy, 30 copies minimum (not on sale yet).
+This note is for exam teachers and video editors who want to partner with Kalpa Labs.
 
-### Partner Note: Exam Teachers and Video Editors
+## What you get
+* Commission: [To be decided by Akhil]
+* A tool to give your students or clients professional map visuals.
+* A way to turn data into visual stories quickly.
 
-Kalpa Labs builds visual storytelling tools in Hyderabad. This note covers promotion terms for educators and creators sharing Map Story.
+## What you may say
+* The Map Story skill costs ₹299 in India.
+* The skill requires a paid Claude plan with code execution turned on.
+* A made-for-you map video costs ₹499 in India.
+* The made-for-you video does not require a Claude plan.
+* It turns data and stories into a map.
 
-#### What a partner gets
-- A unique referral link or coupon code tracked via Razorpay.
-- Referral payout: [__]% per paid purchase in India, decided by Akhil.
-- Fast creator support via Telegram or email for student queries.
-- Free test access to sample video outputs for classroom use.
-
-#### What partners may say
-- Map Story skill is ₹299 in India.
-- Chart Story skill is ₹299 in India.
-- Both skills together are ₹499 in India.
-- Made-for-you video is ₹499 in India and needs no Claude plan.
-- The two standalone skills require a paid Claude plan with code execution turned on.
-
-#### What partners may not say
-- Do not promise guaranteed exam ranks, marks, or outcomes.
-- Do not state that the skills run on Claude free accounts.
-- Do not claim WhatsApp automated delivery or support.
-- Do not offer sales outside India; international orders open soon.
-- Do not create custom discounts without written sign-off from Akhil.
-
-#### Bear case
-Partners might promise automated map creation without noting the paid Claude requirement, prompting refund requests and student complaints. Clear upfront notices prevent this risk.
-
-RECOMMEND: Use this note for partner outreach once Akhil fills the commission percentage.
+## What you may not say
+* Do not promise guaranteed results or sales.
+* Do not say the skill works on the free Claude plan.
+* Do not offer discounts that Akhil has not approved.
+* Do not claim Kalpa Labs gives trading tips.
+* Do not mention WhatsApp Business API.

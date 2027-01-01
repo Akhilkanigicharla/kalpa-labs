@@ -3336,25 +3336,32 @@
   "owner": "Kalpa",
   "title": "Motion and interaction designer (Design): Which taps still give no feedback",
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
-  "status": "done",
+  "status": "todo",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2026-12-30T00:23:31Z",
+  "updated": "2027-01-01T18:16:42Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "role": "exec-ceo",
-  "tries": 1,
+  "tries": 0,
   "scores": {
    "accuracy": 5,
    "usefulness": 3,
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-design-motion.md",
   "editor_fix": 1,
   "reviewed": "2026-12-30T00:34:16Z",
   "review_note": "free editor accepted (openai/gpt-oss-120b): The draft accurately flags missing file contents, avoids inventing facts, and correctly requests needed data.",
-  "closed_by": "closer (free models)"
+  "closed_by": "closer (free models)",
+  "vigil_notes": "Reopened 31 Dec: the answer says it could not do the job (\"not provided in the task\"); use the files given and do the job.",
+  "reopened": 1,
+  "read": [
+   "00-hq/design/tap.css",
+   "00-hq/design/MOTION-20.md",
+   "08-microapps/qr/styles.css"
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-eng-ml",
@@ -3363,7 +3370,7 @@
   "owner": "Kalpa",
   "title": "LLM and ML engineer (Engineering): Why so many agent drafts are sent back",
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks the requested instruction change and is not fully grounded in the provided files.",
-  "status": "done",
+  "status": "todo",
   "created": "2026-12-26T02:47:56+00:00",
   "updated": "2026-12-30T00:54:21Z",
   "kind": "code",
@@ -3375,12 +3382,19 @@
    "complete": 3,
    "rules": 5
   },
-  "tries": 1,
-  "output": "00-hq/knowledge/OW-first-eng-ml.md",
+  "tries": 0,
   "editor_fix": 1,
   "reviewed": "2026-12-30T01:01:48Z",
   "review_note": "free editor accepted (nvidia/nemotron-3.5-super-vl:free): It correctly blocks the task due to missing source files, marks all unknowns UNVERIFIED, and invents no counts, customers, results, or dates.",
-  "closed_by": "closer (free models)"
+  "closed_by": "closer (free models)",
+  "vigil_notes": "Reopened 31 Dec: the answer says it could not do the job (\"I cannot complete\"); use the files given and do the job.",
+  "reopened": 1,
+  "read": [
+   "03-kits/research/factcheck/free_llm.py",
+   "00-hq/marketing/README.md",
+   "00-hq/llm-router/README.md",
+   "00-hq/marketing/ml/README.md"
+  ]
  },
  {
   "id": "OW-first-exec-chief-of-staff",
@@ -3539,14 +3553,30 @@
   "owner": "Reel",
   "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
   "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/marketing/gtm/README.md"
   ],
   "created": "2026-12-31T00:00:00Z",
   "recurring": "youtube",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2027-01-01T15:40:26Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "role": "content-copywriter",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-youtube-20261231.md",
+  "reviewed": "2027-01-01T17:33:57Z",
+  "review_note": "claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-security-20261231",
@@ -3584,21 +3614,26 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
-  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-20b): The draft does not allocate the full ₹1,000 spend, references unverified product prices, and includes extraneous meta fields not required by the task.",
+  "status": "rejected",
   "created": "2026-12-31T02:47:14+00:00",
-  "updated": "2026-12-31T09:55:42Z",
+  "updated": "2027-01-01T01:21:17Z",
   "kind": "extract",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "glm-4.7-flash",
-  "tries": 2,
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "facts_check",
+  "tries": 3,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-mkt-ads.md"
+  "output": "00-hq/knowledge/OW-first-mkt-ads.md",
+  "editor_fix": 1,
+  "lint_last": [
+   "price ₹402 is not in the price files or the repo files given"
+  ],
+  "vigil_notes": "FIX:\n- price ₹402 is not in the price files or the repo files given"
  },
  {
   "id": "OW-first-product-gate",
@@ -3606,13 +3641,13 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
-  "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): It invents pricing and fee assumptions which are irrelevant to the task and violate the rule against inventing prices.",
+  "status": "done",
   "created": "2026-12-31T02:47:17+00:00",
-  "updated": "2026-12-31T08:22:07Z",
+  "updated": "2027-01-01T01:23:20Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
@@ -3620,7 +3655,11 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-product-gate.md"
+  "output": "00-hq/knowledge/OW-first-product-gate.md",
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T01:27:05Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft follows the task requirements and contains no invented prices or forbidden data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-reply-set",
@@ -3628,12 +3667,12 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Ready replies for the eight questions buyers ask most",
-  "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft cites claims (refund policy, international availability, paid plans) that are not confirmed by any provided file and references a possibly missing `COMPANY FACTS` file, so it needs correction to rely only on verified facts.",
+  "status": "rejected",
   "created": "2026-12-31T02:47:25+00:00",
-  "updated": "2026-12-31T09:56:28Z",
+  "updated": "2027-01-01T02:51:42Z",
   "kind": "reasoning",
-  "model": "gemini-3.6-flash",
+  "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
@@ -3642,7 +3681,11 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-reply-set.md"
+  "output": "00-hq/knowledge/OW-first-reply-set.md",
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T02:58:14Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft includes many unverified claims and invented details not supported by the provided files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-rnd-idea-generator",
@@ -3650,21 +3693,23 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Idea generator (R&D (money research)): Three products we could sell worldwide from parts we already have",
-  "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft relies on unverified file references and lacks concrete evidence from the provided repo files.",
+  "status": "rejected",
   "created": "2026-12-31T02:47:28+00:00",
-  "updated": "2026-12-31T12:46:46Z",
+  "updated": "2027-01-01T03:51:01Z",
   "kind": "extract",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 3
   },
-  "tries": 1,
-  "output": "00-hq/knowledge/OW-first-rnd-idea-generator.md"
+  "tries": 3,
+  "output": "00-hq/knowledge/OW-first-rnd-idea-generator.md",
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Change \"worldwide\" to \"India\" (or mark global availability as UNVERIFIED) as all listed products are India-only or have \"opens soon\" for global.\n- Remove \"Global\" from \"Global Exam Kit Bundle\" name; it is an India-focused product.\n- Add \"UNVERIFIED\" to any claim about \"worldwide\" sales capability since repo files do not confirm global payment processing.\n- Ensure \"BotBhai\" and \"Tab Lifeboat\" are not presented as currently sellable worldwide; clarify they are \"opens soon\" for global or India-only.\n- Verify if \"worldwide\" sales are actually supported by current infrastructure (Razorpay UPI/card is India-only per facts); if not, state \"India only\" explicitly."
  },
  {
   "id": "OW-first-sale-gaps",
@@ -3672,13 +3717,13 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "What stops a stranger paying today, product by product",
-  "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
+  "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft omits product names, file references, ranking, and may contain inaccurate stuck points or fixes.",
   "status": "review",
   "created": "2026-12-31T02:47:30+00:00",
-  "updated": "2026-12-31T11:09:35Z",
+  "updated": "2027-01-01T03:52:26Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
@@ -3686,7 +3731,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-sale-gaps.md"
+  "output": "00-hq/knowledge/OW-first-sale-gaps.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-sales-deal-desk",
@@ -3697,8 +3743,26 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the locked price list with the price in each product file and list every mismatch.; read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md; proof: each mismatch quotes both files; checked by: exec-gatekeeper; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:31+00:00",
-  "updated": "2026-12-31T22:26:45Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T05:51:10Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "tries": 0,
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "vigil_notes": "Reopened 31 Dec: 74 claims say UNVERIFIED and only 26 name a file: find the file for each claim or leave the claim out.",
+  "reopened": 1,
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "04-extensions/BUSINESS.md",
+   "00-hq/site/llms.txt",
+   "08-microapps/qr/README.md"
+  ]
  },
  {
   "id": "OW-first-rnd-revenue-modeller",
@@ -3706,9 +3770,22 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
-  "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2026-12-31T02:47:34+00:00"
+  "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): It claims products are \"on sale today\" and provides a \"go\" decision, violating rules regarding sales status and Akhil's sole authority to trigger sales.",
+  "status": "review",
+  "created": "2026-12-31T02:47:34+00:00",
+  "updated": "2027-01-01T08:20:55Z",
+  "kind": "extract",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/OW-first-rnd-revenue-modeller.md",
+  "editor_fix": 1
  },
  {
   "id": "W-QUEST-hq11",
@@ -3717,7 +3794,7 @@
   "owner": "Kavi",
   "title": "Quest hq11: Foundation audit of the company's own setup",
   "details": "From the files only: a table with one row for each setup step (what it is, the file that proves it is done, done or missing), then the three missing steps that matter most, each with the one next action. No guesses: a step with no file is marked missing.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/README.md",
@@ -3726,7 +3803,18 @@
   "created": "2026-12-31T09:17:17+00:00",
   "role": "exec-gatekeeper",
   "checker": "qa-regression-gate",
-  "proof": "every row names the file it was read from"
+  "proof": "every row names the file it was read from",
+  "updated": "2027-01-01T07:52:08Z",
+  "kind": "review",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-QUEST-hq11.md"
  },
  {
   "id": "W-SITE-DESIGN-CLEAN",
@@ -3735,9 +3823,20 @@
   "owner": "Kavi",
   "title": "HQ site: design check red on main (badge above headline, spacing, em dashes)",
   "details": "Kalpa quality 'design' job fails on main since 28 Dec: 'every Kalpa site must be clean' lists the HQ site for: badge above the headline, inconsistent spacing, em dashes everywhere. Fix on the HQ site pages (keep the content Sir approved; improve, don't replace), then re-run the design job.",
-  "status": "todo",
+  "status": "review",
   "read": [],
-  "created": "2026-12-31T09:22:07+00:00"
+  "created": "2026-12-31T09:22:07+00:00",
+  "updated": "2027-01-01T10:51:18Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-SITE-DESIGN-CLEAN.md"
  },
  {
   "id": "W-SITE-SLOP-CALL-MAPROUTE",
@@ -3745,10 +3844,25 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Site /call/ and /map-story/route/: slopcheck + engineering red on main",
-  "details": "On main since 28 Dec. slopcheck (6 hits): /call/ border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font; /map-story/route/ nested-cards, overused-font. engineering launch20 (5 fails): /call/ needs terms link, contact link and '© 2026 Kalpa Labs' line; /map-story/route/ needs refunds link and contact link (both: add skip link too). Modify only, keep approved content, no street address or repo link. Re-run Kalpa quality.",
-  "status": "todo",
+  "details": "On main since 28 Dec. slopcheck (6 hits): /call/ border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font; /map-story/route/ nested-cards, overused-font. engineering launch20 (5 fails): /call/ needs terms link, contact link and '© 2026 Kalpa Labs' line; /map-story/route/ needs refunds link and contact link (both: add skip link too). Modify only, keep approved content, no street address or repo link. Re-run Kalpa quality.\nEDITOR FIX (redo once): claim problems: number \"₹299,\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
+  "status": "rejected",
   "read": [],
-  "created": "2026-12-31T09:28:24+00:00"
+  "created": "2026-12-31T09:28:24+00:00",
+  "updated": "2027-01-01T13:28:49Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-SITE-SLOP-CALL-MAPROUTE.md",
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T13:34:12Z",
+  "review_note": "claim problems: number \"₹999\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-FLAW-RND-TESTS",
@@ -3756,9 +3870,75 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "R&D: four tests from the company flaw list, each with one number",
-  "details": "Experiment designer and statistician (R&D): write a one-page test plan for each, with sample size, the number to watch, the stop rule and who reads the result. 1) Jobs sent with their files against jobs without: rejected share, 59 percent today, target under 30 on 50 jobs. 2) A checker that must quote the line it judged: share of later-rejected jobs it gave full marks, 49 percent today, target under 10. 3) An email box on the closed pay page: emails per 100 visits. 4) Drafts read within 24 hours: used share of marketing drafts, 5 percent today. Checked by rnd-gate; no idea without a test plan enters the pipeline.",
+  "details": "Experiment designer and statistician (R&D): write a one-page test plan for each, with sample size, the number to watch, the stop rule and who reads the result. 1) Jobs sent with their files against jobs without: rejected share, 59 percent today, target under 30 on 50 jobs. 2) A checker that must quote the line it judged: share of later-rejected jobs it gave full marks, 49 percent today, target under 10. 3) An email box on the closed pay page: emails per 100 visits. 4) Drafts read within 24 hours: used share of marketing drafts, 5 percent today. Checked by rnd-gate; no idea without a test plan enters the pipeline.\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
   "status": "todo",
-  "read": [],
-  "created": "2026-12-31T14:11:20+00:00"
+  "read": [
+   "00-hq/marketing/shorts/plan-percent.json",
+   "00-hq/brain-watch/test.mjs",
+   "00-hq/office/tests/test.mjs",
+   "00-hq/marketing/pipeline.py"
+  ],
+  "created": "2026-12-31T14:11:20+00:00",
+  "updated": "2027-01-01T17:33:57Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-FLAW-RND-TESTS.md",
+  "editor_fix": 1
+ },
+ {
+  "id": "R-hq-goldfish-20270101",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "status": "todo",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2027-01-01T15:52:29Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "TU-team-update-eng-0101",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "eng-frontend",
+  "role": "eng-frontend",
+  "checker": "eng-code-reviewer",
+  "title": "Team update (eng): what changed since your last job, what is blocked, what is next",
+  "details": "The brain's daily team check found no job from this department in two days. Steps: read your role cards and last jobs in the files; list each job since your last update with its result and proof; name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+  "status": "todo",
+  "created": "2027-01-01T17:55:37+00:00",
+  "read": [
+   "00-hq/status/company-map.json",
+   "00-hq/agents/org/roles.json"
+  ]
+ },
+ {
+  "id": "TU-team-update-customer-0101",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "cs-support",
+  "role": "cs-support",
+  "checker": "cs-gate",
+  "title": "Team update (customer): what changed since your last job, what is blocked, what is next",
+  "details": "The brain's daily team check found no job from this department in two days. Steps: read your role cards and last jobs in the files; list each job since your last update with its result and proof; name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+  "status": "todo",
+  "created": "2027-01-01T17:56:03+00:00",
+  "read": [
+   "00-hq/status/company-map.json",
+   "00-hq/agents/org/roles.json"
+  ]
  }
 ]

@@ -1,19 +1,17 @@
 # OW-first-sales-lead-research · Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video
 
-_Agent: Kalpa · model gemma-4-31b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-31T09:54:36Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemma-4-31b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 4/5 complete 5/5 rules 5/5) · 2027-01-01T10:51:45Z · status: waits for the free editor (closer.py)_
 
-Ten buyer types for the ₹499 made-for-you map video, ranked by payment likelihood.
+Buyer personas for the ₹499 made-for-you map video.
 
-Top 5 prospects:
-1. History channels: Visualizes empire growth or battle moves. Search: "animated history map". (Source: 08-microapps/map-story/research/research-2026-12-19.md)
-2. Exam teachers: Explains borders and geography for students. Search: "geography map animation". (Source: 08-microapps/map-story/research/research-2026-12-19.md)
-3. Travel creators: Shows the route of a trip. Search: "travel itinerary map". (Source: 08-microapps/map-story/research/research-2026-12-19.md)
-4. News pages: Marks the location of a current event. Search: "news map video". (Source: 08-microapps/map-story/research/research-2026-12-19.md)
-5. Real estate marketers: Shows proximity to landmarks. Search: "location map video". (Source: UNVERIFIED)
+1. Exam Teachers: Simplifies geography for students. Search: "geography teaching aids". Rank 1. UNVERIFIED.
+2. Local News Pages: Marks incident locations. Search: "location animation". Rank 2. UNVERIFIED.
+3. Travel Creators: Maps trip itineraries. Search: "travel route animation". Rank 3. UNVERIFIED.
+4. History Channels: Visualizes empire changes. Search: "animated history map". Rank 4. UNVERIFIED.
+5. Real Estate Marketers: Shows project proximity. Search: "location map video". Rank 5. UNVERIFIED.
 
-Next 5 prospects:
-6. Political analysts: Visualizes election results by region. Search: "election map video". (Source: UNVERIFIED)
-7. Logistics bloggers: Maps shipping and supply routes. Search: "supply chain map". (Source: UNVERIFIED)
-8. Tourism promoters: Highlights local attractions in a city. Search: "city tour map". (Source: UNVERIFIED)
-9. Genealogy researchers: Maps family migration paths. Search: "migration map video". (Source: UNVERIFIED)
-10. Sports analysts: Shows team travel schedules. Search: "sports travel map". (Source: UNVERIFIED)
+6. Political Campaigners: Maps rally paths. Search: "political route map". Rank 6. UNVERIFIED.
+7. Tourism Boards: Promotes local circuits. Search: "tourism map video". Rank 7. UNVERIFIED.
+8. Logistics Bloggers: Visualizes shipping routes. Search: "supply chain map". Rank 8. UNVERIFIED.
+9. Sports Analysts: Maps team travel. Search: "sports travel map". Rank 9. UNVERIFIED.
+10. Indie Filmmakers: Sets regional scenes. Search: "documentary map animation". Rank 10. UNVERIFIED.

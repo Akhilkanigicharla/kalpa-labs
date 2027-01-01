@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_quota_share.py && python3 00-hq/agents/test_quota_clock.py && python3 00-hq/agents/test_capacity.py && python3 00-hq/agents/test_verdict.py && python3 00-hq/agents/test_draft_checks.py && python3 00-hq/agents/test_facts_judge.py && python3 00-hq/agents/test_context_read.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_factory.py && python3 00-hq/marketing/swarm/test_swarm.py && python3 00-hq/marketing/ml/test_ml.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_craft.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_grounding.py && python3 00-hq/agents/test_price_check.py && python3 00-hq/agents/test_quota_share.py && python3 00-hq/agents/test_quota_clock.py && python3 00-hq/agents/test_capacity.py && python3 00-hq/agents/test_verdict.py && python3 00-hq/agents/test_draft_checks.py && python3 00-hq/agents/test_facts_judge.py && python3 00-hq/agents/test_context_read.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_factory.py && python3 00-hq/marketing/swarm/test_swarm.py && python3 00-hq/marketing/swarm/test_retire.py && python3 00-hq/marketing/ml/test_ml.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_craft.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py
   world:
     needs: test
     runs-on: ubuntu-latest
@@ -29,6 +29,8 @@ jobs:
       max-parallel: 4  # 25 Dec 2026: 12 at once met Groq's 10 requests and 8K tokens a minute together and refused each other
       matrix:
         include:
+          # 31 Dec 2026: the written jobs (00-hq/agents/recipes) start first and are a priority user of the free allowance
+          - { world: recipes, prefer: gemini }
           # 50-50 (Akhil, 6 Nov 2026): 4 worlds start on Google Gemini (free tier), 4 on our Groq/OpenRouter setup.
           - { world: b1, prefer: groq }
           - { world: b2, prefer: gemini }
@@ -52,11 +54,16 @@ jobs:
         with: { ref: main }  # A397: start from the newest main (the previous run's results), not the push sha
       - name: Add today's recurring work (A446, idempotent)
         run: python3 00-hq/agents/feeder.py --world ${{ matrix.world }}
+      - name: Written jobs due today (plain-code ones run here, no model)
+        if: matrix.world == 'recipes'
+        run: python3 00-hq/agents/recipes.py --feed
       - name: Legal and advisory teams pick up new company work (A491, idempotent)
         if: matrix.world == 'legal' || matrix.world == 'advisory'
+        env: { KL_LEGAL_OLDEST: "${{ vars.KL_LEGAL_OLDEST }}" }  # extra legal checks a day for the oldest drafts: blank = 2, 0 = off
         run: python3 00-hq/agents/team_watch.py --team ${{ matrix.world }}
       - name: Marketing swarm hands work on and reads legal's answers (no model calls, idempotent)
         if: matrix.world == 'marketing'
+        env: { KL_RETIRE_ROUNDS: "${{ vars.KL_RETIRE_ROUNDS }}" }  # replaced rounds stop counting as waiting: blank = on, 0 = off
         run: python3 00-hq/marketing/swarm/swarm.py advance
       - name: Keep the fallback model file between runs (A529)
         if: vars.LOCAL_LLM == 'on'

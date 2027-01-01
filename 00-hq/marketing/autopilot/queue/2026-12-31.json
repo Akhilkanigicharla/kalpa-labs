@@ -44,7 +44,7 @@
    "text": "GATE CS · Regular expressions and finite automata: 3 memory tricks from the syllabus\n\n1. Regular expressions and finite automata\n   DFAs, NFAs and regular expressions describe exactly the same languages. An NFA with n states becomes a DFA with at most 2^n states. Every regular language has one minimal DFA, apart from the names of the states. Regular languages are closed under union, intersection, complement, concatenation, star and reversal. A finite automaton cannot count without limit, so {aⁿbⁿ} is not regular.\n\n2. Context-free grammars and push-down automata\n   Context-free grammars and push-down automata describe the same languages. A PDA is a finite automaton with one stack. Deterministic PDAs accept fewer languages than non-deterministic ones: {wwᴿ} needs non-determinism. Chomsky normal form (A → BC or A → a): a string of length n ≥ 1 is derived in exactly 2n − 1 steps. A grammar is ambiguous if some string has two parse trees. CYK parsing is O(n³).\n\n3. Regular and context-free languages, pumping\n   The pumping lemma can only show that a language is NOT regular (or not context-free); never that it is. Context-free languages are closed under union, concatenation and star, but not under intersection or complement; the intersection with a regular language is context-free. {aⁿbⁿ} is context-free and not regular; {aⁿbⁿcⁿ} is not context-free. Regular ⊂ deterministic context-free ⊂ context-free.\n\nSave this post for revision. #GATE #GATECSE",
    "image": null,
    "problems": [],
-   "status": "waiting",
+   "status": "expired",
    "tries": 1,
    "results": {},
    "card": 526,

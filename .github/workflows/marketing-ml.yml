@@ -35,7 +35,7 @@ jobs:
           pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.16.0 || echo "torch not installed: trends use the n-gram fallback"
           pip install -q sentence-transformers==6.3.0 || echo "sentence-transformers not installed: trends use the n-gram fallback"
       - name: Tests (with scikit-learn)
-        run: python3 00-hq/marketing/ml/test_ml.py && python3 00-hq/marketing/swarm/test_swarm.py
+        run: python3 00-hq/marketing/ml/test_ml.py && python3 00-hq/marketing/swarm/test_swarm.py && python3 00-hq/marketing/swarm/test_retire.py
       - name: Nadi trend radar
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then python3 00-hq/marketing/ml/trends.py fetch --dry-run

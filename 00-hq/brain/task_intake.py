@@ -14,6 +14,11 @@ from datetime import datetime, timezone
 
 import private
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agents"))
+import grounding  # noqa: E402  every handed job names its files (31 Dec 2026)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 REPO = os.environ.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
 API = "https://api.github.com/repos/" + REPO
 BRANCH = "open-work"
@@ -102,16 +107,48 @@ def team(a):
         raise SystemExit(f"{a.id} is not an open team job on the list")
     tid = "OW-" + a.id
 
+    new = {"id": tid, "world": job["world"], "priority": "P1", "owner": job.get("owner") or "Kalpa", "title": job["title"],
+           "details": "From the open-work list (the brain handed it out). Steps: " + "; ".join(job["next"])
+           + (f". Proof: {job['proof']}" if job.get("proof") else ""), "status": "todo", "created": now(),
+           **{k: job[k] for k in ("role", "checker", "proof", "read") if job.get(k)}}
+    if not grounding.ground(new, ROOT):  # 31 Dec: never handed out without files; it stays on the list with the reason
+        raise SystemExit(f"held: {a.id}: {new['held_reason']}")
+
     def put(tasks):
         tasks = tasks or []
         if any(t.get("id") == tid and t.get("status") in ("todo", "review", "done") for t in tasks):
             return tasks  # already there: nothing to add
-        tasks = [t for t in tasks if t.get("id") != tid]  # a rejected try is replaced by a fresh one
-        return tasks + [{"id": tid, "world": job["world"], "priority": "P1", "owner": "Kalpa", "title": job["title"],
-                         "details": "From the open-work list (the brain handed it out). Steps: " + "; ".join(job["next"]),
-                         "status": "todo", "created": now()}]
+        old = [t for t in tasks if t.get("id") == tid]  # a rejected try is replaced, and its judges' reason goes with it
+        if old and old[-1].get("vigil_notes"):
+            new["vigil_notes"] = "The last try was rejected. " + str(old[-1]["vigil_notes"])[:1200]
+        return [t for t in tasks if t.get("id") != tid] + [new]
     change(f"00-hq/tasks/{job['world']}.json", "main", put, f"brain: hand {a.id} to team {job['world']}")
     return job
+
+
+TEAM_ASK = re.compile(r"^team-update-([a-z]+)-\d{4}$")
+
+
+def ask(a):
+    """The brain's team check (team_check.py): a quiet department writes its update from named files. Fixed words only."""
+    m = TEAM_ASK.match(a.id)
+    roles = json.load(open(os.path.join(ROOT, "00-hq/agents/org/roles.json"), encoding="utf-8"))["roles"]
+    dept = [r for r in roles if m and r["dept"] == m.group(1)]
+    if not dept:
+        raise SystemExit("not saved: an update ask has an id like team-update-eng-0101, for one of the 13 departments")
+    maker = next(r for r in dept if not r.get("gate")) if any(not r.get("gate") for r in dept) else dept[0]
+    gate = next((r["id"] for r in dept if r.get("gate")), maker["id"])
+    new = {"id": "TU-" + a.id, "world": "hq", "priority": "P1", "owner": maker["id"], "role": maker["id"], "checker": gate,
+           "title": f"Team update ({m.group(1)}): what changed since your last job, what is blocked, what is next",
+           "details": "The brain's daily team check found no job from this department in two days. Steps: read your role "
+                      "cards and last jobs in the files; list each job since your last update with its result and proof; "
+                      "name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+           "status": "todo", "created": now(), "read": ["00-hq/status/company-map.json", "00-hq/agents/org/roles.json"]}
+    if not grounding.ground(new, ROOT):
+        raise SystemExit(f"held: {a.id}: {new['held_reason']}")
+    change("00-hq/tasks/hq.json", "main", lambda t: t if any(x.get("id") == new["id"] for x in (t or [])) else (t or []) + [new],
+           f"brain: team update ask {a.id}")
+    return new
 
 
 def done(a):
@@ -127,13 +164,13 @@ def done(a):
 
 def main(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["add", "team", "done"])
+    p.add_argument("cmd", choices=["add", "team", "done", "ask"])
     p.add_argument("id")
     p.add_argument("--waits", choices=["builder", "team", "akhil", "claude"], default="team")
     p.add_argument("--world", default="")
     p.add_argument("--proof", default="")
     a = p.parse_args(argv)
-    out = {"add": add, "team": team, "done": done}[a.cmd](a)
+    out = {"add": add, "team": team, "done": done, "ask": ask}[a.cmd](a)
     print(f"{a.cmd} {a.id}: ok ({(out or {}).get('status', '')})")
 
 

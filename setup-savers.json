@@ -2,10 +2,10 @@
  "id": "setup-savers",
  "title": "Best setup and token savers for Claude, Antigravity and the brain",
  "next": [
-  "448 (stuck drafts) and 453 (code_lookup.py, free code indexes first) are merged. On 8 Jan compare tokens per step in 00-hq/log/tokens.csv for the 7 days before and after 1 Jan; if no drop, set KL_CODE_LOOKUP=grep. Akhil's open choices: close drafts 426 and 427, eight unused plugins, legal's rules for marketing packs"
+  "Token need measured 1 Jan: free models 1.52M tokens and 1,106 calls a day (25-31 Dec), inside free limits; 253 tries a day got no free answer (40 jobs, 6 never drafted that day). Claude: 24.1B tokens in 134 sessions since 10 Dec, 97% re-read context; week of 24 Dec ran out after 31.5 hours. Waiting on Akhil: test reel checks on a free Gemini model. On 8 Jan compare tokens per step in 00-hq/log/tokens.csv before and after 1 Jan (code lookups)"
  ],
- "waits": "claude",
+ "waits": "akhil",
  "status": "open",
- "touched": "2027-01-01T12:19:36+00:00",
+ "touched": "2027-01-01T14:42:49+00:00",
  "at": "2026-12-31T11:11:29+00:00"
 }

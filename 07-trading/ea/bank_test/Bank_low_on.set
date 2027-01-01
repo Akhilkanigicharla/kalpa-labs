@@ -1,4 +1,5 @@
-; A666 tester check only (1 Jan 2027): v2.11 preset + PR 462, low target 10100, next target 150 higher, bank=true. Never for the demo or a real account.
+; A667 tester check only (1 Jan 2027): Demo_v32_bank_10K.set (PR 462, fixed version c456bd0) with a low target 10100, next target 150 higher, bank=true. Never for the demo or a real account.
+; v2.12 (A666, 1 Jan 2027): v2.11 + banking on Akhil's word "Both of these" (demo only): at a balance of $10,850 the trades in profit are closed, losing trades stay with their stops, the next target is $850 higher, and the bot trades on. Nothing else differs from Demo_v31_capall_10K.set.
 ; v2.10 (A600, 1 Jan 2027): v2.9 + grid M15 on Akhil's word "Deploy grid trading now today" (demo only). Grid: 0.01 buy limits below and sell limits above price, 2 each side, gap = 1 x ATR(14, M15), each order with its own stop (1.5 gaps) and target (1 gap) at the broker, his trailing steps, no bot-made loss close, at most 2 grid trades open, inside the 2% open-risk cap and the 15-a-day maximum. Everything in v2.9 stays. Rollback: Demo_v29_min5_10K.set
 ; v2.9 (A596, 31 Dec 2026): v2.8 repaired on Akhil's word "Repair the same settings with minimum of 5 trades maximum 15" (demo only). The code now accepts 15 a day (it refused 15 and stayed off from 28 Dec), and counts every mix trade toward it. When the day runs behind 5, setups that only the ML filters would skip are taken; every guard stays (his trailing steps, no bot-made loss close, 1% day stop, 2% open-risk cap). Rollback: Demo_v27_final_10K.set
 ; v2.8 (28 Dec 2026): Active 10+ Trades/Day Final Brain preset — DEMO ACCOUNT ONLY.
@@ -112,6 +113,5 @@ inp_GridMaxOpen=2
 inp_GridLot=0.01
 inp_MixCapAll=true
 inp_GridDynLot=true
-
 inp_BankAtTarget=true
 inp_BankStep=150

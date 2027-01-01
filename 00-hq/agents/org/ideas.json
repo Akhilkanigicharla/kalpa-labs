@@ -9409,6 +9409,22 @@
    "rice": 0.0,
    "id": "IDEA0587",
    "at": "2027-01-01T16:28:22Z"
+  },
+  {
+   "title": "Lead Researcher Data Validation Fix",
+   "kind": "reliability",
+   "why": "The Lead researcher role has a 0% success rate (0 good out of 1 task) and low rating (3.5 stars). This indicates a fundamental flaw in the data sourcing or validation process. Fixing this stops the loss of potential sales opportunities at the very top of the funnel, ensuring that downstream roles (like Outreach) receive valid leads.",
+   "by": "sales-deal-desk",
+   "reach": 1.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 0.5,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0588",
+   "at": "2027-01-01T16:56:30Z"
   }
  ]
 }

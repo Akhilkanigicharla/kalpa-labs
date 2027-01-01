@@ -4105,6 +4105,47 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0090": {
+   "id": "MS0090",
+   "concept": "Ontology-guided KG builder",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.49363v1",
+     "title": "Bridging Theory and Practice through LLM-Driven Knowledge Graph Construction",
+     "text": "Scholarly research and professional practice often describe related phenomena using different vocabularies, limiting knowledge transfer between the two communities. We introduce AlignKG, an ontology-guided framework for constructing and integrating scholarly and practitioner knowledge graphs (KGs). Using marketing as a testbed, AlignKG combines ontology-guided extraction, relation canonicalization, entity alignment, knowledge graph completion, and importance-weighted expert validation. Expert assessment of the evaluated ontology hierarchy yields 94.7% correctness. Ontology-guided filtering improves triple precision by 4.0-6.8 percentage points across three baselines, while AlignKG achieves 63.7% precision, outperforming the strongest ontology-filtered baseline by 3.9 percentage points. In bidirectional cross-source correspondence recovery, DistMult achieves Hits@10 of 57.2% and 48.9% for practice-to-theory and theory-to-practice retrieval, respectively, on the validation split. Expert assessment of scholarly and practitioner triples reveals discrepancies between automated and human judgments, highlighting the importance of domain-specific validation. These findings demonstrate the value of shared semantic constraints for knowledge integration while highlighting the need for independent validation of newly inferred cross-source relations.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-30T21:18:28Z",
+     "ok": true,
+     "concept": "Ontology-guided KG builder",
+     "who_pays": "research institutions, consulting firms, enterprises",
+     "how_earns": "subscription SaaS, per-graph licensing, API usage fees",
+     "kalpa_angle": "Leverage free LLM models and open-source graph libraries, offer a hosted free tier and premium paid features",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "research institutions, consulting firms, enterprises",
+   "how_earns": "subscription SaaS, per-graph licensing, API usage fees",
+   "kalpa_angle": "Leverage free LLM models and open-source graph libraries, offer a hosted free tier and premium paid features",
+   "stage": "new",
+   "found": "2027-01-01T02:45:28.908930+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -4223,7 +4264,8 @@
   "http://arxiv.org/abs/2612.47992v1",
   "http://arxiv.org/abs/2612.47814v1",
   "http://arxiv.org/abs/2612.48435v1",
-  "http://arxiv.org/abs/2612.48363v1"
+  "http://arxiv.org/abs/2612.48363v1",
+  "http://arxiv.org/abs/2612.49363v1"
  ],
  "stats": {
   "github": {
@@ -4247,7 +4289,7 @@
    "wins": 0
   },
   "arxiv": {
-   "finds": 31,
+   "finds": 32,
    "planned": 0,
    "wins": 0
   },
@@ -4258,5 +4300,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 89
+ "next_id": 90
 }

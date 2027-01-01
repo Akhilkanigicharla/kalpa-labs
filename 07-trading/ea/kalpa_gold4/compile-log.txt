@@ -50,4 +50,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaGold4.mq5 : informatio
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 0 warnings, 2964 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 0 warnings, 2261 ms elapsed, cpu='X64 Regular'

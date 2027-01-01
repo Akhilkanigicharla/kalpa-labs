@@ -1244,7 +1244,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): Each chapter contains only 5 headings instead of the required 6.",
   "status": "todo",
   "created": "2026-12-26T02:47:26+00:00",
-  "updated": "2027-01-01T18:02:37Z",
+  "updated": "2027-01-01T18:32:03Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -1311,7 +1311,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
   "status": "todo",
   "created": "2026-12-26T02:47:31+00:00",
-  "updated": "2027-01-01T18:05:22Z",
+  "updated": "2027-01-01T18:34:48Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-20b",
@@ -1662,5 +1662,21 @@
   "reviewed": "2026-12-31T21:58:21Z",
   "review_note": "claim problems: free-claim \"are free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b5-post-20270102",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2027-01-02T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator"
  }
 ]

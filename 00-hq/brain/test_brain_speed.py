@@ -2,6 +2,8 @@
 """Tests for brain speed & reliability upgrades: parallel non-blocking quota refresh,
 empty-reply cooldown, 5xx total-cap refund, and EMA latency-aware routing."""
 import json, os, sys, time, unittest
+from datetime import datetime, timedelta, timezone
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -33,6 +35,58 @@ class BrainSpeedTests(unittest.TestCase):
         t1 = time.monotonic()
         sh.refresh(force=True, block=False)
         self.assertLess(time.monotonic() - t1, 0.15)  # quick chat never blocks on GitHub
+
+    # Faults found in Claude's read of 1 Jan 2027: a chat question trusted a count of any age.
+    OWN = {"calls": {}, "tok": {}, "cf_neurons": 0, "or_calls": 0}
+    ORM = {"key": S.OR, "model": "x:free"}
+
+    def world(self, start, lag=0.02):
+        """One team's usage file on a fake GitHub, and a clock the test moves."""
+        st = {"now": start, "sha": 0, "file": {}, "lag": lag}
+        def call(method, url, hdr, **kw):
+            time.sleep(st["lag"])
+            return (200, [{"name": "b1.json", "sha": str(st["sha"]), "download_url": "d"}]) if url == S.LIST else (200, json.dumps(st["file"]))
+        def spend(n):
+            st["sha"] += 1
+            st["file"] = {"date": st["now"].strftime("%Y-%m-%d"), "calls": {S.OR + "|x:free": n}}
+        return st, spend, S.Shared({}, call=call, clock=lambda: st["now"])
+
+    def test_an_old_or_missing_count_never_answers_a_question(self):
+        st, spend, sh = self.world(datetime(2027, 1, 1, 6, tzinfo=timezone.utc))
+        spend(50)
+        self.assertFalse(sh.room(self.ORM, self.OWN, True))            # just restarted, the day is used up
+        st, spend, sh = self.world(datetime(2027, 1, 1, 6, tzinfo=timezone.utc))
+        spend(5)
+        self.assertTrue(sh.room(self.ORM, self.OWN, True))
+        st["now"] += timedelta(hours=8)
+        spend(50)
+        self.assertFalse(sh.room(self.ORM, self.OWN, True))            # quiet for 8 hours, used up meanwhile
+        st["now"] += timedelta(hours=13)
+        spend(0)
+        self.assertTrue(sh.room(self.ORM, self.OWN, True))             # a new day, free again
+
+    def test_a_hanging_github_costs_a_question_two_seconds_in_all(self):
+        st, spend, sh = self.world(datetime(2027, 1, 1, 6, tzinfo=timezone.utc), lag=6)
+        t0 = time.monotonic()
+        for _ in range(13):
+            sh.room(self.ORM, self.OWN, True)
+        self.assertLess(time.monotonic() - t0, S.CHAT_WAIT + 0.5)
+
+    def test_a_thread_that_cannot_start_never_freezes_the_count(self):
+        st, spend, sh = self.world(datetime(2027, 1, 1, 6, tzinfo=timezone.utc))
+        spend(5)
+        sh.refresh()
+        st["now"] += timedelta(hours=1)
+        with mock.patch("threading.Thread.start", side_effect=RuntimeError("can't start new thread")):
+            sh.room(self.ORM, self.OWN, True)
+        spend(50)
+        self.assertFalse(sh.room(self.ORM, self.OWN, True))
+
+    def test_one_broken_count_keeps_the_other_teams(self):
+        good = {"date": "2027-01-01", "calls": {S.OR + "|x:free": 50}}
+        bad = {"date": "2027-01-01", "calls": {S.OR + "|x:free": None, S.OR + "|y:free": "many"}}
+        day = S.team_day({"a": bad, "b": good}, datetime(2027, 1, 1, 6, tzinfo=timezone.utc))
+        self.assertEqual(day["or_calls"], 50)
 
     def test_empty_reply_cools_model_for_three_minutes(self):
         b, _, _ = make(env={"GEMINI_API_KEY": "m"}, models_call=Fake([

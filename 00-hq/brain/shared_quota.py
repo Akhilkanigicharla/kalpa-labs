@@ -16,7 +16,7 @@ Free limits used (read 25 Dec 2026):
   * OpenRouter: 50 free-model requests a day under 10 dollars of credit, reset 00:00 UTC.
 Gemini publishes no free numbers; a model's own "real_cap" in config.json is used where one is set.
 Read-only: the brain never writes to the repo (brain.py Policy). Standard library only."""
-import json, threading
+import json, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
@@ -30,6 +30,7 @@ CF_DAY = 10_000             # neurons; whole account
 OR_DAY = 50                 # requests; whole key
 BACKGROUND = 0.85           # the brain's own jobs stop here; the rest of the day is Akhil's
 EVERY = timedelta(minutes=10)
+OLD, CHAT_WAIT = timedelta(minutes=30), 2.0   # a count this old (or from another day) is worth a short wait, once per read
 CF_GUESS = 360              # neurons for a call whose tokens nobody wrote down (a 7K-in / 2K-out gpt-oss-120b answer)
 NEURONS = {  # per million tokens: (in, out)
     "@cf/openai/gpt-oss-120b": (31818, 68182), "@cf/openai/gpt-oss-20b": (18182, 27273),
@@ -66,6 +67,8 @@ def team_day(files, now=None):
             continue
         for k, n in (d.get("calls") or {}).items():
             key, _, model = k.partition("|")
+            if isinstance(n, bool) or not isinstance(n, (int, float)):
+                continue              # one broken count never throws away every team's count
             if (d.get("google_date") if key == GEMINI else d.get("date")) not in ((pac,) if key == GEMINI else (utc,)):
                 continue
             row = (list((d.get("tokens") or {}).get(k) or []) + [0, 0, 0])[:3]
@@ -88,13 +91,14 @@ def team_day(files, now=None):
 
 class Shared:
     """The teams' side of the count, read from GitHub at most every 10 minutes (changed files fetched in parallel).
-    Quick chat calls never block on GitHub: they use the cached count and trigger a background refresh."""
+    Quick chat calls use the cached count and refresh it in the background; only when that count is missing, old or
+    from another day do they wait for the refresh, CHAT_WAIT seconds at most."""
 
     def __init__(self, env, call=http, clock=now_utc):
         self.env, self.call, self.clock = env, call, clock
         self.files, self.shas, self.read_at, self.day = {}, {}, None, team_day({})
         self._lock = threading.Lock()
-        self._refreshing = False
+        self._refreshing, self._good, self._until, self._done = False, None, 0.0, threading.Event()
 
     def _fetch_one(self, item):
         name, sha, url = item
@@ -136,10 +140,11 @@ class Shared:
                 for gone in set(self.files) - names:
                     self.files.pop(gone, None)
                     self.shas.pop(gone, None)
-                self.day = team_day(self.files, now)
+                self.day, self._good = team_day(self.files, now), now
         finally:
             with self._lock:
                 self._refreshing = False
+                self._done.set()
 
     def refresh(self, force=False, block=True):
         now = self.clock()
@@ -150,10 +155,16 @@ class Shared:
             if self._refreshing:
                 return self.day
             self._refreshing = True
-            self.read_at = now
+            self.read_at, self._until = now, time.monotonic() + CHAT_WAIT
+            self._done.clear()
             cached = self.day
         if not block:
-            threading.Thread(target=self._do_refresh, args=(now,), daemon=True).start()
+            try:
+                threading.Thread(target=self._do_refresh, args=(now,), daemon=True).start()
+            except RuntimeError:      # no room for a thread: the next question tries again, counts never freeze
+                with self._lock:
+                    self._refreshing, self.read_at = False, None
+                    self._done.set()
             return cached
         self._do_refresh(now)
         with self._lock:
@@ -163,6 +174,10 @@ class Shared:
         """May the brain ask model m now? own = the brain's own day: {"calls": {model: n}, "tok": {model: [in, out]},
         "cf_neurons": n, "or_calls": n} (models.Models.own). quick = Akhil is waiting in the chat."""
         day, share = self.refresh(block=not quick), (1.0 if quick else BACKGROUND)
+        now, good = self.clock(), self._good
+        if self._refreshing and (not good or now - good >= OLD or now.date() != good.date()):
+            self._done.wait(max(0.0, self._until - time.monotonic()))
+        day = self.day
         key, name, prov = m["key"], m["model"], bills(m)
         until = day["closed"].get(f"{key}|{name}")
         if until:

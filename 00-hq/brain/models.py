@@ -38,7 +38,7 @@ class Models:
     """Free models, one route per kind of job (config llm.routes); a route lists model ids from llm.models best first.
 
     Every model keeps its own daily count, cool-down and recent latency (ms), shared by all routes. Quick chat calls
-    race the two fastest ready models and return the first good reply. `avoid` excludes a model family."""
+    race the route's best ready model and the quickest measured one near it; the first good reply wins. `avoid` excludes a model family."""
 
     def __init__(self, cfg, env, state, call=http):
         llm = cfg["llm"]

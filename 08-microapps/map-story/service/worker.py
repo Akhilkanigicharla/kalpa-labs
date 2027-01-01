@@ -161,6 +161,7 @@ def chat(models, messages, env, post=http_post, avoid=None, wait=20.0, max_token
             if choice.get("finish_reason") == "length" or not text.strip():
                 tried.append(f"{model}: empty or cut off")
                 break
+            print(f"  model use {model}: {json.dumps(body.get('usage') or {})[:200]}", file=sys.stderr)   # sizes the customer reserve
             return text, model
     raise Retry("no free model answered (" + "; ".join(tried or ["no keys"]) + ")")
 

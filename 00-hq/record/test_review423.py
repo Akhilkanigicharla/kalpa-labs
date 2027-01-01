@@ -144,7 +144,12 @@ assert empty[2] == "no_model", empty
 assert not P.same_trouble("why did the deploy fail", ("entry", {"changed": "Site deploys paused until the cycle resets", "cause": "credits ran out"}))
 assert P.same_trouble("why was the 6047 number wrong", ("entry", {"changed": "fixed", "cause": "a replay error"}))
 assert P.same_trouble("gold bot enduku loss lo undi", ("entry", {"changed": "gold loses 3 in 4", "cause": ""}))
+assert P.same_trouble("why did the gold bot stop on 28 december", ("entry", {"changed": "Gold demo bot off from 28 Dec", "cause": "refused to start (INIT_FAILED)"}))
 assert P.same_trouble("why is the site not updating", ("entry", {"changed": "paused", "cause": ""}))
+# unseen run 53156100226: the sale list never answers a yes/no about one product; "today" in a test set is its own day
+assert P.route("map story pro buy chesthe 4K vasthunda", now) is None and P.route("tab lifeboat store ki pampocha", now) is None
+assert P.route("which products can people buy", now) == "L:sale" and not P.sale_question("real demo lo win rate entha")
+assert E.asked_on({"asked_on": "2026-12-31"}).date().isoformat() == "2026-12-31" and E.asked_on({}) is None
 # 13. the back-fill reads to the last second of its day
 assert "T23:59:59Z" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "backfill.py")).read()
 print("review of PR 423: all checks passed")

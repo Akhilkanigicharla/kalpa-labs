@@ -1,5 +1,6 @@
 {
- "_note": "31 Dec 2026: 40 questions in Akhil's style, English and Tenglish. expect = words the right answer holds, or none = must say 'Not in the record'. Tune on 'tune' only; 'unseen' is run once at the end. Pass: 18 of 20 unseen and no wrong cause.",
+ "_note": "31 Dec 2026: 40 questions in Akhil's style, English and Tenglish. expect = words the right answer holds, or none = must say 'Not in the record'. Tune on 'tune' only; 'unseen' is run once at the end. Pass: 18 of 20 unseen and no wrong cause. asked_on: 'today' in a question means that day (unseen run 53156100226 read 'today' as 1 Jan). unseen2: 20 new questions written 1 Jan 2027 after the first unseen run (12 of 20) was spent; run once.",
+ "asked_on": "2026-12-31",
  "tune": [
   {
    "q": "why is gold losing",
@@ -162,6 +163,88 @@
   {
    "q": "how much did v2.2 lose in the simulation",
    "expect": "743"
+  }
+ ],
+ "unseen2": [
+  {
+   "q": "who made the gold forecast run every hour",
+   "expect": "Gold forecast on time"
+  },
+  {
+   "q": "what does the gold learning loop do",
+   "expect": "Gold learning loop"
+  },
+  {
+   "q": "brain mundu wrong answers enduku ichindi",
+   "expect": "whichever free model"
+  },
+  {
+   "q": "who fixed botbhai complaints reaching the owner",
+   "expect": "complaints reach the owner"
+  },
+  {
+   "q": "do sales agents message strangers",
+   "expect": "no first messages to strangers"
+  },
+  {
+   "q": "what happened on 25 december",
+   "expect": "for 2026-12-25"
+  },
+  {
+   "q": "what did the free builder do on 26 dec",
+   "expect": "for 2026-12-26"
+  },
+  {
+   "q": "naa meeda emi pending undi",
+   "expect": "wait on Akhil"
+  },
+  {
+   "q": "what is the real result of the gold demo",
+   "expect": "-222.74"
+  },
+  {
+   "q": "what is the win rate without the tiny wins",
+   "expect": "8 of 40"
+  },
+  {
+   "q": "how much does v2.2 make at double costs with the list lot sizes",
+   "expect": "1982"
+  },
+  {
+   "q": "map story pro test chesara",
+   "expect": "Not tested end to end"
+  },
+  {
+   "q": "can tab lifeboat 2.8.1 go to the store",
+   "expect": "8 faults"
+  },
+  {
+   "q": "why are site changes not going live",
+   "expect": "Netlify"
+  },
+  {
+   "q": "why did the agents refuse their jobs",
+   "expect": "no files attached"
+  },
+  {
+   "q": "who fixed the stale sale status",
+   "expect": "Truthful facts"
+  },
+  {
+   "q": "what is the share price of reliance",
+   "expect": "none"
+  },
+  {
+   "q": "who is the ceo of google",
+   "expect": "none"
+  },
+  {
+   "q": "why did the telegram bot crash",
+   "expect": "none"
+  },
+  {
+   "q": "how many users does tab lifeboat have",
+   "expect": "none"
   }
  ]
 }

@@ -4,6 +4,7 @@ Prints every answer, then: right, wrong (answered but not with the expected thin
 (said 'Not in the record' though the record holds it) and no result (no model answered: an outage is never counted as
 right). Fails (exit 1) below PASS right of a set or with any wrong answer. Usage: evalrun.py tune|unseen|all"""
 import json
+from datetime import datetime
 import os
 import sys
 import time
@@ -86,18 +87,24 @@ def main(which):
     idx = json.load(open(os.path.join(HERE, "index.json"), encoding="utf-8"))
     sets, failed = (["tune", "unseen"] if which == "all" else [which]), False
     for s in sets:
-        n = score(qs[s], idx)
+        n = score(qs[s], idx, now=asked_on(qs))
         print(f"SUMMARY {s}: right {n['right']} of {len(qs[s])}, wrong {n['wrong']}, missed {n['missed']}, "
               f"no result {n['no result']}; model calls {CALLS}; pass needs {PASS} right and none wrong")
         failed |= n["right"] < PASS or n["wrong"] > 0
     return 1 if failed else 0
 
 
-def score(questions, idx, ask_=None, check_=None, pause=6, rounds=3):
+def asked_on(qs):
+    """The day the questions were written, 6 PM India time: "today" means that day, so a set stays right on later days."""
+    d = qs.get("asked_on")
+    return datetime.fromisoformat(d + "T12:30:00+00:00") if d else None
+
+
+def score(questions, idx, ask_=None, check_=None, pause=6, rounds=3, now=None):
     """Each question once; a question with no result (every model out) is asked again after a pause, up to rounds."""
     n, todo = {"right": 0, "wrong": 0, "missed": 0, "no result": 0}, list(questions)
     for r in range(rounds):
-        todo = _round(todo, idx, ask_, check_, pause, n, last=r == rounds - 1)
+        todo = _round(todo, idx, ask_, check_, pause, n, last=r == rounds - 1, now=now)
         if not todo:
             break
         print(f"  {len(todo)} questions had no result; asking them again after a pause", flush=True)
@@ -105,10 +112,10 @@ def score(questions, idx, ask_=None, check_=None, pause=6, rounds=3):
     return n
 
 
-def _round(questions, idx, ask_, check_, pause, n, last):
+def _round(questions, idx, ask_, check_, pause, n, last, now=None):
     again = []
     for item in questions:
-        ans, how, state = pick.reply(item["q"], idx, ask_ or ask, check_ or check)
+        ans, how, state = pick.reply(item["q"], idx, ask_ or ask, check_ or check, now=now)
         if state in ("no_model", "unconfirmed") and not last:
             again.append(item)
             continue

@@ -1,0 +1,21 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "c65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "The brain must give one right answer from the work record (18 of 20 on questions it has never seen, none wrong)",
+ "changed": "Record answers: the sale list answers only what-can-people-buy questions, a stop question accepts 'off' and 'refused', a test set's 'today' is the day it was written, and 20 new unseen questions (unseen2) were written before any run",
+ "where": [
+  "PR423"
+ ],
+ "proof": [
+  "run:53156100226"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "cause": "First unseen run 53156100226 scored 12 of 20 with 3 wrong: two yes/no product questions got the sale list, and 'today' was read as 1 Jan for questions written on 31 Dec",
+ "next": "Tune again for no regression, then unseen2 once",
+ "at": "2027-01-01T15:55:51Z",
+ "id": "20270101T155551Z-claude-c65a"
+}

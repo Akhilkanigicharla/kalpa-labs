@@ -78,7 +78,7 @@ Asked by the attack of 1 January. The mark assumes that a renewed brain which di
 **Correction, 1 January, 11:10 PM IST.** The table above compares a brain renewed every month with one renewed every quarter. Both relearn, so "left alone" said too much. The quarterly one had also been picked as the best of seven on 2013 to 2021, the gap is small (0.032R a trade, give or take 0.017R), and in dollars the two are level in 2018 to 2024 (+$2,435 monthly, +$2,310 quarterly). Fair sentence: relearning every month was no better than every quarter; whether relearning beats never relearning was not tested. The test below does that.
 
 ## Fault: a second run in one weekend met its own twin (A668)
-The job took its old brain from the branch's `latest` folder, where the first run of the same weekend had just put the new one. Today's last log shows it: agreement 1.0, 1,219 half hours against 1,219. So "agrees with the old brain" and "trades about as often" could not fail on Sunday. Now the old brain is the newest one made for an EARLIER Monday, read from the branch's dated folders; the log names it. This first weekend there is none, so the brain built into the bots is the old one.
+The job took its old brain from the branch's `latest` folder, where the first run of the same weekend had just put the new one. Today's last log shows it: agreement 1.0, 1,219 half hours against 1,219. So "agrees with the old brain" and "trades about as often" could not fail on Sunday. Now the old brain is the newest one made for an EARLIER Monday, read from the branch's dated folders; the log names it. This first weekend there is none, so the brain built into the bots is the old one. Proof, run 53174704160, 1 January, 11:31 PM IST: the same two brains now show agreement 0.823 (lot) and 0.923 (half hours) and 1,150 half hours against 1,219, and all marks are met. The timer on main checks out this branch, so no merge is needed.
 
 ## Never against weekly (A668). Written before the result, 1 January 2027, before 11:45 PM IST
 Does a brain that learns again earn more than one that learned once and never again? Two brains, each judged apart: the half-hour brain, and the one that picks the lot of the formula.
@@ -89,3 +89,18 @@ Does a brain that learns again earn more than one that learned once and never ag
 - **The decision, years 2018 to 2024:** the results in risks are summed by week, weekly minus never, and the weeks drawn again 10,000 times. At least 95% above zero: learning again earns more. At most 5%: it costs. Between: not shown either way. 2025 to 2026 is looked at once and decides nothing.
 - Dollars, winners, losers and worst drop are shown for every line. Two tries counted (one a brain).
 - Whatever comes out, the weekend relearn stays on, because Akhil ordered it. The result only decides what may be said about it.
+
+### Result, the brain that picks the lot (run 53174704212), simulated, $10,000, the formula alone
+Orders / losers / dollars / worst drop.
+
+| Learns | 2018 to 2024 | 2022 to 2024 | 2025 to 2026 |
+|---|---|---|---|
+| no brain, every lot the same | 1,630 / 593 / +$1,395 / $831 | 705 / 248 / +$365 / $831 | 346 / 95 / +$3,627 / $1,073 |
+| never | 1,618 / 590 / +$2,118 / $972 | 702 / 247 / +$203 / $972 | 346 / 95 / +$3,594 / $1,073 |
+| weekly | 1,628 / 593 / +$2,396 / $652 | 705 / 248 / +$356 / $652 | 346 / 95 / +$3,688 / $1,073 |
+| monthly | 1,626 / 593 / +$2,412 / $702 | 704 / 248 / +$460 / $702 | 346 / 95 / +$3,745 / $1,073 |
+| quarterly | 1,621 / 591 / +$2,162 / $775 | 702 / 248 / +$349 / $775 | 346 / 95 / +$3,695 / $1,073 |
+
+- **Weekly against never, 2018 to 2024: not shown either way.** In risks -3.7, above zero in 35.5% of the redrawn weeks. In dollars weekly has $278 more, which is inside chance.
+- 2025 to 2026, looked at once, decides nothing: weekly +12.5 risks more, above zero in 99.2%. One possible reason: gold traded far above every price the never-brain had seen.
+- The lot brain itself does something: even the one that never learns again made more than the same lot for every trade, +23.4 risks in 2018 to 2024, above zero in 98.2%.

@@ -40,8 +40,8 @@ def apart(a, b):
     for r in A.sort_values("t_in").to_dict("records"):
         c = [q for q in free if q["part"] == r["part"] and q["side"] == r["side"] and abs(q["t_in"] - r["t_in"]) <= 3600]
         if not c: z["only_in_the_one_bot"] += 1; continue
-        q = min(c, key=lambda q: abs(q["t_in"] - r["t_in"])); free.remove(q); z["same_minute_price_differs" if q["t_in"] == r["t_in"] else "within_an_hour"] += 1; gap.append(abs(q["entry"] - r["entry"]))
-    return z | dict(only_in_the_separate_bot=len(free), middle_price_gap=round(float(np.median(gap)), 3) if gap else 0)
+        q = min(c, key=lambda q: abs(q["t_in"] - r["t_in"])); free.remove(q); z["same_minute_price_differs" if q["t_in"] == r["t_in"] else "within_an_hour"] += 1; gap.append((abs(q["entry"] - r["entry"]), abs(q["stop"] - r["stop"]), pd.Timestamp(r["t_in"], unit="s").year))
+    return z | dict(only_in_the_separate_bot=len(free), entry_gap_middle_and_largest=[round(float(f([g[0] for g in gap])), 3) for f in (np.median, max)] if gap else 0, stop_gap_middle_and_largest=[round(float(f([g[1] for g in gap])), 3) for f in (np.median, max)] if gap else 0, years=pd.Series([g[2] for g in gap]).value_counts().sort_index().to_dict())
 
 
 def table(t, years=((2013, 2017), (2018, 2024), (2025, 2026), (2013, 2021), (2022, 2024))):

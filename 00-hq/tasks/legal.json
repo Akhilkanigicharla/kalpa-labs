@@ -3517,7 +3517,7 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "R-b3-tip-20270101",
-  "updated": "2027-01-01T19:55:32Z",
+  "updated": "2027-01-01T20:25:03Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -3542,8 +3542,16 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-QUEST-b3e",
-  "updated": "2027-01-01T19:58:18Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T20:26:19Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
+  "draft_prev": "Scope: W-QUEST-b3e.md · Marketing pack for upcoming exam kits\n\nFindings:\nNone\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+  "best_rank": -1
  },
  {
   "id": "L-W-SITE-DESIGN-CLEAN",

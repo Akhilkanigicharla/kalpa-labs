@@ -34,7 +34,7 @@ class Home(unittest.TestCase):
         self.assertTrue(panel, "the BotBhai panel must be server-rendered in #pview")
         self.assertIn("<h3>BotBhai</h3>", panel.group(1))
         tabs = re.findall(r'<button type="button" role="tab" id="ptab-(\w+)" aria-selected="(\w+)" aria-controls="pview"', HTML)
-        self.assertEqual([t[0] for t in tabs], ["botbhai", "kits", "lifeboat", "soon"])
+        self.assertEqual([t[0] for t in tabs], ["botbhai", "kits", "lifeboat", "more"])
         self.assertEqual([t[1] for t in tabs], ["true", "false", "false", "false"])
 
     def test_no_placeholder_art(self):  # pro pass 18 Dec 2026 rule 10: no grey fake chat bars or blank cards
@@ -50,34 +50,43 @@ class Home(unittest.TestCase):
     def test_tabs_follow_the_aria_tab_pattern(self):  # row 75 accessibility, L18 at most 5 choices
         for needle in ("aria-controls','pview'", "aria-labelledby','ptab-'", "ArrowRight", "ArrowLeft", "b.tabIndex=on?0:-1"):
             self.assertIn(needle, JS)
-        self.assertEqual(len(re.findall(r"\{id:'\w+',soon:1,", JS)), 3, "the three not-live products share the Coming soon tab")
+        self.assertEqual(len(re.findall(r"\{id:'\w+',rest:1,", JS)), 4, "four products share the More tools tab")
 
-    def test_product_count_is_honest(self):  # audit fix 6: six products, Trading Lab is own use
-        products = re.findall(r"^ \{id:'(\w+)'", JS, re.M)
-        self.assertEqual(len(products), 6, products)
-        n = len(re.findall(r'<article class="pc">', (SITE / "index.html").read_text(encoding="utf-8")))  # 25 Dec: count every product
+    def test_product_count_is_honest(self):  # audit fix 6; 31 Dec 2026: the tree, its tips and the cards name the same products
+        tree = re.search(r"const BR=\[.*?\]\];", JS, re.S)[0]
+        fruits = re.findall(r",\d+,'(\w+)','([^']+)','--l\d'\]", tree)
+        described = dict(re.findall(r"\{id:'(\w+)',(?:rest:1,)?c:'--l\d',name:'([^']+)'", JS))
+        self.assertEqual(dict(fruits), described, "every fruit opens its own product")
+        cards = re.findall(r'<article class="pc[ "].*?<h4>([^<]+)</h4>', (SITE / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(cards), sorted(described.values()))
+        n = len(re.findall(r'<article class="pc[ "]', (SITE / "index.html").read_text(encoding="utf-8")))  # 25 Dec: count every product
         self.assertIn(">Our products, each for one job</h2>", HTML)
         self.assertIn(f'<b class="gold">{n}</b>', HTML)
         self.assertIn(f'data-i="ft0">{n} products', HTML)
         self.assertNotIn("Six products", HTML); self.assertNotIn("Seven products", HTML)
 
-    def test_home_shows_every_product(self):  # 24 Dec 2026 (Akhil: show every developed product on the main page)
+    def test_home_shows_only_usable_products(self):  # 31 Dec 2026 (Akhil: "Only put finally developed products on the site", then his pick "The 9 usable today"; it replaces his 24 Dec "every developed product")
         home = (SITE / "index.html").read_text(encoding="utf-8")
-        cards = re.findall(r'<article class="pc">.*?<h4>([^<]+)</h4>', home)
-        self.assertEqual(len(cards), 22, cards); self.assertNotIn("Trading Lab", cards)  # Trading Lab is own use, never for sale
+        cards = re.findall(r'<article class="pc[ "].*?<h4>([^<]+)</h4>', home)
+        self.assertEqual(sorted(cards), ["Agent Team Template", "BotBhai", "BotBhai Add-ons", "Chart Story", "Free exam notes", "Map Story", "Study tracker", "Tab Lifeboat", "Telugu Deals"])
+        self.assertNotIn("Coming soon", home); self.assertNotIn("Trading Lab", cards)  # Trading Lab is own use, never for sale
         self.assertIn(f'<b class="gold">{len(cards)}</b>', home); self.assertIn(f'data-i="ft0">{len(cards)} products', home)
         section = re.findall(r'id="all-products".*?</section>', home, re.S)[0]
+        self.assertEqual([b for b in re.findall(r'<a class="btn[^>]*>', section) if "data-i=" not in b], [], "a button that stays English in Telugu")
         for k in re.findall(r'data-i="(\w+)"', section):
             self.assertIn(k + ":", JS, "Telugu missing for " + k)
         # 25 Dec (Akhil: show every product): what is on sale comes first, and nothing opening soon carries a buy button
+        chat = (SITE / "netlify/functions/chat.mjs").read_text(encoding="utf-8")
+        for name in cards:
+            self.assertIn(name.lower().removesuffix(" add-ons"), chat.lower(), "the chat must know every product on the home page")
         self.assertLess(section.index("<h4>Map Story</h4>"), section.index("<h4>BotBhai</h4>"))
-        for a in re.findall(r'<article class="pc">.*?</article>', section):
+        for a in re.findall(r'<article class="pc[ "].*?</article>', section):
             if 'class="pst soon"' in a: self.assertNotRegex(a, r"(?i)\b(buy|pay now|order now|add to cart)\b|₹|\$")
 
     def test_product_copy_matches_the_shop_and_extension(self):  # audit fix 6
         self.assertNotIn("payment page soon", JS)
-        self.assertIn("all 6 for ₹499", JS)
-        self.assertIn("more:'/kits/'", JS)
+        self.assertNotIn("all 6 for ₹499", JS)  # 31 Dec 2026: the paid exam kits leave the home page until they are finished
+        self.assertIn("more:'/kits/notes/'", JS)
         self.assertNotIn("Planned: import from OneTab", JS)
         self.assertIn("For gyms, salons and real estate agents", JS)
 

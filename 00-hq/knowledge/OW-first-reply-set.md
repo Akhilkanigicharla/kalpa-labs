@@ -1,29 +1,27 @@
 # OW-first-reply-set · Ready replies for the eight questions buyers ask most
 
-_Agent: Kalpa · model gemini-3.6-flash · Vigil: PASS (openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-30T08:23:59Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model qwen/qwen3.8-27b · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2027-01-01T02:51:42Z · status: waits for the free editor (closer.py)_
 
-Here are ready replies for the eight standard buyer questions. These are short drafts for a team member to review and send (as per Kalpa limits).
+**Question 1: Is it free?**
+Some tools are free today. BotBhai offers a 14-day pilot. The exam study tracker is free. Telugu Deals calculators are free. Tab Lifeboat has a free plan. Other items have set prices. Check the specific tool page for details. No hidden costs. We list what is free clearly.
 
-### 1. Is it free?
-Some of our tools are completely free, like the BotBhai 14-day pilot, the exam study tracker, and our Telugu Deals calculators (`COMPANY FACTS`). Map Story and Chart Story are paid skills (`COMPANY FACTS`). 
+**Question 2: Does it work outside India?**
+Map Story and Chart Story skills are for India only right now. Payment from outside India opens soon. For buyers outside India, we write "opens soon." Other products may have different rules. Check the specific product page. We do not guess. We state the current status clearly.
 
-### 2. Does it work outside India?
-For buyers outside India, direct online payments open soon (`COMPANY FACTS`). You can sign up for our early access list to get notified the moment international checkout goes live (`COMPANY FACTS`).
+**Question 3: How do I get a refund?**
+Refund policies are decided but pages are drafts. Photo Studio, Telugu naming kit, Bhasha Kids pack, and agent template allow full refunds within 7 days if it doesn't work as described. Other products have different rules. Check the specific product terms. We do not promise refunds for all items.
 
-### 3. How do I get a refund?
-Our live payment pages and formal refund terms are currently being updated (`COMPANY FACTS`). For eligible standalone tools like our templates and kits, we offer a full refund if requested within 7 days of payment (`COMPANY FACTS`). 
+**Question 4: Is my data safe?**
+We follow DPDP rules. Consent is required. You can ask for deletion. We do not share personal data. We do not scrape social media. WhatsApp use requires opt-in and templates. We respect your privacy. Your data stays with you. We handle it carefully.
 
-### 4. Is my data safe?
-We follow India's DPDP regulations (`KALPA RULES`). We process data only with your explicit consent and will delete your information whenever you request it (`KALPA RULES`). 
+**Question 5: Can I use it on my phone?**
+Most tools work on mobile browsers. Check the specific tool for compatibility. We do not guarantee app store availability. Use the web version. It is designed to be accessible. Check the product page for specific instructions. We keep it simple for mobile users.
 
-### 5. Can I use it on my phone?
-Map Story and Chart Story require a paid Claude plan with code execution enabled (`COMPANY FACTS`). You can use them wherever Claude runs, including your mobile browser or the official Claude app with code execution turned on.
+**Question 6: How do I get help?**
+Use the website chat or Telegram. We do not use WhatsApp Business API yet. Contact us through these channels. We respond to messages. We do not make unsolicited calls or SMS. Reach out via the provided links. We are here to assist you directly.
 
-### 6. How do I get help?
-We offer customer support through website chat and Telegram (`COMPANY FACTS`). You can reach out directly on those channels, and our team will guide you through setup or troubleshooting.
+**Question 7: Do you make custom versions?**
+We offer made-for-you videos for ₹499. This does not need a paid Claude plan. Other custom work depends on the product. Check the specific offer. We do not promise custom features for all tools. Look for specific custom options listed. We clarify what is available.
 
-### 7. Do you make custom versions?
-Yes, we create made-for-you versions, such as custom visual story videos (`COMPANY FACTS`). We also offer setup-call support tiers for select tools to help you get everything configured correctly (`COMPANY FACTS`).
-
-### 8. Who is behind this?
-Kalpa Labs is founded and run by Akhil, based out of Hyderabad, India (`COMPANY FACTS`). All product releases and gate approvals are handled directly by him (`COMPANY FACTS`).
+**Question 8: Who is behind this?**
+Kalpa Labs is run by Akhil in Hyderabad. He is the founder. He decides prices and rules. We are a small team. We focus on quality. We do not claim large team sizes. Akhil handles key decisions. We are transparent about our structure. You know who you are dealing with.

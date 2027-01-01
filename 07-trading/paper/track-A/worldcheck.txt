@@ -1,28 +1,28 @@
-WORLD CHECK · 2026-12-30 · alerts only (the bot trades the tested trend rule)
+WORLD CHECK · 2026-12-31 · alerts only (the bot trades the tested trend rule)
 Risk flags on: 1/4 (Global trend)
-  [!] Global trend: S&P 500 7,335 vs 200-day avg 7,402
+  [!] Global trend: S&P 500 7,229 vs 200-day avg 7,405
   [ ] Fear: India VIX 13.4 vs 1-year top-20% line 17.5
-  [ ] Dollar squeeze: US 10Y -0.23 pts and USD/INR -2.3% in 3 months (alert at +0.50 and +2%)
-  [ ] Oil shock: Brent -18.0% in 3 months (alert at +30%)
+  [ ] Dollar squeeze: US 10Y -0.04 pts and USD/INR -2.7% in 3 months (alert at +0.50 and +2%)
+  [ ] Oil shock: Brent -12.0% in 3 months (alert at +30%)
 Markets (last, 1 day, 3 months):
-  Nifty 50       25,078.65   -0.78%    +8.38%
-  India VIX          13.39   +2.19%   +10.09%
-  S&P 500         7,335.25   -0.79%    -4.13%
-  Nasdaq-100     27,545.56   -0.76%    -9.41%
-  Nikkei 225     60,755.81   +1.35%    -7.77%
-  Hang Seng      22,496.09   +0.50%    -8.71%
-  US 10Y yield        5.06%   -0.04%    -4.36%
-  Dollar index      106.93   +0.12%    +5.41%
-  USD/INR            93.68   +0.19%    -2.35%
-  Brent oil          84.94   -4.96%   -17.96%
-  US VIX             16.56   +6.50%    +1.04%
+  Nifty 50       25,309.90   +0.92%   +11.10%
+  India VIX          13.39   -0.02%    -1.85%
+  S&P 500         7,229.18   -1.39%    -5.70%
+  Nasdaq-100     27,076.45   -1.74%   -11.23%
+  Nikkei 225     61,060.46   +0.50%    -6.75%
+  Hang Seng      22,723.81   +1.01%    -7.34%
+  US 10Y yield        5.20%   +2.77%    -0.78%
+  Dollar index      107.41   +0.38%    +5.20%
+  USD/INR            93.58   +0.01%    -2.75%
+  Brent oil          89.99   +3.40%   -12.04%
+  US VIX             19.30  +14.74%   +26.06%
 Coming up (14 days): nothing on the calendar
 Latest Fed news:
+  - Minutes of the Federal Open Market Committee, December 8-9, 2026
   - Agencies release annual asset-size thresholds under Community Reinvestment Act regulations
   - Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect
-  - Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy
 Latest RBI news:
-  - RBI releases the Financial Stability Report, December 2026
-  - Treasury Bills: Full Auction Result
-  - 91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off
+  - Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series I due on November 25, 2026
+  - Auction of Government of India Dated Securities
+  - Reserve Bank (Securitisation Transactions) Amendment Directions, 2026
 Not investment advice.

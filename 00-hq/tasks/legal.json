@@ -3077,19 +3077,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-31T00:00:00Z",
   "source_task": "OW-first-mkt-social-reddit",
-  "updated": "2026-12-31T08:53:28Z",
-  "model": "gemini-3.8-flash",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
-  ],
+  "updated": "2026-12-31T09:59:53Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
-  "draft_prev": "Scope: 00-hq/knowledge/OW-first-mkt-social-reddit.md · Internal marketing research list of Reddit communities for showing map videos.\n\nFindings (max 10, P0 first):\nNone.\n\nFacts check: match (internal channel research file; contains no prices, plans, or refund terms).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": -1
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-OW-first-mkt-social-reddit.md",
+  "reviewed": "2026-12-31T10:10:42Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-OW-first-mkt-email",
@@ -3105,9 +3110,23 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-31T00:00:00Z",
-  "source_task": "OW-first-mkt-email"
+  "source_task": "OW-first-mkt-email",
+  "updated": "2026-12-31T10:02:23Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-OW-first-mkt-email.md",
+  "reviewed": "2026-12-31T10:10:42Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-OW-first-exec-chief-of-staff",
@@ -3123,8 +3142,332 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-31T00:00:00Z",
-  "source_task": "OW-first-exec-chief-of-staff"
+  "source_task": "OW-first-exec-chief-of-staff",
+  "updated": "2026-12-31T13:22:59Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-OW-first-exec-chief-of-staff.md",
+  "reviewed": "2026-12-31T13:27:14Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "W-QUEST-L04",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Quest L04: Read the salon privacy pages and list the changes they need",
+  "details": "An AI review, never an advocate's opinion: say so in the first line. From the files only: each promise the pages make, whether another file backs it (yes, partly, no), and the exact change of words for every partly or no. End with a list of at most five questions a lawyer should answer.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/botbhai/web/legal/dpa.html",
+   "01-botbhai/botbhai/web/legal/privacy.html",
+   "01-botbhai/docs/legal/dpdp-2027.md"
+  ],
+  "created": "2026-12-31T09:17:17+00:00",
+  "role": "legal-contracts",
+  "checker": "legal-compliance",
+  "proof": "each finding quotes the line it is about",
+  "updated": "2026-12-31T23:28:55Z",
+  "kind": "legal",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'",
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- add the line 'Not legal advice: checked against Kalpa checks L1-L30 only.'\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+ },
+ {
+  "id": "W-QUEST-b6h",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Quest b6h: Ledger Peaks: draft data processing agreement and privacy terms",
+  "details": "A draft for review, not legal advice: say so in the first line. Cover the processor's duties, breach notice, deletion on request, data region and a table of outside services named in the files. Write UNKNOWN where the files give no answer.",
+  "status": "rejected",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/PLAN.md",
+   "01-botbhai/botbhai/web/legal/dpa.html"
+  ],
+  "created": "2026-12-31T09:17:17+00:00",
+  "role": "legal-privacy",
+  "checker": "legal-compliance",
+  "proof": "all five parts are there and every service named is in the files",
+  "updated": "2027-01-01T00:22:06Z",
+  "kind": "legal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 41: name the checklist rule it breaks (L1-L30)",
+   "line 42: name the checklist rule it breaks (L1-L30)"
+  ],
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 41: name the checklist rule it breaks (L1-L30)\n- line 42: name the checklist rule it breaks (L1-L30)"
+ },
+ {
+  "id": "R-legal-claims-lifeboat-20270101",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
+  "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
+  "status": "review",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "04-extensions/store/listing.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "claims-lifeboat",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000,
+  "updated": "2027-01-01T00:25:17Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-claims-lifeboat-20270101.md"
+ },
+ {
+  "id": "L-W-TLB-SYNC-KEEP-OLDER",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-TLB-SYNC-KEEP-OLDER (b4): Tab Lifeboat sync: keep the older edit as a copy instead of dropping i",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-TLB-SYNC-KEEP-OLDER.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "W-TLB-SYNC-KEEP-OLDER",
+  "updated": "2027-01-01T01:53:54Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/L-W-TLB-SYNC-KEEP-OLDER.md",
+  "reviewed": "2027-01-01T01:58:41Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-W-TLB-281-STORE",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-TLB-281-STORE (b4): Tab Lifeboat 2.8.1 to the Chrome store (waits on Sir's yes)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-TLB-281-STORE.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "W-TLB-281-STORE",
+  "updated": "2027-01-01T02:21:07Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "council: qwen/qwen3.8-27b, glm-4.7-flash (2 of 2 PASS)",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/L-W-TLB-281-STORE.md",
+  "reviewed": "2027-01-01T02:29:20Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-W-GATE-LAUNCH-LINES",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-GATE-LAUNCH-LINES (b4): Standard gate red on main: contact, privacy, terms and copyright lines",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-GATE-LAUNCH-LINES.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "W-GATE-LAUNCH-LINES",
+  "updated": "2027-01-01T02:54:55Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-GATE-LAUNCH-LINES.md",
+  "reviewed": "2027-01-01T02:58:14Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-CEO-b1-20261231-1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b1-20261231-1 (b1): BotBhai Salon Outreach Draft",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b1-20261231-1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "CEO-b1-20261231-1",
+  "updated": "2027-01-01T03:23:41Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-CEO-b1-20261231-1.md",
+  "reviewed": "2027-01-01T03:29:16Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-M-hq-book1-part107-launch-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-hq-book1-part107-launch-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-hq-book1-",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-hq-book1-part107-launch-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "M-hq-book1-part107-launch-pack-r2",
+  "pack": true,
+  "updated": "2027-01-01T09:21:06Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-hq-book1-part107-launch-pack-r2.md"
+ },
+ {
+  "id": "L-K004",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of K004 (b1): BotBhai objection handling: the 12 things a Hyderabad salon owner will",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/K004.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "K004",
+  "lane": "oldest",
+  "updated": "2027-01-01T10:51:34Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-K004.md",
+  "reviewed": "2027-01-01T10:54:55Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-K014",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of K014 (b6): Ledger Peaks free AI-cost X-ray: one-page offer + LinkedIn message for",
+  "details": "Follow your SOP. The first file is the draft to check (written by Ledger); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/K014.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-01T00:00:00Z",
+  "source_task": "K014",
+  "lane": "oldest",
+  "updated": "2027-01-01T11:22:14Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-K014.md",
+  "reviewed": "2027-01-01T11:25:17Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  }
 ]

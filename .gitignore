@@ -35,6 +35,8 @@ docs-map-out/
 
 # Graft code map (A200): local cache
 graft/
+# CodeGraph index (code_lookup.py, 1 Jan 2027): local cache, about 150 MB
+.codegraph/
 06-finops/site/_dist/
 07-trading/deploy/dhan-cloud/dist/
 .wrangler/
@@ -56,3 +58,6 @@ graft/
 
 # ffmpeg-skill is fetched at a pinned commit by 00-hq/tools/ffmpeg_skill.sh, never committed (24 Dec 2026, A622)
 .cache/
+
+# The private office page: built by 00-hq/office/build.mjs, holds nothing private, made fresh at each deploy
+00-hq/office/_assets.js

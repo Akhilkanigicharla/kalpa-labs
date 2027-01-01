@@ -10,10 +10,13 @@
   "read": [
    "06-finops/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T08:07:55Z",
-  "output": "00-hq/knowledge/K014.md"
+  "output": "00-hq/knowledge/K014.md",
+  "reviewed": "2027-01-01T11:25:17Z",
+  "review_note": "legal: 1. P0 · L11 · \"Free AI-cost X-ray for Indian AI startups.\" · Rule: Disguised ads: Ads styled as services or organic offers must be clearly identifiable as promotional content · Fix: Label the post clearly as a promotional service offer from",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K030",
@@ -1036,5 +1039,32 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b6-outreach-20261231.md"
+ },
+ {
+  "id": "R-b6-insight-20270101",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Ledger",
+  "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+  "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
+  "status": "review",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/research/a150-consulting-plan.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "insight",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-31T21:22:20Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-insight-20270101.md"
  }
 ]

@@ -4938,7 +4938,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Ten new questions with answers, steps and the syllabus line each one tests. No question copied from any paper.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: every answer worked out in steps; checked by: content-fact-checker; target: quality; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:37+00:00",
-  "updated": "2027-01-01T08:52:31Z",
+  "updated": "2027-01-01T09:21:02Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
@@ -4954,7 +4954,14 @@
   "title": "Product manager, exam kits (Product): What the first paid kit must have that the free tracker does not",
   "details": "From the open-work list (the brain handed it out). Steps: Sir said a kit goes on sale only when it is worth more than the free tracker. List what the tracker gives, what the GATE kit adds today, and the gaps, biggest first.; read: 03-kits/gate-2027/README.md, 03-kits/README.md, 03-kits/ACCEPTANCE.md; proof: a gap list with an accept or reject line for each; checked by: product-gate; target: money; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-27T02:48:22+00:00"
+  "created": "2026-12-27T02:48:22+00:00",
+  "updated": "2027-01-01T09:22:54Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Free Tracker Features**\n- Topic checklist\n- Progress percentage tracking\n- Basic syllabus organization\n\n**GATE CS 2027 Kit Additions**\n- Priority mapping (High/Medium/Low weightage)\n- Curated resource links\n- Study schedule\n- Detailed syllabus breakdown\n\n**Gaps (Biggest First)**\n1. Resource Depth: General links are not enough. The kit needs specific timestamps or chapter references for each sub-topic.\n2. Exam Strategy: The kit lacks a guide on how to attempt the paper to maximize marks.\n3. Mock Test Plan: There is no specific calendar for when to take which mock test.\n4. Topic Pitfalls: It does not list common mistakes students make in high-weightage areas.\n5. Tracker Sync: There is no automated way to import kit data into the free tracker.\n\n**Acceptance List**\n- Resource Depth: [ACCEPT]\n- Exam Strategy: [ACCEPT]\n- Mock Test Plan: [ACCEPT]\n- Topic Pitfalls: [REJECT]\n- Tracker Sync: [REJECT]",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-tracker-parent-page",

@@ -34,7 +34,7 @@ int OnInit()
    int r = KitInit(); if(r != INIT_SUCCEEDED) return r; if(StringFind(_Symbol, "XAU") < 0 && StringFind(_Symbol, "GOLD") < 0) { Alert("KalpaHalf: not gold"); return INIT_FAILED; }
    for(int i = 0; i < ArraySize(HF_ASKED); i++) if(HF_ASKED[i] == InpAsked) ask_ = i; if(ask_ < 0) { Alert("KalpaHalf: InpAsked must be 10, 15, 20 or 30"); return INIT_PARAMETERS_INCORRECT; }
    for(int i = 0; i < 48; i++) RName[i] = StringFormat("half hour %02d:%02d", i / 2, i % 2 * 30);
-   PrintFormat("KalpaHalf start: asked for %d trades a day, least chance %.4f", InpAsked, HF_CUT[ask_]); return INIT_SUCCEEDED;
+   PrintFormat("KalpaHalf start: asked for %d trades a day, least chance %.4f, slow trend %.6f +/- %.6f", InpAsked, HF_CUT[ask_], HF_TREND_MEAN, HF_TREND_SD); return INIT_SUCCEEDED;
   }
 
 bool OwnExit(const int rule, const int side, const double entry, const datetime opened) { return iBarShift(_Symbol, PERIOD_M1, opened, false) >= 1440; }

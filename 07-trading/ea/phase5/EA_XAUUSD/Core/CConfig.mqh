@@ -135,10 +135,15 @@ input group "=== MAGIC & IDENTITY ==="
 input long     inp_MagicNumber     = 20260522; // EA identifier for orders
 input string   inp_AccountComment  = "";       // Optional trader note
 
-//--- A336 (#11): does inp_AccountSize fit this account? A666: with banking on, an account that grew past its targets is not a wrong one (up to 3 times the size)
+//--- A666 (Akhil, 1 Jan 2027): the balance at which the profit is banked next, kept over a restart. 0 = none kept on this terminal yet
+string BankKey() { return "KBANK_" + IntegerToString(inp_MagicNumber); }
+double BankKept() { return GlobalVariableCheck(BankKey()) ? GlobalVariableGet(BankKey()) : 0.0; }
+double BankStepUsd() { return MathMax(100.0, inp_BankStep); }
+
+//--- A336 (#11): does inp_AccountSize fit this account? A666: one that grew does, but only when a kept target proves that this bot took it there
 bool AccountSizeFits(const double b)
 {
-   if(inp_BankAtTarget && b > inp_AccountSize && b <= 3.0 * inp_AccountSize) return true;
+   if(inp_BankAtTarget && b > inp_AccountSize && BankKept() > inp_AccountSize && b <= BankKept() + BankStepUsd()) return true;
    return !(inp_Stage != STAGE_FUNDED && MathAbs(b - inp_AccountSize) / inp_AccountSize > 0.15);
 }
 
@@ -510,15 +515,21 @@ bool IsOurMagic(long m)
           (m >= Config.MagicNumber + MIX_MAGIC_OFFSET && m < Config.MagicNumber + MIX_MAGIC_OFFSET + MIX_MAGIC_SPAN);
 }
 
-//--- A666 (Akhil, 1 Jan 2027): the balance at which the profit is banked next. It outlives a restart
-string BankKey() { return "KBANK_" + IntegerToString(Config.MagicNumber); }
-double BankNextTarget() { double v = GlobalVariableCheck(BankKey()) ? GlobalVariableGet(BankKey()) : 0.0; return MathMax(v, Config.ProfitTarget); }
+//--- A666: the next target; never under the one of the settings
+double BankNextTarget() { return MathMax(BankKept(), Config.ProfitTarget); }
 double BankMoveTarget(const double balance)
 {
-   double v = BankNextTarget(), step = MathMax(100.0, inp_BankStep);
-   while(v <= balance) v += step;
+   double v = BankNextTarget();
+   while(v <= balance) v += BankStepUsd();
    GlobalVariableSet(BankKey(), v); GlobalVariablesFlush();
    return v;
+}
+//--- first start on this terminal (new, moved or wiped): the target is set above the balance and nothing is closed
+void BankReady(const double balance)
+{
+   if(!inp_BankAtTarget || BankKept() > 0.0 || balance <= 0.0 || Config.ProfitTarget >= 1e12) return;
+   bool past = balance >= Config.ProfitTarget; double v = BankMoveTarget(balance);
+   Logger.Info("CONFIG", StringFormat("TARGET: the next one is a balance of %.2f; %s", v, past ? "the account was already past the first, nothing closed" : "profit is banked there and trading goes on"));
 }
 
 #endif // CCONFIG_MQH

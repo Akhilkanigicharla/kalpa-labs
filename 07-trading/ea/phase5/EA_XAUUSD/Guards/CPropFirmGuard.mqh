@@ -231,6 +231,7 @@ public:
       //--- [P2] Profit target reached (use BALANCE — recognized profit)
       // 27 Nov 2026 first live start: a 100K demo with the $10K preset latched "target reached" for good.
       // Only trust the target when the balance matches inp_AccountSize (AccountSizeOk).
+      if(Config.AccountSizeOk) BankReady(ctx.balance);          // A666
       if(!m_target_reached && Config.AccountSizeOk && ctx.balance >= (inp_BankAtTarget ? BankNextTarget() : Config.ProfitTarget)
          && CountProfitableDays() >= inp_MinProfitDays)          // A335: The5%ers also needs 3 profitable days
       {

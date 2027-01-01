@@ -111,6 +111,3 @@ inp_GridMaxOpen=2
 inp_GridLot=0.01
 inp_MixCapAll=true
 inp_GridDynLot=true
-
-inp_BankAtTarget=true
-inp_BankStep=850

@@ -47,8 +47,11 @@ def test_every_close_call_is_guarded():
     for f in SRC.rglob("*.mq*"):
         s = "\n".join(l for l in f.read_text(errors="ignore").splitlines() if not l.strip().startswith("//"))
         calls += len(re.findall(r"\.PositionClose\(|ClosePositionByTicket\(", s))
-    # 5 mix exits + news de-risk + the guard close helper (definition + 2 loops) + the Friday cut
-    assert calls == 10, calls
+    # A666: banking at the profit target has its own guard: a trade not in profit after costs returns before the close
+    bank = g[g.index("int BankOne("):g.index("void BankAtTarget()")]
+    assert bank.index("return 0;") < bank.index("ClosePositionByTicket(") and g[g.index("void BankAtTarget()"):g.index("bool CloseOpenPositionSafely")].count("ClosePositionByTicket(") == 0
+    # 5 mix exits + news de-risk + the guard close helper (definition + 2 loops) + the Friday cut + banking
+    assert calls == 11, calls
 
 
 def test_stop_is_never_widened():

@@ -3,6 +3,6 @@
 # Batch 4 (1 Jan night, A670): the gold brain thread's real-grid draft, TESTER ONLY. No brain file (a weekend file made for 4 Jan
 # would look ahead in 2025-26), so the bots use their built-in brain. Recent months first.
 real_grid KalpaGold4 Gold4_realgrid_demo.set 2026.07.01 2026.12.31 1 9777
-real_one KalpaOne One_t1_formula.set 2026.07.01 2026.12.31 1 9777
 real_grid KalpaGold4 Gold4_realgrid_demo.set 2026.01.01 2026.06.30 1 9777
 real_grid KalpaGold4 Gold4_realgrid_demo.set 2025.01.01 2025.12.31 1 9777
+real_one KalpaOne One_t1_formula.set 2026.07.01 2026.12.31 1 9777

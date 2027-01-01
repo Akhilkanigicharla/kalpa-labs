@@ -74,5 +74,5 @@ done
 # A670: what the bot wrote in its own log (grid lines and refusals), counted
 for c in "${T}"/Tester/Agent-*/MQL5/Files/*_log.csv; do [ -f "$c" ] || continue; echo "--- $(basename "$c"): $(grep -c . "$c") lines"
   for k in "IN;" "GRID;" "order 2 of" "GRID WAITS" "GRID ENDS" "GRID REFUSED" "no room for a real grid" "NOT TAKEN" "BRAIN FILE" "NEW BRAIN"; do echo "count ${k}: $(grep -c -- "$k" "$c")"; done
-  grep -a "no room for a real grid" "$c" | head -n 3 | cut -c1-220; done
+  grep -a "no room for a real grid" "$c" | head -n 3 | cut -c1-220 || true; done   # || true: with pipefail, head closing early must not end the script
 echo "REPORT ${T}/reports/${R}"

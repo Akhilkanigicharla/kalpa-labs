@@ -6,9 +6,9 @@ minutes after Oracle says "too many requests". It signs in as that server (insta
 `kalpa-launcher`, whose policy allows only LaunchInstance, ListInstances, GetInstance, ListVnicAttachments and GetVnic), so no Oracle key or password exists anywhere.
 
 What it creates, once: `kalpa-brain`, `VM.Standard.A1.Flex`, 2 OCPU, 12 GB, 50 GB boot volume, AD
-`InEH:AP-HYDERABAD-1-AD-1`, the n8n server's subnet with a public IP, the Canonical Ubuntu 24.04 aarch64 image of 5 Nov 2026
-(Canonical-Ubuntu-24.04-aarch64-2026.11.05-0, read from Oracle on 23 Dec; the permission does not cover listing images), and this server's own SSH public keys. That is half of Oracle's Always Free A1
-allowance (4 OCPU, 24 GB) and 50 of the 200 GB of free block volume.
+`InEH:AP-HYDERABAD-1-AD-1`, the n8n server's subnet with a public IP, the Canonical Ubuntu 24.04 aarch64 image
+Canonical-Ubuntu-24.04-aarch64-2026.09.18-0 (from Oracle's image page, 1 Jan 2027; the permission does not cover listing images), and this server's own SSH public keys. That is all of Oracle's Always Free A1
+allowance since June 2026 (2 OCPU, 12 GB) and 50 of the 200 GB of free block volume.
 
 Safety: before every try it lists the servers; any A1 that is not terminated means it never creates another, and a list
 that fails means no try. Once the server runs, its IP goes to `/etc/kalpa/brain.env` as `A1_HOST` (owner-only, never the

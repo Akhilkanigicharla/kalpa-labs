@@ -23,8 +23,9 @@ ENV = os.environ.get("BRAIN_ENV", "/etc/kalpa/brain.env")
 SHAPE = "VM.Standard.A1.Flex"
 AD = "InEH:AP-HYDERABAD-1-AD-1"
 SUBNET = "ocid1.subnet.oc1.ap-hyderabad-1.aaaaaaaajc3hn7eyzyxcn37imbc4bbb3n3cefoiv5uckmh7wcht6flsxiosa"
-IMAGE = "ocid1.image.oc1.ap-hyderabad-1.aaaaaaaahanfxvzochplaqwhktvpmxglwbpifqxqyrjtdyipgtcg47gacpva"  # Canonical-Ubuntu-24.04-aarch64-2026.11.05-0,
-# read from Oracle on 23 Dec 2026; the permission does not cover listing images, so a newer one is not looked up
+IMAGE = "ocid1.image.oc1.ap-hyderabad-1.aaaaaaaacx5cw6qxwnemznb2wojrfdbkuepvgwzlwzqa2snxqslops3nmlua"  # Canonical-Ubuntu-24.04-aarch64-2026.09.18-0,
+# from Oracle's image page (docs.oracle.com/iaas/images/ubuntu-2404), read twice on 1 Jan 2027. The 2026.11.05 image read on
+# 23 Dec got "not allowed or not found" on the first real try; the permission does not cover listing images.
 PAUSE_429 = 30 * 60
 
 

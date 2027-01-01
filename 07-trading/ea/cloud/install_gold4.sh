@@ -11,7 +11,12 @@ run mkdir -p "$G4_DIR" "${MT5_DIR}/MQL5/Presets" "${MT5_DIR}/MQL5/Files" "${MT5_
 # A603: KalpaGold4 includes the brain files of the main EA by a repo path, so it is built by the "KalpaGold4 compile"
 # workflow (MetaEditor, 0 errors needed) and its .ex5 comes in the kit; no source goes on the server.
 if [ ! -f "${G4_SRC}/KalpaGold4.ex5" ]; then echo "    KalpaGold4 NOT installed: no KalpaGold4.ex5 in the kit. EA_XAUUSD starts as before."; return 0; fi
+[ -f "${G4_DIR}/KalpaGold4.ex5" ] && cp -f "${G4_DIR}/KalpaGold4.ex5" /root/kalpa_prev_KalpaGold4.ex5   # A608: the last one, to go back to
 run cp -f "${G4_SRC}/KalpaGold4.ex5" "$G4_DIR/"; rm -f "${G4_DIR}/KalpaGold4.mq5"
+# A608: the weekend relearn's brain files, only when the kit carries them (kalpa_gold4/brain/*.bin); the bots check each file and keep
+# their built-in brain when a file fails its checks. Old files are kept as *.bin.prev to go back to.
+for b in "${G4_SRC}"/brain/kalpa_brain_*.bin; do [ -f "$b" ] || continue; f="${MT5_DIR}/MQL5/Files/$(basename "$b")"
+  [ -f "$f" ] && cp -f "$f" "$f.prev"; cp -f "$b" "$f"; chown "${MT5_USER}:${MT5_USER}" "$f"; ok "brain file $(basename "$b") ($(stat -c %s "$f") bytes)"; done
 run cp -f "${G4_SRC}"/Gold4_*.set "${MT5_DIR}/MQL5/Presets/"
 chown -R "${MT5_USER}:${MT5_USER}" "$G4_DIR" "${MT5_DIR}/MQL5/Presets" "${MT5_DIR}/MQL5/Profiles"
 ok "KalpaGold4.ex5 in place ($(stat -c %s "${G4_DIR}/KalpaGold4.ex5") bytes)"
@@ -37,7 +42,8 @@ ok "KalpaGold4 on two XAUUSD M5 charts: formula (magic 770400-03) and grid (7705
 # A604: KalpaHalf (about 10 trades a day with the formula and the grid), its own XAUUSD M5 chart, magic 770900-770947
 H_SRC="$(dirname "${SRC_DIR}")/kalpa_half"
 if [ -f "${H_SRC}/KalpaHalf.ex5" ]; then
-  run mkdir -p "${MT5_DIR}/MQL5/Experts/KalpaHalf"; run cp -f "${H_SRC}/KalpaHalf.ex5" "${MT5_DIR}/MQL5/Experts/KalpaHalf/"
+  run mkdir -p "${MT5_DIR}/MQL5/Experts/KalpaHalf"; [ -f "${MT5_DIR}/MQL5/Experts/KalpaHalf/KalpaHalf.ex5" ] && cp -f "${MT5_DIR}/MQL5/Experts/KalpaHalf/KalpaHalf.ex5" /root/kalpa_prev_KalpaHalf.ex5
+  run cp -f "${H_SRC}/KalpaHalf.ex5" "${MT5_DIR}/MQL5/Experts/KalpaHalf/"
   run cp -f "${H_SRC}"/Half_*.set "${MT5_DIR}/MQL5/Presets/"; chown -R "${MT5_USER}:${MT5_USER}" "${MT5_DIR}/MQL5/Experts/KalpaHalf" "${MT5_DIR}/MQL5/Presets"
   g4_chart chart04.chr 133000000000000404 Half_ten_a_day_demo.set KalpaHalf "$H_SRC"
   ok "KalpaHalf on its own XAUUSD M5 chart (magic 770900-770947, settings Half_ten_a_day_demo.set)"

@@ -93,7 +93,8 @@ jobs:
           echo "== charts"; sudo ls "$M/MQL5/Profiles/Charts/Default/"
           ST=$(sudo iconv -f UTF-16LE -t UTF-8 "$M/logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d '\r' | grep -a "MetaTrader 5 x64 build .* started" | tail -n 1 | cut -f3); echo "== last terminal start $ST (only lines since then)"
           echo "== terminal journal"; sudo iconv -f UTF-16LE -t UTF-8 "$M/logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d '\r' | grep -aE "KalpaGold4|KalpaHalf|EA_XAUUSD \(|automated trading" | tail -n 12 | cut -c1-220
-          echo "== experts log"; sudo python3 -I -c 'import sys;b=open(sys.argv[1],"rb").read();print((b.decode("utf-16") if b[:2]==b"\xff\xfe" or b"\x00" in b[:200] else b.decode("utf-8","replace")).replace("\r",""))' "$M/MQL5/logs/$(date -u +%Y%m%d).log" 2>/dev/null | awk -F'\t' -v s="$ST" '$3 >= s' | grep -aE "GOLD4|Kalpa" | tail -n 12 | cut -c1-220
+          echo "== experts log"; sudo python3 -I -c 'import sys;b=open(sys.argv[1],"rb").read();print((b.decode("utf-16") if b[:2]==b"\xff\xfe" or b"\x00" in b[:200] else b.decode("utf-8","replace")).replace("\r",""))' "$M/MQL5/logs/$(date -u +%Y%m%d).log" 2>/dev/null | awk -F'\t' -v s="$ST" '$3 >= s' | grep -aE "GOLD4|Kalpa|NEW BRAIN|BRAIN FILE" | tail -n 14 | cut -c1-220
+          echo "== brain files (A608)"; sudo ls -la "$M/MQL5/Files/" | grep -a "kalpa_brain_" ; sudo grep -ahE "NEW BRAIN|BRAIN FILE" "$M/MQL5/Files/gold4_log.csv" "$M/MQL5/Files/kalpa_half_log.csv" 2>/dev/null | tail -n 6 | cut -c1-200
           echo "== gate file"; sudo cat "$M/MQL5/Files/gold4_gate.csv" 2>/dev/null; systemctl is-active kalpa-gold4-gate.timer
           REMOTE
           )

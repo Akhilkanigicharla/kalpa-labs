@@ -8929,6 +8929,38 @@
    "rice": 0.0,
    "id": "IDEA0557",
    "at": "2027-01-01T09:05:34Z"
+  },
+  {
+   "title": "Implement Automated Quality Gate for Outreach Writer",
+   "kind": "process",
+   "why": "The Outreach writer has the highest volume (39 tasks) and highest rating (4.0 stars) with a 59% success rate (23/39). Automating a quality check or template refinement based on these successful outputs can standardize the high-performing workflow, reducing manual oversight and increasing the reliability of sales outreach.",
+   "by": "sales-deal-desk",
+   "reach": 39.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0558",
+   "at": "2027-01-01T09:23:41Z"
+  },
+  {
+   "title": "Consolidate Low-Volume Roles into Deal Desk Workflow",
+   "kind": "process",
+   "why": "Lead researcher, Account executive, Partnerships manager, and Deal desk each have only 1 task with 0 'good' outcomes and low ratings (3.0-3.5 stars). These roles appear to be underutilized or poorly defined. Consolidating their functions into a streamlined Deal Desk process or pausing them can reduce overhead and focus resources on the proven Outreach writer role.",
+   "by": "sales-deal-desk",
+   "reach": 4.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 0.5,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0559",
+   "at": "2027-01-01T09:23:41Z"
   }
  ]
 }

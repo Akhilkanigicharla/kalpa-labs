@@ -5,8 +5,8 @@
   "replace the bare codes with one plain sentence each"
  ],
  "waits": "builder",
- "status": "open",
- "touched": "2026-12-25T01:41:55+00:00",
+ "status": "done",
+ "touched": "2027-01-01T20:01:09+00:00",
  "world": "b1",
  "spec": {
   "title": "Say in words why a BotBhai intro was stopped",

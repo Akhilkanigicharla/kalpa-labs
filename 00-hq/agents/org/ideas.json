@@ -9473,6 +9473,38 @@
    "rice": 0.0,
    "id": "IDEA0591",
    "at": "2027-01-01T18:43:20Z"
+  },
+  {
+   "title": "Automated Outreach QA & Conversion Pipeline",
+   "kind": "process",
+   "why": "The Outreach writer has the highest volume (25 tasks) and best success rate (9 good), but the Account Executive (0 good) and Lead Researcher (0 good) show a broken handoff. Implementing a strict QA gate and automated follow-up logic for the 9 'good' leads will stop lost sales and improve the 3.5-star average.",
+   "by": "sales-deal-desk",
+   "reach": 25.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0592",
+   "at": "2027-01-01T19:27:44Z"
+  },
+  {
+   "title": "Standardized Lead Research API",
+   "kind": "api",
+   "why": "Lead Researcher has 0 good tasks despite 1 task, indicating a lack of reliable data sourcing. Packaging the research logic into a sellable API or internal tool ensures consistent, high-quality lead data, fixing the root cause of low-quality inputs for the sales team.",
+   "by": "sales-deal-desk",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0593",
+   "at": "2027-01-01T19:27:44Z"
   }
  ]
 }

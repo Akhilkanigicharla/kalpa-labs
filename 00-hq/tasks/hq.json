@@ -3612,7 +3612,7 @@
   "owner": "Kalpa",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
   "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): It invents pricing and fee assumptions which are irrelevant to the task and violate the rule against inventing prices.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-31T02:47:17+00:00",
   "updated": "2027-01-01T01:23:20Z",
   "kind": "reasoning",
@@ -3626,7 +3626,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-product-gate.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T01:27:05Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft follows the task requirements and contains no invented prices or forbidden data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-reply-set",

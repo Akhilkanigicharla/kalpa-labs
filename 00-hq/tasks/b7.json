@@ -1654,7 +1654,7 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -1671,7 +1671,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b7-desk-news-20270101.md"
+  "output": "00-hq/knowledge/R-b7-desk-news-20270101.md",
+  "reviewed": "2027-01-01T01:27:05Z",
+  "review_note": "free editor (openai/gpt-oss-20b): Some companies lack valid bull/bear points and news statements do not follow the 3‑word rule.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-technicals-20270101",
@@ -1680,7 +1683,7 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "done",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -1696,6 +1699,9 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-desk-technicals-20270101.md"
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20270101.md",
+  "reviewed": "2027-01-01T01:27:05Z",
+  "review_note": "free editor accepted (gemma-4-31b-it): The draft follows all formatting and content constraints, including the UNVERIFIED marker and the required disclaimer.",
+  "closed_by": "closer (free models)"
  }
 ]

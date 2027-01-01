@@ -8465,6 +8465,38 @@
    "rice": 0.0,
    "id": "IDEA0528",
    "at": "2027-01-01T01:03:47Z"
+  },
+  {
+   "title": "Sales Performance Dashboard API",
+   "kind": "api",
+   "why": "Current internal metrics show many roles with zero good tasks and low star ratings (e.g., Outreach writer 21/37 good, others 0/1). An API that aggregates task counts, good‑task ratios, and star scores per role will enable real‑time monitoring, automated alerts for under‑performing areas, and data‑driven coaching, reducing lost sales and improving professionalism.",
+   "by": "sales-deal-desk",
+   "reach": 20.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0529",
+   "at": "2027-01-01T01:28:25Z"
+  },
+  {
+   "title": "Renewals Automation Kit",
+   "kind": "kit",
+   "why": "The Renewals manager logged 1 task with 1 good outcome, indicating a bottleneck in recurring revenue. A lightweight kit that automates renewal reminders, payment link generation, and upsell suggestions can turn manual renewals into a scalable process, increasing recurring revenue and presenting a more professional customer experience.",
+   "by": "sales-deal-desk",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0530",
+   "at": "2027-01-01T01:28:25Z"
   }
  ]
 }

@@ -1482,7 +1482,7 @@
   "owner": "Kalpa",
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): Five of the ten rows are marked UNVERIFIED instead of citing a file, so the draft fails the task requirement that every reason come from a file.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:27+00:00",
   "updated": "2027-01-01T01:22:09Z",
   "kind": "reasoning",
@@ -1497,7 +1497,10 @@
   },
   "output": "00-hq/knowledge/OW-first-sales-lead-research.md",
   "editor_fix": 1,
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2027-01-01T01:27:05Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft lists all buyer types as UNVERIFIED and does not cite any repository files for the reasons.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-sales-partnerships",

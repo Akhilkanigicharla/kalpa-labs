@@ -11295,7 +11295,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
   ],
-  "updated": "2027-01-01T08:26:48Z",
+  "updated": "2027-01-01T08:59:21Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -11328,6 +11328,13 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
+  ],
+  "updated": "2027-01-01T09:04:13Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "SCENE 1 (0-3s): SAY: Map animations do not have to be expensive or technical. | SHOW: On-screen text: \"Stop expensive map animations\" 04-extensions/store/screenshot-1-save-dark.png\nSCENE 2 (3-10s): SAY: Add the Map Story skill inside the Claude app with nothing to install. | SHOW: On-screen text: \"No install Claude skill\" 04-extensions/store/screenshot-1-save-dark.png\nSCENE 3 (10-18s): SAY: Turn on code execution on a paid Claude plan to make vintage map videos. | SHOW: On-screen text: \"Paid Claude plan needed\" 04-extensions/store/screenshot-1-save-dark.png\nSCENE 4 (18-26s): SAY: Choose a made-for-you video instead if you do not have a paid Claude plan. | SHOW: On-screen text: \"Or get it made for you\" 04-extensions/store/screenshot-1-save-dark.png\nSCENE 5 (26-35s): SAY: Visit our page to get started today. | SHOW: On-screen text: \"Visit kalpalabs.dpdns.org\" 04-extensions/store/screenshot-1-save-dark.png\n\nCAPTION: Map animations do not have to be expensive or technical.\n1. Add the Map Story skill inside the Claude app with nothing to install.\n2. Turn on code execution on a paid Claude plan to make vintage map videos.\n3. Choose a made-for-you video instead if you do not have a paid Claude plan.\nClaude is a trademark of Anthropic.\nhttps://kalpalabs.dpdns.org/map-story",
+   "gemini-3.5-flash-lite"
   ]
  },
  {
@@ -11485,5 +11492,24 @@
    "00-hq/knowledge/M-hq-site-2026w53-telugu-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-hindi-r2.md"
   ]
+ },
+ {
+  "id": "M-hq-book1-part107-launch-pack-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-hq-book1-part107-launch)",
+  "output": "00-hq/knowledge/marketing/packs/M-hq-book1-part107-launch-r2.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-hq-book1-part107-launch",
+  "stage": "pack",
+  "round": 2,
+  "product": "hq-book1-part107",
+  "camp_world": "hq",
+  "created": "2027-01-01T00:00:00Z",
+  "updated": "2027-01-01T00:00:00Z"
  }
 ]

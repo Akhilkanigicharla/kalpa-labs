@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-29T17:51 | marketing | handoff | M-hq-site-2026w53-proof | Scout | Sutradhar -> Scout |
 | 2026-12-29T18:53 | marketing | start | M-b8-map-story-2026w53 | advisory | campaign started for b8-map-story |
 | 2026-12-29T23:53 | marketing | handoff | M-b3-tracker-2026w52-copy-r3 | Kavi | legal findings back to Kavi |
 | 2026-12-29T23:53 | marketing | handoff | M-hq-book1-part107-launch-hooks | Ankush | Scout -> Ankush |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-31T21:55 | marketing | handoff | M-b8-map-story-2026w53-hindi | Vani | Kavi -> Vani |
 | 2026-12-31T21:55 | marketing | handoff | M-b8-map-story-2026w53-seo | Sutra | Kavi -> Sutra |
 | 2026-12-31T21:55 | marketing | handoff | M-b8-map-story-2026w53-outreach | Doot | Kavi -> Doot |
+| 2027-01-01T08:58 | marketing | request | M-hq-book1-part107-launch-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |

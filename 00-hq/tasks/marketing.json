@@ -11205,7 +11205,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-hq-site-2026w53",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Kalpa Labs website - Small AI tools and apps that do one job well: Map Story, Chart Story, Tab Lifeboat, Agent Team Template, Ledger Peaks, BotBhai, and free exam study trackers. Link: https://kalpalabs.dpdns.org/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T00:00:00Z",
   "campaign": "M-hq-site-2026w53",
   "stage": "outreach",
@@ -11220,8 +11220,17 @@
    "00-hq/knowledge/M-hq-site-2026w53-brief.md",
    "00-hq/knowledge/M-hq-site-2026w53-proof.md"
   ],
-  "updated": "2027-01-01T01:26:38Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T01:55:27Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "sales-sdr",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-hq-site-2026w53-outreach-r2.md"
  },
  {
   "id": "M-hq-book1-part107-launch-backcheck-r2",
@@ -11246,7 +11255,21 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-copy-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-telugu-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-hindi-r2.md"
-  ]
+  ],
+  "updated": "2027-01-01T01:57:47Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Translate each post into Telugu/Hindi exactly as in the repo files.  \n- Remove the English “back:” and “OK” markers.  \n- Keep the original wording and hashtags unchanged.  \n- Ensure no additional English text is included.  \n- Verify that the final posts match the Telugu/Hindi versions line‑by‑line.",
+  "draft_prev": "POST 1 TE: OK | back: Stop making guesses about airspace rules and Remote ID rules. 1. Read the FAA Part 107 Remote Pilot Study Guide 2027 created by Kalpa Labs to easily understand complex rules. 2. See airspace sections and weather reports to know flight paths. 3. See LINK_HERE for study guide details. #DroneExam #Aviation #StudyGuide\nPOST 1 HI: OK | back: Stop guessing about Airspace regulations and Remote ID rules. 1. Read Kalpa Labs' FAA Part 107 Remote Pilot Study Guide 2027 to understand difficult rules. 2. See airspace section and weather reports to understand flight paths. 3. Go to LINK_HERE for study guide information. #DroneExam #Aviation #StudyGuide\nPOST 2 TE: OK | back: Practice with calculation examples and a 60-question practice exam. 1. Open Kalpa Labs' FAA Part 107 Remote Pilot Study Guide 2027 to practice systematically. 2. Practice calculation examples to write confidently on exam day. 3. See the LINK_HERE link to write the practice test. #DroneLicense #PilotExam #FAA\nPOST 2 HI: OK | back: Prepare for worked calculations and a 60-question practice exam. 1. Use Kalpa Labs' FAA Part 107 Remote Pilot Study Guide 2027 for structured practice. 2. Solve math examples to increase confidence on test day. 3. Take the practice test and find the link at LINK_HERE. #DroneLicense #PilotExam #FAA\nPOST 3 TE: OK | back: Come from confusing airspace rules towards clear exam preparation. 1. Follow the complete 19,596-word US commercial drone license study guide provided by Kalpa Labs. 2. Focus on Remote ID, METARs, and important operational rules. 3. See LINK_HERE for full guide details. #CommercialDrone #RemotePilot #Study\nPOST 3 HI: OK | back: Leave confusing airspace rules and move towards accurate exam preparation. 1. Follow Kalpa Labs' complete 19,596-word US commercial drone license study guide. 2. Focus on Remote ID, METARs and main operational requirements. 3. Go to LINK_HERE to see full guide details. #CommercialDrone #RemotePilot #Study",
+  "best_rank": 13
  },
  {
   "id": "M-b8-map-story-2026w53-carousel",

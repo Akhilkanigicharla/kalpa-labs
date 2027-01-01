@@ -3808,12 +3808,12 @@
   "owner": "Kavi",
   "title": "Site /call/ and /map-story/route/: slopcheck + engineering red on main",
   "details": "On main since 28 Dec. slopcheck (6 hits): /call/ border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font; /map-story/route/ nested-cards, overused-font. engineering launch20 (5 fails): /call/ needs terms link, contact link and '© 2026 Kalpa Labs' line; /map-story/route/ needs refunds link and contact link (both: add skip link too). Modify only, keep approved content, no street address or repo link. Re-run Kalpa quality.\nEDITOR FIX (redo once): claim problems: number \"₹299,\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-  "status": "todo",
+  "status": "review",
   "read": [],
   "created": "2026-12-31T09:28:24+00:00",
-  "updated": "2027-01-01T12:53:08Z",
+  "updated": "2027-01-01T13:28:49Z",
   "kind": "copy",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -3822,13 +3822,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-SITE-SLOP-CALL-MAPROUTE.md",
-  "editor_fix": 1,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "**Route: /call/**\n(Design: Standard rounded corners | Flat cards | System sans-serif)\n\nBotBhai\n14-day pilot (Free)\nStarter pack (₹999) — opens soon\n\n[Terms] [Contact]\n© 2026 Kalpa Labs\n\n***\n\n**Route: /map-story/route/**\n(Design: Flat cards | System sans-serif)\n\n[Skip to content]\n\nMap Story Skill\n₹299\n*Requires paid Claude plan with code execution*\n[Pay in India]\n\n[Refunds] [Contact]\n\n***\n\nFixed the routes. Slop gone. Legal links added.",
-   "gemma-4-26b-a4b-it"
-  ]
+  "editor_fix": 1
  },
  {
   "id": "W-FLAW-RND-TESTS",
@@ -3840,7 +3834,7 @@
   "status": "todo",
   "read": [],
   "created": "2026-12-31T14:11:20+00:00",
-  "updated": "2027-01-01T12:53:53Z",
+  "updated": "2027-01-01T13:30:05Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

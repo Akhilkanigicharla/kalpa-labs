@@ -11522,7 +11522,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-b8-map-story-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "image",
@@ -11538,13 +11538,16 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
   ],
-  "updated": "2027-01-01T13:31:03Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "IMAGE 1: Editorial UI illustration. A minimalist tablet interface showing a vintage map with amber-colored paths. Deep slate background. High contrast, uncluttered. Text \"Map Story\" in amber. | ALT: A tablet interface showing a vintage map with amber paths on a dark slate background.\nIMAGE 2: Editorial UI illustration. A vintage map with amber-colored text overlays at the bottom. Deep slate background. High contrast, uncluttered. Text \"Map Story\" in amber. | ALT: A vintage map with amber subtitle overlays on a dark slate background.\nIMAGE 3: Editorial illustration. A vintage-style map with an amber route line tracing a path across a coastline. Deep slate background. High contrast, uncluttered. Text \"History\" in amber. | ALT: A vintage coastal map with an amber route line on a dark slate background.",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2027-01-01T13:51:27Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-image.md"
  },
  {
   "id": "M-b8-map-story-2026w53-telugu",
@@ -11570,7 +11573,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-01T13:33:44Z",
+  "updated": "2027-01-01T13:52:43Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

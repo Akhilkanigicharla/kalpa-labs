@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-01T00:31:43Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-01T01:03:45Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -14,13 +14,13 @@ _Updated 2027-01-01T00:31:43Z. Stars from reviewer scores, real outcomes and Sir
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★½ 4.5 | 35 (32) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
 | 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 91 (71) | keep |
-| 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 55 (33) | keep |
-| 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
-| 13 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
-| 14 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 37 (22) | keep |
-| 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 101 (51) | keep |
+| 11 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
+| 12 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
+| 13 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 37 (21) | keep |
+| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 101 (51) | keep |
+| 15 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 50 (27) | keep |
 | 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
-| 17 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 48 (23) | keep |
+| 17 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 49 (23) | keep |
 | 18 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
 | 19 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 20 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
@@ -39,17 +39,17 @@ _Updated 2027-01-01T00:31:43Z. Stars from reviewer scores, real outcomes and Sir
 | 33 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
 | 34 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 18 (6) | keep |
 | 35 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 4 (2) | keep |
-| 36 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (5) | keep |
-| 37 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
-| 38 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
+| 36 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
+| 37 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
+| 38 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (4) | keep |
 | 39 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 40 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 41 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 28 (5) | keep |
 | 42 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
-| 43 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 25 (4) | keep |
-| 44 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 45 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 29 (4) | keep |
-| 46 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
+| 43 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 44 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 29 (4) | keep |
+| 45 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
+| 46 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 25 (3) | keep |
 | 47 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 48 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 49 | Question bank author (`content-qbank`) | Content | ★★½ 2.5 | 24 (2) | keep |

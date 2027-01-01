@@ -3584,10 +3584,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
-  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: A plan with a stop rule, for Sir to say yes or no. Nothing is spent.; read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md; proof: one plan, one stop rule, cost shown as a choice; checked by: mkt-gate; target: marketing; product: All open products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-20b): The draft does not allocate the full ₹1,000 spend, references unverified product prices, and includes extraneous meta fields not required by the task.",
+  "status": "todo",
   "created": "2026-12-31T02:47:14+00:00",
-  "updated": "2026-12-31T09:55:42Z",
+  "updated": "2027-01-01T01:00:09Z",
   "kind": "extract",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -3598,7 +3598,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-mkt-ads.md"
+  "output": "00-hq/knowledge/OW-first-mkt-ads.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-product-gate",
@@ -3606,10 +3607,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
-  "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: pass or send back, with the missing line named; checked by: exec-gatekeeper; target: quality; product: Company; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): It invents pricing and fee assumptions which are irrelevant to the task and violate the rule against inventing prices.",
+  "status": "todo",
   "created": "2026-12-31T02:47:17+00:00",
-  "updated": "2026-12-31T08:22:07Z",
+  "updated": "2027-01-01T01:00:09Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "gemini-3.5-flash-lite",
@@ -3620,7 +3621,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-product-gate.md"
+  "output": "00-hq/knowledge/OW-first-product-gate.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-reply-set",
@@ -3628,10 +3630,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Ready replies for the eight questions buyers ask most",
-  "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft cites claims (refund policy, international availability, paid plans) that are not confirmed by any provided file and references a possibly missing `COMPANY FACTS` file, so it needs correction to rely only on verified facts.",
+  "status": "todo",
   "created": "2026-12-31T02:47:25+00:00",
-  "updated": "2026-12-31T09:56:28Z",
+  "updated": "2027-01-01T01:00:09Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -3642,7 +3644,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-reply-set.md"
+  "output": "00-hq/knowledge/OW-first-reply-set.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-rnd-idea-generator",
@@ -3650,10 +3653,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Idea generator (R&D (money research)): Three products we could sell worldwide from parts we already have",
-  "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.; read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json; proof: three ideas, each reusing a named part; checked by: rnd-gate; target: money; product: New products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft relies on unverified file references and lacks concrete evidence from the provided repo files.",
+  "status": "todo",
   "created": "2026-12-31T02:47:28+00:00",
-  "updated": "2026-12-31T12:46:46Z",
+  "updated": "2027-01-01T01:00:09Z",
   "kind": "extract",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3664,7 +3667,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-first-rnd-idea-generator.md"
+  "output": "00-hq/knowledge/OW-first-rnd-idea-generator.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-sale-gaps",
@@ -3672,10 +3676,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "What stops a stranger paying today, product by product",
-  "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft omits product names, file references, ranking, and may contain inaccurate stuck points or fixes.",
+  "status": "todo",
   "created": "2026-12-31T02:47:30+00:00",
-  "updated": "2026-12-31T11:09:35Z",
+  "updated": "2027-01-01T01:00:09Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -3686,7 +3690,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-sale-gaps.md"
+  "output": "00-hq/knowledge/OW-first-sale-gaps.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-first-sales-deal-desk",
@@ -3719,10 +3724,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
-  "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): It claims products are \"on sale today\" and provides a \"go\" decision, violating rules regarding sales status and Akhil's sole authority to trigger sales.",
+  "status": "todo",
   "created": "2026-12-31T02:47:34+00:00",
-  "updated": "2027-01-01T00:54:37Z",
+  "updated": "2027-01-01T01:00:09Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
   "vmodel": "glm-4.7-flash",
@@ -3733,7 +3738,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-first-rnd-revenue-modeller.md"
+  "output": "00-hq/knowledge/OW-first-rnd-revenue-modeller.md",
+  "editor_fix": 1
  },
  {
   "id": "W-QUEST-hq11",

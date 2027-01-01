@@ -8433,6 +8433,38 @@
    "rice": 0.0,
    "id": "IDEA0526",
    "at": "2027-01-01T00:33:51Z"
+  },
+  {
+   "title": "Deal Desk Performance API",
+   "kind": "api",
+   "why": "Current Deal Desk metrics show 1 task with 0 good outcomes (3.5★). An internal API exposing real‑time task success rates, star ratings and bottleneck data will let the Deal Desk and related roles (AE, Partnerships, Solutions Architect) prioritize high‑value leads and automate follow‑ups, turning low conversion into measurable improvement.",
+   "by": "sales-deal-desk",
+   "reach": 15.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0527",
+   "at": "2027-01-01T01:03:47Z"
+  },
+  {
+   "title": "Weekly Sales Health Dashboard",
+   "kind": "process",
+   "why": "Most roles (Lead researcher, AE, Partnerships, Solutions Architect, Deal desk) have only 1 task and 0 good outcomes, indicating hidden inefficiencies and lost sales. A weekly dashboard that aggregates tasks, good‑task counts and star ratings across all sales functions will surface problems early, improve professionalism and reliability, and guide coaching.",
+   "by": "sales-deal-desk",
+   "reach": 30.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0528",
+   "at": "2027-01-01T01:03:47Z"
   }
  ]
 }

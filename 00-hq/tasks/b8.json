@@ -1670,7 +1670,7 @@
   "owner": "Kalpa",
   "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
   "details": "From the open-work list (the brain handed it out). Steps: One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.; read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md; proof: a build or drop line with its reason; checked by: product-gate; target: money; product: Chart Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-31T02:47:19+00:00",
   "updated": "2026-12-31T23:26:22Z",
   "kind": "reasoning",
@@ -1683,7 +1683,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-product-pm-api.md"
+  "output": "00-hq/knowledge/OW-first-product-pm-api.md",
+  "reviewed": "2027-01-01T01:00:09Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately summarizes target users, endpoint, limits, and free‑tier costs based on the provided files, and concludes with a justified drop decision without inventing any data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-qa-e2e",
@@ -1691,10 +1694,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
-  "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes specific prices (₹299, ₹499) that are not verified in the provided files, violating the rule against inventing prices.",
+  "status": "todo",
   "created": "2026-12-31T02:47:20+00:00",
-  "updated": "2026-12-31T23:53:31Z",
+  "updated": "2027-01-01T01:00:09Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1704,7 +1707,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-qa-e2e.md"
+  "output": "00-hq/knowledge/OW-first-qa-e2e.md",
+  "editor_fix": 1
  },
  {
   "id": "R-b8-outreach-20270101",
@@ -1713,7 +1717,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
   "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "08-microapps/README.md"
@@ -1731,6 +1735,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b8-outreach-20270101.md"
+  "output": "00-hq/knowledge/R-b8-outreach-20270101.md",
+  "reviewed": "2027-01-01T01:00:09Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains an unnecessary \"Assumptions\" section and the phrasing for \"I made this, free, nothing stored\" is not exact.",
+  "closed_by": "closer (free models)"
  }
 ]

@@ -207,56 +207,7 @@
    "rank": 7
   }
  ],
- "yesterday": {
-  "plan_made": "2026-12-30 22:00:00",
-  "setups": [
-   {
-    "rank": 1,
-    "setup": "H1 liquidity (untaken swing high)",
-    "side": 1,
-    "predicted": 0.82,
-    "status": "reached"
-   },
-   {
-    "rank": 2,
-    "setup": "Pullback M15",
-    "side": -1,
-    "predicted": 0.802,
-    "status": "reached"
-   },
-   {
-    "rank": 3,
-    "setup": "Donchian H4 + Donchian H1 + Donchian M30 + H1 liquidity (untaken swing low)",
-    "side": -1,
-    "predicted": 0.758,
-    "status": "reached"
-   },
-   {
-    "rank": 4,
-    "setup": "H1 liquidity (untaken swing high)",
-    "side": 1,
-    "predicted": 0.518,
-    "status": "reached"
-   },
-   {
-    "rank": 5,
-    "setup": "Donchian H1 + Donchian M30",
-    "side": 1,
-    "predicted": 0.373,
-    "status": "cancelled"
-   },
-   {
-    "rank": 6,
-    "setup": "Donchian H4",
-    "side": 1,
-    "predicted": 0.0,
-    "status": "cancelled"
-   }
-  ],
-  "reached": 4,
-  "predicted_reached": 3.27,
-  "n": 6
- },
+ "yesterday": null,
  "judge": {
   "rule": "a change reaches the demo only if it beats v1.9 out of sample at double costs, with no bigger worst drop, better in 2 of 3 blocks and the luck test passed",
   "brain_winners": [

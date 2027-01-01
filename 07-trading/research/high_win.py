@@ -15,9 +15,11 @@ import all_asks as A  # noqa: E402
 import fb_core as C  # noqa: E402
 import fb_run as B  # noqa: E402
 import gq_models as MD  # noqa: E402
+import gq_sim as Q  # noqa: E402
 import high_win_papers as P  # noqa: E402
 
-say = A.say; A.PERIODS = ((2013, 2021), (2022, 2024), (2025, 2026), (2013, 2024), (2018, 2024)); YEARS = range(2011, 2027)
+say = A.say; Q.MIN_LOT_X = 1e9                                                             # 0.01 lot is taken whenever it fits the 2% limit: no trade is left out for its size
+A.PERIODS = ((2013, 2021), (2022, 2024), (2025, 2026), (2013, 2024), (2018, 2024)); YEARS = range(2011, 2027)
 EXITS = {"his steps exactly": np.inf, "his steps and a target at 0.3R": .3, "his steps and a target at 0.12R": .12}; COUNTS = (5, 10, 15)
 GB = dict(n_estimators=250, learning_rate=.03, num_leaves=15, min_child_samples=400, subsample=.8, subsample_freq=1, colsample_bytree=.4, reg_lambda=5.0, verbose=-1, n_jobs=-1, random_state=0)
 
@@ -25,6 +27,11 @@ GB = dict(n_estimators=250, learning_rate=.03, num_leaves=15, min_child_samples=
 def moments(m, wide):
     """The first minute of every half hour in which the market is open and the spread is normal."""
     k = m.index.floor("30min"); first = np.r_[True, k[1:] != k[:-1]]; i = np.flatnonzero(first & ~wide & (m.index.minute % 30 < 5)); return i[(i > 20000) & (i < len(m) - 1500)]
+
+
+def judge(u, w):
+    """The account's own limits only (2% open, 15 a day, 1% day stop): each half hour counts as its own setup, so the rules for one setup (two open, two losers a day) don't hold the whole strategy back. Size 1 = 0.25% of the account."""
+    return A.judge(u.assign(name=pd.DatetimeIndex(u.t_in).strftime("H%H%M")), .5 * np.asarray(w, float), most=15)
 
 
 def show(z):
@@ -61,16 +68,16 @@ def main(stop, which_exit, fx, price, ext, macro, out):
                         cut = np.sort(best[ref])[::-1][min(int(N * days), ref.sum() - 1)]; took = e[ref & (best >= cut)]; lo, hi = np.quantile(took, [1 / 3, 2 / 3]); on = k[(best[k] >= cut) & (best[k] > -1)]; w[on] = np.where(e[on] < lo, .5, np.where(e[on] < hi, 1.0, 1.5))
                     k = np.flatnonzero(w > 0)
                     if len(k) < 200: say(f"LINE | {stop:g} | {name} | {which} | {rank} | {N} a day", "too few trades"); continue
-                    u = Z.iloc[up[k]].reset_index(drop=True); say(f"LINE | {stop:g} | {name} | {which} | {rank} | {N} a day", show(A.judge(u, w[k], most=15)))
+                    u = Z.iloc[up[k]].reset_index(drop=True); J = judge(u, w[k]); say(f"LINE | {stop:g} | {name} | {which} | {rank} | {N} a day", show(J) | dict(left_out=J["2013-2021"]["skipped"]))
                     if which == "with the papers" and N == 10:
                         r = np.random.default_rng(0); L = []
-                        for _ in range(20): o = np.sort(r.choice(np.flatnonzero(y1 >= 2013), len(k), replace=False)); L.append(A.judge(Z.iloc[o + n * r.integers(0, 2, len(o))].reset_index(drop=True), np.ones(len(o)), most=15))
+                        for _ in range(20): o = np.sort(r.choice(np.flatnonzero(y1 >= 2013), len(k), replace=False)); L.append(judge(Z.iloc[o + n * r.integers(0, 2, len(o))].reset_index(drop=True), np.ones(len(o))))
                         say(f"RANDOM | {stop:g} | {name} | {rank} | 20 random picks as many as this line, averages", {p: [round(float(np.mean([z[p][c] for z in L])), 1) for c in ("orders", "real_wins", "tiny_wins", "losers", "profit", "worst_drop")] for p in L[0]})
                     u.assign(w=w[k]).to_parquet(Path(out) / f"{stop:g}-{int(goal * 100) if np.isfinite(goal) else 0}-{which.split()[0]}-{rank.replace(', ', '-').replace(' ', '-')}-{N}.parquet")
         for pname, sg in P.rules(pap).items():
             k = np.flatnonzero(sg != 0)
             if len(k) < 30: say(f"PAPER RULE | {stop:g} | {name} | {pname}", f"{len(k)} trades, too few"); continue
-            say(f"PAPER RULE | {stop:g} | {name} | {pname}", show(A.judge(Z.iloc[np.where(sg[k] > 0, k, k + n)].reset_index(drop=True), np.ones(len(k)), most=15)))
+            say(f"PAPER RULE | {stop:g} | {name} | {pname}", show(judge(Z.iloc[np.where(sg[k] > 0, k, k + n)].reset_index(drop=True), np.ones(len(k)))))
 
 
 if __name__ == "__main__":

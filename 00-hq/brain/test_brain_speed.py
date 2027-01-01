@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tests for brain speed & reliability upgrades: parallel non-blocking quota refresh,
 empty-reply cooldown, 5xx total-cap refund, and EMA latency-aware routing."""
-import json, os, sys, time, unittest
+import json, os, sys, threading, time, unittest
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
@@ -87,6 +88,19 @@ class BrainSpeedTests(unittest.TestCase):
         bad = {"date": "2027-01-01", "calls": {S.OR + "|x:free": None, S.OR + "|y:free": "many"}}
         day = S.team_day({"a": bad, "b": good}, datetime(2027, 1, 1, 6, tzinfo=timezone.utc))
         self.assertEqual(day["or_calls"], 50)
+
+    def test_three_questions_at_once_never_pass_a_models_limit(self):
+        b, _, _ = make(env={"GROQ_API_KEY": "g"}, models_call=Fake([
+            ("POST", r".", (200, {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]}))]))
+        name, cap = b.models.models["qwen-groq"]["model"], b.models.models["qwen-groq"]["day_cap"]
+        b.models._day()["calls"][name] = cap - 1
+        gate = threading.Barrier(3)
+        b.models.room = lambda *a: gate.wait(2) >= 0                   # all three stand between the check and the count
+        with ThreadPoolExecutor(3) as pool:
+            got = [f.result()[0] for f in [pool.submit(b.models._ask, [{"role": "user", "content": "x"}], only=["qwen-groq"], quick=True)
+                                           for _ in range(3)]]
+        self.assertEqual(got.count("ok"), 1)
+        self.assertEqual(b.models._day()["calls"][name], cap)
 
     def test_empty_reply_cools_model_for_three_minutes(self):
         b, _, _ = make(env={"GEMINI_API_KEY": "m"}, models_call=Fake([

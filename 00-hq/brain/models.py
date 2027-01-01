@@ -197,6 +197,8 @@ class Models:
             for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
                 with self._lock:
                     day = self._day()
+                    if day["total"] >= self.cap or day["calls"].get(name, 0) >= m.get("day_cap", 10) * (1 if quick or attempt > 1 else 0.7):
+                        break   # another question took the last call between the check above and here
                     day["calls"][name] = day["calls"].get(name, 0) + 1
                     day["total"] = day.get("total", 0) + 1
                 t0 = time.monotonic()

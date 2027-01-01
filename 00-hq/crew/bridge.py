@@ -155,17 +155,15 @@ def ack(root, msg_id, by, note=""):
     return rec, []
 
 
-def inbox(root, actor, unread=False):
+def everything(root):
+    """Every message with who has given a receipt for it (review_asks.py)."""
     msgs, acks = _read_bridge(root, W.fetch(root))
-    out = []
-    for m in msgs:
-        if m.get("to") not in (actor, "any") or m.get("from") == actor:
-            continue
-        my_acks = [a for a in acks.get(m["id"], []) if a.get("by") == actor]
-        if unread and my_acks:
-            continue
-        out.append({**m, "acked_by": [a["by"] for a in acks.get(m["id"], [])]})
-    return out
+    return [{**m, "acked_by": [a["by"] for a in acks.get(m["id"], [])]} for m in msgs]
+
+
+def inbox(root, actor, unread=False):
+    got = [m for m in everything(root) if m.get("to") in (actor, "any") and m.get("from") != actor]
+    return [m for m in got if not (unread and actor in m["acked_by"])]
 
 
 def thread_view(root, tid):

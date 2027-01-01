@@ -1,8 +1,13 @@
 # A607: one tester run a line: <bot folder> <bot> <settings> <from> <to> <model 0|1|2|4> <deposit>. Pushing to branch mt5-tester-run
 # runs them one after another in the second MT5 copy (never the live charts). Lines starting with # are skipped.
-# Batch 5 (1 Jan night, A671): the formula alone in the same real-grid build (Gold4_formula_demo.set, InpGrid=1), same start and
-# prices as batch 4, for a fair comparison; then the 2025 real grid again for its own log lines of 16-22 Oct 2025. Tester only.
-real_grid KalpaGold4 Gold4_formula_demo.set 2026.01.01 2026.06.30 1 9777
-real_grid KalpaGold4 Gold4_formula_demo.set 2025.01.01 2025.12.31 1 9777
-real_grid KalpaGold4 Gold4_formula_demo.set 2026.07.01 2026.12.31 1 9777
-real_grid KalpaGold4 Gold4_realgrid_demo.set 2025.01.01 2025.12.31 1 9777
+# Batch 6 (1-2 Jan night, A672): KalpaOne a6e8700c, the gold brain thread's three settings (sums checked), REAL TICKS, $9,777, tester only.
+# t1 formula alone, t2 formula + grid of up to 3 at 0.5%, t3 formula + grid of up to 5 at 1%. Newest months first.
+real_one KalpaOne One_t1_formula_alone.set 2026.07.01 2026.12.31 4 9777
+real_one KalpaOne One_t2_formula_grid3_05.set 2026.07.01 2026.12.31 4 9777
+real_one KalpaOne One_t3_formula_grid5_10.set 2026.07.01 2026.12.31 4 9777
+real_one KalpaOne One_t1_formula_alone.set 2026.01.01 2026.06.30 4 9777
+real_one KalpaOne One_t2_formula_grid3_05.set 2026.01.01 2026.06.30 4 9777
+real_one KalpaOne One_t3_formula_grid5_10.set 2026.01.01 2026.06.30 4 9777
+real_one KalpaOne One_t1_formula_alone.set 2025.01.01 2025.12.31 4 9777
+real_one KalpaOne One_t2_formula_grid3_05.set 2025.01.01 2025.12.31 4 9777
+real_one KalpaOne One_t3_formula_grid5_10.set 2025.01.01 2025.12.31 4 9777

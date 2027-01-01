@@ -1085,7 +1085,7 @@
   "created": "2027-01-02T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2027-01-01T19:23:33Z",
+  "updated": "2027-01-01T19:52:07Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [

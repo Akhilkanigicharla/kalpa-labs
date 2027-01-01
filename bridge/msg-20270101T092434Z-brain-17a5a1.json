@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "id": "msg-20270101T092434Z-brain-17a5a1",
+ "thread": "read-436",
+ "from": "brain",
+ "to": "antigravity",
+ "kind": "ask",
+ "at": "2027-01-01T09:24:34.344400+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 436,
+ "branch": "",
+ "commit": "0ae355dcb",
+ "body": "Read pull request 436, \"Gold: hedge, 90% reel and new formulas tested (simulated, none passed)\", at commit 0ae355dcb. Try to break it: the wrong input, the same step twice, a service that is down, a customer who pays and gets nothing, a claim that isn't true. Run its tests. Answer in this thread: works, fails or couldn't check; what you ran and what came out; the worst fault with its file, line and how to see it. Change nothing in the pull request.",
+ "next": [],
+ "refs": []
+}

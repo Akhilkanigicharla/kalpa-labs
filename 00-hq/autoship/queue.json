@@ -370,8 +370,8 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "04-extensions/src/entrypoints/popup/index.html: SEARCH text found 0 times, it must appear exactly once: '<li class=\"sk-row kl-m-skel\" aria-hidden=\"true\"></li><li class=\"sk-row kl-m-skel'; 04-extensions/src/entrypoints/options/index.html: SEARCH text found 0 times, it must appear exactly once: '<li class=\"empty\">Loading…</li>'; 04-extensions/src/entrypoints/popup/style.css: SEARCH text found 0 times, it must appear exactly once: '/* Existing rules */'",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53060127990)",
    "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
    "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
    "evidence": "open work list",
@@ -390,10 +390,11 @@
     "python3 04-extensions/src/tests/test_loading_shapes.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 1,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-31T15:31:00Z",
-   "quota_day": "2026-12-31"
+   "tries": 2,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2027-01-01T00:19:34Z",
+   "quota_day": "2026-12-31",
+   "parked": ""
   },
   {
    "id": "T-tlb-tap-44",

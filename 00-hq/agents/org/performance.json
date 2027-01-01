@@ -1,13 +1,13 @@
 {
- "at": "2027-01-01T01:28:24Z",
+ "at": "2027-01-01T01:58:43Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 53,
-   "rejected": 25
+   "n": 54,
+   "rejected": 26
   },
   {
    "agent": "Chief of staff",
@@ -542,8 +542,8 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 2.5,
-   "n": 25,
-   "rejected": 23
+   "n": 26,
+   "rejected": 24
   },
   {
    "agent": "Translator (Telugu and Hindi)",
@@ -583,7 +583,7 @@
    "dept": "marketing",
    "stars": 3.5,
    "n": 101,
-   "rejected": 47
+   "rejected": 48
   },
   {
    "agent": "YouTube manager",
@@ -686,7 +686,7 @@
    "role": "sales-sdr",
    "dept": "sales",
    "stars": 4.0,
-   "n": 37,
+   "n": 38,
    "rejected": 16
   },
   {
@@ -830,7 +830,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 91,
+   "n": 92,
    "rejected": 16
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-01T01:28:24Z",
+ "updated": "2027-01-01T01:58:43Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 53,
+   "tasks": 54,
    "good": 28,
    "stars": 3.5,
-   "score": 3.63,
-   "rank_score": 0.3966,
+   "score": 3.62,
+   "rank_score": 0.3885,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -891,7 +891,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.56,
+   "score": 3.55,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -927,7 +927,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.39,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -951,7 +951,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.57,
+   "score": 3.56,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1203,7 +1203,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.4,
+   "score": 3.39,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1335,7 +1335,7 @@
    "tasks": 6,
    "good": 1,
    "stars": 3.0,
-   "score": 3.05,
+   "score": 3.04,
    "rank_score": 0.0301,
    "provisional": true,
    "action": "keep",
@@ -1419,7 +1419,7 @@
    "tasks": 4,
    "good": 2,
    "stars": 3.5,
-   "score": 3.44,
+   "score": 3.43,
    "rank_score": 0.15,
    "provisional": true,
    "action": "keep",
@@ -1479,7 +1479,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.57,
+   "score": 3.56,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1527,7 +1527,7 @@
    "tasks": 9,
    "good": 4,
    "stars": 3.0,
-   "score": 3.14,
+   "score": 3.13,
    "rank_score": 0.1888,
    "provisional": true,
    "action": "keep",
@@ -1668,11 +1668,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 25,
+   "tasks": 26,
    "good": 2,
    "stars": 2.5,
-   "score": 2.68,
-   "rank_score": 0.0222,
+   "score": 2.69,
+   "rank_score": 0.0214,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1729,10 +1729,10 @@
    "name": "Instagram manager",
    "dept": "marketing",
    "tasks": 101,
-   "good": 51,
+   "good": 50,
    "stars": 3.5,
-   "score": 3.4,
-   "rank_score": 0.4091,
+   "score": 3.38,
+   "rank_score": 0.3995,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1884,11 +1884,11 @@
   "sales-sdr": {
    "name": "Outreach writer",
    "dept": "sales",
-   "tasks": 37,
-   "good": 21,
+   "tasks": 38,
+   "good": 22,
    "stars": 4.0,
-   "score": 3.81,
-   "rank_score": 0.4091,
+   "score": 3.83,
+   "rank_score": 0.4219,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1983,7 +1983,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.57,
+   "score": 3.56,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 91,
-   "good": 71,
+   "tasks": 92,
+   "good": 72,
    "stars": 4.0,
    "score": 4.0,
-   "rank_score": 0.6848,
+   "rank_score": 0.6879,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2115,7 +2115,7 @@
    "tasks": 6,
    "good": 1,
    "stars": 3.0,
-   "score": 3.02,
+   "score": 3.01,
    "rank_score": 0.0301,
    "provisional": true,
    "action": "keep",
@@ -2255,18 +2255,18 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.631,
+ "company_mean": 0.63,
  "dept_mean": {
-  "exec": 0.611,
+  "exec": 0.61,
   "product": 0.398,
   "rnd": 0.519,
   "eng": 0.425,
   "quality": 0.442,
   "security": 0.456,
   "design": 0.917,
-  "content": 0.657,
-  "marketing": 0.664,
-  "sales": 0.665,
+  "content": 0.656,
+  "marketing": 0.662,
+  "sales": 0.673,
   "customer": 0.507,
   "finance": 0.452,
   "legal": 0.718

@@ -4815,7 +4815,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ts-dsc-sa Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ts-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/ts-dsc-sa.json",
    "03-kits/ACCEPTANCE.md",
@@ -4836,7 +4836,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/B3-Q24.md"
+  "output": "00-hq/knowledge/B3-Q24.md",
+  "reviewed": "2027-01-01T01:58:41Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): The requested files are not available in the repository.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "B3-Q25",

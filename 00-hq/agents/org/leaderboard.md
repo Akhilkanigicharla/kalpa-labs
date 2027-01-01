@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-01T01:28:24Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-01T01:58:43Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -13,12 +13,12 @@ _Updated 2027-01-01T01:28:24Z. Stars from reviewer scores, real outcomes and Sir
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 32 (30) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★½ 4.5 | 35 (32) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
-| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 91 (71) | keep |
+| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 92 (72) | keep |
 | 11 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
 | 12 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
-| 13 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 37 (21) | keep |
-| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 101 (51) | keep |
-| 15 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 53 (28) | keep |
+| 13 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 38 (22) | keep |
+| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 101 (50) | keep |
+| 15 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 54 (28) | keep |
 | 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
 | 17 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 49 (23) | keep |
 | 18 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
@@ -52,7 +52,7 @@ _Updated 2027-01-01T01:28:24Z. Stars from reviewer scores, real outcomes and Sir
 | 46 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 26 (3) | keep |
 | 47 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 48 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 6 (1) | keep |
-| 49 | Question bank author (`content-qbank`) | Content | ★★½ 2.5 | 25 (2) | keep |
+| 49 | Question bank author (`content-qbank`) | Content | ★★½ 2.5 | 26 (2) | keep |
 | 50 | Owner registry keeper (`exec-dri-keeper`) | Executive and PMO | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 51 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 52 | Product manager, APIs (`product-pm-api`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |

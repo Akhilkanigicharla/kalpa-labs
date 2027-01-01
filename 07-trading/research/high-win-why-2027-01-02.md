@@ -30,3 +30,9 @@ It passes only with a profit in 2013 to 2021, in 2022 to 2024, in 2025 to 2026 a
 3. **The bot's own code** (ea/mql_check) for the version that is handed over.
 4. **Antigravity's own rebuild** on its data, from the rules.
 Only the chosen line is taken to part 3, once.
+
+## Result of parts 1 and 2 (run 53149772995, 1 January 2027), written before part 3
+**Why 2022 to 2024 loses.** The brain's picks made 0.115 of the risk a trade before costs in 2013 to 2021 and 0.012 in 2022 to 2024, so it is the skill that went, not the costs (a stop was $10.65 away, costs about 0.05 of it). It promised 69% wins and +0.09 a trade, and 64% and -0.04 came. How well it ranks (0.5 = not at all) was 0.52 to 0.575 in 2013 to 2018 and only 0.493 to 0.532 since 2019. It sold 65% of the time while gold rose. In short: a small skill that faded, not one bad setting.
+**The fixes.** On 2013 to 2021, lines 3, 5 and 7 beat line 0 by profit for each dollar of worst drop (8.52, 3.85, 4.94 against 3.70). By the rule the choice is **line 3, only with the slow trend**: 2013 to 2021 +$18,992 (7,032 orders, 70.5% above zero, worst drop $2,230, 3.0 a day), 2022 to 2024 **-$2,132**, 2025 to 2026 +$12,457, t 2.36. Together (line 8): +$7,990, -$1,556, +$11,654.
+**No fix passes.** Every one of the nine lines but line 6 loses in 2022 to 2024, and line 6 made $32 there with 203 trades. The fix does not hold.
+A point to check in our own numbers: 2014 alone is 667 of the 1,100 risks that line 0 earned from 2013 to 2021, and 118 picks with a stop under $3 made 1.25 risks each on average. Part 3 lists the 40 best picks with their dates and plays every pick on a second price source.

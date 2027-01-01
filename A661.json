@@ -2,10 +2,11 @@
  "id": "A661",
  "title": "Gold: the brain learns again every weekend (pull requests 436 and 459)",
  "next": [
-  "read the newest gold-weekend log, hand the two brain files to the demo, start gold-weekend by hand each Saturday until 459 is merged"
+  "Both brains relearned on 1 Jan on the broker's own prices; the demo swaps the two files on Saturday and its log must say NEW BRAIN. The weekend timer (pull request 459, checks green) is merged only on the owner's yes; until then start gold-weekend by hand."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2027-01-01T15:30:20+00:00",
+ "touched": "2027-01-01T15:53:46+00:00",
+ "pr": 459,
  "at": "2027-01-01T15:30:20+00:00"
 }

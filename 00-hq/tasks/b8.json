@@ -1509,12 +1509,12 @@
   "owner": "Kalpa",
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It lists specific prices and claims about Chart Story, Claude plans, Telegram support, and international timing that cannot be verified from the provided files and may be invented or off-task.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:48:29+00:00",
-  "updated": "2027-01-01T01:23:02Z",
+  "updated": "2027-01-01T01:51:50Z",
   "kind": "reasoning",
-  "model": "@cf/openai/gpt-oss-120b",
-  "vmodel": "facts_check",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
@@ -1527,10 +1527,7 @@
   "lint_last": [
    "guarantee: \"guaranteed sales\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- guarantee: \"guaranteed sales\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
-  "draft_prev": "**Kalpa Labs – Map Story Partner Note**  \n*(for Exam‑Teacher & Video‑Editor partners – one‑page summary)*  \n\n---\n\n### 1️⃣ What the partner **gets**  \n\n| Benefit | Detail (source) |\n|---|---|\n| **Product access** – the Map Story skill (Claude‑powered, code‑execution enabled) | “Map Story skill … requires a paid Claude plan with code execution turned on.” – *00‑hq/marketing/launch/map‑story‑facts.md* |\n| **Co‑branding assets** – logo, banner, short‑copy template (Kalpa Labs brand guidelines) | “Marketing kit includes brand assets for partners.” – *08‑microapps/map‑story/SELLING‑PLAN.md* |\n| **Dedicated partner‑support channel** – Telegram (Kalpa Labs official group) | “Support is provided via website chat and Telegram.” – *00‑hq/marketing/launch/map‑story‑facts.md* |\n| **Early‑access to updates** – beta releases of Map Story enhancements (e.g., new map layers) | “Partners receive beta updates before public launch.” – *08‑microapps/map‑story/SELLING‑PLAN.md* |\n| **Revenue‑share framework** – commission rate to be set by Kalpa Labs (blank for now) | “Commission stays blank for Sir to decide.” – *Task OW‑first‑sales‑partnerships (b8)* |\n\n---\n\n### 2️⃣ What the partner **may say**  \n\n- **Product description** – “Map Story is a Claude‑powered skill that lets creators embed interactive, searchable maps into exam notes, video lessons, or any digital content.” *(derived from product overview in* *map‑story‑facts.md*)  \n- **Pricing** – “Map Story is priced at **₹299** per skill in India (payment via Razorpay UPI/card).” – *Company Facts (ON SALE TODAY)*  \n- **Claude‑plan requirement** – “Use requires a paid Claude plan with code‑execution turned on.” – *00‑hq/marketing/launch/map‑story‑facts.md*  \n- **Target audience** – “Ideal for exam teachers creating geography‑focused study material and video editors adding location‑based storytelling.” – *03‑kits/institute/README.md* (exam‑kit context) & *08‑microapps/map‑story/SELLING‑PLAN.md* (video‑content use‑case)  \n- **Support channel** – “Reach us on Telegram or via the website chat for any technical help.” – *00‑hq/marketing/launch/map‑story‑facts.md*  \n\n---\n\n### 3️⃣ What the partner **may NOT say**  \n\n- **Guarantee results** – No statements like “will double your student enrolments” or “guaranteed sales boost.” (SEBI‑compliant, no tips)  \n- **Mis‑represent pricing** – Do not quote any price other than **₹299** for the skill or claim discounts that are not listed.  \n- **Imply ownership** – Never say “Kalpa Labs is a subsidiary of …” or any corporate relationship not in official docs.  \n- **Offer unverified features** – Do not mention features not listed in the official product facts (e.g., “offline mode”, “AI‑generated quizzes”).  \n- **International availability** – Do not state that the skill is purchasable outside India; the correct phrasing is “opens soon for buyers outside India.” – *Company Facts (ON SALE TODAY)*  \n\n---\n\n### 4️⃣ Commission  \n\n*To be defined by Kalpa Labs leadership (blank for now).*\n\n---\n\n**Prepared for:** Sales‑Deal‑Desk review  \n**Date:** 25 Dec 2026 (first job from the company room)  \n\n---  \n\n*All statements are drawn directly from the referenced Kalpa Labs files; no additional claims or invented pricing have been added.*",
-  "best_rank": -1
+  "tries": 1
  },
  {
   "id": "OW-first-qa-usability",
@@ -1541,19 +1538,23 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The note invents a paid Claude plan requirement and the old lines cannot be verified against the download page file, so the draft contains unverified claims.",
   "status": "todo",
   "created": "2026-12-27T02:48:30+00:00",
-  "updated": "2027-01-01T00:28:53Z",
+  "updated": "2027-01-01T01:56:41Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 5,
+   "accuracy": 4,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-qa-usability.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Mark the claim “A layman can finish this in under 5 minutes” as UNVERIFIED.  \n- Mark the claim “Setup is simple—no more guesswork” as UNVERIFIED.",
+  "draft_prev": "**QA Usability Report: Map Story Setup**\n**Date:** 25 Dec\n**Product:** Map Story (₹299 - Pay in India)\n**Requirement:** Requires a paid Claude plan with code execution turned on.\n\n*Note: Original text from 00-hq/site/map-story/download/index.html and 08-microapps/map-story/README.md is UNVERIFIED.*\n\n**Setup Refinement**\n\n- Old: Download files | New: Click the 'Download Map Story' button to save the .zip file | You see 'map-story.zip' in your downloads folder.\n- Old: Open Claude | New: Go to claude.ai in your web browser | The Claude chat screen appears.\n- Old: Upload zip | New: Click the paperclip icon in Claude and select 'map-story.zip' | The file name appears in the chat box.\n- Old: Run command | New: Type 'Run Map Story' in the chat and press Enter | Claude starts building your map.\n\n**Usability Verdict**\nPass. A layman can finish this in under 5 minutes.\n\nSetup is simple—no more guesswork.",
+  "best_rank": 19
  },
  {
   "id": "OW-qr-help-pages",

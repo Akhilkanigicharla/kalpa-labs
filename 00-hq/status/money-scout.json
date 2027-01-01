@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T15:45:26.603108+00:00",
+ "at": "2027-01-01T16:15:23.629850+00:00",
  "funnel": {
-  "found": 123,
-  "ideas": 94,
-  "new": 79,
+  "found": 125,
+  "ideas": 95,
+  "new": 80,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -928,6 +928,36 @@
      "source": "hn",
      "url": "https://news.ycombinator.com/item?id=51105330",
      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0095",
+   "concept": "RSS Social Hub",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Users or advertisers",
+   "how_earns": "Subscription or ad revenue",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51123718",
+     "title": "RSS is the modern web at a more sensible pace",
      "ok": true
     }
    ]
@@ -1897,36 +1927,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0052",
-   "concept": "AeroChat Designer",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "aerospace firms and design consultancies",
-   "how_earns": "subscription and consulting services",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.40937v1",
-     "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1940,7 +1940,7 @@
   {
    "name": "hn",
    "budget": 18,
-   "finds": 23,
+   "finds": 25,
    "planned": 0,
    "wins": 0
   },

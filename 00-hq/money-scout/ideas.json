@@ -466,7 +466,7 @@
    "world": "b1",
    "blocked_why": "",
    "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "researched": "2026-12-31T15:47:54.058373+00:00"
+   "researched": "2027-01-01T16:15:23.629850+00:00"
   },
   "MS0009": {
    "id": "MS0009",
@@ -4347,6 +4347,50 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0095": {
+   "id": "MS0095",
+   "concept": "RSS Social Hub",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51123718",
+     "title": "RSS is the modern web at a more sensible pace",
+     "text": "RSS is the modern web at a more sensible pace https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+     "signals": {
+      "points": 483,
+      "comments": 208
+     },
+     "licence": "n/a",
+     "at": "2026-12-30T20:12:23Z",
+     "ok": true,
+     "concept": "RSS Social Hub",
+     "who_pays": "Users or advertisers",
+     "how_earns": "Subscription or ad revenue",
+     "kalpa_angle": "Browser extension or app aggregating RSS feeds, using free RSS APIs",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Users or advertisers",
+   "how_earns": "Subscription or ad revenue",
+   "kalpa_angle": "Browser extension or app aggregating RSS feeds, using free RSS APIs",
+   "stage": "new",
+   "found": "2027-01-01T16:15:23.629850+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -4472,7 +4516,9 @@
   "http://arxiv.org/abs/2612.48039v2",
   "https://dev.to/thethirdcup/2026-we-built-we-failed-we-learned-and-were-still-building-4gb4",
   "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297",
-  "https://dev.to/nabeelbaghoor/i-asked-my-own-saas-how-many-calls-last-week-it-has-three-answers-1ch9"
+  "https://dev.to/nabeelbaghoor/i-asked-my-own-saas-how-many-calls-last-week-it-has-three-answers-1ch9",
+  "https://news.ycombinator.com/item?id=51123718",
+  "https://news.ycombinator.com/item?id=50797321"
  ],
  "stats": {
   "github": {
@@ -4481,7 +4527,7 @@
    "wins": 0
   },
   "hn": {
-   "finds": 23,
+   "finds": 25,
    "planned": 0,
    "wins": 0
   },
@@ -4507,5 +4553,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 94
+ "next_id": 95
 }

@@ -398,6 +398,7 @@ void OnTick()
    KillSwitchAct();                                         // A480
 
    // --- A336 (#2): Friday weekend-gap cut (cancel pendings, shrink open risk)
+   GuardCoordinator.BankAgain();             // A666
    GuardCoordinator.WeekendRiskCut();
 
    // --- A336 (#5): terminal states keep protecting and managing open positions
@@ -789,6 +790,7 @@ void OnTimer()
    GuardCoordinator.FastSafetyCheck();
    NewsDerisk();                                            // A346
    KillSwitchAct();                                         // A480
+   GuardCoordinator.BankAgain();             // A666
    GuardCoordinator.WeekendRiskCut();
    if(!TimerSystem.IsMinuteTick()) return;
 

@@ -9521,6 +9521,38 @@
    "rice": 0.0,
    "id": "IDEA0594",
    "at": "2027-01-01T19:59:27Z"
+  },
+  {
+   "title": "Automated Outreach Quality Control & Retry System",
+   "kind": "reliability",
+   "why": "The 'Outreach writer' role has the highest volume (25 tasks) but only 36% success rate (9 good). Implementing a strict quality gate or automated retry logic for failed tasks would directly increase the number of successful sales leads generated, improving reliability and revenue potential without new product development.",
+   "by": "sales-deal-desk",
+   "reach": 25.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0595",
+   "at": "2027-01-01T20:28:43Z"
+  },
+  {
+   "title": "Standardized Deal Desk Approval Workflow",
+   "kind": "process",
+   "why": "The 'Deal desk' role has 0 good outcomes out of 1 task, and 'Account executive' has 0 good out of 1. Standardizing the handoff and approval criteria between these roles can prevent lost sales due to inconsistent handling, addressing the 'fix that stops lost sales' requirement.",
+   "by": "sales-deal-desk",
+   "reach": 2.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0596",
+   "at": "2027-01-01T20:28:43Z"
   }
  ]
 }

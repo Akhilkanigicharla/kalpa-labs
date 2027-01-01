@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T19:59:26Z",
+ "at": "2027-01-01T20:28:41Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -559,7 +559,7 @@
    "dept": "marketing",
    "stars": 3.0,
    "n": 36,
-   "rejected": 25
+   "rejected": 26
   },
   {
    "agent": "AI search (GEO) specialist",
@@ -582,7 +582,7 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 85,
+   "n": 86,
    "rejected": 53
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-01T19:59:26Z",
+ "updated": "2027-01-01T20:28:41Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1693,10 +1693,10 @@
    "name": "SEO specialist",
    "dept": "marketing",
    "tasks": 36,
-   "good": 9,
+   "good": 8,
    "stars": 3.0,
-   "score": 3.16,
-   "rank_score": 0.1375,
+   "score": 3.12,
+   "rank_score": 0.1172,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1728,11 +1728,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 85,
-   "good": 29,
+   "tasks": 86,
+   "good": 30,
    "stars": 3.0,
-   "score": 3.01,
-   "rank_score": 0.2492,
+   "score": 3.03,
+   "rank_score": 0.2565,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2031,7 +2031,7 @@
    "tasks": 9,
    "good": 3,
    "stars": 3.0,
-   "score": 3.14,
+   "score": 3.13,
    "rank_score": 0.1206,
    "provisional": true,
    "action": "keep",
@@ -2265,7 +2265,7 @@
   "security": 0.473,
   "design": 0.866,
   "content": 0.588,
-  "marketing": 0.584,
+  "marketing": 0.583,
   "sales": 0.554,
   "customer": 0.507,
   "finance": 0.452,

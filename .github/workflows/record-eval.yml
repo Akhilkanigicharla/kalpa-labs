@@ -6,7 +6,7 @@ on:
     branches: ["record-eval/**"]
   workflow_dispatch:
     inputs:
-      set: { description: "tune | unseen | all", default: "tune" }
+      set: { description: "tune | unseen | unseen2 | all", default: "tune" }
 permissions: { contents: read }
 jobs:
   eval:
@@ -28,5 +28,5 @@ jobs:
           SET: ${{ inputs.set || github.ref_name }}
         run: |
           SET="${SET#record-eval/}"
-          case "$SET" in tune|unseen|all) ;; *) echo "set must be tune, unseen or all"; exit 1;; esac
+          case "$SET" in tune|unseen|unseen2|all) ;; *) echo "set must be tune, unseen, unseen2 or all"; exit 1;; esac
           cd 00-hq/record && python3 evalrun.py "$SET"

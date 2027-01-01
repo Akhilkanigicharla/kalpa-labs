@@ -1,0 +1,13 @@
+{
+ "id": "render-skip-449",
+ "title": "Render: automatic saves no longer rebuild the router",
+ "next": [
+  "PR 449: merge on Sir's yes once its checks are green",
+  "then see on Render's Events that an agents save shows a skipped deploy",
+  "the full fix is Render's build filter 00-hq/llm-router/** (dashboard, Sir's laptop)"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-01T08:15:50+00:00",
+ "at": "2027-01-01T08:15:50+00:00"
+}

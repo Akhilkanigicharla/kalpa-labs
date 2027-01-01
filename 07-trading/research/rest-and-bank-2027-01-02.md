@@ -28,3 +28,20 @@ The attack (rest-and-bank-attack.md) ran the bot's own code and was right on eve
 - **How sure is a ranking of 13 weeks?** The same script draws the weeks again and prints the usual error, so that nobody takes 0.51 for a sure sign of skill.
 - **Banking:** a refused close is tried again for an hour while the trade is still in profit; the message names what the open losing trades stand at; after a move to another machine the running bot sets its next target above the balance and closes nothing, as KalpaOne already did.
 - Shown beside the two ways: a target that counts only when the balance less open losses has reached it.
+
+## Result of part 1 and 4 (run 53169043071, 11:20 PM IST), simulated, $9,777, all costs
+Orders / losers / dollars / worst drop. Months of rest in 2022 to 2024: 18 of 36 by ranking alone, 28 of 36 by both.
+
+| Line | 2013 to 2021 | 2022 to 2024 | 2018 to 2024 | 2025 to 2026 |
+|---|---|---|---|---|
+| never rests | 12,165 / 3,885 / +$18,149 / $4,618 | 4,155 / 1,474 / -$2,479 / $6,651 | 10,396 / 3,534 / +$2,310 / $7,680 | 3,967 / 1,280 / +$14,756 / $1,973 |
+| rests under 0.51 | 8,712 / 2,836 / +$13,460 / $3,049 | 1,847 / 656 / +$1,035 / $2,329 | 5,619 / 1,919 / +$4,866 / $2,821 | 2,309 / 793 / +$6,209 / $1,889 |
+| rests under 0.51 or when its picks made nothing (in the bot) | 5,997 / 1,905 / +$6,873 / $4,556 | 892 / 320 / -$173 / $2,119 | 3,491 / 1,197 / +$672 / $4,067 | 1,972 / 663 / +$7,258 / $1,638 |
+
+- **The second condition did not help.** It trades less and made less than the ranking alone in 2013 to 2021 and in 2022 to 2024. It stays in, as written before the result: it is the careful side, and for Monday both say rest. Taking it out now because the other line looks better would be choosing after the result.
+- **The ranking of 13 weeks is a weak sign.** Drawn again by weeks, its usual error is 0.034 (0.019 to 0.055). A brain with no skill reaches 0.51 about four times in ten. So "it trades" will never mean "it has proven skill", only that nothing speaks against it at the moment.
+- No line passes the marks for real money.
+
+## Checks of the switch and the bank (simulated, the bots' own code, February 2020 to October 2021)
+- Six kinds of weekend file, in KalpaHalf and in KalpaOne: only a good file for this week that says "trade" let the part trade (3,406 trades). No skill, no profit, too old, no seal, no file: 0 trades each.
+- Banking with a low target for the test: the two trades that were in profit closed early, no losing trade was closed by the bot, the same 458 trades after 40 sudden restarts, and every refused close was done on a later try in 12 runs with a broker that refuses most closes.

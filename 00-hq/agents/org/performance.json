@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01T21:05:35Z",
+ "at": "2027-01-01T21:27:20Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 53,
+   "n": 54,
    "rejected": 25
   },
   {
@@ -709,9 +709,9 @@
    "agent": "Renewals manager",
    "role": "sales-renewals",
    "dept": "sales",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.5,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Solutions architect",
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-01T21:05:35Z",
+ "updated": "2027-01-01T21:27:20Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 53,
-   "good": 27,
+   "tasks": 54,
+   "good": 28,
    "stars": 3.5,
-   "score": 3.64,
-   "rank_score": 0.3788,
+   "score": 3.66,
+   "rank_score": 0.3885,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -999,7 +999,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 2.93,
+   "score": 2.94,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1920,10 +1920,10 @@
   "sales-renewals": {
    "name": "Renewals manager",
    "dept": "sales",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.32,
+   "score": 3.29,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2255,9 +2255,9 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.58,
+ "company_mean": 0.581,
  "dept_mean": {
-  "exec": 0.627,
+  "exec": 0.63,
   "product": 0.398,
   "rnd": 0.519,
   "eng": 0.425,
@@ -2266,7 +2266,7 @@
   "design": 0.866,
   "content": 0.586,
   "marketing": 0.585,
-  "sales": 0.554,
+  "sales": 0.553,
   "customer": 0.507,
   "finance": 0.452,
   "legal": 0.735

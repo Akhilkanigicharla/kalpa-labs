@@ -1016,7 +1016,7 @@
   "owner": "Kavi",
   "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
   "details": "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short. read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md proof: three texts that match the price list checked by: sales-deal-desk target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "04-extensions/BUSINESS.md",
    "00-hq/worldwide-readiness.md"
@@ -1037,7 +1037,10 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/W-first-sales-renewals.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T21:27:19Z",
+  "review_note": "claim problems: free-claim \"free version\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-cs-success",

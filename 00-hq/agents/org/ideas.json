@@ -9553,6 +9553,22 @@
    "rice": 0.0,
    "id": "IDEA0596",
    "at": "2027-01-01T20:28:43Z"
+  },
+  {
+   "title": "Implement Automated Outreach QA Loop",
+   "kind": "process",
+   "why": "The Outreach writer role has the highest volume (25 tasks) but only 36% success rate (9 good). This indicates a quality control gap in the primary sales channel. Implementing a strict QA step or automated filtering for 'good' outputs before sending will increase conversion reliability.",
+   "by": "sales-deal-desk",
+   "reach": 25.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0597",
+   "at": "2027-01-01T21:27:21Z"
   }
  ]
 }

@@ -8769,6 +8769,38 @@
    "rice": 0.0,
    "id": "IDEA0547",
    "at": "2027-01-01T05:54:57Z"
+  },
+  {
+   "title": "Outreach Writer Performance Optimization",
+   "kind": "process",
+   "why": "The Outreach writer is the only role with significant volume (39 tasks) and a high success rate (23 good, 4.0 stars), indicating it is the primary driver of current output. Optimizing this specific workflow ensures the highest ROI on existing labor and stabilizes the main revenue-generating activity.",
+   "by": "sales-deal-desk",
+   "reach": 39.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0548",
+   "at": "2027-01-01T06:26:10Z"
+  },
+  {
+   "title": "Low-Volume Role Consolidation or Automation",
+   "kind": "reliability",
+   "why": "Five roles (Lead researcher, Account executive, Partnerships manager, Renewals manager, Deal desk) have only 1 task each with 0 'good' outcomes (except Renewals with 1). This suggests these roles are either underutilized, poorly defined, or failing to produce quality output. Consolidating these into a single 'General Ops' role or automating them would reduce overhead and improve reliability by focusing resources on the proven Outreach writer.",
+   "by": "sales-deal-desk",
+   "reach": 5.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0549",
+   "at": "2027-01-01T06:26:10Z"
   }
  ]
 }

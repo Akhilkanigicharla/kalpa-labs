@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01T05:54:56Z",
+ "at": "2027-01-01T06:26:09Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
-   "stars": 3.5,
-   "n": 58,
+   "stars": 4.0,
+   "n": 59,
    "rejected": 24
   },
   {
@@ -582,7 +582,7 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.5,
-   "n": 101,
+   "n": 102,
    "rejected": 51
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-01T05:54:56Z",
+ "updated": "2027-01-01T06:26:09Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 58,
-   "good": 34,
-   "stars": 3.5,
-   "score": 3.75,
-   "rank_score": 0.458,
+   "tasks": 59,
+   "good": 35,
+   "stars": 4.0,
+   "score": 3.76,
+   "rank_score": 0.4659,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -999,7 +999,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.1,
+   "score": 3.11,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1047,7 +1047,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.44,
+   "score": 3.45,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1239,7 +1239,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1251,7 +1251,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.51,
+   "score": 3.52,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1728,11 +1728,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 101,
-   "good": 47,
+   "tasks": 102,
+   "good": 48,
    "stars": 3.5,
-   "score": 3.32,
-   "rank_score": 0.3711,
+   "score": 3.33,
+   "rank_score": 0.3766,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1779,7 +1779,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1947,7 +1947,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.44,
+   "score": 3.45,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2255,9 +2255,9 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.631,
+ "company_mean": 0.632,
  "dept_mean": {
-  "exec": 0.643,
+  "exec": 0.647,
   "product": 0.398,
   "rnd": 0.519,
   "eng": 0.425,
@@ -2265,7 +2265,7 @@
   "security": 0.456,
   "design": 0.917,
   "content": 0.654,
-  "marketing": 0.656,
+  "marketing": 0.657,
   "sales": 0.678,
   "customer": 0.507,
   "finance": 0.452,

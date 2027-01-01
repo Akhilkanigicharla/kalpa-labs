@@ -4288,6 +4288,50 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0094": {
+   "id": "MS0094",
+   "concept": "Natural Language SaaS Analytics",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/nabeelbaghoor/i-asked-my-own-saas-how-many-calls-last-week-it-has-three-answers-1ch9",
+     "title": "I Asked My Own SaaS 'How Many Calls Last Week?' It Has Three Answers.",
+     "text": "I Asked My Own SaaS 'How Many Calls Last Week?' It Has Three Answers. At Null Studio we just published a guide on natural language analytics, the \"ask your data a question...",
+     "signals": {
+      "upvotes": 3,
+      "comments": 17
+     },
+     "licence": "n/a",
+     "at": "2026-12-22T21:35:17Z",
+     "ok": true,
+     "concept": "Natural Language SaaS Analytics",
+     "who_pays": "SaaS owners and developers",
+     "how_earns": "Subscription or usage fees for advanced analytics",
+     "kalpa_angle": "Create a free tool that ingests SaaS logs, offers basic NLP queries for free, and upsells premium insights via a paid plan or API",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "SaaS owners and developers",
+   "how_earns": "Subscription or usage fees for advanced analytics",
+   "kalpa_angle": "Create a free tool that ingests SaaS logs, offers basic NLP queries for free, and upsells premium insights via a paid plan or API",
+   "stage": "new",
+   "found": "2027-01-01T13:24:40.809511+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.068,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 30.0,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -4412,7 +4456,8 @@
   "http://arxiv.org/abs/2612.50030v1",
   "http://arxiv.org/abs/2612.48039v2",
   "https://dev.to/thethirdcup/2026-we-built-we-failed-we-learned-and-were-still-building-4gb4",
-  "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297"
+  "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297",
+  "https://dev.to/nabeelbaghoor/i-asked-my-own-saas-how-many-calls-last-week-it-has-three-answers-1ch9"
  ],
  "stats": {
   "github": {
@@ -4426,7 +4471,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 27,
+   "finds": 28,
    "planned": 0,
    "wins": 0
   },
@@ -4447,5 +4492,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 93
+ "next_id": 94
 }

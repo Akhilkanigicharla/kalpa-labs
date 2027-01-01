@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-01T02:58:16Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-01T03:29:18Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -13,13 +13,13 @@ _Updated 2027-01-01T02:58:16Z. Stars from reviewer scores, real outcomes and Sir
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 32 (30) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★½ 4.5 | 35 (32) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
-| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 94 (74) | keep |
+| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 95 (75) | keep |
 | 11 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
 | 12 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (62) | keep |
-| 13 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 50 (28) | keep |
-| 14 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 38 (22) | keep |
-| 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 101 (48) | keep |
-| 16 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
+| 13 | Outreach writer (`sales-sdr`) | Sales | ★★★★ 4.0 | 38 (22) | keep |
+| 14 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 51 (28) | keep |
+| 15 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
+| 16 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★½ 3.5 | 101 (47) | keep |
 | 17 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 49 (23) | keep |
 | 18 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
 | 19 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |

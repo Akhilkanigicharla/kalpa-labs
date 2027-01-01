@@ -1406,7 +1406,7 @@
   "owner": "Kalpa",
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft invents a ₹299 price and claims Claude code execution solves ease of use without support from the research notes or company facts.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-30T02:47:31+00:00",
   "updated": "2027-01-01T03:20:58Z",
   "kind": "reasoning",
@@ -1421,7 +1421,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-cs-voc.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T03:29:16Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): The draft only states lack of data and does not provide any analysis or grouping of themes.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-design-illustrator",

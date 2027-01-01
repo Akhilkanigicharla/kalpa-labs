@@ -3356,7 +3356,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2027-01-01T00:00:00Z",
   "source_task": "CEO-b1-20261231-1",
   "updated": "2027-01-01T03:23:41Z",
@@ -3369,6 +3369,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-CEO-b1-20261231-1.md"
+  "output": "00-hq/knowledge/L-CEO-b1-20261231-1.md",
+  "reviewed": "2027-01-01T03:29:16Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  }
 ]

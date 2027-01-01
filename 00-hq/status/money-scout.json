@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T03:45:22.882095+00:00",
+ "at": "2027-01-01T04:15:26.667140+00:00",
  "funnel": {
-  "found": 117,
-  "ideas": 90,
-  "new": 75,
+  "found": 120,
+  "ideas": 92,
+  "new": 77,
   "watch": 14,
   "planned": 0,
   "building": 0,
@@ -1677,6 +1677,42 @@
    ]
   },
   {
+   "id": "MS0089",
+   "concept": "Cockpit Agent Benchmark",
+   "world": "hq",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Automotive manufacturers and AI developers",
+   "how_earns": "Dataset licensing and evaluation‑as‑a‑service subscriptions",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.48363v1",
+     "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
+     "ok": true
+    },
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.50228v1",
+     "title": "Safety $\\times$ Security: AgentS$^2$Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0025",
    "concept": "AI Gateway SaaS",
    "world": "b2",
@@ -1885,36 +1921,6 @@
      "ok": true
     }
    ]
-  },
-  {
-   "id": "MS0057",
-   "concept": "Agent Reputation Marketplace",
-   "world": "b3",
-   "score": 33.3,
-   "features": {
-    "demand": 0.0,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "new",
-   "money_quote": "",
-   "who_pays": "Clients hiring agents",
-   "how_earns": "Commission on agent hiring fees",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "arxiv",
-     "url": "http://arxiv.org/abs/2612.38047v1",
-     "title": "Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry",
-     "ok": true
-    }
-   ]
   }
  ],
  "sources": [
@@ -1953,7 +1959,7 @@
   {
    "name": "arxiv",
    "budget": 7,
-   "finds": 32,
+   "finds": 35,
    "planned": 0,
    "wins": 0
   },

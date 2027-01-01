@@ -1,4 +1,4 @@
-"""A659: writes OneSetups.mqh, the running bot's 33 setups as one part of KalpaOne. Takes the folder that kalpa_everything/build_every.py wrote (the code of KalpaEvery), puts every file into one, and changes only:
+"""A659: writes OneSetups.mqh, the running bot's 33 setups and 9 more MSNR ones as one part of KalpaOne. Takes the folder that kalpa_everything/build_every.py wrote (the code of KalpaEvery), puts every file into one, and changes only:
 names that KalpaOne uses too (Ev in front), the settings (fixed to Every_demo.set; lot, risk, spread and day limits come from KalpaOne's own), its events (called by KalpaOne), its file names, and one switch before each setup's entry.
 Usage: build_one.py KALPA_EVERY_FOLDER Every_demo.set OneSetups.mqh"""
 import re
@@ -8,6 +8,9 @@ from pathlib import Path
 TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/|\'(?:\\.|[^\'\\])\'|[A-Za-z_]\w*', re.S)
 EVENTS = {"OnInit": "EvOnInit", "OnTick": "EvOnTick", "OnTimer": "EvOnTimer", "OnDeinit": "EvOnDeinit"}
 SAME = {"CFbCore", "CFbInputs", "CFbTrees", "SFbBars"}                                     # classes and structs that the formula's brain brings too
+# the MSNR setups that were tested but never ran on the demo (research/fourteen_inputs.py msnr_signals): same engine, same wait and hold as the test
+MORE = [(33, "MSNR fresh_v long H6", "H6", "FRESH", 1, 10, 20), (34, "MSNR fresh_v long D1", "D1", "FRESH", 1, 10, 20), (35, "MSNR fresh_v short H1", "H1", "FRESH", -1, 20, 48), (36, "MSNR fresh_v short H6", "H6", "FRESH", -1, 10, 20),
+        (37, "MSNR fresh_v short H12", "H12", "FRESH", -1, 10, 20), (38, "MSNR fresh_v short D1", "D1", "FRESH", -1, 10, 20), (39, "MSNR qm long H6", "H6", "QM", 1, 10, 20), (40, "MSNR qm short H2", "H2", "QM", -1, 10, 24), (41, "MSNR qm short H6", "H6", "QM", -1, 10, 20)]
 HEAD = '''// OneSetups.mqh - written by build_one.py from the running bot's own code (v2.9, all 33 setups on, as KalpaEvery): do not edit by hand.
 #define ONE_WITH_SETUPS true
 #include <Trade/Trade.mqh>
@@ -34,6 +37,9 @@ def flat(path, seen):
     if path in seen: return ""
     seen.add(path); text = path.read_text(encoding="utf-8-sig")
     if path.name == "CMixEngine.mqh": text = once(text, "if(m_s[i].weight <= 0) continue;                      // A336: strategy switched off by its weight", "if(m_s[i].weight <= 0 || !SetupMay(i)) continue;      // A336: switched off by its weight; A659: by KalpaOne")
+    if path.name == "CMixEngine.mqh":
+        text = once(text, "#define MIX_N 33", f"#define MIX_N {33 + len(MORE)}"); last = next(ln for ln in text.splitlines() if ln.strip().startswith("Def(32,")); text = once(text, last, last + "".join(f'\n      Def({i}, "{n}", PERIOD_{tf}, MIX_{k}, {s}, {w}, {h}, 1.0);   // A659' for i, n, tf, k, s, w, h in MORE))
+    if path.name == "Defines.mqh": text = re.sub(r"(#define MIX_MAGIC_SPAN\s+)33", rf"\g<1>{33 + len(MORE)}", text)
     if path.name == "CMinTrades.mqh": text = once(text, "return mg >= b && mg < b + 164;", "return mg >= b - 300 && mg < b + 100;")
     for ln in text.splitlines():
         m = re.match(r'\s*#include\s+"([^"]+)"', ln)

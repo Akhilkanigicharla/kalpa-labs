@@ -231,9 +231,16 @@ public:
       //--- [P2] Profit target reached (use BALANCE — recognized profit)
       // 27 Nov 2026 first live start: a 100K demo with the $10K preset latched "target reached" for good.
       // Only trust the target when the balance matches inp_AccountSize (AccountSizeOk).
-      if(!m_target_reached && Config.AccountSizeOk && ctx.balance >= Config.ProfitTarget
+      if(Config.AccountSizeOk) BankReady(ctx.balance);          // A666
+      if(!m_target_reached && Config.AccountSizeOk && ctx.balance >= (inp_BankAtTarget ? BankNextTarget() : Config.ProfitTarget)
          && CountProfitableDays() >= inp_MinProfitDays)          // A335: The5%ers also needs 3 profitable days
       {
+         if(inp_BankAtTarget)                          // A666: the coordinator banks, moves the target and the bot goes on
+         {
+            RecordTrigger(GUARD_SUSPEND);
+            return GuardSuspend(GPRIO_PROP_FIRM, m_meta.name, m_meta.index, SUSPEND_PROFIT_TARGET,
+                                StringFormat("Balance %.2f >= target %.2f", ctx.balance, BankNextTarget()), "goes on by itself", true, true);
+         }
          m_target_reached = true;
          Logger.Info("PROPFIRM",
             StringFormat("PROFIT TARGET REACHED: balance=%.2f target=%.2f",

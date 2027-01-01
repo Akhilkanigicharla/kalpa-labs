@@ -204,7 +204,7 @@ bool NewEntryBlocked(string &why)
    {
       //--- Review fix: Init may have read balance 0 (account not loaded yet) -> re-check live
       double b = AccountInfoDouble(ACCOUNT_BALANCE);
-      if(b > 0.0 && (inp_Stage == STAGE_FUNDED || MathAbs(b - inp_AccountSize) / inp_AccountSize <= 0.15))
+      if(b > 0.0 && AccountSizeFits(b))
          Config.AccountSizeOk = true;
       else { why = "account_size_mismatch"; return true; }
    }

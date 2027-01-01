@@ -61,6 +61,8 @@ input group "=== ACCOUNT & RISK ==="
 input double   inp_RiskPct         = 0.40;   // Risk per trade (%), x inp_MainWeight (0.5) = 0.20% effective. A336 quant re-test scenario G
 input double   inp_EquityFloor     = 0.0;    // Hard equity floor ($); 0 = auto: 91% of account size
 input double   inp_ProfitTarget    = 0.0;    // Profit target ($); 0 = auto from stage/program (Step 1 New 10%, Classic 8%, Step 2 5%, Funded none)
+input bool     inp_BankAtTarget    = false;  // A666 (Akhil 1 Jan, demo): at the target close only trades in profit, leave losers to their stops, set the next target and carry on. false = stop for good (a funded challenge must)
+input double   inp_BankStep        = 850.0;  // A666: how much higher the next target is, each time ($)
 input double   inp_DailyLossLimit  = 300.0;  // Daily self-imposed loss ($)
 input int      inp_MaxDailyTrades  = 3;      // Max trades per calendar day
 input double   inp_LotHardCap      = 0.10;   // Maximum lot size ever
@@ -132,6 +134,18 @@ input bool     inp_PushAlerts      = true;   // A480: SendNotification (MT5 phon
 input group "=== MAGIC & IDENTITY ==="
 input long     inp_MagicNumber     = 20260522; // EA identifier for orders
 input string   inp_AccountComment  = "";       // Optional trader note
+
+//--- A666 (Akhil, 1 Jan 2027): the balance at which the profit is banked next, kept over a restart. 0 = none kept on this terminal yet
+string BankKey() { return "KBANK_" + IntegerToString(inp_MagicNumber); }
+double BankKept() { return GlobalVariableCheck(BankKey()) ? GlobalVariableGet(BankKey()) : 0.0; }
+double BankStepUsd() { return MathMax(100.0, inp_BankStep); }
+
+//--- A336 (#11): does inp_AccountSize fit this account? A666: one that grew does, but only when a kept target proves that this bot took it there
+bool AccountSizeFits(const double b)
+{
+   if(inp_BankAtTarget && b > inp_AccountSize && BankKept() > inp_AccountSize && b <= BankKept() + BankStepUsd()) return true;
+   return !(inp_Stage != STAGE_FUNDED && MathAbs(b - inp_AccountSize) / inp_AccountSize > 0.15);
+}
 
 //===================================================================
 // CONFIG CLASS
@@ -292,7 +306,7 @@ public:
       // A336 (#11 / G4): refuse to trade if inp_AccountSize does not match the real account
       AccountSizeOk   = true;
       double bal_now  = AccountInfoDouble(ACCOUNT_BALANCE);
-      if(inp_Stage != STAGE_FUNDED && MathAbs(bal_now - inp_AccountSize) / inp_AccountSize > 0.15)
+      if(!AccountSizeFits(bal_now))
       {
          AccountSizeOk = false;
          Logger.Error("CONFIG",
@@ -499,6 +513,23 @@ bool IsOurMagic(long m)
 {
    return m == Config.MagicNumber ||
           (m >= Config.MagicNumber + MIX_MAGIC_OFFSET && m < Config.MagicNumber + MIX_MAGIC_OFFSET + MIX_MAGIC_SPAN);
+}
+
+//--- A666: the next target; never under the one of the settings
+double BankNextTarget() { return MathMax(BankKept(), Config.ProfitTarget); }
+double BankMoveTarget(const double balance)
+{
+   double v = BankNextTarget();
+   while(v <= balance) v += BankStepUsd();
+   GlobalVariableSet(BankKey(), v); GlobalVariablesFlush();
+   return v;
+}
+//--- first start on this terminal (new, moved or wiped): the target is set above the balance and nothing is closed
+void BankReady(const double balance)
+{
+   if(!inp_BankAtTarget || BankKept() > 0.0 || balance <= 0.0 || Config.ProfitTarget >= 1e12) return;
+   bool past = balance >= Config.ProfitTarget; double v = BankMoveTarget(balance);
+   Logger.Info("CONFIG", StringFormat("TARGET: the next one is a balance of %.2f; %s", v, past ? "the account was already past the first, nothing closed" : "profit is banked there and trading goes on"));
 }
 
 #endif // CCONFIG_MQH

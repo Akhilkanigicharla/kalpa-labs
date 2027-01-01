@@ -10,12 +10,16 @@ on:
         description: "Preset (Demo_* trades a DEMO account; E8_* presets are log-only until armed by hand)"
         type: choice
         default: Demo_v12_E8rules_10K.set
-        options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, Demo_v15_brain_10K.set, Demo_v16_alltf_10K.set, Demo_v17_stack_10K.set, Demo_v18_noemt_10K.set, Demo_v19_wildgold_10K.set, Demo_v20_desk_10K.set, Demo_v21_guard_10K.set, Demo_v22_lock_10K.set, Demo_v22b_akhil_10K.set, Demo_v23_brain_10K.set, Demo_v24_size_10K.set, Demo_v25_noloss_10K.set, Demo_v25b_rule_10K.set, Demo_v26_nofloor_10K.set, Demo_v26b_rule_10K.set, Demo_v27_final_10K.set, Demo_v28_active10_10K.set, Demo_v29_min5_10K.set, Demo_v30_grid_10K.set, Demo_v31_capall_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
+        options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, Demo_v15_brain_10K.set, Demo_v16_alltf_10K.set, Demo_v17_stack_10K.set, Demo_v18_noemt_10K.set, Demo_v19_wildgold_10K.set, Demo_v20_desk_10K.set, Demo_v21_guard_10K.set, Demo_v22_lock_10K.set, Demo_v22b_akhil_10K.set, Demo_v23_brain_10K.set, Demo_v24_size_10K.set, Demo_v25_noloss_10K.set, Demo_v25b_rule_10K.set, Demo_v26_nofloor_10K.set, Demo_v26b_rule_10K.set, Demo_v27_final_10K.set, Demo_v28_active10_10K.set, Demo_v29_min5_10K.set, Demo_v30_grid_10K.set, Demo_v31_capall_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set, Demo_v32_bank_10K.set]
+      ea_run:
+        description: "A669: ea-compile run whose EA_XAUUSD.ex5 (the build that passed the tester) replaces the one compiled on the server; empty = compile only"
+        type: string
+        default: ""
       gold4:
         description: "A601/A604: also put KalpaGold4 (formula + its grid) and KalpaHalf (ten a day) on three more XAUUSD M5 charts, demo only"
         type: boolean
         default: false
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 concurrency: { group: gold-bot-deploy, cancel-in-progress: false }
 jobs:
   deploy:
@@ -24,10 +28,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the kit
+        env: { GH_TOKEN: "${{ github.token }}", EA_RUN: "${{ inputs.ea_run }}" }
         run: |
           set -euo pipefail
           K=kit; mkdir -p "$K"
           cp -r 07-trading/ea/phase5/EA_XAUUSD "$K/"; cp -r 07-trading/ea/phase5/presets "$K/"; cp -r 07-trading/ea/cloud "$K/"; cp -r 07-trading/ea/kalpa_gold4 07-trading/ea/kalpa_half "$K/"
+          R="$(tr -dc 0-9 <<<"${EA_RUN}")"   # A669: the tested build, from that compile run's artifact
+          if [ -n "$R" ]; then gh run download "$R" -R "$GITHUB_REPOSITORY" -n ea-compile -D ea_art; cp "$(find ea_art -name EA_XAUUSD.ex5 | head -1)" "$K/EA_XAUUSD/EA_XAUUSD.tested.ex5"; echo "tested build from run $R: $(sha256sum "$K/EA_XAUUSD/EA_XAUUSD.tested.ex5")"; fi
           (cd "$K" && zip -qr ../Kalpa_Gold_EA_v12_E8.zip .)
           ls -la Kalpa_Gold_EA_v12_E8.zip
       - name: SSH key
@@ -72,7 +79,8 @@ jobs:
           L="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files/EA_XAUUSD_log.txt"
           echo "INI $(sudo sed -n 's/^ExpertParameters=//p' /home/mt5/.wine/drive_c/kalpa_start.ini | tr -d '\r')"
           echo "AGE $(( $(date +%s) - $(sudo date +%s -r "$L") ))"
-          sudo awk '/=== EA BOOT ===/{n=0} {b[n++]=$0} END{for(i=0;i<n;i++) print b[i]}' "$L" | grep -aE "EA BOOT|FATAL|INIT_FAILED|INITIALIZATION COMPLETE|trading allowed" | cut -c1-240
+          sudo awk '/=== EA BOOT ===/{n=0} {b[n++]=$0} END{for(i=0;i<n;i++) print b[i]}' "$L" | grep -aE "EA BOOT|FATAL|INIT_FAILED|INITIALIZATION COMPLETE|trading allowed|target=|TARGET" | cut -c1-240
+          echo "== A669 main bot file and banking"; sudo sha256sum "/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Experts/EA_XAUUSD/EA_XAUUSD.ex5" | cut -c1-16; sudo grep -aE "^inp_(BankAtTarget|BankStep|ProfitTarget)=" "/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Presets/$(sudo sed -n 's/^ExpertParameters=//p' /home/mt5/.wine/drive_c/kalpa_start.ini | tr -d '\r')" | tr -d '\r'
           REMOTE
           )
           echo "$out"

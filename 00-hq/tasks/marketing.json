@@ -11256,7 +11256,7 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-telugu-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-hindi-r2.md"
   ],
-  "updated": "2027-01-01T02:28:52Z",
+  "updated": "2027-01-01T02:55:06Z",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-20b",
   "role": "mkt-gate",

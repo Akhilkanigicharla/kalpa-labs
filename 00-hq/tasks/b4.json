@@ -1025,7 +1025,7 @@
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
   "proof": "three texts that match the price list",
-  "updated": "2027-01-01T18:52:41Z",
+  "updated": "2027-01-01T19:22:57Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",

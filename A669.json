@@ -1,0 +1,13 @@
+{
+ "id": "A669",
+ "title": "Gold: a real grid on the demo, one order at risk at a time (draft)",
+ "next": [
+  "Code and results are in 07-trading/research/real-grid-2027-01-02.md; read gold-one-check run 53199196706 (GRIDS lines); it goes on the demo only after the owner's yes"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2027-01-01T21:06:50+00:00",
+ "world": "b7",
+ "pr": 436,
+ "at": "2027-01-01T21:06:50+00:00"
+}

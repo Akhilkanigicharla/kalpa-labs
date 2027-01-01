@@ -120,7 +120,8 @@ def probe(brain, questions, now=None):
     for q in questions:
         out.append(f"Asked: {q}")
         out.append(f"Brain: {(brain.answer(q) or '(no answer)')[:600]}")
-    brain.notion.append("Team check for Sir's question", "\n".join(out))
+    for i in range(0, len(out), 35):  # the page takes 40 lines a write: longer checks go in parts, nothing is cut
+        brain.notion.append("Team check for Sir's question" + (f" (part {i // 35 + 1})" if len(out) > 35 else ""), "\n".join(out[i:i + 35]))
     return {"teams": len(ts), "quiet": sum(t["quiet"] for t in ts.values()), "record_lines": len(rows),
             "tonight_in_record": sum(1 for _, r in found if r), "tonight_items": len(found), "questions": len(questions)}
 

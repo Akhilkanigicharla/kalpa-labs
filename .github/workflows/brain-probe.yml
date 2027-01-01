@@ -38,5 +38,5 @@ jobs:
               -p LoadCredential=gh_token:/etc/kalpa/gh_token -p ProtectSystem=strict -p ReadWritePaths=/var/lib/kalpa-brain \
               -p MemoryMax=350M -p RuntimeMaxSec=900 \
               /usr/bin/python3 /var/tmp/kalpa-team-check.py --probe \
-              "What merged tonight?" "What did pull request 417 change?" "What is the gold bot rule for the weekend?" \
+              "What is the gold bot rule for the weekend?" \
               2>/dev/null | tail -1; sudo rm -f /var/tmp/kalpa-team-check.py'

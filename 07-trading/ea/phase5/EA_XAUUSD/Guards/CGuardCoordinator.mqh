@@ -221,6 +221,7 @@ private:
             // SPECIAL CASE: PROFIT_TARGET is a terminal state, not a suspension
             if(result.suspend_reason == SUSPEND_PROFIT_TARGET)
             {
+               if(inp_BankAtTarget) { BankAtTarget(); return; }      // A666: bank and carry on, no state change
                if(result.close_required)
                   CloseOpenPositionSafely("profit_target_close");
                Logger.Info("GUARD_COORD",
@@ -321,6 +322,24 @@ private:
    // For Phase 2: up to 3 direct attempts with 2-second gaps.
    //=================================================================
    //--- A327 + guard audit C3: close EVERY position of ours (EA + mix), not just the first one found
+   //--- A666 (Akhil, 1 Jan 2027: "it never sits stopped"): close only trades in profit after costs; a trade in loss stays with its stop, whatever inp_NoLossClose says
+   void BankAtTarget()
+   {
+      double bal = AccountInfoDouble(ACCOUNT_BALANCE), next = BankMoveTarget(bal), cs = SymbolInfoDouble(EA_SYMBOL, SYMBOL_TRADE_CONTRACT_SIZE);      // the target moves first, so one target can't bank twice
+      double spr = MathMax(0.0, SymbolInfoDouble(EA_SYMBOL, SYMBOL_ASK) - SymbolInfoDouble(EA_SYMBOL, SYMBOL_BID));
+      int shut = 0, kept = 0, refused = 0;
+      for(int i = PositionsTotal() - 1; i >= 0; i--)
+      {
+         ulong t = PositionGetTicket(i);
+         if(t == 0 || PositionGetString(POSITION_SYMBOL) != EA_SYMBOL || !IsOurMagic(PositionGetInteger(POSITION_MAGIC))) continue;
+         double pl = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+         if(pl < (inp_NoLossCloseBuf + spr) * PositionGetDouble(POSITION_VOLUME) * (cs > 0 ? cs : 100.0)) { kept++; continue; }
+         if(ClosePositionByTicket(t, "bank_at_target")) shut++; else refused++;
+      }
+      string s = StringFormat("TARGET REACHED: balance %.2f. %d trades in profit closed, %d left to their stops, %d closes refused. Trading goes on; the next target is %.2f", bal, shut, kept, refused, next);
+      Logger.Info("GUARD_COORD", s); Alert(EA_NAME, ": ", s); Notify(s);
+   }
+
    bool CloseOpenPositionSafely(string reason)
    {
       bool ok = true;

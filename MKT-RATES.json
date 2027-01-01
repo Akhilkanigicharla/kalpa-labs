@@ -1,0 +1,11 @@
+{
+ "id": "MKT-RATES",
+ "title": "Every PR fails test-build: small savings rates for Jan-Mar 2027 missing",
+ "next": [
+  "src/lib/rates.test.ts says rates.ts is for Oct-Dec 2026; put in the Jan-Mar 2027 rates from the Ministry of Finance notice (check the source three times)"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-01T17:08:34+00:00",
+ "at": "2027-01-01T17:08:34+00:00"
+}

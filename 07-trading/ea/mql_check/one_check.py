@@ -40,8 +40,11 @@ def table(t, years=((2013, 2017), (2018, 2024), (2025, 2026), (2013, 2021), (202
 
 def pair(item):
     name, (on, off, src, args, base), out, start = item; one = ["InpMode=ONE_SWITCHES", *[f"{x}=false" for x in OFF if x not in on]]; res = {}
-    for tag, extra, money in (("no limits", FREE, "1e8"), ("with the limits", [], "9777")):
-        a, _ = play(f"one{name}{tag[:2]}", "kalpa_one/KalpaOne.mq5", one + extra, out, money, start); b, _ = play(f"sep{name}{tag[:2]}", src, [y for y in args if y.split("=")[0] not in [x.split("=")[0] for x in extra]] + [x for x in extra if not (src == G4 and x.startswith("InpPartLosers"))], out, money, start)
+    jobs = [(tag, extra, money) for tag, extra, money in (("no limits", FREE, "1e8"), ("with the limits", [], "9777"))]
+    mine = lambda j: (lambda tag, extra, money: play(f"one{name}{tag[:2]}", "kalpa_one/KalpaOne.mq5", one + extra, out, money, start)[0])(*j)  # noqa: E731
+    his = lambda j: (lambda tag, extra, money: play(f"sep{name}{tag[:2]}", src, [y for y in args if y.split("=")[0] not in [x.split("=")[0] for x in extra]] + [x for x in extra if not (src == G4 and x.startswith("InpPartLosers"))], out, money, start)[0])(*j)  # noqa: E731
+    with ThreadPoolExecutor(4) as p: A, B = [p.submit(mine, j) for j in jobs], [p.submit(his, j) for j in jobs]
+    for (tag, _, _), a, b in zip(jobs, [x.result() for x in A], [x.result() for x in B]):
         a["part"], b["part"] = a.magic - 771000 - off, b.magic - base; res[tag] = same(a, b, ["part", "t_in", "side", "entry", "stop"]), same(a, b, ["part", "t_in", "t_out", "side", "entry", "stop", "exit", "lot"]), int(((a.usd <= 0) & (a.how != "stop")).sum()), a, b
     return name, res
 
@@ -52,8 +55,10 @@ def main(work, start="0", *files):
     if files:
         import run_check as K
         rd = lambda p: pd.read_csv(p, parse_dates=["date"]).set_index("date").sort_index(); m = K.B.prices(files[0]); tp = K.A.Test(m, rd(files[1]), rd(files[2]).ry); K.inputs(m, tp.sp, files[2], files[3], out)  # noqa: E731
-    for name, res in ThreadPoolExecutor(3).map(pair, [(k, v, out, start) for k, v in PAIRS.items()]):
+    only = os.environ.get("ONLY", "")                # one part, or "full": the free machines do them side by side
+    for name, res in ThreadPoolExecutor(3).map(pair, [(k, v, out, start) for k, v in PAIRS.items() if only in ("", k)]):
         for tag, (x, y, bad, a, b) in res.items(): say(f"EQUAL | {name} | {tag} | entries; entries, exits and lots; losers the one bot closed itself", [x, y, bad]); say(f"TABLE | {name} | {tag} | one bot; separate", [table(a), table(b)])
+    if only not in ("", "full"): return
     sw = lambda *on: ["InpMode=ONE_SWITCHES", *[f"{x}=false" for x in OFF if x not in on]]  # noqa: E731
     say("FULL", "the one bot with these parts sharing one account of $9,777 and one 2% limit. Half hours are left out: the file's brain learned from these same years. Setups can't run here: MetaTrader's tester does them")
     runs = {"formula": sw("InpFormula"), "formula and grid": sw("InpFormula", "InpGrid"), "formula, grid, martingale, hedge and rules": sw("InpFormula", "InpGrid", "InpMartingale", "InpHedge", "InpRules"), "formula, as the E8 settings": sw("InpFormula") + ["InpMaxDay=10", "InpNoOpposite=true", "InpFirmFloor=9200.0", "InpFirmDayPct=2.5"]}

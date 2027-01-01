@@ -3,7 +3,7 @@ name: gold-mt5-compare
 on:
   push:
     branches: [gold-hedge-90]
-    paths: [".github/workflows/gold-mt5-compare.yml", "07-trading/ea/mql_check/mt5_compare.py"]
+    paths: [".github/workflows/gold-mt5-compare.yml", "07-trading/ea/mql_check/mt5_compare.py", "07-trading/ea/mql_check/to_cpp.py"]
 permissions: { contents: read, actions: read }
 concurrency: { group: gold-mt5-compare, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }

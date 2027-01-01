@@ -3,13 +3,16 @@ name: gold-one-check
 on:
   push:
     branches: [gold-hedge-90]
-    paths: [".github/workflows/gold-one-check.yml", "07-trading/ea/mql_check/one_check.py"]
+    paths: [".github/workflows/gold-one-check.yml", "07-trading/ea/mql_check/one_check.py", "07-trading/ea/mql_check/to_cpp.py"]
 permissions: { contents: read, actions: read }
 concurrency: { group: gold-one-check, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }
 jobs:
   check:
+    strategy: { fail-fast: false, matrix: { part: [Formula, Grid, Martingale, Hedge, Rules, Half, full] } }
+    name: ${{ matrix.part }}
     runs-on: ubuntu-latest
+    env: { ONLY: "${{ matrix.part }}" }
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4

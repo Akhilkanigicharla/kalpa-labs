@@ -32,9 +32,31 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\KalpaOne.mq5 : informatio
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\KalpaOne.mq5 : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneWatch.mqh
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainCore.mqh(111,14) : warning 62: declaration of 'poc' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'poc'
-D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh(18,71) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh(26,71) : warning 62: declaration of 'last' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_half\HalfPapers.mqh(26,120) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(14266,19) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(14283,19) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(16427,53) : warning 62: declaration of 'T' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneCore.mqh : information: info    see previous declaration of 'T'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(17185,14) : warning 62: declaration of 'poc' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'poc'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(17595,68) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(18260,23) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(18577,11) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(18603,11) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(19030,14) : warning 62: declaration of 'poc' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'poc'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(19100,42) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one_src\OneSetups.mqh(19260,11) : warning 62: declaration of 'last' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : information: info    see previous declaration of 'last'
  : information: generating code
  : information: generating code 3%
@@ -71,4 +93,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : infor
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 3 warnings, 4852 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 14 warnings, 15313 ms elapsed, cpu='X64 Regular'

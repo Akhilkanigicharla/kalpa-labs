@@ -1242,9 +1242,9 @@
   "owner": "Kalpa",
   "title": "Book 17 of 22: Study habits book. Publish 28 Feb 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): Each chapter contains only 5 headings instead of the required 6.",
-  "status": "done",
+  "status": "todo",
   "created": "2026-12-26T02:47:26+00:00",
-  "updated": "2026-12-28T05:52:51Z",
+  "updated": "2027-01-01T16:01:46Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -1255,12 +1255,20 @@
    "complete": 5,
    "rules": 5
   },
-  "tries": 2,
-  "output": "00-hq/knowledge/OW-book-17-study-habits.md",
+  "tries": 0,
   "editor_fix": 1,
   "reviewed": "2026-12-28T07:27:59Z",
   "review_note": "free editor accepted (gemma-4-31b-it): The draft correctly provides six headings per chapter with all required components and adheres to all constraints.",
-  "closed_by": "closer (free models)"
+  "closed_by": "closer (free models)",
+  "vigil_notes": "Reopened 31 Dec: 4 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
+  "reopened": 1,
+  "read": [
+   "03-kits/research/factcheck/free_model_check.py",
+   "03-kits/study-app/web/js/dates.js",
+   "04-extensions/chat-vault/tests/model-check.mjs",
+   "00-hq/launch/check.py"
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "OW-book-13-recipes",
@@ -1296,7 +1304,7 @@
   "owner": "Kalpa",
   "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
-  "status": "done",
+  "status": "todo",
   "created": "2026-12-26T02:47:31+00:00",
   "updated": "2026-12-28T03:21:52Z",
   "kind": "reasoning",
@@ -1309,11 +1317,18 @@
    "complete": 5,
    "rules": 5
   },
-  "tries": 1,
-  "output": "00-hq/knowledge/OW-book-21-prompts.md",
+  "tries": 0,
   "reviewed": "2026-12-28T04:54:24Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides a clear, internally focused plan with sample content and proper caveats, containing no invented data or unsafe information.",
-  "closed_by": "closer (free models)"
+  "closed_by": "closer (free models)",
+  "vigil_notes": "Reopened 31 Dec: 9 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
+  "reopened": 1,
+  "read": [
+   "00-hq/tools/prompt_cruft_check.py",
+   ".github/workflows/chat-live-check.yml",
+   "00-hq/n8n-selfhost/cloud-export/botbhai-groq-model-check-private-test-a85.json",
+   "06-finops/consulting/p2_guardrails/templates/prompt-injection-data-leak-tests.md"
+  ]
  },
  {
   "id": "OW-book-19-icons",
@@ -1437,7 +1452,7 @@
   "owner": "Kalpa",
   "title": "Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "done",
+  "status": "todo",
   "created": "2026-12-29T02:47:07+00:00",
   "updated": "2026-12-29T03:20:59Z",
   "kind": "reasoning",
@@ -1450,10 +1465,18 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-book-20-layouts.md",
   "reviewed": "2026-12-29T03:29:18Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately reflects missing data, marks all unknowns, and follows all guidelines without inventing facts.",
-  "closed_by": "closer (free models)"
+  "closed_by": "closer (free models)",
+  "tries": 0,
+  "vigil_notes": "Reopened 31 Dec: 5 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
+  "reopened": 1,
+  "read": [
+   "00-hq/tools/file_size_check.py",
+   "00-hq/research/legal-social-posts-2026-12-19.md",
+   "00-hq/design/DESIGN.md",
+   "00-hq/design/design_md.py"
+  ]
  },
  {
   "id": "R-b5-post-20261230",

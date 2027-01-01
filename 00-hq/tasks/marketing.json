@@ -11558,7 +11558,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-b8-map-story-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "telugu",
@@ -11573,13 +11573,16 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-01T14:58:01Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "POST 1 TE | channels: telegram\nమ్యాప్ యానిమేషన్లు చేయడానికి పెద్ద ఖర్చు గానీ, టెక్నికల్ నాలెడ్జ్ గానీ అక్కర్లేదు.\n1. ఏమీ ఇన్‌స్టాల్ చేయకుండానే Claude యాప్‌లో Map Story స్కిల్‌ను యాడ్ చేయండి.\n2. పాతకాలపు మ్యాప్ వీడియోలు చేయడానికి పెయిడ్ Claude ప్లాన్‌లో code execution ఆన్ చేయండి.\n3. పెయిడ్ Claude ప్లాన్ లేకపోతే, మీ కోసం తయారు చేసే వీడియోను ఎంచుకోండి.\nClaude అనేది Anthropic ట్రేడ్‌మార్క్.\nhttps://kalpalabs.dpdns.org/map-story\n\nPOST 2 TE | channels: telegram\nమీ ఛానెల్ కోసం పాతకాలపు మ్యాప్ వీడియోలు పొందడానికి రెండు మార్గాలు.\n1. మీ యానిమేటెడ్ మ్యాప్‌పై పదం పదానికి సబ్‌టైటిల్స్ కోసం ఇంగ్లీష్, తెలుగు లేదా హిందీ ఎంచుకోండి.\n2. Code execution ఆన్ చేసిన పెయిడ్ Claude ప్లాన్‌లో Map Story స్కిల్‌ను రన్ చేయండి.\n3. లేదా Claude ప్లాన్ అవసరం లేకుండా, మీ కోసం తయారు చేసే వీడియోను అడగండి.\nClaude అనేది Anthropic ట్రేడ్‌మార్క్.\nhttps://kalpalabs.dpdns.org/map-story\n\nPOST 3 TE | channels: telegram\nసింపుల్ మ్యాప్ ఎక్స్‌ప్లైనర్ల కోసం ఎక్కువ ఫీజులు కట్టకండి.\n1. దండి యాత్ర లాంటి చరిత్ర అంశాలపై యానిమేటెడ్ పాతకాలపు మ్యాప్ ఎక్స్‌ప్లైనర్లు చేయండి.\n2. Code execution ఆన్ చేసిన పెయిడ్ Claude ప్లాన్‌లో Map Story స్కిల్‌ను వాడండి.\n3. లేదా ఇంగ్లీష్, తెలుగు, హిందీ సబ్‌టైటిల్స్‌తో మీ కోసం తయారు చేసే వీడియోను ఆర్డర్ చేయండి.\nhttps://kalpalabs.dpdns.org/map-story",
-   "gemini-4-hydrogen"
-  ]
+  "updated": "2027-01-01T15:28:28Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-telugu.md"
  },
  {
   "id": "M-b8-map-story-2026w53-hindi",
@@ -11590,7 +11593,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-b8-map-story-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "hindi",
@@ -11605,13 +11608,16 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-01T14:58:46Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "POST 1 HI | channels: telegram\nमैप एनिमेशन बनाना अब महंगा या मुश्किल नहीं रहा।\n1. Claude app के अंदर Map Story skill जोड़ें, कुछ भी इंस्टॉल करने की ज़रूरत नहीं है।\n2. विंटेज मैप वीडियो बनाने के लिए paid Claude plan पर code execution ऑन करें।\n3. अगर आपके पास paid Claude plan नहीं है, तो made-for-you वीडियो चुनें।\nClaude, Anthropic का ट्रेडमार्क है।\nhttps://kalpalabs.dpdns.org/map-story\n\nPOST 2 HI | channels: telegram\nअपने चैनल के लिए विंटेज मैप वीडियो पाने के दो तरीके।\n1. अपने एनिमेटेड मैप पर शब्द-दर-शब्द सबटाइटल के लिए English, Telugu या Hindi चुनें।\n2. paid Claude plan पर code execution ऑन करके Map Story skill चलाएं।\n3. या फिर made-for-you वीडियो के लिए रिक्वेस्ट करें, इसके लिए किसी Claude plan की ज़रूरत नहीं है।\nClaude, Anthropic का ट्रेडमार्क है।\nhttps://kalpalabs.dpdns.org/map-story\n\nPOST 3 HI | channels: telegram\nसाधारण मैप एक्सप्लेनर के लिए भारी फीस न दें।\n1. दांडी मार्च (Salt March) जैसे इतिहास के विषयों के लिए एनिमेटेड विंटेज-मैप एक्सप्लेनर बनाएं।\n2. paid Claude plan पर code execution ऑन करके Map Story skill का इस्तेमाल करें।\n3. या फिर English, Telugu या Hindi सबटाइटल के साथ made-for-you वीडियो ऑर्डर करें।\nhttps://kalpalabs.dpdns.org/map-story",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2027-01-01T15:30:38Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-hindi.md"
  },
  {
   "id": "M-b8-map-story-2026w53-seo",

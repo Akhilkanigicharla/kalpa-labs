@@ -1579,15 +1579,20 @@
   "owner": "Kalpa",
   "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T02:47:20+00:00",
-  "updated": "2027-01-01T05:21:28Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "**What must be true before Kalpa QR Pro can be put on sale** – one‑line checklist, owner on every row, sources shown.\n\n| # | Condition (must be true) | Owner (role) | Source |\n|---|---------------------------|--------------|--------|\n| 1 | Core QR‑Pro micro‑app is fully built and merged to the production branch | **Product Manager** (Micro‑apps squad) | 08‑microapps/qr/README.md |\n| 2 | All functional tests (unit, integration, end‑to‑end) have passed without critical failures | **QA Lead** | 08‑microapps/qr/README.md (test plan) – UNVERIFIED (actual test logs not provided) |\n| 3 | Security audit (code‑scan & data‑privacy review) returns a clean report | **Security Officer** | 08‑microapps/qr/README.md – UNVERIFIED (audit details not in repo) |\n| 4 | Pricing model (₹ 199 / ₹ 1 499 / abroad $5 / $39) is finalised and documented | **Finance Lead** | 00‑hq/agents/company-facts.md (price list for QR Pro) |\n| 5 | Payment gateway (Razorpay UPI / card) is integrated and sandbox‑tested for Indian transactions | **Payments Engineer** | 08‑microapps/qr/README.md – UNVERIFIED (integration steps not shown) |\n| 6 | Legal & compliance sign‑off (TRAI, DPDP, SEBI) confirming no prohibited claims or unsolicited outreach | **Compliance Officer** | 00‑hq/agents/company-facts.md (rules on WhatsApp, unsolicited calls, etc.) |\n| 7 | Sir Akhil (Founder/CEO) gives explicit “Go‑Live” approval for Kalpa QR Pro | **Founder (Akhil)** | 00‑hq/agents/company-facts.md (only Sir can give final approval) |\n\n**Explanation (≈ 95 words)**  \nThe micro‑app must first exist in code (1) and be proven stable through testing (2) and a security review (3). A clear, company‑approved price (4) is required before any payment flow (5) can be wired. Legal compliance (6) guarantees the product respects Indian telecom and data‑privacy rules. Finally, only Sir Akhil can unlock the sale flag (7). Until all seven rows are ticked, Kalpa QR Pro remains “opens soon” per the company facts.  \n\n**RECOMMEND** – complete every row, obtain Sir Akhil’s sign‑off, then enable the sales link.",
-   "openai/gpt-oss-120b"
-  ]
+  "updated": "2027-01-01T05:51:48Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-product-pm-apps.md"
  },
  {
   "id": "OW-first-qa-exploratory",
@@ -1598,7 +1603,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:23+00:00",
-  "updated": "2027-01-01T05:23:35Z",
+  "updated": "2027-01-01T05:53:03Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

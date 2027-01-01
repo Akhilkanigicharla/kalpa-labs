@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-01T12:25:18Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-01T12:57:38Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@ _Updated 2027-01-01T12:25:18Z. Stars from reviewer scores, real outcomes and Sir
 | 6 | Product and UI designer (`design-ui`) | Design | ★★★★ 4.0 provisional | 8 (8) | keep |
 | 7 | Voice and narration (`content-voice`) | Content | ★★★★ 4.0 provisional | 8 (8) | keep |
 | 8 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
-| 9 | Video producer and editor (`content-video`) | Content | ★★★★ 4.0 provisional | 9 (8) | keep |
+| 9 | Video producer and editor (`content-video`) | Content | ★★★★ 4.0 | 10 (9) | keep |
 | 10 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★ 4.0 | 12 (10) | keep |
 | 11 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★★ 4.0 | 67 (42) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |

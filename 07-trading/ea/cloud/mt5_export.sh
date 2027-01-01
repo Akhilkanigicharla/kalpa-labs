@@ -14,7 +14,10 @@ cat > "${T}/MQL5/Presets/KalpaExport.set" <<EOF
 InpJobs=${JOBS}
 InpTries=40
 EOF
-cat > "${PREFIX}/drive_c/kalpa_export.ini" <<'EOF'
+# the account the live terminal already uses (number and server only, read on this server; no password: the copy has it saved)
+ACC="$(grep -aE '^(Login|Server)=' "${PREFIX}/drive_c/kalpa_start.ini" | tr -d '\r' | head -2)"
+[ "$(grep -c . <<<"$ACC")" = "2" ] || { echo "account not found in the live start file"; exit 4; }
+{ printf '[Common]\n%s\n' "$ACC"; cat <<'EOF'
 [Experts]
 Enabled=0
 AllowLiveTrading=0
@@ -24,6 +27,7 @@ ExpertParameters=KalpaExport.set
 Symbol=XAUUSD
 Period=M1
 EOF
+} > "${PREFIX}/drive_c/kalpa_export.ini"
 chown -R "$U:$U" "$T" "${PREFIX}/drive_c/kalpa_export.ini"
 echo "export start $(date -u +%H:%M:%S) UTC"
 as_mt5 nice -n 19 timeout 900 wine "C:/Program Files/MT5 Tester/terminal64.exe" /portable "/config:C:\\kalpa_export.ini" || echo "terminal exit code $?"

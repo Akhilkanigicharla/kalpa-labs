@@ -26,7 +26,10 @@ cp -f "${W}/${BOTDIR}/${BOT}.ex5" "${T}/MQL5/Experts/${BOT}/"; cp -f "${W}/${BOT
 chown -R "$U:$U" "$T"
 # 3) the start file: no charts, algo trading off, the tester only, shut down when done
 R="${BOT}_${SET%.set}_${FROM//./}_${TO//./}_m${MODEL}"
-cat > "${PREFIX}/drive_c/kalpa_tester.ini" <<EOF
+# the account the live terminal already uses (number and server only, read on this server; no password: the copy has it saved)
+ACC="$(grep -aE '^(Login|Server)=' "${PREFIX}/drive_c/kalpa_start.ini" | tr -d '\r' | head -2)"
+[ "$(grep -c . <<<"$ACC")" = "2" ] || { echo "account not found in the live start file"; exit 4; }
+{ printf '[Common]\n%s\n' "$ACC"; cat <<EOF
 [Experts]
 Enabled=0
 AllowLiveTrading=0
@@ -48,6 +51,7 @@ Report=reports\\${R}
 ReplaceReport=1
 ShutdownTerminal=1
 EOF
+} > "${PREFIX}/drive_c/kalpa_tester.ini"
 chown "$U:$U" "${PREFIX}/drive_c/kalpa_tester.ini"; rm -f "${T}/reports/${R}".*
 echo "tester start $(date -u +%H:%M:%S) UTC: ${BOT} ${SET} ${FROM}-${TO} model ${MODEL}"
 as_mt5 nice -n 19 timeout 10800 wine "C:/Program Files/MT5 Tester/terminal64.exe" /portable "/config:C:\\kalpa_tester.ini" || echo "terminal exit code $?"

@@ -4982,8 +4982,13 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-27T02:48:51+00:00",
-  "updated": "2027-01-01T11:57:40Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T12:22:02Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Study Tracker\n\nKeep your exam prep on track. This is a free tool for students (COMPANY FACTS).\n\nWhy open it every day:\n- It picks your study topics for the day (UNVERIFIED).\n- It manages your schedule if you miss a day (UNVERIFIED).\n- It works without an internet connection (UNVERIFIED).\n- Your data stays on your phone and never leaves the device (UNVERIFIED).\n\n[Open Tracker]\nFree tool for students (COMPANY FACTS).\n\n***\n\nKalpa Labs, Hyderabad, contact@kalpalabs.dpdns.org\nGrievance Officer: Akhil",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "W-QUEST-b3e",
@@ -5000,7 +5005,9 @@
   "created": "2026-12-31T09:17:17+00:00",
   "role": "mkt-community",
   "checker": "mkt-gate",
-  "proof": "17 numbered drafts, each fact in the files"
+  "proof": "17 numbered drafts, each fact in the files",
+  "updated": "2027-01-01T12:24:48Z",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b3-tip-20270101",

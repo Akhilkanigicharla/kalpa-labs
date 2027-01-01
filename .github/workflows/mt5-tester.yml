@@ -1,0 +1,65 @@
+# A605 (1 Jan 2027): MetaTrader's own strategy tester on the DEMO server, in a second portable MT5 copy beside the running terminal
+# (07-trading/ea/cloud/mt5_tester.sh). The running terminal and its charts are not touched. Results go to branch mt5-tester-results
+# as UTF-8 text, with every number of 7 or more digits masked (no account number can leave the server).
+name: mt5-tester
+on:
+  push: { branches: [mt5-tester-run] }   # a push there runs the defaults below (a new workflow can't be dispatched before it is on main)
+  workflow_dispatch:
+    inputs:
+      bot: { description: "Bot", type: choice, default: KalpaGold4, options: [KalpaGold4, KalpaHalf, KalpaExtra] }
+      settings: { description: "Settings file in the bot's folder", type: string, default: Gold4_formula_demo.set }
+      from: { description: "From (YYYY.MM.DD)", type: string, default: "2022.01.01" }
+      to: { description: "To (YYYY.MM.DD)", type: string, default: "2026.12.31" }
+      model: { description: "0 every tick, 1 one-minute OHLC, 2 open prices, 4 real ticks", type: choice, default: "1", options: ["0", "1", "2", "4"] }
+      deposit: { description: "Deposit in USD", type: string, default: "9777" }
+permissions: { contents: write }
+concurrency: { group: mt5-tester, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kit
+        env: { BOT: "${{ inputs.bot || 'KalpaGold4' }}" }
+        run: |
+          set -euo pipefail
+          case "$BOT" in KalpaGold4) D=kalpa_gold4;; KalpaHalf) D=kalpa_half;; KalpaExtra) D=kalpa_everything;; *) exit 1;; esac
+          echo "D=$D" >> "$GITHUB_ENV"; mkdir -p kit; cp -r 07-trading/ea/$D kit/; (cd kit && zip -qr ../tester_kit.zip .); ls -la tester_kit.zip
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+        run: |
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Run the tester on the server (detached, then poll)
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", BOT: "${{ inputs.bot || 'KalpaGold4' }}", SET: "${{ inputs.settings || 'Gold4_formula_demo.set' }}", FROM: "${{ inputs.from || '2022.01.01' }}", TO: "${{ inputs.to || '2026.12.31' }}", MODEL: "${{ inputs.model || '1' }}", DEP: "${{ inputs.deposit || '9777' }}" }
+        run: |
+          set -euo pipefail
+          [[ "$SET" =~ ^[A-Za-z0-9._-]+\.set$ && "$FROM$TO" =~ ^[0-9.]{20}$ && "$DEP" =~ ^[0-9]+$ ]] || { echo "::error::bad input"; exit 1; }
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          scp "${O[@]}" tester_kit.zip 07-trading/ea/cloud/mt5_tester.sh "$U@$HOST:~/"
+          # shellcheck disable=SC2029
+          ssh "${O[@]}" "$U@$HOST" "rm -f ~/kalpa-tester.log; sudo nohup bash ~/mt5_tester.sh ~/tester_kit.zip $D $BOT $SET $FROM $TO $MODEL $DEP > ~/kalpa-tester.log 2>&1 < /dev/null &"
+          for _ in $(seq 1 440); do
+            sleep 30; out="$(ssh "${O[@]}" "$U@$HOST" 'cat ~/kalpa-tester.log' 2>/dev/null || true)"
+            if grep -q "^REPORT \|^bad \|not in the kit" <<<"$out"; then break; fi
+          done
+          echo "$out" | sed -E 's/[0-9]{7,}/(n)/g'
+          grep -q "^REPORT " <<<"$out" || { echo "::error::tester did not finish"; exit 1; }
+          echo "RPT=$(sed -n 's/^REPORT //p' <<<"$out" | tail -1)" >> "$GITHUB_ENV"
+      - name: Fetch the report (UTF-8, long numbers masked) to branch mt5-tester-results
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -euo pipefail
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20); N="$(basename "$RPT")"; mkdir -p out
+          # shellcheck disable=SC2029
+          ssh "${O[@]}" "$U@$HOST" "sudo bash -c 'for f in \"$RPT\".htm \"$RPT\".html \"$RPT\".xml; do [ -f \"\$f\" ] && { iconv -f UTF-16 -t UTF-8 \"\$f\" 2>/dev/null || cat \"\$f\"; }; done'" | sed -E 's/[0-9]{7,}/(n)/g' > "out/$N.htm"
+          ls -la out; [ -s "out/$N.htm" ] || { echo "::error::report empty"; exit 1; }
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin mt5-tester-results 2>/dev/null; then git checkout -q -B mt5-tester-results origin/mt5-tester-results
+          else git checkout -q --orphan mt5-tester-results; git rm -rq --cached .; fi
+          mkdir -p reports; cp "out/$N.htm" reports/
+          git add reports/"$N.htm"; git commit -qm "MT5 tester report $N (run ${GITHUB_RUN_ID})"; git push -q origin HEAD:mt5-tester-results
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/oracle

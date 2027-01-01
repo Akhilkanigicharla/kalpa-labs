@@ -11,7 +11,7 @@ void KalpaReady();                         // each bot: what to do once the acco
 int KalpaAccount(const bool demoOnly)
   {
    if(kStart == 0) kStart = TimeLocal();
-   if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0) return -1;
+   if(!MQLInfoInteger(MQL_TESTER) && (!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0)) return -1;   // the tester has no connection
    bool demo = AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO, hedge = AccountInfoInteger(ACCOUNT_MARGIN_MODE) == ACCOUNT_MARGIN_MODE_RETAIL_HEDGING;
    if((demo || !demoOnly) && hedge) return 1;
    if(TimeLocal() - kStart < 60) return -1;                                   // the broker may still be filling in the account

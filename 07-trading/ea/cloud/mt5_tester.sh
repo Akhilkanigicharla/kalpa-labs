@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# A605 (1 Jan 2027): MetaTrader's own strategy tester on the demo server, in a SECOND portable copy of MT5, so the running terminal and
+# its charts are never touched. Demo only: the copy uses the demo login already saved on this server (no password passes here), has no
+# charts and algo trading off, and only runs the tester. Runs at low priority (nice 19). Usage (as root, from the tester workflow):
+#   mt5_tester.sh <kit.zip> <bot folder> <bot name> <settings.set> <from YYYY.MM.DD> <to YYYY.MM.DD> <model 0|1|2|4> <deposit>
+set -euo pipefail
+KIT="$1"; BOTDIR="$2"; BOT="$3"; SET="$4"; FROM="$5"; TO="$6"; MODEL="$7"; DEP="$8"
+for v in "$BOTDIR" "$BOT" "$SET"; do [[ "$v" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad name: $v"; exit 2; }; done
+[[ "$FROM$TO" =~ ^[0-9.]{20}$ && "$MODEL" =~ ^[0124]$ && "$DEP" =~ ^[0-9]+$ ]] || { echo "bad dates, model or deposit"; exit 2; }
+U=mt5; PREFIX=/home/mt5/.wine; LIVE="${PREFIX}/drive_c/Program Files/MetaTrader 5"; T="${PREFIX}/drive_c/Program Files/MT5 Tester"
+as_mt5() { sudo -u "$U" env WINEPREFIX="$PREFIX" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=" DISPLAY=:99 "$@"; }
+free -m | sed -n 2p; command -v rsync >/dev/null || apt-get install -y -qq rsync >/dev/null
+# 1) the copy: program, config (saved demo login) and price history; never the live charts, logs, files or tester agents
+if [ ! -f "${T}/terminal64.exe" ]; then
+  mkdir -p "$T"
+  rsync -a --exclude 'MQL5/Profiles/Charts/' --exclude 'MQL5/Files/' --exclude 'logs/' --exclude 'MQL5/logs/' --exclude 'Tester/' \
+    --exclude 'MQL5/Experts/EA_XAUUSD/' --exclude 'MQL5/Experts/KalpaGold4/' --exclude 'MQL5/Experts/KalpaHalf/' "${LIVE}/" "${T}/"
+  echo "copy made: $(du -sh "$T" | cut -f1)"
+fi
+rm -rf "${T}/MQL5/Profiles/Charts/"*/chart*.chr 2>/dev/null || true
+# 2) the bot and its settings (the tester reads settings from MQL5/Profiles/Tester)
+W="$(mktemp -d)"; unzip -q -o "$KIT" -d "$W"
+[ -f "${W}/${BOTDIR}/${BOT}.ex5" ] && [ -f "${W}/${BOTDIR}/${SET}" ] || { echo "bot or settings not in the kit"; exit 3; }
+mkdir -p "${T}/MQL5/Experts/${BOT}" "${T}/MQL5/Profiles/Tester" "${T}/reports"
+cp -f "${W}/${BOTDIR}/${BOT}.ex5" "${T}/MQL5/Experts/${BOT}/"; cp -f "${W}/${BOTDIR}/${SET}" "${T}/MQL5/Profiles/Tester/"
+chown -R "$U:$U" "$T"
+# 3) the start file: no charts, algo trading off, the tester only, shut down when done
+R="${BOT}_${SET%.set}_${FROM//./}_${TO//./}_m${MODEL}"
+cat > "${PREFIX}/drive_c/kalpa_tester.ini" <<EOF
+[Experts]
+Enabled=0
+AllowLiveTrading=0
+[Tester]
+Expert=${BOT}\\${BOT}.ex5
+ExpertParameters=${SET}
+Symbol=XAUUSD
+Period=M5
+Model=${MODEL}
+ExecutionMode=0
+Optimization=0
+FromDate=${FROM}
+ToDate=${TO}
+ForwardMode=0
+Deposit=${DEP}
+Currency=USD
+Leverage=100
+Report=reports\\${R}
+ReplaceReport=1
+ShutdownTerminal=1
+EOF
+chown "$U:$U" "${PREFIX}/drive_c/kalpa_tester.ini"; rm -f "${T}/reports/${R}".*
+echo "tester start $(date -u +%H:%M:%S) UTC: ${BOT} ${SET} ${FROM}-${TO} model ${MODEL}"
+as_mt5 nice -n 19 timeout 10800 wine "C:/Program Files/MT5 Tester/terminal64.exe" /portable "/config:C:\\kalpa_tester.ini" || echo "terminal exit code $?"
+echo "tester end $(date -u +%H:%M:%S) UTC"; free -m | sed -n 2p
+ls -la "${T}/reports/" | grep -F "$R" || echo "no report written"
+# 4) what the tester said about the history it used (first and last lines of its own logs)
+for f in $(ls -t "${T}/Tester/logs/"*.log 2>/dev/null | head -1) $(ls -td "${T}/Tester/Agent-"* 2>/dev/null | head -1 | sed 's#$#/logs#'); do
+  [ -d "$f" ] && f="$(ls -t "$f"/*.log 2>/dev/null | head -1)"; [ -f "$f" ] || continue
+  echo "--- $(basename "$f")"; iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aiE "history|ticks|synchroniz|begins|final balance|test passed|error|stopped|memory" | head -n 30 | cut -c1-220
+done
+echo "REPORT ${T}/reports/${R}"

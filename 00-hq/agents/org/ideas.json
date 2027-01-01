@@ -8913,6 +8913,22 @@
    "rice": 0.0,
    "id": "IDEA0556",
    "at": "2027-01-01T08:29:28Z"
+  },
+  {
+   "title": "Reliability Audit & Standardization for Low-Volume Roles",
+   "kind": "reliability",
+   "why": "Roles like Lead researcher, Account executive, and Partnerships manager have very low volume (1 task each) and 0 'good' outcomes, with ratings below the Outreach writer's 4.0 stars. This suggests inconsistent output or lack of clear success criteria. Implementing a standardized 'Definition of Done' and quality check process for these roles will improve reliability and prevent lost sales due to inconsistent professional output.",
+   "by": "sales-deal-desk",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0557",
+   "at": "2027-01-01T09:05:34Z"
   }
  ]
 }

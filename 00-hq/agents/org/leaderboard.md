@@ -1,14 +1,14 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-01T08:27:36Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-01T09:05:03Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
 | 1 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 27 (27) | keep |
 | 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 27 (27) | keep |
 | 3 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 27 (27) | keep |
-| 4 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 26 (26) | keep |
-| 5 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 25 (25) | keep |
+| 4 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 26 (26) | keep |
+| 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 26 (26) | keep |
 | 6 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 27 (26) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 32 (30) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★½ 4.5 | 35 (32) | keep |
@@ -50,9 +50,9 @@ _Updated 2027-01-01T08:27:36Z. Stars from reviewer scores, real outcomes and Sir
 | 44 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 29 (4) | keep |
 | 45 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
 | 46 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 26 (3) | keep |
-| 47 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
-| 48 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 6 (1) | keep |
-| 49 | Question bank author (`content-qbank`) | Content | ★★½ 2.5 | 27 (2) | keep |
+| 47 | Question bank author (`content-qbank`) | Content | ★★½ 2.5 | 28 (3) | keep |
+| 48 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
+| 49 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 50 | Owner registry keeper (`exec-dri-keeper`) | Executive and PMO | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 51 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 52 | Product manager, APIs (`product-pm-api`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |

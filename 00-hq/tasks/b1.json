@@ -2710,7 +2710,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for BotBhai: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b1. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -2729,7 +2729,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b1-seo-20261229.md"
+  "output": "00-hq/knowledge/R-b1-seo-20261229.md",
+  "reviewed": "2026-12-31T19:57:50Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "CEO-b1-20261229-1",
@@ -2830,7 +2833,7 @@
   "owner": "Kavi",
   "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
   "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md"
@@ -2848,7 +2851,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b1-post-20261231.md"
+  "output": "00-hq/knowledge/R-b1-post-20261231.md",
+  "reviewed": "2026-12-31T19:57:50Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b1-post-20270101)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-goldfish-20261231",
@@ -2917,7 +2923,7 @@
   "playbook": "marketing-content-creator",
   "title": "BotBhai Salon Outreach Draft",
   "details": "Draft one social post or outreach message for BotBhai targeting salon owners, as this is the first vertical to secure a 'yes'. The draft should be ready for Akhil's approval to send, focusing on the specific pain points of local shops mentioned in the BotBhai offer docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/PLAN.md"
@@ -2934,6 +2940,95 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b1-20261231-1.md"
+  "output": "00-hq/knowledge/CEO-b1-20261231-1.md",
+  "reviewed": "2027-01-01T03:29:16Z",
+  "review_note": "legal: 1. P0 · L3 · \"Fixed monthly price after the pilot (₹1,499 / month for Standard, ₹999 / month for Lite)\" · Rule: One final price; billing interval clear · Fix: Include setup fees (₹2,999 for Standard, ₹1,999 for Lite) as per COMPANY FACTS.;",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b1-post-20270101",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-31T19:27:16Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20270101.md",
+  "reviewed": "2026-12-31T19:57:50Z",
+  "review_note": "claim problems: free-claim \"for free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b1-20270101-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "Outreach drafts for BotBhai (first‑10‑customers plan)",
+  "details": "Write a concise email sequence (initial pitch + two follow‑ups) aimed at local gym, salon and real‑estate owners, highlighting the ₹999/₹4,999 pricing, ROI, and a simple call‑to‑action to schedule a demo. Include placeholders for personalization and a brief FAQ link. Verify that the draft pulls key value points from the product offer doc. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2027-01-01T04:51:02Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20270101-1.md"
+ },
+ {
+  "id": "CEO-b1-20270101-2",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "marketing-content-creator",
+  "title": "Social post draft for BotBhai (rotating industry focus)",
+  "details": "Create a short LinkedIn/Facebook post (max 150 words) that can be rotated daily among gyms, salons, and real‑estate agencies. Emphasize the problem solved, the ₹999 starter price, and a link to request a demo. Include a clear hook and a relevant hashtag. Check that the tone matches the brand voice in the README. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2027-01-01T06:20:29Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "council: openai/gpt-oss-120b, glm-4.7-flash (2 of 2 PASS)",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/CEO-b1-20270101-2.md"
  }
 ]

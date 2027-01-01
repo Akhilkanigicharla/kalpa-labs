@@ -1,41 +1,37 @@
 # OW-first-sales-partnerships · Partnerships manager (Sales): A partner note for exam teachers and video editors
 
-_Agent: Kalpa · model gemini-3.8-flash · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-31T09:55:52Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model qwen/qwen3.8-27b · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2027-01-01T01:51:50Z · status: waits for the free editor (closer.py)_
 
-Question: How should exam teachers and video editors partner with Kalpa Labs to promote Map Story and Chart Story?
+**Kalpa Labs – Map Story Partner Note**
+*(for Exam-Teacher & Video-Editor partners – one-page summary)*
 
-Numbers from COMPANY FACTS:
-- Map Story skill: ₹299 (India only, Razorpay).
-- Chart Story skill: ₹299 (India only, Razorpay).
-- Both skills together: ₹499 (India only, Razorpay).
-- Made-for-you video: ₹499 (India only, Razorpay).
-- Exam kits institute tier: ₹99 per copy, 30 copies minimum (not on sale yet).
+### 1. What the partner gets
 
-### Partner Note: Exam Teachers and Video Editors
+*   **Product access**: The Map Story skill. Requires a paid Claude plan with code execution turned on.
+*   **Co-branding assets**: Logo, banner, and short-copy template from Kalpa Labs brand guidelines.
+*   **Support channel**: Access via website chat and Telegram.
+*   **Early access**: Beta releases of Map Story enhancements before public launch.
+*   **Revenue share**: Commission rate is blank. Sir decides the number.
 
-Kalpa Labs builds visual storytelling tools in Hyderabad. This note covers promotion terms for educators and creators sharing Map Story.
+### 2. What the partner may say
 
-#### What a partner gets
-- A unique referral link or coupon code tracked via Razorpay.
-- Referral payout: [__]% per paid purchase in India, decided by Akhil.
-- Fast creator support via Telegram or email for student queries.
-- Free test access to sample video outputs for classroom use.
+*   **Product description**: “Map Story is a Claude-powered skill that lets creators embed interactive, searchable maps into exam notes, video lessons, or any digital content.”
+*   **Pricing**: “Map Story is priced at ₹299 per skill in India. Payment via Razorpay UPI/card.”
+*   **Requirement**: “Use requires a paid Claude plan with code execution turned on.”
+*   **Audience**: “Ideal for exam teachers creating geography-focused study material and video editors adding location-based storytelling.”
+*   **Support**: “Reach us on Telegram or via the website chat for technical help.”
 
-#### What partners may say
-- Map Story skill is ₹299 in India.
-- Chart Story skill is ₹299 in India.
-- Both skills together are ₹499 in India.
-- Made-for-you video is ₹499 in India and needs no Claude plan.
-- The two standalone skills require a paid Claude plan with code execution turned on.
+### 3. What the partner may NOT say
 
-#### What partners may not say
-- Do not promise guaranteed exam ranks, marks, or outcomes.
-- Do not state that the skills run on Claude free accounts.
-- Do not claim WhatsApp automated delivery or support.
-- Do not offer sales outside India; international orders open soon.
-- Do not create custom discounts without written sign-off from Akhil.
+*   **Guarantee results**: No statements like “will double your student enrolments” or “guaranteed sales boost.”
+*   **Mis-represent pricing**: Do not quote any price other than ₹299 for the skill or claim discounts not listed.
+*   **Imply ownership**: Never say “Kalpa Labs is a subsidiary of …” or any corporate relationship not in official docs.
+*   **Offer unverified features**: Do not mention features not listed in official product facts (e.g., “offline mode,” “AI-generated quizzes”).
+*   **International availability**: Do not state the skill is purchasable outside India. Correct phrasing: “opens soon for buyers outside India.”
 
-#### Bear case
-Partners might promise automated map creation without noting the paid Claude requirement, prompting refund requests and student complaints. Clear upfront notices prevent this risk.
+### 4. Commission
 
-RECOMMEND: Use this note for partner outreach once Akhil fills the commission percentage.
+*   To be defined by Kalpa Labs leadership. Blank for now.
+
+**Prepared for:** Sales-Deal-Desk review
+**Date:** 25 Dec 2026

@@ -1,5 +1,9 @@
 # The crew: Claude builds, Antigravity finds what is wrong (A620, 24 Dec 2026)
 
+**Since 31 Dec 2026 Antigravity may build as well** (Akhil: "I want brain to work with and antigravity"): jobs from the open work list, back as
+drafts. Design, Google's rules and the Google tools table: `00-hq/antigravity/README.md`. Its own work is reviewed by somebody else,
+and it signs what it does in the shared record (`AGENTS.md`).
+
 Akhil, 24 Dec 2026: "Work like this you do all the work antigravity act as review or adult or person who always finds problems or
 loopholes is your code or system what ever and enhance it pass my instructions what I asked to antigravity you work and verify and
 again show me final results".
@@ -11,7 +15,7 @@ again show me final results".
 | **Claude** | Plans and builds the hard work, answers every finding, fixes, tests, writes the final report | Akhil's Claude plan |
 | **Free builder** (PR 257, open models on GitHub) | Small jobs with one test file, day and night | ₹0 |
 | **Company brain and agents** (open models) | Planning, watching, drafts | ₹0 |
-| **Google Antigravity** | The strict outside reviewer. Reads Akhil's own words and the work, and reports bugs, loopholes, security holes, false claims, missed asks and improvements. Never builds, merges, deploys, messages or spends | ₹0, a weekly allowance |
+| **Google Antigravity** | The strict outside reviewer. Reads Akhil's own words and the work, and reports bugs, loopholes, security holes, false claims, missed asks and improvements. Builds jobs from the list as drafts. Never merges, deploys, messages or spends | Akhil's Google plan |
 | **Stand-in reviewer** (`standin.py`) | The same job on free open models, whenever Antigravity isn't signed in or its week is used up | ₹0 |
 
 ## One job, start to finish
@@ -40,6 +44,7 @@ next steps only in its own head. Now each session saves them as it goes, on the 
 |---|---|---|
 | `builder` + `--spec task.json` | the free builder | its next start puts the task on its work list; refused at once, with the reason, when it is out of the builder's limits |
 | `builder` | the free builder | a free reasoning model first turns it into one small task |
+| `antigravity` | Google Antigravity | moved there and back by the heartbeat while it has room; don't set it yourself |
 | `team` + `--world b4` | the free teams | joins that team's queue on its next run (twice an hour) |
 | `claude` | the next Claude session | stays marked as waiting |
 | `akhil` | Akhil | money, accounts, terms, secrets, legal, public posts, customer messages |

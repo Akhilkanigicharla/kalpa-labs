@@ -1,12 +1,16 @@
 # The private office page: the CEO Room and the Kingdom game, kept fresh with no Claude (25 Dec 2026). Notes: 00-hq/office/README.md.
-# Pull request: offline tests only. Timer: sends fresh numbers to the page's own tables every 2 hours; before the page is up it
+# Pull request: offline tests only. Timer: sends fresh numbers to the page's own tables every hour, right after worlds-health; before the page is up it
 # changes nothing. Run workflow > deploy: puts the page up. Only on Akhil's go; it is private, and it is not a site deploy.
 name: office
 on:
   pull_request:
     paths: ["00-hq/office/**", ".github/workflows/office.yml", "00-hq/tools/ceo_room_refresh.sh", "00-hq/tools/ceo_room_data.py"]
   schedule:
-    - cron: "23 1-19/2 * * *"   # every 2 hours, 06:53 to 00:53 IST
+    - cron: "23 1-19/2 * * *"   # backup only: GitHub's own clock skips runs (none came on 31 Dec 2026 at 11:23 or 13:23 UTC)
+  workflow_run:   # the real clock: worlds-health is started every hour, on time, by the server's timer
+    workflows: ["worlds-health"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       action: { description: "refresh (new numbers) | deploy (put the page up; needs Akhil's go)", default: "refresh" }
@@ -59,13 +63,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || secrets.CEO_CHAT_ID }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}   # his private chat, as in the daily brief
         run: |
           DOOR=$(openssl rand -hex 16); echo "::add-mask::$DOOR"; export DOOR
           BRAIN_KEY=$(printf 'kalpa-office brain' | openssl dgst -sha256 -hmac "$TELEGRAM_BOT_TOKEN" | sed 's/.* //'); echo "::add-mask::$BRAIN_KEY"; export BRAIN_KEY   # made from the bot's key, so nobody has to save a new one
           python3 00-hq/office/deploy.py
   refresh:
-    if: github.event_name != 'pull_request' && inputs.action != 'deploy'
+    if: ${{ github.event_name != 'pull_request' && inputs.action != 'deploy' && (github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion != 'cancelled')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

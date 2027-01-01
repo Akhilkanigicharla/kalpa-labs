@@ -360,9 +360,9 @@ systemctl daemon-reload; systemctl enable --now kalpa-telegram.timer
 ok "kill switch (sudo kalpa-kill stop|close|off) and Telegram alerts timer installed"
 systemctl daemon-reload
 systemctl stop kalpa-mt5 2>/dev/null || true; pkill -f terminal64.exe || true; sleep 3
-# Release check 27 Nov: drop saved charts so only the start-up chart (new preset) runs the EA;
-# a restored old chart would take the EA's one-instance lock with the old settings
+# Release check 27 Nov: drop saved charts (an old one would take the EA's lock with old settings); A601: GOLD4=1 adds KalpaGold4's two
 rm -f "${MT5_DIR}/MQL5/Profiles/Charts/"*/chart*.chr
+if [ "${GOLD4:-0}" = "1" ] && [ "$DRY_RUN" != "1" ]; then . "$(dirname "$SRC_DIR")/cloud/install_gold4.sh"; fi
 if [ "${NEW_ACCOUNT:-0}" = "1" ] && ls "${MT5_DIR}/MQL5/Files/"EA_XAUUSD_*.txt >/dev/null 2>&1; then
   B="${MT5_DIR}/MQL5/Files/old-account-$(date +%Y%m%d-%H%M%S)"
   mkdir -p "$B"; mv "${MT5_DIR}/MQL5/Files/"EA_XAUUSD_*.txt "$B/"; chown -R "${MT5_USER}:${MT5_USER}" "$B"

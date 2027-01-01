@@ -1,0 +1,48 @@
+"""A601: KalpaGold4 (formula + its grid, from the gold brain thread) goes on two more XAUUSD M5 charts of the DEMO beside
+EA_XAUUSD, only when the install job's gold4 box is ticked. A problem there never stops EA_XAUUSD from starting."""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CLOUD = ROOT / "07-trading" / "ea" / "cloud"
+G4 = ROOT / "07-trading" / "ea" / "kalpa_gold4"
+INST = (CLOUD / "install_gold4.sh").read_text()
+SETUP = (CLOUD / "setup_mt5_free_cloud.sh").read_text()
+WF = (ROOT / ".github" / "workflows" / "gold-bot-deploy.yml").read_text()
+SRC = (G4 / "KalpaGold4.mq5").read_text()
+
+
+def _sets(n):
+    return {l.split("=", 1)[0]: l.split("=", 1)[1].strip() for l in (G4 / n).read_text().splitlines() if "=" in l and not l.startswith(";")}
+
+
+def test_only_when_asked_and_after_old_charts_are_dropped():
+    rm = SETUP.index('rm -f "${MT5_DIR}/MQL5/Profiles/Charts/"*/chart*.chr')
+    src = SETUP.index('if [ "${GOLD4:-0}" = "1" ] && [ "$DRY_RUN" != "1" ]; then . "$(dirname "$SRC_DIR")/cloud/install_gold4.sh"; fi')
+    start = SETUP.index("systemctl restart kalpa-xvfb kalpa-mt5")
+    assert rm < src < start
+    assert re.search(r"gold4:\s*\n\s*description:.*\n\s*type: boolean\n\s*default: false", WF)
+
+
+def test_never_stops_the_main_bot():
+    assert "fail " not in INST and INST.count("return 0") == 2
+
+
+def test_two_m5_charts_with_their_own_settings():
+    assert "period_type=0\\nperiod_size=5" in INST and "name=KalpaGold4" in INST and "expertmode=5" in INST
+    assert "g4_chart chart02.chr" in INST and "Gold4_formula_demo.set" in INST
+    assert "g4_chart chart03.chr" in INST and "Gold4_grid_demo.set" in INST
+    assert "printf '\\xff\\xfe'; iconv -f UTF-8 -t UTF-16LE" in INST   # MT5's own chart file encoding
+
+
+def test_demo_only_two_percent_and_own_magic():
+    f, g = _sets("Gold4_formula_demo.set"), _sets("Gold4_grid_demo.set")
+    for s in (f, g):
+        assert s["InpDemoOnly"] == "true" and float(s["InpOpenRiskCapPct"]) <= 2.0
+    assert f["InpMagicBase"] == "770400" and g["InpMagicBase"] == "770500"
+    assert "GOLD4 refuses: this is not a demo account" in SRC and "return INIT_FAILED" in SRC
+
+
+def test_daily_gate_and_start_check():
+    assert "kalpa-gold4-gate.timer" in INST and "OnCalendar=*-*-* 00:30:00 UTC" in INST and "python3 -I" in INST
+    assert 'grep -c "GOLD4 start: XAUUSD"' in WF and 'cp -r 07-trading/ea/kalpa_gold4 "$K/"' in WF

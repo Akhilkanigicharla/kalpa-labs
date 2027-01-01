@@ -11,6 +11,10 @@ on:
         type: choice
         default: Demo_v12_E8rules_10K.set
         options: [Demo_v12_E8rules_10K.set, Demo_v14_E8rules_10K.set, Demo_v15_brain_10K.set, Demo_v16_alltf_10K.set, Demo_v17_stack_10K.set, Demo_v18_noemt_10K.set, Demo_v19_wildgold_10K.set, Demo_v20_desk_10K.set, Demo_v21_guard_10K.set, Demo_v22_lock_10K.set, Demo_v22b_akhil_10K.set, Demo_v23_brain_10K.set, Demo_v24_size_10K.set, Demo_v25_noloss_10K.set, Demo_v25b_rule_10K.set, Demo_v26_nofloor_10K.set, Demo_v26b_rule_10K.set, Demo_v27_final_10K.set, Demo_v28_active10_10K.set, Demo_v29_min5_10K.set, Demo_v30_grid_10K.set, Demo_v31_capall_10K.set, E8_Pro_10K_v12_challenge.set, E8_Pro_10K_v12_funded.set]
+      gold4:
+        description: "A601: also put KalpaGold4 (formula + its grid, demo only) on two more XAUUSD M5 charts"
+        type: boolean
+        default: false
 permissions: { contents: read }
 concurrency: { group: gold-bot-deploy, cancel-in-progress: false }
 jobs:
@@ -23,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           K=kit; mkdir -p "$K"
-          cp -r 07-trading/ea/phase5/EA_XAUUSD "$K/"; cp -r 07-trading/ea/phase5/presets "$K/"; cp -r 07-trading/ea/cloud "$K/"
+          cp -r 07-trading/ea/phase5/EA_XAUUSD "$K/"; cp -r 07-trading/ea/phase5/presets "$K/"; cp -r 07-trading/ea/cloud "$K/"; cp -r 07-trading/ea/kalpa_gold4 "$K/"
           (cd "$K" && zip -qr ../Kalpa_Gold_EA_v12_E8.zip .)
           ls -la Kalpa_Gold_EA_v12_E8.zip
       - name: SSH key
@@ -35,7 +39,7 @@ jobs:
           printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::server $HOST does not answer on SSH (stopped or reclaimed?)"; exit 1; }
       - name: Copy and install (keeps the saved MT5 login)
-        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", PRESET: "${{ inputs.preset || 'Demo_v14_E8rules_10K.set' }}" }
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", PRESET: "${{ inputs.preset || 'Demo_v14_E8rules_10K.set' }}", GOLD4: "${{ inputs.gold4 && '1' || '0' }}" }
         run: |
           set -euo pipefail
           [[ "$PRESET" =~ ^(Demo_|E8_)[A-Za-z0-9._-]+\.set$ ]] || { echo "::error::preset not allowed"; exit 1; }
@@ -45,7 +49,7 @@ jobs:
           # (11 Dec, exit 255), so the install must not depend on this connection. Then poll its log.
           # PRESET is checked above and is meant to expand on this side
           # shellcheck disable=SC2029
-          ssh "${O[@]}" "$U@$HOST" "rm -f ~/kalpa-deploy.log; sudo nohup env KEEP_LOGIN=1 PRESET=$PRESET bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip > ~/kalpa-deploy.log 2>&1 < /dev/null &"
+          ssh "${O[@]}" "$U@$HOST" "rm -f ~/kalpa-deploy.log; sudo nohup env KEEP_LOGIN=1 PRESET=$PRESET GOLD4=$GOLD4 bash ~/setup_mt5_free_cloud.sh ~/Kalpa_Gold_EA_v12_E8.zip > ~/kalpa-deploy.log 2>&1 < /dev/null &"
           for _ in $(seq 1 80); do
             sleep 30
             # A481: read the whole log; the closing hints after "==> Done" are longer than a short tail (11 Dec run waited 40 min after a good install)
@@ -79,6 +83,22 @@ jobs:
           grep -q "INITIALIZATION COMPLETE" <<<"$out" || { echo "::error::no INITIALIZATION COMPLETE after the last start"; bad=1; }
           if grep -q "trading allowed" <<<"$out"; then grep -qE "terminal=1 expert=1 account=1 account_experts=1" <<<"$out" || { echo "::error::the EA started but trading is not allowed"; bad=1; }; fi
           exit $bad
+      - name: KalpaGold4 started check (A601, only when gold4 is ticked)
+        if: ${{ inputs.gold4 }}
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -uo pipefail
+          out=$(ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' <<'REMOTE'
+          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
+          echo "== charts"; sudo ls "$M/MQL5/Profiles/Charts/Default/"
+          echo "== terminal journal"; sudo iconv -f UTF-16LE -t UTF-8 "$M/logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d '\r' | grep -aE "KalpaGold4|EA_XAUUSD \(|automated trading" | tail -n 12 | cut -c1-220
+          echo "== experts log"; sudo iconv -f UTF-16LE -t UTF-8 "$M/MQL5/Logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d '\r' | grep -a "GOLD4" | tail -n 8 | cut -c1-220
+          echo "== gate file"; sudo cat "$M/MQL5/Files/gold4_gate.csv" 2>/dev/null; systemctl is-active kalpa-gold4-gate.timer
+          REMOTE
+          )
+          echo "$out" | sed -E 's/[0-9]{7,}/(n)/g'
+          n=$(grep -c "GOLD4 start: XAUUSD" <<<"$out"); [ "$n" -ge 2 ] || { echo "::error::KalpaGold4 did not start on both charts ($n of 2)"; exit 1; }
+          if grep -q "GOLD4 refuses" <<<"$out"; then echo "::error::KalpaGold4 refused to start"; exit 1; fi
       - name: Remove the key
         if: always()
         run: rm -f ~/.ssh/oracle

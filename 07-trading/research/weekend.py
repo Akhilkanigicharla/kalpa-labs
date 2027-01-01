@@ -21,6 +21,7 @@ import gold_brain as G  # noqa: E402
 import high_win_more as M5  # noqa: E402
 import self_update as S  # noqa: E402
 import ten_a_day as T  # noqa: E402
+from winner_anatomy import utc_to_srv  # noqa: E402
 
 EA, LOG = HERE.parent / "ea", []; ns = lambda v: np.asarray(v).astype("datetime64[ns]"); W13 = 13; OWN = 5.0  # noqa: E731
 
@@ -33,13 +34,18 @@ def to_utc(srv):
     ny = pd.DatetimeIndex(srv) - pd.Timedelta("7h"); return ny.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
 
 
+def broker_utc(t):
+    """The demo broker's server clock is UTC+2 in winter and UTC+3 in summer on Europe's dates (its own prices, 26 to 30 October 2026: gold opens at 00:00, not 01:00). New York + 7 hours is right outside two to three weeks in March and one in autumn."""
+    return pd.DatetimeIndex(t).tz_localize("Europe/Athens", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
+
+
 def broker(price, folder, out):
     """The same with the broker's own 1-minute prices (branch mt5-tester-results, written by the demo server) after the public file's last minute; None when they aren't there or aren't newer."""
     f = Path(folder) / "prices_XAUUSD_M1.csv"
     if not f.exists(): return None
-    b = pd.read_csv(f); b.index = pd.to_datetime(b.time_server, format="%Y.%m.%d %H:%M"); b = b[~b.index.duplicated()].sort_index(); m = B.prices(price); j = m.index.intersection(b.index); add = b[b.index > m.index[-1]]
+    b = pd.read_csv(f); b["utc"] = broker_utc(pd.to_datetime(b.time_server, format="%Y.%m.%d %H:%M")); b = b[b.utc.notna()]; b.index = utc_to_srv(pd.DatetimeIndex(b.utc).tz_localize(None)); b = b[~b.index.duplicated()].sort_index(); m = B.prices(price); j = m.index.intersection(b.index); add = b[b.index > m.index[-1]]
     if len(add) < 300 or len(j) < 1000: return None
-    off = (b.close[j] - m.close[j]); d = pd.read_parquet(price); n = add[["open", "high", "low", "close"]].copy(); n["vol"] = add.tick_volume.values * float(m.vol[j].sum() / max(b.tick_volume[j].sum(), 1)); n.insert(0, "time_utc", to_utc(add.index)); n = n.dropna(); n["time_utc"] = n.time_utc.astype(d.time_utc.dtype) if d.time_utc.dt.tz is not None else n.time_utc.dt.tz_localize(None).astype(d.time_utc.dtype)
+    off = (b.close[j] - m.close[j]); d = pd.read_parquet(price); n = add[["open", "high", "low", "close"]].copy(); n["vol"] = add.tick_volume.values * float(m.vol[j].sum() / max(b.tick_volume[j].sum(), 1)); n.insert(0, "time_utc", add.utc.values); n["time_utc"] = pd.DatetimeIndex(n.time_utc).tz_localize("UTC"); n = n.dropna(); n["time_utc"] = n.time_utc.astype(d.time_utc.dtype) if d.time_utc.dt.tz is not None else n.time_utc.dt.tz_localize(None).astype(d.time_utc.dtype)
     p = Path(out) / "m1.parquet"; pd.concat([d, n[[c for c in d.columns if c in n]]], ignore_index=True).to_parquet(p, index=False); back = B.prices(p); say("PRICES", dict(source="the broker's own 1-minute prices after the public file's last minute", public_file_ends=str(m.index[-1]), minutes_added=len(n), last=str(back.index[-1]), minutes_in_both=len(j), broker_minus_public_in_dollars=[round(float(off.quantile(q)), 2) for q in (.05, .5, .95)])); return p
 
 

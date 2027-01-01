@@ -178,3 +178,13 @@
 {"at": "2026-12-31T08:53:06+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
 {"at": "2026-12-31T10:04:14+00:00", "team": "marketing", "kind": "handoff", "ref": "M-hq-site-2026w53-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
 {"at": "2026-12-31T11:27:42+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-copy", "to": "Kavi", "note": "Ankush -> Kavi"}
+{"at": "2026-12-31T21:55:08+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-carousel", "to": "Chitra", "note": "Kavi -> Chitra"}
+{"at": "2026-12-31T21:55:08+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-reel", "to": "Natya", "note": "Kavi -> Natya"}
+{"at": "2026-12-31T21:55:08+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-image", "to": "Rekha", "note": "Kavi -> Rekha"}
+{"at": "2026-12-31T21:55:08+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
+{"at": "2026-12-31T21:55:08+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-hindi", "to": "Vani", "note": "Kavi -> Vani"}
+{"at": "2026-12-31T21:55:08+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-seo", "to": "Sutra", "note": "Kavi -> Sutra"}
+{"at": "2026-12-31T21:55:08+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-outreach", "to": "Doot", "note": "Kavi -> Doot"}
+{"at": "2027-01-01T08:58:50+00:00", "team": "marketing", "kind": "request", "ref": "M-hq-book1-part107-launch-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2027-01-01T09:21:51+00:00", "team": "marketing", "kind": "start", "ref": "M-b8-chart-story-2026w53", "to": "advisory", "note": "campaign started for b8-chart-story"}
+{"at": "2027-01-01T09:21:51+00:00", "team": "marketing", "kind": "handoff", "ref": "M-hq-book1-part107-launch-copy-r3", "to": "Kavi", "note": "legal findings back to Kavi"}

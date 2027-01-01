@@ -94,7 +94,7 @@ async function exportFile(kind) {
   const on = settings.mask !== false;
   for (const r of lastRecords) if (r.customer) await mask(r.customer);
   const m = (c) => (on ? masks.get(c) || c : c);
-  const stamp = new Date().toISOString().slice(0, 10);
+  const stamp = new Date().toLocaleDateString("en-CA");
   if (kind === "focus") post({ type: "download", kind, name: `ledger-peaks-usage-${stamp}.csv`, text: csv(FOCUS_COLS, focusRows(lastRecords, m)) });
   else if (kind === "summary" && lastSummary) {
     const [h, ...rows] = summaryRows(lastSummary, m);

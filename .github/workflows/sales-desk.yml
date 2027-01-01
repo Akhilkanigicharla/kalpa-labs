@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 00-hq/sales/desk/test_desk.py
+      - run: python3 00-hq/sales/desk/test_demo_prep.py  # A632 BotBhai demo card from a shop's public listing
   desk:
     if: github.event_name != 'pull_request' && vars.SALES_DESK == 'on'
     needs: test

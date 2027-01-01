@@ -66,7 +66,7 @@ assert "Disputed, both shown" in out and "confirmed by fam-b" in how
 assert P.reply("gold bot win rate", idx, say(["e999", "rm -rf"]), yes)[0] == "Not in the record."  # ids not in the list
 assert P.reply("gold bot win rate", idx, say([fact_id]), no)[0] == "Not in the record."  # the second family says no
 assert P.reply("why did the site fail", idx, say([ids["site: home page white"]]), yes)[0] == "Not in the record."  # purpose, not a failure cause
-assert P.reply("why is the page white now", idx, say([ids["site: home page white"]]), yes)[0].startswith("From the PR's own text")
+assert "Why: From the PR's own text" in P.reply("why is the page white now", idx, say([ids["site: home page white"]]), yes)[0]
 assert P.reply("what can people buy", idx, say(["L:sale"]), yes)[0].startswith("On sale")
 assert "for 2026-12-31" in P.reply("what happened on 31 december", idx, say(["L:day:2026-12-31"]), yes)[0]
 assert P.reply("anything", idx, lambda m: ("I think the answer is 42", "fam-a"), yes)[0] == "Not in the record."

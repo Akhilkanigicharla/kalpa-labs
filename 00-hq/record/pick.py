@@ -47,10 +47,11 @@ LIST:
 """
 CHECK_SYS = "You check whether an answer answers a question. " + DATA.replace("only pick ids", "only say yes or no")
 CHECK = """Which of the numbered ANSWERS below directly answer the QUESTION? The question may be in English, Telugu or
-Tenglish. An answer counts if it gives what the person asked for: the reason for a why question, the figure, the person,
+Tenglish. An answer counts if it gives what the person asked for: the reason for a why question (figures that show how it
+happens, such as how few trades win, are a reason), the figure, the person,
 the state or the list asked about, even when it is bad news, a "no" or "not tested", and even with extra detail.
-It does not count if it is about a different thing, gives a cause for something else (a pause or a spent limit is not
-the cause of a run or test that failed unless the answer says that run failed), or only shares a few words.
+It does not count if it is about a different thing, gives a cause for something else (a pause or a spent limit that keeps changes from going
+live is not why a deploy, run or test failed, unless the answer says that one failed), or only shares a few words.
 Reply with JSON only: {{"yes": [1]}} with the numbers that answer, or {{"yes": []}} when none does.
 
 <question>{q}</question>
@@ -190,7 +191,8 @@ def show(pid, by, question, lists, now, idx=None):
         return None
     chk = f"checked by {it['checked_by']}" if it.get("checked_by") else "not checked yet"
     still = f" Still open: {it['next']}." if it.get("next") else ""
-    return f"{cause.rstrip('.')}.{still} (Recorded by {A.who_line(it)}, {'seen' if it.get('known') == 'seen' else 'inferred'}, {chk}.)"
+    what = it["changed"].rstrip(".")
+    return f"{what}. Why: {cause.rstrip('.')}.{still} (Recorded by {A.who_line(it)}, {'seen' if it.get('known') == 'seen' else 'inferred'}, {chk}.)"
 
 
 def exact(question, by):

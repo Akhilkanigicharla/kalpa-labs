@@ -65,7 +65,7 @@ lines, by = P.items(idx)
 pid = {it["changed"]: k for k, (_, it) in by.items()}
 now = datetime(2026, 12, 31, 12, tzinfo=timezone.utc)
 assert "1 trade in 4" in P.show(pid["gold bot audit"], by, "Tell me why the gold bot is like this", {}, now, idx)
-assert P.show(pid["page made white"], by, "page white ga enduku undi", {}, now, idx).startswith("From the PR")
+assert "Why: From the PR" in P.show(pid["page made white"], by, "page white ga enduku undi", {}, now, idx)
 assert "fixed the broken menu" in P.show(pid["fixed the broken menu"], by, "who fixed the broken thing", {}, now, idx)
 assert P.show(pid["page made white"], by, "why did the jobs come back empty", {}, now, idx) is None
 # 9. a fact shows its date and note; a line shows how the writer is known; a real figure prints before a simulated one

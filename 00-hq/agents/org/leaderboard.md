@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-01T12:00:34Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-01T12:25:18Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -8,8 +8,8 @@ _Updated 2027-01-01T12:00:34Z. Stars from reviewer scores, real outcomes and Sir
 | 2 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 35 (32) | keep |
 | 3 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
 | 4 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 98 (78) | keep |
-| 5 | Product and UI designer (`design-ui`) | Design | ★★★★ 4.0 provisional | 8 (8) | keep |
-| 6 | Brand designer (`design-brand`) | Design | ★★★★ 4.0 provisional | 8 (8) | keep |
+| 5 | Brand designer (`design-brand`) | Design | ★★★★ 4.0 provisional | 9 (9) | keep |
+| 6 | Product and UI designer (`design-ui`) | Design | ★★★★ 4.0 provisional | 8 (8) | keep |
 | 7 | Voice and narration (`content-voice`) | Content | ★★★★ 4.0 provisional | 8 (8) | keep |
 | 8 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
 | 9 | Video producer and editor (`content-video`) | Content | ★★★★ 4.0 provisional | 9 (8) | keep |

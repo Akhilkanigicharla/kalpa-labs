@@ -9105,6 +9105,22 @@
    "rice": 0.0,
    "id": "IDEA0568",
    "at": "2027-01-01T12:01:12Z"
+  },
+  {
+   "title": "Standardize Low-Volume Roles",
+   "kind": "process",
+   "why": "Lead researcher, Account executive, and Partnerships manager have 0 good tasks out of 1. This suggests a lack of clear SOPs or training for these critical sales roles, leading to lost opportunities.",
+   "by": "sales-deal-desk",
+   "reach": 3.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0569",
+   "at": "2027-01-01T12:25:19Z"
   }
  ]
 }

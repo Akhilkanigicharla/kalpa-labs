@@ -4856,7 +4856,7 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2027-01-01T02:26:36Z",
+  "updated": "2027-01-01T02:52:24Z",
   "kind": "long",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
@@ -4978,5 +4978,21 @@
   "role": "mkt-community",
   "checker": "mkt-gate",
   "proof": "17 numbered drafts, each fact in the files"
+ },
+ {
+  "id": "R-b3-tip-20270101",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "todo",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator"
  }
 ]

@@ -5,8 +5,8 @@
   "Wait for the checks on pull request 460, then merge it only after Akhil's yes. The table was refreshed by hand on 1 Jan 2027; the sync job itself works and needs no new secret."
  ],
  "waits": "akhil",
- "status": "open",
- "touched": "2027-01-01T15:29:02+00:00",
+ "status": "done",
+ "touched": "2027-01-01T15:45:49+00:00",
  "pr": 460,
  "at": "2027-01-01T15:29:02+00:00"
 }

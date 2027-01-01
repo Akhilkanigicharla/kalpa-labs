@@ -138,6 +138,13 @@ assert two[2] == "answered" and "(1 of 2)" in two[1] and two[0].count("\n") == 0
 assert P.yes_numbers("yes", 1) == [1] and P.yes_numbers("yes", 2) == [] and P.yes_numbers('{"yes": [5, 1, 1]}', 2) == [1]
 n = E.score([{"q": "gold results", "expect": "none"}], idx2, lambda m: (json.dumps({"ids": ["#1"]}), "a:x"), lambda m, f: (None, None), pause=0)
 assert n["no result"] == 1 and n["wrong"] == 0, n
+# tune run 53143756986: an empty model reply is no pick (not "none fits"); a failure-why takes only the same trouble
+empty = P.reply("gold results", idx2, lambda m: ("", "a:x"), lambda m, f: ('{"yes": [1]}', "b:y"), now=now)
+assert empty[2] == "no_model", empty
+assert not P.same_trouble("why did the deploy fail", ("entry", {"changed": "Site deploys paused until the cycle resets", "cause": "credits ran out"}))
+assert P.same_trouble("why was the 6047 number wrong", ("entry", {"changed": "fixed", "cause": "a replay error"}))
+assert P.same_trouble("gold bot enduku loss lo undi", ("entry", {"changed": "gold loses 3 in 4", "cause": ""}))
+assert P.same_trouble("why is the site not updating", ("entry", {"changed": "paused", "cause": ""}))
 # 13. the back-fill reads to the last second of its day
 assert "T23:59:59Z" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "backfill.py")).read()
 print("review of PR 423: all checks passed")

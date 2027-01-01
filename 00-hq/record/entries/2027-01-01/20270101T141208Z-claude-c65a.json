@@ -1,0 +1,21 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "c65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "The brain must give one right answer from the work record (question test: 18 of 20 right, none wrong)",
+ "changed": "Record answers: an empty model reply now counts as no answer (the next model is asked), and a why question about a failure, stop or loss only takes a cause that names the same kind of trouble",
+ "where": [
+  "PR423"
+ ],
+ "proof": [
+  "run:53143756986"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "cause": "Tune run 53143756986 scored 14 of 20: four questions were lost because a free model sent back nothing and that was read as nothing fits, and a deploy pause was taken as why a deploy failed",
+ "next": "Tune again; then the unseen 20",
+ "at": "2027-01-01T14:12:08Z",
+ "id": "20270101T141208Z-claude-c65a"
+}

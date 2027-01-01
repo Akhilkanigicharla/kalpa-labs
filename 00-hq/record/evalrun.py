@@ -58,6 +58,8 @@ def call(messages, not_family=None):
             continue
         try:
             text = post(key, url, model, messages)
+            if not (text or "").strip():
+                raise ValueError("empty reply")  # an empty reply is no answer: ask the next family
             CALLS["ok"] += 1
             return text, f"{fam}:{model}"
         except Exception as e:  # noqa: BLE001  the next family

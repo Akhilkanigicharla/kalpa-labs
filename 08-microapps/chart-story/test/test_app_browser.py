@@ -142,6 +142,41 @@ def run(browser, base, scheme):
     ctx.close()
 
 
+def run_titles(browser, base):
+    """The title that the years make for a customer who typed none: it follows their numbers, and never touches a typed one."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True)
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    routes(page)
+    page.goto(base + "/chart-story/")
+    page.wait_for_function("document.documentElement.classList.contains('ready')", timeout=15000)
+
+    def paste(text, count):
+        page.fill("#paste", text)
+        expect(page.locator("#grid-count")).to_have_text(count, timeout=4000)
+    paste("Team,2021,2022,2023\nAsha,120,180,260\nRavi,200,210,230", "2 names × 3 periods")
+    check("[titles] the example's title is replaced by the years", page.input_value("#title") == "2021 - 2023", page.input_value("#title"))
+    page.click("#add-period")
+    check("[titles] an added year moves the title", page.input_value("#title") == "2021 - 2024", page.input_value("#title"))
+    first = page.locator("#grid input.head").first
+    first.fill("2019")
+    first.press("Tab")
+    check("[titles] a renamed year moves the title", page.input_value("#title") == "2019 - 2024", page.input_value("#title"))
+    page.click("#t-design")
+    page.fill("#title", "పాయింట్లు 🏏 <b>2026</b>")
+    page.click("#t-data")
+    paste("Shop,2010,2020\nA,1,2\nB,3,4\nC,5,6", "3 names × 2 periods")
+    check("[titles] a typed title stays with new numbers", page.input_value("#title") == "పాయింట్లు 🏏 <b>2026</b>", page.input_value("#title"))
+    page.click("#t-design")
+    page.fill("#title", "")
+    page.click("#t-data")
+    paste("Shop,2015\nA,1\nB,3", "2 names × 1 periods")
+    check("[titles] an emptied title is filled again, one year alone", page.input_value("#title") == "2015", page.input_value("#title"))
+    check("[titles] no page errors", not errors, "; ".join(errors[:3]))
+    ctx.close()
+
+
 def run_pro(browser, base):
     ctx = browser.new_context(viewport={"width": 390, "height": 844})
     ctx.add_init_script(f"localStorage.setItem('kalpa-unlock:chartstory-pro', {json.dumps(json.dumps(UNLOCK))})")
@@ -172,6 +207,7 @@ def main():
         browser = p.chromium.launch()
         for scheme in ("light", "dark"):
             run(browser, base, scheme)
+        run_titles(browser, base)
         run_pro(browser, base)
         browser.close()
     srv.shutdown()

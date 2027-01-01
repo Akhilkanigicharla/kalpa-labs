@@ -44,11 +44,15 @@ export async function openExport() {
   planNow();
 }
 export let planned = null;
+let asked = 0; // each choice of size asks the browser again; only the newest answer counts
 export async function planNow() {
+  const mine = ++asked;
   $("x-go").disabled = true;
   text($("x-plan"), "Checking what this device can make…");
   const env = { VideoEncoder: window.VideoEncoder, MediaRecorder: window.MediaRecorder, canvasStream: typeof HTMLCanvasElement !== "undefined" && "captureStream" in HTMLCanvasElement.prototype };
-  planned = await pickEncoder(env, { aspect: story().aspect, quality: wanted, fps: story().fps });
+  const plan = await pickEncoder(env, { aspect: story().aspect, quality: wanted, fps: story().fps });
+  if (mine !== asked) return;
+  planned = plan;
   text($("x-plan"), describePlan(planned, app.compiled.total));
   $("x-go").disabled = planned.kind === "none" || (story().style === "night" && !app.pro.pro);
 }

@@ -1,47 +1,74 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 1,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 10,
-  "GEMINI_API_KEY|gemma-4-31b-it": 22,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 9,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 20,
-  "KL_LOCAL_URL|local/gpt-oss-20b": 4,
-  "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 2,
-  "ZAI_API_KEY|glm-4.7-flash": 20
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 2,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 3,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 19,
+  "GEMINI_API_KEY|gemma-4-31b-it": 35,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 6,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 1,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 8,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 6,
+  "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 5,
+  "ZAI_API_KEY|glm-4.7-flash": 15
  },
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "google_date": "2026-12-31",
- "spent": [
-  "OPENROUTER_API_KEY"
- ],
+ "spent": [],
  "spent_models": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": "2027-01-01T00:00:00Z"
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": "2027-01-02T00:00:00Z",
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": "2027-01-02T00:00:00Z",
+  "GROQ_API_KEY|openai/gpt-oss-120b": "2027-01-01T06:58:37Z"
  },
  "tokens": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
-   30446,
-   5372,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": [
+   12873,
+   8000,
    0
   ],
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": [
+   15516,
+   16000,
+   0
+  ],
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
+   87113,
+   22394,
+   10226
+  ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
-   36234,
-   4897,
+   164290,
+   25255,
+   32730
+  ],
+  "GROQ_API_KEY|openai/gpt-oss-120b": [
+   1684,
+   497,
+   0
+  ],
+  "GROQ_API_KEY|openai/gpt-oss-20b": [
+   7765,
+   8000,
    0
   ],
   "GROQ_API_KEY|qwen/qwen3.8-27b": [
-   5772,
-   479,
+   4491,
+   2388,
    0
   ],
-  "KL_LOCAL_URL|local/gpt-oss-20b": [
-   27879,
-   2827,
-   5788
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [
+   83980,
+   109962,
+   17408
+  ],
+  "OPENROUTER_API_KEY|z-ai/glm-5.3:free": [
+   42837,
+   96000,
+   0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   216726,
-   56323,
-   116941
+   7677,
+   288,
+   4
   ]
  }
 }

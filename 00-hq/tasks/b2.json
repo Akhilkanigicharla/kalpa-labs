@@ -905,13 +905,27 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for Kalpa Photo Studio",
   "details": "From the UX check and README of Photo Studio (ranked first to earn, 11 Dec), pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, in which file, and how to test it on a phone. Never change a photo rule number in specs.json: those come only from official pages. No new colours or fonts (Kalpa design system).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/design/ux-check.md",
    "02-jobcard/apps/photo-studio/README.md"
   ],
   "created": "2027-01-01T00:00:00Z",
-  "recurring": "enhance"
+  "recurring": "enhance",
+  "updated": "2026-12-31T20:50:51Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-enhance-20270101.md",
+  "reviewed": "2027-01-01T01:00:09Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The third improvement incorrectly points to app.js for translations and the test is not specific enough to verify language support.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-seo-photo-20270101",
@@ -920,7 +934,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
   "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json",
    "02-jobcard/apps/photo-studio/README.md"
@@ -928,7 +942,19 @@
   "created": "2027-01-01T00:00:00Z",
   "recurring": "seo-photo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-31T19:27:29Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-31T20:25:52Z",
+  "kind": "extract",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-seo-photo-20270101.md",
+  "reviewed": "2027-01-01T01:00:09Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft cites a source and date that may not match specs.json and incorrectly labels the privacy statement as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  }
 ]

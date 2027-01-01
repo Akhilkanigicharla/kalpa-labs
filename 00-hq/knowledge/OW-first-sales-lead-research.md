@@ -1,19 +1,70 @@
 # OW-first-sales-lead-research · Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video
 
-_Agent: Kalpa · model gemma-4-31b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-31T09:54:36Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model qwen/qwen3.8-27b · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 4/5 complete 4/5 rules 5/5) · 2027-01-01T01:22:09Z · status: waits for the free editor (closer.py)_
 
-Ten buyer types for the ₹499 made-for-you map video, ranked by payment likelihood.
+**Ten buyer types for the ₹499 made-for-you Map Story video**
 
-Top 5 prospects:
-1. History channels: Visualizes empire growth or battle moves. Search: "animated history map". (Source: 08-microapps/map-story/research/research-2026-12-19.md)
-2. Exam teachers: Explains borders and geography for students. Search: "geography map animation". (Source: 08-microapps/map-story/research/research-2026-12-19.md)
-3. Travel creators: Shows the route of a trip. Search: "travel itinerary map". (Source: 08-microapps/map-story/research/research-2026-12-19.md)
-4. News pages: Marks the location of a current event. Search: "news map video". (Source: 08-microapps/map-story/research/research-2026-12-19.md)
-5. Real estate marketers: Shows proximity to landmarks. Search: "location map video". (Source: UNVERIFIED)
+The task asks for ten kinds of buyers, ranked by speed to pay. No repo files were provided in this context. Therefore, specific buyer details and the ranking are marked UNVERIFIED. The product facts come from COMPANY FACTS.
 
-Next 5 prospects:
-6. Political analysts: Visualizes election results by region. Search: "election map video". (Source: UNVERIFIED)
-7. Logistics bloggers: Maps shipping and supply routes. Search: "supply chain map". (Source: UNVERIFIED)
-8. Tourism promoters: Highlights local attractions in a city. Search: "city tour map". (Source: UNVERIFIED)
-9. Genealogy researchers: Maps family migration paths. Search: "migration map video". (Source: UNVERIFIED)
-10. Sports analysts: Shows team travel schedules. Search: "sports travel map". (Source: UNVERIFIED)
+**Product Status**
+*   Price: ₹499 for a made-for-you video.
+*   Availability: On sale in India. Outside India: "opens soon".
+*   Requirement: No paid Claude plan needed for this specific video.
+*   Action: Do not use "buy now" or payment links.
+
+**Group 1: Likely Quick Buyers (UNVERIFIED Ranking)**
+
+1.  **History Channel Creators**
+    *   Job: Visualize battles or migrations.
+    *   Search: "animated history map video".
+    *   Status: UNVERIFIED.
+
+2.  **Exam Teachers**
+    *   Job: Provide visual aids for geography lessons.
+    *   Search: "geography map animation for class".
+    *   Status: UNVERIFIED.
+
+3.  **News Pages**
+    *   Job: Explain breaking news zones quickly.
+    *   Search: "news map explainer video".
+    *   Status: UNVERIFIED.
+
+4.  **Travel Creators**
+    *   Job: Show routes and destinations.
+    *   Search: "travel route map video".
+    *   Status: UNVERIFIED.
+
+5.  **Tourism Boards**
+    *   Job: Promote cities or attractions.
+    *   Search: "city tourism map animation".
+    *   Status: UNVERIFIED.
+
+**Group 2: Slower or Niche Buyers (UNVERIFIED Ranking)**
+
+6.  **Real Estate Agencies**
+    *   Job: Highlight property locations.
+    *   Search: "real estate location map video".
+    *   Status: UNVERIFIED.
+
+7.  **Event Organizers**
+    *   Job: Map venue layouts or routes.
+    *   Search: "event venue map animation".
+    *   Status: UNVERIFIED.
+
+8.  **NGOs**
+    *   Job: Show impact zones clearly.
+    *   Search: "policy impact map video".
+    *   Status: UNVERIFIED.
+
+9.  **Local Business Owners**
+    *   Job: Show delivery or catch areas.
+    *   Search: "local business delivery map".
+    *   Status: UNVERIFIED.
+
+10. **Online Course Creators**
+    *   Job: Add professional map segments.
+    *   Search: "e-learning map animation".
+    *   Status: UNVERIFIED.
+
+**Recommendation**
+INSUFFICIENT DATA. The ranking is speculation because no repo files were provided to verify buyer behavior or search volume. The product is live in India for ₹499. Do not claim buyers have Claude plans. Use "opens soon" for non-India buyers.

@@ -57,4 +57,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_everything\KalpaRules.mqh : infor
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 2 warnings, 2918 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 2 warnings, 3062 ms elapsed, cpu='X64 Regular'

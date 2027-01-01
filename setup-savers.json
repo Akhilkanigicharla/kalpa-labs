@@ -2,10 +2,10 @@
  "id": "setup-savers",
  "title": "Best setup and token savers for Claude, Antigravity and the brain",
  "next": [
-  "Draft 458 adds token rules for Antigravity to AGENTS.md (waits for Akhil). Measured 1 Jan: savers on against off = 9% fewer tokens on two code jobs; a Claude session starts at 316K to 370K tokens of context, so steps cost more than words. Akhil's open choices: merge 458, close drafts 426 and 427, review list of unused apps and plugins (about 5% of the start load), legal's rules for marketing packs. On 8 Jan compare code-lookup use with session counters (tokens.csv has no rows after 18 Dec)"
+  "458 merged (token rules for Antigravity in AGENTS.md); test drafts 426 and 427 closed, branches kept. Still open for Akhil: review list of unused apps and plugins (about 5% of the start load), legal's rules for marketing packs, one look at Antigravity's Usage before and after a job. On 8 Jan compare code-lookup use with session counters"
  ],
  "waits": "akhil",
  "status": "open",
- "touched": "2027-01-01T15:05:26+00:00",
+ "touched": "2027-01-01T15:43:39+00:00",
  "at": "2026-12-31T11:11:29+00:00"
 }

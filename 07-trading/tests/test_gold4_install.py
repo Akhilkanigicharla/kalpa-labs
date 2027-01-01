@@ -59,3 +59,13 @@ def test_dynamic_lot_no_fixed_lot():
 
 def test_bot_file_built_by_ci_not_on_server():
     assert 'cp -f "${G4_SRC}/KalpaGold4.ex5"' in INST and "MetaEditor64" not in INST
+
+
+def test_waits_for_the_account_before_any_check_or_trade():
+    # A603: on the demo (1 Jan 13:17 UTC) both charts started 1.5 s before the broker named the account, so the
+    # hedging check read a blank account and refused. The bot now waits, checks every 5 s, and trades nothing before.
+    assert "if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0) return -1;" in SRC
+    assert "acct = AccountCheck(); if(acct == 0) return INIT_FAILED;" in SRC
+    assert "if(acct == 0) { ExpertRemove(); return; }" in SRC
+    tick = SRC[SRC.index("void OnTick()"):]
+    assert tick.index("if(acct != 1) return;") < tick.index("Manage(")

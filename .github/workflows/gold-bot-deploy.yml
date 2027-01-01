@@ -92,7 +92,7 @@ jobs:
           M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
           echo "== charts"; sudo ls "$M/MQL5/Profiles/Charts/Default/"
           echo "== terminal journal"; sudo iconv -f UTF-16LE -t UTF-8 "$M/logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d '\r' | grep -aE "KalpaGold4|EA_XAUUSD \(|automated trading" | tail -n 12 | cut -c1-220
-          echo "== experts log"; sudo iconv -f UTF-16LE -t UTF-8 "$M/MQL5/Logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d '\r' | grep -a "GOLD4" | tail -n 8 | cut -c1-220
+          echo "== experts log"; sudo python3 -I -c 'import sys;b=open(sys.argv[1],"rb").read();print((b.decode("utf-16") if b[:2]==b"\xff\xfe" or b"\x00" in b[:200] else b.decode("utf-8","replace")).replace("\r",""))' "$M/MQL5/Logs/$(date -u +%Y%m%d).log" 2>/dev/null | grep -a "GOLD4" | tail -n 8 | cut -c1-220
           echo "== gate file"; sudo cat "$M/MQL5/Files/gold4_gate.csv" 2>/dev/null; systemctl is-active kalpa-gold4-gate.timer
           REMOTE
           )

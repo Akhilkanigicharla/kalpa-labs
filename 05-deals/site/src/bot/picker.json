@@ -22,7 +22,7 @@
   }
  },
  "per_day": 3,
- "per_store_max": 2,
+ "per_store_max": 0,
  "max_price": 15000,
  "amazon_pages": [
   {
@@ -34,5 +34,5 @@
  ],
  "amazon_repost_after_days": 3,
  "amazon_priority": 1,
- "_hold": "Lifted 25 Dec 2026 after the product-deal rule (PR 286) was merged: every post must pass quality_gate.py (one real product, price checked within the hour, proof of a good price, end date, working link, ad label, no repeat within 7 days)."
+ "_hold": "Held again 1 Jan 2027: between 27 and 30 Dec six store-wide offers and Amazon's general deals page went out (boAt up to 80% off x4, Amazon deals page, Westside sale) although the product-deal rule should hold them. Stays 0 until the picker path is fixed so the rule checks every post, with a test, and Akhil says yes again."
 }

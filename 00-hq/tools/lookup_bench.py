@@ -71,7 +71,13 @@ def main(argv):
         row["graft_grep"] = cell(run(GRAFT + ["grep", word], repo)[1], truth)
         row["codegraph_query"] = cell(run(CG + ["query", word, "--limit", "10"], repo)[1], truth)
         row["codegraph_explore"] = cell(run(CG + ["explore"] + question.split(), repo)[1], truth)
-        row["codebase_memory"] = cell(run(CBM + ["search_graph", "--project", project, "--name-pattern", f"(?i).*{word}.*"], repo)[1], truth)
+        cbm = run(CBM + ["search_graph", "--project", project, "--name-pattern", f".*{word}.*"], repo)[1]
+        if truth not in cbm:  # its own search by words, in case a name pattern is the wrong tool for a file name
+            cbm += run(CBM + ["search_graph", "--project", project, "--query", word], repo)[1]
+        row["codebase_memory"] = cell(cbm, truth)
+        if word == "read_context":
+            print("CBM-SAMPLE " + json.dumps(cbm[:700]), flush=True)
+            print("CBM-HELP " + json.dumps(run(CBM + ["search_graph", "--help"], repo)[1][:1500]), flush=True)
         row["code_review_graph"] = cell(run(CRG + ["search", word, "--limit", "10", "--repo", repo], repo)[1], truth)
         tags = run(["grep", "-i", "-E", f"^[^\t]*{word}", TAGS], repo)[1]  # one line a symbol: name, file
         row["ctags"] = cell("\n".join(sorted({"\t".join(ln.split("\t")[:2]) for ln in tags.splitlines()})), truth)

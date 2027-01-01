@@ -1,12 +1,11 @@
 {
  "id": "MKT-MAPCOUNT",
- "title": "Map Story and Chart Story visit and Buy-click counter (PR 464)",
+ "title": "Map Story and Chart Story visit counter (PR 464 merged 1 Jan 18:32 UTC)",
  "next": [
-  "legal read: does the privacy page cover the cookie-free counter on the Map Story and Chart Story pages"
+  "goes live with the next site deploy (Akhil's yes; Netlify credits about 10 Jan); then check the evening scorecard shows Map Story visits"
  ],
- "waits": "claude",
+ "waits": "akhil",
  "status": "open",
- "touched": "2027-01-01T17:08:18+00:00",
- "pr": 464,
+ "touched": "2027-01-01T18:33:06+00:00",
  "at": "2026-12-25T07:14:39+00:00"
 }

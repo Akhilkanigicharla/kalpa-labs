@@ -10,14 +10,12 @@
   "GROQ_API_KEY|openai/gpt-oss-20b": 2,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 7,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 5,
-  "ZAI_API_KEY|glm-4.7-flash": 8
+  "ZAI_API_KEY|glm-4.7-flash": 11
  },
  "date": "2027-01-01",
  "google_date": "2027-01-01",
  "spent": [],
- "spent_models": {
-  "GROQ_API_KEY|openai/gpt-oss-120b": "2027-01-01T08:34:56Z"
- },
+ "spent_models": {},
  "tokens": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": [
    17835,
@@ -53,6 +51,11 @@
    17895,
    19378,
    0
+  ],
+  "ZAI_API_KEY|glm-4.7-flash": [
+   4620,
+   63,
+   4
   ]
  }
 }

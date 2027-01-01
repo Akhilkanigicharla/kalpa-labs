@@ -22,9 +22,11 @@ int main(int n, char** v)
    for(size_t i = 0; i < m.size(); i++)
      {
       auto& b = m[i]; double p[4] = {b.o, b.c >= b.o ? b.l : b.h, b.c >= b.o ? b.h : b.l, b.c};
-      for(int k = 0; k < 4; k++)
+      // A669: KALPA_FINE=n walks from one of the minute's four prices to the next in n steps while a trade is open; a market order then isn't always sent at the minute's very best price
+      static const int fine = getenv("KALPA_FINE") ? atoi(getenv("KALPA_FINE")) : 1; const double p4[4] = {p[0], p[1], p[2], p[3]}; const int sub = sh::P.empty() ? 1 : fine;
+      for(int k = 0; k < 4; k++) for(int q = k ? 1 : sub; q <= sub; q++)
         {
-         sh::now = b.t + k * 15; if(k == 0) for(int t = 0; t < NTF; t++) { datetime s = sh::st(t, b.t); if(sh::run_[t].t != s) { sh::cur[t]++; sh::run_[t] = {s, b.o, b.o, b.o, b.o}; } }
+         if(k && sub > 1) p[k] = q == sub ? p4[k] : p4[k - 1] + (p4[k] - p4[k - 1]) * q / sub; sh::now = b.t + (k ? (k - 1) * 15 + 15 * q / sub : 0); if(k == 0) for(int t = 0; t < NTF; t++) { datetime s = sh::st(t, b.t); if(sh::run_[t].t != s) { sh::cur[t]++; sh::run_[t] = {s, b.o, b.o, b.o, b.o}; } }
          if(s0 && b.t >= s0) { if(OnDeinit) OnDeinit(0); state(sf, true); fclose(sh::out); printf("STOPPED\n"); return 0; } const bool past = b.t < r0; if((i == 0 && k == 0) || past) { sh::bid = p[k]; sh::ask = p[k] + sh::spv[i]; } if(!past) { if(rs && !on && k == 0) state(sf, false); sh::walk(p[k], sh::spv[i], k == 0); } for(int t = 0; t < NTF; t++) { auto& x = sh::run_[t]; x.h = std::max(x.h, p[k]); x.l = std::min(x.l, p[k]); x.c = p[k]; }
          if(past) continue; if(!on) { if(i < 1) continue; if(OnInit() != INIT_SUCCEEDED) return 3; on = true; } static const long long from = getenv("KALPA_FROM") ? atoll(getenv("KALPA_FROM")) : 0; if(b.t >= from) OnTick(); for(auto& q : sh::P) if(q.sl <= 0 || q.side * (q.e - q.sl0) <= 0) errs++;
         }

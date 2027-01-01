@@ -8609,6 +8609,38 @@
    "rice": 0.0,
    "id": "IDEA0537",
    "at": "2027-01-01T03:31:03Z"
+  },
+  {
+   "title": "Deal Automation API – auto‑track task quality & assign leads",
+   "kind": "api",
+   "why": "Current sales data shows very few ‘good’ tasks across roles (e.g., Outreach writer 22/38 good, others 0/1). An API that integrates with the existing outreach and CRM tools can automatically score tasks, flag low‑quality leads, and route high‑potential leads to the right owner, raising the good‑task conversion rate.",
+   "by": "sales-deal-desk",
+   "reach": 2500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0538",
+   "at": "2027-01-01T03:58:03Z"
+  },
+  {
+   "title": "Standardised Sales Reliability Process & Training Kit",
+   "kind": "process",
+   "why": "All non‑writer roles have 0 good tasks and low star ratings (3.0‑3.5). A repeatable pipeline checklist, quality‑gate reviews, and a short training kit will make the sales process more professional and stop lost sales caused by inconsistent handling.",
+   "by": "sales-deal-desk",
+   "reach": 120.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0539",
+   "at": "2027-01-01T03:58:03Z"
   }
  ]
 }

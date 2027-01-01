@@ -1,11 +1,11 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-387 drafts wait for review: advisory 26, b1 9, b2 2, b3 1, b4 10, b5 2, b6 5, b8 3, hq 3, legal 28, marketing 298.
+390 drafts wait for review: advisory 26, b1 9, b2 2, b3 1, b4 10, b5 2, b6 5, b8 5, hq 4, legal 28, marketing 298.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
 |---|---|---|---|---|---|---|
-| 1 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 10 d |
+| 1 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 11 d |
 | 2 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 55 d |
 | 3 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 55 d |
 | 4 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 55 d |
@@ -19,4 +19,4 @@
 | 12 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 26 d |
 | 13 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 57 d |
 | 14 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 35 d |
-| 15 | [R-b4-seo-20261230](R-b4-seo-20261230.md) SEO page draft for Tab Lifeboat: next 'todo' row in the content plan | b4 | Sutra | 5/5/5/5 |  | 2 d |
+| 15 | [OW-first-eng-backend](OW-first-eng-backend.md) Backend engineer (Engineering): What happens to a paid order when the  | b8 | Kalpa | 5/5/5/5 |  | 0 d |

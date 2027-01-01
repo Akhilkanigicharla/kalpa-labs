@@ -8881,6 +8881,38 @@
    "rice": 0.0,
    "id": "IDEA0554",
    "at": "2027-01-01T07:55:36Z"
+  },
+  {
+   "title": "Outreach Writing Kit",
+   "kind": "kit",
+   "why": "The Outreach writer is the only role with significant volume (39 tasks) and a positive success rate (23 good, 4.0 stars), indicating a proven product-market fit.",
+   "by": "sales-deal-desk",
+   "reach": 39.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0555",
+   "at": "2027-01-01T08:29:28Z"
+  },
+  {
+   "title": "Sales Conversion Process Fix",
+   "kind": "process",
+   "why": "Account executive, Partnerships manager, and Deal desk roles all recorded 0 good tasks, indicating a systemic failure in closing leads and lost sales.",
+   "by": "sales-deal-desk",
+   "reach": 3.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0556",
+   "at": "2027-01-01T08:29:28Z"
   }
  ]
 }

@@ -32,12 +32,10 @@ jobs:
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
           M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; F="$M/MQL5/Files"; L="$F/EA_XAUUSD_log.txt"
           mask() { sed -E "s/'[0-9]{5,}'/'(acct)'/g; s/account=[0-9]{5,}/account=(hidden)/g; s/login=[0-9]+/login=(hidden)/g"; }
-          echo "== A598 now UTC"; date -u
-          echo "== A598 PART1 EA lines since 31 Dec 12:00 server (10:00 UTC), no heartbeats"; sudo -n awk '/2026\.12\.31 1[2-9]:|2026\.12\.31 2[0-3]:/{f=1} f' "$L" | grep -avE "Heartbeat OK" | mask | cut -c1-400
-          echo "== A598 PART1 terminal journal 31 Dec: deals, orders, modifies"; sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/20261231.log" 2>/dev/null | tr -d "\r" | grep -aE "deal #|order #|modify|failed|stop loss|take profit|sl |position" | mask | cut -c1-260
-          echo "== A598 PART2 EA decision lines since 11 Dec 00:00 server (MIX, ML, brain, desk, news, session, entries, exits)"; sudo -n awk '/2026\.12\.11 /{f=1} f' "$L" | grep -aE "\[MIX|\[NEWS|\[SESSION|\[ML|\[BRAIN|\[DESK|\[FORECAST|\[ENTRY|\[TRADE|\[GUARD|closed pnl|market lot|limit lot|profit lock|NEWS_DERISK|NO_LOSS" | grep -avE "Heartbeat OK" | mask | cut -c1-400
-          echo "== A598 files the EA writes (names, sizes, last write)"; sudo -n ls -la --time-style=+%F_%T "$F" | cut -c1-200
-          echo "== A598 PART2 final brain per-trade log"; sudo -n cat "$F/kalpa_brain_log.csv" 2>/dev/null | mask | cut -c1-2000
+          echo "== A599 now UTC"; date -u; sudo -n cat "$F/EA_XAUUSD_heartbeat.txt" | cut -c1-200
+          echo "== A599 EA trade lines since 31 Dec 12:00 server"; sudo -n awk '/2026\.12\.31 1[2-9]:|2026\.12\.31 2[0-3]:|2027\./{f=1} f' "$L" | grep -aE "market lot=|limit |closed pnl=|profit lock|NO_LOSS_CLOSE|final brain:|MIN_TRADES|taken for the minimum|mix trades today|EA BOOT|INITIALIZATION COMPLETE|FATAL" | mask | cut -c1-300
+          echo "== A599 terminal deals and stop moves 31 Dec to now"; for K in 20261231 20270101 20270102; do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K.log" 2>/dev/null | tr -d "\r" | grep -aE "deal #|order #|modify .* done|failed|synchronized" | mask | sed "s/^/$K /" | cut -c1-260; done
+          echo "== A599 positions now (terminal sync lines, last)"; sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d "\r" | grep -a "synchronized" | tail -n 2 | mask | cut -c1-200
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

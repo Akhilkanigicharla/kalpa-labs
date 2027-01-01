@@ -1579,7 +1579,7 @@
   "owner": "Sahaya",
   "title": "Customer FAQ for Tab Lifeboat: 5 questions a first-time user really asks",
   "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying it: what it does, what it costs, what data it keeps, how to get help, how to remove it safely. Answer every question from tab-lifeboat-facts.md only (it is live and free in the Chrome Web Store; Pro is not on sale and has no price yet). If the sheet has no answer, leave that question out and pick another one it can answer. Never write UNVERIFIED or NEEDS AKHIL in the answers. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/launch/tab-lifeboat-facts.md",
    "04-extensions/README.md"
@@ -1587,7 +1587,17 @@
   "created": "2027-01-02T00:00:00Z",
   "recurring": "faq",
   "playbook": "support-legal-compliance-checker",
-  "kind": "mkt_copy"
+  "kind": "mkt_copy",
+  "updated": "2027-01-01T21:53:16Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b4-faq-20270102.md"
  },
  {
   "id": "R-b4-store-listing-20270102",
@@ -1596,7 +1606,7 @@
   "owner": "Dukaan",
   "title": "Store listing check: Tab Lifeboat on the Chrome Web Store",
   "details": "Follow your SOP for our Chrome listing.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/store/listing.md",
    "04-extensions/README.md"
@@ -1606,6 +1616,16 @@
   "role": "mkt-store-listing",
   "playbook": "store-listing",
   "kind": "mkt_copy",
-  "context_chars": 30000
+  "context_chars": 30000,
+  "updated": "2027-01-01T21:55:56Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b4-store-listing-20270102.md"
  }
 ]

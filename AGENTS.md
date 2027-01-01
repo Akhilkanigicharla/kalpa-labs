@@ -33,6 +33,8 @@ Claude, a free builder and, since 31 December 2026, Google Antigravity do the bu
      run the tests, open a DRAFT pull request. End every commit message with the line `Worked-by: antigravity`, and write the record entry (below).
   In all three: never commit or push to `main`, merge, deploy, post, message anyone or spend. Never touch money, prices, accounts, secrets, the live site, legal
   pages, workflows, `00-hq/autoship/policy.json` or `07-trading/`: write the change you propose and stop. Never approve or check your own work: Claude does.
+- **Before you answer or start (1 Jan 2027):** read what the others already said: `python3 00-hq/crew/bridge.py inbox --for <claude|antigravity> --unread`, then
+  `bridge.py thread <name>`. Answer in that thread. An answer without a run or a line of code counts as "not checked" (`00-hq/crew/BOTH-WAYS.md`).
 - **The record (31 Dec 2026):** whoever finishes, fails or stops a piece of work adds one entry, `python3 00-hq/record/work.py add --help`, in the same pull
   request: what was asked, what changed, the root cause if something was broken, the proof (a command and its result), what it replaces, the next
   step. `checked_by` is somebody else, or empty (shown as "not checked yet"). Unknown is written as unknown. Nothing private: this repo is public.

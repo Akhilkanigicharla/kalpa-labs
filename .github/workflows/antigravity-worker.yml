@@ -28,7 +28,7 @@ jobs:
           # checked before it is written: a value with a line break could set other variables for the later steps
           [[ "$H" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
           echo "HOST=$H" >> "$GITHUB_ENV"
-      - run: python3 00-hq/crew/test_agy_jobs.py && python3 00-hq/crew/test_bridge.py && python3 00-hq/antigravity/test_agy_worker.py && python3 00-hq/antigravity/test_agy_bridge.py && bash -n 00-hq/antigravity/install.sh
+      - run: python3 00-hq/crew/test_agy_jobs.py && python3 00-hq/crew/test_bridge.py && python3 00-hq/antigravity/test_agy_worker.py && python3 00-hq/antigravity/test_agy_read.py && python3 00-hq/antigravity/test_agy_bridge.py && bash -n 00-hq/antigravity/install.sh
       - name: Checks before anything is touched
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
         run: |
@@ -46,7 +46,7 @@ jobs:
             install*)
               echo "BEFORE"; look
               ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-agy'
-              scp "${O[@]}" 00-hq/antigravity/{install.sh,agy_worker.py,agy_list.py,agy_hand.py,kalpa-agy.service,kalpa-agy.timer} 00-hq/oracle-coder/kalpa_coder.py "$U@$HOST:~/kalpa-agy/"
+              scp "${O[@]}" 00-hq/antigravity/{install.sh,agy_worker.py,agy_list.py,agy_hand.py,agy_read.py,kalpa-agy.service,kalpa-agy.timer} 00-hq/oracle-coder/kalpa_coder.py "$U@$HOST:~/kalpa-agy/"
               # shellcheck disable=SC2029  # filled in here on purpose: the step above lets only the fixed mode words through
               ssh "${O[@]}" "$U@$HOST" "sudo bash ~/kalpa-agy/install.sh $([ "$MODE" = install-agy ] && echo agy)"
               echo "AFTER"; look ;;

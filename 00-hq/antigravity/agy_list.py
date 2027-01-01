@@ -1,6 +1,6 @@
 """The shared list as the Antigravity worker sees it: jobs on the branch open-work, read and written through GitHub's API with the token only
 root holds. The branch and this repo's logs are public, so every text passes hide() first. See README.md beside this file."""
-import base64, datetime as dt, json, re, secrets
+import base64, datetime as dt, json, os, re, secrets
 
 import kalpa_coder as K
 
@@ -59,13 +59,13 @@ def safe_push_ok(git_fn, branch):
     return ("", sha) if who == AUTHOR else (f"remote branch {branch} has commits by '{who or 'unknown'}', refusing overwrite", "")
 
 
-def bridge_send(token, kind, body, *, to="claude", thread="agy-worker", job="", pr=0, branch="", next_steps=None, at=None):
+def bridge_send(token, kind, body, *, to="claude", thread="agy-worker", job="", pr=0, branch="", next_steps=None, at=None, reply_to="", commit=""):
     """Posts an immutable message on open-work/bridge/ so Claude sees worker outcomes directly in its inbox."""
     t = at or dt.datetime.now(dt.timezone.utc)
     mid = f"msg-{t:%Y%m%dT%H%M%SZ}-antigravity-{secrets.token_hex(3)}"
     msg = {"v": 1, "id": mid, "thread": thread, "from": "antigravity", "to": to, "kind": kind,
-           "at": t.isoformat(timespec="seconds"), "reply_to": "", "job": job, "pr": int(pr or 0),
-           "branch": branch, "commit": "", "body": hide(body)[:2000],
+           "at": t.isoformat(timespec="seconds"), "reply_to": reply_to, "job": job, "pr": int(pr or 0),
+           "branch": branch, "commit": commit, "body": hide(body)[:2000],
            "next": [hide(s)[:200] for s in (next_steps or [])[:5]], "refs": []}
     return put(token, f"bridge/{mid}.json", lambda old: old or msg, f"bridge: antigravity->{to} {kind} ({mid})")
 
@@ -98,3 +98,9 @@ def entry_for(job, item, t):
              "proof": [f"passed on the server without any keys: {c}" for c in item["check"]], "checked_by": "", "result": "works",
              "replaces": "", "next": "Claude reads the draft, then the usual yes", "known": "seen"}
     return path, entry
+
+
+def keep(path, st):
+    with open(path + ".new", "w", encoding="utf-8") as f:
+        json.dump(st, f)
+    os.replace(path + ".new", path)

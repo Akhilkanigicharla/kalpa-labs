@@ -45,8 +45,8 @@ class Runner(unittest.TestCase):
         self.assertIn("(not found)", prompt[1]["content"])  # path escape refused
         self.assertIn("BotBhai pilot is free.", post.calls[1][1]["messages"][1]["content"])  # Vigil sees the repo facts
 
-    def test_fix_goes_back_then_rejected_after_3(self):
-        for i in range(3):
+    def test_fix_goes_back_then_rejected_after_3(self):  # 31 Dec: one move to another model first
+        for i in range(5):
             post = fake_post(["draft", "FIX: invented price"])
             st = R.apply(self.task, R.work(self.task, self.env, post, self.root), self.root)
         self.assertEqual(st, "rejected")

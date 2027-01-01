@@ -6,7 +6,6 @@
 // Line for line the signals of ea/kalpa_gold4/KalpaGold4.mq5; ea/mql_check/one_check.py sets every trade of both beside each other.
 input group "The joined formula"
 input double InpFormulaRisk    = 0.50;     // % of equity for a trade of size 1, before the part's share, a calm or wild month and the brain
-input int    InpGridOrders     = 5;        // orders for each grid signal; 3, then 1, when they don't fit the 2% limit
 input double InpW_ASIA = 0.3886, InpW_H4 = 0.4822, InpW_MS = 1.4649, InpW_FIVE = 0.6643;      // each part's share, set each January from closed results
 input double InpMedianAtrPct   = 0.013588; // gold's usual daily range for the year
 input string InpGateFile       = "gold4_gate.csv"; // date;real_yield_falling;dollar_falling

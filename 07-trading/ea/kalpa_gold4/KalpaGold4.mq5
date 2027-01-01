@@ -39,8 +39,7 @@ input string InpGateFile       = "gold4_gate.csv"; // lines: date;real_yield_fal
 input int    InpGateMaxDays    = 5;        // an older gate file counts as "no": H4 buys wait
 input long   InpMagicBase      = 770400;   // magic = base + part (0..3). Formula 770400, grid 770500
 input int    InpGrid           = 1;        // orders for each signal (1 = no grid). Tested: 3, 5, 15 (research/all_asks.py, run())
-input int    InpGridWay        = 1;        // +1: stop orders added as gold moves the right way. -1: limit orders on the way to the stop
-input bool   InpGridFit        = true;     // when InpGrid orders don't fit the 2% limit, try 3, then 1
+input int    InpGridWay        = 2;        // 2: one risk at a time, the next order only when the one before is covered. +1: stop orders added as gold moves the right way. -1: limit orders on the way to the stop
 input bool   InpMartingale     = false;    // row 5: a quarter of the size, doubled after each loser in a row, never above one normal size (research/fourteen.py)
 input bool   InpHedge4         = false;    // row 4: a buy and a sell together, then 4 times the lot on the side that is half a risk ahead; all three share one trade's risk
 // each part's share and the median daily range, set each January from closed results (research/all_asks.py, SIZES)
@@ -91,7 +90,7 @@ bool Mine(const int part)
   }
 
 // what the whole ladder risks when every order fills, each at its own stop: dollars an ounce
-double LadderRisk(const double R, const int n) { double r = R; for(int k = 1; k < n; k++) { double q = InpGridWay > 0 ? R : R - R * k / n; if(q < 1.5) break; r += q; } return r; }
+double LadderRisk(const double R, const int n) { double r = R; if(InpGridWay == 2) return R; for(int k = 1; k < n; k++) { double q = InpGridWay > 0 ? R : R - R * k / n; if(q < 1.5) break; r += q; } return r; }
 
 // the other orders of the ladder: same size, own stop; they wait only as long as the first trade is open
 void Ladder(const int part, const int side, const double e, const double stop, const double tp, const double lot, const int n)
@@ -167,6 +166,7 @@ double FirmRoom(const double eq, const double open)
   }
 
 #include "Gold4Extras.mqh"
+#include "Gold4Grid.mqh"
 
 bool OppositeOpen(const int side)
   {
@@ -184,10 +184,7 @@ void Enter(const int part, const int side, double stop, const double dist, const
    double lot = InpFixedLot, mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), per = MoneyPerDollar(), budget = 0, size = 1; int n = MathMax(1, InpHedge4 ? 1 : InpGrid); double units = InpHedge4 ? 6 : 1; double atRisk = OpenRisk(), room = MathMin(eq * InpOpenRiskCapPct / 100 - atRisk, FirmRoom(eq, atRisk));
    if(InpFixedLot <= 0 && R > 0)                                                        // dynamic lot: the part's share, a calm or wild month, and the brain's answer
      { double c1 = iClose(_Symbol, PERIOD_D1, 1), scale = InpMedianAtrPct > 0 && c1 > 0 ? MathMin(1.5, MathMax(0.5, InpMedianAtrPct / (DayAtr() / c1))) : 1.0; budget = eq * InpRiskPct / 100 * w * scale; if(why == "") size = BrainSize(InpMagicBase, InpMagicBase + NPART - 1, InpMagicBase + part, side, R); if(InpMartingale) { int q = LosersInARow(); size *= q == 0 ? 0.25 : q == 1 ? 0.5 : 1.0; brainSaid += StringFormat(" after %d losers", q); } budget /= units; }
-   while(true)                                                                          // a grid shares one trade's risk: as many orders as fit, 5, then 3, then 1
-     {
-      if(InpFixedLot <= 0) lot = DynamicLot(budget, size, R, per, InpMaxLot, n); if(n == 1 || !InpGridFit || (lot >= mn && LadderRisk(R, n) * per * lot <= room && opened + n <= InpMaxDay)) break; n = n > 3 ? 3 : 1;
-     }
+   if(InpFixedLot <= 0) lot = n > 1 ? GridLot(budget, size, R, per, eq, n) : DynamicLot(budget, size, R, per, InpMaxLot); if(why == "" && n > 1 && lot < mn) why = StringFormat("no room for a real grid: %.2f at 0.01 each is over %.1f%% of the account", LadderRisk(R, n) * per * mn, InpGridCapPct);      // A669: a grid or nothing, never one order in its name
    if(why == "" && lot < mn) why = "0.01 lot is over twice the trade's budget";
    if(why == "" && LadderRisk(R, n) * per * lot * units > room) { lot = MathFloor(room / (LadderRisk(R, n) * per * units) / 0.01 + 1e-9) * 0.01; if(lot < mn) why = "2% limit or the firm's limit"; }
    string t = StringFormat("%s;%s;entry %.2f;stop %.2f;R %.2f;lot %.2f;spread %.2f;orders %d;%s", PName[part], side > 0 ? "buy" : "sell", e, stop, R, lot, ask - bid, n, brainSaid);
@@ -200,7 +197,7 @@ void Enter(const int part, const int side, double stop, const double dist, const
      }
    bool ok = side > 0 ? T.Buy(NormalizeDouble(lot, 2), _Symbol, 0, Norm(stop), tp, "G4 " + PName[part]) : T.Sell(NormalizeDouble(lot, 2), _Symbol, 0, Norm(stop), tp, "G4 " + PName[part]);
    ok = ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL); Log((ok ? "IN;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t);
-   if(ok && n > 1) Ladder(part, side, T.ResultPrice() > 0 ? T.ResultPrice() : e, Norm(stop), tp, NormalizeDouble(lot, 2), n);
+   if(ok && n > 1 && InpGridWay == 2) { GlobalVariableSet(GN(part), 1); GlobalVariablesFlush(); } else if(ok && n > 1) Ladder(part, side, T.ResultPrice() > 0 ? T.ResultPrice() : e, Norm(stop), tp, NormalizeDouble(lot, 2), n);
   }
 
 bool Gate()
@@ -285,7 +282,7 @@ void OnTick()
       string gd = "G4D_" + (string)InpMagicBase, gs = "G4S_" + (string)InpMagicBase; dayNow = d; if(!GlobalVariableCheck(gd) || (datetime)GlobalVariableGet(gd) != d) { GlobalVariableSet(gs, AccountInfoDouble(ACCOUNT_EQUITY)); GlobalVariableSet(gd, (double)d); GlobalVariablesFlush(); }
       dayStart = GlobalVariableGet(gs);
      }
-   datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); if(OrdersTotal() > 0) CleanOrders(); if(InpHedge4) Hedge();
+   datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); Chain(); if(OrdersTotal() > 0) CleanOrders(); if(InpHedge4) Hedge();
    if(x.day_of_week == 0 || x.day_of_week == 6) return; FiveDays(d); dayStartedLate = false; if(n5) Asia(d - KSkew(d)); if(n4) FourHours(); MonthStart(d);
   }
 //+------------------------------------------------------------------+

@@ -9,7 +9,7 @@ concurrency: { group: gold-one-check, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }
 jobs:
   check:
-    strategy: { fail-fast: false, matrix: { part: [Formula, Grid, Martingale, Hedge] } }      # A668: what the unequal trades are. Rules, Half and full finished in run 53158986108 (100%, 100%); put them back when the bot's code changes
+    strategy: { fail-fast: false, matrix: { part: [Formula, Grid, Martingale, Hedge, Rules, Half, full] } }      # A669: the real grid changed how every part opens a trade, so all parts run again
     name: ${{ matrix.part }}
     runs-on: ubuntu-latest
     env: { ONLY: "${{ matrix.part }}" }

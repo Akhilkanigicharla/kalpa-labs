@@ -50,6 +50,13 @@ def table(t, years=((2013, 2017), (2018, 2024), (2025, 2026), (2013, 2021), (202
     return z
 
 
+def whole(t):
+    """A669: every grid as one thing: how many orders it got, what the worst one lost, and the most orders that stood at risk together. An order is at risk until the next one of its grid goes in: the bot only adds when the one before is covered."""
+    t = t.sort_values(["part", "t_in", "t_out"]).assign(no=t.note.str.extract(r" L(\d+)$")[0].fillna(1).astype(int)); t["grid"] = t.groupby("part").no.transform(lambda s: (s == 1).cumsum()); g = t.groupby(["part", "grid"]); u = g.usd.sum(); n = g.no.max(); k = u.idxmin(); first = pd.to_datetime(g.t_in.min(), unit="s").dt.year
+    hurt = t[t.usd < -.25 * (t.entry - t.stop).abs() * 100 * t.lot].groupby(["part", "grid"]).size()
+    return dict(grids=len(u), by_orders_filled=n.value_counts().sort_index().to_dict(), won=int((u > 0).sum()), lost=int((u <= 0).sum()), worst=[round(float(u.min()), 1), str(pd.to_datetime(g.t_in.min()[k], unit="s").date())], most_full_losers_in_one_grid=int(hurt.max()) if len(hurt) else 0, grids_by_year=first.value_counts().sort_index().to_dict(), with_2_or_more=first[n > 1].value_counts().sort_index().to_dict())
+
+
 def pair(item):
     name, (on, off, src, args, base), out, start = item; one = ["InpMode=ONE_SWITCHES", *[f"{x}=false" for x in OFF if x not in on]]; res = {}
     jobs = [(tag, extra, money) for tag, extra, money in (("no limits", FREE, "1e8"), ("with the limits", [], "9777"))]
@@ -69,7 +76,9 @@ def main(work, start="0", *files):
         rd = lambda p: pd.read_csv(p, parse_dates=["date"]).set_index("date").sort_index(); m = K.B.prices(files[0]); tp = K.A.Test(m, rd(files[1]), rd(files[2]).ry); K.inputs(m, tp.sp, files[2], files[3], out)  # noqa: E731
     only = os.environ.get("ONLY", "")                # one part, or "full": the free machines do them side by side
     for name, res in ThreadPoolExecutor(3).map(pair, [(k, v, out, start) for k, v in PAIRS.items() if only in ("", k)]):
-        for tag, (x, y, bad, a, b) in res.items(): say(f"EQUAL | {name} | {tag} | entries; entries, exits and lots; losers the one bot closed itself", [x, y, bad]); say(f"TABLE | {name} | {tag} | one bot; separate", [table(a), table(b)]); say(f"APART | {name} | {tag}", apart(a, b))
+        for tag, (x, y, bad, a, b) in res.items():
+            say(f"EQUAL | {name} | {tag} | entries; entries, exits and lots; losers the one bot closed itself", [x, y, bad]); say(f"TABLE | {name} | {tag} | one bot; separate", [table(a), table(b)]); say(f"APART | {name} | {tag}", apart(a, b))
+            if name == "Grid": say(f"GRIDS | {tag} | the one bot", whole(a)); say(f"GRIDS | {tag} | the separate bot", whole(b))
     if only not in ("", "full"): return
     sw = lambda *on: ["InpMode=ONE_SWITCHES", *[f"{x}=false" for x in OFF if x not in on]]  # noqa: E731
     say("FULL", "the one bot with these parts sharing one account of $9,777 and one 2% limit. Half hours are left out: the file's brain learned from these same years. Setups can't run here: MetaTrader's tester does them")

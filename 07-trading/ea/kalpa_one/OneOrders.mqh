@@ -1,6 +1,5 @@
 // OneOrders.mqh - Kalpa Labs b7, A659: how KalpaOne opens a trade (one order, a grid, or a buy and a sell together) and looks after it until it closes.
-// what a whole ladder risks when every order fills, each at its own stop: dollars an ounce
-double LadderRisk(const double R, const int n) { return R * n; }
+#include "OneGrid.mqh"
 
 // the other orders of a grid: same size, own stop, added as gold moves the right way; they wait only as long as the first trade is open
 void Ladder(const int id, const int side, const double e, const double R, const double tp, const double lot, const int n)
@@ -49,7 +48,8 @@ bool Open(SWant &w)
      {
       if(size <= 0) size = BrainSize(InpMagicBase + First(id), InpMagicBase + Last(id), InpMagicBase + id, side, R); else brainSaid = StringFormat("half-hour brain %.1fx", size);
       if(id >= 20 && id < 30) { int q = LosersInARow(id); size *= q == 0 ? 0.25 : q == 1 ? 0.5 : 1.0; brainSaid += StringFormat(", %d losers in a row", q); } if(id >= 100 && id < 200 && vegaWay != 0) { size *= 1 + 0.5 * side * vegaWay; brainSaid += side * vegaWay > 0 ? ", vega agrees" : ", vega against"; }
-      while(true) { lot = DynamicLot(w.budget / w.units, size, R, per, InpMaxLot, n); if(n == 1 || (lot >= mn && LadderRisk(R, n) * per * lot <= room && opened + (w.both ? 3 : n) <= InpMaxDay)) break; n = n > 3 ? 3 : 1; }      // a grid shares one trade's risk: 5 orders, then 3, then 1
+      lot = n > 1 ? GridLot(w.budget / w.units, size, R, per, eq, n) : DynamicLot(w.budget / w.units, size, R, per, InpMaxLot);       // A669: a grid or nothing, never one order in its name
+      if(n > 1 && lot < mn) why = StringFormat("no room for a real grid: %.2f at 0.01 each is over %.1f%% of the account", LadderRisk(R, n) * per * mn, InpGridCapPct);
      }
    if(why == "" && lot < mn) why = "0.01 lot is over the trade's budget"; if(why == "") { lot = Affordable(side, lot, e, MathMax(n, w.units)); if(lot < mn) why = "not enough free margin"; }
    if(why == "" && LadderRisk(R, n) * per * lot * w.units > room) { lot = MathFloor(room / (LadderRisk(R, n) * per * w.units) / 0.01 + 1e-9) * 0.01; if(lot < mn) why = "2% limit or the firm's limit"; }
@@ -60,7 +60,7 @@ bool Open(SWant &w)
       bool o1 = Send(id, side, lot, stop, 0, " own"); double f = T.ResultPrice() > 0 ? T.ResultPrice() : e, x = side > 0 ? bid : ask; bool o2 = o1 && Send(id, -side, lot, x + side * R, 0, " other"); Log((o1 && o2 ? "IN both sides;" : o1 ? "IN, the other side REFUSED;" : "OUT;") + t);
       if(o1 && o2) { GlobalVariableSet(GV("HR", id), R); GlobalVariableSet(GV("HL", id), lot); GlobalVariableSet(GV("HE", id), f); GlobalVariablesFlush(); } return o1;
      }
-   if(!Send(id, side, lot, stop, tp, "")) return false; double f = T.ResultPrice() > 0 ? T.ResultPrice() : e; Log("IN;" + t); if(w.until > 0) GlobalVariableSet(GV("U", id), (double)w.until); else GlobalVariableDel(GV("U", id)); if(n > 1) Ladder(id, side, f, side * (f - Norm(stop)), tp, NormalizeDouble(lot, 2), n); return true;
+   if(!Send(id, side, lot, stop, tp, "")) return false; double f = T.ResultPrice() > 0 ? T.ResultPrice() : e; Log("IN;" + t); if(w.until > 0) GlobalVariableSet(GV("U", id), (double)w.until); else GlobalVariableDel(GV("U", id)); if(n > 1 && InpGridWay == 2) { GlobalVariableSet(GV("N", id), 1); GlobalVariablesFlush(); } else if(n > 1) Ladder(id, side, f, side * (f - Norm(stop)), tp, NormalizeDouble(lot, 2), n); return true;
   }
 
 // the third order of the hedge: 4 times the lot, with the move, once gold is half a risk away from where both sides went in

@@ -9601,6 +9601,22 @@
    "rice": 0.0,
    "id": "IDEA0599",
    "at": "2027-01-01T22:31:38Z"
+  },
+  {
+   "title": "Standardize Deal Desk Approval Workflow",
+   "kind": "process",
+   "why": "The Deal desk role shows 0 good tasks out of 1, and other roles like Account Executive and Solutions Architect also show 0 good tasks. This suggests a bottleneck or lack of clear criteria in the sales pipeline. Creating a standardized, automated approval workflow for deals would prevent lost sales due to inconsistent handling and improve professional reliability.",
+   "by": "sales-deal-desk",
+   "reach": 1.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0600",
+   "at": "2027-01-01T22:59:13Z"
   }
  ]
 }

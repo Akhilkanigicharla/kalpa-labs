@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-W-TLB-281-STORE · Legal check of W-TLB-281-STORE (b4): Tab Lifeboat 2.8.1 to the Chrome store (waits on Sir'
+_2027-01-01T02:21:07Z · `00-hq/knowledge/L-W-TLB-281-STORE.md`_
+- 1. **P1 · L5** · *"Update the Chrome Dashboard with the description, privacy URL, and Location box."* · **Rule:** Delivery information must tell the user how and when the digital item will be delivered/installed after purchase/download. · **Fix:** Add a line such as *"After approval, the extension w
+
 ### L-W-TLB-SYNC-KEEP-OLDER · Legal check of W-TLB-SYNC-KEEP-OLDER (b4): Tab Lifeboat sync: keep the older edit as a cop
 _2027-01-01T01:53:54Z · `00-hq/knowledge/L-W-TLB-SYNC-KEEP-OLDER.md`_
 - 1. P0 · L26 · "Sync drops older edits" · Rule: Data retention and deletion route must be clear. · Fix: Link to privacy policy explaining how sync conflicts and data deletion are handled.

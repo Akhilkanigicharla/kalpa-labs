@@ -3291,27 +3291,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "source_task": "W-TLB-281-STORE",
-  "updated": "2027-01-01T01:57:33Z",
-  "model": "@cf/zai-org/glm-4.7-flash",
-  "vmodel": "facts_check",
+  "updated": "2027-01-01T02:21:07Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "council: qwen/qwen3.8-27b, glm-4.7-flash (2 of 2 PASS)",
   "role": "legal-contracts",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 3
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- line 8: the quoted words \"Update the Chrome Dashboard with the privacy URL\" are not in the file reviewed; copy them exactly or drop the finding",
-  "draft_prev": "**Scope:** 00-hq/knowledge/W‑TLB‑281‑STORE.md · Chrome Web Store listing draft for Tab Lifeboat 2.8.1 (public)\n\n**Findings (max 10, P0 first):**  \n1. **P1 · L5** · *\"Update the Chrome Dashboard with the description, privacy URL, and Location box.\"* · **Rule:** Delivery information must tell the user how and when the digital item will be delivered/installed after purchase/download. · **Fix:** Add a line such as *\"After approval, the extension will be instantly available for download and installation from the Chrome Web Store.\"*  \n\n**Facts check:** No price, plan, or refund statements appear in the draft; therefore there is no mismatch with COMPANY FACTS.  \n\n**Not legal advice:** checked against Kalpa checks L1‑L30 only.  \n**Lawyer read:** none needed for these findings.",
-  "best_rank": 11,
-  "lint_last": [
-   "line 8: the quoted words \"Update the Chrome Dashboard with the privacy URL\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/L-W-TLB-281-STORE.md"
  },
  {
   "id": "L-W-GATE-LAUNCH-LINES",
@@ -3329,7 +3323,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2027-01-01T00:00:00Z",
-  "source_task": "W-GATE-LAUNCH-LINES"
+  "source_task": "W-GATE-LAUNCH-LINES",
+  "updated": "2027-01-01T02:24:28Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-CEO-b1-20261231-1",

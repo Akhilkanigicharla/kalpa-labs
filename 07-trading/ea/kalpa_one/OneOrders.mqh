@@ -35,7 +35,7 @@ int LosersInARow(const int id)                                                  
 
 int Waiting()                                                                                                          // orders of this bot that wait for their price: they count as trades of the day already
   {
-   int n = 0; for(int i = OrdersTotal() - 1; i >= 0; i--) if(OrderGetTicket(i) > 0 && OrderGetInteger(ORDER_MAGIC) >= InpMagicBase && OrderGetInteger(ORDER_MAGIC) < InpMagicBase + ONE_N && OrderGetString(ORDER_SYMBOL) == _Symbol) n++; return n;
+   int n = 0; for(int i = OrdersTotal() - 1; i >= 0; i--) if(OrderGetTicket(i) > 0 && OrderGetInteger(ORDER_MAGIC) >= InpMagicBase && OrderGetInteger(ORDER_MAGIC) < InpMagicBase + ONE_N && OrderGetString(ORDER_SYMBOL) == _Symbol) n++; for(int h = 30; h < 34; h++) if(GlobalVariableCheck(GV("HE", h))) n++; return n;      // a hedge's 4x order that may still come counts too
   }
 
 // every part's trade goes through here

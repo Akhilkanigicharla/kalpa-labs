@@ -24,7 +24,7 @@ void KalpaReady() { Print("KalpaExtra start: 62 rules, demo only"); }
 void OnTick()
   {
    if(kAcct != 1) return;                                                          // A604
-   datetime d = iTime(_Symbol, PERIOD_D1, 0); if(d == 0 || Bars(_Symbol, PERIOD_D1) < 260 || Bars(_Symbol, PERIOD_H4) < 300) return; bool n[7]; bool nd = d != dayNow; if(nd) { NewDay(d); DayReset(d - KSkew(d)); }
+   datetime d = iTime(_Symbol, PERIOD_D1, 0); if(d == 0 || Bars(_Symbol, PERIOD_D1) < 310 || Bars(_Symbol, PERIOD_H4) < 300) return; bool n[7]; bool nd = d != dayNow; if(nd) { NewDay(d); DayReset(d - KSkew(d)); }
    for(int i = 0; i < 7; i++) { datetime t = iTime(_Symbol, TFs[i], 0); n[i] = t != last[i]; last[i] = t; }
    Manage(n[1]); MqlDateTime x; TimeToStruct(TimeCurrent(), x); if(x.day_of_week == 0 || x.day_of_week == 6) return;
    datetime now = TimeCurrent(), w = d - KSkew(d); Levels(n[3] || n[4] || n[5] || nd, w, now); if(!n[0]) return;

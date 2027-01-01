@@ -33,7 +33,7 @@ bool OwnEnd(const int id, const int side, const double entry, const datetime ope
 // the setups send their own orders, so the bot's shared limits are asked here before each of them
 bool SetupMay(const int i)
   {
-   if(!OneOn(300 + i) || Killed() || TimeCurrent() < pauseTill) return false; int opened, lost; Today(opened, lost, 300 + i); return opened + Waiting() < InpMaxDay && lost < InpPartLosers && ownDay > -InpDayStopPct / 100 * dayStart;
+   if(!OneOn(300 + i) || Killed() || TimeCurrent() < pauseTill || InpNoOpposite || Room(AccountInfoDouble(ACCOUNT_EQUITY), OpenRisk()) <= 0) return false; int opened, lost; Today(opened, lost, 300 + i); return opened + Waiting() < InpMaxDay && lost < InpPartLosers && ownDay > -InpDayStopPct / 100 * dayStart;
   }
 
 int OnInit()

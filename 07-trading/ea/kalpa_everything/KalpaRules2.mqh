@@ -5,7 +5,7 @@
 void Minute(const datetime d, const datetime now)
   {
    double hi, lo; datetime b = TM(PERIOD_M1, 1); int s;
-   if(now > d + HM(16, 46) && now <= d + HM(18, 46) && Range(PERIOD_M1, d + HM(16, 30), d + HM(16, 45), hi, lo, 9)) { s = FirstOut(PERIOD_M1, hi, lo, d + HM(16, 45), d + HM(18, 45)); if(s != 0) Enter(5, s, s > 0 ? lo : hi, 0, d + OUT); }      // reels_dec31.py, opening_range: Samir Varma
+   if(now >= d + HM(16, 46) && now <= d + HM(18, 46) && Range(PERIOD_M1, d + HM(16, 30), d + HM(16, 45), hi, lo, 9)) { s = FirstOut(PERIOD_M1, hi, lo, d + HM(16, 45), d + HM(18, 45)); if(s != 0) Enter(5, s, s > 0 ? lo : hi, 0, d + OUT); }      // reels_dec31.py, opening_range: Samir Varma
    for(int q = 0; q < 2; q++)                                                          // tradefather.py
      {
       datetime t0 = d + (q == 0 ? HM(10, 0) : HM(15, 20)); if(b < t0 + 900 || b >= t0 + 4500 || !Range(PERIOD_M1, t0, t0 + 900, hi, lo, 10)) continue; double c = C(PERIOD_M1, 1); if(c <= hi && c >= lo) continue;
@@ -44,7 +44,7 @@ void Minute(const datetime d, const datetime now)
      }
    if(threeState == 3) { if(now > threeTill) threeState = 9; else if(threeSide > 0 ? L(PERIOD_M1, 1) <= threeEdge : H(PERIOD_M1, 1) >= threeEdge) { threeState = 9; Enter(55, threeSide, threeStop, 0, d + OUT); } }      // three_candle.py, last step
    if(now >= d + HM(1, 5) && now < d + HM(1, 10) && daySeen == false) { daySeen = true; Enter(37, 1, 0, 0.5 * Atr(PERIOD_D1, 14), d + HM(9, 0)); } if(now >= d + HM(1, 10)) daySeen = false;      // best_bots_ideas.py, asia_drift
-   if(now >= d + HM(19, 30) && now < d + HM(19, 32)) { int i = iBarShift(_Symbol, PERIOD_M1, d + HM(15, 50), false), j = iBarShift(_Symbol, PERIOD_M1, TM(PERIOD_D1, 1) + HM(20, 30), false); double m = O(PERIOD_M1, i) - O(PERIOD_M1, j); if(m != 0) Enter(43, m > 0 ? 1 : -1, 0, 0.25 * Atr(PERIOD_D1, 14), d + HM(20, 30)); }      // intraday_momentum
+   if(now >= d + HM(19, 30) && now < d + HM(19, 32)) { int i = iBarShift(_Symbol, PERIOD_M1, d + HM(15, 50), false), j = iBarShift(_Symbol, PERIOD_M1, TM(PERIOD_D1, 1) - KSkew(TM(PERIOD_D1, 1)) + HM(20, 30), false); double m = O(PERIOD_M1, i) - O(PERIOD_M1, j); if(m != 0) Enter(43, m > 0 ? 1 : -1, 0, 0.25 * Atr(PERIOD_D1, 14), d + HM(20, 30)); }      // intraday_momentum
   }
 
 void Five(const datetime d, const datetime now)

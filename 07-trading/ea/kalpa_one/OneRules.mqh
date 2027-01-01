@@ -26,7 +26,7 @@ void RulesStart() { Names(); for(int i = 0; i < 7; i++) last[i] = iTime(_Symbol,
 
 void RulesTick(const datetime d)                                                                                       // as KalpaExtra.mq5's OnTick
   {
-   if(Bars(_Symbol, PERIOD_D1) < 260 || Bars(_Symbol, PERIOD_H4) < 300) return; bool n[7], nd = d != rulesDay; if(nd) { rulesDay = d; DayReset(d - KSkew(d)); } for(int i = 0; i < 7; i++) { datetime t = iTime(_Symbol, TFs[i], 0); n[i] = t != last[i]; last[i] = t; }
+   if(Bars(_Symbol, PERIOD_D1) < 310 || Bars(_Symbol, PERIOD_H4) < 300) return; bool n[7], nd = d != rulesDay; if(nd) { rulesDay = d; DayReset(d - KSkew(d)); } for(int i = 0; i < 7; i++) { datetime t = iTime(_Symbol, TFs[i], 0); n[i] = t != last[i]; last[i] = t; }
    datetime now = TimeCurrent(), w = d - KSkew(d); Levels(n[3] || n[4] || n[5] || nd, w, now); if(!n[0]) return; Minute(w, now); if(n[1]) Five(w, now); if(n[2]) Quarter(w, now); if(n[6]) Half(); if(n[3]) Hour(now); if(now >= w + 7200 && !dailyDone) { dailyDone = true; if(now < w + 7200 + 1800) Daily(); }
   }
 

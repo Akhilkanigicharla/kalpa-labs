@@ -19,7 +19,9 @@ bool SetupMay(const int i);      // in KalpaOne.mq5: is setup i on, and may the 
 TAIL = '''
 int SetupsInit()
   {
-   inp_MagicNumber = InpMagicBase + 200; inp_MixRiskPct = InpRuleRisk; inp_MixMaxLot = InpMaxLot; inp_MixMaxOpenRiskPct = InpOpenRiskCapPct; inp_MaxDailyTrades = InpMaxDay; return EvOnInit();
+   inp_MagicNumber = InpMagicBase + 200; inp_MixRiskPct = InpRuleRisk; inp_MixMaxLot = InpMaxLot; inp_MixMaxOpenRiskPct = InpOpenRiskCapPct; inp_MaxDailyTrades = InpMaxDay;
+   inp_ProfitTarget = 3 * inp_AccountSize;      // the running bot closes everything and stops for good at its profit target; the one bot has no such end (30,000 is the most its check allows)
+   if(InpNoOpposite) Log("SETUPS OFF: they can't promise never to hold a buy and a sell at once, which this firm forbids"); return EvOnInit();
   }
 void SetupsTick() { EvOnTick(); }
 void SetupsTimer() { static datetime t = 0; if(TimeLocal() - t >= 60) { t = TimeLocal(); EvOnTimer(); } }
@@ -39,6 +41,8 @@ def flat(path, seen):
     if path.name == "CMixEngine.mqh": text = once(text, "if(m_s[i].weight <= 0) continue;                      // A336: strategy switched off by its weight", "if(m_s[i].weight <= 0 || !SetupMay(i)) continue;      // A336: switched off by its weight; A659: by KalpaOne")
     if path.name == "CMixEngine.mqh":
         text = once(text, "#define MIX_N 33", f"#define MIX_N {33 + len(MORE)}"); last = next(ln for ln in text.splitlines() if ln.strip().startswith("Def(32,")); text = once(text, last, last + "".join(f'\n      Def({i}, "{n}", PERIOD_{tf}, MIX_{k}, {s}, {w}, {h}, 1.0);   // A659' for i, n, tf, k, s, w, h in MORE))
+    if path.name == "CMixEngine.mqh":      # two trades of one setup shared one 'looked at this bar' mark, so the second could miss its own exit
+        for v in ("xbar", "hbar"): text = once(text, f"if({v} == 0 || {v} == m_s[i].exit_bar) continue;", f"if({v} == 0 || ({v} == m_s[i].exit_bar && TimeCurrent() % 60 > 5)) continue;")
     if path.name == "Defines.mqh": text = re.sub(r"(#define MIX_MAGIC_SPAN\s+)33", rf"\g<1>{33 + len(MORE)}", text)
     if path.name == "CMinTrades.mqh": text = once(text, "return mg >= b && mg < b + 164;", "return mg >= b - 300 && mg < b + 100;")
     for ln in text.splitlines():

@@ -31,7 +31,7 @@ void Daily()
 // what ends each rule by itself, looked at on closed bars. The kit closes the trade only once it covers its costs
 bool OwnExit(const int rule, const int side, const double entry, const datetime opened)
   {
-   if(rule == 6 || rule == 7 || rule == 8 || rule >= 59) { ENUM_TIMEFRAMES t = rule == 6 ? PERIOD_H1 : rule == 7 ? PERIOD_M15 : rule == 8 ? PERIOD_M5 : PERIOD_M30; return side > 0 ? C(t, 1) < LL(t, 10, 2) : C(t, 1) > HH(t, 10, 2); }
+   if(rule == 6 || rule == 7 || rule == 8 || rule == 59 || rule == 60) { ENUM_TIMEFRAMES t = rule == 6 ? PERIOD_H1 : rule == 7 ? PERIOD_M15 : rule == 8 ? PERIOD_M5 : PERIOD_M30; return side > 0 ? C(t, 1) < LL(t, 10, 2) : C(t, 1) > HH(t, 10, 2); }
    if((rule >= 24 && rule <= 36) || rule == 39)                                           // the break that fails: closed back through the entry price
      { ENUM_TIMEFRAMES t = rule == 39 ? PERIOD_M5 : rule < 31 ? PERIOD_M15 : PERIOD_H1; datetime b = TM(t, 1); return (rule == 39 ? b + 300 > opened : b <= opened && b + PeriodSeconds(t) > opened) && side * (C(t, 1) - entry) < 0; }
    if(rule < 11 || rule > 23 || TM(D1, 1) < opened - 86400 || TM(D1, 0) <= opened) return false; double c = C(D1, 1), pk = entry;

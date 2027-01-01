@@ -56,3 +56,12 @@ Antigravity's side asked whether the marks are too loose: the first run kept a h
 - The mark above is replaced and the half-hour part now rests by an absolute skill test: rest-and-bank-2027-01-02.md. The choice is no longer Akhil's each time: "Both of these" gave it to the brain.
 - A brain that picks nothing now misses the mark; before, it stopped the whole job with an error.
 - **Every brain file now ends with a seal** over all of it, and the bot checks the file's length, the seal and every link of every tree before it uses it. Before, a damaged file could pass, and then stop the bot or send it round for ever: of 151 damaged or made-up copies of the lot brain's file, the old reader crashed or hung on 44. The new one refused or read safely all 302 copies of both files (ea/mql_check/damage_check.py). Files without a seal, such as the first three pairs, are refused, and the brain compiled into the bot goes on.
+
+## Trial of the mark on old quarters (A667). Written before the result, 1 January 2027, before 11:15 PM IST
+Asked by the attack of 1 January. The mark assumes that a renewed brain which did worse last quarter will also do worse next quarter. Saved answers can test that without learning again: line 0 of A660 (learned once at the start of each quarter, then left alone) against line 1 (learned again every month). It is a stand-in: the weekend job learns every week and its old brain is 13 weeks old.
+
+- **The count:** at each quarter end of 2013 to 2021, does the mark say "keep the old one", and is the renewed brain then really worse a trade in the next quarter?
+- **The decision:** the mark fires 8 times or more and is right in half of them or fewer: it goes. Fewer than 8 times: too few to judge, it stays only as a guard against a broken brain. Right more often than half: it stays.
+- 2022 to 2024 is looked at once, in the same run, and decides nothing.
+- It counts as one try. It changes no trade for Monday: the half-hour part rests anyway.
+

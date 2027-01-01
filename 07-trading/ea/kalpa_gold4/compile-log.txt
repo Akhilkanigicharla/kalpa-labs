@@ -13,6 +13,7 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh : informatio
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainInputs.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainCore.mqh
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Trees.mqh
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Trees.mqh : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Model.mqh
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaGold4.mq5 : information: including D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Extras.mqh
  : information: generating code
  : information: generating code 3%
  : information: generating code 6%
@@ -48,4 +49,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\Gold4Trees.mqh : informatio
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 0 warnings, 2476 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 0 warnings, 2169 ms elapsed, cpu='X64 Regular'

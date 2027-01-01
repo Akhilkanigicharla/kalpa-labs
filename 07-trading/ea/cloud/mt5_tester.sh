@@ -26,6 +26,8 @@ W="$(mktemp -d)"; unzip -q -o "$KIT" -d "$W"
 mkdir -p "${T}/MQL5/Experts/${BOT}" "${T}/MQL5/Profiles/Tester" "${T}/reports"
 cp -f "${W}/${BOTDIR}/${BOT}.ex5" "${T}/MQL5/Experts/${BOT}/"; cp -f "${W}/${BOTDIR}/${SET}" "${T}/MQL5/Profiles/Tester/"
 # brain files the bot reads (kalpa_brain_*.bin): the tester's agent reads MQL5/Files of its own folder, not the terminal's
+# A670: each run starts clean: no brain file or bot log left by an earlier run (only what this bot's folder brings)
+for a in "${T}"/Tester/Agent-*; do [ -d "$a/MQL5/Files" ] && rm -f "$a"/MQL5/Files/kalpa_brain_*.bin "$a"/MQL5/Files/*_log.csv; done
 for b in "${W}/${BOTDIR}"/*.bin; do [ -f "$b" ] || continue
   for a in "${T}/Tester/Agent-127.0.0.1-3000" "${T}"/Tester/Agent-*; do [ -d "$(dirname "$a")" ] && mkdir -p "$a/MQL5/Files" && cp -f "$b" "$a/MQL5/Files/"; done
 done
@@ -69,4 +71,8 @@ for f in $(ls -t "${T}/Tester/logs/"*.log 2>/dev/null | head -1) $(ls -td "${T}/
   echo "--- $(basename "$f")"; iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aiE "history|ticks|synchroniz|begins|final balance|test passed|error|stopped|memory" | head -n 30 | cut -c1-220
   iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aE "TARGET|account_size|refuses|HALF-HOUR PART|BRAIN FILE|NEW BRAIN" | head -n 40 | cut -c1-260   # A667: the bank-at-target check
 done
+# A670: what the bot wrote in its own log (grid lines and refusals), counted
+for c in "${T}"/Tester/Agent-*/MQL5/Files/*_log.csv; do [ -f "$c" ] || continue; echo "--- $(basename "$c"): $(grep -c . "$c") lines"
+  for k in "IN;" "GRID;" "order 2 of" "GRID WAITS" "GRID ENDS" "GRID REFUSED" "no room for a real grid" "NOT TAKEN" "BRAIN FILE" "NEW BRAIN"; do echo "count ${k}: $(grep -c -- "$k" "$c")"; done
+  grep -a "no room for a real grid" "$c" | head -n 3 | cut -c1-220; done
 echo "REPORT ${T}/reports/${R}"

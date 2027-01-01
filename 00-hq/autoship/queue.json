@@ -777,7 +777,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "SearchMyAIChats: one set of text sizes, nothing under 12 px",
    "why": "The menu labels are 10.5 px, too small to read, and there are 13 sizes in all.",
@@ -795,7 +795,13 @@
     "python3 04-extensions/chat-vault/tests/test_type.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "qwen/qwen3.8-27b",
+   "last_try": "2027-01-01T22:45:18Z",
+   "pr": 474,
+   "merged_at": "2027-01-02 04:39 IST",
+   "merged_sha": "420ef3ab2a6695192fa3f8d68bfb07acc7aa7a67",
+   "tested_sha": "4eca5379bb4ce6a5ac96d406c65a8d6c74a4a662"
   },
   {
    "id": "T-chats-phone-height",

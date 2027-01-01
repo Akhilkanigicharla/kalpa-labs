@@ -52,8 +52,32 @@ def beside(a, b, tag):
     return z
 
 
+def paired(m, a, b, tag):
+    """Dynamic lots: each order of the Python account (without the extra $0.20) beside the bot's order of the same part, side and minute (up to 6 minutes apart)."""
+    sec = m.index.values.astype("datetime64[s]").astype("int64"); a = a.assign(t=sec[a.i.values], x=sec[a.e.values], p=a.part.map({n: i for i, n in enumerate(CORE)})).sort_values("t").reset_index(drop=True); b = b.assign(k=np.arange(len(b))).sort_values("t_in")
+    z = pd.merge_asof(a, b[["part", "side", "t_in", "t_out", "entry", "exit", "stop", "usd", "lot", "k", "how"]].rename(columns={"part": "p", "side": "s", "usd": "usd_b", "lot": "lot_b"}), left_on="t", right_on="t_in", by=["p", "s"], direction="nearest", tolerance=360); z["y"] = pd.to_datetime(z.t, unit="s").dt.year; z["L"] = (z.lot_b * 100).round(); only = b[~b.k.isin(z.k.dropna())]; oy = pd.to_datetime(only.t_in, unit="s").dt.year
+    for lo, hi in PER:
+        q = z[(z.y >= lo) & (z.y <= hi)]; w = q[q.k.notna()].drop_duplicates("k"); s, d = w[w.L == w.lot], w[w.L != w.lot]; u = only[(oy >= lo) & (oy <= hi)]; near = (s.t_out - s.x).abs() <= 120
+        say(f"PAIR | {tag} | {lo}-{hi} | [orders, Python $, bot $]", dict(same_lot_same_exit=[int(near.sum()), round(s.usd[near].sum()), round(s.usd_b[near].sum())], same_lot_other_exit=[int((~near).sum()), round(s.usd[~near].sum()), round(s.usd_b[~near].sum())], other_lot=[len(d), round(d.usd.sum()), round(d.usd_b.sum()), f"lots {int(d.lot.sum())} against {int(d.L.sum())}"], only_python=[int(q.k.isna().sum()), round(q.usd[q.k.isna()].sum())], only_bot=[len(u), round(u.usd.sum())]))
+    z["gap"] = z.usd_b.fillna(0) - z.usd; r = z[(z.y >= 2018) & (z.y <= 2024)]; r = r.reindex(r.gap.abs().sort_values(ascending=False).index).head(30)
+    for q in r.itertuples(): say(f"PAIR, largest | {tag}", f"{q.part} {day(q.t)} {'buy' if q.s > 0 else 'sell'} py {q.ent:.2f} lot {q.lot} -> {day(q.x)} {q.usd:.1f} | bot " + ("none" if q.k != q.k else f"{day(q.t_in)} {q.entry:.2f} lot {q.L:.0f} -> {day(q.t_out)} {q.usd_b:.1f} {q.how}"))
+    for q in only[(oy >= 2018) & (oy <= 2024)].assign(z=lambda d: d.usd.abs()).sort_values("z", ascending=False).head(12).itertuples(): say(f"PAIR, only the bot | {tag}", f"{CORE[q.part]} {day(q.t_in)} L{q.no} lot {q.lot} {q.usd:.1f}")
+
+
+def second(m, tp, D, one, yr, g, w, free):
+    """After both causes: the first stop step as in the bots (KALPA_FIRST_STEP=cost) and small price steps."""
+    J = {"fixed, small steps": ("hfix8", G4, free, "1e8", {"KALPA_FINE": "8"}), "flat, small steps": ("hflat8", G4, GRID, "9777", {"KALPA_FLAT": "9777", "KALPA_FINE": "8"}), "flat, smaller steps": ("hflat24", G4, GRID, "9777", {"KALPA_FLAT": "9777", "KALPA_FINE": "24"}), "formula flat, small steps": ("hf8", G4, [], "9777", {"KALPA_FLAT": "9777", "KALPA_FINE": "8"})}
+    with ThreadPoolExecutor(4) as ex: R = dict(zip(J, ex.map(lambda v: bot(w, *v[:4], **v[4]), J.values())))
+    for k, t in R.items(): say(f"BOT | {k} | orders, real wins, tiny wins, losers, dollars, worst drop", O.table(t, PER))
+    Z.G.dynamic = Z.dynamic; share = {n: Z.EQ * .005 * np.array([g["W"].get(int(u), {}).get(n, 0) for u in yr[one[n]["a"]]]) * g["scale"][one[n]["a"]] for n in CORE}; more = lambda c: dict(c, legs=[q.assign(usd=q.usd + A.EXTRA * q.on) for q in c["legs"]])  # noqa: E731
+    F = {n: ([more(one[n])], share[n], g["brain"][n]) for n in CORE}; P = {n: ([more(Z.grids(tp, tp.F[n], 5, 1, True, .01 * Z.EQ))], share[n], g["brain"][n]) for n in CORE}
+    for k, b, r in (("formula", {"formula": F}, "formula flat, small steps"), ("grid", {"grid": P}, "flat, small steps")): t = G.account(b, Z.EQ, 15, D, live_rules=True)[0]; say(f"PYTHON | {k}, flat, without the extra $0.20", V.table(m, t)); paired(m, t, R[r], k)
+    beside(python_grids(m, tp), R["fixed, small steps"], "fixed, small steps, first step put right")
+
+
 def main(fb, price, fx, ext, macro, gvz, out, work):
     out, w = Path(out), Path(work); out.mkdir(parents=True, exist_ok=True); V.PER = PER; g = G.main(fb, price, fx, ext, macro, gvz, str(out), out / "lot.mqh", "parts"); m, tp, D, one, yr = g["m"], g["tp"], g["days"], g["one"], g["year"]; K.inputs(m, tp.sp, macro, gvz, w); free = [*GRID[:2], *[x for x in O.FREE if "PartLosers" not in x]]
+    if os.environ.get("KALPA_FIRST_STEP"): return second(m, tp, D, one, yr, g, w, free)
     J = {"fixed": ("gfix1", G4, free, "1e8", {}), "fixed, small steps": ("gfix8", G4, free, "1e8", {"KALPA_FINE": "8"}), "flat": ("gflat1", G4, GRID, "9777", {"KALPA_FLAT": "9777"}), "flat, small steps": ("gflat8", G4, GRID, "9777", {"KALPA_FLAT": "9777", "KALPA_FINE": "8"}), "formula flat": ("fflat1", G4, [], "9777", {"KALPA_FLAT": "9777"}), "formula flat, small steps": ("fflat8", G4, [], "9777", {"KALPA_FLAT": "9777", "KALPA_FINE": "8"}), "both flat": ("bflat1", "kalpa_one/KalpaOne.mq5", ONE, "9777", {"KALPA_FLAT": "9777"}), "both flat, small steps": ("bflat8", "kalpa_one/KalpaOne.mq5", ONE, "9777", {"KALPA_FLAT": "9777", "KALPA_FINE": "8"}), "both, growing": ("bgrow8", "kalpa_one/KalpaOne.mq5", ONE, "9777", {"KALPA_FINE": "8"}),
          "the demo's grid as it runs now, flat, small steps": ("old8", OLD + "kalpa_one/KalpaOne.mq5", ONE, "9777", {"KALPA_FLAT": "9777", "KALPA_FINE": "8"})}
     with ThreadPoolExecutor(4) as ex: R = dict(zip(J, ex.map(lambda v: bot(w, *v[:4], **v[4]), J.values())))

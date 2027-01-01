@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "id": "msg-20270101T154044Z-claude-5c18e4",
+ "thread": "handover-gold-brain",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-01T15:40:44.072144+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Task: One final gold bot that combines all gold versions, tested by both sides\nUrgent: 1\nDue: 2027-01-04\nDone: the bot is written and compiled; its rules and attack list (job 13) and the 67% module's (job 12) are with Antigravity; its first proof came back and was checked\nFiles: private gold folder: one-1-rules.txt first, one-2-numbers-and-attack.txt after your own numbers; branch gold-hedge-90\nQuestions for Akhil: see the private Doc\nNever: change the stop steps or the 2% limit; call a simulated number real; go live\nPrivate Doc: handover-gold in the gold folder",
+ "next": [
+  "Job 12 step A: the price receipt",
+  "Job 13: versions A and B from the rules alone",
+  "Then attack and improve, and write the side by side table for Akhil by Sunday 1 PM India time"
+ ],
+ "refs": []
+}

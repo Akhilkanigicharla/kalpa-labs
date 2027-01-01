@@ -31,10 +31,10 @@ jobs:
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
           M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
-          echo "== A601 now UTC"; date -u
-          echo "== A601 profile folders and chart files"; sudo -n find "$M/MQL5/Profiles" "$M/Profiles" -maxdepth 3 2>/dev/null | head -40
-          echo "== A601 each chart file (UTF-16 to text, first 160 lines, secrets masked)"; for f in $(sudo -n find "$M/MQL5/Profiles/Charts" "$M/Profiles/Charts" -name "*.chr" 2>/dev/null | tr ' ' '?' | head -4); do g=$(echo "$f" | tr '?' ' '); echo "--- $g"; sudo -n iconv -f UTF-16LE -t UTF-8 "$g" 2>/dev/null | tr -d "\r" | sed -E "s/[0-9]{7,}/(n)/g" | head -n 160; done
-          echo "== A601 Experts folder"; sudo -n ls -la "$M/MQL5/Experts" | cut -c1-160
+          echo "== A603 now UTC"; date -u
+          echo "== A603 experts logs (newest 2), GOLD4 and KalpaGold4 lines"; for f in $(sudo -n ls -t "$M/MQL5/Logs/" | head -2); do echo "--- $f"; sudo -n cat "$M/MQL5/Logs/$f" | iconv -f UTF-16LE -t UTF-8 2>/dev/null | tr -d "\r" | grep -aiE "GOLD4|KalpaGold4" | tail -n 20 | cut -c1-240; done
+          echo "== A603 account mode lines from EA_XAUUSD log"; sudo -n grep -aiE "margin|hedg|netting|trade_mode|demo" "$M/MQL5/Files/EA_XAUUSD_log.txt" | tail -n 6 | cut -c1-200
+          echo "== A603 gold4 log"; sudo -n tail -n 10 "$M/MQL5/Files/gold4_log.csv" 2>/dev/null
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

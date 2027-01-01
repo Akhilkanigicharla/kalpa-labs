@@ -16,7 +16,7 @@
 | 9 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 56 d |
 | 10 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 56 d |
 | 11 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 56 d |
-| 12 | [R-b5-post-20270101](R-b5-post-20270101.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/5/5/5 |  | 0 d |
+| 12 | [R-b5-post-20270101](R-b5-post-20270101.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/5/5/5 |  | 1 d |
 | 13 | [R-b6-insight-20270101](R-b6-insight-20270101.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 1 d |
 | 14 | [R-b6-outreach-20261231](R-b6-outreach-20261231.md) Outreach drafts for AI FinOps + guardrails (first-10-customers plan) | b6 | Doot | 5/5/5/5 |  | 2 d |
 | 15 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 24 d |

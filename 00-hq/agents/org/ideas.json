@@ -9569,6 +9569,38 @@
    "rice": 0.0,
    "id": "IDEA0597",
    "at": "2027-01-01T21:27:21Z"
+  },
+  {
+   "title": "Automated Outreach Quality Control & Template Optimization",
+   "kind": "process",
+   "why": "The Outreach writer role has the highest volume (25 tasks) and the only non-zero 'good' count (9), yet still averages only 3.5 stars. This indicates a significant quality gap in the majority of outputs (16/25 not 'good'). Implementing a strict QA process or automated template refinement based on the 9 successful examples will directly improve conversion reliability and professional perception.",
+   "by": "sales-deal-desk",
+   "reach": 25.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0598",
+   "at": "2027-01-01T22:31:38Z"
+  },
+  {
+   "title": "Consolidate Low-Volume Sales Roles into a Unified Deal Desk Workflow",
+   "kind": "process",
+   "why": "Roles like Lead researcher, Account executive, Partnerships manager, Renewals manager, Solutions architect, and Deal desk all have 1-2 tasks and 0 'good' outcomes. This fragmentation suggests inefficient resource allocation or lack of standardized playbooks for these specific stages. Consolidating these into a single, well-defined Deal Desk process with clear success criteria will reduce overhead and improve reliability in closing and renewing deals.",
+   "by": "sales-deal-desk",
+   "reach": 7.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0599",
+   "at": "2027-01-01T22:31:38Z"
   }
  ]
 }

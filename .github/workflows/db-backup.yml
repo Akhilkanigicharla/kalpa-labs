@@ -46,14 +46,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        world: [botbhai, jobcard]
+        world: [botbhai, jobcard, kalpa-brain]  # kalpa-brain: the brain's private database (31 Dec 2026)
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -qq age >/dev/null
       - name: backup
         id: b
         env:
-          DB_URL: ${{ matrix.world == 'botbhai' && secrets.BOTBHAI_DB_URL || secrets.JOBCARD_DB_URL }}
+          DB_URL: ${{ matrix.world == 'botbhai' && secrets.BOTBHAI_DB_URL || matrix.world == 'jobcard' && secrets.JOBCARD_DB_URL || secrets.KALPA_BRAIN_DB_URL }}
           AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
           # pg_dump 17 reads Supabase's Postgres 15 and 17 servers; the client must not be older than the server.
           PG_DUMP: docker run --rm --network host postgres:17.12-alpine pg_dump
@@ -82,6 +82,7 @@ jobs:
         include:
           - { world: botbhai, sb: 01-botbhai/botbhai/supabase }
           - { world: jobcard, sb: 02-jobcard/supabase }
+          - { world: kalpa-brain, sb: 00-hq/brain/supabase }
     services:
       pg:
         image: postgres:17.12-alpine

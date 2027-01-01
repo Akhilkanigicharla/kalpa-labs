@@ -31,7 +31,7 @@ jobs:
       - name: Offline tests
         run: |
           python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
-          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py && python3 00-hq/brain/test_private.py && python3 00-hq/brain/test_resources.py
+          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py && python3 00-hq/brain/test_private.py && python3 00-hq/brain/test_resources.py && python3 00-hq/brain/test_db.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
@@ -211,22 +211,26 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+          SUPABASE_BRAIN_URL: ${{ secrets.SUPABASE_BRAIN_URL }}  # 31 Dec 2026: the brain's private database (db.py)
+          SUPABASE_BRAIN_KEY: ${{ secrets.SUPABASE_BRAIN_KEY }}
           TOK: ${{ secrets.GH_DISPATCH_TOKEN || secrets.CF_GH_TOKEN }}
         run: |
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
-          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,company.py,agent_cards.py,money_note.py,job_check.py,jobs_watch.py,shared_quota.py,record.py,merge_card.py,private.py,resources.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
+          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,company.py,agent_cards.py,money_note.py,job_check.py,jobs_watch.py,shared_quota.py,record.py,merge_card.py,private.py,resources.py,db.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
           ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
           scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"
           if [ -n "$TOK" ]; then  # same token file the on-time timer uses; over SSH stdin, never echoed
             printf '%s' "$TOK" | ssh "${O[@]}" "$U@$HOST" 'sudo install -d -m 700 /etc/kalpa && sudo sh -c "[ -s /etc/kalpa/gh_token ] || { umask 077; cat > /etc/kalpa/gh_token; }"'
           fi
           # brain.env: model keys + Telegram settings; keeps the local-model lines local_model.sh wrote; values never printed
-          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY ZAI_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN NOTION_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID; do
+          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY ZAI_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN NOTION_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID SUPABASE_BRAIN_URL SUPABASE_BRAIN_KEY; do
             v="${!k:-}"; [ -n "$v" ] && printf '%s=%s\n' "$k" "$v"
           done | ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; install -d -m 700 /etc/kalpa; t=\$(mktemp); cat > \$t; grep -E \"^KL_LOCAL_(URL|KEY)=\" /etc/kalpa/brain.env >> \$t 2>/dev/null || true; install -m 600 \$t /etc/kalpa/brain.env; rm -f \$t"'
           ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-brain/install.sh'
+          # the private database: write one test event and read it back (prints an id and ok, never row data)
+          ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "set -a; . /etc/kalpa/brain.env; set +a; python3 /opt/kalpa-brain/db.py check"' || echo "::warning::database check failed (see the line above)"
           # one brain only: when it moves to its own server (BRAIN_HOST, e.g. the Ampere A1), stop the copy on the n8n box
           if [ -n "$OLD" ] && [ "$OLD" != "$HOST" ] && [ "$OLD" != "$GOLD" ]; then
             ssh-keyscan -T 20 "$OLD" >> ~/.ssh/known_hosts 2>/dev/null || true

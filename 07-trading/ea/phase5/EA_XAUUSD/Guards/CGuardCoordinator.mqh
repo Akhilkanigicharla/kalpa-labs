@@ -348,6 +348,7 @@ private:
       Logger.Info("GUARD_COORD", s); Alert(EA_NAME, ": ", s); Notify(s);
    }
 
+public:   // A667 test fix: EA_XAUUSD.mq5 calls BankAgain() from OnTick/OnTimer (it failed to compile as private)
    //--- A666: closes that the broker refused are tried again every 10 seconds for an hour, while the trade is still in profit
    void BankAgain()
    {
@@ -357,6 +358,7 @@ private:
       ArrayResize(m_bank_again, n);
    }
 
+private:
    bool CloseOpenPositionSafely(string reason)
    {
       bool ok = true;

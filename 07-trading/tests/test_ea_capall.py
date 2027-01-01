@@ -32,7 +32,7 @@ def test_cap_still_checked_before_sending():
 
 def test_v211_preset_is_v210_plus_capall():
     a, b = _sets("Demo_v30_grid_10K.set"), _sets("Demo_v31_capall_10K.set")
-    assert b.pop("inp_MixCapAll") == "true"
+    assert b.pop("inp_MixCapAll") == "true" and b.pop("inp_GridDynLot") == "true"
     assert a == b
     assert float(b["inp_MixMaxOpenRiskPct"]) <= 2.0 if "inp_MixMaxOpenRiskPct" in b else True
 
@@ -40,3 +40,13 @@ def test_v211_preset_is_v210_plus_capall():
 def test_deploy_offers_the_preset():
     wf = (ROOT / ".github" / "workflows" / "gold-bot-deploy.yml").read_text()
     assert "Demo_v31_capall_10K.set" in wf
+
+
+def test_grid_lot_is_dynamic_by_default():
+    # A602: Sir, 1 Jan: "I don't said anywhere fixed lot I said dynamic lot"
+    assert re.search(r"input bool\s+inp_GridDynLot\s*=\s*true;", MIN)
+    g = MIX[MIX.index("void ActGrid("):MIX.index("void Act(int i")]
+    assert "(inp_GridDynLot && (!FcPass(i, s) || (lt = Lot(i, dist, r_usd)) <= 0.0)) || !RoomFor(r_usd)" in g   # sizer first, then the cap
+    assert "SendLimit(s > 0, lt," in g and "OrderAllowed(s, lt," in g
+    lot = MIX[MIX.index("double Lot(int i"):MIX.index("return NormalizeDouble(lot, 2);")]
+    assert "lot = MathMin(lot, inp_MixMaxLot);" in lot and "CSizeBrain::Mult" in lot

@@ -27,7 +27,7 @@ def test_desk_rule_inputs_default_off_and_tested_cuts():
 def test_every_lot_call_is_behind_the_desk_rule():
     body = MIX[MIX.index("bool Init()"):] + MIX[:MIX.index("double Lot(int i")]
     calls = [m.start() for m in re.finditer(r"= Lot\(i, ", MIX)]
-    assert len(calls) == 6
+    assert len(calls) == 7   # A602: grid dynamic lot
     for c in calls:
         before = MIX[max(0, c - 900):c]
         assert "FcPass(" in before, MIX[c - 200:c]

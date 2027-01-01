@@ -19,6 +19,7 @@
 
 input int      inp_MinDailyTrades = 0;       // A596: when the day runs behind this many mix trades, take setups that only the ML filters would skip (0 = off)
 input bool     inp_MixCapAll = false;         // A601: the 2% open-risk cap counts every gold order of the account (other bots too), not only this bot's
+input bool     inp_GridDynLot = true;         // A602: Sir 1 Jan, "I said dynamic lot": each grid order sized by the bot's lot sizer (Lot(): % of equity x weight, size brain, 0.10 cap); false = inp_GridLot
 
 class CMinTrades
 {

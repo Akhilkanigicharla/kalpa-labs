@@ -110,3 +110,4 @@ inp_GridTpSteps=1.0
 inp_GridMaxOpen=2
 inp_GridLot=0.01
 inp_MixCapAll=true
+inp_GridDynLot=true

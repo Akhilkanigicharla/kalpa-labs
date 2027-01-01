@@ -65,13 +65,13 @@ input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, 
 input double   inp_W_FriendSMC       = 0.0;    // A468: friend's sweep -> CHoCH -> FVG M15 entry with our 24 h exit (F1: passed the money test on FTMO 2-Step and The5ers High Stakes only)
 input double   inp_W_OBStrong        = 0.0;    // A463: strong order-block first retest, H1 zones (A462: +0.211R, last two years -0.037R; on by Akhil's decision 9 Dec 2026)
 input double   inp_W_VwapFail        = 0.0;    // A491: VWAP band breakout fail, M5 (research/vwap_breakout_fail.py, trial 603); off unless a preset turns it on
-input double   inp_W_Grid            = 0.0;    // A600: grid M15 on (> 0) or off (0); the lot is inp_GridLot, not this weight
+input double   inp_W_Grid            = 0.0;    // A600: grid M15 on (> 0) or off (0); A602: also its risk weight for the dynamic lot (Lot())
 input int      inp_GridLevels        = 2;      // A600: limit orders each side of price (1-5)
 input double   inp_GridStepAtr       = 1.0;    // A600: gap between levels = this x ATR(14, M15)
 input double   inp_GridStopSteps     = 1.5;    // A600: each order's stop, in gaps beyond its entry (at the broker)
 input double   inp_GridTpSteps       = 1.0;    // A600: each order's target, in gaps (the grid takes one gap back)
 input int      inp_GridMaxOpen       = 2;      // A600: most grid trades open at once (no averaging down past this)
-input double   inp_GridLot           = 0.01;   // A600: fixed lot per grid order (smallest)
+input double   inp_GridLot           = 0.01;   // A600: lot per grid order only when inp_GridDynLot is false
 input bool     inp_MixBrainAll       = false;  // A491: the ML brain (CBrainAll) checks every entry outside the A443 gate; it blocks only the setups where its skips made money in the replay, and logs its view on the rest; no price history = no trade
 input double   inp_W_PullM5          = 0.0;    // A420: the same on M5 (A414: +0.093R, wins 1 trade in 11, negative at doubled spread)
 input bool     inp_MixStreakSizing   = false;  // A376: 1.5x after a win / 0.75x after a loss (off: not part of the EA-order test)
@@ -1229,7 +1229,7 @@ private:
       return BrainScore(x);
    }
    //--- A600: grid M15. Each new M15 bar with no grid order waiting: buy limits k gaps below and sell limits k gaps above the
-   //    price (k = 1..inp_GridLevels), gap = inp_GridStepAtr x ATR(14, M15), fixed inp_GridLot. Every order carries its stop
+   //    price (k = 1..inp_GridLevels), gap = inp_GridStepAtr x ATR(14, M15), lot from Lot() (A602, Sir: dynamic). Every order carries its stop
    //    (inp_GridStopSteps gaps) and target (inp_GridTpSteps gaps) at the broker; his steps (CProfitLock) and the no-loss-close
    //    rule apply as to every mix trade; each order passes the daily maximum, the 2% open-risk cap (RoomFor) and OrderAllowed.
    //    No averaging down: at most inp_GridMaxOpen grid trades open, and never a second order within half a gap of an open one.
@@ -1245,16 +1245,16 @@ private:
       for(int k = 1; k <= MathMax(1, MathMin(5, inp_GridLevels)); k++)
          for(int s = 1; s >= -1; s -= 2)
          {
-            double en = mid - s * k * gap, sl = en - s * dist, tp = en + s * tpd, r_usd = lot * (dist + spread) * vpp; bool near = false;
+            double en = mid - s * k * gap, sl = en - s * dist, tp = en + s * tpd, r_usd = lot * (dist + spread) * vpp, lt = lot; bool near = false;
             for(int p = PositionsTotal() - 1; p >= 0; p--)
                if(PositionGetTicket(p) && PositionGetInteger(POSITION_MAGIC) == Magic(i) && MathAbs(PositionGetDouble(POSITION_PRICE_OPEN) - en) < 0.5 * gap) near = true;
-            if(near || CMinTrades::AtMax(m_s[i].name) || !RoomFor(r_usd)) continue;
-            if(!OrderAllowed(s, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); continue; }
+            if(near || CMinTrades::AtMax(m_s[i].name) || (inp_GridDynLot && (!FcPass(i, s) || (lt = Lot(i, dist, r_usd)) <= 0.0)) || !RoomFor(r_usd)) continue;   // A602 dynamic lot
+            if(!OrderAllowed(s, lt, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); continue; }
             string cm = StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar);
             if(Config.DryRun) { Logger.Info("MIX", StringFormat("DRY-RUN %s %s limit %.2f (not sent)", m_s[i].name, s > 0 ? "BUY" : "SELL", en)); continue; }
             m_trade.SetExpertMagicNumber(Magic(i));
-            bool ok = SendLimit(s > 0, lot, en, sl, tp, cm);
-            string al = StringFormat("%s %s limit %.2f lot=%.2f sl=%.2f tp=%.2f gap=%.2f ok=%d rc=%d", m_s[i].name, s > 0 ? "BUY" : "SELL", en, lot, sl, tp, gap, (int)ok, m_trade.ResultRetcode());
+            bool ok = SendLimit(s > 0, lt, en, sl, tp, cm);
+            string al = StringFormat("%s %s limit %.2f lot=%.2f sl=%.2f tp=%.2f gap=%.2f ok=%d rc=%d", m_s[i].name, s > 0 ? "BUY" : "SELL", en, lt, sl, tp, gap, (int)ok, m_trade.ResultRetcode());
             Logger.Info("MIX", al); CForecastGate::TradeAlert(al);
          }
    }

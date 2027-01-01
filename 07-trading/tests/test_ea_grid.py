@@ -1,5 +1,5 @@
 """A600 (v2.10): Akhil, 1 Jan 2027: "Deploy grid trading now today" (demo). Grid M15 inside his rules: every order has its
-own stop and target at the broker, fixed 0.01 lot, his steps (it is a mix slot, so CProfitLock and CNoLossClose apply),
+own stop and target at the broker, dynamic lot (A602, Sir: "I said dynamic lot"), his steps (it is a mix slot, so CProfitLock and CNoLossClose apply),
 at most 2 open (no averaging down), each order through the daily maximum, the 2% open-risk cap and OrderAllowed."""
 import re
 from pathlib import Path
@@ -25,10 +25,10 @@ def test_slot_magic_and_off_by_default():
 def test_every_grid_order_keeps_the_rules():
     g = MIX[MIX.index("void ActGrid(int i, datetime bar)"):MIX.index("void Act(int i, datetime bar)")]
     assert "if(Pendings(i) > 0 || Positions(i) >= MathMax(1, MathMin(5, inp_GridMaxOpen))) return;" in g   # no second copy, no averaging down
-    assert "GateOk(why)" in g and "CMinTrades::AtMax(" in g and "!RoomFor(r_usd)" in g and "OrderAllowed(s, lot, en, why)" in g
-    assert "sl = en - s * dist" in g and "SendLimit(s > 0, lot, en, sl, tp, cm)" in g                    # stop and target at the broker
+    assert "GateOk(why)" in g and "CMinTrades::AtMax(" in g and "!RoomFor(r_usd)" in g and "OrderAllowed(s, lt, en, why)" in g
+    assert "sl = en - s * dist" in g and "SendLimit(s > 0, lt, en, sl, tp, cm)" in g                    # stop and target at the broker
     assert 'StringFormat("m%d|%.2f|%I64d", i, r_usd, (long)bar)' in g                                      # risk in the comment: his steps read it
-    assert "lot = MathMax(0.01, inp_GridLot)" in g and "0.5 * gap" in g
+    assert "(inp_GridDynLot && (!FcPass(i, s) || (lt = Lot(i, dist, r_usd)) <= 0.0))" in g and "0.5 * gap" in g
     for bad in ("PositionClose", "PositionModify", "OrderDelete"):
         assert bad not in g
     assert "|| (Positions(i) > 0 && m_s[i].kind != MIX_GRID))" in MIX                                     # a fill keeps the other levels

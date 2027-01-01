@@ -1085,7 +1085,12 @@
   "created": "2027-01-02T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2027-01-01T18:55:21Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T19:23:33Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "| Row | Risk | Fix | Test |\n|---|---|---|---|\n| 2 | API abuse or DoS attacks | Add rate limiting at the API gateway or middleware | Send 50 requests in 1 second and verify a 429 status |\n| 6 | IDOR or unauthorized data access | Verify resource ownership in every database query | Attempt to read a record using another user's ID |\n| 7 | System crashes from malformed data | Use Pydantic for all request schema validation | Send a string in a numeric field and verify rejection |\n| 9 | Information leakage via stack traces | Implement a global exception handler for generic errors | Trigger a 500 error and check that no paths are leaked |\n| 13 | Permanent data loss | Enable automated daily database backups | Restore a backup to a staging instance and verify data |",
+   "gemma-4-31b-it"
+  ]
  }
 ]

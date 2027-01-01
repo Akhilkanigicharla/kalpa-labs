@@ -1,7 +1,7 @@
 # A607: one tester run a line: <bot folder> <bot> <settings> <from> <to> <model 0|1|2|4> <deposit>. Pushing to branch mt5-tester-run
 # runs them one after another in the second MT5 copy (never the live charts). Lines starting with # are skipped.
-kalpa_one KalpaOne One_t1_formula.set 2022.01.01 2026.12.31 1 9777
-kalpa_gold4 KalpaGold4 Gold4_grid_demo.set 2022.01.01 2026.12.31 1 9777
-kalpa_one KalpaOne One_t2_grid.set 2022.01.01 2026.12.31 1 9777
-kalpa_every_bin KalpaEvery Every_demo.set 2022.01.01 2026.12.31 1 9777
-kalpa_one KalpaOne One_t3_setups.set 2022.01.01 2026.12.31 1 9777
+# Batch 1 (done 1 Jan): One_t1_formula, Gold4 grid, One_t2_grid, KalpaEvery, One_t3_setups. Batch 2:
+kalpa_half KalpaHalf Half_67win_demo.set 2022.01.01 2026.12.31 1 9777
+kalpa_one KalpaOne One_t4_all.set 2022.01.01 2026.12.31 1 9777
+kalpa_one KalpaOne One_demo.set 2022.01.01 2026.12.31 1 9777
+kalpa_one KalpaOne DRAFT_One_E8_Pro_10K.set 2022.01.01 2026.12.31 1 10000

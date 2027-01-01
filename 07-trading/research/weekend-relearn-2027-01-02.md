@@ -32,7 +32,7 @@ Market closed since 31 December. Lessons are simulated trades, apart from the 44
 Said plainly: renewing helped the lot brain a little and did not help the half-hour brain. The marks keep a broken brain out; they don't make a good one.
 
 ## Second run, 1 January 2027, 9:07 PM IST, on the broker's own prices (run 53159296482): the pair for Monday
-The demo broker's own 1-minute gold prices and hourly EURUSD, USDJPY and silver now stand in for gold futures after 11 December. In 67,586 minutes that both sources have, the broker is between $0.32 under and $0.04 over the public file, middle $0.13 under.
+The demo broker's own 1-minute gold prices and hourly EURUSD, USDJPY and silver now stand in for gold futures after 11 December. In the 67,586 minutes that both sources have, the broker is usually between $0.32 under and $0.04 over the public file, middle $0.13 under.
 
 | | The lot brain | The half-hour brain |
 |---|---|---|

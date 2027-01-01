@@ -9265,6 +9265,38 @@
    "rice": 0.0,
    "id": "IDEA0578",
    "at": "2027-01-01T15:31:51Z"
+  },
+  {
+   "title": "Outreach Quality Optimization",
+   "kind": "process",
+   "why": "The Outreach writer performs the highest volume of work (25 tasks) but has a low success rate (9/25), representing the largest source of wasted effort and lost sales opportunities.",
+   "by": "sales-deal-desk",
+   "reach": 0.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0579",
+   "at": "2027-01-01T15:47:40Z"
+  },
+  {
+   "title": "Sales Closing Reliability",
+   "kind": "reliability",
+   "why": "The Account Executive and Solutions Architect roles have a 0% success rate (0/3 tasks), which undermines professional reliability and risks losing deals during the closing phase.",
+   "by": "sales-deal-desk",
+   "reach": 0.0,
+   "impact": 1.0,
+   "confidence": 1.0,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0580",
+   "at": "2027-01-01T15:47:40Z"
   }
  ]
 }

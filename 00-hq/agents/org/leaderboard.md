@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-01T15:31:50Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-01T15:44:01Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -41,14 +41,14 @@ _Updated 2027-01-01T15:31:50Z. Stars from reviewer scores, real outcomes and Sir
 | 35 | SEO specialist (`mkt-seo`) | Marketing | ★★★ 3.0 | 36 (10) | keep |
 | 36 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 4 (2) | keep |
 | 37 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
-| 38 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
-| 39 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (4) | keep |
-| 40 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 41 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 28 (5) | keep |
-| 42 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 30 (5) | keep |
-| 43 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
-| 44 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 45 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 4 (1) | keep |
+| 38 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 5 (2) | keep |
+| 39 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
+| 40 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (4) | keep |
+| 41 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 42 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 28 (5) | keep |
+| 43 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 30 (5) | keep |
+| 44 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
+| 45 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
 | 46 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 26 (3) | keep |
 | 47 | Question bank author (`content-qbank`) | Content | ★★½ 2.5 | 28 (3) | keep |
 | 48 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |

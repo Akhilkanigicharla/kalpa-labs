@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T15:31:50Z",
+ "at": "2027-01-01T15:44:01Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -486,7 +486,7 @@
    "role": "content-copywriter",
    "dept": "content",
    "stars": 3.5,
-   "n": 4,
+   "n": 5,
    "rejected": 3
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-01T15:31:50Z",
+ "updated": "2027-01-01T15:44:01Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1011,7 +1011,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.28,
+   "score": 3.29,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1515,7 +1515,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.43,
+   "score": 3.44,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1584,11 +1584,11 @@
   "content-copywriter": {
    "name": "Copywriter",
    "dept": "content",
-   "tasks": 4,
-   "good": 1,
+   "tasks": 5,
+   "good": 2,
    "stars": 3.5,
-   "score": 3.38,
-   "rank_score": 0.0456,
+   "score": 3.45,
+   "rank_score": 0.1176,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1923,7 +1923,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.43,
+   "score": 3.44,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -2264,7 +2264,7 @@
   "quality": 0.442,
   "security": 0.456,
   "design": 0.866,
-  "content": 0.588,
+  "content": 0.589,
   "marketing": 0.585,
   "sales": 0.564,
   "customer": 0.507,

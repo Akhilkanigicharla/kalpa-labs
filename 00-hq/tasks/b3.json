@@ -4982,7 +4982,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-27T02:48:51+00:00",
-  "updated": "2027-01-01T16:22:28Z",
+  "updated": "2027-01-01T16:54:26Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -5004,7 +5004,8 @@
    "too thin: 75 words, at least 80 needed"
   ],
   "draft_prev": "Study Tracker\n\nKeep your prep on track. This is a free study tracker for Indian government and GATE exams (`00-hq/site/llms.txt`).\n\nIt helps you manage your daily study goals.\nHow it picks today's topics: [UNVERIFIED]\nWhat happens if you miss a day: [UNVERIFIED]\nIt works offline [UNVERIFIED].\nYour data stays on your phone and nothing leaves the device [UNVERIFIED].\n\n[Open Tracker]\nOne day at a time.\n\n***\n\nKalpa Labs, Hyderabad (`00-hq/site/llms.txt`)\nEmail: [UNVERIFIED]\nGrievance Officer: [UNVERIFIED]",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-QUEST-b3e",

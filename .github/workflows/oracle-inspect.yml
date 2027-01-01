@@ -31,9 +31,13 @@ jobs:
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
           M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
-          echo "== A603d now"; date -u
-          echo "== A603d files changed in the last 25 min that hold GOLD4 (either text kind)"
-          sudo -n find "$M" -type f -mmin -25 -size -20M 2>/dev/null | while read -r f; do sudo -n python3 -I -c 'import sys;b=open(sys.argv[1],"rb").read();k="GOLD4";h=[t for t in (b.decode("utf-16","ignore") if b"G\x00O\x00L\x00D\x004" in b else b.decode("utf-8","ignore") if b"GOLD4" in b else "").replace("\r","").splitlines() if k in t];print(sys.argv[1]) if h else None;[print("   ",x[:220]) for x in h[-8:]]' "$f"; done
+          echo "== A605 machine"; nproc; free -m; df -h / | tail -1; uptime
+          echo "== A605 terminal memory"; ps -eo rss,comm --sort=-rss | head -8
+          echo "== A605 MT5 folder size"; sudo -n du -sh "$M" "$M/bases" "$M/Tester" 2>/dev/null
+          echo "== A605 gold history years (hcc) and tick months"; sudo -n find "$M/bases" -maxdepth 4 -ipath "*history/XAUUSD*" -name "*.hcc" 2>/dev/null | sed 's#.*/##' | sort | tr '\n' ' '; echo
+          sudo -n find "$M/bases" -maxdepth 4 -ipath "*ticks/XAUUSD*" -name "*.tkc" 2>/dev/null | sed 's#.*/##' | sort | head -3; sudo -n find "$M/bases" -maxdepth 4 -ipath "*ticks/XAUUSD*" -name "*.tkc" 2>/dev/null | wc -l
+          echo "== A605 Tester folder"; sudo -n ls "$M/Tester" 2>/dev/null | head; sudo -n ls "$M/config" 2>/dev/null
+          echo "== A605 terminal ini (MaxBars etc., no secrets)"; sudo -n iconv -f UTF-16 -t UTF-8 "$M/config/common.ini" 2>/dev/null | tr -d "\r" | grep -iE "maxbars|^\[|proxy|enabled" | grep -viE "login|password|server=" | head -20
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

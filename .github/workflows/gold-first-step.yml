@@ -9,7 +9,7 @@ concurrency: { group: gold-first-step, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }
 jobs:
   one:
-    strategy: { fail-fast: false, matrix: { test: [grid, onebot, lot, half, rest] } }
+    strategy: { fail-fast: false, matrix: { test: [e8] } }
     name: ${{ matrix.test }}
     env: { KALPA_FIRST_STEP: cost }
     runs-on: ubuntu-latest
@@ -39,6 +39,7 @@ jobs:
           python3 -c "import pandas as pd; d = pd.read_csv('/tmp/in/outside.csv')[['date', 'gvz']].dropna(); d.to_csv('/tmp/gvz.csv', index=False)"
           P=/tmp/in/oanda_m1_vol.parquet; E=/tmp/in/outside.csv; M=/tmp/in/macro.csv; R="python3 -u -W ignore research"
           case ${{ matrix.test }} in
+            e8) $R/gold_brain.py /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out /tmp/out/lot.mqh;;
             grid) $R/real_grid.py /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out;;
             onebot) $R/one_bot.py /tmp/preds /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out;;
             lot) $R/relearn_or_not.py lot /tmp/in/fb /tmp/in/fx $P $E $M;;

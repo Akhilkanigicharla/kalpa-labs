@@ -1244,7 +1244,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): Each chapter contains only 5 headings instead of the required 6.",
   "status": "todo",
   "created": "2026-12-26T02:47:26+00:00",
-  "updated": "2027-01-01T16:50:39Z",
+  "updated": "2027-01-01T18:02:37Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -1268,7 +1268,12 @@
    "04-extensions/chat-vault/tests/model-check.mjs",
    "00-hq/launch/check.py"
   ],
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Book 17 of 22: Study habits book.\nDraft: 21 Feb 2027 (**UNVERIFIED**)\nBuyer check: 24 Feb 2027 (**UNVERIFIED**)\nShown to Akhil: 26 Feb 2027 (**UNVERIFIED**)\nPublish: 28 Feb 2027 (**UNVERIFIED**, only after Akhil's yes)\n\nChapter 1: Pretesting and learning from mistakes\n\n| Heading | Question | Exercise | Proof Method |\n| :--- | :--- | :--- | :--- |\n| Pretesting | Does guessing before reading help? | Take a quiz before reading the chapter. | Compare scores of pre-tested vs non-pre-tested sessions. |\n| Error Analysis | Why did I get this wrong? | Write the correct logic next to every mistake. | Track the reduction in similar mistakes over a week. |\n| Gap Detection | What do I not know? | List topics missed in a practice test. | Check if unknown topics move to known after study. |\n| Immediate Feedback | How fast should I fix errors? | Check answers immediately after a practice set. | Compare retention of immediate vs delayed feedback. |\n| Active Retrieval | Can I recall without notes? | Close the book and write everything known. | Compare the written list to the actual textbook. |\n| Error Patterns | Am I repeating mistakes? | Categorize errors (e.g., reading vs logic). | Track if specific error categories decrease over time. |\n\nStudy concepts: UNKNOWN\n\nChapter 2: The last month, mock tests and steady habits\n\n| Heading | Question | Exercise | Proof Method |\n| :--- | :--- | :--- | :--- |\n| Mock Simulation | Can I handle the exam clock? | Take a full-length test with a timer. | Compare mock timing to the actual exam duration. |\n| Environment Control | Does my surroundings matter? | Study in a room similar to the exam hall. | Compare performance in quiet vs noisy settings. |\n| Review Habits | Is testing enough? | Spend double the test time reviewing answers. | Compare scores after review-heavy vs review-light sessions. |\n| Daily Consistency | Is daily work better than cramming? | Study for 2 hours every day for a month. | Compare daily progress to a single long study session. |\n| Sleep Hygiene | Does rest help memory? | Maintain a fixed 7-hour sleep schedule. | Check the link between sleep hours and test scores. |\n| Tapering | Should I push hard at the end? | Reduce study intensity 48 hours before the exam. | Compare mental clarity on exam day vs high-intensity days. |\n\nStudy concepts: UNKNOWN",
+   "gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "OW-book-13-recipes",
@@ -1306,7 +1311,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
   "status": "todo",
   "created": "2026-12-26T02:47:31+00:00",
-  "updated": "2026-12-28T03:21:52Z",
+  "updated": "2027-01-01T18:05:22Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-20b",
@@ -1328,7 +1333,8 @@
    ".github/workflows/chat-live-check.yml",
    "00-hq/n8n-selfhost/cloud-export/botbhai-groq-model-check-private-test-a85.json",
    "06-finops/consulting/p2_guardrails/templates/prompt-injection-data-leak-tests.md"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "OW-book-19-icons",

@@ -126,6 +126,31 @@ def team(a):
     return job
 
 
+TEAM_ASK = re.compile(r"^team-update-([a-z]+)-\d{4}$")
+
+
+def ask(a):
+    """The brain's team check (team_check.py): a quiet department writes its update from named files. Fixed words only."""
+    m = TEAM_ASK.match(a.id)
+    roles = json.load(open(os.path.join(ROOT, "00-hq/agents/org/roles.json"), encoding="utf-8"))["roles"]
+    dept = [r for r in roles if m and r["dept"] == m.group(1)]
+    if not dept:
+        raise SystemExit("not saved: an update ask has an id like team-update-eng-0101, for one of the 13 departments")
+    maker = next(r for r in dept if not r.get("gate")) if any(not r.get("gate") for r in dept) else dept[0]
+    gate = next((r["id"] for r in dept if r.get("gate")), maker["id"])
+    new = {"id": "TU-" + a.id, "world": "hq", "priority": "P1", "owner": maker["id"], "role": maker["id"], "checker": gate,
+           "title": f"Team update ({m.group(1)}): what changed since your last job, what is blocked, what is next",
+           "details": "The brain's daily team check found no job from this department in two days. Steps: read your role "
+                      "cards and last jobs in the files; list each job since your last update with its result and proof; "
+                      "name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+           "status": "todo", "created": now(), "read": ["00-hq/status/company-map.json", "00-hq/agents/org/roles.json"]}
+    if not grounding.ground(new, ROOT):
+        raise SystemExit(f"held: {a.id}: {new['held_reason']}")
+    change("00-hq/tasks/hq.json", "main", lambda t: t if any(x.get("id") == new["id"] for x in (t or [])) else (t or []) + [new],
+           f"brain: team update ask {a.id}")
+    return new
+
+
 def done(a):
     if not a.proof or BAD.search(a.proof):
         raise SystemExit("done needs proof (a merged PR or a file), with no key, e-mail or phone in it")
@@ -139,13 +164,13 @@ def done(a):
 
 def main(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["add", "team", "done"])
+    p.add_argument("cmd", choices=["add", "team", "done", "ask"])
     p.add_argument("id")
     p.add_argument("--waits", choices=["builder", "team", "akhil", "claude"], default="team")
     p.add_argument("--world", default="")
     p.add_argument("--proof", default="")
     a = p.parse_args(argv)
-    out = {"add": add, "team": team, "done": done}[a.cmd](a)
+    out = {"add": add, "team": team, "done": done, "ask": ask}[a.cmd](a)
     print(f"{a.cmd} {a.id}: ok ({(out or {}).get('status', '')})")
 
 

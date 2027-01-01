@@ -1,5 +1,5 @@
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\phase5\EA_XAUUSD\Execution\CFinalBrainCore.mqh(111,14) : warning 62: declaration of 'poc' hides global variable
-D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh(18,71) : warning 62: declaration of 'last' hides global variable
+D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_gold4\KalpaBrain.mqh(26,71) : warning 62: declaration of 'last' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_half\HalfPapers.mqh(26,120) : warning 62: declaration of 'last' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(14266,19) : warning 62: declaration of 'last' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(14283,19) : warning 62: declaration of 'last' hides global variable
@@ -12,4 +12,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(18603,11) : war
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(19030,14) : warning 62: declaration of 'poc' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(19100,42) : warning 62: declaration of 'last' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(19260,11) : warning 62: declaration of 'last' hides global variable
-Result: 0 errors, 14 warnings, 15026 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 14 warnings, 15699 ms elapsed, cpu='X64 Regular'

@@ -3549,7 +3549,7 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-QUEST-b3e",
-  "updated": "2027-01-01T22:25:32Z",
+  "updated": "2027-01-01T22:55:06Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -3583,8 +3583,13 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-SITE-DESIGN-CLEAN",
-  "updated": "2027-01-01T22:28:17Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T22:56:36Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Scope: W-SITE-DESIGN-CLEAN.md · Design update log for the HQ site.\n\nFindings:\nNo issues found against checks L1-L30.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "L-CEO-b1-20270101-2",

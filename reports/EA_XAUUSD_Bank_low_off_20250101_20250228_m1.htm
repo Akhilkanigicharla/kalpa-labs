@@ -1,0 +1,1152 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+  <head>
+    <title>Strategy Tester Report</title>
+    <meta name="generator" content="strategy tester">
+    <style type="text/css">
+    <!--
+    @media screen {
+      td { font: 8pt  Tahoma,Arial; }
+      th { font: 10pt Tahoma,Arial; }
+    }
+    @media print {
+      td { font: 7pt Tahoma,Arial; }
+      th { font: 9pt Tahoma,Arial; }
+    }
+    .msdate { mso-number-format:"General Date"; }
+    .mspt   { mso-number-format:\#\,\#\#0\.00;  }
+    body {margin:1px;}
+    //-->
+    </style>
+  </head>
+<body>
+<div align="center">
+<table cellspacing="1" cellpadding="3" border="0">
+   <tr align="center">
+      <td colspan="13"><div style="font: 14pt Tahoma"><b>Strategy Tester Report</b><br></div></td>
+   </tr>
+   <tr align="center">
+      <td colspan="13"><div style="font: 10pt Tahoma"><b>MetaQuotes-Demo (Build 6416)</b><br></div></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+    </tr>
+   <tr>
+      <td colspan="13" align="center"><div style="font: 10pt Tahoma"><b>Settings</b></div></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Expert:</td>
+      <td nowrap colspan="10" align="left"><b>EA_XAUUSD</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Symbol:</td>
+      <td nowrap colspan="10" align="left"><b>XAUUSD</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Period:</td>
+      <td nowrap colspan="10" align="left"><b>M5 (2025.01.01 - 2025.02.28)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Inputs:</td>
+      <td nowrap colspan="10" align="left"><b>inp_PipSizePrice=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== THE5%ERS ACCOUNT (A335) ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_Stage=3</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_Program=8</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_AccountSize=10000</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MinProfitDays=0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_ProfitDayPct=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== LIVE SAFETY (A336) ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FirmDailyLossPct=2.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FirmMaxLossPct=8</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_DailyProfitCapPct=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MetalLeverage=15</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_PropDailyStopPct=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FridayMaxOpenRiskPct=1.25</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FridayCutHour=22</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_HolidayCutDates=2026.12.24,2026.12.31</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_HolidayCutHour=21</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_EntryRoomSlipMult=1.25</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MaxOpenPositions=0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_AllowOpposite=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_WeekendGapPct=3.75</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_WeekendLossBudgetPct=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FloorOff=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== ACCOUNT & RISK ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_RiskPct=0.25</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_EquityFloor=9300</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_ProfitTarget=10100</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_BankAtTarget=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_BankStep=150</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_DailyLossLimit=100</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MaxDailyTrades=15</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_LotHardCap=0.1</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== SESSION & TIMING ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_GmtOffset=3</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_LondonStartHr=7</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_LondonEndHr=12</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_NyStartHr=13</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_NyEndHr=17</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_RolloverStartHr=23</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_RolloverStartMn=50</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_RolloverEndHr=0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_RolloverEndMn=20</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== SPREAD & SLIPPAGE ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_SpreadHardCap=0.8</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_SlippageMax=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_RealRRMin=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== STOP LOSS & TARGETS ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_SLPipsMin=30.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_SLPipsMax=80.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_SLAtrMult=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_TP1RR=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_TP2RR=2.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_TrailAtrMult=0.75</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_TrailMinPips=20.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_TrailMaxPips=50.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== REGIME & INTELLIGENCE ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_RegimeMinScore=3</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_ATRPeriod=14</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_EMA_Fast=20</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_EMA_Slow=50</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_EMA_200=200</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== SCORING ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_ScoreThreshNorm=6.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_TradeScoreMin=55</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_PullbackMaxPips=25.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_SweepGateOn=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_DryRun=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_ScoreThreshCons=7.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== EXECUTION RANDOMIZATION ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_JitterMinSec=12</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_JitterMaxSec=90</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_EnableJitter=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== CIRCUIT BREAKER ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_CBSpikeMultATR=2.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_CBExpandMultATR=1.8</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_CBVelocityPips=40.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_CBCooldownSec=1200</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== LOGGING ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_ProductionMode=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_EnableCSVLog=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== MANUAL CONTROLS ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_ManualSuspend=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_ManualReset=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_KillSwitchEnabled=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_PushAlerts=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== MAGIC & IDENTITY ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MagicNumber=(n)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_AccountComment=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FloorAfterPayoutPct=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_NoLossClose=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_NoLossCloseBuf=0.1</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== MSNR (A320) ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MSNR_FreshGate=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MSNR_LevelGate=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MSNR_StoryGate=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MSNR_KeyBars=2</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_NewsBlockMin=120</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_NewsDeriskMin=120</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_JumpPct=3.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_JumpBudgetPct=2.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_StreakSizing=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MainWeight=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixExitBrain=0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FinalBrain=1</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FbSizeMax=3.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FbWiderSteps=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixLockAtR=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixLockR=0.05</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixTrailR=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixStep2AtR=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixStep2R=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixStep3AtR=2.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixStep3R=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixKeepFromR=4.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixKeepShare=0.6</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixAtrFromR=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixAtrK=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixSizeBrain=1</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixSizeUp=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixSizeDown=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixSetupDayLosses=3</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MinDailyTrades=5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixCapAll=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_GridDynLot=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FcGate=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FcSkip=0.40</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FcHalf=0.45</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_FcMaxAgeMin=150</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_TradeAlerts=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== A327 STRATEGY MIX ====</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixEnabled=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixRiskPct=0.25</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixMaxOpenRiskPct=2.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixSpikeAtr=3.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixBars=3000</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixMaxLot=0.1</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MinStopUsd=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>=== A336 MIX STRATEGY WEIGHTS (risk x weight; 0 = off; quant re=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshLongH1=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmLongH1=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmShortH1=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_Ema9H2=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshLongH2=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshShortH2=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmLongH2=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_Ema9H4=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshLongH4=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshShortH4=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmLongH4=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmShortH4=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshLongH12=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshLongM5=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshShortM5=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmLongM5=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmShortM5=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshLongM15=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FreshShortM15=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmLongM15=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_QmShortM15=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_DonchH4=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_NewsDrift=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_DonchLastEntryHour=23</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_DonchH1=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_DonchM30=0.75</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_PullM15=0.75</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_Williams=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixMLGate=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixMLNews=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixLowerOneAtATime=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixMaxPerSetup=4</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_WildGoldCut=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixMinLotRiskX=2.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_VolumeProfile=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_EMT=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_FriendSMC=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_OBStrong=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_VwapFail=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_Grid=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_GridLevels=2</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_GridStepAtr=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_GridStopSteps=1.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_GridTpSteps=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_GridMaxOpen=2</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_GridLot=0.01</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixBrainAll=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_W_PullM5=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixStreakSizing=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixCushionSizing=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixTargetR=2.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_MixKeepSlow=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>inp_BrainMin=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3" >Company:</td>
+      <td nowrap colspan="10" align="left"><b>MetaQuotes Ltd.</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3" >Currency:</td>
+      <td nowrap colspan="10" align="left"><b>USD</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3" >Initial Deposit:</td>
+      <td nowrap colspan="10" align="left"><b>10 000.00</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3" >Leverage:</td>
+      <td nowrap colspan="10" align="left"><b>1:100</b></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+    </tr>
+   <tr>
+      <td colspan="13" align="center"><div style="font: 10pt Tahoma"><b>Results</b></div></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">History Quality:</td>
+      <td nowrap><b>100%</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Bars:</td>
+      <td nowrap><b>11211</b></td>
+      <td nowrap colspan="3">Ticks:</td>
+      <td nowrap><b>223903</b></td>
+      <td nowrap colspan="3">Symbols:</td>
+      <td nowrap colspan="2"><b>1</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Total Net Profit:</td>
+      <td nowrap><b>117.74</b></td>
+      <td nowrap colspan="3">Balance Drawdown Absolute:</td>
+      <td nowrap><b>5.37</b></td>
+      <td nowrap colspan="3">Equity Drawdown Absolute:</td>
+      <td nowrap colspan="2"><b>10.80</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Gross Profit:</td>
+      <td nowrap><b>139.34</b></td>
+      <td nowrap colspan="3">Balance Drawdown Maximal:</td>
+      <td nowrap><b>21.60 (0.22%)</b></td>
+      <td nowrap colspan="3">Equity Drawdown Maximal:</td>
+      <td nowrap colspan="2"><b>26.84 (0.27%)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Gross Loss:</td>
+      <td nowrap><b>-21.60</b></td>
+      <td nowrap colspan="3">Balance Drawdown Relative:</td>
+      <td nowrap><b>0.22% (21.60)</b></td>
+      <td nowrap colspan="3">Equity Drawdown Relative:</td>
+      <td nowrap colspan="2"><b>0.27% (26.84)</b></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+    </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Profit Factor:</td>
+      <td nowrap><b>6.45</b></td>
+      <td nowrap colspan="3">Expected Payoff:</td>
+      <td nowrap><b>8.41</b></td>
+      <td nowrap colspan="3">Margin Level:</td>
+      <td nowrap colspan="2"><b>2934.42%</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Recovery Factor:</td>
+      <td nowrap><b>4.39</b></td>
+      <td nowrap colspan="3">Sharpe Ratio:</td>
+      <td nowrap><b>21.65</b></td>
+      <td nowrap colspan="3">Z-Score:</td>
+      <td nowrap colspan="2"><b>1.84 (93.42%)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">AHPR:</td>
+      <td nowrap><b>1.0008 (0.08%)</b></td>
+      <td nowrap colspan="3">LR Correlation:</td>
+      <td nowrap><b>0.96</b></td>
+      <td nowrap colspan="3">OnTester result:</td>
+      <td nowrap colspan="2"><b>0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">GHPR:</td>
+      <td nowrap><b>1.0008 (0.08%)</b></td>
+      <td nowrap colspan="3">LR Standard Error:</td>
+      <td nowrap><b>11.51</b></td>
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="2"><b></b></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+    </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Total Trades:</td>
+      <td nowrap><b>14</b></td>
+      <td nowrap colspan="3">Short Trades (won %):</td>
+      <td nowrap><b>6 (83.33%)</b></td>
+      <td nowrap colspan="3">Long Trades (won %):</td>
+      <td nowrap colspan="2"><b>8 (100.00%)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Total Deals:</td>
+      <td nowrap><b>28</b></td>
+      <td nowrap colspan="3">Profit Trades (% of total):</td>
+      <td nowrap><b>13 (92.86%)</b></td>
+      <td nowrap colspan="3">Loss Trades (% of total):</td>
+      <td nowrap colspan="2"><b>1 (7.14%)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Largest profit trade:</td>
+      <td nowrap><b>21.32</b></td>
+      <td nowrap colspan="3">Largest loss trade:</td>
+      <td nowrap colspan="2"><b>-21.60</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Average profit trade:</td>
+      <td nowrap><b>10.72</b></td>
+      <td nowrap colspan="3">Average loss trade:</td>
+      <td nowrap colspan="2"><b>-21.60</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Maximum consecutive wins ($):</td>
+      <td nowrap><b>11 (123.11)</b></td>
+      <td nowrap colspan="3">Maximum consecutive losses ($):</td>
+      <td nowrap colspan="2"><b>1 (-21.60)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Maximal consecutive profit (count):</td>
+      <td nowrap><b>123.11 (11)</b></td>
+      <td nowrap colspan="3">Maximal consecutive loss (count):</td>
+      <td nowrap colspan="2"><b>-21.60 (1)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Average consecutive wins:</td>
+      <td nowrap><b>7</b></td>
+      <td nowrap colspan="3">Average consecutive losses:</td>
+      <td nowrap colspan="2"><b>1</b></td>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13"><img src="EA_XAUUSD_Bank_low_off_(n)_(n)_m1.png" title="Balance graph" width=820 height=200 border=0 alt="Graph"></th>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13"><img src="EA_XAUUSD_Bank_low_off_(n)_(n)_m1-hst.png" width=860 height=400 border=0 alt="Graph"></th>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Correlation (Profits,MFE):</td>
+      <td nowrap><b>0.76</b></td>
+      <td nowrap colspan="3">Correlation (Profits,MAE):</td>
+      <td nowrap><b>0.36</b></td>
+      <td nowrap colspan="3">Correlation (MFE,MAE):</td>
+      <td nowrap colspan="2"><b>0.1436</b></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13"><img src="EA_XAUUSD_Bank_low_off_(n)_(n)_m1-mfemae.png" width=860 height=400 border=0 alt="Graph"></th>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Minimal position holding time:</td>
+      <td nowrap><b>0:01:00</b></td>
+      <td nowrap colspan="3">Maximal position holding time:</td>
+      <td nowrap><b>10:13:20</b></td>
+      <td nowrap colspan="3">Average position holding time:</td>
+      <td nowrap colspan="2"><b>1:09:00</b></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13"><img src="EA_XAUUSD_Bank_low_off_(n)_(n)_m1-holding.png" width=860 height=200 border=0 alt="Graph"></th>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+</table>
+<table cellspacing="1" cellpadding="3" border="0">
+   <tr>
+      <td style="width: 90px;height: 10px"></td>
+      <td style="width: 40px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 70px;"></td>
+      <td style="width: 70px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 100px;"></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13" style="height: 25px"><div style="font: 10pt Tahoma"><b>Orders</b></div></th>
+   </tr>
+   <tr align="center" bgcolor="#E5F0FC">
+      <td nowrap style="height: 30px"><b>Open Time</b></td>
+      <td nowrap><b>Order</b></td>
+      <td nowrap><b>Symbol</b></td>
+      <td nowrap><b>Type</b></td>
+      <td nowrap colspan="2"><b>Volume</b></td>
+      <td nowrap><b>Price</b></td>
+      <td nowrap><b>S / L</b></td>
+      <td nowrap><b>T / P</b></td>
+      <td nowrap colspan="2"><b>Time</b></td>
+      <td nowrap><b>State</b></td>
+      <td nowrap><b>Comment</b></td>
+   </tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 01:00:00</td><td>5</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.09 / 0</td><td>2626.13</td><td>2628.42</td><td>2624.61</td><td colspan="2">2025.01.02 01:10:00</td><td>canceled</td><td>m33|22.83|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 01:00:00</td><td>4</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.09 / 0</td><td>2623.08</td><td>2620.79</td><td>2624.61</td><td colspan="2">2025.01.02 01:10:00</td><td>canceled</td><td>m33|22.83|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 01:00:00</td><td>3</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.02 / 0</td><td>2621.91</td><td>2603.90</td><td>2657.93</td><td colspan="2">2025.01.02 01:10:00</td><td>canceled</td><td>m12|36.52|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 01:00:00</td><td>2</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.02 / 0</td><td>2624.05</td><td>2618.64</td><td>2634.87</td><td colspan="2">2025.01.02 01:10:00</td><td>canceled</td><td>m0|11.32|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 01:30:20</td><td>6</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.1 / 0.1</td><td>2622.56</td><td>2620.40</td><td>2624.00</td><td colspan="2">2025.01.02 01:40:40</td><td>filled</td><td>m33|22.90|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 01:50:00</td><td>8</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.03 / 0.03</td><td>0.00</td><td>2621.38</td><td>2623.83</td><td colspan="2">2025.01.02 01:50:00</td><td>filled</td><td>m32|5.91|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 01:52:40</td><td>9</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.1 / 0.1</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 01:52:40</td><td>filled</td><td>tp 2624.00</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 01:52:40</td><td>10</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.03 / 0.03</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 01:52:40</td><td>filled</td><td>tp 2623.83</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 02:00:00</td><td>11</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.02 / 0.02</td><td>2623.36</td><td>2618.03</td><td>2634.02</td><td colspan="2">2025.01.02 02:00:40</td><td>filled</td><td>m0|10.92|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 01:30:20</td><td>7</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.1 / 0.1</td><td>2625.44</td><td>2627.60</td><td>2624.00</td><td colspan="2">2025.01.02 02:09:40</td><td>filled</td><td>m33|22.90|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 02:44:20</td><td>14</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.1 / 0.1</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 02:44:20</td><td>filled</td><td>sl 2627.60</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 02:15:00</td><td>13</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.1 / 0.1</td><td>2627.40</td><td>2629.75</td><td>2625.84</td><td colspan="2">2025.01.02 02:44:20</td><td>filled</td><td>m33|24.86|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 02:59:40</td><td>15</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.1 / 0.1</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 02:59:40</td><td>filled</td><td>tp 2625.84</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 02:15:00</td><td>12</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.1 / 0.1</td><td>2624.28</td><td>2621.93</td><td>2625.84</td><td colspan="2">2025.01.02 03:01:20</td><td>filled</td><td>m33|24.86|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 03:02:20</td><td>16</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.1 / 0.1</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 03:02:20</td><td>filled</td><td>sl 2624.64</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 03:32:40</td><td>17</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.02 / 0.02</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 03:32:40</td><td>filled</td><td>tp 2634.02</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 04:35:20</td><td>20</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.06 / 0.06</td><td>2632.72</td><td>2628.82</td><td>2635.33</td><td colspan="2">2025.01.02 04:43:40</td><td>filled</td><td>m33|24.20|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 05:00:00</td><td>24</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.03 / 0.03</td><td>0.00</td><td>2623.75</td><td>2666.48</td><td colspan="2">2025.01.02 05:00:00</td><td>filled</td><td>m28|33.69|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 05:11:40</td><td>25</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.06 / 0.06</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 05:11:40</td><td>filled</td><td>sl 2633.10</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 04:35:20</td><td>23</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.06 / 0</td><td>2640.53</td><td>2644.43</td><td>2637.93</td><td colspan="2">2025.01.02 05:35:20</td><td>canceled</td><td>m33|24.20|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 04:35:20</td><td>22</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.06 / 0</td><td>2630.12</td><td>2626.22</td><td>2632.72</td><td colspan="2">2025.01.02 05:35:20</td><td>canceled</td><td>m33|24.20|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 04:35:20</td><td>21</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.06 / 0</td><td>2637.93</td><td>2641.83</td><td>2635.33</td><td colspan="2">2025.01.02 05:35:20</td><td>canceled</td><td>m33|24.20|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 05:45:00</td><td>29</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.06 / 0</td><td>2638.80</td><td>2642.77</td><td>2636.15</td><td colspan="2">2025.01.02 06:45:00</td><td>canceled</td><td>m33|24.64|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 05:45:00</td><td>28</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.06 / 0</td><td>2628.19</td><td>2624.22</td><td>2630.84</td><td colspan="2">2025.01.02 06:45:00</td><td>canceled</td><td>m33|24.64|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 05:45:00</td><td>27</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.06 / 0</td><td>2636.15</td><td>2640.12</td><td>2633.50</td><td colspan="2">2025.01.02 06:45:00</td><td>canceled</td><td>m33|24.64|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 05:45:00</td><td>26</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.06 / 0</td><td>2630.84</td><td>2626.87</td><td>2633.50</td><td colspan="2">2025.01.02 06:45:00</td><td>canceled</td><td>m33|24.64|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 06:45:00</td><td>31</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.07 / 0.07</td><td>2634.30</td><td>2637.39</td><td>2632.25</td><td colspan="2">2025.01.02 07:01:20</td><td>filled</td><td>m33|22.51|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 06:45:00</td><td>32</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.07 / 0</td><td>2628.13</td><td>2625.05</td><td>2630.19</td><td colspan="2">2025.01.02 07:45:00</td><td>canceled</td><td>m33|22.51|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 06:45:00</td><td>30</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.07 / 0</td><td>2630.19</td><td>2627.10</td><td>2632.25</td><td colspan="2">2025.01.02 07:45:00</td><td>canceled</td><td>m33|22.51|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 07:45:00</td><td>33</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.08 / 0.08</td><td>2633.07</td><td>2630.14</td><td>2635.02</td><td colspan="2">2025.01.02 08:02:40</td><td>filled</td><td>m33|24.43|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 08:03:20</td><td>36</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.07 / 0.07</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 08:03:20</td><td>filled</td><td>tp 2632.25</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 07:45:00</td><td>35</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.08 / 0</td><td>2631.12</td><td>2628.19</td><td>2633.07</td><td colspan="2">2025.01.02 08:45:00</td><td>canceled</td><td>m33|24.43|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 07:45:00</td><td>34</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.08 / 0</td><td>2636.96</td><td>2639.89</td><td>2635.02</td><td colspan="2">2025.01.02 08:45:00</td><td>canceled</td><td>m33|24.43|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 08:46:40</td><td>40</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.08 / 0.08</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 08:46:40</td><td>filled</td><td>tp 2635.02</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 08:45:00</td><td>37</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.08 / 0.08</td><td>2635.99</td><td>2638.66</td><td>2634.21</td><td colspan="2">2025.01.02 09:26:40</td><td>filled</td><td>m33|22.43|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 09:30:40</td><td>41</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.08 / 0.08</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 09:30:40</td><td>filled</td><td>tp 2634.21</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 08:45:00</td><td>39</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.08 / 0</td><td>2637.77</td><td>2640.44</td><td>2635.99</td><td colspan="2">2025.01.02 09:45:00</td><td>canceled</td><td>m33|22.43|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 08:45:00</td><td>38</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.08 / 0</td><td>2630.64</td><td>2627.97</td><td>2632.42</td><td colspan="2">2025.01.02 09:45:00</td><td>canceled</td><td>m33|22.43|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 09:45:00</td><td>43</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.08 / 0.08</td><td>2635.56</td><td>2638.32</td><td>2633.73</td><td colspan="2">2025.01.02 09:59:40</td><td>filled</td><td>m33|23.09|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 10:13:40</td><td>45</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.08 / 0.08</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 10:13:40</td><td>filled</td><td>sl 2635.20</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 09:45:00</td><td>42</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.08 / 0.08</td><td>2631.89</td><td>2629.13</td><td>2633.73</td><td colspan="2">2025.01.02 10:27:40</td><td>filled</td><td>m33|23.09|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 10:31:40</td><td>46</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.08 / 0.08</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 10:31:40</td><td>filled</td><td>sl 2632.15</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 09:45:00</td><td>44</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.08 / 0</td><td>2630.05</td><td>2627.29</td><td>2631.89</td><td colspan="2">2025.01.02 10:45:00</td><td>canceled</td><td>m33|23.09|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 04:35:20</td><td>19</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.01 / 0</td><td>2609.71</td><td>2595.51</td><td>2638.12</td><td colspan="2">2025.01.02 12:20:00</td><td>canceled</td><td>m1|14.33|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 04:35:20</td><td>18</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.02 / 0</td><td>2629.93</td><td>2624.10</td><td>2641.58</td><td colspan="2">2025.01.02 12:20:00</td><td>canceled</td><td>m0|11.91|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 13:33:59</td><td>49</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.04 / 0.04</td><td>2644.15</td><td>2649.68</td><td>2640.47</td><td colspan="2">2025.01.02 14:33:40</td><td>filled</td><td>m33|22.63|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 13:33:59</td><td>51</td><td>XAUUSD</td><td>sell limit</td><td colspan="2">0.04 / 0</td><td>2647.84</td><td>2653.36</td><td>2644.15</td><td colspan="2">2025.01.02 14:33:59</td><td>canceled</td><td>m33|22.63|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 13:33:59</td><td>50</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.04 / 0</td><td>2633.10</td><td>2627.57</td><td>2636.78</td><td colspan="2">2025.01.02 14:33:59</td><td>canceled</td><td>m33|22.63|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 13:33:59</td><td>48</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.04 / 0</td><td>2636.78</td><td>2631.25</td><td>2640.47</td><td colspan="2">2025.01.02 14:33:59</td><td>canceled</td><td>m33|22.63|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 15:12:40</td><td>52</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.04 / 0.04</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 15:12:40</td><td>filled</td><td>tp 2640.47</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 15:13:20</td><td>53</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.03 / 0.03</td><td>0.00</td><td></td><td></td><td colspan="2">2025.01.02 15:13:20</td><td>filled</td><td>emergency_profit_target_close</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 13:33:59</td><td>47</td><td>XAUUSD</td><td>buy limit</td><td colspan="2">0.02 / 0</td><td>2638.00</td><td>2633.05</td><td>2647.90</td><td colspan="2">2025.01.02 15:13:40</td><td>canceled</td><td>m0|10.16|(n)</td></tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13" style="height: 25px"><div style="font: 10pt Tahoma"><b>Deals</b></div></th>
+   </tr>
+   <tr align="center" bgcolor="#E5F0FC">
+      <td nowrap style="height: 30px"><b>Time</b></td>
+      <td nowrap><b>Deal</b></td>
+      <td nowrap><b>Symbol</b></td>
+      <td nowrap><b>Type</b></td>
+      <td nowrap><b>Direction</b></td>
+      <td nowrap><b>Volume</b></td>
+      <td nowrap><b>Price</b></td>
+      <td nowrap><b>Order</b></td>
+      <td nowrap><b>Commission</b></td>
+      <td nowrap><b>Swap</b></td>
+      <td nowrap><b>Profit</b></td>
+      <td nowrap><b>Balance</b></td>
+      <td nowrap><b>Comment</b></td>
+   </tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.01 00:00:00</td><td>1</td><td></td><td>balance</td><td></td><td></td><td></td><td></td><td>0.00</td><td>0.00</td><td>10 000.00</td><td>10 000.00</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 01:40:40</td><td>2</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.1</td><td>2622.56</td><td>6</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 000.00</td><td>m33|22.90|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 02:09:40</td><td>7</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.1</td><td>2625.44</td><td>7</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 000.00</td><td>m33|22.90|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 01:50:00</td><td>3</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.03</td><td>2623.22</td><td>8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 000.00</td><td>m32|5.91|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 01:52:40</td><td>4</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.1</td><td>2624.00</td><td>9</td><td>0.00</td><td>0.00</td><td>14.40</td><td>10 014.40</td><td>tp 2624.00</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 01:52:40</td><td>5</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.03</td><td>2623.83</td><td>10</td><td>0.00</td><td>0.00</td><td>1.83</td><td>10 016.23</td><td>tp 2623.83</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 02:00:40</td><td>6</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.02</td><td>2623.36</td><td>11</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 016.23</td><td>m0|10.92|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 03:01:20</td><td>11</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.1</td><td>2624.28</td><td>12</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 016.23</td><td>m33|24.86|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 02:44:20</td><td>9</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.1</td><td>2627.40</td><td>13</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 016.23</td><td>m33|24.86|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 02:44:20</td><td>8</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.1</td><td>2627.60</td><td>14</td><td>0.00</td><td>0.00</td><td>-21.60</td><td>9 994.63</td><td>sl 2627.60</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 02:59:40</td><td>10</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.1</td><td>2625.84</td><td>15</td><td>0.00</td><td>0.00</td><td>15.60</td><td>10 010.23</td><td>tp 2625.84</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 03:02:20</td><td>12</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.1</td><td>2624.64</td><td>16</td><td>0.00</td><td>0.00</td><td>3.60</td><td>10 013.83</td><td>sl 2624.64</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 03:32:40</td><td>13</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.02</td><td>2634.02</td><td>17</td><td>0.00</td><td>0.00</td><td>21.32</td><td>10 035.15</td><td>tp 2634.02</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 04:43:40</td><td>14</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.06</td><td>2632.72</td><td>20</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 035.15</td><td>m33|24.20|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 05:00:00</td><td>15</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.03</td><td>2634.84</td><td>24</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 035.15</td><td>m28|33.69|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 05:11:40</td><td>16</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.06</td><td>2633.10</td><td>25</td><td>0.00</td><td>0.00</td><td>2.28</td><td>10 037.43</td><td>sl 2633.10</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 07:01:20</td><td>17</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.07</td><td>2634.30</td><td>31</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 037.43</td><td>m33|22.51|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 08:02:40</td><td>18</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.08</td><td>2633.07</td><td>33</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 037.43</td><td>m33|24.43|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 08:03:20</td><td>19</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.07</td><td>2632.25</td><td>36</td><td>0.00</td><td>0.00</td><td>14.35</td><td>10 051.78</td><td>tp 2632.25</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 09:26:40</td><td>21</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.08</td><td>2635.99</td><td>37</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 051.78</td><td>m33|22.43|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 08:46:40</td><td>20</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.08</td><td>2635.02</td><td>40</td><td>0.00</td><td>0.00</td><td>15.60</td><td>10 067.38</td><td>tp 2635.02</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 09:30:40</td><td>22</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.08</td><td>2634.21</td><td>41</td><td>0.00</td><td>0.00</td><td>14.24</td><td>10 081.62</td><td>tp 2634.21</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 10:27:40</td><td>25</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.08</td><td>2631.89</td><td>42</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 081.62</td><td>m33|23.09|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 09:59:40</td><td>23</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.08</td><td>2635.56</td><td>43</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 081.62</td><td>m33|23.09|(n)</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 10:13:40</td><td>24</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.08</td><td>2635.20</td><td>45</td><td>0.00</td><td>0.00</td><td>2.88</td><td>10 084.50</td><td>sl 2635.20</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 10:31:40</td><td>26</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.08</td><td>2632.15</td><td>46</td><td>0.00</td><td>0.00</td><td>2.08</td><td>10 086.58</td><td>sl 2632.15</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 14:33:40</td><td>27</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.04</td><td>2644.15</td><td>49</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 086.58</td><td>m33|22.63|(n)</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2025.01.02 15:12:40</td><td>28</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.04</td><td>2640.47</td><td>52</td><td>0.00</td><td>0.00</td><td>14.72</td><td>10 101.30</td><td>tp 2640.47</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2025.01.02 15:13:20</td><td>29</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.03</td><td>2640.32</td><td>53</td><td>0.00</td><td>0.00</td><td>16.44</td><td>10 117.74</td><td>emergency_profit_target_close</td></tr>
+   <tr align="right">
+      <td nowrap colspan="8" style="height: 30px"></td>
+      <td nowrap><b>0.00</b></td>
+      <td nowrap><b>0.00</b></td>
+      <td nowrap><b>117.74</b></td>
+      <td nowrap><b>10 117.74</b></td>
+      <td nowrap></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+   </tr>
+</table>
+</div>
+</body>
+</html>

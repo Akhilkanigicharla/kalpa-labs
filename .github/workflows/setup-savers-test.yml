@@ -12,6 +12,7 @@ permissions:
 concurrency: { group: "setup-savers-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   models:
+    if: github.event_name == 'workflow_dispatch'  # done on 1 Jan 2027; a push now runs only the code lookup test
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy: { fail-fast: false, matrix: { mode: [models] } }
@@ -32,7 +33,6 @@ jobs:
         if: always()
         with: { name: "setup-${{ matrix.mode }}", path: 00-hq/agents/evals/results/setup-*.json, if-no-files-found: ignore, retention-days: 14 }
   lookup:
-    if: github.event_name == 'workflow_dispatch'  # done on 31 Dec 2026, and so is reader: not paid for twice
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -40,6 +40,10 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
+      - name: Two more free tools for the comparison (no keys in this job; pinned to what was read on 1 Jan 2027)
+        run: |
+          sudo apt-get install -y -q universal-ctags >/dev/null
+          pip install -q "git+https://github.com/tirth8205/code-review-graph@585e9c87150448173694147255ee0204f799bdbe"
       - name: Copy the repo, then run plain search, Graft and CodeGraph on the copy (no keys in this job)
         env:
           CODEGRAPH_TELEMETRY: "0"

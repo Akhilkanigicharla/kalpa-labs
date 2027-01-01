@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Code lookup test (31 Dec 2026): plain search against Graft (in use since 9 Nov) and CodeGraph (never tried), on 10 real
-Kalpa code questions with a known answer file. Runs on a throwaway GitHub machine with no keys (setup-savers-test.yml).
+Kalpa code questions with a known answer file. 1 Jan 2027 (Akhil: "find similar product which is free"): three more free
+tools on the same questions: codebase-memory-mcp 0.13.0 (MIT), code-review-graph 2.4.0.1 (MIT, installed by the workflow
+from its own repo at the commit that was read) and universal-ctags (GPL, used as a tool only). Runs on a throwaway GitHub machine with no keys (setup-savers-test.yml).
 
 For each question and tool: how much text one lookup returns (tokens = characters / 4), and whether the answer file is in it.
 A lookup that returns less text but misses the file costs a second step, so both are shown. This screens the tools; it is not
@@ -8,7 +10,7 @@ a test of whole Claude sessions.
 
     python3 00-hq/tools/lookup_bench.py <repo copy>
 """
-import json, os, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 
 QUESTIONS = [  # (word a session would search, the question in words, the file that holds the answer)
     ("read_context", "where the agent runner trims repo files for a prompt", "00-hq/agents/context_read.py"),
@@ -24,6 +26,9 @@ QUESTIONS = [  # (word a session would search, the question in words, the file t
 ]
 GRAFT = ["npx", "-y", "@nanonets/graft@0.10.1"]
 CG = ["npx", "-y", "@colbymchenry/codegraph@1.6.7"]
+CBM = ["npx", "-y", "codebase-memory-mcp@0.13.0", "cli"]
+CRG = ["code-review-graph"]
+TAGS = "/tmp/kalpa-tags"
 
 
 def run(cmd, cwd, timeout=600):
@@ -48,7 +53,17 @@ def main(argv):
     if rc != 0:
         rc, out, s = run(CG + ["init"], repo, 1500)
     res["build"]["codegraph"] = {"exit": rc, "seconds": s, "tail": out[-300:]}
-    skip = ["--exclude-dir=node_modules", "--exclude-dir=.git", "--exclude-dir=graft", "--exclude-dir=.codegraph"]
+    rc, out, s = run(CBM + ["index_repository", "--repo-path", repo], repo, 1500)
+    res["build"]["codebase_memory"] = {"exit": rc, "seconds": s, "tail": out[-300:]}
+    names = re.findall(r'"name"\s*:\s*"([^"]+)"', run(CBM + ["--quiet", "list_projects", "--format", "json"], repo)[1])
+    project = names[0] if names else os.path.basename(repo.rstrip("/"))
+    res["build"]["codebase_memory"]["project"] = project
+    rc, out, s = run(CRG + ["build", "--repo", repo, "--skip-flows"], repo, 1500)
+    res["build"]["code_review_graph"] = {"exit": rc, "seconds": s, "tail": out[-300:]}
+    rc, out, s = run(["ctags", "-R", "--exclude=node_modules", "--exclude=.git", "--exclude=graft", "--exclude=.codegraph",
+                      "--exclude=.code-review-graph", "--exclude=*.min.js", "-f", TAGS, "."], repo, 900)
+    res["build"]["ctags"] = {"exit": rc, "seconds": s, "tail": out[-200:]}
+    skip = ["--exclude-dir=node_modules", "--exclude-dir=.git", "--exclude-dir=graft", "--exclude-dir=.codegraph", "--exclude-dir=.code-review-graph", "--exclude-dir=.codebase-memory"]
     for word, question, truth in QUESTIONS:
         row = {"word": word, "truth_exists": os.path.isfile(os.path.join(repo, truth))}
         row["grep_lines"] = cell(run(["grep", "-rIn", "-i"] + skip + [word, "."], repo)[1], truth)
@@ -56,10 +71,16 @@ def main(argv):
         row["graft_grep"] = cell(run(GRAFT + ["grep", word], repo)[1], truth)
         row["codegraph_query"] = cell(run(CG + ["query", word, "--limit", "10"], repo)[1], truth)
         row["codegraph_explore"] = cell(run(CG + ["explore"] + question.split(), repo)[1], truth)
+        row["codebase_memory"] = cell(run(CBM + ["search_graph", "--project", project, "--name-pattern", f"(?i).*{word}.*"], repo)[1], truth)
+        row["code_review_graph"] = cell(run(CRG + ["search", word, "--limit", "10", "--repo", repo], repo)[1], truth)
+        tags = run(["grep", "-i", "-E", f"^[^\t]*{word}", TAGS], repo)[1]  # one line a symbol: name, file
+        row["ctags"] = cell("\n".join(sorted({"\t".join(ln.split("\t")[:2]) for ln in tags.splitlines()})), truth)
         res["rows"].append(row)
         print("LOOK " + json.dumps(row), flush=True)
     tools = [k for k in res["rows"][0] if k not in ("word", "truth_exists")]
     res["summary"] = {t: {"tokens": sum(r[t]["tokens"] for r in res["rows"]), "hits": sum(r[t]["hit"] for r in res["rows"])} for t in tools}
+    for t in tools:
+        res["summary"][t]["misses"] = [r["word"] for r in res["rows"] if not r[t]["hit"]]
     print("BUILD " + json.dumps(res["build"]))
     print("SUMMARY " + json.dumps(res["summary"]))
     return 0

@@ -12,6 +12,7 @@ def joined(p, model=None):
 
 def convert(text, inputs, years=True):
     s = re.sub(r"^(#(include <|property)|input group).*$", "", text, flags=re.M)
+    if "InpEuropeClock" in s: inputs = {"InpEuropeClock": "false", **inputs}      # the test's prices stand on New York's clock
     for k, v in inputs.items():
         s, n = re.subn(rf"^(input\s+\w+\s+{k}\s*=\s*)[^;]+;", rf"\g<1>{v};", s, flags=re.M); assert n == 1, k
     if years:                                     # one brain, its limits and each part's share for every year, from earlier trades; without them the bot runs as it is compiled

@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2027-01-01
 
-Read 5 papers, 3 books, 2 Hugging Face pages; 9 new rules from them, 1509 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 10 papers, 6 books, 4 Hugging Face pages; 9 new rules from them, 3009 rules tested in all, 0 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 28668 rules, 1 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 30168 rules, 1 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -18,6 +18,16 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [reminiscences of a stock operator (1923), 84% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
 - [precisionalgorithms/qwen3.5-9b precision agentic trading](https://huggingface.co/precisionalgorithms/qwen3.5-9b_precision_agentic_trading) (Hugging Face page, apache-2.0, its page): 0 rules, 0 new
 - [mrzlab630/lora-alpaca-trading-candles](https://huggingface.co/mrzlab630/lora-alpaca-trading-candles) (Hugging Face page, apache-2.0, its page): 0 rules, 0 new
+- [A Comparative Study on Forecasting of Retail Sales](https://arxiv.org/abs/2203.06848) (paper, arXiv, read only, summary only): 0 rules, 0 new
+- [Benchmarking Pre-Trained Time Series Models for Electricity Price Forecasting](https://arxiv.org/abs/2506.08113) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [News-Driven Stock Price Forecasting in Indian Markets: A Comparative Study of Advanced Deep Learning Models](https://arxiv.org/abs/2411.05788) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [RNN p  for Power Consumption Forecasting](https://arxiv.org/abs/2209.01378) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Emergence of stylized facts during the opening of stock markets](https://arxiv.org/abs/1812.07369) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 86% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 89% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 91% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [tekkick/xauusd-losing-streaks](https://huggingface.co/datasets/tekkick/xauusd-losing-streaks) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
+- [na97zzz/xauusd](https://huggingface.co/datasets/na97zzz/xauusd) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
 
 ## Tested from what was read
 

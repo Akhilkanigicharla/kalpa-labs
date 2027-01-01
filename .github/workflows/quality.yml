@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, filter: "blob:none" }
-      - run: python3 00-hq/tools/test_ci_worlds.py && python3 00-hq/tools/test_day_record.py
+      - run: python3 00-hq/tools/test_ci_worlds.py && python3 00-hq/tools/test_day_record.py && python3 00-hq/tools/test_code_lookup.py
       - id: pick
         env: { EVENT: "${{ github.event_name }}", BASE: "${{ github.base_ref }}" }
         run: |

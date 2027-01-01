@@ -15,3 +15,40 @@ Tokens ≈ characters ÷ 4. Graft built the map of 381 files in 3.6 s with no AP
 **Honest limits:** the grep column is a blunt full search; a careful session greps narrower, so the real saving per sprint is smaller than these 80–98% figures. codebase-memory-mcp 0.12.1 indexed in 4.7 s, but our query calls returned only a ~94-token reply (wrong call format), so it is **not measured yet**; pinned 0.10.7 had a missing release file.
 
 **Decision (Akhil said "yes CLAUDE graft", 9 Nov 01:33):** adopted: make Graft the first code lookup in build sprints, fail-soft, by adding one line to CLAUDE.md step 2. Changing the instructions every session follows needs Akhil's explicit yes (the safety check stopped Claude from editing CLAUDE.md on its own). Keep it only if the next 7 days of `00-hq/log/tokens.csv` show build sprints using at least 30% fewer tokens than the 7 days before.
+
+## 1 Jan 2027: free code indexes on the same 10 questions (Akhil: "Install code graph like find similar product which is free")
+
+Ten real Kalpa code questions, each with a known answer file (`00-hq/tools/lookup_bench.py` on the test branch, run on a
+throwaway GitHub machine with no keys). Tokens ≈ characters ÷ 4 of what one lookup returns; "found" = the answer file is in it.
+
+| Tool | Licence | Tokens for 10 lookups | Found | Build |
+|---|---|---|---|---|
+| plain `grep -rIn` | | 28,048 | 10 | none |
+| plain `grep -rIl` (file names only) | | 3,535 | 9 | none |
+| Graft 0.10.1 `grep` (in use since 9 Nov) | MIT | 7,578 | 10 | 59 s |
+| code-review-graph 2.4.0.1 `search` | MIT | 8,245 | 10 | 56 s |
+| CodeGraph 1.6.7 `query` | MIT | 1,702 | 9 | 35 s |
+| CodeGraph 1.6.7 `explore` | MIT | 62,413 | 2 | same index |
+| codebase-memory-mcp 0.13.0 `search_graph` | MIT | 1,052 | 10 | 37 s |
+| universal-ctags | GPL-2.0, used as a tool | 463 | 7 | 2 s |
+
+Through `00-hq/tools/code_lookup.py` (file names first, then the index), measured in a Claude cloud session on the same
+questions: codebase-memory-mcp 1,018 tokens, 10 found; CodeGraph 1,359, 10 found; grep names 3,534, 10 found.
+
+**Decision:** codebase-memory-mcp first, CodeGraph second, then Graft, then grep, all behind one command with the switch
+`KL_CODE_LOOKUP`. All four tools are free and open source with no paid plan on their own pages (read 1 Jan 2027). Left out:
+GitNexus (its licence is not a free one for a company), claude-context (needs a paid vector database and an embedding
+key), Serena (no one-line lookup to measure; it works as a server inside an editor), ctags (needs `sudo` to install, which
+cloud sessions may not use, and it misses file-name questions).
+
+**Honest limits:** this measures lookups, not whole build sessions. The only end-to-end figures published are not
+encouraging: a 40-run test on another repo found CodeGraph cut tokens by 22.6% and raised cost by 6.8% (dev.to, Jun 2026),
+and a vendor-run benchmark found no measurable saving for CodeGraph or code-review-graph (Tokenade, Oct 2026). Graft's
+promised 30% never showed in `00-hq/log/tokens.csv` either. So this stays only if the log shows fewer tokens a step over
+the 7 days after it goes in. The November note above called codebase-memory-mcp "not measurable": that was a wrong call
+format on version 0.12.1; with the flags its help prints it answers all 10.
+
+Risks read in the source (1 Jan 2027): codebase-memory-mcp downloads a ready-built program from its own GitHub release and
+checks it against the release's SHA-256 list (so it is as trustworthy as that release), starts a small background helper
+that stops when idle, keeps about 230 MB in `~/.cache`, and sends no usage reports. CodeGraph sends anonymous usage
+reports unless told not to; `code_lookup.py` switches them off on every call.

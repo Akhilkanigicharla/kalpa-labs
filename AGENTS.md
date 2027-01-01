@@ -19,7 +19,8 @@ Claude Code reads `CLAUDE.md` and skips this file; every other agent reads this 
 - Files live where the map says: each world keeps screens/pages, shared pieces and data code in its own folders; nothing new at the repo root.
 - One job per file. New code files stay at or under 300 lines; files already longer may shrink, never grow
   (`python3 00-hq/tools/file_size_check.py`, run on every push).
-- Look before you write: search for an existing helper or component (`grep -rn`, or `npx -y @nanonets/graft@0.10.1 grep <word>`)
+- Look before you write: search for an existing helper or component with `python3 00-hq/tools/code_lookup.py <word>`
+  (free code indexes first, then Graft, then grep; 1 Jan 2027), or by hand (`grep -rn`, or `npx -y @nanonets/graft@0.10.1 grep <word>`),
   and reuse it instead of making a second copy.
 - Big clean-ups: one folder per commit, tests after each one, so any step can be reverted alone.
 

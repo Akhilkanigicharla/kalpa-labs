@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T15:16:50.175646+00:00",
+ "at": "2027-01-01T15:45:26.603108+00:00",
  "funnel": {
   "found": 123,
   "ideas": 94,
@@ -303,6 +303,54 @@
    ]
   },
   {
+   "id": "MS0005",
+   "concept": "Agent Performance Optimizer",
+   "world": "b3",
+   "score": 62.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Developers and enterprises using LLMs",
+   "how_earns": "Subscription or usage fees for optimization services",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/affaan-m/ECC",
+     "title": "ECC",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/gi-dellav/zerostack",
+     "title": "zerostack",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+     "title": "Swift-Concurrency-Agent-Skill",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/EL4CTEO/fast-anything",
+     "title": "fast-anything",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0016",
    "concept": "SFO Live Replica",
    "world": "b4",
@@ -448,48 +496,6 @@
      "source": "hn",
      "url": "https://news.ycombinator.com/item?id=50724017",
      "title": "Code-driven AI illustrations are more useful than images from image models",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0005",
-   "concept": "Agent Performance Optimizer",
-   "world": "b3",
-   "score": 57.3,
-   "features": {
-    "demand": 1,
-    "revenue": 0.0,
-    "competition": 0.9,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "watch",
-   "money_quote": "",
-   "who_pays": "Developers and enterprises using LLMs",
-   "how_earns": "Subscription or usage fees for optimization services",
-   "blocked_why": "",
-   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "github",
-     "url": "https://github.com/affaan-m/ECC",
-     "title": "ECC",
-     "ok": true
-    },
-    {
-     "source": "github",
-     "url": "https://github.com/gi-dellav/zerostack",
-     "title": "zerostack",
-     "ok": true
-    },
-    {
-     "source": "github",
-     "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
-     "title": "Swift-Concurrency-Agent-Skill",
      "ok": true
     }
    ]

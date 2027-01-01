@@ -13,7 +13,7 @@ A, V, CORE, say = G.A, G.V, G.CORE, G.say; EQ = 9777.0; WAYS = {"1 three close t
 
 
 @A.Q.njit(cache=False)
-def chain(o, h, l, sp, slip, a, x, s, dist, stop, v, goal, N):
+def chain(o, h, l, sp, slip, a, x, s, dist, stop, v, goal, N, late=False):
     """Way 2: the next order goes in where the one before is half its risk ahead (its stop is then at entry plus costs), each with the first distance as its stop, while the one before is still open."""
     m = len(a); ok = np.zeros(m, np.bool_); en = np.zeros(m); LI = np.zeros((m, N), np.int64); LE = np.zeros((m, N), np.int64); LG = np.zeros((m, N)); LR = np.zeros((m, N)); P = np.zeros((m, N)); sf = np.zeros(m, np.int64)
     for j in range(m):
@@ -25,20 +25,23 @@ def chain(o, h, l, sp, slip, a, x, s, dist, stop, v, goal, N):
         for k in range(N):
             g = goal[j] - sd * (price - ent) / R if goal[j] < 1e6 else goal[j]
             if g <= 0: break
-            r, z, b, q = A.leg(o, h, l, sp, slip, i, x[j], sd, price, R, v, g, True, k > 0); LI[j, k], LE[j, k], LG[j, k], LR[j, k], P[j, k] = i, z, r * R, R, price; sf[j] = max(sf[j], q); lv = price + sd * .5 * R; t = i if k == 0 else i + 1; hit = -1
+            r, z, b, q = A.leg(o, h, l, sp, slip, i, x[j], sd, price, R, v, g, True, k > 0 and not late); LI[j, k], LE[j, k], LG[j, k], LR[j, k], P[j, k] = i, z, r * R, R, price; sf[j] = max(sf[j], q); lv = price + sd * .5 * R; t = i if k == 0 else i + 1; hit = -1
             while t < z:
                 if sd * ((h[t] if sd > 0 else l[t] + sp[t]) - lv) >= 0: hit = t; break      # the price the order before is closed at: that is what moves its stop
                 t += 1
             if hit < 0: break
             i = hit; price = lv + sd * (sp[hit] + slip)
+            if late:                                                                      # the bot is slow: in at the next minute's open, if the order before is still there
+                i = hit + 1; price = o[i] + (sp[i] if sd > 0 else 0.0) + sd * slip
+                if i >= z: break
     return ok, en, LI, LE, LG, LR, P, sf
 
 
-def grids(tp, f, N, way, one, cap):
+def grids(tp, f, N, way, one, cap, late=False):
     """The signals of a part as grids, in the form of demo_versions.outcomes. risk: what may be lost at 0.01 each; cap: the grid's own ceiling in dollars."""
     if not one: return V.outcomes(tp, f, N, way) | dict(cap=cap)
     g = tp.g; f = f.sort_values("a", kind="stable").reset_index(drop=True); goal = f.goal.fillna(np.inf).values.astype(float) if "goal" in f else np.full(len(f), np.inf); assert "px" not in f or f.px.isna().all(); a = f.a.values.astype(np.int64); s = f.s.values
-    ok, en, LI, LE, LG, LR, P, sf = chain(g.o, g.h, g.l, tp.sp, A.SLIP, a, f.x.values.astype(np.int64), s.astype(np.int64), f.dist.values.astype(float), f.stop.values.astype(float), A.STEPS, goal, N); sw = np.where(s > 0, A.Q.SWAP_LONG, A.Q.SWAP_SHORT) / 100; L = []
+    ok, en, LI, LE, LG, LR, P, sf = chain(g.o, g.h, g.l, tp.sp, A.SLIP, a, f.x.values.astype(np.int64), s.astype(np.int64), f.dist.values.astype(float), f.stop.values.astype(float), A.STEPS, goal, N, late); sw = np.where(s > 0, A.Q.SWAP_LONG, A.Q.SWAP_SHORT) / 100; L = []
     for k in range(N): on = ok & (LR[:, k] > 0); fee = np.where(on, A.Q.nights(g.ns[LI[:, k]], g.ns[LE[:, k]]) * sw + A.EXTRA, 0.0); L.append(pd.DataFrame(dict(on=on, i=LI[:, k], e=LE[:, k], usd=LG[:, k] - fee, r=(LG[:, k] - fee) / np.where(on, LR[:, k], 1), ent=P[:, k])))
     return dict(ok=ok, a=a, s=s, risk=LR[:, 0], end=LE.max(1), safe=sf, legs=L, cap=cap)
 
@@ -81,6 +84,9 @@ def main(fb, price, fx, ext, macro, gvz, out):
             say(f"GRID | {key} | orders, real wins, tiny wins, losers, dollars, worst drop, a day", S[key] | dict(skipped=skip)); say(f"SHAPE | {key}", dict(worst_grid_dollars=round(float(z.usd.min()), 1), worst_grid=[w[0], str(m.index[z.i[w]])[:16]], ceiling=round(cap * EQ, 1), grids_won_lost=[int((z.usd > 0).sum()), int((z.usd <= 0).sum())], filled={int(a): int(b) for a, b in z.n.value_counts().sort_index().items()}, lots={int(a): int(b) for a, b in z.lot.value_counts().sort_index().items()})); say(f"YEARS | {key} | signals, grids placed, with 2 or more orders filled, dollars", {y: [sig[y], int((z.y == y).sum()), int(((z.y == y) & (z.n >= 2)).sum()), round(float(z.usd[z.y == y].sum()))] for y in range(2013, 2027)}); say(f"PARTS | {key} | grids in 2026, dollars in 2026", {n: [int((z.loc[[n]].y == 2026).sum()), round(float(z.loc[[n]].usd[z.loc[[n]].y == 2026].sum()))] if n in z.index.get_level_values(0) else [0, 0] for n in CORE})
             b, sk = G.account({"formula": F, "grid": P}, EQ, 15, D, live_rules=True); mv = (lambda d: d.low - d.close.shift())(G.path(m, b)); say(f"BOTH | formula and {key} under one 2% limit | orders, real wins, tiny wins, losers, dollars, worst drop, a day", V.table(m, b) | dict(skipped=sk, worst_day=round(float(mv.min())))); say(f"BOTH, each | {key}", {x: V.table(m, q) for x, q in b.groupby("bot")})
             C = {n: ([dict(c, legs=[q.assign(usd=q.usd - .2 * q.on) for q in c["legs"]]) for c in ways], b0, s0) for n, (ways, b0, s0) in P.items()}; say(f"COSTS | {key} | $0.20 an ounce more", V.table(m, G.account({"grid": C}, EQ, 15, D, live_rules=True)[0]))
+    for late, extra in ((True, 0.0), (True, .2)):                                         # the attack on way 2: a bot that is a minute late
+        P = {n: ([grids(tp, tp.F[n], 5, 1, True, .01 * EQ, late)], share[n], g["brain"][n]) for n in CORE}; P = {n: ([dict(c, legs=[q.assign(usd=q.usd - extra * q.on) for q in c["legs"]]) for c in w], b0, s0) for n, (w, b0, s0) in P.items()}; t, _ = G.account({"grid": P}, EQ, 15, D, live_rules=True); say(f"LATE | 2 one risk at a time, ceiling 1.0%, each next order a minute late, ${extra:.2f} an ounce more", V.table(m, t))
+    t, _ = G.account({"grid": {n: ([grids(tp, tp.F[n], 5, 1, True, .01 * EQ)], share[n], g["brain"][n]) for n in CORE}}, EQ, 15, D, live_rules=True); u = t.sort_values("usd", ascending=False); say("LATE | the same without its best 1% of orders", V.table(m, t.drop(u.index[:len(t) // 100]))); say("LATE | the same, one order a signal (the formula with the grid's ceiling)", V.table(m, G.account({"grid": {n: ([grids(tp, tp.F[n], 1, 1, True, .01 * EQ)], share[n], g["brain"][n]) for n in CORE}}, EQ, 15, D, live_rules=True)[0]))
     s = {k: round(v["2013-2021"][4] / max(v["2013-2021"][5], 1), 2) for k, v in S.items()}; say("PROFIT FOR EACH DOLLAR OF WORST DROP, 2013 to 2021", s); say("PICK", max(s, key=s.get))
 
 

@@ -12,17 +12,22 @@
     "telegram"
    ],
    "due": "2027-01-03T03:00:00+00:00",
-   "text": "Kalpa Kits అందిస్తున్న ఫ్రీ ఎగ్జామ్ స్టడీ ట్రాకర్ తో పరీక్షా సిద్ధతను సులభంగా ట్రాక్ చేయండి!  \nమీరు చదివిన విషయాలను నమోదు చేయండి.  \nమిగిలిన అంశాలను జాబితా చేయండి.  \nరోజువారీ పురోగతిని తనిఖీ చేసి తదుపరి దశను నిర్ణయించండి.  \nఇప్పుడే డౌన్‌లోడ్ చేసి మీ అధ్యయనాన్ని సులభంగా నిర్వహించండి.  \n\n#Hyderabad #ExamPrep #FreeTracker  \nhttps://kalpalabs.dpdns.org/kits/app/  \n\nKalpa Kits offers a free exam study tracker to keep your preparation on track.  \nLog what you studied.  \nList remaining topics.  \nCheck daily progress and plan the next step.  \nDownload the app to manage your study easily.  \n\n#Hyderabad #ExamPrep #FreeTracker  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "పరీక్షా సిద్ధతలో ట్రాకింగ్ సమస్య ఉందా?  \n1. యాప్‌ను డౌన్‌లోడ్ చేయండి.  \n2. మీరు చదివిన అంశాలు, మిగిలినవి రాయండి.  \n3. రేపు ప్లాన్‌ను చూసి సవరించండి.  \n\nమీ అధ్యయనాన్ని సక్రమంగా నిర్వహించండి.  \nhttps://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #StudyTracker #Telugu  \n\n---\n\nStruggling to keep track of your exam prep?  \n1. Download the app.  \n2. Write down what you studied and what’s left.  \n3. Review your plan tomorrow and adjust.  \n\nStay organized with your study routine.  \nhttps://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #StudyTracker #Telugu",
    "image": null,
    "problems": [
-    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
-    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+    "legal: 1. P0 · L25 · \"Struggling to keep track of your exam prep?\" · Rule: No misleading exam prep or outcome guarantees/pressure claims · Fix: <none needed for L25 specifically, wait>"
    ],
-   "status": "rejected_by_lint",
-   "tries": 1,
+   "status": "legal_hold",
+   "tries": 2,
    "results": {},
    "card": null,
-   "made_at": "2027-01-01T00:31:03.979978+00:00"
+   "made_at": "2027-01-01T12:30:34.837464+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.5-flash-lite",
+    "state": "blocked",
+    "notes": "1. P0 · L25 · \"Struggling to keep track of your exam prep?\" · Rule: No misleading exam prep or outcome guarantees/pressure claims · Fix: <none needed for L25 specifically, wait>"
+   }
   },
   {
    "id": "20270103-tg-evening",

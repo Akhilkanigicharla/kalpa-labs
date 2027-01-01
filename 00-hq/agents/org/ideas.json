@@ -8977,6 +8977,22 @@
    "rice": 0.0,
    "id": "IDEA0560",
    "at": "2027-01-01T09:55:33Z"
+  },
+  {
+   "title": "Standardize Low-Volume Role Onboarding",
+   "kind": "process",
+   "why": "Roles like Lead researcher, Account executive, and Partnerships manager have 1 task each with 0 good outcomes and low ratings (3.0-3.5 stars). This indicates a reliability gap in execution or definition. A process fix to standardize these roles will stop lost sales due to poor initial deliverables.",
+   "by": "sales-deal-desk",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0561",
+   "at": "2027-01-01T10:23:20Z"
   }
  ]
 }

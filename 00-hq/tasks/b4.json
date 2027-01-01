@@ -1025,7 +1025,7 @@
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
   "proof": "three texts that match the price list",
-  "updated": "2027-01-01T17:33:57Z",
+  "updated": "2027-01-01T18:02:27Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1037,7 +1037,8 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/W-first-sales-renewals.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-cs-success",
@@ -1150,7 +1151,11 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/OW-first-cs-success.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "read": [
+   "04-extensions/README.md",
+   "04-extensions/store/listing.md"
+  ]
  },
  {
   "id": "R-b4-store-listing-20261226",

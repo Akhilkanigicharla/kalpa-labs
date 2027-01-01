@@ -8801,6 +8801,38 @@
    "rice": 0.0,
    "id": "IDEA0549",
    "at": "2027-01-01T06:26:10Z"
+  },
+  {
+   "title": "Outreach Writer Performance Audit & Template Refinement",
+   "kind": "process",
+   "why": "The Outreach writer is the only role with significant volume (39 tasks) and a high success rate (23 good, 4.0 stars), indicating it is the primary revenue driver. Other roles have near-zero volume, suggesting a bottleneck or lack of demand for those specific services. Focusing on scaling the proven Outreach Writer workflow or creating a sellable 'Outreach Kit' based on these high-performing templates would leverage existing success to earn more money.",
+   "by": "sales-deal-desk",
+   "reach": 100.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0550",
+   "at": "2027-01-01T06:56:16Z"
+  },
+  {
+   "title": "Fix Low-Volume Role Onboarding to Stop Lost Sales",
+   "kind": "reliability",
+   "why": "Roles like Lead Researcher, Account Executive, and Partnerships Manager have only 1 task each with 0 'good' outcomes. This suggests either a broken intake process, lack of visibility, or poor initial delivery that prevents repeat business. Fixing the reliability of these entry points or consolidating them into the successful Outreach Writer flow would stop lost sales and improve overall professionalism.",
+   "by": "sales-deal-desk",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0551",
+   "at": "2027-01-01T06:56:16Z"
   }
  ]
 }

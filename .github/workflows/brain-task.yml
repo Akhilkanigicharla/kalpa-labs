@@ -5,7 +5,7 @@ name: brain-task
 on:
   workflow_dispatch:
     inputs:
-      cmd: { description: "add | team | done", default: "add" }
+      cmd: { description: "add | team | done | ask", default: "add" }
       id: { description: "job id (letters, numbers, hyphens)", required: true }
       waits: { description: "add: builder | team | akhil | claude", default: "team" }
       world: { description: "add: team (b1..b8, hq, marketing, legal, advisory)", default: "" }
@@ -33,5 +33,6 @@ jobs:
             "add") python3 00-hq/brain/task_intake.py add "$ID" --waits "$WAITS" --world "$WORLD" ;;
             "team") python3 00-hq/brain/task_intake.py team "$ID" ;;
             "done") python3 00-hq/brain/task_intake.py "done" "$ID" --proof "$PROOF" ;;
+            "ask") python3 00-hq/brain/task_intake.py ask "$ID" ;;
             *) echo "unknown cmd"; exit 1 ;;
           esac

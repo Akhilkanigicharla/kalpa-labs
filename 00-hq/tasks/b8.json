@@ -1714,14 +1714,18 @@
   "owner": "Kalpa",
   "title": "Kalpa QR: five help answers for a shop",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T02:47:40+00:00",
-  "updated": "2027-01-01T11:51:22Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Which code to choose?**\nPick a code based on whether you need to change the link later **UNVERIFIED** (Source: UNVERIFIED).\n\n**How big to print it?**\nPrint it large enough for a phone camera to see from a distance **UNVERIFIED** (Source: UNVERIFIED).\n\n**Why a code does not scan?**\nDim light, blurry ink, or a damaged surface—these stop scans **UNVERIFIED** (Source: UNVERIFIED).\n\n**How to change where a printed code goes?**\nChanging the link requires a dynamic code **UNVERIFIED** (Source: UNVERIFIED).\n\n**What is counted when someone scans?**\nA scan counts when a phone reads the code and opens the link **UNVERIFIED** (Source: UNVERIFIED).",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2027-01-01T11:58:04Z",
+  "kind": "code",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-qr-help-pages.md"
  }
 ]

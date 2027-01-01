@@ -1,18 +1,18 @@
 # OW-qr-help-pages · Kalpa QR: five help answers for a shop
 
-_Agent: Kalpa · model gemma-4-31b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2027-01-01T02:24:06Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemma-4-26b-a4b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2027-01-01T11:58:04Z · status: waits for the free editor (closer.py)_
 
-Which code to choose
-Pick the code based on what you want the customer to see, such as a payment page or a digital menu. (UNVERIFIED)
+**Which code to choose?**
+Pick a code based on whether you need to change the link later **UNVERIFIED** (Source: UNVERIFIED).
 
-How big to print it
-Print the code large enough so a phone camera can read it easily from where the customer stands. (UNVERIFIED)
+**How big to print it?**
+Print it large enough for a phone camera to see from a distance **UNVERIFIED** (Source: UNVERIFIED).
 
-Why a code does not scan
-A code may fail to scan if the print is blurry, the lighting is too dim, or the image is too small. (UNVERIFIED)
+**Why a code does not scan?**
+Dim light, blurry ink, or a damaged surface—these stop scans **UNVERIFIED** (Source: UNVERIFIED).
 
-How to change where a printed code goes
-You can update the link the code points to through your account settings without needing to print a new one. (UNVERIFIED)
+**How to change where a printed code goes?**
+Changing the link requires a dynamic code **UNVERIFIED** (Source: UNVERIFIED).
 
-What is counted when someone scans
-The system tracks each time a person scans the code and lands on your page. (UNVERIFIED)
+**What is counted when someone scans?**
+A scan counts when a phone reads the code and opens the link **UNVERIFIED** (Source: UNVERIFIED).

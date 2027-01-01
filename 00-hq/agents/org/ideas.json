@@ -9441,6 +9441,38 @@
    "rice": 0.0,
    "id": "IDEA0589",
    "at": "2027-01-01T17:37:09Z"
+  },
+  {
+   "title": "Deal Automation API – task & conversion tracker",
+   "kind": "api",
+   "why": "Current sales roles (lead researcher, outreach writer, account executive, partnerships manager, solutions architect, deal desk) show very low task completion and zero good outcomes, indicating missed conversion opportunities. An API that logs tasks, scores leads, and pushes alerts to the CRM can professionalise the pipeline and recover lost sales.",
+   "by": "sales-deal-desk",
+   "reach": 800.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0590",
+   "at": "2027-01-01T18:43:20Z"
+  },
+  {
+   "title": "Renewals Automation Service – auto‑reminder & upsell workflow",
+   "kind": "process",
+   "why": "The renewals manager logged 0 tasks, suggesting renewals are not being actively managed, leading to churn. Automating renewal reminders and upsell offers as a repeatable process will increase reliability and generate additional recurring revenue.",
+   "by": "sales-deal-desk",
+   "reach": 300.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0591",
+   "at": "2027-01-01T18:43:20Z"
   }
  ]
 }

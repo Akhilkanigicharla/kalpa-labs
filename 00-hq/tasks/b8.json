@@ -1457,12 +1457,12 @@
   "owner": "Kalpa",
   "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
   "details": "From the open-work list (the brain handed it out). Steps: Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.; read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py; proof: every case names the function and line; checked by: eng-code-reviewer; target: tech; product: Map Story orders; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft does not name line numbers for every failure case and includes unverified details like Razorpay, Telegram, and email instead of file-based proof.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-30T02:47:38+00:00",
-  "updated": "2027-01-01T03:25:44Z",
+  "updated": "2027-01-01T03:54:40Z",
   "kind": "code",
   "model": "gemma-4-26b-a4b-it",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -1470,8 +1470,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-eng-backend.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "OW-first-mkt-social-youtube",
@@ -1480,17 +1479,17 @@
   "owner": "Kalpa",
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
   "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft invents a price of ₹299 and an availability claim \"opens soon\" that cannot be verified from the provided repo files, breaking the rule against invented prices and dates.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T02:47:12+00:00",
-  "updated": "2027-01-01T00:28:53Z",
+  "updated": "2027-01-01T03:57:00Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-mkt-social-youtube.md",

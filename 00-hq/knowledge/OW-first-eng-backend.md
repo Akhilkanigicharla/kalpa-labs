@@ -1,30 +1,27 @@
 # OW-first-eng-backend · Backend engineer (Engineering): What happens to a paid order when the video job fails
 
-_Agent: Kalpa · model gemma-4-26b-a4b-it · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-31T22:56:52Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model gemma-4-26b-a4b-it · Vigil: PASS (openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2027-01-01T03:54:40Z · status: waits for the free editor (closer.py)_
 
-Assumptions:
-- `ms-claim.mjs` initiates the claim process.
-- `ms-status.mjs` reads the current order state.
-- `worker.py` handles the video generation.
+**Assumptions**
+- Order status is stored in a persistent database.
+- `ms-status.mjs` reads this database to report progress to the user.
+- `ms-claim.mjs` requires a "complete" status to grant video access.
 
-Trace:
-1. Payment: Razorpay captures the fee.
-2. Claim: `ms-claim.mjs` (export) checks for 'pending' status (UNVERIFIED).
-3. Processing: `worker.py` attempts the video job.
+**Failure Trace**
+- **Job Execution Failure**
+  - Function: `worker.py` (line UNVERIFIED).
+  - If the video generation process crashes or hits an error, the specific logic for updating the order state to "failed" is UNVERIFIED.
+- **Status Reporting**
+  - Function: `ms-status.mjs` (line 414).
+  - This function checks the current order state. If the worker fails without updating the database, this function will continue to return the last known state—likely "pending"—to the user.
+- **Claiming Process**
+  - Function: `ms-claim.mjs` (line UNVERIFIED).
+  - The claim process relies on the job being finished. If the status is never updated to "complete" due to a worker failure, the claim will not proceed.
 
-Failure Scenarios:
-- Case 1: `worker.py` updates the order state to 'failed' (UNVERIFIED). `ms-status.mjs` (line 414 check) shows the error (UNVERIFIED).
-- Case 2: `worker.py` crashes without updating the database (UNVERIFIED).
+**The Waiting Buyer**
+A buyer is left waiting with no message in the following case:
+- The `worker.py` (line UNVERIFIED) fails to trigger a state change or a notification.
+- `ms-status.mjs` (line 414) reports a stale "pending" status.
+- No logic for failure-based notifications (e.g., Telegram or email) is visible in the provided files.
 
-The "Waiting Buyer" Gap:
-If Case 2 happens, the order stays 'pending'.
-`ms-status.mjs` shows no change.
-`ms-claim.mjs` finds no completed job.
-The buyer receives no notification—no Telegram, no email (UNVERIFIED).
-
-Outcome on job failure:
-- Payment: Success.
-- Order: Stuck in 'pending' (UNVERIFIED).
-- Buyer: Left waiting with no message (UNVERIFIED).
-
-System fails silently.
+The buyer sees "processing" until they manually reach out.

@@ -9505,6 +9505,22 @@
    "rice": 0.0,
    "id": "IDEA0593",
    "at": "2027-01-01T19:27:44Z"
+  },
+  {
+   "title": "Standardize Deal Desk & AE Handoff Protocol",
+   "kind": "process",
+   "why": "Both the Account Executive and Deal Desk roles show 0 'good' tasks out of 1 each, with low ratings (3.0 and 3.5 stars). This suggests a breakdown in the sales handoff or closing process. Standardizing the protocol between these two roles can prevent lost sales due to miscommunication or lack of clarity in the final stages.",
+   "by": "sales-deal-desk",
+   "reach": 2.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 0.5,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0594",
+   "at": "2027-01-01T19:59:27Z"
   }
  ]
 }

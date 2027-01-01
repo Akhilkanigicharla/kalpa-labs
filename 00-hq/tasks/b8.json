@@ -1398,32 +1398,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-product-pm-apps",
-  "world": "b8",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
-  "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:20+00:00",
-  "updated": "2026-12-31T05:21:14Z",
-  "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "glm-4.7-flash",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 5
-  },
-  "tries": 1,
-  "output": "00-hq/knowledge/OW-first-product-pm-apps.md",
-  "reviewed": "2026-12-31T05:29:06Z",
-  "review_note": "free editor dropped (gemma-4-31b-it): The agent claims to have verified prices while simultaneously admitting it did not inspect the required repository files.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-qa-exploratory",
   "world": "b8",
   "priority": "P1",
@@ -1753,5 +1727,15 @@
   "reviewed": "2027-01-01T01:00:09Z",
   "review_note": "free editor (openai/gpt-oss-20b): The draft contains an unnecessary \"Assumptions\" section and the phrasing for \"I made this, free, nothing stored\" is not exact.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "OW-first-product-pm-apps",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
+  "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2027-01-01T02:47:20+00:00"
  }
 ]

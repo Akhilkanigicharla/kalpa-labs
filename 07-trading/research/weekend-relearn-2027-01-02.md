@@ -51,3 +51,8 @@ Antigravity's side asked whether the marks are too loose: the first run kept a h
 - **First run:** 0.051R worse, so it would have missed this mark and the old brain would have stayed. **Second run, on the broker's prices:** 0.012R worse (-0.014 against -0.003), ranking better (0.495 against 0.487); it meets the new mark too. So the pair for Monday doesn't change because of it.
 - **Half the lot or rest?** In A660 resting while the alarm is on did best (2022 to 2024 +$1,035 with 656 losers; half the lot -$1,261 with 1,629). It is one of ten lines and takes away most of his trades a day, so it is a switch (`InpAlarmRest`, off) and his choice.
 - The lot brain has no such mark: it takes no trades of its own.
+
+## Changed at 10:15 PM IST (A665, A666)
+- The mark above is replaced and the half-hour part now rests by an absolute skill test: rest-and-bank-2027-01-02.md. The choice is no longer Akhil's each time: "Both of these" gave it to the brain.
+- A brain that picks nothing now misses the mark; before, it stopped the whole job with an error.
+- **Every brain file now ends with a seal** over all of it, and the bot checks the file's length, the seal and every link of every tree before it uses it. Before, a damaged file could pass, and then stop the bot or send it round for ever: of 151 damaged or made-up copies of the lot brain's file, the old reader crashed or hung on 44. The new one refused or read safely all 302 copies of both files (ea/mql_check/damage_check.py). Files without a seal, such as the first three pairs, are refused, and the brain compiled into the bot goes on.

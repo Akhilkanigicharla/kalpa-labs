@@ -1,5 +1,5 @@
 """A661: a brain as one file the bot reads at the weekend (ea/kalpa_gold4/KalpaBrainFile.mqh), so a new brain needs no new install. The same trees and the same reading rule as Gold4Trees.mqh and HalfTrees.mqh.
-Layout, little endian: int32 mark, version, inputs, models, trees a model, splits, leaves, name hash, alarm; int64 made for (the Monday, seconds); int32 arrays node0, leaf0, feat; float64 thr; int32 left, right, miss; float64 leaf; then 3 rows of inputs and the answers of every model for them, which the bot works out itself before it trusts the file; int32 mark."""
+Layout, little endian: int32 mark, version, inputs, models, trees a model, splits, leaves, name hash, alarm; int64 made for (the Monday, seconds); int32 arrays node0, leaf0, feat; float64 thr; int32 left, right, miss; float64 leaf; then 3 rows of inputs and the answers of every model for them, which the bot works out itself before it trusts the file; int32 mark; A665: int32 seal over all words before it, int32 mark."""
 from __future__ import annotations
 
 import re
@@ -41,6 +41,20 @@ def score(q, x):
     return out
 
 
+def seal(b):
+    """One number over every 4 bytes; a change of any one of them changes it."""
+    h = 2166136261
+    for w in np.frombuffer(b, "<u4").tolist(): h = ((h ^ w) * 16777619) & 0xFFFFFFFF
+    return struct.pack("<I", h) + struct.pack("<i", MARK)
+
+
+def sound(q):
+    """Every tree keeps to its own splits and leaves and a link only goes forward: the same check as Sound in the bot."""
+    a, b = q["NODE0"][:-1], q["NODE0"][1:]; la, lb = q["LEAF0"], np.append(q["LEAF0"][1:], len(q["LEAF"])); n = b - a
+    if a[0] != 0 or b[-1] != len(q["FEAT"]) or la[0] != 0 or (n < 0).any() or (lb - la != n + 1).any() or not np.isfinite(q["LEAF"]).all() or not np.isfinite(q["THR"]).all() or q["MISS"].min() < 0 or q["MISS"].max() > 5: return False
+    t = np.repeat(np.arange(len(n)), n); me = np.arange(len(t)) - a[t]; return all(np.where(c >= 0, (c > me) & (c < n[t]), -(c.astype(np.int64) + 1) < n[t] + 1).all() for c in (q["LEFT"], q["RIGHT"]))
+
+
 def answers(s):
     """Five chances and five results -> the two numbers the half-hour bot looks at."""
     return np.column_stack([(1 / (1 + np.exp(-s[:, :5]))).mean(1), s[:, 5:10].mean(1)])
@@ -51,14 +65,15 @@ def cuts(path):
 
 
 def write(path, q, names, rows, monday, alarm=False):
-    assert list(q["names"]) == list(names), "the inputs are not the ones this brain learned"; rows = np.where(np.isfinite(rows), rows, NA)[:3]; assert rows.shape == (3, len(names))
+    assert list(q["names"]) == list(names), "the inputs are not the ones this brain learned"; rows = np.where(np.isfinite(rows), rows, NA)[:3]; assert rows.shape == (3, len(names)) and sound(q), "a tree's links make no sense"
     with open(path, "wb") as f:
         f.write(struct.pack("<9i", MARK, VERSION, len(names), q["models"], q["trees"], len(q["FEAT"]), len(q["LEAF"]), name_hash(names), int(alarm)) + struct.pack("<q", int(monday)))
         for k, d in KEYS: f.write(q[k].astype("<" + d).tobytes())
         f.write(rows.astype("<f8").tobytes() + score(q, rows).astype("<f8").tobytes() + struct.pack("<i", MARK))
+    b = Path(path).read_bytes(); Path(path).write_bytes(b + seal(b))
 
 
 def read(path, names=None):
     b = Path(path).read_bytes(); h = struct.unpack("<9i", b[:36]); assert h[0] == MARK and h[1] == VERSION and struct.unpack("<i", b[-4:])[0] == MARK, "not a brain file"; at = 44; q = dict(models=h[3], trees=h[4], hash=h[7], alarm=bool(h[8]), monday=struct.unpack("<q", b[36:44])[0]); size = dict(NODE0=h[3] * h[4] + 1, LEAF0=h[3] * h[4], LEAF=h[6])
     for k, d in KEYS: n = size.get(k, h[5]); q[k] = np.frombuffer(b, "<" + d, n, at); at += q[k].nbytes
-    x = np.frombuffer(b, "<f8", 3 * h[2], at).reshape(3, h[2]); y = np.frombuffer(b, "<f8", 3 * h[3], at + x.nbytes).reshape(3, h[3]); assert np.abs(score(q, x) - y).max() < 1e-9, "the file's own check rows don't come out"; return q | dict(names=names, rows=x)
+    x = np.frombuffer(b, "<f8", 3 * h[2], at).reshape(3, h[2]); y = np.frombuffer(b, "<f8", 3 * h[3], at + x.nbytes).reshape(3, h[3]); assert np.abs(score(q, x) - y).max() < 1e-9, "the file's own check rows don't come out"; assert sound(q), "a tree's links make no sense"; end = at + x.nbytes + y.nbytes + 4; assert len(b) == end or b[end:] == seal(b[:end]), "damaged"; return q | dict(names=names, rows=x)

@@ -20,7 +20,7 @@ TAIL = '''
 int SetupsInit()
   {
    inp_MagicNumber = InpMagicBase + 200; inp_MixRiskPct = InpRuleRisk; inp_MixMaxLot = InpMaxLot; inp_MixMaxOpenRiskPct = InpOpenRiskCapPct; inp_MaxDailyTrades = InpMaxDay;
-   inp_ProfitTarget = 3 * inp_AccountSize;      // the running bot closes everything and stops for good at its profit target; the one bot has no such end (30,000 is the most its check allows)
+   inp_ProfitTarget = 3 * inp_AccountSize;      // the one bot's target is in OneBank.mqh (A666); this one, which would stop the setups for good, is out of the way
    if(InpNoOpposite) Log("SETUPS OFF: they can't promise never to hold a buy and a sell at once, which this firm forbids"); return EvOnInit();
   }
 void SetupsTick() { EvOnTick(); }
@@ -44,6 +44,8 @@ def flat(path, seen):
     if path.name == "CMixEngine.mqh":      # two trades of one setup shared one 'looked at this bar' mark, so the second could miss its own exit
         for v in ("xbar", "hbar"): text = once(text, f"if({v} == 0 || {v} == m_s[i].exit_bar) continue;", f"if({v} == 0 || ({v} == m_s[i].exit_bar && TimeCurrent() % 60 > 5)) continue;")
     if path.name == "Defines.mqh": text = re.sub(r"(#define MIX_MAGIC_SPAN\s+)33", rf"\g<1>{33 + len(MORE)}", text)
+    # A666: after a restart the setups refused an account more than 15% away from $10,000, so they would sit still from $11,500 on. An account that grew is no wrong one, up to 3 times the size
+    text = re.sub(r"MathAbs\((\w+) - inp_AccountSize\) / inp_AccountSize", r"(\1 > inp_AccountSize ? (\1 > 3 * inp_AccountSize ? 1.0 : 0.0) : 1.0 - \1 / inp_AccountSize)", text)
     if path.name == "CMinTrades.mqh": text = once(text, "return mg >= b && mg < b + 164;", "return mg >= b - 300 && mg < b + 100;")
     for ln in text.splitlines():
         m = re.match(r'\s*#include\s+"([^"]+)"', ln)

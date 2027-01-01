@@ -40,3 +40,7 @@ InpAlerts=true
 InpBrain=true
 InpMinLotX=0.0
 InpWeekendBrain=true
+InpBrainRests=true
+InpTarget=10850
+InpTargetStep=850
+InpTargetClose=true

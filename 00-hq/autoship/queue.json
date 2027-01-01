@@ -665,7 +665,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "BotBhai set-up form: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
@@ -683,7 +683,13 @@
     "python3 01-botbhai/botbhai/web/test_type_onboard.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-01T22:09:50Z",
+   "pr": 473,
+   "merged_at": "2027-01-02 04:04 IST",
+   "merged_sha": "e1472842b32cca47a3beb500fcf5f24faa5bca27",
+   "tested_sha": "807561e9284bf31e3933baef7b4b2c7edd7569d6"
   },
   {
    "id": "T-bb-404-type",

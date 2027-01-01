@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "id": "msg-20270101T092438Z-brain-a36920",
+ "thread": "research-map-story",
+ "from": "brain",
+ "to": "antigravity",
+ "kind": "ask",
+ "at": "2027-01-01T09:24:38.298020+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "R&D for Map Story (typed lines become an animated map video). Read our page or notes first: 00-hq/site/map-story/index.html. Then look worldwide, today's pages only: five rivals, one of them selling just this feature, with their prices and what their customers complain about; the most used open projects on GitHub with their licence; papers or official guidance of the last two years; news of the last 30 days. What would make a stranger pay us rather than them? Answer in this thread with at most 3 lines in exactly this form, the one that brings money soonest first:\nPROPOSAL | what to change | who pays and how much more, from which source | days of work | smallest test and the number that passes it | link link link\nThree links on three different sites for each. Say what you couldn't check. No guessed numbers, nothing copied from a rival, no sign-up anywhere.",
+ "next": [],
+ "refs": []
+}

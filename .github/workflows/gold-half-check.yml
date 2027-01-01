@@ -31,4 +31,4 @@ jobs:
       - run: |
           git config user.name "kalpa-gold"; git config user.email "actions@users.noreply.github.com"; git add ea/kalpa_half/HalfCuts.mqh; git diff --cached --quiet && exit 0
           git commit -q -m "b7: A657 the half-hour bot's limits for 2027 (run ${{ github.run_id }})"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin gold-hedge-90 && git push -q origin HEAD:gold-hedge-90 && exit 0; sleep 5; done; exit 1
+          for _ in 1 2 3 4 5; do git pull -q --rebase origin gold-hedge-90 && git push -q origin HEAD:gold-hedge-90 && exit 0; sleep 5; done; exit 1

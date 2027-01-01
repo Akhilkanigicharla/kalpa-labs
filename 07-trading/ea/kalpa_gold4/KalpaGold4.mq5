@@ -30,7 +30,6 @@ input double InpDayStopPct     = 1.0;      // no new trade after losing this % i
 input double InpFirmFloor      = 0.0;      // funded account: the lowest equity the firm allows, in dollars (0 = off). No trade whose stop could take the account there
 input double InpFirmTrailPct   = 0.0;      // funded account: the firm's loss limit that follows the highest equity, in % of InpFirmSize (0 = off)
 input double InpFirmDayPct     = 0.0;      // funded account: the firm's daily loss limit in % (0 = off). No trade whose stop could pass it
-input bool   InpNoOpposite     = false;    // funded account: some firms forbid a buy and a sell on gold at the same time; then the later one is not taken
 input double InpFirmSize       = 10000;    // funded account: its size in dollars
 input int    InpMaxDay         = 10;       // most new trades a day
 input double InpMaxSpread      = 1.20;     // no entry while the spread is wider (dollars an ounce)
@@ -41,8 +40,6 @@ input long   InpMagicBase      = 770400;   // magic = base + part (0..3). Formul
 input int    InpGrid           = 1;        // orders for each signal (1 = no grid). Tested: 3, 5, 15 (research/all_asks.py, run())
 input int    InpGridWay        = 1;        // +1: stop orders added as gold moves the right way. -1: limit orders on the way to the stop
 input bool   InpGridFit        = true;     // when InpGrid orders don't fit the 2% limit, try 3, then 1
-input bool   InpMartingale     = false;    // row 5: a quarter of the size, doubled after each loser in a row, never above one normal size (research/fourteen.py)
-input bool   InpHedge4         = false;    // row 4: a buy and a sell together, then 4 times the lot on the side that is half a risk ahead; all three share one trade's risk
 // each part's share and the median daily range, set each January from closed results (research/all_asks.py, SIZES)
 input double InpW_ASIA = 0.3886, InpW_H4 = 0.4822, InpW_MS = 1.4649, InpW_FIVE = 0.6643;
 input double InpMedianAtrPct   = 0.013588; // gold's usual daily range for 2027; 0 = no volatility scaling (only used when InpFixedLot is 0)
@@ -57,13 +54,20 @@ double   dayStart = 0;
 bool     dayStartedLate = true;                // until the first tick after the start has marked touches that are already old
 
 int acct = -1;                                 // A603: -1 = the account is not known yet, 0 = refused, 1 = checked; no trade before 1
-int AccountCheck() {                           // A603 (1 Jan, demo): at a terminal start the charts load ~2 s before the broker names the account
+int AccountCheck()                             // A603 (1 Jan, demo): at a terminal start the charts load ~2 s before the broker names the account
+  {
    if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0) return -1;
    if(InpDemoOnly && AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO) { Print("GOLD4 refuses: this is not a demo account"); return 0; }
    if(AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Print("GOLD4 refuses: it needs a hedging account, so its trades stay apart from the other bot's"); return 0; }
-   return 1; }
+   return 1;
+  }
 void StartLine() { dayStart = AccountInfoDouble(ACCOUNT_EQUITY); PrintFormat("GOLD4 start: %s, lot %.2f, cap %.1f%%, spread %.2f", _Symbol, InpFixedLot, InpOpenRiskCapPct, Spread()); }
-void OnTimer() { if(acct != 1) acct = AccountCheck(); if(acct < 0) return; EventKillTimer(); if(acct == 0) { ExpertRemove(); return; } StartLine(); }
+void OnTimer()
+  {
+   if(acct == 1) { EventKillTimer(); return; }
+   acct = AccountCheck(); if(acct < 0) return;
+   EventKillTimer(); if(acct == 0) { ExpertRemove(); return; } StartLine();
+  }
 
 int OnInit()
   {
@@ -173,38 +177,24 @@ double FirmRoom(const double eq, const double open)
    return most;
   }
 
-#include "Gold4Extras.mqh"
-
-bool OppositeOpen(const int side)
-  {
-   if(!InpNoOpposite) return false;
-   for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i); if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue; if((PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) != (side > 0)) return true; }
-   return false;
-  }
-
 void Enter(const int part, const int side, double stop, const double dist, const double goalR)
   {
    if(Mine(part)) return;
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid; if(stop <= 0) stop = e - side * dist;
    double R = side * (e - stop), w = part == P_ASIA ? InpW_ASIA : part == P_H4 ? InpW_H4 : part == P_MS ? InpW_MS : InpW_FIVE, eq = AccountInfoDouble(ACCOUNT_EQUITY); int opened, lost; Today(opened, lost, part);
-   string why = Killed() ? "kill switch" : OppositeOpen(side) ? "the firm forbids a buy and a sell at once" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= 2 ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";
-   double lot = InpFixedLot, mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), per = MoneyPerDollar(), budget = 0, size = 1; int n = MathMax(1, InpHedge4 ? 1 : InpGrid); double units = InpHedge4 ? 6 : 1; double atRisk = OpenRisk(), room = MathMin(eq * InpOpenRiskCapPct / 100 - atRisk, FirmRoom(eq, atRisk));
+   string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= 2 ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";
+   double lot = InpFixedLot, mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), per = MoneyPerDollar(), budget = 0, size = 1; int n = MathMax(1, InpGrid); double atRisk = OpenRisk(), room = MathMin(eq * InpOpenRiskCapPct / 100 - atRisk, FirmRoom(eq, atRisk));
    if(InpFixedLot <= 0 && R > 0)                                                        // dynamic lot: the part's share, a calm or wild month, and the brain's answer
-     { double c1 = iClose(_Symbol, PERIOD_D1, 1), scale = InpMedianAtrPct > 0 && c1 > 0 ? MathMin(1.5, MathMax(0.5, InpMedianAtrPct / (DayAtr() / c1))) : 1.0; budget = eq * InpRiskPct / 100 * w * scale; if(why == "") size = BrainSize(InpMagicBase, InpMagicBase + NPART - 1, InpMagicBase + part, side, R); if(InpMartingale) { int q = LosersInARow(); size *= q == 0 ? 0.25 : q == 1 ? 0.5 : 1.0; brainSaid += StringFormat(" after %d losers", q); } budget /= units; }
+     { double c1 = iClose(_Symbol, PERIOD_D1, 1), scale = InpMedianAtrPct > 0 && c1 > 0 ? MathMin(1.5, MathMax(0.5, InpMedianAtrPct / (DayAtr() / c1))) : 1.0; budget = eq * InpRiskPct / 100 * w * scale; if(why == "") size = BrainSize(InpMagicBase, InpMagicBase + NPART - 1, InpMagicBase + part, side, R); }
    while(true)                                                                          // a grid shares one trade's risk: as many orders as fit, 5, then 3, then 1
      {
       if(InpFixedLot <= 0) lot = DynamicLot(budget, size, R, per, InpMaxLot, n); if(n == 1 || !InpGridFit || (lot >= mn && LadderRisk(R, n) * per * lot <= room && opened + n <= InpMaxDay)) break; n = n > 3 ? 3 : 1;
      }
    if(why == "" && lot < mn) why = "0.01 lot is over twice the trade's budget";
-   if(why == "" && LadderRisk(R, n) * per * lot * units > room) { lot = MathFloor(room / (LadderRisk(R, n) * per * units) / 0.01 + 1e-9) * 0.01; if(lot < mn) why = "2% limit or the firm's limit"; }
+   if(why == "" && LadderRisk(R, n) * per * lot > room) { lot = MathFloor(room / (LadderRisk(R, n) * per) / 0.01 + 1e-9) * 0.01; if(lot < mn) why = "2% limit or the firm's limit"; }
    string t = StringFormat("%s;%s;entry %.2f;stop %.2f;R %.2f;lot %.2f;spread %.2f;orders %d;%s", PName[part], side > 0 ? "buy" : "sell", e, stop, R, lot, ask - bid, n, brainSaid);
    if(why != "") { Log("NOT TAKEN;" + t + ";" + why); return; }
    double tp = goalR > 0 ? Norm(e + side * goalR * R) : 0; T.SetExpertMagicNumber(InpMagicBase + part);
-   if(InpHedge4)
-     {
-      bool o1 = Order(part, side, lot, stop, 0, " own"); double f = T.ResultPrice() > 0 ? T.ResultPrice() : e, x = side > 0 ? bid : ask; bool o2 = o1 && Order(part, -side, lot, x + side * R, 0, " other"); Log((o1 && o2 ? "IN both sides;" : o1 ? "IN, the other side REFUSED;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t);
-      if(o1 && o2) { GlobalVariableSet(HV(part, "R"), R); GlobalVariableSet(HV(part, "L"), lot); GlobalVariableSet(HV(part, "E"), f); GlobalVariablesFlush(); } return;
-     }
    bool ok = side > 0 ? T.Buy(NormalizeDouble(lot, 2), _Symbol, 0, Norm(stop), tp, "G4 " + PName[part]) : T.Sell(NormalizeDouble(lot, 2), _Symbol, 0, Norm(stop), tp, "G4 " + PName[part]);
    ok = ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL); Log((ok ? "IN;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t);
    if(ok && n > 1) Ladder(part, side, T.ResultPrice() > 0 ? T.ResultPrice() : e, Norm(stop), tp, NormalizeDouble(lot, 2), n);
@@ -292,7 +282,7 @@ void OnTick()
       string gd = "G4D_" + (string)InpMagicBase, gs = "G4S_" + (string)InpMagicBase; dayNow = d; if(!GlobalVariableCheck(gd) || (datetime)GlobalVariableGet(gd) != d) { GlobalVariableSet(gs, AccountInfoDouble(ACCOUNT_EQUITY)); GlobalVariableSet(gd, (double)d); GlobalVariablesFlush(); }
       dayStart = GlobalVariableGet(gs);
      }
-   datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); if(OrdersTotal() > 0) CleanOrders(); if(InpHedge4) Hedge();
+   datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t4 = iTime(_Symbol, PERIOD_H4, 0); bool n5 = t5 != lastM5, n4 = t4 != lastH4; lastM5 = t5; lastH4 = t4; Manage(n5); if(OrdersTotal() > 0) CleanOrders();
    if(x.day_of_week == 0 || x.day_of_week == 6) return; FiveDays(d); dayStartedLate = false; if(n5) Asia(d); if(n4) FourHours(); MonthStart(d);
   }
 //+------------------------------------------------------------------+

@@ -1,0 +1,21 @@
+; KalpaGold4, the buy and sell hedge of row 4: both sides, then 4 times the lot on the side that is half a risk ahead, every order with its stop, all inside one trade's risk. Demo only. Akhil's exact stop steps.
+InpDemoOnly=true
+InpFixedLot=0
+InpBrain=true
+InpRiskPct=0.50
+InpMaxLot=0.10
+InpMinLotX=0
+InpOpenRiskCapPct=2.0
+InpDayStopPct=1.0
+InpMaxDay=15
+InpMaxSpread=1.20
+InpCost=0.50
+InpGateFile=gold4_gate.csv
+InpMagicBase=770650
+InpGrid=1
+InpW_ASIA=0.3886
+InpW_H4=0.4822
+InpW_MS=1.4649
+InpW_FIVE=0.6643
+InpMedianAtrPct=0.013588
+InpHedge4=true

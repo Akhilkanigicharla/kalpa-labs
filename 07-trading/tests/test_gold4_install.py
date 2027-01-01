@@ -54,7 +54,7 @@ def test_dynamic_lot_no_fixed_lot():
         s = _sets(n)
         assert float(s["InpFixedLot"]) == 0.0 and s["InpBrain"] == "true" and float(s["InpMaxLot"]) <= 0.10
         assert float(s["InpRiskPct"]) <= 1.0
-    assert "if(InpFixedLot <= 0) lot = DynamicLot(" in SRC and "LadderRisk(R, n) * per * lot > room" in SRC
+    assert "if(InpFixedLot <= 0) lot = DynamicLot(" in SRC and "LadderRisk(R, n) * per * lot * units > room" in SRC
 
 
 def test_bot_file_built_by_ci_not_on_server():
@@ -66,6 +66,6 @@ def test_waits_for_the_account_before_any_check_or_trade():
     # hedging check read a blank account and refused. The bot now waits, checks every 5 s, and trades nothing before.
     assert "if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0) return -1;" in SRC
     assert "acct = AccountCheck(); if(acct == 0) return INIT_FAILED;" in SRC
-    assert "if(acct == 0) { ExpertRemove(); return; }" in SRC
+    assert "if(acct == 0) { ExpertRemove(); return; } StartLine();" in SRC
     tick = SRC[SRC.index("void OnTick()"):]
     assert tick.index("if(acct != 1) return;") < tick.index("Manage(")

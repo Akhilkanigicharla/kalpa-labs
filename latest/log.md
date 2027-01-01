@@ -1,5 +1,5 @@
 # The gold brain's weekend relearn for Monday 2027-01-04
-Made 2027-01-01 17:02 UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.
+Made 2027-01-01 17:41 UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.
 
 ## The brain that picks the lot
 - Kept for Monday: **the new brain**
@@ -19,7 +19,9 @@ Made 2027-01-01 17:02 UTC on a cloud machine, market closed. Simulated lessons, 
 
 ## The numbers
 - PRICES: {'source': "the broker's own 1-minute prices after the public file's last minute", 'public_file_ends': '2026-12-11 20:07:00', 'minutes_added': 17199, 'last': '2027-01-01 01:00:00', 'minutes_in_both': 67586, 'broker_minus_public_in_dollars': [-0.32, -0.13, 0.04]}
-- LOT BRAIN: {'learned_from': '30234 trades, 2009-01-12 to 2026-12-30: 4115 of the formula, 26075 of the other setups, 44 real demo trades (12 won, 32 lost) counted 5 times', 'newest_setup_trade': '2026-12-11', 'last_13_weeks': '481 trades', 'ranking_renewed_each_weekend': 0.1211, 'ranking_left_as_it_was': 0.1066, 'agrees_with_old': 1.0, 'reader_gap': 0.0}
+- OLD lot: no brain of an earlier Monday yet: compared with the one built into the bots
+- LOT BRAIN: {'learned_from': '30234 trades, 2009-01-12 to 2026-12-30: 4115 of the formula, 26075 of the other setups, 44 real demo trades (12 won, 32 lost) counted 5 times', 'newest_setup_trade': '2026-12-11', 'last_13_weeks': '481 trades', 'ranking_renewed_each_weekend': 0.1211, 'ranking_left_as_it_was': 0.1066, 'agrees_with_old': 0.823, 'reader_gap': 0.0}
 - MARKS lot: {'reader gives the same answers': True, 'agrees with the old brain in the main': True, 'learning every weekend was not worse than standing still': True, 'kept': 'new', 'alarm': False}
-- HALF-HOUR BRAIN: {'learned_from': '414362 half-hour moments, 2009-01-22 to 2026-12-30', 'last_13_weeks': '5454 moments', 'ranking_and_result_renewed_each_weekend': [np.float64(0.4951), -0.0144], 'ranking_and_result_left_as_it_was': [np.float64(0.4873), -0.0026], 'agrees_with_old': 1.0, 'half_hours_over_the_limit_old_and_new': [1219, 1219], 'reader_gap': 0.0}
+- OLD half: no brain of an earlier Monday yet: compared with the one built into the bots
+- HALF-HOUR BRAIN: {'learned_from': '414362 half-hour moments, 2009-01-22 to 2026-12-30', 'last_13_weeks': '5454 moments', 'ranking_and_result_renewed_each_weekend': [np.float64(0.4951), -0.0144], 'ranking_and_result_left_as_it_was': [np.float64(0.4873), -0.0026], 'agrees_with_old': 0.923, 'half_hours_over_the_limit_old_and_new': [1150, 1219], 'reader_gap': 0.0}
 - MARKS half: {'reader gives the same answers': True, 'agrees with the old brain in the main': True, 'learning every weekend was not worse than standing still': np.True_, "its picks did not do clearly worse than the old brain's": True, 'trades about as often': True, 'kept': 'new', 'alarm': True}

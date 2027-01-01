@@ -23,6 +23,10 @@ W="$(mktemp -d)"; unzip -q -o "$KIT" -d "$W"
 [ -f "${W}/${BOTDIR}/${BOT}.ex5" ] && [ -f "${W}/${BOTDIR}/${SET}" ] || { echo "bot or settings not in the kit"; exit 3; }
 mkdir -p "${T}/MQL5/Experts/${BOT}" "${T}/MQL5/Profiles/Tester" "${T}/reports"
 cp -f "${W}/${BOTDIR}/${BOT}.ex5" "${T}/MQL5/Experts/${BOT}/"; cp -f "${W}/${BOTDIR}/${SET}" "${T}/MQL5/Profiles/Tester/"
+# brain files the bot reads (kalpa_brain_*.bin): the tester's agent reads MQL5/Files of its own folder, not the terminal's
+for b in "${W}/${BOTDIR}"/*.bin; do [ -f "$b" ] || continue
+  for a in "${T}/Tester/Agent-127.0.0.1-3000" "${T}"/Tester/Agent-*; do [ -d "$(dirname "$a")" ] && mkdir -p "$a/MQL5/Files" && cp -f "$b" "$a/MQL5/Files/"; done
+done
 chown -R "$U:$U" "$T"
 # 3) the start file: no charts, algo trading off, the tester only, shut down when done
 R="${BOT}_${SET%.set}_${FROM//./}_${TO//./}_m${MODEL}"

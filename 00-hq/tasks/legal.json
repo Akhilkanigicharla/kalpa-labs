@@ -3549,7 +3549,7 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-QUEST-b3e",
-  "updated": "2027-01-01T22:55:06Z",
+  "updated": "2027-01-01T23:24:03Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -3583,7 +3583,7 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-SITE-DESIGN-CLEAN",
-  "updated": "2027-01-01T22:56:36Z",
+  "updated": "2027-01-01T23:24:48Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [

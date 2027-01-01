@@ -1692,15 +1692,20 @@
   "owner": "Kalpa",
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T02:47:38+00:00",
-  "updated": "2027-01-01T10:53:01Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "# Partner Note: Map Story\n\nThis note is for exam teachers and video editors who want to partner with Kalpa Labs.\n\n## What you get\n* Commission: [To be decided by Akhil]\n* A tool to give your students or clients professional map visuals.\n* A way to turn data into visual stories quickly.\n\n## What you may say\n* The Map Story skill costs ₹299 in India.\n* The skill requires a paid Claude plan with code execution turned on.\n* A made-for-you map video costs ₹499 in India.\n* The made-for-you video does not require a Claude plan.\n* It turns data and stories into a map.\n\n## What you may not say\n* Do not promise guaranteed results or sales.\n* Do not say the skill works on the free Claude plan.\n* Do not offer discounts that Akhil has not approved.\n* Do not claim Kalpa Labs gives trading tips.\n* Do not mention WhatsApp Business API.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2027-01-01T11:21:41Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-partnerships.md"
  },
  {
   "id": "OW-qr-help-pages",
@@ -1710,6 +1715,13 @@
   "title": "Kalpa QR: five help answers for a shop",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
-  "created": "2027-01-01T02:47:40+00:00"
+  "created": "2027-01-01T02:47:40+00:00",
+  "updated": "2027-01-01T11:24:44Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Which code to choose?**\nPick a code based on whether you need to change the link later **UNVERIFIED** (Source: UNVERIFIED).\n\n**How big to print it?**\nPrint it large enough for a phone camera to see from a distance **UNVERIFIED** (Source: UNVERIFIED).\n\n**Why a code does not scan?**\nDim light, blurry ink, or a damaged surface—these stop scans **UNVERIFIED** (Source: UNVERIFIED).\n\n**How to change where a printed code goes?**\nChanging the link requires a dynamic code **UNVERIFIED** (Source: UNVERIFIED).\n\n**What is counted when someone scans?**\nA scan counts when a phone reads the code and opens the link **UNVERIFIED** (Source: UNVERIFIED).",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

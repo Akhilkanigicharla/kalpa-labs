@@ -61,7 +61,7 @@ test("our payment ID never looks like Razorpay's", () => {
   assert.equal(fromPid(toPid(DID)), DID);
 });
 
-test("pay page: EU and UK visitors get Dodo with the 14-day box; US gets PayPal; India gets Razorpay", async () => {
+test("pay page: Dodo outside India (EU and UK always, with the 14-day box), PayPal only where Dodo is not set up, India gets Razorpay", async () => {
   const de = await payPage("photo-intl", { env: { ...DD, ...PP }, country: "DE" }).text();
   assert.match(de, /with Dodo Payments/);
   assert.match(de, /id="waive"/);
@@ -71,9 +71,17 @@ test("pay page: EU and UK visitors get Dodo with the 14-day box; US gets PayPal;
   assert.doesNotMatch(de, /checkout\.razorpay\.com\/v1\/checkout\.js/);
   const gb = await payPage("photo-intl", { env: DD, country: "GB" }).text();
   assert.match(gb, /with Dodo Payments/);
+  // 1 Jan 2027: Dodo for every buyer outside India once set up for the offer; PayPal only where Dodo isn't.
   const us = await payPage("photo-intl", { env: { ...DD, ...PP }, country: "US" }).text();
-  assert.match(us, /with PayPal/);
-  assert.doesNotMatch(us, /id="waive"/);
+  assert.match(us, /with Dodo Payments/);
+  assert.match(us, /seller of record/);
+  const br = await payPage("photo-intl", { env: DD, country: "BR" }).text();
+  assert.match(br, /with Dodo Payments/);
+  const usPp = await payPage("photo-intl", { env: PP, country: "US" }).text();   // Dodo not set up: PayPal
+  assert.match(usPp, /with PayPal/);
+  assert.doesNotMatch(usPp, /id="waive"/);
+  const noProd = await payPage("chartstory-intl", { env: { ...DD, ...PP }, country: "US" }).text();   // no Dodo product for it
+  assert.match(noProd, /with PayPal/);
   const off = await payPage("photo-intl", { env: PP, country: "FR" }).text();   // Dodo not set up: EU waits, nothing to press
   assert.match(off, /Paying from the EU, EEA or UK opens soon/);
   assert.doesNotMatch(off, /id="pay"/);

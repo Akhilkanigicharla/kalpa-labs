@@ -1,4 +1,4 @@
-// GET /apps/pay/:item/ : the checkout page for a Kalpa app offer (Razorpay in India, PayPal abroad, Dodo for the EU, EEA and UK by
+// GET /apps/pay/:item/ : the checkout page for a Kalpa app offer (Razorpay in India, Dodo Payments for buyers outside India once set up, PayPal as the fallback; by
 // the visitor's country from Netlify geolocation). Logic and tests: _apps/pay-core.mjs.
 // Rate limit: payPage() answers 429 past PAGE_LIMIT page loads a minute per visitor (per function copy).
 import { payPage } from "./_apps/pay-core.mjs";

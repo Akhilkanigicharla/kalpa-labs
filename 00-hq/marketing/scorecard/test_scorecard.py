@@ -117,6 +117,15 @@ class Card(unittest.TestCase):
         finally:
             sc.HISTORY = keep
 
+    def test_posts_line_counts_our_queue_and_replies_say_not_read(self):
+        card = {"day": "2026-12-26", "visits": {"ok": False, "why": "x"}, "installs": {"ok": True, "users": 4},
+                "members": {"ok": True, "channels": {}}, "checkouts": {"ok": False, "why": "x"}, "sales": {"ok": True, "count": 0, "money": {}},
+                "posts": {"ok": True, "posted": 2, "expired": 1, "waiting": 0, "skipped": 1}}
+        t = sc.text(card, None)
+        self.assertIn("Posts out: 2 (expired without a tap 1, waiting 0, skipped 1)", t)
+        self.assertIn("Replies to our posts: not read", t)
+        self.assertFalse(sc.posts("1999-01-01")["ok"])
+
     def test_offline_reads_nothing_from_the_network(self):
         sc.build(ENV, NOW, None, None, offline=True)
         self.assertEqual(self.fake.calls, [])

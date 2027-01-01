@@ -45,18 +45,24 @@ class Stop(unittest.TestCase):
             self.assertIn(s, text)
         self.assertIn("planning its next task", C.note(at("14:38"), JOBS, {"items": []}, POL, "2026-12-24"))
 
-    def run_main(self, runs, control=False):
+    def run_main(self, runs, control=False, clock="15:20"):
+        """The whole run at a fixed time of 24 Dec: with the real clock this test changed its answer every night at 10 PM."""
         calls, writes = [], []
+
+        class Clock(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls.fromisoformat(at(clock).isoformat()).astimezone(tz)
 
         def api(path, token, body=None):
             calls.append((path.split("?")[0], body))
             if path.startswith("events"):
-                return [{"created_at": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=50)).strftime("%Y-%m-%dT%H:%M:%SZ"), "type": "PushEvent",
+                return [{"created_at": (at(clock) - dt.timedelta(minutes=50)).strftime("%Y-%m-%dT%H:%M:%SZ"), "type": "PushEvent",
                          "actor": {"login": C.REPO.split("/")[0]}}]
             return {"workflow_runs": runs}
-        with mock.patch.object(C, "api", api), mock.patch.object(C.open_work, "items", lambda r: JOBS), mock.patch.object(C, "send", lambda t: True), \
+        with mock.patch.object(C.dt, "datetime", Clock), mock.patch.object(C, "api", api), mock.patch.object(C.open_work, "items", lambda r: JOBS), mock.patch.object(C, "send", lambda t: True), \
                 mock.patch.object(C.open_work, "fetch", lambda r: ""), mock.patch.object(C.A, "control", lambda: {"paused": control}), \
-                mock.patch.object(C.open_work, "write", lambda r, n, change, m: writes.append(change({"x": 1}))):
+                mock.patch.object(C.open_work, "write", lambda r, n, change, m: writes.append((n, change({"x": 1})))):
             self.assertEqual(C.main([]), 0)
         return [b for p, b in calls if p.endswith("dispatches")], writes
 
@@ -64,7 +70,11 @@ class Stop(unittest.TestCase):
         self.assertEqual(self.run_main([])[0], [{"ref": "main", "inputs": {"mode": "build"}}])
         self.assertEqual(self.run_main([{"id": 1}])[0], [])
         self.assertEqual(self.run_main([], control=True)[0], [])
-        self.assertIn("started_for", self.run_main([])[1][0])
+        writes = dict(self.run_main([])[1])
+        self.assertIn("started_for", writes[C.open_work.STATE])
+        self.assertTrue([n for n in writes if n.startswith("bridge/msg-")])           # the day's R&D ask went out in the same run
+        self.assertEqual(list(dict(self.run_main([], control=True)[1])), [C.open_work.STATE])   # paused: only that Akhil was told
+        self.assertEqual(self.run_main([], control=True, clock="19:20")[1], [])   # paused at 12:50 AM in India: nothing at all
 
 
 if __name__ == "__main__":

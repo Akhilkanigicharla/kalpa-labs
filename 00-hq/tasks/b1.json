@@ -68,11 +68,14 @@
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/docs/BLUEPRINT.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T16:27:22Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K004.md"
+  "output": "00-hq/knowledge/K004.md",
+  "reviewed": "2027-01-01T10:54:55Z",
+  "review_note": "legal: 1. P0 · L3 · \"Standard ₹2,999 setup + ₹1,499 a month, Lite ₹1,999 + ₹999 a month, or a ₹999 one-time Starter pack.\" · Rule: One final price; billing interval clear · Fix: State the exact billing terms and trial transition clearly.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K005",
@@ -2923,7 +2926,7 @@
   "playbook": "marketing-content-creator",
   "title": "BotBhai Salon Outreach Draft",
   "details": "Draft one social post or outreach message for BotBhai targeting salon owners, as this is the first vertical to secure a 'yes'. The draft should be ready for Akhil's approval to send, focusing on the specific pain points of local shops mentioned in the BotBhai offer docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/PLAN.md"
@@ -2940,7 +2943,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b1-20261231-1.md"
+  "output": "00-hq/knowledge/CEO-b1-20261231-1.md",
+  "reviewed": "2027-01-01T03:29:16Z",
+  "review_note": "legal: 1. P0 · L3 · \"Fixed monthly price after the pilot (₹1,499 / month for Standard, ₹999 / month for Lite)\" · Rule: One final price; billing interval clear · Fix: Include setup fees (₹2,999 for Standard, ₹1,999 for Lite) as per COMPANY FACTS.;",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-post-20270101",
@@ -2971,5 +2977,61 @@
   "reviewed": "2026-12-31T19:57:50Z",
   "review_note": "claim problems: free-claim \"for free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b1-20270101-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "Outreach drafts for BotBhai (first‑10‑customers plan)",
+  "details": "Write a concise email sequence (initial pitch + two follow‑ups) aimed at local gym, salon and real‑estate owners, highlighting the ₹999/₹4,999 pricing, ROI, and a simple call‑to‑action to schedule a demo. Include placeholders for personalization and a brief FAQ link. Verify that the draft pulls key value points from the product offer doc. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2027-01-01T04:51:02Z",
+  "kind": "copy",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20270101-1.md"
+ },
+ {
+  "id": "CEO-b1-20270101-2",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "marketing-content-creator",
+  "title": "Social post draft for BotBhai (rotating industry focus)",
+  "details": "Create a short LinkedIn/Facebook post (max 150 words) that can be rotated daily among gyms, salons, and real‑estate agencies. Emphasize the problem solved, the ₹999 starter price, and a link to request a demo. Include a clear hook and a relevant hashtag. Check that the tone matches the brand voice in the README. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2027-01-01T06:20:29Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "council: openai/gpt-oss-120b, glm-4.7-flash (2 of 2 PASS)",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/CEO-b1-20270101-2.md"
  }
 ]

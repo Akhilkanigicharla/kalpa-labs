@@ -1015,8 +1015,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
-  "details": "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short. read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md proof: three texts that match the price list checked by: sales-deal-desk target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short. read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md proof: three texts that match the price list checked by: sales-deal-desk target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
+  "status": "todo",
   "read": [
    "04-extensions/BUSINESS.md",
    "00-hq/worldwide-readiness.md"
@@ -1025,7 +1025,7 @@
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
   "proof": "three texts that match the price list",
-  "updated": "2026-12-26T03:52:21Z",
+  "updated": "2027-01-01T17:33:57Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1036,7 +1036,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/W-first-sales-renewals.md"
+  "output": "00-hq/knowledge/W-first-sales-renewals.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-cs-success",
@@ -1134,10 +1135,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
-  "details": "From the open-work list (the brain handed it out). Steps: From the readme and listing: the three moments that make a user stay and what the extension shows at each.; read: 04-extensions/README.md, 04-extensions/store/listing.md; proof: three moments, each tied to a screen we have; checked by: cs-gate; target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: From the readme and listing: the three moments that make a user stay and what the extension shows at each.; read: 04-extensions/README.md, 04-extensions/store/listing.md; proof: three moments, each tied to a screen we have; checked by: cs-gate; target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
+  "status": "todo",
   "created": "2026-12-26T02:47:39+00:00",
-  "updated": "2026-12-26T08:30:25Z",
+  "updated": "2027-01-01T17:33:57Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -1148,7 +1149,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-first-cs-success.md"
+  "output": "00-hq/knowledge/OW-first-cs-success.md",
+  "editor_fix": 1
  },
  {
   "id": "R-b4-store-listing-20261226",
@@ -1492,7 +1494,7 @@
   "owner": "Kavi",
   "title": "Standard gate red on main: contact, privacy, terms and copyright lines missing",
   "details": "standard-gate (launch-exposure 20) fails on main since 28 Dec: Tab Lifeboat popup/options/feedback pages and 07-trading/dashboard/ml-check.html lack business name, contact link, privacy and terms links, the 2026 Kalpa Labs copyright line, and a consent line by the feedback form. Add one small footer to each page (no street address, no repo link), then re-run standard-gate.",
-  "status": "review",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-31T09:16:02+00:00",
   "updated": "2026-12-31T10:30:41Z",
@@ -1505,7 +1507,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-GATE-LAUNCH-LINES.md"
+  "output": "00-hq/knowledge/W-GATE-LAUNCH-LINES.md",
+  "reviewed": "2027-01-01T02:58:14Z",
+  "review_note": "legal: 1. P0 · L2 · MISSING: Grievance officer name and contact. · Rule: Officer name and contact; 48 h / 1 month. · Fix: Add \"Grievance Officer: [Name], [Email]\" to the footer.; 2. P0 · L26 · \"By submitting, you agree to our Privacy Policy and Te",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-TLB-281-STORE",
@@ -1514,7 +1519,7 @@
   "owner": "Kavi",
   "title": "Tab Lifeboat 2.8.1 to the Chrome store (waits on Sir's yes)",
   "details": "Draft PR 412 has version 2.8.1, the upgrade test from live 2.8.0 and 04-extensions/store/SUBMIT-2.8.1.md. After Sir's yes: merge 405, then the Pro decision, then 412; run tab-lifeboat-store.yml in publish mode on main; Sir pastes the description and changes the privacy URL and Location box in the Dashboard (the API sends only the zip). Then read the public page.",
-  "status": "review",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-31T09:45:46+00:00",
   "updated": "2026-12-31T10:32:56Z",
@@ -1527,7 +1532,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-TLB-281-STORE.md"
+  "output": "00-hq/knowledge/W-TLB-281-STORE.md",
+  "reviewed": "2027-01-01T02:29:20Z",
+  "review_note": "legal: 1. **P1 · L5** · *\"Update the Chrome Dashboard with the description, privacy URL, and Location box.\"* · **Rule:** Delivery information must tell the user how and when the digital item will be delivered/installed after purchase/download. · *",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-TLB-SYNC-KEEP-OLDER",
@@ -1536,7 +1544,7 @@
   "owner": "Kavi",
   "title": "Tab Lifeboat sync: keep the older edit as a copy instead of dropping it",
   "details": "Second check of 31 Dec, finding 14 (low): lib/backup.ts around line 89, sync between two computers takes the newer edit and drops the older one without keeping a copy. Drive backup is off in the store build, so nobody is affected yet. Fix before Drive sync is switched on: keep the older version in Recently deleted, with a test.",
-  "status": "review",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-31T10:26:54+00:00",
   "updated": "2026-12-31T12:04:08Z",
@@ -1549,6 +1557,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-TLB-SYNC-KEEP-OLDER.md"
+  "output": "00-hq/knowledge/W-TLB-SYNC-KEEP-OLDER.md",
+  "reviewed": "2027-01-01T01:58:41Z",
+  "review_note": "legal: 1. P0 · L26 · \"Sync drops older edits\" · Rule: Data retention and deletion route must be clear. · Fix: Link to privacy policy explaining how sync conflicts and data deletion are handled.; 2. P0 · L26 · MISSING: Privacy URL stating purpose,",
+  "closed_by": "closer (free models)"
  }
 ]

@@ -1,0 +1,35 @@
+{
+ "id": "R02-new-order-checklist",
+ "title": "New Map Story made-video order: every step from payment to delivery and the first follow-up",
+ "trigger": "each new paid Map Story made-video order (the sales ledger shows it), and once now as the written checklist",
+ "world": "b8",
+ "role": "cs-success",
+ "checker": "cs-gate",
+ "kind": "research",
+ "read": [
+  "00-hq/marketing/launch/map-story-facts.md",
+  "00-hq/site/map-story/order/index.html",
+  "00-hq/site/map-story/download/index.html",
+  "00-hq/site/netlify/functions/ms-status.mjs"
+ ],
+ "steps": [
+  "From the files, write the order's life in numbered steps: payment confirmed, brief received, video made, delivered, the one free change, the 24-hour refund promise, the follow-up.",
+  "For each step say who or what does it (a page, a function, a person) and the file line that shows it.",
+  "Mark each step 'runs by itself' or 'needs Sir', and say why for each one that needs Sir.",
+  "Name each step the files do not cover, as a gap, without inventing how it works.",
+  "Draft the follow-up message the buyer gets one day after delivery, under 60 words, as a draft that waits for Sir's yes."
+ ],
+ "example": "1. Payment confirmed: Razorpay marks the order paid; runs by itself (00-hq/site/netlify/functions/ms-status.mjs).",
+ "check": {
+  "numbered_steps_min": 6,
+  "every_row_names_a_file": true,
+  "mentions": [
+   "24 hours",
+   "refund"
+  ]
+ },
+ "output_to": "00-hq/knowledge/<id>.md; the brain's new-order step list",
+ "needs_yes": "every message to a buyer, every refund",
+ "every": "once",
+ "money": 1
+}

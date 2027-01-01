@@ -9,6 +9,7 @@ import { fetchLive, ourCredit, sheetFromUrl, PRESETS, RX } from './live.js';
 import { parseNumber, fmt } from './fmt.js';
 import { $, $$, h, clear, toast, saveBlob } from './dom.js';
 import { debounce } from './store.js';
+import { withData, editData } from './project.js';
 
 const SHEET_KEY = 'cs-sheet';
 let busy = null;   // AbortController of the load in flight
@@ -123,7 +124,7 @@ export function mountData(app) {
     m.periods.push(/^\d{4}$/.test(last || '') ? String(Number(last) + 1) : `Period ${m.periods.length + 1}`);
     m.values = m.values.map((r) => [...r, null]);
     if (!m.names.length) { m.names = ['Name 1']; m.values = [m.periods.map(() => null)]; }
-    app.commit({ ...app.p, data: m });
+    app.commit(editData(app.p, m));
     col0 = Math.max(0, m.periods.length - pageSize()); renderGrid(app);
   });
   $('#csv-out').addEventListener('click', () => saveBlob(new Blob([toCsv(app.p.data)], { type: 'text/csv' }), 'chart-story-data.csv'));
@@ -132,7 +133,7 @@ export function mountData(app) {
     if (!m.names.length) return;
     if (m.periods.length > LIMITS.names || m.names.length > LIMITS.periods) return toast('Too many columns to swap. Remove some first.', { kind: 'warn' });
     const t = { names: [...m.periods], periods: [...m.names], values: m.periods.map((_, j) => m.names.map((_, i) => m.values[i][j])), notes: [], valueLabel: m.valueLabel };
-    app.commit({ ...app.p, data: t });
+    app.commit(editData(app.p, t));
     toast('Swapped names and periods.', { action: 'Undo', onAction: app.undo });
   });
 
@@ -156,29 +157,23 @@ async function loadLive(app, q, preset) {
   if (!r.ok) { if (!r.aborted) showError(r.message); return; }
   const m = parseText(r.csv, Papa);
   if (!m.names.length) { showError('That source answered, but no table of numbers was found in it.'); return; }
-  const next = { ...app.p, data: m, source: r.source || app.p.source };
-  if (preset) {
-    // A title the buyer typed is kept; an empty one, the example's or another preset's is replaced by this preset's name.
-    const t = app.p.title;
-    if (!t || t === "The world's biggest economies, 2000-2024" || PRESETS.some((x) => x.label === t)) next.title = preset.label;
-    next.style = { ...app.p.style, unit: { ...preset.unit } };
-  }
+  const next = freshModel(app, m, preset && preset.label);
+  next.source = r.source || next.source;
+  if (preset) next.style = { ...next.style, unit: { ...preset.unit } };
   app.commit(next);
   const when = r.fetched ? new Date(r.fetched) : null;
   $('#live-stamp').textContent = `Live data: ${r.source || 'source'}${when && !isNaN(when) ? `, fetched ${when.toLocaleString()}` : ''}.`;
   toast(`Loaded ${m.names.length} names × ${m.periods.length} periods. The source is credited in the video.`);
 }
 
-// The customer's own numbers. The credit, "$" and " bn" that came with the example or a live table belong to those numbers, so
-// they go too: a video must never say "Source: World Bank" under a team's scores. What the customer typed stays.
-function useModel(app, m, { coalesce = false } = {}) {
-  const next = { ...app.p, data: m };
-  if (ourCredit(next.source)) {
-    next.source = '';
-    next.style = { ...next.style, unit: { ...next.style.unit, prefix: '', suffix: '' } };
-  }
-  app.commit(next, { coalesce });
+// New numbers in the project. The credit, "$" and " bn", title and subtitles that came with the example or a live table belong to
+// those numbers, so they go too: a video must never say "Source: World Bank" under a team's scores. What the customer typed stays.
+function freshModel(app, m, title) {
+  const next = withData(app.p, m, { title, ours: PRESETS.map((x) => x.label) });
+  if (!ourCredit(next.source)) return next;
+  return { ...next, source: '', style: { ...next.style, unit: { ...next.style.unit, prefix: '', suffix: '' } } };
 }
+const useModel = (app, m, { coalesce = false } = {}) => app.commit(freshModel(app, m), { coalesce });
 
 function loading(on, text = '') {
   $('#loading').hidden = !on;
@@ -214,7 +209,7 @@ function renderIssues(app) {
     box.append(h('div', { class: `issue ${it.level}` },
       h('p', {}, h('strong', {}, it.level === 'error' ? 'Fix this: ' : 'Check: '), it.text),
       it.fixes.length ? h('div', { class: 'row' }, it.fixes.map((f) => h('button', { type: 'button', class: 'btn sm', onclick: () => {
-        app.commit({ ...app.p, data: applyFix(app.p.data, f.id) });
+        app.commit(editData(app.p, applyFix(app.p.data, f.id)));
         toast(`Done: ${f.label}.`, { action: 'Undo', onAction: app.undo });
       } }, f.label))) : null));
   }
@@ -250,7 +245,7 @@ function renderGrid(app) {
 
   const head = h('tr', {}, h('th', { scope: 'col', class: 'nm' }, 'Name'),
     cols.map(([p, j]) => h('th', { scope: 'col' }, h('input', { class: 'cell head', value: p, 'aria-label': `Period ${j + 1} label`, maxlength: 24,
-      onchange: (e) => { const d = cloneModel(app.p.data); d.periods[j] = cleanLabel(e.target.value, 24) || p; app.commit({ ...app.p, data: d }); } }))),
+      onchange: (e) => { const d = cloneModel(app.p.data); d.periods[j] = cleanLabel(e.target.value, 24) || p; app.commit(editData(app.p, d)); } }))),
     h('th', { scope: 'col', class: 'act' }, h('span', { class: 'sr' }, 'Remove')));
   const body = m.names.map((name, i) => h('tr', {},
     h('th', { scope: 'row', class: 'nm' }, h('input', { class: 'cell name', value: name, 'data-name': i, 'aria-label': `Name in row ${i + 1}`, maxlength: LIMITS.label,

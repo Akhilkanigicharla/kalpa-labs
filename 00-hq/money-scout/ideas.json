@@ -179,7 +179,7 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T14:33:02.815045+00:00"
+   "researched": "2027-01-01T14:50:08.343595+00:00"
   },
   "MS0004": {
    "id": "MS0004",
@@ -279,6 +279,21 @@
      "at": "2026-01-07T09:19:00Z",
      "ok": true,
      "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/EL4CTEO/fast-anything",
+     "title": "fast-anything",
+     "text": "Fast Anything is an open-source profiler and code optimizer for developers and AI coding agents. agent-skills ai-agents benchmark claude-code claude-code-plugin cli codex developer-tools mcp mcp-server memory-leak optimization performance performance-testing profiler profiling python regression-testing rust typescript https://fastanything.com",
+     "signals": {
+      "stars": 8797,
+      "stars_per_day": 214.33,
+      "forks": 704
+     },
+     "licence": "Apache-2.0",
+     "at": "2026-11-21T14:40:27Z",
+     "ok": true,
+     "via": "research"
     }
    ],
    "lookalikes": 1,
@@ -293,14 +308,14 @@
     "revenue": 0.0,
     "competition": 0.9,
     "cost": 1.0,
-    "fit": 0.333,
+    "fit": 0.667,
     "proof": 0.333
    },
-   "score": 57.3,
+   "score": 62.3,
    "world": "b3",
    "blocked_why": "",
    "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "researched": "2026-12-31T15:29:15.418485+00:00"
+   "researched": "2027-01-01T15:45:26.603108+00:00"
   },
   "MS0006": {
    "id": "MS0006",
@@ -451,7 +466,7 @@
    "world": "b1",
    "blocked_why": "",
    "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "researched": "2026-12-31T15:47:54.058373+00:00"
+   "researched": "2027-01-01T16:15:23.629850+00:00"
   },
   "MS0009": {
    "id": "MS0009",
@@ -542,7 +557,7 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "researched": "2026-12-31T14:33:02.815045+00:00"
+   "researched": "2027-01-01T14:50:08.343595+00:00"
   },
   "MS0010": {
    "id": "MS0010",
@@ -588,7 +603,7 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T14:33:02.815045+00:00"
+   "researched": "2027-01-01T14:50:08.343595+00:00"
   },
   "MS0011": {
    "id": "MS0011",
@@ -634,7 +649,7 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T14:33:02.815045+00:00"
+   "researched": "2027-01-01T14:50:08.343595+00:00"
   },
   "MS0012": {
    "id": "MS0012",
@@ -710,7 +725,7 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "researched": "2026-12-31T14:33:02.815045+00:00"
+   "researched": "2027-01-01T14:50:08.343595+00:00"
   },
   "MS0013": {
    "id": "MS0013",
@@ -890,7 +905,7 @@
    "world": "b4",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T15:29:15.418485+00:00"
+   "researched": "2027-01-01T15:45:26.603108+00:00"
   },
   "MS0017": {
    "id": "MS0017",
@@ -979,7 +994,7 @@
    "world": "b6",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T15:29:15.418485+00:00"
+   "researched": "2027-01-01T15:45:26.603108+00:00"
   },
   "MS0019": {
    "id": "MS0019",
@@ -1098,7 +1113,7 @@
    "world": "b4",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T14:33:02.815045+00:00"
+   "researched": "2027-01-01T14:50:08.343595+00:00"
   },
   "MS0021": {
    "id": "MS0021",
@@ -1188,7 +1203,7 @@
    "world": "b3",
    "blocked_why": "",
    "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "researched": "2026-12-31T15:29:15.418485+00:00"
+   "researched": "2027-01-01T15:45:26.603108+00:00"
   },
   "MS0022": {
    "id": "MS0022",
@@ -2155,7 +2170,7 @@
    "world": "b1",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T15:29:15.418485+00:00"
+   "researched": "2027-01-01T15:45:26.603108+00:00"
   },
   "MS0044": {
    "id": "MS0044",
@@ -2346,7 +2361,7 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T15:29:15.418485+00:00"
+   "researched": "2027-01-01T15:45:26.603108+00:00"
   },
   "MS0048": {
    "id": "MS0048",
@@ -4084,6 +4099,22 @@
      "kalpa_angle": "Offer open‑source baseline benchmark and scripts for free, monetize premium analytics, custom scenario generation, and hosted scoring on Kalpa's platform",
      "needs_paid": false,
      "by": "model"
+    },
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.50228v1",
+     "title": "Safety $\\times$ Security: AgentS$^2$Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems",
+     "text": "The integration of AI agents into information systems introduces attack surfaces where agent safety failures and software vulnerabilities can interact across system components. Existing benchmarks largely evaluate these risks in isolation, leaving their interactions in end-to-end business workflows underexplored. We introduce AgentS$^2$Range, a benchmark for evaluating long-horizon autonomous cyberattacks on agent-based systems. We model Safety $\\times$ Security interactions through information, control, privilege, and state dependencies between agents and software components. Guided by this model, we construct cyber ranges with validated reference attack paths that link agent safety failures and software vulnerabilities within business workflows. The benchmark comprises 33 tasks across 15 multi-host cyber ranges spanning seven business domains, with fine-grained verification of attack progress and outcomes. We evaluate five large language models across 330 trials. Our results indicate that success on isolated safety and security objectives does not necessarily translate into successful cross-domain attacks, highlighting the importance of jointly evaluating agent safety and system security in end-to-end business workflows. We publicly release AgentS$^2$Range to support further research.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-31T10:50:24Z",
+     "ok": true,
+     "concept": "AI Agent Security Benchmark",
+     "who_pays": "Enterprises deploying AI agents, security teams, regulators",
+     "how_earns": "Subscription/license for benchmark access, paid consulting reports",
+     "kalpa_angle": "Release a free open‑source test‑case generator, charge for hosted evaluation API and detailed risk dashboards",
+     "needs_paid": true,
+     "by": "model"
     }
    ],
    "lookalikes": 0,
@@ -4098,10 +4129,265 @@
     "revenue": 0.0,
     "competition": 1.0,
     "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0090": {
+   "id": "MS0090",
+   "concept": "Ontology-guided KG builder",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.49363v1",
+     "title": "Bridging Theory and Practice through LLM-Driven Knowledge Graph Construction",
+     "text": "Scholarly research and professional practice often describe related phenomena using different vocabularies, limiting knowledge transfer between the two communities. We introduce AlignKG, an ontology-guided framework for constructing and integrating scholarly and practitioner knowledge graphs (KGs). Using marketing as a testbed, AlignKG combines ontology-guided extraction, relation canonicalization, entity alignment, knowledge graph completion, and importance-weighted expert validation. Expert assessment of the evaluated ontology hierarchy yields 94.7% correctness. Ontology-guided filtering improves triple precision by 4.0-6.8 percentage points across three baselines, while AlignKG achieves 63.7% precision, outperforming the strongest ontology-filtered baseline by 3.9 percentage points. In bidirectional cross-source correspondence recovery, DistMult achieves Hits@10 of 57.2% and 48.9% for practice-to-theory and theory-to-practice retrieval, respectively, on the validation split. Expert assessment of scholarly and practitioner triples reveals discrepancies between automated and human judgments, highlighting the importance of domain-specific validation. These findings demonstrate the value of shared semantic constraints for knowledge integration while highlighting the need for independent validation of newly inferred cross-source relations.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-30T21:18:28Z",
+     "ok": true,
+     "concept": "Ontology-guided KG builder",
+     "who_pays": "research institutions, consulting firms, enterprises",
+     "how_earns": "subscription SaaS, per-graph licensing, API usage fees",
+     "kalpa_angle": "Leverage free LLM models and open-source graph libraries, offer a hosted free tier and premium paid features",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "research institutions, consulting firms, enterprises",
+   "how_earns": "subscription SaaS, per-graph licensing, API usage fees",
+   "kalpa_angle": "Leverage free LLM models and open-source graph libraries, offer a hosted free tier and premium paid features",
+   "stage": "new",
+   "found": "2027-01-01T02:45:28.908930+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0091": {
+   "id": "MS0091",
+   "concept": "AI Commerce Compliance Service",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.50030v1",
+     "title": "ChainIT Agentic Complete Commerce: Runtime Provable Identity, Authority, Compliance, and Governed Execution for AI-Initiated Commerce",
+     "text": "AI agents can now find products, compare terms and initiate payments for the businesses they serve, but a valid signature or API request does not establish that an agent acted within authority a verified person or organization gave it, against current compliance evidence and the exact terms approved. ChainIT Agentic Complete Commerce applies the ChainIT Transaction Truth Architecture to commerce initiated, proposed or coordinated by AI agents acting for verified principals. It separates what an agent is from what it may do, and permission to propose from authority to execute. An Agent Subject Profile identifies the registered workload and its key hierarchy; an Authority Resolution Pactvera (ARP) and an Agent Authority VDT bound the delegation by purpose, counterparties, transaction class, value and period; a Session Authorization Credential permits proposals but not payment; and only a short-lived, single-use Execution Authorization Credential, issued after a final Allow and an atomic reservation against shared limits, allows one exact transaction to be submitted through a qualified adapter. Proposals outside the agent's limits can be routed to independent human approvers without expanding the standing grant, material changes require a new decision, and uncertain submissions are reconciled before any retry. Lifecycle records are appended, never rewritten, and sealed by Valitorum at a defined terminal state. The paper extends these controls from payment to the wider commercial lifecycle, presents the ChainIT Agentic Authority Protocol (CAAP) and the proposed ChainIT Agentic Payment Protocol (CAPP), illustrates the control sequence with a worked procurement example, and separates published architecture, proposed additions, required adversarial tests and deployment governance from claims of operational availability.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-31T08:07:43Z",
+     "ok": true,
+     "concept": "AI Commerce Compliance Service",
+     "who_pays": "Businesses using AI for purchasing, fintech platforms, e‑commerce operators",
+     "how_earns": "Per‑transaction verification fee or SaaS subscription for compliance API",
+     "kalpa_angle": "Provide a free SDK for identity signing, monetize a managed compliance‑as‑a‑service with audit logs and legal attestations",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Businesses using AI for purchasing, fintech platforms, e‑commerce operators",
+   "how_earns": "Per‑transaction verification fee or SaaS subscription for compliance API",
+   "kalpa_angle": "Provide a free SDK for identity signing, monetize a managed compliance‑as‑a‑service with audit logs and legal attestations",
+   "stage": "new",
+   "found": "2027-01-01T04:15:26.667140+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0092": {
+   "id": "MS0092",
+   "concept": "AI Trading Strategy Platform",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.48039v2",
+     "title": "Vibe Trading Agent OS: A Dual-Engine Harness Enabling Traditional Investors to Build Trustworthy and Usable Quantitative Strategies",
+     "text": "The emergence of large language models (LLMs) and AI agents has enabled investors to develop quantitative trading strategies through natural-language interaction, a practice referred to as Vibe Trading. An important challenge is that the uncertainties introduced by LLMs into strategy formulation, financial computation and execution give rise to risks distinct from those inherent in financial markets. In this paper we propose Vibe-Trading GAOS, a dual-engine architecture that separates probabilistic reasoning from deterministic financial computation and execution through explicit privilege boundaries. The probabilistic reasoning engine translates investment intentions into structured strategy specifications, subject to verification and investor confirmation. The deterministic computation engine conducts quantitative research through controlled interactions with the financial data and computational tools of the Gildata Agent Operating System (GAOS), linking research outputs to their computational provenance. The framework integrates factor refinement, modular strategy construction and persistent research memory with multidimensional strategy evaluation to examine financial viability under varying market conditions and investment scales. The architecture further incorporates investor review and shadow testing to assess the readiness of strategies for trading, with live execution subject to explicit investor authorisation and applicable risk limits. Experimental results show that all nine end-to-end trials produced research outputs, with seven meeting the scored criteria. Behavioural verification detected all eight financial-logic errors missed by static checks, while all 23 computational-boundary tests passed and deterministic replay reproduced the eight output families across the selected strategies. The source code is available at https://github.com/openGildata/Vibe-Trading-GAOS.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-30T09:01:58Z",
+     "ok": true,
+     "concept": "AI Trading Strategy Platform",
+     "who_pays": "Individual traders, quant funds, fintech startups",
+     "how_earns": "Tiered subscription for strategy builder, revenue‑share on executed trades, paid compute for backtesting",
+     "kalpa_angle": "Offer a free low‑code UI and open‑source engine, charge for hosted execution, risk‑monitoring, and premium data feeds",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Individual traders, quant funds, fintech startups",
+   "how_earns": "Tiered subscription for strategy builder, revenue‑share on executed trades, paid compute for backtesting",
+   "kalpa_angle": "Offer a free low‑code UI and open‑source engine, charge for hosted execution, risk‑monitoring, and premium data feeds",
+   "stage": "new",
+   "found": "2027-01-01T04:15:26.667140+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0093": {
+   "id": "MS0093",
+   "concept": "Private repo subscription",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297",
+     "title": "Open source got me 0 contributors. Going private got me 130 users",
+     "text": "Open source got me 0 contributors. Going private got me 130 users In November I made my repo public and asked for help in the most obvious place I could think of....",
+     "signals": {
+      "upvotes": 104,
+      "comments": 71
+     },
+     "licence": "n/a",
+     "at": "2026-12-31T16:05:40Z",
+     "ok": true,
+     "concept": "Private repo subscription",
+     "who_pays": "Users needing the tool",
+     "how_earns": "Subscription fees",
+     "kalpa_angle": "Offer free open version, sell private hosted version via Kalpa platform",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Users needing the tool",
+   "how_earns": "Subscription fees",
+   "kalpa_angle": "Offer free open version, sell private hosted version via Kalpa platform",
+   "stage": "new",
+   "found": "2027-01-01T11:45:29.861973+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.284,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
     "fit": 0.0,
     "proof": 0.333
    },
-   "score": 28.3,
+   "score": 35.4,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0094": {
+   "id": "MS0094",
+   "concept": "Natural Language SaaS Analytics",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/nabeelbaghoor/i-asked-my-own-saas-how-many-calls-last-week-it-has-three-answers-1ch9",
+     "title": "I Asked My Own SaaS 'How Many Calls Last Week?' It Has Three Answers.",
+     "text": "I Asked My Own SaaS 'How Many Calls Last Week?' It Has Three Answers. At Null Studio we just published a guide on natural language analytics, the \"ask your data a question...",
+     "signals": {
+      "upvotes": 3,
+      "comments": 17
+     },
+     "licence": "n/a",
+     "at": "2026-12-22T21:35:17Z",
+     "ok": true,
+     "concept": "Natural Language SaaS Analytics",
+     "who_pays": "SaaS owners and developers",
+     "how_earns": "Subscription or usage fees for advanced analytics",
+     "kalpa_angle": "Create a free tool that ingests SaaS logs, offers basic NLP queries for free, and upsells premium insights via a paid plan or API",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "SaaS owners and developers",
+   "how_earns": "Subscription or usage fees for advanced analytics",
+   "kalpa_angle": "Create a free tool that ingests SaaS logs, offers basic NLP queries for free, and upsells premium insights via a paid plan or API",
+   "stage": "new",
+   "found": "2027-01-01T13:24:40.809511+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.068,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 30.0,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0095": {
+   "id": "MS0095",
+   "concept": "RSS Social Hub",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51123718",
+     "title": "RSS is the modern web at a more sensible pace",
+     "text": "RSS is the modern web at a more sensible pace https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+     "signals": {
+      "points": 483,
+      "comments": 208
+     },
+     "licence": "n/a",
+     "at": "2026-12-30T20:12:23Z",
+     "ok": true,
+     "concept": "RSS Social Hub",
+     "who_pays": "Users or advertisers",
+     "how_earns": "Subscription or ad revenue",
+     "kalpa_angle": "Browser extension or app aggregating RSS feeds, using free RSS APIs",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Users or advertisers",
+   "how_earns": "Subscription or ad revenue",
+   "kalpa_angle": "Browser extension or app aggregating RSS feeds, using free RSS APIs",
+   "stage": "new",
+   "found": "2027-01-01T16:15:23.629850+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
@@ -4223,7 +4509,16 @@
   "http://arxiv.org/abs/2612.47992v1",
   "http://arxiv.org/abs/2612.47814v1",
   "http://arxiv.org/abs/2612.48435v1",
-  "http://arxiv.org/abs/2612.48363v1"
+  "http://arxiv.org/abs/2612.48363v1",
+  "http://arxiv.org/abs/2612.49363v1",
+  "http://arxiv.org/abs/2612.50228v1",
+  "http://arxiv.org/abs/2612.50030v1",
+  "http://arxiv.org/abs/2612.48039v2",
+  "https://dev.to/thethirdcup/2026-we-built-we-failed-we-learned-and-were-still-building-4gb4",
+  "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297",
+  "https://dev.to/nabeelbaghoor/i-asked-my-own-saas-how-many-calls-last-week-it-has-three-answers-1ch9",
+  "https://news.ycombinator.com/item?id=51123718",
+  "https://news.ycombinator.com/item?id=50797321"
  ],
  "stats": {
   "github": {
@@ -4232,12 +4527,12 @@
    "wins": 0
   },
   "hn": {
-   "finds": 23,
+   "finds": 25,
    "planned": 0,
    "wins": 0
   },
   "devto": {
-   "finds": 25,
+   "finds": 28,
    "planned": 0,
    "wins": 0
   },
@@ -4247,7 +4542,7 @@
    "wins": 0
   },
   "arxiv": {
-   "finds": 31,
+   "finds": 35,
    "planned": 0,
    "wins": 0
   },
@@ -4258,5 +4553,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 89
+ "next_id": 95
 }

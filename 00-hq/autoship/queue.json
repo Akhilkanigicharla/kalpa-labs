@@ -634,7 +634,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "BotBhai inbox: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
@@ -652,7 +652,13 @@
     "python3 01-botbhai/botbhai/web/test_type_inbox.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-01T20:48:55Z",
+   "pr": 472,
+   "merged_at": "2027-01-02 02:45 IST",
+   "merged_sha": "ba01a832db46645771b2098ec3bcca0fada49232",
+   "tested_sha": "dcdb979b28e7771aecdebbb9ec00d3de3af1c0b4"
   },
   {
    "id": "T-bb-onboard-type",

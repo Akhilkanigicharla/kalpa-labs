@@ -1457,7 +1457,7 @@
   "owner": "Kalpa",
   "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
   "details": "From the open-work list (the brain handed it out). Steps: Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.; read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py; proof: every case names the function and line; checked by: eng-code-reviewer; target: tech; product: Map Story orders; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft does not name line numbers for every failure case and includes unverified details like Razorpay, Telegram, and email instead of file-based proof.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-30T02:47:38+00:00",
   "updated": "2027-01-01T03:54:40Z",
   "kind": "code",
@@ -1470,7 +1470,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-eng-backend.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T07:55:33Z",
+  "review_note": "free editor (openai/gpt-oss-120b): Missing required line numbers for each failure case and contains unverified details not supported by the provided files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-mkt-social-youtube",

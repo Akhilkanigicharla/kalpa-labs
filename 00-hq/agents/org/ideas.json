@@ -8849,6 +8849,38 @@
    "rice": 0.0,
    "id": "IDEA0552",
    "at": "2027-01-01T07:27:00Z"
+  },
+  {
+   "title": "Outreach Writer Reliability & Quality Fix",
+   "kind": "reliability",
+   "why": "The Outreach writer is the only high-volume role (39 tasks) with a high success rate (23 good, ~59%) and decent rating (4.0 stars). However, 16 tasks were not 'good'. Improving the prompt engineering or validation logic for this specific agent is the highest-leverage fix to stop lost sales and increase professional reliability, as it is the primary revenue driver in the current dataset.",
+   "by": "sales-deal-desk",
+   "reach": 39.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0553",
+   "at": "2027-01-01T07:55:36Z"
+  },
+  {
+   "title": "Consolidate Low-Volume Roles into Outreach Workflow",
+   "kind": "process",
+   "why": "Roles like Lead researcher, Account executive, Partnerships manager, and Deal desk have only 1 task each with 0 'good' outcomes and low ratings (3.0-3.5 stars). These appear to be underutilized or poorly defined. Consolidating their functions into the successful Outreach writer workflow or pausing them reduces complexity and focuses resources on the proven 4.0-star agent, improving overall system reliability and reducing wasted effort on low-performing agents.",
+   "by": "sales-deal-desk",
+   "reach": 5.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 0.5,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0554",
+   "at": "2027-01-01T07:55:36Z"
   }
  ]
 }

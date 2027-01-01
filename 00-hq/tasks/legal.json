@@ -3517,8 +3517,13 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "R-b3-tip-20270101",
-  "updated": "2027-01-01T19:25:17Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T19:55:32Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Scope: R-b3-tip-20270101.md · Daily study tip post for exam-kit students\n\nFindings: No issue found against checks L1-L30.\n\nFacts check: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\n\nLawyer read: NEEDS LAWYER - consumer-facing marketing claims",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "L-W-QUEST-b3e",
@@ -3536,7 +3541,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
-  "source_task": "W-QUEST-b3e"
+  "source_task": "W-QUEST-b3e",
+  "updated": "2027-01-01T19:58:18Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-W-SITE-DESIGN-CLEAN",

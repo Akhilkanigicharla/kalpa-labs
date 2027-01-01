@@ -28,8 +28,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Never the gold-bot server (the addresses are masked from here on in this public log)
         env:
-          H: ${{ vars.N8N_ORACLE_HOST }}
-          G: ${{ vars.ORACLE_HOST }}
+          H: ${{ secrets.BRAIN_HOST || vars.BRAIN_HOST || secrets.N8N_ORACLE_HOST || vars.N8N_ORACLE_HOST }}  # the brain's server: the same variable brain.yml uses
+          G: ${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}
         run: |
           for v in "$H" "$G"; do [ -n "$v" ] && echo "::add-mask::$v"; done
           { echo "HOST=$H"; echo "GOLD=$G"; } >> "$GITHUB_ENV"

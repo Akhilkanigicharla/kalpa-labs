@@ -1,12 +1,12 @@
 {
  "id": "A669",
- "title": "Gold: a real grid on the demo, one order at risk at a time (draft)",
+ "title": "Gold: a real grid for the demo, draft ready",
  "next": [
-  "Code and results are in 07-trading/research/real-grid-2027-01-02.md; read gold-one-check run 53199196706 (GRIDS lines); it goes on the demo only after the owner's yes"
+  "Read MetaTrader's real-tick runs in gold-bot/mt5-tester, then one recommendation; notes in 07-trading/research/real-grid-2027-01-02.md. Nothing on the demo before Akhil's yes"
  ],
- "waits": "akhil",
+ "waits": "claude",
  "status": "open",
- "touched": "2027-01-01T21:06:50+00:00",
+ "touched": "2027-01-01T23:29:04+00:00",
  "world": "b7",
  "pr": 436,
  "at": "2027-01-01T21:06:50+00:00"

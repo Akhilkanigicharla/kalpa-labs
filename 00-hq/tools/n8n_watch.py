@@ -3,7 +3,7 @@
 
 1 Jan 2027: the watchdog asked the backup, and said "n8n is DOWN" four times on 31 Dec and 1 Jan, while the main n8n was
 healthy and sent every note. Render had paused its free services until the new month. So only the main one raises the alarm now.
-Use: watch.py MAIN BACKUP   MAIN = docker's word for the main n8n's health (empty = no answer), BACKUP = HTTP code of the backup.
+Use: n8n_watch.py MAIN BACKUP   MAIN = docker's word for the main n8n's health (empty = no answer), BACKUP = HTTP code of the backup.
 """
 import sys
 

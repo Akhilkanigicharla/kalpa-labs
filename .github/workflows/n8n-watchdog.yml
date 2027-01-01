@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 00-hq/n8n-oracle/test_watch.py
+      - run: python3 00-hq/tools/test_n8n_watch.py
       - name: Ask the main n8n on Oracle and the backup on Render, alert only when the main one is down
         env:
           KEY: ${{ secrets.ORACLE_SSH_KEY }}
@@ -25,7 +25,8 @@ jobs:
         run: |
           # The server's address is written once, in worlds-health.yml (same read-only look as there, every hour).
           host=${HOST_VAR:-$(grep -oE "N8N_ORACLE_HOST \|\| '[0-9.]+'" .github/workflows/worlds-health.yml | grep -oE '[0-9]+(\.[0-9]+){3}' | head -1)}
-          [ -n "$KEY" ] && [ -n "$host" ] || { echo "::error::no server key or address, so n8n was not checked"; exit 1; }
+          if [ -z "$KEY" ] || [ -z "$host" ]; then echo "::error::no server key or address, so n8n was not checked"; exit 1; fi
+          echo "::add-mask::$host"
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           main=""
           for i in 1 2 3; do
@@ -36,7 +37,7 @@ jobs:
           done
           rm -f ~/.ssh/k
           backup=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${URL%/}/healthz" || true)
-          msg=$(python3 00-hq/n8n-oracle/watch.py "$main" "$backup") && { echo "$msg"; exit 0; }
+          if msg=$(python3 00-hq/tools/n8n_watch.py "$main" "$backup"); then echo "$msg"; exit 0; fi
           echo "$msg"
           if [ -n "$TOKEN" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then   # a test run on a branch never sends
             curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \

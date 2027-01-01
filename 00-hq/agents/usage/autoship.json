@@ -2,28 +2,32 @@
  "calls": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 2,
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 3,
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": 1,
+  "GEMINI_API_KEY|gemini-3.5-flash-lite": 2,
   "GEMINI_API_KEY|gemini-3.6-flash": 1,
   "GEMINI_API_KEY|gemini-3.8-flash": 2,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 2,
-  "GEMINI_API_KEY|gemma-4-31b-it": 9,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 10,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 5,
+  "GEMINI_API_KEY|gemma-4-31b-it": 10,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 12,
   "GROQ_API_KEY|openai/gpt-oss-20b": 1,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 15,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 17,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 6,
   "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 5,
-  "ZAI_API_KEY|glm-4.7-flash": 24
+  "ZAI_API_KEY|glm-4.7-flash": 28
  },
  "date": "2027-01-01",
  "google_date": "2027-01-01",
+ "refused": {
+  "GROQ_API_KEY|openai/gpt-oss-120b|429": 1,
+  "GROQ_API_KEY|qwen/qwen3.8-27b|429": 1
+ },
  "spent": [],
  "spent_models": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": "2027-01-02T00:00:00Z",
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": "2027-01-02T00:00:00Z",
   "GEMINI_API_KEY|gemini-3.6-flash": "2027-01-02T08:00:00Z",
   "GEMINI_API_KEY|gemini-3.8-flash": "2027-01-02T08:00:00Z",
-  "GROQ_API_KEY|openai/gpt-oss-120b": "2027-01-01T14:10:19Z",
-  "GROQ_API_KEY|qwen/qwen3.8-27b": "2027-01-01T12:41:13Z"
+  "GROQ_API_KEY|openai/gpt-oss-120b": "2027-01-01T19:23:00Z",
+  "GROQ_API_KEY|qwen/qwen3.8-27b": "2027-01-01T19:23:00Z"
  },
  "tokens": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": [
@@ -37,8 +41,8 @@
    0
   ],
   "GEMINI_API_KEY|gemini-3.5-flash-lite": [
-   2327,
-   19,
+   4823,
+   38,
    0
   ],
   "GEMINI_API_KEY|gemini-3.8-flash": [
@@ -47,8 +51,8 @@
    0
   ],
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
-   5144,
-   4450,
+   16572,
+   11806,
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
@@ -82,9 +86,9 @@
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   8379,
-   3502,
-   8
+   16359,
+   7696,
+   1855
   ]
  }
 }

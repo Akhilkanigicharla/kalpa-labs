@@ -302,8 +302,8 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "01-botbhai/botbhai/leadfinder/test_presend.py: SEARCH text found 0 times, it must appear exactly once: 'def test_placeholder_braces(self):\\n        self.assertIn(\"(placeholder)\", presen'",
    "title": "Say in words why a BotBhai intro was stopped",
    "why": "check_intro returns only a code such as (phone). The person who reads it has to guess what is wrong with the message.",
    "evidence": "open work list",
@@ -318,7 +318,13 @@
     "python3 01-botbhai/botbhai/leadfinder/test_presend.py"
    ],
    "created": "2026-12-25T02:11:01Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "glm-4.7-flash",
+   "last_try": "2027-01-01T18:45:23Z",
+   "pr": 469,
+   "merged_at": "2027-01-02 00:38 IST",
+   "merged_sha": "9379cf392eb074ce0f25f8f2161f3e80606c2d91",
+   "tested_sha": "045068475e4f119e5f4b577b02d0a6b3026f0fee"
   },
   {
    "id": "T-tlb-fields-16",

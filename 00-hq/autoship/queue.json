@@ -57,7 +57,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Turn store reviews and goodbye answers into a weekly fix list",
    "why": "Tab Lifeboat gets feedback from three places and nobody turns it into work. A ranked list tells the builder what users actually want fixed first.",
@@ -78,7 +78,13 @@
     "python3 04-extensions/feedback-loop/test_fixlist.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-26b-a4b-it",
+   "last_try": "2027-01-01T06:30:57Z",
+   "pr": 447,
+   "merged_at": "2027-01-01 12:24 IST",
+   "merged_sha": "ec5eaa21655e3284d0022f0ad59934c44dc7c00d",
+   "tested_sha": "0369667b0748b04116047eb22b6b7271d1471eb1"
   },
   {
    "id": "T-A111-policy-lint",

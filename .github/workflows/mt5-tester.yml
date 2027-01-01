@@ -53,7 +53,7 @@ jobs:
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20); N="$(basename "$RPT")"; mkdir -p out
           # shellcheck disable=SC2029
-          ssh "${O[@]}" "$U@$HOST" "sudo bash -c 'for f in \"$RPT\".htm \"$RPT\".html \"$RPT\".xml; do [ -f \"\$f\" ] && { iconv -f UTF-16 -t UTF-8 \"\$f\" 2>/dev/null || cat \"\$f\"; }; done'" | sed -E 's/[0-9]{7,}/(n)/g' > "out/$N.htm"
+          ssh "${O[@]}" "$U@$HOST" "sudo bash -c 'for f in \"$RPT\".htm \"$RPT\".html \"$RPT\".xml; do [ -f \"\$f\" ] && { iconv -f UTF-16 -t UTF-8 \"\$f\" 2>/dev/null || cat \"\$f\"; }; done; true'" | sed -E 's/[0-9]{7,}/(n)/g' > "out/$N.htm"
           ls -la out; [ -s "out/$N.htm" ] || { echo "::error::report empty"; exit 1; }
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch -q origin mt5-tester-results 2>/dev/null; then git checkout -q -B mt5-tester-results origin/mt5-tester-results

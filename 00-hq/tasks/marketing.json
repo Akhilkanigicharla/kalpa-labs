@@ -11256,7 +11256,7 @@
    "00-hq/knowledge/M-hq-book1-part107-launch-telugu-r2.md",
    "00-hq/knowledge/M-hq-book1-part107-launch-hindi-r2.md"
   ],
-  "updated": "2027-01-01T06:55:44Z",
+  "updated": "2027-01-01T07:22:02Z",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-20b",
   "role": "mkt-gate",
@@ -11270,7 +11270,12 @@
   "vigil_notes": "FIX:  \n- Translate each post into Telugu/Hindi exactly as in the repo files.  \n- Remove the English “back:” and “OK” markers.  \n- Keep the original wording and hashtags unchanged.  \n- Ensure no additional English text is included.  \n- Verify that the final posts match the Telugu/Hindi versions line‑by‑line.",
   "draft_prev": "POST 1 TE: OK | back: Stop making guesses about airspace rules and Remote ID rules. 1. Read the FAA Part 107 Remote Pilot Study Guide 2027 created by Kalpa Labs to easily understand complex rules. 2. See airspace sections and weather reports to know flight paths. 3. See LINK_HERE for study guide details. #DroneExam #Aviation #StudyGuide\nPOST 1 HI: OK | back: Stop guessing about Airspace regulations and Remote ID rules. 1. Read Kalpa Labs' FAA Part 107 Remote Pilot Study Guide 2027 to understand difficult rules. 2. See airspace section and weather reports to understand flight paths. 3. Go to LINK_HERE for study guide information. #DroneExam #Aviation #StudyGuide\nPOST 2 TE: OK | back: Practice with calculation examples and a 60-question practice exam. 1. Open Kalpa Labs' FAA Part 107 Remote Pilot Study Guide 2027 to practice systematically. 2. Practice calculation examples to write confidently on exam day. 3. See the LINK_HERE link to write the practice test. #DroneLicense #PilotExam #FAA\nPOST 2 HI: OK | back: Prepare for worked calculations and a 60-question practice exam. 1. Use Kalpa Labs' FAA Part 107 Remote Pilot Study Guide 2027 for structured practice. 2. Solve math examples to increase confidence on test day. 3. Take the practice test and find the link at LINK_HERE. #DroneLicense #PilotExam #FAA\nPOST 3 TE: OK | back: Come from confusing airspace rules towards clear exam preparation. 1. Follow the complete 19,596-word US commercial drone license study guide provided by Kalpa Labs. 2. Focus on Remote ID, METARs, and important operational rules. 3. See LINK_HERE for full guide details. #CommercialDrone #RemotePilot #Study\nPOST 3 HI: OK | back: Leave confusing airspace rules and move towards accurate exam preparation. 1. Follow Kalpa Labs' complete 19,596-word US commercial drone license study guide. 2. Focus on Remote ID, METARs and main operational requirements. 3. Go to LINK_HERE to see full guide details. #CommercialDrone #RemotePilot #Study",
   "best_rank": 13,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "POST 1 TE:\nఎయిర్‌స్పేస్ నియమాలు, Remote ID రూల్స్ గురించి ఇక అంచనాలు వేయడం ఆపండి.\n1. క్లిష్టమైన రూల్స్‌ను సులభంగా అర్థం చేసుకోవడానికి Kalpa Labs రూపొందించిన FAA Part 107 Remote Pilot Study Guide 2027 చదవండి.\n2. ఫ్లైట్ మార్గాలను తెలుసుకోవడానికి ఎయిర్‌స్పేస్ విభాగాలు, వాతావరణ రిపోర్టులను చూడండి.\n3. స్టడీ గైడ్ వివరాల కోసం LINK_HERE చూడండి.\n#DroneExam #Aviation #StudyGuide\n\nPOST 2 TE:\nలెక్కల ఉదాహరణలు, 60 ప్రశ్నల ప్రాక్టీస్ ఎగ్జామ్‌తో సాధన చేయండి.\n1. పద్ధతి ప్రకారం ప్రాక్టీస్ చేయడానికి Kalpa Labs వారి FAA Part 107 Remote Pilot Study Guide 2027 తెరవండి.\n2. పరీక్ష రోజున ధైర్యంగా రాయడానికి లెక్కల ఉదాహరణలను సాధన చేయండి.\n3. ప్రాక్టీస్ టెస్ట్ రాయడానికి LINK_HERE లింక్ చూడండి.\n#DroneLicense #PilotExam #FAA\n\nPOST 3 TE:\nగందరగోళంగా ఉన్న ఎయిర్‌స్పేస్ రూల్స్ నుంచి స్పష్టమైన ఎగ్జామ్ ప్రిపరేషన్ వైపు రండి.\n1. Kalpa Labs అందించే 19,596 పదాల పూర్తి US కమర్షియల్ డ్రోన్ లైసెన్స్ స్టడీ గైడ్‌ను అనుసరించండి.\n2. Remote ID, METARs, ముఖ్యమైన ఆపరేషనల్ నియమాలపై దృష్టి పెట్టండి.\n3. పూర్తి గైడ్ వివరాల కోసం LINK_HERE చూడండి.\n#CommercialDrone #RemotePilot #Study\n\nPOST 1 HI:\nAirspace regulations और Remote ID नियमों को लेकर अब अंदाज़ा लगाना छोड़ें।\n1. मुश्किल नियमों को समझने के लिए Kalpa Labs की FAA Part 107 Remote Pilot Study Guide 2027 पढ़ें।\n2. फ्लाइट पाथ्स को समझने के लिए airspace सेक्शन और मौसम की रिपोर्ट्स देखें।\n3. स्टडी गाइड की जानकारी के लिए LINK_HERE पर जाएं।\n#DroneExam #Aviation #StudyGuide\n\nPOST 2 HI:\nWorked calculations और 60 सवालों के प्रैक्टिस एग्जाम की तैयारी करें।\n1. स्ट्रक्चर्ड प्रैक्टिस के लिए Kalpa Labs की FAA Part 107 Remote Pilot Study Guide 2027 का इस्तेमाल करें।\n2. टेस्ट के दिन आत्मविश्वास बढ़ाने के लिए मैथ एग्जांपल्स को हल करें।\n3. प्रैक्टिस टेस्ट दें और लिंक LINK_HERE पर पाएं।\n#DroneLicense #PilotExam #FAA\n\nPOST 3 HI:\nउलझाने वाले airspace नियमों को छोड़कर सटीक एजाम तैयारी की ओर बढ़ें।\n1. Kalpa Labs की 19,596 शब्दों वाली पूरी US commercial drone license study guide को फॉलो करें।\n2. Remote ID, METARs और मुख्य operational requirements पर ध्यान दें।\n3. पूरी गाइड की डिटेल्स देखने के लिए LINK_HERE पर जाएं।\n#CommercialDrone #RemotePilot #Study",
+   "openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "M-b8-map-story-2026w53-carousel",
@@ -11297,7 +11302,9 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
-  ]
+  ],
+  "updated": "2027-01-01T07:24:48Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-2026w53-reel",

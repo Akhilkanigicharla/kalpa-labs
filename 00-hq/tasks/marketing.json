@@ -11447,7 +11447,7 @@
   "kind": "mkt_script",
   "title": "Carousel script: M-b8-map-story-2026w53",
   "details": "Follow your SOP. The first file holds the English posts; turn POST 1 into one carousel script.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "carousel",
@@ -11464,13 +11464,16 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
   ],
-  "updated": "2027-01-01T11:58:48Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "SLIDE 1: Map animations do not have to be expensive. | ALT: Text slide stating map animations are not expensive.\nSLIDE 2: Add the Map Story skill inside the Claude app with nothing to install. | ALT: Step 1 showing how to add the skill inside Claude.\nSLIDE 3: Turn on code execution on a paid Claude plan to make vintage map videos. | ALT: Step 2 showing code execution on a paid Claude plan.\nSLIDE 4: Choose a made-for-you video instead if you do not have a paid Claude plan. | ALT: Step 3 showing the alternative made-for-you option.\nSLIDE 5: Claude is a trademark of Anthropic. Visit https://kalpalabs.dpdns.org/map-story | ALT: Final slide with the website link.\nCAPTION: Map animations do not have to be expensive or technical. https://kalpalabs.dpdns.org/map-story",
-   "gemini-3.5-flash-lite"
-  ]
+  "updated": "2027-01-01T12:21:24Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-carousel.md"
  },
  {
   "id": "M-b8-map-story-2026w53-reel",
@@ -11498,7 +11501,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
   ],
-  "updated": "2027-01-01T11:59:33Z",
+  "updated": "2027-01-01T12:22:40Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

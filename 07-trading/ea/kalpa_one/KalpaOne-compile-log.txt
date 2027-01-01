@@ -12,4 +12,4 @@ D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(18603,11) : war
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(19030,14) : warning 62: declaration of 'poc' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(19100,42) : warning 62: declaration of 'last' hides global variable
 D:\a\kalpa-labs\kalpa-labs\07-trading\ea\kalpa_one\OneSetups.mqh(19260,11) : warning 62: declaration of 'last' hides global variable
-Result: 0 errors, 14 warnings, 14759 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 14 warnings, 15988 ms elapsed, cpu='X64 Regular'

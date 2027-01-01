@@ -188,3 +188,4 @@
 {"at": "2027-01-01T08:58:50+00:00", "team": "marketing", "kind": "request", "ref": "M-hq-book1-part107-launch-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
 {"at": "2027-01-01T09:21:51+00:00", "team": "marketing", "kind": "start", "ref": "M-b8-chart-story-2026w53", "to": "advisory", "note": "campaign started for b8-chart-story"}
 {"at": "2027-01-01T09:21:51+00:00", "team": "marketing", "kind": "handoff", "ref": "M-hq-book1-part107-launch-copy-r3", "to": "Kavi", "note": "legal findings back to Kavi"}
+{"at": "2027-01-01T15:39:52+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-2026w53-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}

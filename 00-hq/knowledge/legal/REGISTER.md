@@ -2,6 +2,14 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-CEO-b1-20261231-1 · Legal check of CEO-b1-20261231-1 (b1): BotBhai Salon Outreach Draft
+_2027-01-01T03:23:41Z · `00-hq/knowledge/L-CEO-b1-20261231-1.md`_
+- 1. P0 · L3 · "Fixed monthly price after the pilot (₹1,499 / month for Standard, ₹999 / month for Lite)" · Rule: One final price; billing interval clear · Fix: Include setup fees (₹2,999 for Standard, ₹1,999 for Lite) as per COMPANY FACTS.
+- 2. P0 · L23 · "GST-ready receipts" · Rule: No GST wording without a GSTIN · Fix: Remove "GST-ready".
+- 3. P0 · L17 · "Instant booking via WhatsApp" · Rule: Claims must be true and dated · Fix: Remove WhatsApp (COMPANY FACTS: number is parked).
+- 4. P1 · L17 · "No-shows drop by ~25 %" · Rule: Superlatives/results only with dated source · Fix: Remove the percentage or provide a dated source.
+- Lawyer read: NEEDS LAWYER - GST claims and pricing structures.
+
 ### L-W-GATE-LAUNCH-LINES · Legal check of W-GATE-LAUNCH-LINES (b4): Standard gate red on main: contact, privacy, term
 _2027-01-01T02:54:55Z · `00-hq/knowledge/L-W-GATE-LAUNCH-LINES.md`_
 - 1. P0 · L2 · MISSING: Grievance officer name and contact. · Rule: Officer name and contact; 48 h / 1 month. · Fix: Add "Grievance Officer: [Name], [Email]" to the footer.
@@ -163,7 +171,3 @@ _2026-12-27T01:24:54Z · `00-hq/knowledge/L-R-b4-faq-20261226.md`_
 - 8. P0 · L9 · MISSING: renewal reminder before automatic renewal · Rule: SaaS subscriptions need a renewal reminder · Fix: Add “We will email a renewal reminder 7 days before each auto‑renewal.”
 - 9. P0 · L26 · MISSING: data purpose, retention, deletion route and contact for tab data · Rule: Privacy notice must cover data purpose, retention, deletion route and contact · Fix: Add “Tab data is stored solely to restore sessions, retained for 30 days, deletable via the extension settings, contact
 - Lawyer read: NEEDS LAWYER – L26 privacy details, L23 GST context (now removed), and any future contract or tax wording.
-
-### L-R-b4-store-listing-20261226 · Legal check of R-b4-store-listing-20261226 (b4): Store listing check: Tab Lifeboat on the 
-_2026-12-27T00:26:08Z · `00-hq/knowledge/L-R-b4-store-listing-20261226.md`_
-- 1. P0 · L26 · **"Your tabs stay on your computer."** · Rule: Every page that makes a data‑handling claim must disclose purpose, retention period, deletion route and a contact point (Checklist L26). · Fix: Add a concise privacy notice or link, e.g.: *“We do not collect or store your browsing data; ta

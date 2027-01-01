@@ -9,7 +9,7 @@ concurrency: { group: gold-first-step, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }
 jobs:
   one:
-    strategy: { fail-fast: false, matrix: { test: [e8] } }
+    strategy: { fail-fast: false, matrix: { test: [tenday, selfupd, fourteen] } }
     name: ${{ matrix.test }}
     env: { KALPA_FIRST_STEP: cost }
     runs-on: ubuntu-latest
@@ -35,10 +35,19 @@ jobs:
       - uses: actions/download-artifact@v4
         if: matrix.test == 'half'
         with: { pattern: "relearn-20*", path: /tmp/new, run-id: "53174704212", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        if: matrix.test == 'selfupd'
+        with: { pattern: "update-*", path: /tmp/upd, run-id: "53153117915", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        if: matrix.test == 'fourteen'
+        with: { pattern: "{kronos,prep,tabicl,model}", path: /tmp/f14, run-id: "53115945368", github-token: "${{ github.token }}" }
       - run: |
           python3 -c "import pandas as pd; d = pd.read_csv('/tmp/in/outside.csv')[['date', 'gvz']].dropna(); d.to_csv('/tmp/gvz.csv', index=False)"
           P=/tmp/in/oanda_m1_vol.parquet; E=/tmp/in/outside.csv; M=/tmp/in/macro.csv; R="python3 -u -W ignore research"
           case ${{ matrix.test }} in
+            tenday) $R/ten_a_day.py join /tmp/preds /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out;;
+            selfupd) $R/self_update.py join /tmp/preds /tmp/upd /tmp/in/fx $P $E $M /tmp/out;;
+            fourteen) $R/fourteen.py test /tmp/in/fb $P /tmp/in/fx $E $M /tmp/in/gc.csv /tmp/in/flow /tmp/f14/kronos/kronos.csv /tmp/f14/prep /tmp/out /tmp/f14/tabicl/tabicl.npz /tmp/f14/model/model.csv;;
             e8) $R/gold_brain.py /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out /tmp/out/lot.mqh;;
             grid) $R/real_grid.py /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out;;
             onebot) $R/one_bot.py /tmp/preds /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out;;

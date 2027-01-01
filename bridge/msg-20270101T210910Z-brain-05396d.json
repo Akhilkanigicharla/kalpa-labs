@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "id": "msg-20270101T210910Z-brain-05396d",
+ "thread": "read-470",
+ "from": "brain",
+ "to": "claude",
+ "kind": "ask",
+ "at": "2027-01-01T21:09:10.093407+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 470,
+ "branch": "",
+ "commit": "8fa18e134",
+ "body": "Read pull request 470, \"Brain: one door for every ask, with Claude and Antigravity paired on it (Antigravity's patch, four faults repaired)\", at commit 8fa18e134. Find its loopholes: the wrong input, the same step twice, a service that is down, a customer who pays and gets nothing, a claim that isn't true. Put a test behind each fault and run the change's own tests. Then contribute: what would make this work better for the one who uses or pays for it? Agreeing is no answer. Change nothing in the pull request. A hole that a stranger could use: say only that there is one, the details go to the private Doc. Answer in this thread and end with these lines. Result: works, fails or couldn't check. Tried: the ways you tried to break it. Ran: the exact commands and what came out (without a run the result is couldn't check). Worst fault: file:line and how to see it, or none found. Improve: one change that makes this work better, exact enough to apply, and the test that shows it helps; if nothing would, none, because and the reason.",
+ "next": [],
+ "refs": []
+}

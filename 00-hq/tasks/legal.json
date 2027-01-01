@@ -3291,7 +3291,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2027-01-01T00:00:00Z",
   "source_task": "W-TLB-281-STORE",
   "updated": "2027-01-01T02:21:07Z",
@@ -3305,7 +3305,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/L-W-TLB-281-STORE.md"
+  "output": "00-hq/knowledge/L-W-TLB-281-STORE.md",
+  "reviewed": "2027-01-01T02:29:20Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-W-GATE-LAUNCH-LINES",

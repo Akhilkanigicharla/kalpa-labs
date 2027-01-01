@@ -1514,7 +1514,7 @@
   "owner": "Kavi",
   "title": "Tab Lifeboat 2.8.1 to the Chrome store (waits on Sir's yes)",
   "details": "Draft PR 412 has version 2.8.1, the upgrade test from live 2.8.0 and 04-extensions/store/SUBMIT-2.8.1.md. After Sir's yes: merge 405, then the Pro decision, then 412; run tab-lifeboat-store.yml in publish mode on main; Sir pastes the description and changes the privacy URL and Location box in the Dashboard (the API sends only the zip). Then read the public page.",
-  "status": "review",
+  "status": "rejected",
   "read": [],
   "created": "2026-12-31T09:45:46+00:00",
   "updated": "2026-12-31T10:32:56Z",
@@ -1527,7 +1527,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-TLB-281-STORE.md"
+  "output": "00-hq/knowledge/W-TLB-281-STORE.md",
+  "reviewed": "2027-01-01T02:29:20Z",
+  "review_note": "legal: 1. **P1 · L5** · *\"Update the Chrome Dashboard with the description, privacy URL, and Location box.\"* · **Rule:** Delivery information must tell the user how and when the digital item will be delivered/installed after purchase/download. · *",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-TLB-SYNC-KEEP-OLDER",

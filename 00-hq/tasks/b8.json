@@ -1566,7 +1566,7 @@
   "owner": "Kalpa",
   "title": "Kalpa QR: five help answers for a shop",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It marks all five answers UNVERIFIED but never names the specific files checked, violating the rule to name the file for every fact.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-27T02:48:42+00:00",
   "updated": "2027-01-01T02:24:06Z",
   "kind": "code",
@@ -1579,7 +1579,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-qr-help-pages.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T02:29:20Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft lacks file references for each fact, violating the requirement to name the source file.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-cs-voc",

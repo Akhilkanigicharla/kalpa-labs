@@ -8513,6 +8513,38 @@
    "rice": 0.0,
    "id": "IDEA0531",
    "at": "2027-01-01T01:58:45Z"
+  },
+  {
+   "title": "Kalpa Lead Scoring & Outreach API",
+   "kind": "api",
+   "why": "The Outreach Writer handles 38 tasks with 22 marked good (4.0★). Providing an API that returns scored leads and ready‑to‑send email templates lets external partners or internal tools automate the high‑volume outreach, turning good tasks into closed deals and reducing manual effort.",
+   "by": "sales-deal-desk",
+   "reach": 40.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0532",
+   "at": "2027-01-01T02:29:23Z"
+  },
+  {
+   "title": "Deal‑Desk Follow‑Up Automation Process",
+   "kind": "process",
+   "why": "Only 1 task logged for Deal Desk with 0 good outcomes (3.5★). Automating task capture, reminders, and status tracking will stop leads from falling through the cracks, improving conversion rates across all roles.",
+   "by": "sales-deal-desk",
+   "reach": 120.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0533",
+   "at": "2027-01-01T02:29:23Z"
   }
  ]
 }

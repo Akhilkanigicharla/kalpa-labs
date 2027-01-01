@@ -4813,8 +4813,20 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-31T23:55:30Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T00:21:47Z",
+  "kind": "long",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Request the full content of `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` and `03-kits/ACCEPTANCE.md` from the user or from the repository, as they are not present in the current context.\n- Once the files are provided, extract the Section 1 / Paper I syllabus topics with their exact line numbers from `03-kits/exam-kits/exams/ts-dsc-sa.json`.\n- After obtaining the schema and acceptance criteria, create the 15 original TS‑DSC‑SA Section 1 / Paper I questions with four options, correct answer, and step‑by‑step explanations, citing the line numbers from the syllabus.",
+  "draft_prev": "I can't write schema-valid, line-cited questions yet — three sources I need aren't in the context, and the quality bar forbids inventing schema fields, syllabus line numbers, or acceptance criteria.\n\nPlease provide:\n\n1. Full content of `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` (the exact JSON schema to match).\n2. Full content of `03-kits/ACCEPTANCE.md` (the acceptance criteria).\n3. From `03-kits/exam-kits/exams/ts-dsc-sa.json`: the Section 1 / Paper I syllabus topics **with their line numbers** (the file is ~84k chars; I've read the pattern/Parts I–II header but not the line-numbered Section 1 syllabus).\n\nI've already read the ts-dsc-sa pattern (one CBT, 2h30m, 160 questions/80 marks: GK & Current Affairs 10, Perspectives in Education 10, subject content 44, teaching methodology 16; no negative-marking rule stated; SA–Physical Education excluded). Once I have the schema, acceptance criteria, and exact Section 1 syllabus lines, I'll write the 15 original questions with 4 options, step-by-step explanations, and real line citations.",
+  "best_rank": 14
  },
  {
   "id": "B3-Q25",
@@ -4832,7 +4844,21 @@
   "created": "2026-12-25T17:00:00+00:00",
   "role": "content-qbank",
   "checker": "content-fact-checker",
-  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2027-01-01T00:24:48Z",
+  "kind": "long",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Deliver the 15 original questions for TS DSC SGT Part I (GK & Current Affairs) and Part II (Perspectives in Education); the draft asks for files instead of producing the required set.\n- Give each question one correct answer, four options, and an explanation citing the exact ts-dsc-sgt.json syllabus line.\n- Mark every claim verified / wrong / unproven and use three sources for key claims.\n- Use the repo’s exact part names and syllabus wording; do not invent prices, dates, or sale status.\n- Output in the required JSON question-bank format (or a complete plain set) so Akhil can use it without rewrite.",
+  "draft_prev": "**Before I can create the 15 original practice questions, I need two pieces of information that are not currently in the context:**\n\n1. **The full JSON schema (and an example, if any) from**  \n   `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` – this tells me the exact field names, structure, and any required metadata for each question (e.g., `id`, `question`, `options`, `answer`, `explanation`, `syllabus_line`, etc.).\n\n2. **The acceptance criteria from**  \n   `03-kits/ACCEPTANCE.md` – this ensures the output meets the project’s quality standards (e.g., naming conventions, required fields, formatting rules).\n\n**Please provide the contents of those two files** (or at least the relevant sections). Once I have them, I’ll:\n\n- Pull the exact syllabus lines (with line numbers) from `03-kits/exam-kits/exams/ts-dsc-sgt.json`.\n- Write 15 original, uncopied questions for **Section 1 / Paper I** (General Knowledge & Current Affairs + Perspectives in Education) with four options each.\n- Include step‑by‑step explanations and cite the exact syllabus line for each question.\n- Output the complete set in the required JSON format.\n\nThank you!",
+  "best_rank": 7
  },
  {
   "id": "B3-Q26",

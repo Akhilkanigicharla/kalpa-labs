@@ -1212,28 +1212,29 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.; read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json; proof: file sizes measured, not guessed; checked by: eng-code-reviewer; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents performance metrics and file sizes not present in the repository, violating the no‑invented‑data rule.",
   "status": "todo",
   "created": "2026-12-26T02:48:02+00:00",
-  "updated": "2027-01-01T16:23:32Z",
+  "updated": "2027-01-01T16:52:59Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 4,
+   "complete": 3,
    "rules": 5
   },
   "editor_fix": 1,
-  "tries": 0,
+  "tries": 1,
   "reviewed": "2026-12-30T04:22:07Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately notes the absence of required data and does not invent any metrics.",
   "closed_by": "closer (free models)",
-  "vigil_notes": "Reopened 31 Dec: 4 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
+  "vigil_notes": "FIX:\n- Add a line to confirm the initial weight from the repo files.\n- Add a line to confirm the five heaviest files from the repo files.\n- Add a line to confirm the suggested changes from the repo files.",
   "reopened": 1,
   "read": [
    "00-hq/site/map-story/index.html",
    "00-hq/site/lighthouserc.json"
   ],
-  "last_error": "no model answered"
+  "draft_prev": "Is the Map Story page fast on a cheap phone?\nCannot be confirmed from the provided files.\n\nTotal initial weight: UNVERIFIED (not found in 00-hq/site/map-story/index.html or 00-hq/site/lighthouserc.json).\n\nFive heaviest files: UNVERIFIED (not found in 00-hq/site/map-story/index.html or 00-hq/site/lighthouserc.json).\n\nSuggested changes to reduce load:\n1. Compress /map-story/data/world-v1.json.\n2. Combine /map-story/tokens.css, /map-story/ms.css, and /tap.css.\n3. Minify /map-story/studio.js, /tap.js, and /region.js.",
+  "best_rank": 17
  },
  {
   "id": "OW-first-eng-accessibility",
@@ -1244,7 +1245,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.; read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md; proof: each miss quotes the tag; checked by: eng-code-reviewer; target: quality; product: Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific line numbers and code snippets that are not present in the provided context, violating the rule that facts not in the repo files must be marked UNVERIFIED without fabrication.",
   "status": "todo",
   "created": "2026-12-26T02:48:05+00:00",
-  "updated": "2026-12-30T04:52:38Z",
+  "updated": "2027-01-01T16:55:45Z",
   "kind": "code",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -1264,7 +1265,8 @@
   "read": [
    "08-microapps/qr/index.html",
    "00-hq/design/FORM-CHECKS.md"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-fin-billing",

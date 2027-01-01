@@ -30,14 +30,12 @@ jobs:
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
-          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
-          echo "== A605 machine"; nproc; free -m; df -h / | tail -1; uptime
-          echo "== A605 terminal memory"; ps -eo rss,comm --sort=-rss | head -8
-          echo "== A605 MT5 folder size"; sudo -n du -sh "$M" "$M/bases" "$M/Tester" 2>/dev/null
-          echo "== A605 gold history years (hcc) and tick months"; sudo -n find "$M/bases" -maxdepth 4 -ipath "*history/XAUUSD*" -name "*.hcc" 2>/dev/null | sed 's#.*/##' | sort | tr '\n' ' '; echo
-          sudo -n find "$M/bases" -maxdepth 4 -ipath "*ticks/XAUUSD*" -name "*.tkc" 2>/dev/null | sed 's#.*/##' | sort | head -3; sudo -n find "$M/bases" -maxdepth 4 -ipath "*ticks/XAUUSD*" -name "*.tkc" 2>/dev/null | wc -l
-          echo "== A605 Tester folder"; sudo -n ls "$M/Tester" 2>/dev/null | head; sudo -n ls "$M/config" 2>/dev/null
-          echo "== A605 terminal ini (MaxBars etc., no secrets)"; sudo -n iconv -f UTF-16 -t UTF-8 "$M/config/common.ini" 2>/dev/null | tr -d "\r" | grep -iE "maxbars|^\[|proxy|enabled" | grep -viE "login|password|server=" | head -20
+          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; T="/home/mt5/.wine/drive_c/Program Files/MT5 Tester"
+          echo "== A605b copy folders"; sudo -n ls "$T" "$T/Tester" "$T/logs" 2>&1 | head -30
+          for f in $(sudo -n ls -t "$T/logs/" 2>/dev/null | head -1); do echo "--- journal $f"; sudo -n iconv -f UTF-16 -t UTF-8 "$T/logs/$f" 2>/dev/null | tr -d "\r" | tail -n 40 | cut -c1-220; done
+          for f in $(sudo -n ls -t "$T/Tester/logs/" 2>/dev/null | head -1); do echo "--- tester $f"; sudo -n iconv -f UTF-16 -t UTF-8 "$T/Tester/logs/$f" 2>/dev/null | tr -d "\r" | tail -n 40 | cut -c1-220; done
+          echo "== A605b ini used"; sudo -n cat /home/mt5/.wine/drive_c/kalpa_tester.ini
+          echo "== A605b live terminal still fine"; sudo -n iconv -f UTF-16 -t UTF-8 "$M/logs/$(date -u +%Y%m%d).log" 2>/dev/null | tr -d "\r" | tail -n 5 | cut -c1-200; pgrep -af terminal64 | cut -c1-160
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

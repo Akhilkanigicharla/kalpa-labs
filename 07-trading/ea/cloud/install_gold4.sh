@@ -1,22 +1,20 @@
 #!/usr/bin/env bash
 # A601 (1 Jan 2027): KalpaGold4 (the joined formula and its grid, from the gold brain thread) on two more XAUUSD M5 charts
 # beside EA_XAUUSD, DEMO ONLY (the bot refuses a real-money account itself). Sourced by setup_mt5_free_cloud.sh when
-# GOLD4=1, after the saved charts are dropped and before MT5 starts; uses its run/ok/as_mt5 and never stops the script: a problem here only skips KalpaGold4; and MT5_DIR/MT5_USER.
+# GOLD4=1, after the saved charts are dropped and before MT5 starts; uses its run/ok and MT5_DIR/MT5_USER, and never stops the script:
+# a problem here only skips KalpaGold4.
 # Nothing of EA_XAUUSD changes: it stays on the start-up chart. Chart files: UTF-16 with BOM, as MT5 writes them.
 G4_SRC="$(dirname "${SRC_DIR}")/kalpa_gold4"
-if [ ! -f "${G4_SRC}/KalpaGold4.mq5" ]; then echo "    KalpaGold4 NOT installed: kalpa_gold4 folder not in the kit"; return 0; fi
+if [ ! -d "${G4_SRC}" ]; then echo "    KalpaGold4 NOT installed: kalpa_gold4 folder not in the kit"; return 0; fi
 G4_DIR="${MT5_DIR}/MQL5/Experts/KalpaGold4"
 run mkdir -p "$G4_DIR" "${MT5_DIR}/MQL5/Presets" "${MT5_DIR}/MQL5/Files" "${MT5_DIR}/MQL5/Profiles/Charts/Default"
-run cp -f "${G4_SRC}/KalpaGold4.mq5" "$G4_DIR/"; rm -f "${G4_DIR}/KalpaGold4.ex5"
+# A603: KalpaGold4 includes the brain files of the main EA by a repo path, so it is built by the "KalpaGold4 compile"
+# workflow (MetaEditor, 0 errors needed) and its .ex5 comes in the kit; no source goes on the server.
+if [ ! -f "${G4_SRC}/KalpaGold4.ex5" ]; then echo "    KalpaGold4 NOT installed: no KalpaGold4.ex5 in the kit. EA_XAUUSD starts as before."; return 0; fi
+run cp -f "${G4_SRC}/KalpaGold4.ex5" "$G4_DIR/"; rm -f "${G4_DIR}/KalpaGold4.mq5"
 run cp -f "${G4_SRC}"/Gold4_*.set "${MT5_DIR}/MQL5/Presets/"
 chown -R "${MT5_USER}:${MT5_USER}" "$G4_DIR" "${MT5_DIR}/MQL5/Presets" "${MT5_DIR}/MQL5/Profiles"
-as_mt5 wine "C:/Program Files/MetaTrader 5/MetaEditor64.exe" /portable "/compile:C:/Program Files/MetaTrader 5/MQL5/Experts/KalpaGold4/KalpaGold4.mq5" "/log:C:/users/${MT5_USER}/compile_gold4.log" || true
-for _ in $(seq 1 36); do [ -f "${G4_DIR}/KalpaGold4.ex5" ] && break; sleep 5; done
-if [ ! -f "${G4_DIR}/KalpaGold4.ex5" ]; then
-  iconv -f UTF-16 -t UTF-8 "${PREFIX}/drive_c/users/${MT5_USER}/compile_gold4.log" 2>/dev/null | tail -n 20
-  echo "    KalpaGold4 NOT installed: it did not compile. EA_XAUUSD starts as before."; return 0
-fi
-ok "compiled: KalpaGold4.ex5"
+ok "KalpaGold4.ex5 in place ($(stat -c %s "${G4_DIR}/KalpaGold4.ex5") bytes)"
 
 # one chart file: $1 file name, $2 chart id, $3 settings file (name=value lines become the chart's inputs)
 g4_chart() {

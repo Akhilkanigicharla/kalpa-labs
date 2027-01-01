@@ -25,7 +25,7 @@ def test_only_when_asked_and_after_old_charts_are_dropped():
 
 
 def test_never_stops_the_main_bot():
-    assert "fail " not in INST and INST.count("return 0") == 2
+    assert "fail " not in INST and INST.count("return 0") == 2 and "EA_XAUUSD starts as before" in INST
 
 
 def test_two_m5_charts_with_their_own_settings():
@@ -46,3 +46,16 @@ def test_demo_only_two_percent_and_own_magic():
 def test_daily_gate_and_start_check():
     assert "kalpa-gold4-gate.timer" in INST and "OnCalendar=*-*-* 00:30:00 UTC" in INST and "python3 -I" in INST
     assert 'grep -c "GOLD4 start: XAUUSD"' in WF and 'cp -r 07-trading/ea/kalpa_gold4 "$K/"' in WF
+
+
+def test_dynamic_lot_no_fixed_lot():
+    # A603: Sir, 1 Jan: "I don't said anywhere fixed lot I said dynamic lot"
+    for n in ("Gold4_formula_demo.set", "Gold4_grid_demo.set"):
+        s = _sets(n)
+        assert float(s["InpFixedLot"]) == 0.0 and s["InpBrain"] == "true" and float(s["InpMaxLot"]) <= 0.10
+        assert float(s["InpRiskPct"]) <= 1.0
+    assert "if(InpFixedLot <= 0) lot = DynamicLot(" in SRC and "LadderRisk(R, n) * per * lot > room" in SRC
+
+
+def test_bot_file_built_by_ci_not_on_server():
+    assert 'cp -f "${G4_SRC}/KalpaGold4.ex5"' in INST and "MetaEditor64" not in INST

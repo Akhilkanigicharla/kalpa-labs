@@ -1398,33 +1398,6 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-qa-exploratory",
-  "world": "b8",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
-  "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-26b-a4b-it): The agent invented the year 2026 and the step list exceeds the limit of 5 items.",
-  "status": "rejected",
-  "created": "2026-12-27T02:48:23+00:00",
-  "updated": "2026-12-31T08:21:10Z",
-  "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "gemini-3.5-flash-lite",
-  "role": "exec-ceo",
-  "tries": 1,
-  "scores": {
-   "accuracy": 3,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 3
-  },
-  "output": "00-hq/knowledge/OW-first-qa-exploratory.md",
-  "editor_fix": 1,
-  "reviewed": "2027-01-01T00:28:53Z",
-  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): The draft quotes a specific price (₹299) that cannot be verified from the provided HTML files, violating the rule against inventing prices.",
-  "closed_by": "closer (free models)"
- },
- {
   "id": "OW-first-sales-closer",
   "world": "b8",
   "priority": "P1",
@@ -1737,5 +1710,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:20+00:00"
+ },
+ {
+  "id": "OW-first-qa-exploratory",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
+  "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2027-01-01T02:47:23+00:00"
  }
 ]

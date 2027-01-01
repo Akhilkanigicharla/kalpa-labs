@@ -17,6 +17,15 @@ ENUM_TIMEFRAMES Tf(const string s) { return s == "M1" ? PERIOD_M1 : s == "M5" ? 
 bool Job(const string job, int &last)
   {
    string p[]; if(StringSplit(job, ':', p) != 3) { Print("EXPORT bad job ", job); return true; }
+   if(p[1] == "FIRST")                                                             // A607: how far back the broker's history goes
+     {
+      SymbolSelect(p[0], true); datetime f1 = (datetime)SeriesInfoInteger(p[0], PERIOD_M1, SERIES_SERVER_FIRSTDATE); MqlTick tk[];
+      int n = CopyTicks(p[0], tk, COPY_TICKS_ALL, (ulong)StringToTime(p[2]) * 1000, 1);
+      if(f1 == 0 && n <= 0) return false;
+      PrintFormat("EXPORT %s first 1-minute bar on the server: %s; first tick on or after %s: %s", p[0], f1 > 0 ? TimeToString(f1) : "not given",
+                  p[2], n > 0 ? TimeToString(tk[0].time, TIME_DATE | TIME_SECONDS) : "none yet (" + IntegerToString(GetLastError()) + ")");
+      return true;
+     }
    ENUM_TIMEFRAMES tf = Tf(p[1]); datetime from = StringToTime(p[2]), to = TimeCurrent() + 86400;
    if(tf == PERIOD_CURRENT || from == 0) { Print("EXPORT bad job ", job); return true; }
    SymbolSelect(p[0], true); MqlRates r[]; ArraySetAsSeries(r, false);

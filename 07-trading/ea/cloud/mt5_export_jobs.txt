@@ -1,0 +1,2 @@
+# A607: jobs for a push to branch mt5-export-run: symbol:timeframe:from, comma between. FIRST prints how far back the history goes.
+XAUUSD:FIRST:1990.01.01,XAUUSD:FIRST:2015.01.01

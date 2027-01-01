@@ -23,9 +23,10 @@ jobs:
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
       - name: Export on the server and fetch the files
-        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", JOBS: "${{ inputs.jobs || 'XAUUSD:M1:2026.10.01,EURUSD:H1:2026.01.01,USDJPY:H1:2026.01.01,XAGUSD:H1:2026.01.01' }}" }
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", JOBS: "${{ inputs.jobs }}" }
         run: |
           set -euo pipefail
+          [ -n "$JOBS" ] || JOBS="$(grep -v '^#' 07-trading/ea/cloud/mt5_export_jobs.txt | tr -d ' \n')"   # a push runs the jobs in this file
           [[ "$JOBS" =~ ^[A-Z0-9:.,]+$ ]] || { echo "::error::bad jobs"; exit 1; }
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           scp "${O[@]}" export_kit.zip 07-trading/ea/cloud/mt5_export.sh "$U@$HOST:~/"
@@ -35,6 +36,7 @@ jobs:
           echo "$out" | sed -E 's/[0-9]{7,}/(n)/g'
           F="$(sed -n 's/^FILES //p' <<<"$out" | tail -1)"; [ -n "$F" ] || { echo "::error::export did not finish"; exit 1; }
           mkdir -p prices
+          if ! grep -q 'prices_.*csv' <<<"$out"; then echo 'no price files this time'; exit 0; fi
           ssh "${O[@]}" "$U@$HOST" "sudo tar -C \"$F\" -czf - \$(sudo ls \"$F\" | grep '^prices_.*\\.csv$')" > prices.tgz
           tar -xzf prices.tgz -C prices; ls -la prices; for f in prices/*.csv; do gzip -9 "$f"; done
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

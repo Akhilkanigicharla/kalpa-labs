@@ -1,0 +1,112 @@
+// KalpaKit.mqh - Kalpa Labs b7, A650 (1 Jan 2027): orders, limits and Akhil's stop steps for KalpaExtra. Demo only. Not investment advice.
+// +0.5R stop to entry plus costs, +1.5R to +0.5R, +2.5R to +1.5R, from +4R 60% of the best. Only the stop closes a losing trade: a rule's
+// own exit closes a trade only once it covers its costs, otherwise the stop keeps it. Every trade has its stop at the broker from the start.
+#include <Trade/Trade.mqh>
+
+input bool   InpDemoOnly       = true;     // refuse to start on a real-money account
+input double InpLot            = 0.01;     // lot of every trade
+input double InpOpenRiskCapPct = 2.0;      // most % of equity at risk in every open gold trade of this account, other bots' too
+input double InpDayStopPct     = 1.0;      // no new trade after the account loses this % in a day
+input int    InpMaxDay         = 15;       // most new trades a day of the everything version (KalpaEvery's trades count too)
+input int    InpPartLosers     = 2;        // a rule rests for the day after this many losers
+input double InpMaxSpread      = 1.20;     // no entry while the spread is wider (dollars an ounce)
+input double InpCost           = 0.50;     // dollars an ounce that "entry plus costs" adds
+input long   InpMagicBase      = 770800;   // magic = base + rule number
+input long   InpCountFrom      = 770700;   // the day's count covers magic numbers from here ...
+input long   InpCountTo        = 770863;   // ... to here
+input string InpOff            = "";       // rule numbers to leave out, like ",17,23,"
+
+#define NRULE 64
+CTrade   T;
+datetime dayNow = 0, lastTry[NRULE];
+double   dayStart = 0;
+string   RName[NRULE];
+
+double Norm(const double x) { return NormalizeDouble(x, _Digits); }
+double Money() { return SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE) / SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE); }
+bool   Killed() { return GlobalVariableCheck("KALPA_KILL") && GlobalVariableGet("KALPA_KILL") > 0; }
+
+void Log(const string what)
+  {
+   int h = FileOpen("kalpa_extra_log.csv", FILE_READ | FILE_WRITE | FILE_TXT | FILE_ANSI | FILE_SHARE_READ); if(h == INVALID_HANDLE) return;
+   FileSeek(h, 0, SEEK_END); FileWriteString(h, TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS) + ";" + what + "\r\n"); FileClose(h);
+  }
+
+double OpenRisk()
+  {
+   double r = 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      if(PositionGetTicket(i) == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
+      double sl = PositionGetDouble(POSITION_SL), e = PositionGetDouble(POSITION_PRICE_OPEN); int s = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1;
+      if(sl <= 0) return 1e9;                                                       // a trade with no stop: nothing new until it has one
+      r += MathMax(0, s * (e - sl)) * Money() * PositionGetDouble(POSITION_VOLUME);
+     }
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderGetTicket(i) > 0 && OrderGetString(ORDER_SYMBOL) == _Symbol) { if(OrderGetDouble(ORDER_SL) <= 0) return 1e9; r += MathAbs(OrderGetDouble(ORDER_PRICE_OPEN) - OrderGetDouble(ORDER_SL)) * Money() * OrderGetDouble(ORDER_VOLUME_CURRENT); }
+   return r;
+  }
+
+bool Mine(const int rule)
+  {
+   for(int i = PositionsTotal() - 1; i >= 0; i--) if(PositionGetTicket(i) > 0 && PositionGetInteger(POSITION_MAGIC) == InpMagicBase + rule && PositionGetString(POSITION_SYMBOL) == _Symbol) return true;
+   return false;
+  }
+
+void Today(int &opened, int &lost, const int rule)
+  {
+   opened = 0; lost = 0; if(!HistorySelect(dayNow, TimeCurrent() + 60)) return;
+   for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+     {
+      ulong d = HistoryDealGetTicket(i); long m = HistoryDealGetInteger(d, DEAL_MAGIC), e = HistoryDealGetInteger(d, DEAL_ENTRY);
+      if(e == DEAL_ENTRY_IN && m >= InpCountFrom && m <= InpCountTo) opened++;
+      if(e == DEAL_ENTRY_OUT && m == InpMagicBase + rule && HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) < 0) lost++;
+     }
+  }
+
+// stop: a price, or 0 when dist is the distance. until: when the rule itself is over (0 = its own condition or none). goal: dollars an ounce (0 = none)
+void Enter(const int rule, const int side, double stop, const double dist = 0, const datetime until = 0, const double goal = 0)
+  {
+   if(StringFind(InpOff, "," + IntegerToString(rule) + ",") >= 0 || Mine(rule) || TimeCurrent() - lastTry[rule] < 60) return; lastTry[rule] = TimeCurrent();
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid; if(stop <= 0) stop = e - side * dist;
+   double R = side * (e - stop), eq = AccountInfoDouble(ACCOUNT_EQUITY), risk = R * Money() * InpLot; int opened, lost; Today(opened, lost, rule);
+   string why = Killed() ? "kill switch" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= InpPartLosers ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : OpenRisk() + risk > eq * InpOpenRiskCapPct / 100 ? "2% limit" : "";
+   string t = RName[rule] + (side > 0 ? ";buy" : ";sell") + StringFormat(";entry %.2f;stop %.2f;R %.2f", e, stop, R); if(why != "") { if(why != "trades a day") Log("NOT TAKEN;" + t + ";" + why); return; }
+   double tp = goal > 0 ? Norm(e + side * goal) : 0; string c = "KX " + IntegerToString(rule) + " " + RName[rule]; if(StringLen(c) > 30) c = StringSubstr(c, 0, 30); T.SetExpertMagicNumber(InpMagicBase + rule);
+   bool ok = side > 0 ? T.Buy(InpLot, _Symbol, 0, Norm(stop), tp, c) : T.Sell(InpLot, _Symbol, 0, Norm(stop), tp, c); ok = ok && (T.ResultRetcode() == TRADE_RETCODE_DONE || T.ResultRetcode() == TRADE_RETCODE_DONE_PARTIAL);
+   Log((ok ? "IN;" : "REFUSED " + T.ResultRetcodeDescription() + ";") + t); if(ok && until > 0) GlobalVariableSet("KXU_" + IntegerToString(InpMagicBase + rule), (double)until); else GlobalVariableDel("KXU_" + IntegerToString(InpMagicBase + rule));
+  }
+
+bool OwnExit(const int rule, const int side, const double entry, const datetime opened);      // in KalpaExtra.mq5: a rule's own condition
+
+void Manage(const bool newM5)
+  {
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong k = PositionGetTicket(i); if(k == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue; long m = PositionGetInteger(POSITION_MAGIC); if(m < InpMagicBase || m >= InpMagicBase + NRULE) continue;
+      int rule = (int)(m - InpMagicBase), s = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1; double e = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL), tp = PositionGetDouble(POSITION_TP), px = s > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+      string id = IntegerToString((long)k), gr = "KXR_" + id, gb = "KXB_" + id, gw = "KXW_" + id, gu = "KXU_" + IntegerToString(m);
+      if(!GlobalVariableCheck(gr)) { if(sl <= 0 || s * (e - sl) <= 0) continue; GlobalVariableSet(gr, s * (e - sl)); GlobalVariablesFlush(); }
+      double R = GlobalVariableGet(gr), best = MathMax(GlobalVariableCheck(gb) ? GlobalVariableGet(gb) : 0, s * (px - e) / R), w = -1; GlobalVariableSet(gb, best);
+      if(best >= 0.5) w = InpCost / R; if(best >= 1.5) w = MathMax(w, 0.5); if(best >= 2.5) w = MathMax(w, 1.5); if(best >= 4.0) w = MathMax(w, 0.6 * best);
+      double gap = (SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point, ns = Norm(e + s * w * R);
+      if(w > 0 && s * (ns - sl) > _Point && s * (px - ns) > gap) { T.SetExpertMagicNumber(m); if(T.PositionModify(k, ns, tp)) Log(StringFormat("STEP;%s;best %.2fR;stop %.2f", RName[rule], best, ns)); }
+      if(newM5 && !GlobalVariableCheck(gw) && ((GlobalVariableCheck(gu) && TimeCurrent() >= (datetime)GlobalVariableGet(gu)) || OwnExit(rule, s, e, (datetime)PositionGetInteger(POSITION_TIME)))) GlobalVariableSet(gw, 1);
+      if(GlobalVariableCheck(gw) && s * (px - e) >= InpCost && PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP) >= 0.5 * InpCost * Money() * PositionGetDouble(POSITION_VOLUME)) { T.SetExpertMagicNumber(m); if(T.PositionClose(k)) Log(StringFormat("OUT at its own exit, in profit;%s;%.2f", RName[rule], px)); }
+     }
+   for(int i = GlobalVariablesTotal() - 1; newM5 && i >= 0; i--) { string n = GlobalVariableName(i); if(StringFind(n, "KXR_") == 0 || StringFind(n, "KXB_") == 0 || StringFind(n, "KXW_") == 0) if(!PositionSelectByTicket((ulong)StringToInteger(StringSubstr(n, 4)))) GlobalVariableDel(n); }
+  }
+
+int KitInit()
+  {
+   if(InpDemoOnly && AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO) { Alert("KalpaExtra is for demo accounts only"); return INIT_FAILED; }
+   if(AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Alert("KalpaExtra needs a hedging account"); return INIT_FAILED; }
+   T.SetDeviationInPoints(50); T.SetTypeFillingBySymbol(_Symbol); for(int i = 0; i < NRULE; i++) lastTry[i] = 0; return INIT_SUCCEEDED;
+  }
+
+void NewDay(const datetime d)
+  {
+   string gd = "KXD_" + IntegerToString(InpMagicBase), gs = "KXS_" + IntegerToString(InpMagicBase); dayNow = d;                  // the day's first balance outlives a restart
+   if(!GlobalVariableCheck(gd) || (datetime)GlobalVariableGet(gd) != d) { GlobalVariableSet(gs, AccountInfoDouble(ACCOUNT_EQUITY)); GlobalVariableSet(gd, (double)d); GlobalVariablesFlush(); }
+   dayStart = GlobalVariableGet(gs);
+  }

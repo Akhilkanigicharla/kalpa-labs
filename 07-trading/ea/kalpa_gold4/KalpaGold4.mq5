@@ -209,7 +209,7 @@ void Manage(const bool newM5)
       double gap = (SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point, ns = Norm(e + s * w * R);
       if(w > 0 && s * (ns - sl) > _Point && s * (px - ns) > gap) { T.SetExpertMagicNumber(m); if(T.PositionModify(k, ns, tp)) Log(StringFormat("STEP;%s;best %.2fR;stop %.2f", PName[part], best, ns)); }
       string gw = "G4W_" + (string)k; if(newM5 && OwnExit(part, s, (datetime)PositionGetInteger(POSITION_TIME))) GlobalVariableSet(gw, 1);      // kept for each trade by itself
-      if(GlobalVariableCheck(gw) && s * (px - e) >= InpCost && PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP) > 0) { T.SetExpertMagicNumber(m); if(T.PositionClose(k)) Log(StringFormat("OUT at its own exit, in profit;%s;%.2f", PName[part], px)); }
+      if(GlobalVariableCheck(gw) && s * (px - e) >= InpCost && PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP) >= 0.5 * InpCost * MoneyPerDollar() * PositionGetDouble(POSITION_VOLUME)) { T.SetExpertMagicNumber(m); if(T.PositionClose(k)) Log(StringFormat("OUT at its own exit, in profit;%s;%.2f", PName[part], px)); }
      }
    for(int i = GlobalVariablesTotal() - 1; newM5 && i >= 0; i--) { string n = GlobalVariableName(i); if(StringFind(n, "G4R_") == 0 || StringFind(n, "G4B_") == 0 || StringFind(n, "G4W_") == 0) if(!PositionSelectByTicket((ulong)StringToInteger(StringSubstr(n, 4)))) GlobalVariableDel(n); }
   }

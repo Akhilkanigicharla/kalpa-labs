@@ -1,0 +1,17 @@
+int main(int n, char** v)
+  {
+   FILE* f = fopen(v[1], "rb"); double r[6]; std::vector<sh::Bar> m; while(fread(r, 8, 6, f) == 6) { m.push_back({(datetime)r[0], r[1], r[2], r[3], r[4]}); sh::spv.push_back(r[5]); } fclose(f); f = fopen(v[2], "r"); char z[256]; while(f && fgets(z, 256, f)) { string s(z); if(s.size() > 10) { s.erase(s.find_last_not_of("\r\n") + 1); sh::gate.push_back({StringToTime(s), s}); } } sh::out = fopen(v[3], "w"); if(n > 4) sh::bal = atof(v[4]);
+   for(int t = 0; t < NTF; t++) for(auto& b : m) { datetime s = sh::st(t, b.t); auto& q = sh::B[t]; if(q.empty() || q.back().t != s) q.push_back({s, b.o, b.h, b.l, b.c}); else { auto& x = q.back(); x.h = std::max(x.h, b.h); x.l = std::min(x.l, b.l); x.c = b.c; } }
+   for(int t = 0; t < NTF; t++) { sh::cur[t] = (size_t)-1; sh::run_[t].t = -1; } bool on = false; long long errs = 0;
+   for(size_t i = 0; i < m.size(); i++)
+     {
+      auto& b = m[i]; double p[4] = {b.o, b.c >= b.o ? b.l : b.h, b.c >= b.o ? b.h : b.l, b.c};
+      for(int k = 0; k < 4; k++)
+        {
+         sh::now = b.t + k * 15; if(k == 0) for(int t = 0; t < NTF; t++) { datetime s = sh::st(t, b.t); if(sh::run_[t].t != s) { sh::cur[t]++; sh::run_[t] = {s, b.o, b.o, b.o, b.o}; } }
+         if(i == 0 && k == 0) { sh::bid = p[0]; sh::ask = p[0] + sh::spv[0]; } sh::walk(p[k], sh::spv[i], k == 0); for(int t = 0; t < NTF; t++) { auto& x = sh::run_[t]; x.h = std::max(x.h, p[k]); x.l = std::min(x.l, p[k]); x.c = p[k]; }
+         if(!on) { if(i < 1) continue; if(OnInit() != INIT_SUCCEEDED) return 3; on = true; } OnTick(); for(auto& q : sh::P) if(q.sl <= 0 || q.side * (q.e - q.sl0) <= 0) errs++;
+        }
+     }
+   fclose(sh::out); printf("END balance %.0f, still open %zu, log lines %lld, trades without a proper stop %lld\n", sh::bal, sh::P.size(), sh::nlog, errs); for(auto& w : sh::why) printf("NOT TAKEN %s: %lld\n", w.first.c_str(), w.second); return 0;
+  }

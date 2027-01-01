@@ -1,0 +1,42 @@
+name: brain-probe
+# 1 Jan 2027, Akhil: "Does brain has latest updates from all 13 teams", then "Yes, do both" (the one-time check). One check
+# on the brain's own server: the 13 teams' newest work, whether tonight's news is in the brain's record, and the brain's own
+# answers to three questions. Everything it finds goes to the brain's private Notion page; this public log shows only
+# counts (the repo is public). Read-only on the server: one copy of team_check.py runs as the brain's own user, with the
+# brain's own limits, and is removed after; nothing is installed.
+on:
+  push:
+    branches: ["brain-probe/**"]
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HOST: ${{ secrets.BRAIN_HOST || vars.BRAIN_HOST || secrets.N8N_ORACLE_HOST || vars.N8N_ORACLE_HOST }}
+      GOLD: ${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}
+      U: ${{ vars.ORACLE_USER || 'ubuntu' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Never the gold-bot server (addresses masked)
+        run: |
+          for v in "$HOST" "$GOLD"; do [ -n "$v" ] && echo "::add-mask::$v"; done
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
+          if [ "$HOST" = "$GOLD" ] || [ "$HOST" = "129.225.86.248" ]; then echo "::error::that is the gold-bot server"; exit 1; fi
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
+        run: |
+          install -d -m 700 ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::no SSH answer"; exit 1; }
+      - name: Check (answers go to the brain's Notion page only; counts here)
+        run: |
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          scp "${O[@]}" 00-hq/brain/team_check.py "$U@$HOST:/tmp/team_check.py"
+          ssh "${O[@]}" "$U@$HOST" 'sudo install -m 644 /tmp/team_check.py /var/tmp/kalpa-team-check.py && rm -f /tmp/team_check.py;
+            sudo systemd-run --quiet --wait --pipe --collect -p User=kalpabrain -p Group=kalpabrain \
+              -p EnvironmentFile=/etc/kalpa/brain.env -p "Environment=BRAIN_STATE_DIR=/var/lib/kalpa-brain PYTHONPATH=/opt/kalpa-brain" \
+              -p LoadCredential=gh_token:/etc/kalpa/gh_token -p ProtectSystem=strict -p ReadWritePaths=/var/lib/kalpa-brain \
+              -p MemoryMax=350M -p RuntimeMaxSec=900 \
+              /usr/bin/python3 /var/tmp/kalpa-team-check.py --probe \
+              "What merged tonight?" "What did pull request 417 change?" "What is the gold bot rule for the weekend?" \
+              2>/dev/null | tail -1; sudo rm -f /var/tmp/kalpa-team-check.py'

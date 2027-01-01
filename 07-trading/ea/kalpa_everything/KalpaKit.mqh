@@ -106,6 +106,9 @@ void Manage(const bool newM5)
 
 int KitInit()
   {
+   // right after a start the broker hasn't answered yet and the account reads as empty: wait up to 30 seconds, then refuse
+   for(int i = 0; i < 60 && (AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0); i++) Sleep(500);
+   if(AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0) { Print("KalpaExtra: no answer from the broker yet, start it again"); return INIT_FAILED; }
    if(InpDemoOnly && AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO) { Alert("KalpaExtra is for demo accounts only"); return INIT_FAILED; }
    if(AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Alert("KalpaExtra needs a hedging account"); return INIT_FAILED; }
    T.SetDeviationInPoints(50); T.SetTypeFillingBySymbol(_Symbol); for(int i = 0; i < NRULE; i++) lastTry[i] = 0; return INIT_SUCCEEDED;

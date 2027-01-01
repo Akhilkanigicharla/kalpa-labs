@@ -58,6 +58,9 @@ bool     dayStartedLate = true;                // until the first tick after the
 
 int OnInit()
   {
+   // right after a start the broker hasn't answered yet and the account reads as empty: wait up to 30 seconds, then refuse
+   for(int i = 0; i < 60 && (AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0); i++) Sleep(500);
+   if(AccountInfoInteger(ACCOUNT_LOGIN) == 0 || AccountInfoDouble(ACCOUNT_BALANCE) <= 0) { Print("GOLD4: no answer from the broker yet, start it again"); return INIT_FAILED; }
    if(InpDemoOnly && AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO)
      { Print("GOLD4 refuses: this is not a demo account"); return INIT_FAILED; }
    if(AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)

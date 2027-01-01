@@ -1,11 +1,12 @@
 {
  "id": "MKT-MAPCOUNT",
- "title": "Count visits to the Map Story page (goal: Rs 50,000 by March)",
+ "title": "Map Story and Chart Story visit and Buy-click counter (PR 464)",
  "next": [
-  "needs a site deploy: Akhil's go"
+  "legal read: does the privacy page cover the cookie-free counter on the Map Story and Chart Story pages"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T13:31:31+00:00",
+ "touched": "2027-01-01T17:08:18+00:00",
+ "pr": 464,
  "at": "2026-12-25T07:14:39+00:00"
 }

@@ -46,12 +46,19 @@ def pair(item):
     return name, res
 
 
-def main(work, start="0"):
-    out = Path(work); items = [(k, v, out, start) for k, v in PAIRS.items()]
-    for name, res in ThreadPoolExecutor(4).map(pair, items):
+def main(work, start="0", *files):
+    """With files (M1_VOL.parquet OUTSIDE.csv MACRO.csv GVZ.csv) the prices and the gate are written first, as run_check.py does."""
+    out = Path(work)
+    if files:
+        import run_check as K
+        rd = lambda p: pd.read_csv(p, parse_dates=["date"]).set_index("date").sort_index(); m = K.B.prices(files[0]); tp = K.A.Test(m, rd(files[1]), rd(files[2]).ry); K.inputs(m, tp.sp, files[2], files[3], out)  # noqa: E731
+    for name, res in ThreadPoolExecutor(3).map(pair, [(k, v, out, start) for k, v in PAIRS.items()]):
         for tag, (x, y, bad, a, b) in res.items(): say(f"EQUAL | {name} | {tag} | entries; entries, exits and lots; losers the one bot closed itself", [x, y, bad]); say(f"TABLE | {name} | {tag} | one bot; separate", [table(a), table(b)])
-    for mode, tag in (("ONE_ALL", "everything on"), ("ONE_BRAIN_AND_FORMULA", "January's parts")):
-        t, log = play(f"full{mode}", "kalpa_one/KalpaOne.mq5", [f"InpMode={mode}", "InpSetups=false"], out, "9777", start); d = pd.to_datetime(t.t_in, unit="s").dt.normalize(); say(f"FULL | {tag} | orders, real wins, tiny wins, losers, dollars, worst drop", table(t)); say(f"FULL | {tag} | busiest day, losers the bot closed itself, its words", [int(d.value_counts().max()) if len(d) else 0, int(((t.usd <= 0) & (t.how != "stop")).sum()), log.replace("\n", " | ")[:900]])
+    sw = lambda *on: ["InpMode=ONE_SWITCHES", *[f"{x}=false" for x in OFF if x not in on]]  # noqa: E731
+    say("FULL", "the one bot with these parts sharing one account of $9,777 and one 2% limit. Half hours are left out: the file's brain learned from these same years. Setups can't run here: MetaTrader's tester does them")
+    runs = {"formula": sw("InpFormula"), "formula and grid": sw("InpFormula", "InpGrid"), "formula, grid, martingale, hedge and rules": sw("InpFormula", "InpGrid", "InpMartingale", "InpHedge", "InpRules"), "formula, as the E8 settings": sw("InpFormula") + ["InpMaxDay=10", "InpNoOpposite=true", "InpFirmFloor=9200.0", "InpFirmDayPct=2.5"]}
+    for (tag, _), (t, log) in zip(runs.items(), ThreadPoolExecutor(3).map(lambda x: play(f"full{x[0]}", "kalpa_one/KalpaOne.mq5", x[1][1], out, "10000" if "E8" in x[1][0] else "9777", start), enumerate(runs.items()))):
+        d = pd.to_datetime(t.t_in, unit="s").dt.normalize(); say(f"FULL | {tag} | orders, real wins, tiny wins, losers, dollars, worst drop", table(t)); say(f"FULL | {tag} | busiest day, losers the bot closed itself, its words", [int(d.value_counts().max()) if len(d) else 0, int(((t.usd <= 0) & (t.how != "stop")).sum()), log.replace("\n", " | ")[:900]])
 
 
 if __name__ == "__main__":

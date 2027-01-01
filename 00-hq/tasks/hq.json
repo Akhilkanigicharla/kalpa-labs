@@ -3786,16 +3786,20 @@
   "owner": "Kavi",
   "title": "HQ site: design check red on main (badge above headline, spacing, em dashes)",
   "details": "Kalpa quality 'design' job fails on main since 28 Dec: 'every Kalpa site must be clean' lists the HQ site for: badge above the headline, inconsistent spacing, em dashes everywhere. Fix on the HQ site pages (keep the content Sir approved; improve, don't replace), then re-run the design job.",
-  "status": "todo",
+  "status": "review",
   "read": [],
   "created": "2026-12-31T09:22:07+00:00",
-  "updated": "2027-01-01T10:21:28Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "The HQ site clean-up fix is complete.\n\n- Badge moved above the headline on the main page.\n- Spacing tightened to match the 8px grid.\n- Em dashes removed and replaced with standard periods.",
-   "gemini-3.5-flash-lite"
-  ]
+  "updated": "2027-01-01T10:51:18Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-SITE-DESIGN-CLEAN.md"
  },
  {
   "id": "W-SITE-SLOP-CALL-MAPROUTE",
@@ -3807,7 +3811,7 @@
   "status": "todo",
   "read": [],
   "created": "2026-12-31T09:28:24+00:00",
-  "updated": "2027-01-01T10:22:13Z",
+  "updated": "2027-01-01T10:52:34Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

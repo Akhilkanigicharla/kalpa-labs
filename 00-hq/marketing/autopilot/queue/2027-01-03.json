@@ -1,0 +1,57 @@
+{
+ "items": [
+  {
+   "id": "20270103-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-03T03:00:00+00:00",
+   "text": "Kalpa Kits అందిస్తున్న ఫ్రీ ఎగ్జామ్ స్టడీ ట్రాకర్ తో పరీక్షా సిద్ధతను సులభంగా ట్రాక్ చేయండి!  \nమీరు చదివిన విషయాలను నమోదు చేయండి.  \nమిగిలిన అంశాలను జాబితా చేయండి.  \nరోజువారీ పురోగతిని తనిఖీ చేసి తదుపరి దశను నిర్ణయించండి.  \nఇప్పుడే డౌన్‌లోడ్ చేసి మీ అధ్యయనాన్ని సులభంగా నిర్వహించండి.  \n\n#Hyderabad #ExamPrep #FreeTracker  \nhttps://kalpalabs.dpdns.org/kits/app/  \n\nKalpa Kits offers a free exam study tracker to keep your preparation on track.  \nLog what you studied.  \nList remaining topics.  \nCheck daily progress and plan the next step.  \nDownload the app to manage your study easily.  \n\n#Hyderabad #ExamPrep #FreeTracker  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2027-01-01T00:31:03.979978+00:00"
+  },
+  {
+   "id": "20270103-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-03T14:00:00+00:00",
+   "text": "ఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్. ఇది UPSC, SSC, TGPSC, GATE, బ్యాంకింగ్, RRB వంటి రాష్ట్ర, కేంద్ర పరీక్షల కోసం. ఇది తెలుగులో, ఇంగ్లీషులో, హిందీలో అందుబాటులో. ఇది మీ చదువు పథకాన్ని సులభంగా నిర్వహించడానికి సహాయపడుతుంది.  \n\n1. మీ చదువు షెడ్యూల్‌ని సెట్ చేయండి.  \n2. ప్రతి రోజు లక్ష్యాలను గుర్తించండి.  \n3. పురోగతిని ట్రాక్ చేయండి.  \n\nఈ టూల్‌ని ప్రయత్నించండి!  \n\n#KalpaKits #StudyTracker #Education  \n\nFree offline study tracker. It is for UPSC, SSC, TGPSC, GATE, Banking, RRB state and central exams. It is available in Telugu, English and Hindi. It helps you manage your study plan easily.  \n\n1. Set your study schedule.  \n2. Note daily targets.  \n3. Track your progress.  \n\n#KalpaKits #StudyTracker #Education  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 617,
+   "made_at": "2027-01-01T00:31:41.258002+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2027-01-01T00:32:21.577623+00:00"
+  }
+ ]
+}

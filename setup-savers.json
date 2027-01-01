@@ -2,10 +2,10 @@
  "id": "setup-savers",
  "title": "Best setup and token savers for Claude, Antigravity and the brain",
  "next": [
-  "Five-model run (tests 2 and 3): set KL_SETUP_MODELS empty in setup-savers-test.yml on branch agents/setup-savers-test, merge main, push once just after 1:30 PM IST on 1 Jan; then one results table. PR 427 (repeat brake) stays off; reader for 227 live unread drafts comes first; swarm.rewrite leaves 160 replaced rounds in review"
+  "All tests done; results on the page. Draft 448 (stuck drafts move again) waits for Akhil's yes to merge. Then ask about CodeGraph query as first code lookup. 427 and 426 can be closed on his word"
  ],
- "waits": "claude",
+ "waits": "akhil",
  "status": "open",
- "touched": "2026-12-31T14:07:14+00:00",
+ "touched": "2027-01-01T10:28:18+00:00",
  "at": "2026-12-31T11:11:29+00:00"
 }

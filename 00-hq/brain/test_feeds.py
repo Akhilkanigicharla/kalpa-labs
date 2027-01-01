@@ -29,7 +29,7 @@ QUEUE = {"items": [{"id": "20270101-tg-evening", "world": "b3", "channels": ["te
 
 
 def brain(files, db=""):
-    return SimpleNamespace(gh=SimpleNamespace(file=lambda p: files.get(p)), notion_db=lambda: db)
+    return SimpleNamespace(gh=SimpleNamespace(file=lambda p: files.get(p)), notion_db=lambda: db, st=SimpleNamespace(d={}))
 
 
 # 1. the shared record: new entries with who (Claude or Antigravity) and why; each fact's newest value; nothing old
@@ -48,7 +48,7 @@ except record.NotRead:
 # 2. posts: each post's state, never its words; no file for two days is "not read"
 with mock.patch.object(record, "now_utc", lambda: NOW):
     rows = feeds.posts(brain({"00-hq/marketing/autopilot/queue/2027-01-01.json": json.dumps(QUEUE)}), SINCE)
-    assert rows[0]["what"] == "post 20270101-tg-evening (b3, telegram): waiting" and "words" not in json.dumps(rows)
+    assert rows == [] and "words" not in json.dumps(rows)  # a post already past due but still waiting shows in standing()
     try:
         feeds.posts(brain({}), SINCE)
         raise AssertionError("no queue file must say it was not read")
@@ -65,7 +65,34 @@ db.executemany("INSERT INTO kb VALUES (?,?,?,?,?)", [("Gold rules", "x", "Notion
 db.commit()
 db.close()
 rows = feeds.wiki(brain({}, d), SINCE)
-assert [r["what"] for r in rows] == ["wiki page changed: Gold rules"], rows
+assert [r["what"] for r in rows] == ["wiki page changed: Gold rules"] and rows[0]["source"].endswith("Gold rules"), rows
+
+# 5. the bridge thread's attack on 467 (2 Jan 2027): one state per id, the newest only, timed when first seen
+b = brain({"00-hq/record/index.json": json.dumps(INDEX)})
+feeds.shared_record(b, SINCE)
+idx2 = json.loads(json.dumps(INDEX))
+idx2["facts"][0]["history"].append({"value": "-210.10", "unit": "USD", "as_of": "2027-01-01", "period": "48 closed trades"})
+later = SINCE + timedelta(minutes=30)
+b.gh.file = lambda p: json.dumps(idx2)
+rows = feeds.shared_record(b, later)
+fx = [r for r in rows if r["what"].startswith("fact ")]
+assert len(fx) == 1 and "-210.10 USD" in fx[0]["what"] and "was -222.74 USD" in fx[0]["what"], fx
+now_lines = feeds.standing(b, NOW + timedelta(minutes=30))
+gold = [x for x in now_lines if "gold.demo.result_real" in x]
+assert len(gold) == 1 and "-210.10" in gold[0] and "-222.74" not in gold[0], now_lines
+# posts: waiting -> posted gives one change line, and "now" shows only posted; new plans are one planned line, not news
+q = {"items": [dict(QUEUE["items"][0])] + [{"id": f"p{i}", "world": "b3", "channels": ["x"], "status": "waiting",
+                                            "due": "2027-01-02T10:00:00+00:00"} for i in range(14)]}
+pb = brain({"00-hq/marketing/autopilot/queue/2027-01-01.json": json.dumps(q)})
+with mock.patch.object(record, "now_utc", lambda: NOW):
+    assert feeds.posts(pb, SINCE) == []  # all new plans: nothing is news yet
+    q["items"][0]["status"] = "posted"
+    pb.gh.file = lambda p: json.dumps(q) if p.endswith("2027-01-01.json") else None
+    ch = feeds.posts(pb, SINCE + timedelta(minutes=30))
+assert [r["what"] for r in ch] == ["post 20270101-tg-evening (b3, telegram): waiting -> posted"], ch
+view = feeds.standing(pb, NOW)
+assert any("20270101-tg-evening" in v and ": posted" in v for v in view) and not any(": waiting" in v for v in view), view
+assert "posts planned: 14, next at 02 Jan 15:30 IST" in view, view
 
 # 4. all three are sources of the one record, after the old nine
 names = [n for n, _ in record.SOURCES]

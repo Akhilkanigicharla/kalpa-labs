@@ -272,7 +272,7 @@ def recent(brain, hours=48, now=None, limit=PER_SOURCE):
             notes.append(f"{name}: {s['state']}")
         elif not s.get("news") or parse_ts(s["news"]) < now - timedelta(hours=24):
             notes.append(f"{name}: no news since " + (f"{parse_ts(s['news']).astimezone(IST):%d %b %H:%M} IST" if s.get("news") else "the record began"))
-    text = notes + text  # what was not read comes first, so no busy day can push it out of view
+    text = notes + feeds.standing(brain, now) + text  # not read first; then posts and facts as they stand now
     last = brain.st.d.get("record_last")
     if not last or parse_ts(last) <= now - timedelta(hours=12):
         text.insert(0, "The record has not been written " + (f"since {parse_ts(last).astimezone(IST):%d %b %H:%M} IST" if last else "yet")

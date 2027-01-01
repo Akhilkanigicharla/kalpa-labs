@@ -1,12 +1,11 @@
 {
  "id": "MKT359",
- "title": "Deals: six store-wide offers got past the product rule 27-30 Dec",
+ "title": "Deals: picker held again (PR 463 merged 1 Jan 18:32 UTC)",
  "next": [
   "then ask Akhil before turning deals on again"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2027-01-01T17:08:01+00:00",
- "pr": 463,
+ "touched": "2027-01-01T18:32:50+00:00",
  "at": "2026-12-25T13:32:24+00:00"
 }

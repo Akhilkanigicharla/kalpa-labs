@@ -4982,7 +4982,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-27T02:48:51+00:00",
-  "updated": "2027-01-01T12:22:02Z",
+  "updated": "2027-01-01T12:51:32Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -5006,7 +5006,7 @@
   "role": "mkt-community",
   "checker": "mkt-gate",
   "proof": "17 numbered drafts, each fact in the files",
-  "updated": "2027-01-01T12:24:48Z",
+  "updated": "2027-01-01T12:52:30Z",
   "last_error": "no model answered"
  },
  {

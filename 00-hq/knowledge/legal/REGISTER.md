@@ -2,6 +2,17 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-K004 · Legal check of K004 (b1): BotBhai objection handling: the 12 things a Hyderabad salon owne
+_2027-01-01T10:51:34Z · `00-hq/knowledge/L-K004.md`_
+- 1. P0 · L3 · "Standard ₹2,999 setup + ₹1,499 a month, Lite ₹1,999 + ₹999 a month, or a ₹999 one-time Starter pack." · Rule: One final price; billing interval clear · Fix: State the exact billing terms and trial transition clearly.
+
+### L-M-hq-book1-part107-launch-pack-r2 · Legal check of M-hq-book1-part107-launch-pack-r2 (marketing): Marketing pack for legal rev
+_2027-01-01T09:21:06Z · `00-hq/knowledge/L-M-hq-book1-part107-launch-pack-r2.md`_
+- 1. P0 · L1 · "We are Kalpa Labs. We are introducing the FAA Part 107 Remote Pilot Study Guide 2027." · Rule: Must provide complete legal identity, support and grievance officer details in outreach · Fix: Add Kalpa Labs, Hyderabad, grievance officer designation and email, with 48h/1 month response ti
+- 2. P1 · L26 · MISSING · Rule: Missing privacy notice stating data purpose, retention, deletion route and contact for outreach/opt-in · Fix: Include a link to https://kalpalabs.dpdns.org/privacy detailing data handling.
+- 3. P1 · L27 · "Reply STOP and we won't write again." · Rule: Must provide an explicit separate consent mechanism for messaging opt-in · Fix: State clear prior consent collection terms before sending outreach.
+- Lawyer read: NEEDS LAWYER - outreach opt-in compliance and grievance display rules | none needed for these findings
+
 ### L-CEO-b1-20261231-1 · Legal check of CEO-b1-20261231-1 (b1): BotBhai Salon Outreach Draft
 _2027-01-01T03:23:41Z · `00-hq/knowledge/L-CEO-b1-20261231-1.md`_
 - 1. P0 · L3 · "Fixed monthly price after the pilot (₹1,499 / month for Standard, ₹999 / month for Lite)" · Rule: One final price; billing interval clear · Fix: Include setup fees (₹2,999 for Standard, ₹1,999 for Lite) as per COMPANY FACTS.
@@ -150,24 +161,3 @@ _2026-12-28T00:33:13Z · `00-hq/knowledge/L-OW-first-mkt-pr.md`_
 - 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact and 48 h / 1 month timeline must be shown. · Fix: Add grievance officer details.
 - 3. P0 · L7 · "Pro version: Opens soon." · Rule: Urgency or "opens soon" claim must be true and dated. · Fix: Replace with a dated launch line set by Akhil, or remove "Opens soon".
 - 4. P0 · L26 · "Data retention and deletion are handled locally by your browser storage." · Rule: Privacy notice must state retention and a user delete route. · Fix: Add how long tabs are kept and how a user deletes them.
-
-### L-M-b4-tab-lifeboat-2026w52-pack-r2 · Legal check of M-b4-tab-lifeboat-2026w52-pack-r2 (marketing): Marketing pack for legal rev
-_2026-12-27T09:00:59Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r2.md`_
-- 1. P0 · L1 · "Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy (policy pages 1.0, merged 19 Dec 2026). No street address (owner's rule) and no phone." · Rule: 
-- 2. P0 · L2 · "Subject: Never lose your browser tabs again" · Rule: All outward-facing communications must contain seller identity and contact (CHECK L2). · Fix: Add seller name and contact email to the outreach message body.
-- 3. P1 · L4 · "The basic version is free today. It includes saving, restoring, imports, the backup file, and one schedule." · Rule: Refund eligibility and terms must be clearly stated (CHECK L4). · Fix: Add a refund policy statement for the extension.
-- 4. P1 · L5 · "1. Install Tab Lifeboat, a free Chrome extension, from https://kalpalabs.dpdns.org/tab-lifeboat/." · Rule: Delivery method for digital goods must be clearly described (CHECK L5). · Fix: Clarify that the extension is installed instantly via the Chrome Web Store link.
-- Lawyer read: NEEDS LAWYER - Identity and grievance contact details (L1/L2) require final verification; refund wording (L4) also needs legal sign-off.
-
-### L-R-b4-faq-20261226 · Legal check of R-b4-faq-20261226 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
-_2026-12-27T01:24:54Z · `00-hq/knowledge/L-R-b4-faq-20261226.md`_
-- 1. P0 · L1 · MISSING: legal name, city and email · Rule: Identity details must appear on the platform · Fix: Add “Kalpa Labs, Hyderabad, contact@kalpalabs.com” in the footer of the FAQ page.
-- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact and 48 h / 1 month timeline · Fix: Insert “Grievance Officer: Anita Reddy, grievance@kalpalabs.com (response within 48 h, resolution within 1 month).”
-- 3. P0 · L3 · "Pro plan – $4 / month, $19 / year or $36 lifetime (₹149 / ₹599 / ₹1,299) for up to 12 spaces." · Rule: One final price; billing interval clear · Fix: Show each option as a single final price, e.g. “$4 per month”, “$19 per year”, “$36 one‑time”. Remove INR equivalents.
-- 4. P0 · L4 · MISSING: refund conditions and timeline for Tab Lifeboat · Rule: Conditions and timeline; no “discretion” · Fix: Add “Full refund available within 7 days of purchase if the extension does not work as described.”
-- 5. P0 · L5 · MISSING: how the digital extension is delivered/installed after purchase · Rule: How and when the digital item arrives · Fix: Add “After payment, the extension is delivered instantly via a download link; install by adding it to Chrome from the Chrome Web Store.”
-- 6. P0 · L7 · MISSING: urgency claim (e.g., “opens soon”) if used · Rule: “Limited/ends/opens soon” is true and dated · Fix: If any urgency wording is added, include a date, e.g., “Opens 30 Dec 2026 – limited slots.” (No urgency claim currently present).
-- 7. P0 · L8 · MISSING: auto‑renewal terms and price · Rule: Auto‑renewal must be disclosed at the price · Fix: Add “Pro plan auto‑renews at the same price at the end of each billing cycle; you may cancel anytime before renewal.”
-- 8. P0 · L9 · MISSING: renewal reminder before automatic renewal · Rule: SaaS subscriptions need a renewal reminder · Fix: Add “We will email a renewal reminder 7 days before each auto‑renewal.”
-- 9. P0 · L26 · MISSING: data purpose, retention, deletion route and contact for tab data · Rule: Privacy notice must cover data purpose, retention, deletion route and contact · Fix: Add “Tab data is stored solely to restore sessions, retained for 30 days, deletable via the extension settings, contact
-- Lawyer read: NEEDS LAWYER – L26 privacy details, L23 GST context (now removed), and any future contract or tax wording.

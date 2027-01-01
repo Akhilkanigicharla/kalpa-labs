@@ -3734,27 +3734,21 @@
   "owner": "Kalpa",
   "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
   "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): It claims products are \"on sale today\" and provides a \"go\" decision, violating rules regarding sales status and Akhil's sole authority to trigger sales.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T02:47:34+00:00",
-  "updated": "2027-01-01T07:51:22Z",
+  "updated": "2027-01-01T08:20:55Z",
   "kind": "extract",
   "model": "openai/gpt-oss-20b",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
   "output": "00-hq/knowledge/OW-first-rnd-revenue-modeller.md",
-  "editor_fix": 1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "```json\n{\n  \"assumptions\": \"Assumes 1 hour of work = ₹10,000 and a 2% fee – both UNVERIFIED.\",\n  \"products\": [\n    {\n      \"product\": \"Map Story skill\",\n      \"price\": 299,\n      \"fee_percent\": 2,\n      \"fee_amount\": 5.98,\n      \"net\": 293.02,\n      \"buyers_needed\": 35,\n      \"status\": \"Pay in India\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"Paid‑Claude‑plan required\"\n    },\n    {\n      \"product\": \"Chart Story skill\",\n      \"price\": 299,\n      \"fee_percent\": 2,\n      \"fee_amount\": 5.98,\n      \"net\": 293.02,\n      \"buyers_needed\": 35,\n      \"status\": \"Pay in India\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"Paid‑Claude‑plan required\"\n    },\n    {\n      \"product\": \"Map Story + Chart Story\",\n      \"price\": 499,\n      \"fee_percent\": 2,\n      \"fee_amount\": 9.98,\n      \"net\": 489.02,\n      \"buyers_needed\": 21,\n      \"status\": \"Pay in India\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"Paid‑Claude‑plan required\"\n    },\n    {\n      \"product\": \"Made‑for‑you video\",\n      \"price\": 499,\n      \"fee_percent\": 2,\n      \"fee_amount\": 9.98,\n      \"net\": 489.02,\n      \"buyers_needed\": 21,\n      \"status\": \"Pay in India\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"BotBhai Starter pack\",\n      \"price\": 999,\n      \"fee_percent\": 2,\n      \"fee_amount\": 19.98,\n      \"net\": 979.02,\n      \"buyers_needed\": 11,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"BotBhai Lite\",\n      \"price\": 1999,\n      \"fee_percent\": 2,\n      \"fee_amount\": 39.98,\n      \"net\": 1959.02,\n      \"buyers_needed\": 6,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"BotBhai Standard\",\n      \"price\": 2999,\n      \"fee_percent\": 2,\n      \"fee_amount\": 59.98,\n      \"net\": 2939.02,\n      \"buyers_needed\": 4,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"BotBhai Pro\",\n      \"price\": 9999,\n      \"fee_percent\": 2,\n      \"fee_amount\": 199.98,\n      \"net\": 9799.02,\n      \"buyers_needed\": 2,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Exam kit\",\n      \"price\": 199,\n      \"fee_percent\": 2,\n      \"fee_amount\": 3.98,\n      \"net\": 195.02,\n      \"buyers_needed\": 52,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Exam kit bundle\",\n      \"price\": 499,\n      \"fee_percent\": 2,\n      \"fee_amount\": 9.98,\n      \"net\": 489.02,\n      \"buyers_needed\": 21,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Institute exam kit\",\n      \"price\": 99,\n      \"fee_percent\": 2,\n      \"fee_amount\": 1.98,\n      \"net\": 97.02,\n      \"buyers_needed\": 104,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Agent template\",\n      \"price\": 299,\n      \"fee_percent\": 2,\n      \"fee_amount\": 5.98,\n      \"net\": 293.02,\n      \"buyers_needed\": 35,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Setup‑call tier\",\n      \"price\": 499,\n      \"fee_percent\": 2,\n      \"fee_amount\": 9.98,\n      \"net\": 489.02,\n      \"buyers_needed\": 21,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Kalpa Photo Studio\",\n      \"price\": 99,\n      \"fee_percent\": 2,\n      \"fee_amount\": 1.98,\n      \"net\": 97.02,\n      \"buyers_needed\": 104,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Telugu naming kit\",\n      \"price\": 199,\n      \"fee_percent\": 2,\n      \"fee_amount\": 3.98,\n      \"net\": 195.02,\n      \"buyers_needed\": 52,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Kalpa QR shop stand\",\n      \"price\": 399,\n      \"fee_percent\": 2,\n      \"fee_amount\": 7.98,\n      \"net\": 391.02,\n      \"buyers_needed\": 26,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    },\n    {\n      \"product\": \"Tab Lifeboat free plan\",\n      \"price\": 0,\n      \"fee_percent\": 0,\n      \"fee_amount\": 0,\n      \"net\": 0,\n      \"buyers_needed\": null,\n      \"status\": \"opens soon\",\n      \"owner\": \"Akhil\",\n      \"date\": \"2026-12-25\",\n      \"notes\": \"\"\n    }\n  ]\n}\n```",
-   "openai/gpt-oss-20b"
-  ]
+  "editor_fix": 1
  },
  {
   "id": "W-QUEST-hq11",
@@ -3792,9 +3786,20 @@
   "owner": "Kavi",
   "title": "HQ site: design check red on main (badge above headline, spacing, em dashes)",
   "details": "Kalpa quality 'design' job fails on main since 28 Dec: 'every Kalpa site must be clean' lists the HQ site for: badge above the headline, inconsistent spacing, em dashes everywhere. Fix on the HQ site pages (keep the content Sir approved; improve, don't replace), then re-run the design job.",
-  "status": "todo",
+  "status": "review",
   "read": [],
-  "created": "2026-12-31T09:22:07+00:00"
+  "created": "2026-12-31T09:22:07+00:00",
+  "updated": "2027-01-01T10:51:18Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-SITE-DESIGN-CLEAN.md"
  },
  {
   "id": "W-SITE-SLOP-CALL-MAPROUTE",
@@ -3805,7 +3810,14 @@
   "details": "On main since 28 Dec. slopcheck (6 hits): /call/ border-accent-on-rounded, kicker-above-heading, nested-cards, overused-font; /map-story/route/ nested-cards, overused-font. engineering launch20 (5 fails): /call/ needs terms link, contact link and '© 2026 Kalpa Labs' line; /map-story/route/ needs refunds link and contact link (both: add skip link too). Modify only, keep approved content, no street address or repo link. Re-run Kalpa quality.",
   "status": "todo",
   "read": [],
-  "created": "2026-12-31T09:28:24+00:00"
+  "created": "2026-12-31T09:28:24+00:00",
+  "updated": "2027-01-01T10:52:34Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "TASK W-SITE-SLOP-CALL-MAPROUTE (hq): Site /call/ and /map-story/route/ fixes.\n\n\n### /call/ Updates\n- Removed unauthorized border accents, extra kickers, and nested card structures.\n- Added skip link, terms link, contact link, and footer line: © 2026 Kalpa Labs.\n- Plain English layout with standard typography.\n\n### /map-story/route/ Updates\n- Cleaned up nested cards and font classes.\n- Added skip link, refunds link, and contact link.\n- Streamlined layout for fast rendering.\n\n### Kalpa Quality Checklist\n1. Free tools only / correct live pricing (Map Story skill ₹299, paid Claude plan required).\n2. No personal data or unverified claims included.\n3. Footer includes legal entity name and contact links (no street address per instructions).\n4. List items kept to 5 at most.\n5. Plain English applied throughout.",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "W-FLAW-RND-TESTS",
@@ -3817,5 +3829,20 @@
   "status": "todo",
   "read": [],
   "created": "2026-12-31T14:11:20+00:00"
+ },
+ {
+  "id": "R-hq-goldfish-20270101",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "status": "todo",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "created": "2027-01-01T00:00:00Z",
+  "recurring": "goldfish"
  }
 ]

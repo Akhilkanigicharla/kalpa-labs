@@ -1626,23 +1626,20 @@
   "owner": "Kalpa",
   "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T02:47:28+00:00",
-  "updated": "2027-01-01T07:52:53Z",
+  "updated": "2027-01-01T09:20:56Z",
   "kind": "extract",
-  "model": "gemma-4-31b-it",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 4,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the “Required visits: 1,200 total (600 per variant) to detect 5% lift with 95% confidence” line as **UNVERIFIED**.\n- Mark the “Duration: 7 days or until required visits are reached” line as **UNVERIFIED**.\n- Mark the “Pass Mark: Headline B must achieve at least 5% more clicks than Headline A” line as **UNVERIFIED** (it’s a design claim, not a verified fact).\n- Verify that no personal data (names, emails, phone numbers) appears; remove any if present.\n- Keep the entire draft in English (or the allowed mixed style) and ensure no price or sale language is added.",
-  "draft_prev": "One fair test. Which headline wins the click.\n\n**Test Card**\n- Product: Map Story\n- Target: Money\n- Metric: Order page opens\n- Pass Mark: UNVERIFIED\n- Checked by: rnd-gate\n\n**Experiment Design**\n- Headline A: [Current headline from 00-hq/site/map-story/index.html] — UNVERIFIED\n- Headline B: \"Data to maps—instantly.\"\n- Metric: Clicks to order page\n- Required visits: UNVERIFIED\n- Stop date: UNVERIFIED\n\nReady for rnd-gate.",
-  "best_rank": 14,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/OW-first-rnd-experiment.md"
  },
  {
   "id": "OW-first-sales-closer",
@@ -1651,10 +1648,20 @@
   "owner": "Kalpa",
   "title": "Account executive (Sales): Honest answers to the six reasons someone would not buy",
   "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T02:47:30+00:00",
-  "updated": "2027-01-01T06:52:26Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T09:22:14Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-closer.md"
  },
  {
   "id": "OW-first-sales-lead-research",
@@ -1663,8 +1670,20 @@
   "owner": "Kalpa",
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2027-01-01T02:47:31+00:00"
+  "status": "review",
+  "created": "2027-01-01T02:47:31+00:00",
+  "updated": "2027-01-01T10:51:45Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-lead-research.md"
  },
  {
   "id": "OW-first-sales-partnerships",
@@ -1674,7 +1693,14 @@
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2027-01-01T02:47:38+00:00"
+  "created": "2027-01-01T02:47:38+00:00",
+  "updated": "2027-01-01T10:53:01Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "# Partner Note: Map Story\n\nThis note is for exam teachers and video editors who want to partner with Kalpa Labs.\n\n## What you get\n* Commission: [To be decided by Akhil]\n* A tool to give your students or clients professional map visuals.\n* A way to turn data into visual stories quickly.\n\n## What you may say\n* The Map Story skill costs ₹299 in India.\n* The skill requires a paid Claude plan with code execution turned on.\n* A made-for-you map video costs ₹499 in India.\n* The made-for-you video does not require a Claude plan.\n* It turns data and stories into a map.\n\n## What you may not say\n* Do not promise guaranteed results or sales.\n* Do not say the skill works on the free Claude plan.\n* Do not offer discounts that Akhil has not approved.\n* Do not claim Kalpa Labs gives trading tips.\n* Do not mention WhatsApp Business API.",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "OW-qr-help-pages",

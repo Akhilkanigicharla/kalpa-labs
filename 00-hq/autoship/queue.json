@@ -91,8 +91,8 @@
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "d `test_js_import_scripts_http_forbidden` contain hardcoded external URLs (`http://kalpalabs.dpdns.org`) which violates the constraint against adding outside script references or network-related text in tests.; Th; gates: rules success, checks success, review failure, merge skipped (run 53112805272)",
    "title": "Chrome store rule check for a built extension folder",
    "why": "A rejected upload costs days. A check that reads the built extension catches the usual refusal reasons before anyone uploads.",
    "evidence": "ROADMAP A111",
@@ -110,7 +110,12 @@
     "python3 04-extensions/store-check/test_store_rules.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 2,
+   "coder_model": "qwen/qwen3.8-27b",
+   "last_try": "2027-01-01T10:31:26Z",
+   "merged_at": "2027-01-01 16:24 IST",
+   "merged_sha": "71cd3bd71be9d38ce96ee66219d17225881e6a65",
+   "tested_sha": "2398a1f1158f0738fc52521327f524f439e10f96"
   },
   {
    "id": "T-b6-spend-jump",

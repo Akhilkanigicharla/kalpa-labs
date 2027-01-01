@@ -1,0 +1,58 @@
+"""A659: proves KalpaOne equal to the separate bots, part by part: the bots' own code over the same 1-minute prices, every trade set beside the other's; then KalpaOne in full.
+Usage: one_check.py WORK_DIR (m1.bin, gate.csv, slow.csv, years.csv, walk.mqh as run_check.py leaves them) [FROM_SECONDS]. Simulated. Research only: no server, no orders."""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+OFF = ["InpFormula", "InpGrid", "InpMartingale", "InpHedge", "InpRules", "InpHalf", "InpSetups"]
+FREE = ["InpMaxDay=1000000", "InpPartLosers=1000000", "InpDayStopPct=1e9", "InpFixedLot=0.01"]                 # with $100 million: no account limit is ever reached, every signal shows
+G4 = "kalpa_gold4/KalpaGold4.mq5"
+PAIRS = {"Formula": (["InpFormula"], 0, G4, [], 770400), "Grid": (["InpGrid"], 10, G4, ["InpMagicBase=770500", "InpGrid=5", "InpMaxDay=15"], 770500), "Martingale": (["InpMartingale"], 20, G4, ["InpMagicBase=770550", "InpMartingale=true"], 770550), "Hedge": (["InpHedge"], 30, G4, ["InpMagicBase=770560", "InpHedge4=true", "InpMaxDay=15"], 770560),
+         "Rules": (["InpRules"], 100, "kalpa_everything/KalpaExtra.mq5", ["InpDayStopOwn=true"], 770800), "Half": (["InpHalf"], 200, "kalpa_half/KalpaHalf.mq5", ["InpVega=false"], 770900)}
+
+
+def say(k, v): print(f"{k} {v}", flush=True)
+
+
+def play(name, src, args, out, money, start="0"):
+    subprocess.run([sys.executable, str(HERE / "to_cpp.py"), str(HERE.parent / src), str(out / f"{name}.cpp"), str(out / "walk.mqh"), *args], check=True); subprocess.run(["g++", "-O2", "-std=c++17", "-w", f"-I{HERE}", "-o", str(out / name), str(out / f"{name}.cpp")], check=True)
+    p = subprocess.run([str(out / name), str(out / "m1.bin"), str(out / "gate.csv"), str(out / f"{name}.csv"), money, str(out)], check=True, capture_output=True, text=True, env={**os.environ, "KALPA_FROM": start}); f = out / f"{name}.csv"
+    t = pd.read_csv(f, names=["magic", "t_in", "t_out", "side", "entry", "stop", "exit", "usd", "how", "note", "lot"]) if f.stat().st_size else pd.DataFrame(columns=["magic", "t_in", "t_out", "side", "entry", "stop", "exit", "usd", "how", "note", "lot"]); return t, p.stdout
+
+
+def same(a, b, cols):
+    """How many trades are the same in every one of these columns, and how many each side has alone."""
+    k = [tuple(x) for x in a[cols].round(2).itertuples(index=False)]; q = [tuple(x) for x in b[cols].round(2).itertuples(index=False)]; x = pd.Series(k).value_counts(); y = pd.Series(q).value_counts(); both = int(pd.concat([x, y], axis=1).fillna(0).min(axis=1).sum()); return dict(one_bot=len(k), separate=len(q), same=both, share=round(both / max(len(k), len(q), 1), 4))
+
+
+def table(t, years=((2013, 2017), (2018, 2024), (2025, 2026), (2013, 2021), (2022, 2024))):
+    d = pd.to_datetime(t.t_out, unit="s"); r = t.usd / ((t.entry - t.stop).abs() * 100 * t.lot); z = {}
+    for a, b in years: k = (d.dt.year >= a) & (d.dt.year <= b); c = t.usd[k].cumsum(); z[f"{a}-{b}"] = [int(k.sum()), int((r[k] >= .25).sum()), int(((r[k] > 0) & (r[k] < .25)).sum()), int((r[k] <= 0).sum()), round(float(t.usd[k].sum())), round(float((c.cummax().clip(lower=0) - c).max())) if k.any() else 0]
+    return z
+
+
+def pair(item):
+    name, (on, off, src, args, base), out, start = item; one = ["InpMode=ONE_SWITCHES", *[f"{x}=false" for x in OFF if x not in on]]; res = {}
+    for tag, extra, money in (("no limits", FREE, "1e8"), ("with the limits", [], "9777")):
+        a, _ = play(f"one{name}{tag[:2]}", "kalpa_one/KalpaOne.mq5", one + extra, out, money, start); b, _ = play(f"sep{name}{tag[:2]}", src, [y for y in args if y.split("=")[0] not in [x.split("=")[0] for x in extra]] + [x for x in extra if not (src == G4 and x.startswith("InpPartLosers"))], out, money, start)
+        a["part"], b["part"] = a.magic - 771000 - off, b.magic - base; res[tag] = same(a, b, ["part", "t_in", "side", "entry", "stop"]), same(a, b, ["part", "t_in", "t_out", "side", "entry", "stop", "exit", "lot"]), int(((a.usd <= 0) & (a.how != "stop")).sum()), a, b
+    return name, res
+
+
+def main(work, start="0"):
+    out = Path(work); items = [(k, v, out, start) for k, v in PAIRS.items()]
+    for name, res in ThreadPoolExecutor(4).map(pair, items):
+        for tag, (x, y, bad, a, b) in res.items(): say(f"EQUAL | {name} | {tag} | entries; entries, exits and lots; losers the one bot closed itself", [x, y, bad]); say(f"TABLE | {name} | {tag} | one bot; separate", [table(a), table(b)])
+    for mode, tag in (("ONE_ALL", "everything on"), ("ONE_BRAIN_AND_FORMULA", "January's parts")):
+        t, log = play(f"full{mode}", "kalpa_one/KalpaOne.mq5", [f"InpMode={mode}", "InpSetups=false"], out, "9777", start); d = pd.to_datetime(t.t_in, unit="s").dt.normalize(); say(f"FULL | {tag} | orders, real wins, tiny wins, losers, dollars, worst drop", table(t)); say(f"FULL | {tag} | busiest day, losers the bot closed itself, its words", [int(d.value_counts().max()) if len(d) else 0, int(((t.usd <= 0) & (t.how != "stop")).sum()), log.replace("\n", " | ")[:900]])
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

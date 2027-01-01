@@ -33,18 +33,23 @@ int LosersInARow(const int id)                                                  
      } return n;
   }
 
+int Waiting()                                                                                                          // orders of this bot that wait for their price: they count as trades of the day already
+  {
+   int n = 0; for(int i = OrdersTotal() - 1; i >= 0; i--) if(OrderGetTicket(i) > 0 && OrderGetInteger(ORDER_MAGIC) >= InpMagicBase && OrderGetInteger(ORDER_MAGIC) < InpMagicBase + ONE_N && OrderGetString(ORDER_SYMBOL) == _Symbol) n++; return n;
+  }
+
 // every part's trade goes through here
 bool Open(SWant &w)
   {
    int id = w.id, side = w.side; if(!OneOn(id) || Count(id) > 0 || TimeCurrent() - lastTry[id] < 60) return false; lastTry[id] = TimeCurrent();
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid, stop = w.stop > 0 ? w.stop : e - side * w.dist, R = side * (e - stop), eq = AccountInfoDouble(ACCOUNT_EQUITY), atRisk = OpenRisk(), room = Room(eq, atRisk), per = Money(), lot = InpFixedLot, mn = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), size = w.size;
-   int opened, lost, n = MathMax(1, w.orders); Today(opened, lost, id);
-   string why = Killed() ? "kill switch" : TimeCurrent() < pauseTill ? "pause after refused orders" : OppositeOpen(side) || (InpNoOpposite && w.both) ? "the firm forbids a buy and a sell at once" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= InpPartLosers ? "two losers today" : ownDay <= -InpDayStopPct / 100 * dayStart ? "day stop" : InpDayEquityPct > 0 && eq <= dayStart * (1 - InpDayEquityPct / 100) ? "the account is down for the day" : "";
+   int opened, lost, n = MathMax(1, w.orders); Today(opened, lost, id); opened += Waiting();
+   string why = Killed() ? "kill switch" : TimeCurrent() < pauseTill ? "pause after refused orders" : OppositeOpen(side) || (InpNoOpposite && w.both) ? "the firm forbids a buy and a sell at once" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened + (w.both ? 2 : 0) >= InpMaxDay ? "trades a day" : lost >= InpPartLosers ? "two losers today" : ownDay <= -InpDayStopPct / 100 * dayStart ? "day stop" : InpDayEquityPct > 0 && eq <= dayStart * (1 - InpDayEquityPct / 100) ? "the account is down for the day" : "";
    if(why == "" && InpFixedLot <= 0)
      {
       if(size <= 0) size = BrainSize(InpMagicBase + First(id), InpMagicBase + Last(id), InpMagicBase + id, side, R); else brainSaid = StringFormat("half-hour brain %.1fx", size);
       if(id >= 20 && id < 30) { int q = LosersInARow(id); size *= q == 0 ? 0.25 : q == 1 ? 0.5 : 1.0; brainSaid += StringFormat(", %d losers in a row", q); } if(id >= 100 && id < 200 && vegaWay != 0) { size *= 1 + 0.5 * side * vegaWay; brainSaid += side * vegaWay > 0 ? ", vega agrees" : ", vega against"; }
-      while(true) { lot = DynamicLot(w.budget, size, R, per, InpMaxLot, n); if(n == 1 || (lot >= mn && LadderRisk(R, n) * per * lot <= room && opened + n <= InpMaxDay)) break; n = n > 3 ? 3 : 1; }      // a grid shares one trade's risk: 5 orders, then 3, then 1
+      while(true) { lot = DynamicLot(w.budget / w.units, size, R, per, InpMaxLot, n); if(n == 1 || (lot >= mn && LadderRisk(R, n) * per * lot <= room && opened + (w.both ? 3 : n) <= InpMaxDay)) break; n = n > 3 ? 3 : 1; }      // a grid shares one trade's risk: 5 orders, then 3, then 1
      }
    if(why == "" && lot < mn) why = "0.01 lot is over the trade's budget"; if(why == "") { lot = Affordable(side, lot, e, MathMax(n, w.units)); if(lot < mn) why = "not enough free margin"; }
    if(why == "" && LadderRisk(R, n) * per * lot * w.units > room) { lot = MathFloor(room / (LadderRisk(R, n) * per * w.units) / 0.01 + 1e-9) * 0.01; if(lot < mn) why = "2% limit or the firm's limit"; }

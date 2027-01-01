@@ -28,7 +28,8 @@ struct SWant { int id, side, orders; double stop, dist, budget, size, goalR, goa
 CTrade   T;
 datetime dayNow = 0, lastTry[ONE_N], lastTick = 0, pauseTill = 0, lastModify = 0;
 double   dayStart = 0, ownDay = 0;
-int      refused = 0, staleSaid = 0;
+int      refused = 0;
+double   vegaWay = 0;                         // +1 good for buys, -1 good for sells, set once a day by the rules's day start
 string   lastSaid = "";
 
 double Norm(const double x) { return NormalizeDouble(x, _Digits); }

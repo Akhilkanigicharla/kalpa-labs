@@ -22,7 +22,7 @@ enum { MODE_HIGH, MODE_LOW, INIT_SUCCEEDED = 0, INIT_FAILED, INIT_PARAMETERS_INC
        POSITION_SYMBOL, POSITION_MAGIC, POSITION_TYPE, POSITION_TYPE_BUY = 0, POSITION_TYPE_SELL = 1, POSITION_PRICE_OPEN = 100, POSITION_SL, POSITION_TP, POSITION_VOLUME, POSITION_PROFIT, POSITION_SWAP, POSITION_TIME, POSITION_COMMENT, ORDER_SYMBOL, ORDER_MAGIC, ORDER_PRICE_OPEN, ORDER_SL, ORDER_VOLUME_CURRENT, ORDER_TIME_GTC,
        DEAL_MAGIC, DEAL_ENTRY, DEAL_ENTRY_IN = 0, DEAL_ENTRY_OUT = 1, DEAL_PROFIT = 200, DEAL_SWAP, DEAL_COMMISSION, DEAL_POSITION_ID, TRADE_RETCODE_DONE = 10009, TRADE_RETCODE_DONE_PARTIAL = 10010, FILE_READ = 1, FILE_WRITE = 2, FILE_TXT = 4, FILE_ANSI = 8, FILE_SHARE_READ = 16, FILE_SHARE_WRITE = 32, INVALID_HANDLE = -1, TIME_DATE = 1, TIME_MINUTES = 2, TIME_SECONDS = 4 };
 template <class X> struct Arr : std::vector<X> { Arr() {} template <size_t N> Arr(const X (&a)[N]) : std::vector<X>(a, a + N) {} }; template <class X> inline int ArrayResize(Arr<X>& a, int n) { a.resize(n); return n; } template <class X> inline int ArraySize(const Arr<X>& a) { return (int)a.size(); } template <class X, size_t N> inline int ArraySize(const X (&)[N]) { return (int)N; }
-struct MqlRates { datetime time; double open, high, low, close; long long tick_volume; };
+struct MqlRates { datetime time; double open, high, low, close; long long tick_volume; int spread = 0; };
 struct MqlDateTime { int year, mon, day, hour, min, sec, day_of_week, day_of_year; };
 static const string _Symbol = "XAUUSD"; static const int _Digits = 2; static const double _Point = 0.01;
 
@@ -105,3 +105,8 @@ struct CTrade
    bool OrderDelete(ulong k) { for(size_t i = 0; i < sh::W.size(); i++) if(sh::W[i].k == k) { sh::W.erase(sh::W.begin() + i); return true; } return false; } bool PositionModify(ulong k, double sl, double tp) { for(auto& p : sh::P) if(p.k == k) { p.sl = sl; p.tp = tp; return true; } return false; }
    bool PositionClose(ulong k) { for(size_t i = 0; i < sh::P.size(); i++) if(sh::P[i].k == k) { sh::shut(i, sh::P[i].side > 0 ? sh::bid : sh::ask, "own exit"); return true; } return false; }
   };
+// what only KalpaOne asks for: margin is never short here, the timer never runs
+enum { ACCOUNT_MARGIN_FREE = 900, ORDER_TYPE_BUY = 0, ORDER_TYPE_SELL = 1, TERMINAL_NOTIFICATIONS_ENABLED, TERMINAL_CONNECTED, TERMINAL_TRADE_ALLOWED, MQL_TRADE_ALLOWED, SYMBOL_TIME = 901, DEAL_SYMBOL, DEAL_TYPE, DEAL_TYPE_BUY = 0, DEAL_TIME = 905, DEAL_VOLUME, DEAL_PRICE }; enum ENUM_DAY_OF_WEEK { SUNDAY };
+inline bool OrderCalcMargin(int, const string&, double, double, double& m) { m = 0; return true; } inline int TerminalInfoInteger(int) { return 1; } inline int MQLInfoInteger(int) { return 1; } inline bool SendNotification(const string&) { return true; } inline long long ChartID() { return 1; } inline datetime TimeLocal() { return sh::now; } inline datetime TimeTradeServer() { return sh::now; }
+inline bool SymbolInfoSessionTrade(const string&, ENUM_DAY_OF_WEEK, uint, datetime&, datetime&) { return false; } inline void EventSetTimer(int) {} inline void EventKillTimer() {} inline string HistoryDealGetString(ulong, int) { return _Symbol; } inline int StringReplace(string&, const char*, const char*) { return 0; }
+static const double EMPTY_VALUE = 1.7976931348623157e308;

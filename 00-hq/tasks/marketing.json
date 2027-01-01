@@ -11538,8 +11538,13 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md"
   ],
-  "updated": "2027-01-01T12:54:42Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-01T13:31:03Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "IMAGE 1: Editorial UI illustration. A minimalist tablet interface showing a vintage map with amber-colored paths. Deep slate background. High contrast, uncluttered. Text \"Map Story\" in amber. | ALT: A tablet interface showing a vintage map with amber paths on a dark slate background.\nIMAGE 2: Editorial UI illustration. A vintage map with amber-colored text overlays at the bottom. Deep slate background. High contrast, uncluttered. Text \"Map Story\" in amber. | ALT: A vintage map with amber subtitle overlays on a dark slate background.\nIMAGE 3: Editorial illustration. A vintage-style map with an amber route line tracing a path across a coastline. Deep slate background. High contrast, uncluttered. Text \"History\" in amber. | ALT: A vintage coastal map with an amber route line on a dark slate background.",
+   "gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "M-b8-map-story-2026w53-telugu",
@@ -11564,6 +11569,13 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/marketing/skills/human-content.md"
+  ],
+  "updated": "2027-01-01T13:33:44Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "POST 1 TE | channels: telegram\nమ్యాప్ యానిమేషన్లు చేయడానికి పెద్ద ఖర్చు గానీ, టెక్నికల్ నాలెడ్జ్ గానీ అక్కర్లేదు.\n1. ఏమీ ఇన్‌స్టాల్ చేయకుండానే Claude యాప్‌లో Map Story స్కిల్‌ను యాడ్ చేయండి.\n2. పాతకాలపు మ్యాప్ వీడియోలు చేయడానికి పెయిడ్ Claude ప్లాన్‌లో code execution ఆన్ చేయండి.\n3. పెయిడ్ Claude ప్లాన్ లేకపోతే, మీ కోసం తయారు చేసే వీడియోను ఎంచుకోండి.\nClaude అనేది Anthropic ట్రేడ్‌మార్క్.\nhttps://kalpalabs.dpdns.org/map-story\n\nPOST 2 TE | channels: telegram\nమీ ఛానెల్ కోసం పాతకాలపు మ్యాప్ వీడియోలు పొందడానికి రెండు మార్గాలు.\n1. మీ యానిమేటెడ్ మ్యాప్‌పై పదం పదానికి సబ్‌టైటిల్స్ కోసం ఇంగ్లీష్, తెలుగు లేదా హిందీ ఎంచుకోండి.\n2. Code execution ఆన్ చేసిన పెయిడ్ Claude ప్లాన్‌లో Map Story స్కిల్‌ను రన్ చేయండి.\n3. లేదా Claude ప్లాన్ అవసరం లేకుండా, మీ కోసం తయారు చేసే వీడియోను అడగండి.\nClaude అనేది Anthropic ట్రేడ్‌మార్క్.\nhttps://kalpalabs.dpdns.org/map-story\n\nPOST 3 TE | channels: telegram\nసింపుల్ మ్యాప్ ఎక్స్‌ప్లైనర్ల కోసం ఎక్కువ ఫీజులు కట్టకండి.\n1. దండి యాత్ర లాంటి చరిత్ర అంశాలపై యానిమేటెడ్ పాతకాలపు మ్యాప్ ఎక్స్‌ప్లైనర్లు చేయండి.\n2. Code execution ఆన్ చేసిన పెయిడ్ Claude ప్లాన్‌లో Map Story స్కిల్‌ను వాడండి.\n3. లేదా ఇంగ్లీష్, తెలుగు, హిందీ సబ్‌టైటిల్స్‌తో మీ కోసం తయారు చేసే వీడియోను ఆర్డర్ చేయండి.\nhttps://kalpalabs.dpdns.org/map-story",
+   "gemini-4-hydrogen"
   ]
  },
  {

@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "msg-20270101T143210Z-claude-b3aae9",
+ "thread": "handover-gold-brain",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-01T14:32:10.769788+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Task: One final gold bot that combines all gold versions, tested by both sides\nUrgent: 1\nDue: 2027-01-04\nDone: the 67% module's rules, numbers and code are with Antigravity (job 12)\nFiles: private gold folder: hb1-1-rules.txt first, then hb1-2-numbers.txt\nQuestions for Akhil: see the private Doc\nNever: change the stop steps or the 2% limit; call a simulated number real; go live\nPrivate Doc: handover-gold in the gold folder",
+ "next": [
+  "Job 12 in the private Doc: prices, rebuild, attack, improve",
+  "Then the combined bot's pack, when it stands in the gold folder"
+ ],
+ "refs": []
+}

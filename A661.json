@@ -1,0 +1,11 @@
+{
+ "id": "A661",
+ "title": "Gold: the brain learns again every weekend (pull requests 436 and 459)",
+ "next": [
+  "read the newest gold-weekend log, hand the two brain files to the demo, start gold-weekend by hand each Saturday until 459 is merged"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-01T15:30:20+00:00",
+ "at": "2027-01-01T15:30:20+00:00"
+}

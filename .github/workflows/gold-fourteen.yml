@@ -124,7 +124,7 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: { name: kronos, path: /tmp/kronos }
-      - run: python3 -u -W ignore research/fourteen.py prep $ARGS /tmp/prep
+      - run: python3 -u -W ignore research/fourteen.py prep ${{ env.ARGS }} /tmp/prep
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: prep, path: /tmp/prep, retention-days: 30 }
@@ -192,7 +192,7 @@ jobs:
               fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4); rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
           pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False)
           PY
-      - run: python3 -u -W ignore research/fourteen.py test $ARGS /tmp/prep /tmp/out /tmp/tab/tabicl.npz /tmp/model/model.csv
+      - run: python3 -u -W ignore research/fourteen.py test ${{ env.ARGS }} /tmp/prep /tmp/out /tmp/tab/tabicl.npz /tmp/model/model.csv
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: gold-fourteen, path: /tmp/out, retention-days: 30 }

@@ -1,5 +1,5 @@
 # The gold brain's weekend relearn for Monday 2027-01-04
-Made 2027-01-01 16:45 UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.
+Made 2027-01-01 17:02 UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.
 
 ## The brain that picks the lot
 - Kept for Monday: **the new brain**
@@ -15,7 +15,7 @@ Made 2027-01-01 16:45 UTC on a cloud machine, market closed. Simulated lessons, 
 - learning every weekend was not worse than standing still: yes
 - its picks did not do clearly worse than the old brain's: yes
 - trades about as often: yes
-- Skill test: RESTS until the next weekend, because its ranking over the last 13 weeks is under 0.51 (0.4951); 0.5 is no skill
+- Skill test: RESTS until the next weekend, because over the last 13 weeks it ranked under 0.51 (ranking 0.4951, 0.5 is no skill)
 
 ## The numbers
 - PRICES: {'source': "the broker's own 1-minute prices after the public file's last minute", 'public_file_ends': '2026-12-11 20:07:00', 'minutes_added': 17199, 'last': '2027-01-01 01:00:00', 'minutes_in_both': 67586, 'broker_minus_public_in_dollars': [-0.32, -0.13, 0.04]}

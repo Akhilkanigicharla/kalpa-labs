@@ -1,0 +1,47 @@
+# A606 (1 Jan 2027): read-only copy of the demo broker's prices (gold 1-minute, hourly EURUSD, USDJPY, silver) for the gold brain's
+# weekend relearn. KalpaExport runs in the second MT5 copy (07-trading/ea/cloud/mt5_export.sh), never on the live charts, places no order.
+# The files go gzipped to branch mt5-tester-results, folder prices/.
+name: mt5-export
+on:
+  push: { branches: [mt5-export-run] }
+  workflow_dispatch:
+    inputs:
+      jobs: { description: "symbol:tf:from,...", type: string, default: "XAUUSD:M1:2026.10.01,EURUSD:H1:2026.01.01,USDJPY:H1:2026.01.01,XAGUSD:H1:2026.01.01" }
+permissions: { contents: write }
+concurrency: { group: mt5-tester, cancel-in-progress: false }
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kit
+        run: mkdir -p kit && cp -r 07-trading/ea/kalpa_export kit/ && (cd kit && zip -qr ../export_kit.zip .) && ls -la export_kit.zip
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+        run: |
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Export on the server and fetch the files
+        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", JOBS: "${{ inputs.jobs || 'XAUUSD:M1:2026.10.01,EURUSD:H1:2026.01.01,USDJPY:H1:2026.01.01,XAGUSD:H1:2026.01.01' }}" }
+        run: |
+          set -euo pipefail
+          [[ "$JOBS" =~ ^[A-Z0-9:.,]+$ ]] || { echo "::error::bad jobs"; exit 1; }
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          scp "${O[@]}" export_kit.zip 07-trading/ea/cloud/mt5_export.sh "$U@$HOST:~/"
+          # shellcheck disable=SC2029
+          ssh "${O[@]}" "$U@$HOST" "rm -f ~/kalpa-export.log; sudo nohup bash ~/mt5_export.sh ~/export_kit.zip $JOBS > ~/kalpa-export.log 2>&1 < /dev/null &"
+          for _ in $(seq 1 70); do sleep 20; out="$(ssh "${O[@]}" "$U@$HOST" 'cat ~/kalpa-export.log' 2>/dev/null || true)"; grep -q "^FILES \|^no second\|not in the kit\|^bad" <<<"$out" && break; done
+          echo "$out" | sed -E 's/[0-9]{7,}/(n)/g'
+          F="$(sed -n 's/^FILES //p' <<<"$out" | tail -1)"; [ -n "$F" ] || { echo "::error::export did not finish"; exit 1; }
+          mkdir -p prices
+          ssh "${O[@]}" "$U@$HOST" "sudo tar -C \"$F\" -czf - \$(sudo ls \"$F\" | grep '^prices_.*\\.csv$')" > prices.tgz
+          tar -xzf prices.tgz -C prices; ls -la prices; for f in prices/*.csv; do gzip -9 "$f"; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin mt5-tester-results 2>/dev/null; then git checkout -q -B mt5-tester-results origin/mt5-tester-results
+          else git checkout -q --orphan mt5-tester-results; git rm -rq --cached .; fi
+          mkdir -p broker-prices; cp prices/*.csv.gz broker-prices/; git add broker-prices
+          git commit -qm "Demo broker prices for the relearn (run ${GITHUB_RUN_ID})"; git push -q origin HEAD:mt5-tester-results
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/oracle

@@ -8,6 +8,7 @@ on:
       - "07-trading/ea/kalpa_gold4/*.mq*"
       - "07-trading/ea/kalpa_half/*.mq*"
       - "07-trading/ea/kalpa_everything/*.mq*"
+      - "07-trading/ea/kalpa_export/*.mq*"
       - ".github/workflows/kalpa-gold4-compile.yml"
   workflow_dispatch:
 permissions:
@@ -57,7 +58,7 @@ jobs:
         shell: pwsh
         run: |
           $dir = "C:\Program Files\MetaTrader 5"; $bad = 0
-          foreach ($b in @("kalpa_gold4\KalpaGold4", "kalpa_half\KalpaHalf", "kalpa_everything\KalpaExtra")) {
+          foreach ($b in @("kalpa_gold4\KalpaGold4", "kalpa_half\KalpaHalf", "kalpa_everything\KalpaExtra", "kalpa_export\KalpaExport")) {
             $src = Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\$b.mq5"; $log = Join-Path $env:GITHUB_WORKSPACE "07-trading\ea\$b.log"
             Start-Process -FilePath "$dir\MetaEditor64.exe" -ArgumentList "/compile:`"$src`"", "/include:`"$env:MQL5_INC`"", "/log:`"$log`"" -Wait
             if (-not (Test-Path $log)) { Write-Host "$b : MetaEditor wrote no log"; $bad = 1; continue }
@@ -74,6 +75,6 @@ jobs:
         shell: bash
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f 07-trading/ea/kalpa_gold4/KalpaGold4.ex5 07-trading/ea/kalpa_half/KalpaHalf.ex5 07-trading/ea/kalpa_everything/KalpaExtra.ex5 07-trading/ea/*/*-compile-log.txt
+          git add -f 07-trading/ea/kalpa_gold4/KalpaGold4.ex5 07-trading/ea/kalpa_half/KalpaHalf.ex5 07-trading/ea/kalpa_everything/KalpaExtra.ex5 07-trading/ea/kalpa_export/KalpaExport.ex5 07-trading/ea/*/*-compile-log.txt
           git diff --cached --quiet || git commit -m "A604: KalpaGold4, KalpaHalf, KalpaExtra .ex5 compiled by MetaEditor (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

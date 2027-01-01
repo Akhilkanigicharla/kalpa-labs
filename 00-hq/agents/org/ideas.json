@@ -8705,6 +8705,38 @@
    "rice": 0.0,
    "id": "IDEA0543",
    "at": "2027-01-01T04:56:29Z"
+  },
+  {
+   "title": "Outreach Writer Performance Dashboard",
+   "kind": "extension",
+   "why": "The Outreach writer role shows the highest volume (39 tasks) and best quality (23 good, 4.0 stars) compared to other roles which have 1-2 tasks and 0 good. A browser extension that visualizes this specific high-performing workflow can be sold to sales teams to replicate the success of the 'good' tasks, turning an internal metric into a sellable tool.",
+   "by": "sales-deal-desk",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0544",
+   "at": "2027-01-01T05:25:47Z"
+  },
+  {
+   "title": "Low-Volume Role Audit Process",
+   "kind": "process",
+   "why": "Roles like Lead researcher, Account executive, and Deal desk have only 1 task each with 0 'good' outcomes and low ratings (3.0-3.5 stars). This indicates a lack of reliability or clear success criteria. Implementing a strict QA process for these low-volume roles will stop lost sales due to poor initial outputs and improve the overall professional reputation of the service.",
+   "by": "sales-deal-desk",
+   "reach": 100.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0545",
+   "at": "2027-01-01T05:25:47Z"
   }
  ]
 }

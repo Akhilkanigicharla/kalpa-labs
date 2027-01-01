@@ -150,7 +150,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Know when a lead asks us to stop, in five languages",
    "why": "A lead who says stop must never hear from us again, also when they say it in Telugu, Hindi, Tenglish or Hinglish.",
@@ -169,7 +169,13 @@
     "python3 01-botbhai/botbhai/leadfinder/test_opt_out.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "openai/gpt-oss-120b",
+   "last_try": "2027-01-01T10:57:18Z",
+   "pr": 452,
+   "merged_at": "2027-01-01 16:51 IST",
+   "merged_sha": "db4970553a9de68d302137673f9c2408f0680b2d",
+   "tested_sha": "e0759a32bbef63b5d157e6b989977f1d0f3d768c"
   },
   {
    "id": "T-A543-1225",

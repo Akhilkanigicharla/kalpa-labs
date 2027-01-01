@@ -3451,16 +3451,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "source_task": "K014",
   "lane": "oldest",
-  "updated": "2027-01-01T10:52:52Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Scope: `00-hq/knowledge/K014.md` · Legal check of Ledger Peaks free AI-cost X-ray offer and LinkedIn message\nFindings (max 10, P0 first):\n1. P0 · L11 · \"Free AI-cost X-ray for Indian AI startups.\" · Rule: Disguised ads: Ads styled as services or organic offers must be clearly identifiable as promotional content · Fix: Label the post clearly as a promotional service offer from Kalpa Labs.\n2. P0 · L26 · \"Send one usage export (OpenAI or Anthropic usage export, LiteLLM spend log, Langfuse export or a CSV).\" · Rule: Privacy: Data collection requests must state purpose, retention, deletion route and contact · Fix: Add a direct link to the privacy notice covering purpose, data retention, deletion route, and contact details.\n3. P1 · L27 · \"send last month's usage export (metadata only, no prompts) and I'll send back your costs\" · Rule: Consent: Marketing and data collection opt-in must be explicit and separate · Fix: Add an explicit separate consent checkbox or opt-in mechanism before accepting user data exports.\n\nFacts check: match (not on sale, offered as a free review).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - handles external data ingestion of startup usage logs.",
-   "gemini-3.5-flash-lite"
-  ]
+  "updated": "2027-01-01T11:22:14Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-K014.md"
  }
 ]

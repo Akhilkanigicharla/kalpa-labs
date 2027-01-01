@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-K014 · Legal check of K014 (b6): Ledger Peaks free AI-cost X-ray: one-page offer + LinkedIn messa
+_2027-01-01T11:22:14Z · `00-hq/knowledge/L-K014.md`_
+- 1. P0 · L11 · "Free AI-cost X-ray for Indian AI startups." · Rule: Disguised ads: Ads styled as services or organic offers must be clearly identifiable as promotional content · Fix: Label the post clearly as a promotional service offer from Kalpa Labs.
+- 2. P0 · L26 · "Send one usage export (OpenAI or Anthropic usage export, LiteLLM spend log, Langfuse export or a CSV)." · Rule: Privacy: Data collection requests must state purpose, retention, deletion route and contact · Fix: Add a direct link to the privacy notice covering purpose, data retention, 
+- 3. P1 · L27 · "send last month's usage export (metadata only, no prompts) and I'll send back your costs" · Rule: Consent: Marketing and data collection opt-in must be explicit and separate · Fix: Add an explicit separate consent checkbox or opt-in mechanism before accepting user data exports.
+- Lawyer read: NEEDS LAWYER - handles external data ingestion of startup usage logs.
+
 ### L-K004 · Legal check of K004 (b1): BotBhai objection handling: the 12 things a Hyderabad salon owne
 _2027-01-01T10:51:34Z · `00-hq/knowledge/L-K004.md`_
 - 1. P0 · L3 · "Standard ₹2,999 setup + ₹1,499 a month, Lite ₹1,999 + ₹999 a month, or a ₹999 one-time Starter pack." · Rule: One final price; billing interval clear · Fix: State the exact billing terms and trial transition clearly.
@@ -154,10 +161,3 @@ _2026-12-28T00:56:17Z · `00-hq/knowledge/R-legal-pages-privacy-20261228.md`_
 - 1. **P0 · L1** · “© 2026 Kalpa Labs · Hyderabad ·” · Rule: footer must display **legal name, city, email** (§1) · Fix: replace footer text with
 - 2. **P0 · L2** · *Missing grievance‑officer line in footer* · Rule: site‑wide grievance officer name + contact (email/phone) required (§1, 3) · Fix: add to footer
 - 3. **P1 · L27** · “your tick on the consent box” · Rule: marketing opt‑in and WhatsApp opt‑in must be **separate** and never pre‑ticked (§3, 8; also L6) · Fix: add two unchecked boxes after the contact‑form consent, e.g.
-
-### L-OW-first-mkt-pr · Legal check of OW-first-mkt-pr (b4): PR and communications (Marketing): A launch note for 
-_2026-12-28T00:33:13Z · `00-hq/knowledge/L-OW-first-mkt-pr.md`_
-- 1. P0 · L1 · MISSING: email contact · Rule: Identity block needs legal name, city and email. · Fix: Add an email contact line under Address.
-- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer name, contact and 48 h / 1 month timeline must be shown. · Fix: Add grievance officer details.
-- 3. P0 · L7 · "Pro version: Opens soon." · Rule: Urgency or "opens soon" claim must be true and dated. · Fix: Replace with a dated launch line set by Akhil, or remove "Opens soon".
-- 4. P0 · L26 · "Data retention and deletion are handled locally by your browser storage." · Rule: Privacy notice must state retention and a user delete route. · Fix: Add how long tabs are kept and how a user deletes them.

@@ -1,0 +1,12 @@
+{
+ "id": "MKT-TESTORDER",
+ "title": "Map Story test order without payment (draft PR 471)",
+ "next": [
+  "reserve part of the free model allowance for customer video orders so a paid order never waits on other agents"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-01T21:08:42+00:00",
+ "pr": 471,
+ "at": "2027-01-01T21:08:42+00:00"
+}

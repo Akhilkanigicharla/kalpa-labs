@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "id": "msg-20270101T151433Z-claude-2f860f",
+ "thread": "handover-company-brain",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-01T15:14:33.148565+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "hq/work-record",
+ "commit": "",
+ "body": "Task: The company brain answers from one record of all work, and its helpers get the files they need\nUrgent: 2\nDone: on the 20 practice questions 19 are right, none wrong; empty model answers no longer count; the free Oracle server creator tries every 10 minutes\nFiles: pull requests 423 (the record), 417 (files for every job), 439 (database), 455 (creator install)\nQuestions for Akhil: the Oracle permission step at the laptop; three database secrets; the yes to each merge\nNever: merge 423 before the 20 unseen questions pass (18 right, none wrong); tune it on the unseen questions; touch a server",
+ "next": [
+  "Read the result of the unseen 20 questions on 423",
+  "If it passes, hunt for faults in 423 and write the answer with the five lines",
+  "Re-run 417's local-model check once; write a repair if it fails again on the same code"
+ ],
+ "refs": []
+}

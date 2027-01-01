@@ -132,6 +132,24 @@ jobs:
               if k is None or abs(k - 1) > .05: print(n, "does not fit its public file, left as it is", k); continue
               new = s[s.time > old.time.max()].copy(); new["close"] *= k; new.to_parquet(f"/tmp/fx/zz_live_{n}.parquet", index=False); print(n, "hours added", len(new), "scale", round(k, 5), "last", pd.to_datetime(new.time.max(), unit="s") if len(new) else None)
           PY
+      - name: The broker's own prices, where the demo server has written them (they go before gold futures and Yahoo)
+        run: |
+          mkdir -p /tmp/broker
+          if git fetch -q origin mt5-tester-results; then
+            for f in XAUUSD_M1 EURUSD_H1 USDJPY_H1 XAGUSD_H1; do
+              if git cat-file -e "FETCH_HEAD:broker-prices/prices_$f.csv.gz"; then git show "FETCH_HEAD:broker-prices/prices_$f.csv.gz" | gunzip > "/tmp/broker/prices_$f.csv"; fi
+            done
+          fi
+          python3 - <<'PY'
+          import glob, os, pandas as pd
+          for n, s in (("EURUSD_EURUSD", "EURUSD"), ("USDJPY_USDJPY", "USDJPY"), ("XAGUSD_Silver", "XAGUSD")):
+              p = f"/tmp/broker/prices_{s}_H1.csv"
+              if not os.path.exists(p): print(s, "no broker file"); continue
+              old = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(f"/tmp/fx/*{n}*.parquet")) if "zz_live" not in f]).drop_duplicates("time").sort_values("time"); b = pd.read_csv(p); t = pd.to_datetime(b.time_server, format="%Y.%m.%d %H:%M") - pd.Timedelta(hours=7)
+              u = pd.DatetimeIndex(t).tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC").tz_localize(None); ok = ~u.isna(); x = pd.DataFrame(dict(time=(u[ok] - pd.Timestamp(0)) // pd.Timedelta("1s"), close=b.close.values[ok].astype(float))); both = old.merge(x, on="time", suffixes=("", "_b")); k = float((both.close_b / both.close).median()) if len(both) > 100 else 0
+              new = x[x.time > old.time.max()]; print(s, "public file ends", pd.to_datetime(old.time.max(), unit="s"), "hours added", len(new), "broker against public", round(k, 5))
+              if abs(k - 1) < .02 and len(new): new.to_parquet(f"/tmp/fx/zz_live_{n}.parquet", index=False)
+          PY
       - name: The brain that is in use now
         run: |
           mkdir -p /tmp/old

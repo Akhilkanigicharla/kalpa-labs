@@ -22,7 +22,7 @@ jobs:
           done
           git clone -q --depth 1 -b gold-learn "https://github.com/$R" "$W/seen/branch"; rm -rf "$W/seen/branch/.git"
           find "$W/seen" -name '*.enc' | while read -r f; do n=$(echo "${f#"$W/seen/"}" | tr '/' '_'); mv "$f" "$W/lock/$n"; done
-          for f in "$W/lock/"*; do [ -e "$f" ] || continue; b=$(basename "$f" .enc); bash "$W/p.sh" open "$f" "$W/open/$b" 2>/dev/null && echo "opens: yes  ${b##*_}" || { echo "opens: NO  ${b##*_}"; rm -f "$W/open/$b"; }; done
+          for f in "$W/lock/"*; do [ -e "$f" ] || continue; b=$(basename "$f" .enc); if bash "$W/p.sh" open "$f" "$W/open/$b" 2>/dev/null; then echo "opens: yes  ${b##*_}"; else echo "opens: NO  ${b##*_}"; rm -f "$W/open/$b"; fi; done
           W="$W" python3 - <<'PY'
           import csv, json, os, re
           from pathlib import Path

@@ -3611,7 +3611,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "CEO-b1-20270101-2",
   "updated": "2027-01-02T02:23:26Z",
@@ -3629,7 +3629,10 @@
   "avoid_models": [
    "@cf/zai-org/glm-4.7-flash"
   ],
-  "output": "00-hq/knowledge/L-CEO-b1-20270101-2.md"
+  "output": "00-hq/knowledge/L-CEO-b1-20270101-2.md",
+  "reviewed": "2027-01-02T02:30:24Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-K009",

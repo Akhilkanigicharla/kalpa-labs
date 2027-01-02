@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T02:01:50Z",
+ "at": "2027-01-02T02:30:26Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -583,7 +583,7 @@
    "dept": "marketing",
    "stars": 3.0,
    "n": 87,
-   "rejected": 53
+   "rejected": 54
   },
   {
    "agent": "YouTube manager",
@@ -830,7 +830,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 101,
+   "n": 102,
    "rejected": 16
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-02T02:01:50Z",
+ "updated": "2027-01-02T02:30:26Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1729,10 +1729,10 @@
    "name": "Instagram manager",
    "dept": "marketing",
    "tasks": 87,
-   "good": 31,
+   "good": 30,
    "stars": 3.0,
-   "score": 3.05,
-   "rank_score": 0.2637,
+   "score": 3.03,
+   "rank_score": 0.2534,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 101,
-   "good": 81,
+   "tasks": 102,
+   "good": 82,
    "stars": 4.0,
-   "score": 4.04,
-   "rank_score": 0.7138,
+   "score": 4.05,
+   "rank_score": 0.7165,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2265,10 +2265,10 @@
   "security": 0.488,
   "design": 0.866,
   "content": 0.585,
-  "marketing": 0.585,
+  "marketing": 0.584,
   "sales": 0.553,
   "customer": 0.533,
   "finance": 0.452,
-  "legal": 0.738
+  "legal": 0.739
  }
 }

@@ -1,13 +1,13 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-02T02:01:50Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-02T02:30:26Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
 | 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 16 (16) | keep |
 | 2 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 35 (32) | keep |
 | 3 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
-| 4 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 101 (81) | keep |
+| 4 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 102 (82) | keep |
 | 5 | Product and UI designer (`design-ui`) | Design | ★★★★ 4.0 provisional | 9 (9) | keep |
 | 6 | Brand designer (`design-brand`) | Design | ★★★★ 4.0 provisional | 9 (9) | keep |
 | 7 | Voice and narration (`content-voice`) | Content | ★★★★ 4.0 provisional | 9 (9) | keep |
@@ -20,7 +20,7 @@ _Updated 2027-01-02T02:01:50Z. Stars from reviewer scores, real outcomes and Sir
 | 14 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
 | 15 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 16 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
-| 17 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 87 (31) | keep |
+| 17 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 87 (30) | keep |
 | 18 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 51 (19) | keep |
 | 19 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 5 (3) | keep |
 | 20 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |

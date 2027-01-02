@@ -1,4 +1,15 @@
-# Batch 8 (2 Jan 2027, asked by the gold brain thread via the coordinator): t4 Jan-Jun 2026, t1 and t2 Jul-Dec 2025, real ticks, $9,777
-real_one_t4 KalpaOne One_t4_formula_grid3_05_no_copy.set 2026.01.01 2026.06.30 4 9777
-real_one KalpaOne One_t1_formula_alone.set 2025.07.01 2025.12.31 4 9777
-real_one KalpaOne One_t2_formula_grid3_05.set 2025.07.01 2025.12.31 4 9777
+# 2 Jan 2027, asked by the gold brain thread via the coordinator. Real ticks (model 4), $9,777. Each part runs as its own job, one after another.
+# Part 1 = batch 8
+P1 real_one_t4 KalpaOne One_t4_formula_grid3_05_no_copy.set 2026.01.01 2026.06.30 4 9777
+P1 real_one KalpaOne One_t1_formula_alone.set 2025.07.01 2025.12.31 4 9777
+P1 real_one KalpaOne One_t2_formula_grid3_05.set 2025.07.01 2025.12.31 4 9777
+# Part 2 = batch 9
+P2 real_one_t4 KalpaOne One_t4_formula_grid3_05_no_copy.set 2025.07.01 2025.12.31 4 9777
+P2 real_one KalpaOne One_t1_formula_alone.set 2025.01.01 2025.06.30 4 9777
+P2 real_one KalpaOne One_t2_formula_grid3_05.set 2025.01.01 2025.06.30 4 9777
+# Part 3 = batch 10
+P3 real_one_t4 KalpaOne One_t4_formula_grid3_05_no_copy.set 2025.01.01 2025.06.30 4 9777
+P3 real_one_t4 KalpaOne One_t4_formula_grid3_05_no_copy.set 2026.07.01 2026.12.31 4 9777
+# Part 4 = what is left: t5 and t2 on the t5 build, Jan-Jun 2026
+P4 real_one_t5 KalpaOne One_t5_formula_gate.set 2026.01.01 2026.06.30 4 9777
+P4 real_one_t5 KalpaOne One_t2_formula_grid3_05.set 2026.01.01 2026.06.30 4 9777

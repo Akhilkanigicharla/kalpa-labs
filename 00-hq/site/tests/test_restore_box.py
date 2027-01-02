@@ -72,6 +72,8 @@ def play(browser, base, path, mode):
         assert page.evaluate("document.documentElement.scrollWidth") <= 391, f"{path} {mode}: sideways scroll"
         if opened == "#save":
             assert not page.locator("#paidFold").is_visible(), "the payment is in hand, and the page still asks whether it was paid"
+            lead = page.locator("#lead")
+            assert "Step 2: pay" not in lead.inner_text(), "the payment is in hand, and the page still says Step 2: pay"
             shot(page, f"4-paid-{mode}-brief-next")
             page.fill("#topic", "How the river reaches the sea")
             page.check("#agree")

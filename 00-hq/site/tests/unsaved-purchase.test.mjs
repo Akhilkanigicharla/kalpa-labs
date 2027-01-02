@@ -129,6 +129,14 @@ test("Map Story video: once the payment is in hand the page no longer asks 'Alre
   gone.restored(UNLOCK("mapstory-video")); await tick(); assert.equal(gone.$("paidFold").hidden, false, "the payment is not good any more: the line is back");
 });
 
+test("Map Story video: after payment is brought back, the page no longer says 'Step 2: pay'", async () => {
+  const p = standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf", "paidFold", "lead"], replies: ORDER });
+  assert.match(p.$("lead").textContent || "Step 1 of 2: tell us what the video is about. Step 2: pay.", /Step 2: pay/);
+  p.restored(UNLOCK("mapstory-video")); await tick();
+  assert.doesNotMatch(p.$("lead").textContent, /Step 2: pay/);
+  assert.equal(p.$("lead").textContent, "Tell us what the video is about.");
+});
+
 // The checkout page's own script, as the server sends it.
 const ENV = { RAZORPAY_KEY_ID: "rzp_test_abc123", RAZORPAY_KEY_SECRET: "s".repeat(24) };
 async function checkout(item, store) {

@@ -120,6 +120,7 @@
     $("last").hidden = !last; if (last) $("lastlink").href = last;
     $("bf").hidden = waiting; $("pay").hidden = !waiting;
     $("paidFold").hidden = !!vu;   // the payment is in hand: nothing to bring back
+    if ($("lead")) $("lead").textContent = vu ? "Tell us what the video is about." : "Step 1 of 2: tell us what the video is about. Step 2: pay. Your brief stays saved in this browser while you pay.";
     if (vu) $("save").textContent = "Send my brief";
     say($(waiting ? "pmsg" : "bmsg"), text || "", cls || "");
   }

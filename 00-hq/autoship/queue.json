@@ -205,15 +205,14 @@
    "created": "2026-12-25T00:11:50Z",
    "tries": 2,
    "coder_model": "gemma-4-31b-it",
-   "last_try": "2027-01-02T04:31:44Z",
-   "parked": ""
+   "last_try": "2027-01-02T04:31:44Z"
   },
   {
    "id": "T-A232-1225",
    "kind": "task",
    "product": "b4",
    "priority": "P2",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Add script to generate Netlify security headers file",
    "why": "Provides the first concrete step toward moving the Tab Lifeboat site to a host that sends required security headers, enabling automated verification that the headers are present before deployment.",
@@ -235,7 +234,13 @@
     "python3 04-extensions/site/test_generate_security_headers.py"
    ],
    "created": "2026-12-25T00:51:38Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-02T04:58:50Z",
+   "pr": 483,
+   "merged_at": "2027-01-02 10:52 IST",
+   "merged_sha": "135bb276101e1e4cc6746d82c8912202e7bcc452",
+   "tested_sha": "f9e10bf5a4fd2730f8d7c139c0b94025000b4fce"
   },
   {
    "id": "T-A349-1225",

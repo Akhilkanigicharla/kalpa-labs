@@ -9777,6 +9777,38 @@
    "rice": 0.0,
    "id": "IDEA0610",
    "at": "2027-01-02T02:01:52Z"
+  },
+  {
+   "title": "Support Quality Assurance Dashboard & Escalation API",
+   "kind": "api",
+   "why": "Support agent shows only 1/9 tasks rated 'good' (11%) and lowest rating (3.0 stars), indicating inconsistent support quality that likely causes churn and lost sales. A QA dashboard with auto-escalation rules and a sellable API for other SMBs would professionalize support and create revenue.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0611",
+   "at": "2027-01-02T03:02:15Z"
+  },
+  {
+   "title": "Proactive Customer Health Scoring & Automated Success Workflows",
+   "kind": "process",
+   "why": "Customer Success Manager (1/1 good) and Voice of Customer Analyst (0/1 good) show the function exists but lacks scale and systematic follow-up. Automated health scoring with triggered playbooks (onboarding, renewal, expansion) would increase NRR and reduce manual effort.",
+   "by": "cs-gate",
+   "reach": 300.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0612",
+   "at": "2027-01-02T03:02:15Z"
   }
  ]
 }

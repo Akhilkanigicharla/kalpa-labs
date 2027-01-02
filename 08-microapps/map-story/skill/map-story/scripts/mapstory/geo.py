@@ -26,13 +26,10 @@ SEAS = [
 
 
 ISO2_TO_ISO3 = {
-    "UK": "GBR", "GB": "GBR", "US": "USA", "IN": "IND", "PK": "PAK",
-    "FR": "FRA", "DE": "DEU", "IT": "ITA", "ES": "ESP", "CN": "CHN",
-    "JP": "JPN", "RU": "RUS", "AU": "AUS", "CA": "CAN", "NZ": "NZL",
-    "ZA": "ZAF", "BR": "BRA", "MX": "MEX", "ID": "IDN", "EG": "EGY",
-    "SA": "SAU", "AE": "ARE", "BD": "BGD", "LK": "LKA", "NP": "NPL",
-    "SG": "SGP", "MY": "MYS", "TH": "THA", "VN": "VNM", "KR": "KOR",
-    "TR": "TUR", "GR": "GRC", "NL": "NLD", "BE": "BEL", "CH": "CHE",
+    "UK": "GBR", "GB": "GBR", "US": "USA", "IN": "IND", "PK": "PAK", "FR": "FRA", "DE": "DEU", "IT": "ITA", "ES": "ESP",
+    "CN": "CHN", "JP": "JPN", "RU": "RUS", "AU": "AUS", "CA": "CAN", "NZ": "NZL", "ZA": "ZAF", "BR": "BRA", "MX": "MEX",
+    "ID": "IDN", "EG": "EGY", "SA": "SAU", "AE": "ARE", "BD": "BGD", "LK": "LKA", "NP": "NPL", "SG": "SGP", "MY": "MYS",
+    "TH": "THA", "VN": "VNM", "KR": "KOR", "TR": "TUR", "GR": "GRC", "NL": "NLD", "BE": "BEL", "CH": "CHE",
 }
 
 TELUGU_NAMES = {
@@ -53,6 +50,9 @@ EXTRA_FEATURES = [
     {"n": "Tarifa", "k": "city", "x": -5.604, "y": 36.013, "c": "ESP", "a": ["Tarifa, Spain", "Tarifa, ESP"]},
     {"n": "Paris, USA", "k": "city", "x": -95.555, "y": 33.660, "a": ["Paris, US", "Paris, TX", "Paris TX", "Paris USA"]},
     {"n": "Cambridge, USA", "k": "city", "x": -71.106, "y": 42.375, "a": ["Cambridge, US", "Cambridge, MA", "Cambridge MA", "Cambridge USA"]},
+    *[{"n": f"Springfield, {st}", "k": "city", "x": x, "y": y, "c": "USA", "a": [f"Springfield {st}", f"Springfield, {full}"]}
+      for st, full, x, y in [("IL", "Illinois", -89.65, 39.82), ("MO", "Missouri", -93.32, 37.18),
+                             ("MA", "Massachusetts", -72.58, 42.12), ("OH", "Ohio", -83.8, 39.92), ("OR", "Oregon", -122.978, 44.052)]],
 ]
 
 
@@ -80,10 +80,13 @@ class World:
             for key in [s["name"], *s["alt"], "IND:" + s["name"]]:
                 self._regions.setdefault(_norm(key), ("state", s))
         self._places = {}
+        self._town_countries = {}
         ranked = sorted(self.places, key=lambda p: -p["pop"])
         for p in ranked:  # biggest city wins a shared name
             self._places.setdefault(_norm(p["n"]), p)
             self._places.setdefault(_norm(p["n"] + p["c"]), p)
+            for name in [p["n"], *p.get("a", [])]:
+                self._town_countries.setdefault(_norm(name), {}).setdefault(p["c"], p["pop"])  # biggest there
         for p in ranked:  # then other names ("a": Nashik for Nasik, Poona for Pune), never over a town's own name
             names = list(p.get("a", []))
             if p["n"] == "Vishakhapatnam":
@@ -118,25 +121,14 @@ class World:
             fnames = [f["n"], *f.get("a", [])]
             for n in fnames:
                 nl = n.lower()
-                # Mountains / peaks
-                if nl.startswith("mount "):
-                    short = n[6:].strip()
-                    for alias in [short, "Mt " + short, "Mt. " + short]:
-                        k = _norm(alias)
-                        if k and k not in existing_keys:
-                            self._features.setdefault(k, f)
-                elif nl.startswith("mt. "):
-                    short = n[4:].strip()
-                    for alias in [short, "Mount " + short, "Mt " + short]:
-                        k = _norm(alias)
-                        if k and k not in existing_keys:
-                            self._features.setdefault(k, f)
-                elif nl.startswith("mt "):
-                    short = n[3:].strip()
-                    for alias in [short, "Mount " + short, "Mt. " + short]:
-                        k = _norm(alias)
-                        if k and k not in existing_keys:
-                            self._features.setdefault(k, f)
+                for prefix in ("mount ", "mt. ", "mt "):
+                    if nl.startswith(prefix):
+                        short = n[len(prefix):].strip()
+                        for alias in [short, "Mount " + short, "Mt " + short, "Mt. " + short]:
+                            k = _norm(alias)
+                            if k and k not in existing_keys:
+                                self._features.setdefault(k, f)
+                        break
 
                 # Straits: NO bare strait names!
                 if nl.startswith("strait of "):
@@ -145,31 +137,39 @@ class World:
                         k = _norm(alias)
                         if k and k not in existing_keys:
                             self._features.setdefault(k, f)
-                elif nl.endswith(" strait"):
-                    b = n[:-7].strip()
-                    alias = f"Strait of {b}"
-                    k = _norm(alias)
-                    if k and k not in existing_keys:
-                        self._features.setdefault(k, f)
-                elif nl.endswith(" straits"):
-                    b = n[:-8].strip()
+                elif nl.endswith(" strait") or nl.endswith(" straits"):
+                    b = n[:-8].strip() if nl.endswith(" straits") else n[:-7].strip()
                     alias = f"Strait of {b}"
                     k = _norm(alias)
                     if k and k not in existing_keys:
                         self._features.setdefault(k, f)
 
-                if "bosporus" in nl:
-                    alt = n.replace("Bosporus", "Bosphorus").replace("bosporus", "bosphorus")
-                    k = _norm(alt)
-                    if k and k not in existing_keys:
-                        self._features.setdefault(k, f)
-                elif "bosphorus" in nl:
-                    alt = n.replace("Bosphorus", "Bosporus").replace("bosphorus", "bosporus")
+                if "bosporus" in nl or "bosphorus" in nl:
+                    alt = n.replace("Bosporus", "Bosphorus").replace("bosporus", "bosphorus") if "bosporus" in nl else n.replace("Bosphorus", "Bosporus").replace("bosphorus", "bosporus")
                     k = _norm(alt)
                     if k and k not in existing_keys:
                         self._features.setdefault(k, f)
 
     # ---------- lookup ----------
+    def town_countries(self, name):
+        """Set of ISO3 country codes for towns sharing this name, or empty set."""
+        return set(self._town_countries.get(_norm(name), ()))
+
+    def town_ambiguous(self, place, view=None):
+        """A bare town name that fits several countries: their ISO3 codes, or None when the view or a far bigger town settles it."""
+        if not isinstance(place, str) or "," in place:
+            return None
+        cs, p = self._town_countries.get(_norm(place), {}), self._places.get(_norm(place))
+        if len(cs) <= 1:
+            return None
+        try:
+            v_iso = self.region(view).get("iso") if isinstance(view, str) else None
+        except KeyError:
+            v_iso = None
+        if p and (v_iso == p["c"] or v_iso not in cs and p["pop"] >= 10 * max(n for c, n in cs.items() if c != p["c"])):
+            return None   # London alone is the UK's, except in a story that looks at Canada
+        return set(cs)
+
     def region(self, name):
         """Country (ISO3 or name) or Indian state. Raises KeyError with suggestions."""
         hit = self._regions.get(_norm(name))

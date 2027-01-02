@@ -17,6 +17,7 @@ NEAR_KM = 5.0
 RULES = (
     "- Pins and route from/to are place NAMES from the map (towns, regions, lakes, seas, straits, canals, mountains, islands). "
     "Never write [lon, lat] for them unless the brief itself gives those numbers. If a place is not on the map, leave it out.\n"
+    "- A town name that fits more than one country (like Dover or Birmingham) must name the country (for example \"Dover, UK\").\n"
     "- A pin's label names the place it sits on.\n"
     "- At most 3 words per second of the scene's duration in each subtitle.\n"
     "- Say each number and each fact once in the whole video.\n"
@@ -122,13 +123,27 @@ def check(story, brief, world):
         for pin in sc.get("pins") or []:
             if not isinstance(pin, dict):
                 continue
-            if not _coord_ok(pin.get("place"), brief):
-                errs.append(f"Scene {i}: pin {pin.get('place')} is typed coordinates; use the place's name from the map, or leave it out.")
-            elif english and not _label_ok(pin.get("place"), pin.get("label"), world):
-                errs.append(f"Scene {i}: pin label \"{pin.get('label')}\" does not name its place \"{pin.get('place')}\".")
+            place = pin.get("place")
+            if not _coord_ok(place, brief):
+                errs.append(f"Scene {i}: pin {place} is typed coordinates; use the place's name from the map, or leave it out.")
+            elif isinstance(place, str) and getattr(world, "town_ambiguous", None):
+                amb = world.town_ambiguous(place, sc.get("view"))
+                if amb:
+                    c_list = ", ".join(sorted(amb))
+                    errs.append(f'Scene {i}: pin "{place}" fits towns in more than one country ({c_list}); name the one the brief means, as "{place}, CODE".')
+            if english and not _label_ok(place, pin.get("label"), world):
+                errs.append(f"Scene {i}: pin label \"{pin.get('label')}\" does not name its place \"{place}\".")
         for r in sc.get("routes") or []:
-            if isinstance(r, dict) and not (_coord_ok(r.get("from"), brief) and _coord_ok(r.get("to"), brief)):
-                errs.append(f"Scene {i}: a route starts or ends at typed coordinates; use place names from the map (via points may stay).")
+            if isinstance(r, dict):
+                if not (_coord_ok(r.get("from"), brief) and _coord_ok(r.get("to"), brief)):
+                    errs.append(f"Scene {i}: a route starts or ends at typed coordinates; use place names from the map (via points may stay).")
+                for end in ("from", "to"):
+                    pt = r.get(end)
+                    if isinstance(pt, str) and getattr(world, "town_ambiguous", None):
+                        amb = world.town_ambiguous(pt, sc.get("view"))
+                        if amb:
+                            c_list = ", ".join(sorted(amb))
+                            errs.append(f'Scene {i}: route {end} "{pt}" fits towns in more than one country ({c_list}); name the country.')
         dur = float(sc.get("duration") or 0) or 1.0
         words = len(str(sc.get("subtitle") or "").split())
         if words > WORDS_PER_SECOND * dur + 0.5:

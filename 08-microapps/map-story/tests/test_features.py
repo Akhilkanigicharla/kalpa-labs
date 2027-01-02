@@ -71,6 +71,20 @@ class Features(unittest.TestCase):
         self.assertNotEqual(W.place("Birmingham, UK"), W.place("Birmingham, USA"))
         self.assertEqual(W.place("Paris, USA"), W.place("Paris, US"))
         self.assertEqual(W.place("Cambridge, USA"), W.place("Cambridge, MA"))
+        self.assertEqual(W.place("Dover, UK"), (1.3, 51.134))
+        self.assertEqual(W.place("Dover, USA"), (-75.525, 39.158))
+        self.assertNotEqual(W.place("Dover, UK"), W.place("Dover, USA"))
+
+    def test_springfield_state_variants_and_town_countries(self):
+        self.assertEqual(W.place("Springfield, IL"), (-89.65, 39.82))
+        self.assertEqual(W.place("Springfield, Illinois"), (-89.65, 39.82))
+        self.assertEqual(W.place("Springfield, MO"), (-93.32, 37.18))
+        self.assertEqual(W.place("Springfield, MA"), (-72.58, 42.12))
+        self.assertEqual(W.place("Springfield, OH"), (-83.8, 39.92))
+        self.assertEqual(W.place("Springfield, OR"), (-122.978, 44.052))
+        self.assertEqual(W.town_countries("Dover"), {"USA", "GBR"})
+        self.assertEqual(W.town_countries("Hyderabad"), {"IND", "PAK"})
+        self.assertEqual(W.town_countries("Springfield"), {"USA"})
 
     def test_telugu_script_places_and_regions(self):
         self.assertEqual(W.place("హైదరాబాద్"), W.place("Hyderabad"))

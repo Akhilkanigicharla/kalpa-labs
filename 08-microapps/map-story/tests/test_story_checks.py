@@ -58,6 +58,17 @@ class StoryChecks(unittest.TestCase):
         self.assertIn("both directions", worker.writer_prompt(PANAMA))
         self.assertIn("one direction", C.CHECK_RULES)
 
+    def test_bare_town_in_multiple_countries_must_name_country(self):
+        errs = self.errs(scene(pins=[{"place": "Dover", "label": "Dover port"}]))
+        self.assertTrue(any('pin "Dover" fits towns in more than one country (GBR, USA)' in e for e in errs))
+        self.assertEqual(self.errs(scene(pins=[{"place": "Dover, UK", "label": "Dover port"}])), [])
+        self.assertFalse(any('"London, CAN"' in e or '"Dover, GBR"' in e for e in errs), "no country is suggested: the brief decides")
+        self.assertEqual(self.errs(scene(pins=[{"place": "London", "label": "London"}])), [])   # far bigger than its namesakes
+        self.assertTrue(self.errs(scene(view="CAN", pins=[{"place": "London", "label": "London"}])))
+        errs_r = self.errs(scene(routes=[{"from": "Dover", "to": "Calais, France"}]))
+        self.assertTrue(any('route from "Dover" fits towns in more than one country' in e for e in errs_r))
+        self.assertEqual(self.errs(scene(routes=[{"from": "Dover, UK", "to": "Calais, France"}])), [])
+
 
 class ModelCheck(unittest.TestCase):
     """tools/model_check.py: a self test stops before drafting when no writing model answers."""

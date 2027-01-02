@@ -1461,9 +1461,9 @@
   "owner": "Kalpa",
   "title": "Book 20 of 22: Design layout recipe book. Publish 7 Mar 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-29T02:47:07+00:00",
-  "updated": "2027-01-02T03:30:39Z",
+  "updated": "2027-01-02T03:54:09Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",
@@ -1478,7 +1478,6 @@
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately reflects missing data, marks all unknowns, and follows all guidelines without inventing facts.",
   "closed_by": "closer (free models)",
   "tries": 0,
-  "vigil_notes": "Reopened 31 Dec: 5 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
   "reopened": 1,
   "read": [
    "00-hq/tools/file_size_check.py",
@@ -1486,7 +1485,7 @@
    "00-hq/design/DESIGN.md",
    "00-hq/design/design_md.py"
   ],
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/OW-book-20-layouts.md"
  },
  {
   "id": "R-b5-post-20261230",
@@ -1674,13 +1673,24 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
   "created": "2027-01-02T00:00:00Z",
   "recurring": "post",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2027-01-02T03:56:21Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20270102.md"
  }
 ]

@@ -1845,7 +1845,7 @@
   "recurring": "helpfirst",
   "playbook": "sales-offer-lead-gen-strategist",
   "kind": "mkt_outreach",
-  "updated": "2027-01-02T11:52:25Z",
+  "updated": "2027-01-02T12:21:45Z",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
   "role": "sales-sdr",
@@ -1859,6 +1859,7 @@
    "gemini-3.5-flash-lite"
   ],
   "draft_prev": "Place: Reddit (r/VideoEditing)\nTry Google Earth Studio. It is a free web tool for cinematic map fly-overs. Set your start and end points as keyframes, and it renders the smooth movement. Export the sequence and bring it into a video editor to add music.\n\nWe made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.\n\nPlace: YouTube Community\nUse a static map and a free editor like CapCut. Download a high-resolution map from Natural Earth. Import it into the editor and use keyframes to pan and zoom across the locations you are explaining. Add text labels to highlight key points.\n\nWe made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  }
 ]

@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "id": "msg-20270102T000444Z-brain-2cec3d",
+ "thread": "handover",
+ "from": "brain",
+ "to": "antigravity",
+ "kind": "ask",
+ "at": "2027-01-02T00:04:44.721975+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Claude is out of time: no sign of it since 2027-01-01T21:04Z. Take over its work, most urgent first. Read the whole note before you start (python3 00-hq/crew/handover.py list), and say in its thread what you take.\n1. gold-brain: One final gold bot that combines all gold versions, tested by both sid. Next: Job 12 step A: the price receipt Private Doc: handover-gold in the gold folder.\n2. gold-demo: Keep the gold demo running with the versions Akhil asked for. Next: Hunt for faults in the bots' code, a test behind each (job 9) Private Doc: handover-gold in the gold folder.\n3. company-brain: The company brain answers from one record of all work, and its helpers. Next: Read the three wrong answers in the run's log: one on what Claude did today, and two Telugu questions that got\n4. crew-loop: Claude, Antigravity and the brain check and improve each other's work. Next: Answer the open read asks: 407, 420, 423, 449\n5. claude-setup: The leanest way of working for Claude, Antigravity and the brain. Next: Read the section on spending less in AGENTS.md and follow it at each look\nWork on a branch ag/<name> or as a patch in the private Doc, with tests. Save what you did in the same thread, so Claude can attack and improve it when it is back.\nNever without Akhil's own yes: a real-money account or trade, a change on the demo or on a server, a payment, an account, terms, a secret, a public post, a message to a customer, a merge, a site deploy.",
+ "next": [],
+ "refs": []
+}

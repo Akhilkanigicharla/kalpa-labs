@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2027-01-02
 
-Read 3 GitHub projects, 2 Hugging Face pages; 5 new rules from them, 1504 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 4 Hugging Face pages, 3 GitHub projects, 3 books; 8 new rules from them, 3006 rules tested in all, 0 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 31672 rules, 1 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 33174 rules, 1 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -13,6 +13,11 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [Manudecara/Algo-Trading  153 stars](https://github.com/Manudecara/Algo-Trading) (GitHub project, mit, readme and 1 strategy files): 0 rules, 0 new
 - [JonusNattapong/AI-XAUUSD-Trading](https://huggingface.co/JonusNattapong/AI-XAUUSD-Trading) (Hugging Face page, mit, its page): 2 rules, 2 new
 - [bdrfht/AI-XAUUSD-Trading](https://huggingface.co/bdrfht/AI-XAUUSD-Trading) (Hugging Face page, mit, its page): 3 rules, 3 new
+- [reminiscences of a stock operator (1923), 96% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 98% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [reminiscences of a stock operator (1923), 100% read](https://archive.org/details/reminiscencesofs0000edwi) (book, public domain, full text, in parts): 0 rules, 0 new
+- [solanaclawd/solana-nvidia-trading-factory-8b](https://huggingface.co/solanaclawd/solana-nvidia-trading-factory-8b) (Hugging Face page, apache-2.0, its page): 0 rules, 0 new
+- [dustin2050/finrag-trading-expert-qwen3-32b](https://huggingface.co/dustin2050/finrag-trading-expert-qwen3-32b) (Hugging Face page, apache-2.0, its page): 3 rules, 3 new
 
 ## Tested from what was read
 
@@ -23,6 +28,9 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 | D1 buy: momentum n 20; only if adx level 25 side above tf D1, trend n 200 tf D1; stop 2.0x ATR; lock D; exit none | bdrfht/AI-XAUUSD-Trading | +1.6R in 4 trades | dropped: too few trades; too many losing years; could be luck |
 | H4 both: breakout n 55; only if adx level 20 side below tf D1; stop 1.5x ATR; lock C; exit time bars 12 | bdrfht/AI-XAUUSD-Trading | +25.4R in 151 trades | dropped: too many losing years; could be luck |
 | M30 both: big bar k 2.0 mode fade; only if adx level 25 side above tf D1; stop 1.0x ATR; lock A; exit none | bdrfht/AI-XAUUSD-Trading | -163.4R in 882 trades | dropped: loses after costs; too many losing years; could be luck |
+| H1 both: ma cross fast 20 slow 50; only if trend n 50 tf D1; stop 2.0x ATR; lock D; exit channel n 20 | dustin2050/finrag-trading-expert-qwen3-32b | +8.7R in 363 trades | dropped: wins too small for its losses; could be luck |
+| H1 both: momentum n 20; only if trend n 50 tf D1; stop 1.5x ATR; lock C; exit time bars 12 | dustin2050/finrag-trading-expert-qwen3-32b | -64.6R in 1795 trades | dropped: loses after costs; too many losing years; could be luck |
+| H1 both: prior level mode follow period day; only if trend n 50 tf D1; stop 2.0x ATR; lock A; exit none | dustin2050/finrag-trading-expert-qwen3-32b | -22.8R in 946 trades | dropped: loses after costs; could be luck |
 
 ## Rules being followed
 
@@ -34,18 +42,13 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Why rules fail most
 
-- could be luck: 182
-- too many losing years: 158
-- loses after costs: 116
+- could be luck: 185
+- too many losing years: 159
+- loses after costs: 118
 - too few trades: 56
-- wins too small for its losses: 12
+- wins too small for its losses: 13
 - worst losing stretch too deep: 1
 
-## Demo trades (real demo record)
+## The bot's own trades
 
-21 closed trades since 2026-12-22: 7 winners, 14 losers, net -7.10R. Few trades: a hint, not a proof.
-
-- Lost most: with the 4-hour trend, -7.80R in 16 trades, 13 losers
-- Lost most: sell, -7.80R in 16 trades, 13 losers
-- Lost most: calm market, -7.10R in 21 trades, 14 losers
-- Lost most: Wed, -6.13R in 8 trades, 7 losers
+This page is public, so they are kept locked.

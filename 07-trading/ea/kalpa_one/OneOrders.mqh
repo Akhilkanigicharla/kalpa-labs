@@ -77,8 +77,13 @@ void Hedge()
 
 bool OwnEnd(const int id, const int side, const double entry, const datetime opened);                                   // in KalpaOne.mq5: a part's own way out
 
+input int    InpBreakGuard     = 0;        // the last 15 minutes before the broker's daily break, for a trade in profit whose stop isn't at entry plus costs yet: 0 nothing, 1 stop to entry plus costs, 2 close it in profit. A trade at a loss is left to its stop
+input double InpBreakAtR       = 0.25;     // from this much profit, in parts of its risk
+bool NearBreak() { MqlDateTime x; TimeToStruct(TimeCurrent(), x); return x.hour == 23 && x.min >= 45; }
+
 void Manage(const bool newM5)
   {
+   const bool guard = InpBreakGuard > 0 && NearBreak();
    for(int i = PositionsTotal() - 1; i >= 0; i--)
      {
       ulong k = PositionGetTicket(i); if(k == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue; long m = PositionGetInteger(POSITION_MAGIC); if(m < InpMagicBase || m >= InpMagicBase + 300) continue;      // the setups look after their own trades, by the same steps
@@ -87,8 +92,9 @@ void Manage(const bool newM5)
       if(!GlobalVariableCheck(gr)) { if(sl <= 0 || s * (e - sl) <= 0) continue; GlobalVariableSet(gr, s * (e - sl)); GlobalVariableSet(gs, sl); BrainKeep(k, s * (e - sl), PositionGetDouble(POSITION_VOLUME), Money()); GlobalVariablesFlush(); }
       double R = GlobalVariableGet(gr), best = MathMax(GlobalVariableCheck(gb) ? GlobalVariableGet(gb) : 0, s * (px - e) / R), w = -1, gap = (SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point; GlobalVariableSet(gb, best);
       if(sl <= 0 && TimeCurrent() - lastModify > 5) { double q = GlobalVariableCheck(gs) ? GlobalVariableGet(gs) : Norm(e - s * R); if(s * (px - q) <= gap) q = Norm(px - s * gap); lastModify = TimeCurrent(); Log(StringFormat("STOP WAS MISSING;%s;put back at %.2f;%s", PartName(id), q, T.PositionModify(k, q, tp) ? "done" : "refused")); continue; }
-      if(best >= 0.5) w = InpCost / R; if(best >= 1.5) w = MathMax(w, 0.5); if(best >= 2.5) w = MathMax(w, 1.5); if(best >= 4.0) w = MathMax(w, 0.6 * best); double ns = Norm(e + s * w * R);
+      if(best >= 0.5 || (guard && InpBreakGuard == 1 && s * (px - e) >= MathMax(InpBreakAtR * R, 2 * InpCost))) w = InpCost / R; if(best >= 1.5) w = MathMax(w, 0.5); if(best >= 2.5) w = MathMax(w, 1.5); if(best >= 4.0) w = MathMax(w, 0.6 * best); double ns = Norm(e + s * w * R);
       if(w > 0 && s * (ns - sl) > _Point && s * (px - ns) > gap) { if(T.PositionModify(k, ns, tp)) { GlobalVariableSet(gs, ns); Log(StringFormat("STEP;%s;best %.2fR;stop %.2f", PartName(id), best, ns)); } else if(TimeCurrent() - lastModify > 300) { lastModify = TimeCurrent(); Log("STEP REFUSED;" + PartName(id) + ";" + T.ResultRetcodeDescription()); } }
+      if(guard && InpBreakGuard == 2 && s * (sl - e) < 0 && !GlobalVariableCheck(gw) && s * (px - e) >= InpBreakAtR * R) { GlobalVariableSet(gw, 1); Log(StringFormat("BEFORE THE BREAK;%s;in profit, its stop isn't at entry yet: closed in profit", PartName(id))); }
       if(newM5 && !GlobalVariableCheck(gw) && ((GlobalVariableCheck(GV("U", id)) && TimeCurrent() >= (datetime)GlobalVariableGet(GV("U", id))) || OwnEnd(id, s, e, (datetime)PositionGetInteger(POSITION_TIME)))) GlobalVariableSet(gw, 1);
       if(GlobalVariableCheck(gw) && s * (px - e) >= InpCost && PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP) >= 0.5 * InpCost * Money() * PositionGetDouble(POSITION_VOLUME)) { if(T.PositionClose(k)) Log(StringFormat("OUT at its own exit, in profit;%s;%.2f", PartName(id), px)); }
      }

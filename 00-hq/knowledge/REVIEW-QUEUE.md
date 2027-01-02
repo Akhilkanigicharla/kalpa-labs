@@ -15,7 +15,7 @@
 | 8 | [R-b5-post-20270102](R-b5-post-20270102.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/5/5/5 |  | 0 d |
 | 9 | [R-b6-insight-20270101](R-b6-insight-20270101.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 1 d |
 | 10 | [R-b6-outreach-20261231](R-b6-outreach-20261231.md) Outreach drafts for AI FinOps + guardrails (first-10-customers plan) | b6 | Doot | 5/5/5/5 |  | 2 d |
-| 11 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 24 d |
+| 11 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 25 d |
 | 12 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 27 d |
 | 13 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 27 d |
 | 14 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 27 d |

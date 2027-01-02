@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-02T06:29:04Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-02T06:56:29Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -23,7 +23,7 @@ _Updated 2027-01-02T06:29:04Z. Stars from reviewer scores, real outcomes and Sir
 | 17 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
 | 18 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 87 (30) | keep |
 | 19 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 5 (3) | keep |
-| 20 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 26 (10) | keep |
+| 20 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 27 (10) | keep |
 | 21 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
 | 22 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 3 (2) | keep |
 | 23 | Product manager, apps and micro-apps (`product-pm-apps`) | Product | ★★★½ 3.5 provisional | 1 (1) | keep |

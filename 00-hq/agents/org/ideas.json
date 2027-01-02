@@ -9953,6 +9953,38 @@
    "rice": 0.0,
    "id": "IDEA0621",
    "at": "2027-01-02T06:29:06Z"
+  },
+  {
+   "title": "Standardize Support Quality Control",
+   "kind": "process",
+   "why": "The Support agent role has the lowest rating (3.0 stars) and only 1 out of 9 tasks rated 'good', indicating inconsistent service quality that risks customer retention.",
+   "by": "cs-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0622",
+   "at": "2027-01-02T06:56:30Z"
+  },
+  {
+   "title": "Improve Customer Feedback Analysis",
+   "kind": "process",
+   "why": "The Voice of customer analyst role has 0 'good' tasks out of 1, suggesting that customer insights are not being effectively captured or utilized to improve products.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0623",
+   "at": "2027-01-02T06:56:30Z"
   }
  ]
 }

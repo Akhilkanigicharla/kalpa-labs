@@ -1716,7 +1716,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:31+00:00",
-  "updated": "2027-01-02T10:27:00Z",
+  "updated": "2027-01-02T10:54:13Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1840,16 +1840,16 @@
   "recurring": "helpfirst",
   "playbook": "sales-offer-lead-gen-strategist",
   "kind": "mkt_outreach",
-  "updated": "2027-01-02T10:22:15Z",
-  "model": "gemma-4-31b-it",
+  "updated": "2027-01-02T10:51:28Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "gate",
   "role": "sales-sdr",
   "lint_last": [
-   "too long: 175 words, at most 120"
+   "too long: 141 words, at most 120"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- too long: 175 words, at most 120",
-  "draft_prev": "Place: Reddit (r/VideoEditing)\nTo get smooth map moves for free, try Google Earth Studio for the base footage. Export the zoom or pan you need. Then, bring it into a free editor like CapCut. Use keyframes to move a PNG line over the map to simulate a route drawing. Add a slight blur to the movement to keep it fluid.\n\nWe made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.\n\nPlace: YouTube Creators Forum\nFor map explainers, use a free tool like Canva. Upload a map image and add text labels for your key points. In your video editor, use a slow pan to move from one point to the next. This keeps the viewer engaged while you explain the facts. Add simple subtitles at the bottom.\n\nWe made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- too long: 141 words, at most 120",
+  "draft_prev": "Place: Reddit (r/VideoEditing)\nTo get smooth map moves for free, use Google Earth Studio for base footage. Export the zoom or pan you need, then bring it into a free editor like CapCut. Use keyframes to move a line over the map.\n\nWe made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.\n\nPlace: YouTube Creators Forum\nFor map explainers, use Canva. Upload a map image and add text labels for key points. In your editor, use a slow pan to move from one point to the next, then add subtitles at the bottom.\n\nWe made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.",
   "best_rank": -1
  }
 ]

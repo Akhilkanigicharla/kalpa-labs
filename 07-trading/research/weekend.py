@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 import subprocess
+import os
 import sys
 from pathlib import Path
 
@@ -82,8 +83,9 @@ def half(fx, price, ext, macro, at, old, out):
 
 
 def own_trades():
-    """Every closed trade of the demo: the first file (44, to 28 December 2026) and every later one beside it, no trade twice. The late file of 31 December was missing until 2 January 2027."""
-    R = pd.concat([DA.real_trades(f) for f in [DA.REAL, *sorted(set(DA.REAL.parent.glob("demo-real-trades-*.csv")) - {DA.REAL})]], ignore_index=True); R = R.drop_duplicates(["t_in", "entry", "side", "lot"]).reset_index(drop=True); say("REAL DEMO TRADES", dict(closed=len(R), won=int((R.usd > 0).sum()), lost=int((R.usd <= 0).sum()), dollars=round(float(R.usd.sum()), 2), last=str(R.t_out.max()))); return R
+    """Every closed trade of the demo: the first file (44, to 28 December 2026) and every later one beside it, no trade twice; KALPA_NEW_TRADES = what demo_trades.py read from the terminal's journal this weekend. The late file of 31 December was missing until 2 January 2027."""
+    new = Path(os.environ.get("KALPA_NEW_TRADES", "")); late = [new] if new.is_file() and len(pd.read_csv(new)) else []
+    R = pd.concat([DA.real_trades(f) for f in [DA.REAL, *sorted(set(DA.REAL.parent.glob("demo-real-trades-*.csv")) - {DA.REAL}), *late]], ignore_index=True); R = R.drop_duplicates(["t_in", "entry", "side", "lot"]).reset_index(drop=True); say("REAL DEMO TRADES", dict(closed=len(R), won=int((R.usd > 0).sum()), lost=int((R.usd <= 0).sum()), dollars=round(float(R.usd.sum()), 2), last=str(R.t_out.max()))); return R
 
 
 def lot(fb, fx, price, ext, macro, at, old, out):

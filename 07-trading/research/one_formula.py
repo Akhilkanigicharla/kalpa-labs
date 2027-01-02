@@ -21,7 +21,7 @@ import hedge90 as H  # noqa: E402
 from learn.luckbar import luck_bar  # noqa: E402
 
 T = pd.Timedelta; CHOOSE, CHECK, LAST = (2013, 2017), (2018, 2024), (2025, 2026); TRIES = 124; PARTS = ["H4 breakout", "Daily range", "Quiet Asia", "Five-day break", "Long trend", "Time of day"]
-STEPS = np.array(Q.EXITS["A"], float); STEPS[1] = 0.0 if __import__("os").environ.get("KALPA_FIRST_STEP") == "cost" else STEPS[1]      # A669: the bots lock entry plus $0.50 at the first step, as he said; these tests locked 5% of the risk where that was more
+STEPS = np.array(Q.EXITS["A"], float); STEPS[1] = STEPS[1] if __import__("os").environ.get("KALPA_FIRST_STEP") == "old" else 0.0      # A669: the bots lock entry plus $0.50 at the first step, as he said; these tests locked 5% of the risk where that was more
 PLAIN = np.array(Q.EXITS["O"], float); say = H.say
 
 

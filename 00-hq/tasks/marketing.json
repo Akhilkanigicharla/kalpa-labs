@@ -11833,19 +11833,19 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-02T10:28:51Z",
-  "model": "gemma-4-31b-it",
+  "updated": "2027-01-02T10:52:57Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
-   "rules": 3
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:  \n- Revise POST 2 first line to state a problem, e.g., “Struggling with complex calculations for the FAA Part 107 exam?”  \n- Update POST 3 step 2 to read “Read the complete 19,596‑word guide for the US commercial drone license.”  \n- Verify that every post still contains only one CTA (LINK_HERE) and no disallowed words.",
-  "draft_prev": "POST 1 | channels: telegram\nStop guessing on airspace regulations and Remote ID rules.\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Study Remote ID, airspace, and METAR weather reports.\n3. Use the 60-question practice exam to test your knowledge.\nLINK_HERE\n\nPOST 2 | channels: telegram\nStudy worked calculations and a 60-question practice exam.\n1. Introducing the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Review worked calculations for the US commercial drone license.\n3. Practice with a full 60-question exam.\nLINK_HERE\n\nPOST 3 | channels: telegram\nMove from confusing airspace rules to clear exam prep.\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Read the complete 19,596-word guide for the US license.\n3. Study METARs, airspace, and Remote ID rules.\nLINK_HERE",
-  "best_rank": 18
+  "tries": 2,
+  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
+  "draft_prev": "POST 1 | channels: telegram\nStop guessing on airspace regulations and Remote ID rules.\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Study Remote ID, airspace, and METAR weather reports.\n3. Use the 60-question practice exam to test your knowledge.\nLINK_HERE\n\nPOST 2 | channels: telegram\nStruggling with complex calculations for the FAA Part 107 exam?\n1. Introducing the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Review worked calculations for the US commercial drone license.\n3. Practice with a full 60-question exam.\nLINK_HERE\n\nPOST 3 | channels: telegram\nMove from confusing airspace rules to clear exam prep.\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Read the complete 19,596-word guide for the US commercial drone license.\n3. Study METARs, airspace, and Remote ID rules.\nLINK_HERE",
+  "best_rank": 20
  },
  {
   "id": "M-b8-map-story-2026w53-backcheck",
@@ -11870,7 +11870,21 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-telugu.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-hindi.md"
-  ]
+  ],
+  "updated": "2027-01-02T10:55:06Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
+  "draft_prev": "POST 1 TE: OK | back: Map animations don't need high cost or technical knowledge; add the skill to Claude without installing, use code execution on a paid plan, or choose a made-for-you video.\nPOST 1 HI: OK | back: Making map animations is no longer expensive or difficult; add the skill to Claude without installing, use code execution on a paid plan, or choose a made-for-you video.\nPOST 2 TE: OK | back: Two ways to get vintage map videos: use English, Telugu, or Hindi subtitles with the Map Story skill on a paid Claude plan, or request a made-for-you video without a plan.\nPOST 2 HI: OK | back: Two ways to get vintage map videos: use English, Telugu, or Hindi subtitles with the Map Story skill on a paid Claude plan, or request a made-for-you video without a plan.\nPOST 3 TE: OK | back: Don't pay high fees for simple map explainers; use the Map Story skill on a paid Claude plan for history topics like the Salt March, or order a made-for-you video with subtitles.\nPOST 3 HI: OK | back: Don't pay heavy fees for simple map explainers; use the Map Story skill on a paid Claude plan for history topics like the Salt March, or order a made-for-you video with subtitles.",
+  "best_rank": 20
  },
  {
   "id": "M-b8-chart-story-2026w53-competitor",
@@ -11896,5 +11910,24 @@
    "00-hq/knowledge/M-b8-chart-story-2026w53-audience.md",
    "00-hq/marketing/gtm/README.md"
   ]
+ },
+ {
+  "id": "M-hq-site-2026w53-pack-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-hq-site-2026w53)",
+  "output": "00-hq/knowledge/marketing/packs/M-hq-site-2026w53-r2.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-hq-site-2026w53",
+  "stage": "pack",
+  "round": 2,
+  "product": "hq-site",
+  "camp_world": "hq",
+  "created": "2027-01-02T00:00:00Z",
+  "updated": "2027-01-02T00:00:00Z"
  }
 ]

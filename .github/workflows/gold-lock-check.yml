@@ -9,10 +9,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env: { ADVISER: "53254742019", LEARN: "53254743608" }
+    env: { ADVISER: "", LEARN: "53255842680" }
     steps:
       - name: Open, look for the same trades in the open, forget
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}" }
         run: |
           set -euo pipefail; umask 077; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; mkdir "$W/open" "$W/lock" "$W/seen"
           gh api "repos/$R/contents/07-trading/ops/private_file.sh?ref=main" -q .content | base64 -d > "$W/p.sh"
@@ -26,18 +26,20 @@ jobs:
           W="$W" python3 - <<'PY'
           import csv, json, os, re
           from pathlib import Path
-          W = Path(os.environ["W"]); marks, whole = set(), 0
+          W = Path(os.environ["W"]); T = set(); whole = 0
           for f in (W / "open").iterdir():
-              t = f.read_text(errors="replace")
-              if f.name.endswith("advisor.json"):
-                  rows = json.loads(t)["rows"]; whole += bool(rows); marks |= {str(r["t_in"])[:16] for r in rows}
-              if f.name.endswith("mistakes.csv"):
-                  rows = list(csv.DictReader(t.splitlines())); whole += bool(rows); marks |= {r[k][:16] for r in rows for k in ("t_in", "t_out") if r.get(k)}
-          marks = {m for m in marks if re.match(r"\d{4}-\d\d-\d\d \d\d:\d\d", m)}; marks |= {m.replace(" ", "T") for m in marks} | {m.replace("-", ".") for m in marks}
-          print("locked lists that hold trades: " + ("yes" if whole else "NO"), flush=True); hit = []
+              t = f.read_text(errors="replace"); rows = json.loads(t)["rows"] if f.name.endswith("advisor.json") else list(csv.DictReader(t.splitlines())) if f.name.endswith("mistakes.csv") else []
+              whole += bool(rows); T |= {(str(r["t_in"])[:16], str(r["setup"])) for r in rows}
+          print("locked lists that hold trades: " + ("yes" if whole else "NO"), flush=True)
+          forms = lambda x: (x, x.replace(" ", "T"), x.replace("-", ".")); looked = {}; hit = {k: set() for k in ("a trade", "totals", "the server's address", "an account number")}
           for f in (W / "seen").rglob("*"):
-              if f.is_file() and not f.name.endswith(".parquet"):
-                  rel = str(f.relative_to(W / "seen")); t = f.read_text(errors="replace"); t = re.sub(r"(?m)^\d{4}-\d\d-\d\dT[\d:.]+Z ", "", t) if rel.startswith("log-") else t
-                  if any(m in t for m in marks) or f.name == "mistakes.csv": hit.append(re.sub(r"\d{6,}", "N", rel))
-          print("places in the open with the time of one of those trades: " + (", ".join(sorted(set(hit))) or "none"))
+              if not f.is_file(): continue
+              rel = re.sub(r"\d{6,}", "N", str(f.relative_to(W / "seen"))); raw = f.read_bytes(); t = raw.decode(errors="replace"); looked[rel.split("/")[0] + ("/" + rel.split("/")[1] if rel.startswith("files-") else "")] = looked.get(rel.split("/")[0] + ("/" + rel.split("/")[1] if rel.startswith("files-") else ""), 0) + 1
+              L = t.splitlines(); L = [x[29:] for x in L] if rel.startswith("log-") else L
+              if f.name == "mistakes.csv" or any(s in x and any(y in x for y in forms(d)) for d, s in T for x in L if s in x): hit["a trade"].add(rel)
+              if any(re.search(r"^\d+ closed trades since|^- Lost most: .*R in|^Trades closed since|^Desk: helped", x) for x in L): hit["totals"].add(rel)
+              if os.environ["HOST"] and os.environ["HOST"].encode() in raw: hit["the server's address"].add(rel)
+              if re.search(r"(?i)\b(login|account|acct)\b[^\n\d]{0,12}\d{7,10}\b", t): hit["an account number"].add(rel)
+          print("looked through: " + ", ".join(f"{k} {n}" for k, n in sorted(looked.items())))
+          for k, v in hit.items(): print(f"in the open, {k}: " + (", ".join(sorted(v)) or "none"))
           PY

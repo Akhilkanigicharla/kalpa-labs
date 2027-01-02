@@ -38,7 +38,7 @@ import csv, io, json, os, re, sys, threading, time
 from datetime import timedelta
 
 from knowledge import Knowledge
-from agent_cards import card_text; from company import Company; from models import Models  # noqa: E702
+from agent_cards import card_text; from company import Company; from models import Models; import llm_errors  # noqa: E702
 from talk import Talk; import jobs_watch; import record; import merge_card; import team_check  # noqa: E702
 from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
@@ -687,10 +687,10 @@ class Brain(Talk, Company):
         snap, prs, runs_latest, blockers = self.watch()
         money = self.st.d["money_now"]
         text, model = self.models.ask(self.plan_prompt(blockers, runs_latest, money))
-        raw = first_json(text)
+        raw = llm_errors.plan_parts(first_json(text), text)
         plan = self.validate_plan(raw, blockers, runs_latest) if raw else None
         if not plan or (not plan["top"] and blockers):
-            plan, model = self.rule_plan(blockers, runs_latest), "rules"
+            plan, model = self.rule_plan(blockers, runs_latest), llm_errors.unused_plan(text, raw, model)
         plan["model"], plan["at"] = model or "rules", iso(now_utc())
         if plan["model"] != "rules":
             self.check_plan(plan, blockers)

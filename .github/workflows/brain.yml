@@ -31,7 +31,7 @@ jobs:
       - name: Offline tests
         run: |
           python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
-          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py && python3 00-hq/brain/test_private.py && python3 00-hq/brain/test_resources.py && python3 00-hq/brain/test_team_check.py
+          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_brain_speed.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py && python3 00-hq/brain/test_private.py && python3 00-hq/brain/test_resources.py && python3 00-hq/brain/test_team_check.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh
           bash -n 00-hq/brain/local_model.sh

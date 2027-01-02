@@ -3652,7 +3652,7 @@
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K009",
   "lane": "oldest",
-  "updated": "2027-01-02T03:59:20Z",
+  "updated": "2027-01-02T04:25:35Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -3665,7 +3665,8 @@
    "@cf/zai-org/glm-4.7-flash"
   ],
   "draft_prev": "SCORES accuracy=100 usefulness=100 complete=100 rules=100\n\nScope: K009 (b4) · Tab Lifeboat Chrome Web Store listing (English/Hindi)\n\nFindings (max 10, P0 first):\n1. P0 · L3 · \"Pro (one‑time licence) – $12 / ₹499 /year or $29 / ₹1 199 lifetime\" · Rule: Pro is not on sale yet; never state a Pro price. · Fix: Remove price and state \"Pro features opening soon\".\n2. P0 · L3 · \"$12 / ₹499\" / \"$29 / ₹1 199\" · Rule: Pro is not on sale yet; never state a Pro price. · Fix: Remove pricing table.\n3. P0 · L7 · \"Install now\" · Rule: For products with a price, write \"opens soon\". · Fix: \"Coming soon\".\n4. P1 · L26 · MISSING: Privacy notice details (purpose, retention, deletion route, contact). · Rule: Privacy URL must state purpose, retention, deletion route and contact. · Fix: Add privacy link with these details.\n\nFacts check:\n- Pro price: ₹499 / ₹1199 (Draft) vs Not on sale (Company Facts).\n- Sale status: \"Install now\" (Draft) vs \"Opens soon\" (Company Facts).\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - Pro pricing and sale status.",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "L-K011",

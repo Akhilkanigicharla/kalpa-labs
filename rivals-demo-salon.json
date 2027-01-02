@@ -2,16 +2,14 @@
  "id": "rivals-demo-salon",
  "title": "BotBhai sample salon and the rival comparison",
  "next": [
-  "Draft 434 passed every check on 1 Jan 2027, the phone-browser test at 390 px included, and its eight pictures were looked at and fixed three times. It waits for Akhil to see the pictures and say yes to merge; merging puts nothing live.",
-  "After the merge: agree the address of the sample salon page with the BotBhai page's owner through the main chat, build with SITE_URL set and copy web/dist/demo-salon to the site. Nothing goes live without Akhil's go.",
+  "PR 434 was merged on 2 Jan 2027. The sample salon page is in the code but on no live page: it is built with 'do not index' until its address is agreed.",
+  "Next: agree the address of the sample salon page with the BotBhai page's owner through the main chat, build with SITE_URL set (python3 01-botbhai/botbhai/tools/build_demo_salon.py) and copy web/dist/demo-salon to the site in the next site update. Nothing goes live without Akhil's go.",
   "Known gaps to fix next in the booking code: says the hours but not 'closed now' after closing time; a haggle inside the bridal enquiry is read as a date; first reply after 'time marchali' comes in English.",
-  "The older web demo (web/page.js) sends a number on a tap, so the fourth time in a list gets 'which did you mean'. Send the button's words instead, as web/demo-salon/demo.js does.",
-  "A session that cannot download a run's files can read the pictures from the sample-salon job log: lines starting PICTURE, base64 JPEG in 3,000 character pieces (tools/test_demo_salon.py, PICTURES_IN_LOG=1)."
+  "The older web demo (web/page.js) sends a number on a tap, so the fourth time in a list gets 'which did you mean'. Send the button's words instead, as web/demo-salon/demo.js does."
  ],
  "waits": "akhil",
  "status": "open",
- "touched": "2026-12-31T20:32:07+00:00",
+ "touched": "2027-01-02T15:10:53+00:00",
  "world": "b1",
- "pr": 434,
  "at": "2026-12-31T14:25:33+00:00"
 }

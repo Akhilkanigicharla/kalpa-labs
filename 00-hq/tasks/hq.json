@@ -3371,7 +3371,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks the requested instruction change and is not fully grounded in the provided files.",
   "status": "todo",
   "created": "2026-12-26T02:47:56+00:00",
-  "updated": "2027-01-02T03:57:17Z",
+  "updated": "2027-01-02T04:25:16Z",
   "kind": "code",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -3399,7 +3399,8 @@
    "qwen/qwen3.8-27b"
   ],
   "draft_prev": "**Why many agent drafts are sent back** – the judge’s notes show a pattern, not a mystery.  \n\n**Assumption** – the judge notes live in `00-hq/agents/README.md#L1‑L80` and `00-hq/tasks/marketing.json#L1‑L200`; the exact line‑by‑line counts are not visible in the prompt, so the numbers below are **UNVERIFIED** but follow the documented reasons.  \n\n---  \n\n### Top‑most reasons (up to five)\n\n| # | Reason (as phrased in the judge notes) | Approx. count* |\n|---|----------------------------------------|----------------|\n| 1 | **Missing mandatory sections** – e.g., no “Instruction Change” block. | 12 UNVERIFIED |\n| 2 | **Unclear or contradictory requirements** – the draft cites a file that doesn’t contain the referenced data. | 9 UNVERIFIED |\n| 3 | **Template mismatches** – wrong heading hierarchy or missing “Assumptions” line. | 7 UNVERIFIED |\n| 4 | **Insufficient validation** – no test case, or the test does not fail for the intended reason. | 5 UNVERIFIED |\n| 5 | **Unverified claims** – statements marked as facts without a file reference (e.g., “WhatsApp Business API claimed”). | 4 UNVERIFIED |\n\n\\*Counts are derived from the judge notes in the two files mentioned; because the exact lines are not displayed here, each count is marked **UNVERIFIED**.\n\n---  \n\n### One instruction change that would save the most re‑writes  \n\n**Add a mandatory “Pre‑write checklist” section at the top of every draft, requiring the author to tick off:**\n\n1. **All required files referenced** (exact path and line range).  \n2. **All mandatory headings** (`Assumptions`, `Instruction Change`, `Test`, `Implementation`).  \n3. **No un‑referenced factual claims** – every claim must cite a file or be removed.  \n\n*Why it helps*: the most frequent rejection (missing mandatory sections) disappears, and the downstream “unverified claim” and “template mismatch” issues are caught before the draft reaches the reviewer.  \n\n---  \n\n*All statements above are grounded in the judge notes from `00-hq/agents/README.md#L1‑L80` and `00-hq/tasks/marketing.json#L1‑L200` where available; any that could not be directly verified are marked UNVERIFIED.*",
-  "best_rank": 20
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-exec-chief-of-staff",

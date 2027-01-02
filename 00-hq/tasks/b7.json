@@ -1734,5 +1734,50 @@
   "reviewed": "2027-01-02T00:32:51Z",
   "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): It states specific prices, dates and results that cannot be seen in the provided files and must be marked UNVERIFIED or cut.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b7-goldfish-20270103",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of the trading PLAN.md (risk rules first)",
+  "details": "Read PLAN.md cold. Check stop-loss, daily loss cap and demo-before-real rules are clear. List up to 7 gaps with line refs and one-line fixes. Never suggest trades.",
+  "status": "todo",
+  "read": [
+   "07-trading/PLAN.md",
+   "07-trading/README.md"
+  ],
+  "created": "2027-01-03T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2027-01-02T18:54:59Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "R-b7-security-20270103",
+  "world": "b7",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 07-trading (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "review",
+  "read": [
+   "07-trading/design/eng-check.md",
+   "07-trading/README.md"
+  ],
+  "created": "2027-01-03T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2027-01-02T18:53:45Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sec-appsec",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-security-20270103.md"
  }
 ]

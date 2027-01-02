@@ -9841,6 +9841,38 @@
    "rice": 0.0,
    "id": "IDEA0614",
    "at": "2027-01-02T03:37:29Z"
+  },
+  {
+   "title": "Automated Support Triage & Resolution Bot",
+   "kind": "app",
+   "why": "The Support agent role has the lowest performance (3.0 stars) and only 1 out of 9 tasks rated 'good', indicating a high volume of low-quality or failed support interactions. Automating the initial triage and common query resolution would reduce the load on the support agent, improve response quality, and prevent lost sales due to poor support experiences.",
+   "by": "cs-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0615",
+   "at": "2027-01-02T04:56:01Z"
+  },
+  {
+   "title": "Help Docs Quality Audit & Rewrite",
+   "kind": "content",
+   "why": "The Help docs writer has a 3.5-star rating with only 2 out of 6 tasks rated 'good'. Poor documentation often leads to increased support tickets and customer churn. A comprehensive audit and rewrite of the top 10 most-viewed help articles would improve self-service resolution rates and professional perception.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0616",
+   "at": "2027-01-02T04:56:01Z"
   }
  ]
 }

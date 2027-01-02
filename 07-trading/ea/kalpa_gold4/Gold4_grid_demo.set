@@ -1,0 +1,23 @@
+; KalpaGold4, a grid on every signal of the formula. Demo only. Dynamic lot picked by the brain and shared by the grid's orders, every order with its own stop.
+; 5 orders added as gold moves the right way; 3, then 1, when 5 are too big for the trade's risk or the 2% limit.
+InpDemoOnly=true
+InpFixedLot=0
+InpBrain=true
+InpRiskPct=0.50
+InpMaxLot=0.10
+InpMinLotX=0
+InpOpenRiskCapPct=2.0
+InpDayStopPct=1.0
+InpMaxDay=15
+InpMaxSpread=1.20
+InpCost=0.50
+InpGateFile=gold4_gate.csv
+InpMagicBase=770500
+InpGrid=5
+InpGridWay=1
+InpGridFit=true
+InpW_ASIA=0.3886
+InpW_H4=0.4822
+InpW_MS=1.4649
+InpW_FIVE=0.6643
+InpMedianAtrPct=0.013588

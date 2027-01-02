@@ -1,0 +1,45 @@
+# After 479 and 480 (2 January 2027): do the locked notes of the first runs open again, and does any trade in them stand in the open anywhere? Says only yes or no. Saves nothing, changes nothing.
+name: gold-lock-check
+on:
+  push:
+    branches: [gold-hedge-90]
+    paths: [".github/workflows/gold-lock-check.yml"]
+permissions: { contents: read, actions: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { ADVISER: "", LEARN: "53255842680" }
+    steps:
+      - name: Open, look for the same trades in the open, forget
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}" }
+        run: |
+          set -euo pipefail; umask 077; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; mkdir "$W/open" "$W/lock" "$W/seen"
+          gh api "repos/$R/contents/07-trading/ops/private_file.sh?ref=main" -q .content | base64 -d > "$W/p.sh"
+          for id in $ADVISER $LEARN; do
+            mkdir -p "$W/seen/files-$id"; gh run download "$id" -R "$R" -D "$W/seen/files-$id" > /dev/null 2>&1 || echo "no files with run $id"
+            for j in $(gh api "repos/$R/actions/runs/$id/jobs" -q '.jobs[].id'); do gh api "repos/$R/actions/jobs/$j/logs" > "$W/seen/log-$id-$j.txt" 2>/dev/null || true; done
+          done
+          git clone -q --depth 1 -b gold-learn "https://github.com/$R" "$W/seen/branch"; rm -rf "$W/seen/branch/.git"
+          find "$W/seen" -name '*.enc' | while read -r f; do n=$(echo "${f#"$W/seen/"}" | tr '/' '_'); mv "$f" "$W/lock/$n"; done
+          for f in "$W/lock/"*; do [ -e "$f" ] || continue; b=$(basename "$f" .enc); if bash "$W/p.sh" open "$f" "$W/open/$b" 2>/dev/null; then echo "opens: yes  ${b##*_}"; else echo "opens: NO  ${b##*_}"; rm -f "$W/open/$b"; fi; done
+          W="$W" python3 - <<'PY'
+          import csv, json, os, re
+          from pathlib import Path
+          W = Path(os.environ["W"]); T = set(); whole = 0
+          for f in (W / "open").iterdir():
+              t = f.read_text(errors="replace"); rows = json.loads(t)["rows"] if f.name.endswith("advisor.json") else list(csv.DictReader(t.splitlines())) if f.name.endswith("mistakes.csv") else []
+              whole += bool(rows); T |= {(str(r["t_in"])[:16], str(r["setup"])) for r in rows}
+          print("locked lists that hold trades: " + ("yes" if whole else "NO"), flush=True)
+          forms = lambda x: (x, x.replace(" ", "T"), x.replace("-", ".")); looked = {}; hit = {k: set() for k in ("a trade", "totals", "the server's address", "an account number")}
+          for f in (W / "seen").rglob("*"):
+              if not f.is_file(): continue
+              rel = re.sub(r"\d{6,}", "N", str(f.relative_to(W / "seen"))); raw = f.read_bytes(); t = raw.decode(errors="replace"); looked[rel.split("/")[0] + ("/" + rel.split("/")[1] if rel.startswith("files-") else "")] = looked.get(rel.split("/")[0] + ("/" + rel.split("/")[1] if rel.startswith("files-") else ""), 0) + 1
+              L = t.splitlines(); L = [x[29:] for x in L] if rel.startswith("log-") else L
+              if f.name == "mistakes.csv" or any(s in x and any(y in x for y in forms(d)) for d, s in T for x in L if s in x): hit["a trade"].add(rel)
+              if any(re.search(r"^\d+ closed trades since|^- Lost most: .*R in|^Trades closed since|^Desk: helped", x) for x in L): hit["totals"].add(rel)
+              if os.environ["HOST"] and os.environ["HOST"].encode() in raw: hit["the server's address"].add(rel)
+              if re.search(r"(?i)\b(login|account|acct)\b[^\n\d]{0,12}\d{7,10}\b", t): hit["an account number"].add(rel)
+          print("looked through: " + ", ".join(f"{k} {n}" for k, n in sorted(looked.items())))
+          for k, v in hit.items(): print(f"in the open, {k}: " + (", ".join(sorted(v)) or "none"))
+          PY

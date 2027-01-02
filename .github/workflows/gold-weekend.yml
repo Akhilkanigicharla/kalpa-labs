@@ -1,0 +1,194 @@
+# A661 (1 Jan 2027, Akhil: "it relarns weekend when the market is down"): every weekend the gold brain learns again from prices to Friday's close and the demo's own closed trades; old against new is checked, log and files are kept.
+# Free machine, public data. No server, no broker login, no orders. Plan and marks: 07-trading/research/weekend-relearn-2027-01-02.md. The files go to the branch gold-weekend; loading them on the demo is the gold demo task's step.
+name: gold-weekend
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 1 * * 6"      # Saturday 7:10 AM IST, hours after the close. The Oracle timer starts it at this time; this is the second clock (GitHub dropped it on 2 Jan 2027)
+    - cron: "10 9 * * 0"      # Sunday 2:40 PM IST: once more, in case Saturday's run or a source failed
+  push:
+    branches: [gold-hedge-90]
+    paths: [".github/workflows/gold-weekend.yml", "07-trading/research/weekend.py"]
+permissions: { contents: write, actions: read }
+concurrency: { group: gold-weekend, cancel-in-progress: false }
+defaults: { run: { working-directory: 07-trading } }
+jobs:
+  needed:      # GitHub's own clock only: nothing to do when a run from the last 6 hours is there, finished well or still going
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: "." } }
+    outputs: { go: "${{ steps.look.outputs.go }}" }
+    steps:
+      - id: look
+        env: { GH_TOKEN: "${{ github.token }}", EVENT: "${{ github.event_name }}" }
+        run: |
+          go=yes
+          if [ "$EVENT" = schedule ]; then
+            since=$(date -u -d '6 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/gold-weekend.yml/runs?created=>=$since&per_page=20" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and (.status != \"completed\" or .conclusion == \"success\"))] | length") || n=0
+            if [ "$n" -gt 0 ]; then go=no; fi
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
+  relearn:
+    needs: needed
+    if: needs.needed.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gold-hedge-90 }      # the gold research lives there until pull request 436 is merged
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Every setup's simulated trades with their inputs (kept on the branch gold-weekend after the first run; the run they come from is deleted by GitHub on 8 January)
+        run: |
+          mkdir -p /tmp/in/fb
+          if git fetch -q origin gold-weekend && git cat-file -e FETCH_HEAD:lessons/fb_trades.parquet; then
+            for f in fb_trades.parquet fb_inputs.parquet fb_arrays.npz; do git show "FETCH_HEAD:lessons/$f" > "/tmp/in/fb/$f"; done; echo "LESSONS=kept" >> "$GITHUB_ENV"
+          fi
+          ls -la /tmp/in/fb
+      - name: The same from their first run, the first time only
+        if: env.LESSONS != 'kept'
+        uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in, run-id: "53115945368", github-token: "${{ github.token }}" }
+      - name: News times for the bot's pause (jobs report by rule, as in the other tests; the rest comes from live_gates)
+        run: |
+          python3 - <<'PY'
+          import os, pandas as pd
+          p = "/tmp/hfdata/data/events/high_impact_events.csv"; os.makedirs(os.path.dirname(p), exist_ok=True); rows = []
+          for m in pd.period_range("2009-01", pd.Timestamp.now() + pd.Timedelta(days=60), freq="M"):
+              fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4); rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
+          pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False)
+          PY
+      - name: OANDA gold 1-minute with tick volume, hourly EURUSD, USDJPY and silver (public datasets)
+        run: |
+          sed "s/range(2015, 2027)/range(2009, $(($(date -u +%Y) + 1)))/" research/oanda_download.py > /tmp/dl.py
+          for i in 1 2 3 4; do if python3 /tmp/dl.py; then break; fi; sleep $((i * 60)); done
+          test -s /tmp/oanda_m1_vol.parquet
+          python3 - <<'PY'
+          import calendar, concurrent.futures as cf, pathlib, time, urllib.request
+          pathlib.Path("/tmp/fx").mkdir(exist_ok=True); jobs = []
+          for n in ("EURUSD_EURUSD", "USDJPY_USDJPY", "XAGUSD_Silver"):
+              for y in range(2009, time.gmtime().tm_year + 1):
+                  for m in range(1, 13):
+                      jobs.append((n, f"OANDA_{n}_60_{y}-{m:02d}-01_to_{y}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}.parquet"))
+          def get(j):
+              for i in range(4):
+                  try:
+                      d = urllib.request.urlopen(f"https://huggingface.co/datasets/bunqi/OANDA_{j[0]}/resolve/main/60/{j[1]}", timeout=60).read()
+                      pathlib.Path("/tmp/fx", j[1]).write_bytes(d); return 1
+                  except Exception as x:
+                      if "404" in str(x): return 0
+                      time.sleep(5 * (i + 1))
+              return 0
+          with cf.ThreadPoolExecutor(6) as p:
+              print("FX files", sum(p.map(get, jobs)), "of", len(jobs))
+          PY
+      - name: FRED yields, dollar index and VIX
+        run: |
+          python3 - <<'PY'
+          import io, time, urllib.request, pandas as pd
+          def get(u):
+              for i in range(5):
+                  try:
+                      return urllib.request.urlopen(u, timeout=90).read()
+                  except Exception as x:
+                      print(x); time.sleep(30 * (i + 1))
+              raise SystemExit("FRED did not answer")
+          out = None
+          for sid, col in (("DTWEXBGS", "dxy"), ("DFII10", "ry"), ("DGS10", "us10"), ("VIXCLS", "vix")):
+              d = pd.read_csv(io.BytesIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")))
+              d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); out = d if out is None else out.merge(d, on="date", how="outer")
+          out.sort_values("date").to_csv("/tmp/macro.csv", index=False)
+          PY
+      - name: Outside data, two-year and ten-year yields, inflation expectation, dollar and gold volatility
+        run: |
+          python3 - <<'PY'
+          import io, time, urllib.request, pandas as pd
+          out = None
+          for sid, col in (("DGS2", "us2"), ("DGS10", "us10"), ("T10YIE", "infl"), ("DTWEXBGS", "dxy"), ("GVZCLS", "gvz")):
+              for i in range(5):
+                  try:
+                      d = pd.read_csv(io.BytesIO(urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=90).read())); break
+                  except Exception as x:
+                      print(x); time.sleep(30 * (i + 1))
+              else: raise SystemExit("FRED did not answer")
+              d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); print(sid, d.date.min(), d.date.max(), len(d)); out = d if out is None else out.merge(d, on="date", how="outer")
+          out.sort_values("date").to_csv("/tmp/outside.csv", index=False)
+          PY
+      - name: Yahoo gold futures minutes for the days OANDA's public file does not reach
+        run: |
+          pip install -q yfinance==1.7.0
+          python3 - <<'PY'
+          import datetime as dt, pandas as pd, yfinance as yf
+          out = []
+          for interval, days, step in (("1m", 29, 7), ("5m", 58, 29)):
+              end = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(days=1); parts = []
+              for k in range(0, days, step):
+                  e = end - dt.timedelta(days=k); s = max(e - dt.timedelta(days=step), end - dt.timedelta(days=days))
+                  try:
+                      d = yf.download("GC=F", start=s.strftime("%Y-%m-%d"), end=e.strftime("%Y-%m-%d"), interval=interval, progress=False, auto_adjust=False)
+                      d.columns = [c[0] if isinstance(c, tuple) else c for c in d.columns]
+                      if len(d): parts.append(d)
+                  except Exception as x: print(interval, s.date(), repr(x)[:200])
+              if not parts: continue
+              m = pd.concat(parts).sort_index(); m = m[~m.index.duplicated()]; m.index = m.index.tz_convert("UTC").tz_localize(None)
+              m = pd.DataFrame(dict(time_utc=m.index, open=m.Open.values, high=m.High.values, low=m.Low.values, close=m.Close.values, vol=m.Volume.values)).dropna(); m = m[m.vol > 0] if interval == "5m" else m
+              print(interval, len(m), m.time_utc.min(), m.time_utc.max(), "longest gap in hours", round(m.time_utc.diff().max().total_seconds() / 3600, 1)); out.append(m)
+          one = out[0]; five = out[1] if len(out) > 1 else one[:0]
+          have = set(one.time_utc.dt.floor("5min")); five = five[~five.time_utc.isin(have)]
+          pd.concat([one, five]).sort_values("time_utc").to_csv("/tmp/gc.csv", index=False)
+          PY
+      - name: Yahoo hourly EURUSD, USDJPY and silver for the days the public files do not reach
+        run: |
+          python3 - <<'PY'
+          import glob, pandas as pd, yfinance as yf
+          for n, y in (("EURUSD_EURUSD", "EURUSD=X"), ("USDJPY_USDJPY", "JPY=X"), ("XAGUSD_Silver", "SI=F")):
+              old = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(f"/tmp/fx/*{n}*.parquet"))]).drop_duplicates("time").sort_values("time")
+              d = yf.download(y, period="59d", interval="1h", progress=False, auto_adjust=False); d.columns = [c[0] if isinstance(c, tuple) else c for c in d.columns]; d = d.dropna(subset=["Close"])
+              s = pd.DataFrame(dict(time=(d.index.tz_convert("UTC").tz_localize(None) - pd.Timestamp(0)) // pd.Timedelta("1s"), close=d.Close.values.astype(float))); both = old.merge(s, on="time", suffixes=("", "_y")); k = float((both.close / both.close_y).tail(200).median()) if len(both) > 50 else None
+              if k is None or abs(k - 1) > .05: print(n, "does not fit its public file, left as it is", k); continue
+              new = s[s.time > old.time.max()].copy(); new["close"] *= k; new.to_parquet(f"/tmp/fx/zz_live_{n}.parquet", index=False); print(n, "hours added", len(new), "scale", round(k, 5), "last", pd.to_datetime(new.time.max(), unit="s") if len(new) else None)
+          PY
+      - name: The broker's own prices, where the demo server has written them (they go before gold futures and Yahoo)
+        run: |
+          mkdir -p /tmp/broker
+          if git fetch -q origin mt5-tester-results; then
+            for f in XAUUSD_M1 EURUSD_H1 USDJPY_H1 XAGUSD_H1; do
+              if git cat-file -e "FETCH_HEAD:broker-prices/prices_$f.csv.gz"; then git show "FETCH_HEAD:broker-prices/prices_$f.csv.gz" | gunzip > "/tmp/broker/prices_$f.csv"; fi
+            done
+          fi
+          python3 - <<'PY'
+          import glob, os, pandas as pd
+          for n, s in (("EURUSD_EURUSD", "EURUSD"), ("USDJPY_USDJPY", "USDJPY"), ("XAGUSD_Silver", "XAGUSD")):
+              p = f"/tmp/broker/prices_{s}_H1.csv"
+              if not os.path.exists(p): print(s, "no broker file"); continue
+              old = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(f"/tmp/fx/*{n}*.parquet")) if "zz_live" not in f]).drop_duplicates("time").sort_values("time"); b = pd.read_csv(p); t = pd.to_datetime(b.time_server, format="%Y.%m.%d %H:%M")
+              u = pd.DatetimeIndex(t).tz_localize("Europe/Athens", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC").tz_localize(None); ok = ~u.isna(); x = pd.DataFrame(dict(time=(u[ok] - pd.Timestamp(0)) // pd.Timedelta("1s"), close=b.close.values[ok].astype(float))); both = old.merge(x, on="time", suffixes=("", "_b")); k = float((both.close_b / both.close).median()) if len(both) > 100 else 0
+              new = x[x.time > old.time.max()]; print(s, "public file ends", pd.to_datetime(old.time.max(), unit="s"), "hours added", len(new), "broker against public", round(k, 5))
+              if abs(k - 1) < .02 and len(new): new.to_parquet(f"/tmp/fx/zz_live_{n}.parquet", index=False)
+          PY
+      - name: The brain that is in use now
+        run: |
+          mkdir -p /tmp/old
+          if git fetch -q origin gold-weekend; then
+            for f in kalpa_brain_lot.bin kalpa_brain_half.bin; do
+              if git cat-file -e "FETCH_HEAD:latest/$f"; then git show "FETCH_HEAD:latest/$f" > "/tmp/old/$f"; fi
+            done
+          fi
+          ls -la /tmp/old
+      - name: Learn again, old against new
+        run: python3 -u -W ignore research/weekend.py /tmp/in/fb /tmp/oanda_m1_vol.parquet /tmp/fx /tmp/outside.csv /tmp/macro.csv /tmp/gc.csv /tmp/old /tmp/weekend
+      - name: The bot's own reader takes the files
+        run: |
+          cd ea/mql_check && python3 reader_check.py > /tmp/reader.cpp && g++ -O2 -std=c++17 -w -I. -o /tmp/reader /tmp/reader.cpp
+          KALPA_FILES=/tmp/weekend /tmp/reader
+      - name: Keep the files and the log on the branch gold-weekend
+        run: |
+          git config --global user.name "github-actions[bot]"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"; d=$(date -u +%F)
+          url="https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}"
+          if ! git clone -q --depth 1 -b gold-weekend "$url" /tmp/keep; then git init -q -b gold-weekend /tmp/keep; git -C /tmp/keep remote add origin "$url"; fi
+          cd /tmp/keep && mkdir -p "$d" latest && cp /tmp/weekend/*.bin /tmp/weekend/log.md "$d/" && cp /tmp/weekend/kalpa_brain_lot.bin /tmp/weekend/kalpa_brain_half.bin /tmp/weekend/log.md latest/
+          mkdir -p lessons && cp /tmp/in/fb/fb_trades.parquet /tmp/in/fb/fb_inputs.parquet /tmp/in/fb/fb_arrays.npz lessons/
+          git add -A && git commit -qm "Weekend relearn $d (workflow run ${GITHUB_RUN_ID})" && git push -q origin gold-weekend
+          cat latest/log.md

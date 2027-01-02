@@ -1,0 +1,198 @@
+# A646 (1 Jan 2027): the 14 left-out gold rows beside the formula, then one brain trained again with all of them. Plan first: research/fourteen-2027-01-01.md. Free data only. Research only: no server, no orders.
+name: gold-fourteen
+on:
+  workflow_dispatch:
+  push:
+    branches: [gold-hedge-90]
+    paths: ["07-trading/research/fourteen.py", "07-trading/research/fourteen_data.py", "07-trading/research/fourteen_inputs.py"]
+permissions: { contents: read, actions: read }
+concurrency: { group: gold-fourteen, cancel-in-progress: true }
+defaults: { run: { working-directory: 07-trading } }
+env: { ARGS: "/tmp/in/fb /tmp/in/oanda_m1_vol.parquet /tmp/in/fx /tmp/in/outside.csv /tmp/in/macro.csv /tmp/in/gc.csv /tmp/in/flow /tmp/kronos/kronos.csv" }
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Trade list of the finished A585 run
+        uses: actions/download-artifact@v4
+        with: { name: gq-prep, path: /tmp/fb, run-id: "51745759453", github-token: "${{ github.token }}" }
+      - name: OANDA gold 1-minute with tick volume, hourly EURUSD, USDJPY and silver (public datasets)
+        run: |
+          sed 's/range(2015, 2027)/range(2009, 2027)/' research/oanda_download.py > /tmp/dl.py
+          for i in 1 2 3 4; do if python3 /tmp/dl.py; then break; fi; sleep $((i * 60)); done
+          test -s /tmp/oanda_m1_vol.parquet
+          python3 - <<'PY'
+          import calendar, concurrent.futures as cf, pathlib, time, urllib.request
+          pathlib.Path("/tmp/fx").mkdir(exist_ok=True); jobs = []
+          for n in ("EURUSD_EURUSD", "USDJPY_USDJPY", "XAGUSD_Silver", "GBPUSD_GBPUSD", "XAUEUR_GoldEUR", "XAUGBP_GoldGBP", "XAUJPY_GoldJPY"):
+              for y in range(2009, 2027):
+                  for m in range(1, 13):
+                      jobs.append((n, f"OANDA_{n}_60_{y}-{m:02d}-01_to_{y}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}.parquet"))
+          def get(j):
+              for i in range(4):
+                  try:
+                      d = urllib.request.urlopen(f"https://huggingface.co/datasets/bunqi/OANDA_{j[0]}/resolve/main/60/{j[1]}", timeout=60).read()
+                      pathlib.Path("/tmp/fx", j[1]).write_bytes(d); return 1
+                  except Exception as x:
+                      if "404" in str(x): return 0
+                      time.sleep(5 * (i + 1))
+              return 0
+          with cf.ThreadPoolExecutor(6) as p:
+              print("FX files", sum(p.map(get, jobs)), "of", len(jobs))
+          PY
+      - name: FRED yields, dollar index and VIX
+        run: |
+          python3 - <<'PY'
+          import io, time, urllib.request, pandas as pd
+          def get(u):
+              for i in range(5):
+                  try:
+                      return urllib.request.urlopen(u, timeout=90).read()
+                  except Exception as x:
+                      print(x); time.sleep(30 * (i + 1))
+              raise SystemExit("FRED did not answer")
+          out = None
+          for sid, col in (("DTWEXBGS", "dxy"), ("DFII10", "ry"), ("DGS10", "us10"), ("VIXCLS", "vix")):
+              d = pd.read_csv(io.BytesIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")))
+              d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); out = d if out is None else out.merge(d, on="date", how="outer")
+          out.sort_values("date").to_csv("/tmp/macro.csv", index=False)
+          PY
+      - name: Outside data, two-year and ten-year yields, inflation expectation, dollar and gold volatility
+        run: |
+          python3 - <<'PY'
+          import io, time, urllib.request, pandas as pd
+          out = None
+          for sid, col in (("DGS2", "us2"), ("DGS10", "us10"), ("T10YIE", "infl"), ("DTWEXBGS", "dxy"), ("GVZCLS", "gvz")):
+              for i in range(5):
+                  try:
+                      d = pd.read_csv(io.BytesIO(urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=90).read())); break
+                  except Exception as x:
+                      print(x); time.sleep(30 * (i + 1))
+              else: raise SystemExit("FRED did not answer")
+              d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); print(sid, d.date.min(), d.date.max(), len(d)); out = d if out is None else out.merge(d, on="date", how="outer")
+          out.sort_values("date").to_csv("/tmp/outside.csv", index=False)
+          PY
+      - name: The bot's own entries
+        run: python3 -u research/fb_run.py inputs /tmp/fb /tmp/oanda_m1_vol.parquet /tmp/fx /tmp/macro.csv
+        env: { FB_LOOK: "20" }
+      - name: Real gold trades of a public exchange
+        run: python3 -u research/fourteen_data.py flow /tmp/flow
+      - name: Gold futures by day, and one real look at put-call parity
+        run: |
+          pip install -q yfinance
+          python3 - <<'PY'
+          import yfinance as yf
+          d = yf.Ticker("GC=F").history(start="2009-01-01", interval="1d", auto_adjust=False); d.index = d.index.tz_localize(None).normalize(); d = d[["Close"]].dropna(); d.columns = ["close"]; d.index.name = "date"; d.to_csv("/tmp/gc.csv"); print("GC=F", len(d), d.index[0], d.index[-1])
+          PY
+          test -s /tmp/gc.csv
+          python3 -u research/fourteen_data.py parity /tmp/parity || echo "option prices not answered"
+      - run: mkdir -p /tmp/in && mv /tmp/fb /tmp/fx /tmp/flow /tmp/oanda_m1_vol.parquet /tmp/outside.csv /tmp/macro.csv /tmp/gc.csv /tmp/in/
+      - uses: actions/upload-artifact@v4
+        with: { name: in, path: /tmp/in, retention-days: 7 }
+  kronos:
+    runs-on: ubuntu-latest
+    needs: data
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 tqdm==4.67.1
+      - uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in }
+      - run: python3 -u -W ignore research/fourteen_data.py kronos /tmp/in/oanda_m1_vol.parquet /tmp/kronos
+      - uses: actions/upload-artifact@v4
+        with: { name: kronos, path: /tmp/kronos, retention-days: 30 }
+  prep:
+    runs-on: ubuntu-latest
+    needs: [data, kronos]
+    if: ${{ !cancelled() && needs.data.result == 'success' }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: kronos, path: /tmp/kronos }
+      - run: python3 -u -W ignore research/fourteen.py prep ${{ env.ARGS }} /tmp/prep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: prep, path: /tmp/prep, retention-days: 30 }
+  tabicl:
+    runs-on: ubuntu-latest
+    needs: prep
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q tabicl
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: /tmp/prep }
+      - run: timeout 19800 python3 -u -W ignore research/fourteen.py tabicl /tmp/prep /tmp/tab || echo "stopped early, the finished years are kept"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tabicl, path: /tmp/tab, retention-days: 30 }
+  model:
+    runs-on: ubuntu-latest
+    needs: prep
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: /tmp/prep }
+      - run: python3 -u research/fourteen_data.py model /tmp/prep /tmp/model
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: model, path: /tmp/model, retention-days: 30 }
+  test:
+    runs-on: ubuntu-latest
+    needs: [prep, tabicl, model]
+    if: ${{ !cancelled() && needs.prep.result == 'success' }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: kronos, path: /tmp/kronos }
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: /tmp/prep }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: tabicl, path: /tmp/tab }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: model, path: /tmp/model }
+      - name: News times for the bot's pause (jobs report by rule, as in the other tests; the rest comes from live_gates)
+        run: |
+          python3 - <<'PY'
+          import os, pandas as pd
+          p = "/tmp/hfdata/data/events/high_impact_events.csv"; os.makedirs(os.path.dirname(p), exist_ok=True); rows = []
+          for m in pd.period_range("2009-01", "2026-12", freq="M"):
+              fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4); rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
+          pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False)
+          PY
+      - run: python3 -u -W ignore research/fourteen.py test ${{ env.ARGS }} /tmp/prep /tmp/out /tmp/tab/tabicl.npz /tmp/model/model.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gold-fourteen, path: /tmp/out, retention-days: 30 }

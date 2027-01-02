@@ -1,0 +1,33 @@
+# A661: the lot brain on the demo beside the newly relearned ones, on the formula's own entries since 2025. Simulated. Research only: no server, no orders.
+name: gold-brain-pair
+on:
+  push:
+    branches: [gold-hedge-90]
+    paths: [".github/workflows/gold-brain-pair.yml", "07-trading/research/brain_pair.py"]
+permissions: { contents: read, actions: read }
+concurrency: { group: gold-brain-pair, cancel-in-progress: true }
+defaults: { run: { working-directory: 07-trading } }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in, run-id: "53115945368", github-token: "${{ github.token }}" }
+      - name: News times for the bot's pause (jobs report by rule, as in the other tests; the rest comes from live_gates)
+        run: |
+          python3 - <<'PY'
+          import os, pandas as pd
+          p = "/tmp/hfdata/data/events/high_impact_events.csv"; os.makedirs(os.path.dirname(p), exist_ok=True); rows = []
+          for m in pd.period_range("2009-01", "2026-12", freq="M"):
+              fri = next(d for d in pd.date_range(m.start_time, m.end_time) if d.dayofweek == 4); rows.append(pd.Timestamp(f"{fri.date()} 08:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%d %H:%M:%S+00:00"))
+          pd.DataFrame(dict(event_utc=rows)).to_csv(p, index=False)
+          PY
+      - run: |
+          git fetch -q --depth 50 origin gold-weekend; mkdir -p /tmp/b
+          git show 636e04ea8:latest/kalpa_brain_lot.bin > /tmp/b/demo.bin; git show 8266dbfd2:latest/kalpa_brain_lot.bin > /tmp/b/all47.bin; git show FETCH_HEAD:latest/kalpa_brain_lot.bin > /tmp/b/newest.bin; git log -1 --format=%h%x20%s FETCH_HEAD; sha256sum /tmp/b/*
+          python3 -u -W ignore research/brain_pair.py /tmp/in/oanda_m1_vol.parquet /tmp/in/fx /tmp/in/outside.csv /tmp/in/macro.csv demo=/tmp/b/demo.bin all47=/tmp/b/all47.bin newest=/tmp/b/newest.bin

@@ -183,7 +183,7 @@
    "product": "b1",
    "priority": "P2",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "these checks failed: new-faults; gates: rules success, checks failure, review skipped, merge skipped (run 53233947225)",
    "title": "Implement rate-limited sign-in help logic and audit logging",
    "why": "This step isolates the backend logic for the 'send sign-in help' feature (rate limiting and audit logging) which is a prerequisite for the UI button. It avoids Supabase dependencies by using standard library mocks, allowing the coding model to finish the core security and logging logic with an automatic test.",
    "evidence": "ROADMAP A543, planned by qwen/qwen3.8-27b",
@@ -203,7 +203,10 @@
     "node --test 01-botbhai/botbhai/core/signin_help.test.js"
    ],
    "created": "2026-12-25T00:11:50Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "z-ai/glm-5.3:free",
+   "last_try": "2027-01-02T02:18:38Z",
+   "parked": ""
   },
   {
    "id": "T-A232-1225",

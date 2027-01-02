@@ -1,7 +1,8 @@
 """Map data, name lookup and projection for map-story.
 
 Data: assets/world.json, built from Natural Earth (public domain) with the
-India point-of-view country file, so India's outline follows the official line.
+India point-of-view country file, so India's outline follows the official line;
+assets/features.json, named natural features from Natural Earth (tools/build_features.py).
 """
 import difflib
 import json
@@ -53,6 +54,18 @@ class World:
             for name in p.get("a", []):
                 self._places.setdefault(_norm(name), p)
                 self._places.setdefault(_norm(name + p["c"]), p)
+        # Lakes, seas, straits, canals, mountains, islands (assets/features.json, Natural Earth, public domain): found after
+        # towns and regions, so "Victoria" stays the city and "Lake Victoria" is the lake.
+        self._features = {}
+        fpath = os.path.join(os.path.dirname(path) if path else ASSETS, "features.json")
+        if os.path.exists(fpath):
+            with open(fpath, encoding="utf-8") as fh:
+                drawn = {_norm(lk.get("name") or "") for lk in self.lakes}
+                for f in json.load(fh)["f"]:
+                    for name in [f["n"], *f.get("a", [])]:
+                        self._features.setdefault(_norm(name), f)
+                    if f.get("r") and not drawn & {_norm(n) for n in [f["n"], *f.get("a", [])]}:
+                        self.lakes.append({"name": f["n"], "rings": f["r"]})   # smaller lakes, same 0.01-degree packing
 
     # ---------- lookup ----------
     def region(self, name):
@@ -81,7 +94,10 @@ class World:
                 return r["lx"], r["ly"]
             b = r["bbox"]
             return (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-        raise KeyError(self._suggest(spec, {**self._places, **self._regions}, "place") +
+        f = self._features.get(_norm(str(spec)))
+        if f:
+            return f["x"], f["y"]
+        raise KeyError(self._suggest(spec, {**self._places, **self._regions, **self._features}, "place") +
                        " Or give the spot as [longitude, latitude].")
 
     def view(self, spec):
@@ -108,6 +124,11 @@ class World:
                 b = self._dateline_box(self.region(spec))
             return b
         except KeyError:
+            f = self._features.get(_norm(str(spec)))
+            if f and f.get("b") and self._places.get(_norm(str(spec))) is None:
+                w, s, e, n = f["b"]   # a lake, sea or range: its own box, with some room around it
+                pad = max(e - w, n - s) * 0.25 + 0.1
+                return [w - pad, s - pad, e + pad, n + pad]
             lon, lat = self.place(spec)
             return [lon - 4, lat - 3, lon + 4, lat + 3]
 

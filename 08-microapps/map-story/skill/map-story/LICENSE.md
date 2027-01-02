@@ -38,6 +38,8 @@ Indian law applies. Please email us first and we will try to sort it out within 
 
 ## Third-party parts (included, under their own terms)
 - Map data: Natural Earth (naturalearthdata.com), public domain. India uses Natural Earth's India point-of-view country file.
+- Named lakes, seas, straits, bays, canals, mountains and islands (assets/features.json): Natural Earth 10m physical layers, public domain
+  ("You may use the data in any manner", naturalearthdata.com/about/terms-of-use), so they may be used in paid videos.
 - Fonts: Noto Serif, Noto Sans, Noto Sans Telugu, Noto Sans Devanagari, copyright The Noto Project Authors, SIL Open Font License 1.1 (assets/fonts/OFL.txt). Latin fonts are subsetted.
 
 Claude is a trademark of Anthropic. Kalpa Labs is not linked to or endorsed by Anthropic, Vox Media or Natural Earth.

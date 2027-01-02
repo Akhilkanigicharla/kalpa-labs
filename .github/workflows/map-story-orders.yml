@@ -65,7 +65,7 @@ jobs:
           npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
       - name: Tests first
         if: steps.gate.outputs.go == 'yes'
-        run: python3 08-microapps/map-story/tests/test_service.py && python3 08-microapps/map-story/tests/test_brief_file.py && python3 08-microapps/map-story/tests/test_order_wait.py
+        run: python3 08-microapps/map-story/tests/test_service.py && python3 08-microapps/map-story/tests/test_brief_file.py && python3 08-microapps/map-story/tests/test_order_wait.py && python3 08-microapps/map-story/tests/test_story_checks.py && python3 08-microapps/map-story/tests/test_features.py
       - name: Self test (sample brief, real free models, video kept as an artifact)
         if: steps.gate.outputs.go == 'yes' && github.event_name == 'workflow_dispatch' && inputs.self_test
         env:
@@ -80,6 +80,7 @@ jobs:
           if [ "$ALSO_SAMPLE" = "true" ]; then t=$(date +%s); python3 08-microapps/map-story/service/worker.py --self-test map-story-self-test/sample "$@" --sample; echo "sample made in $(( $(date +%s) - t )) s"; fi
           for f in $(find map-story-self-test -name '*.mp4' -not -path '*/parts/*'); do echo "$f: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f") s, $(stat -c %s "$f") bytes"; done
           for s in $(find map-story-self-test -name story.json); do echo "== $s (made-up brief only, so the script can be checked from the log)"; cat "$s"; done
+          for s in $(find map-story-self-test -name story.json); do python3 08-microapps/map-story/tools/stills.py "$(dirname "$s")"; done   # one still per scene, read from the log
       - uses: actions/upload-artifact@v4
         if: steps.gate.outputs.go == 'yes' && github.event_name == 'workflow_dispatch' && inputs.self_test
         with: { name: map-story-self-test, path: "map-story-self-test/**", retention-days: 7 }

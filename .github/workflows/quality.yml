@@ -436,6 +436,8 @@ jobs:
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_service.py   # order worker: fake models + local Blobs server
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_brief_file.py   # a brief file for an order made by hand, and the 8-12 s teaser
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_order_wait.py   # a used-up free day is not a try; 18 h without a video tells a person
+          /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_story_checks.py   # typed pins, unknown places, 3 words a second, a number said twice, a stamp not in its line
+          /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_features.py   # lakes, seas, straits, canals, mountains by name (Natural Earth, public domain)
           /tmp/mapstory/bin/python 08-microapps/chart-story/tests/test_chart_story.py   # b8 Chart Story skill: races, lines, number formats, resume, GIF, zip
       - name: Expo app, tsc + Jest (A36)
         working-directory: 02-jobcard/src

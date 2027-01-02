@@ -9809,6 +9809,38 @@
    "rice": 0.0,
    "id": "IDEA0612",
    "at": "2027-01-02T03:02:15Z"
+  },
+  {
+   "title": "AI Support Copilot API",
+   "kind": "api",
+   "why": "Support agent shows 11% good task rate (1/9) and lowest rating (3.0 stars), indicating inconsistent answer quality. An API that suggests replies, retrieves docs, and flags gaps would raise first-contact resolution and can be sold to other small teams.",
+   "by": "cs-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0613",
+   "at": "2027-01-02T03:37:29Z"
+  },
+  {
+   "title": "Help Docs Quality Gate Extension",
+   "kind": "extension",
+   "why": "Help docs writer has 33% good rate (2/6) at 3.5 stars. A browser extension that checks structure, links, freshness, and readability before publish would lift doc quality, reduce support tickets, and is easy to package for Chrome/Edge stores.",
+   "by": "cs-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0614",
+   "at": "2027-01-02T03:37:29Z"
   }
  ]
 }

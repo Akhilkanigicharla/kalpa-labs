@@ -1,0 +1,18 @@
+# One-off check, never merged: prints two public series of the US Federal Reserve (10-year real yield, broad dollar index),
+# packed between two lines, so that a tester without access to the Fed's site can use the same inputs. No prices, no secrets.
+name: check-fed-two-series
+on:
+  push:
+    branches: [check/fed-two-series]
+permissions: { contents: read }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for s in DFII10 DTWEXBGS; do
+            curl -sfL --retry 3 --max-time 60 -o $s.csv "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$s&cosd=2009-06-01"
+            wc -l $s.csv; head -2 $s.csv; tail -1 $s.csv; sha256sum $s.csv
+            echo "FILE START $s"; gzip -9 -n -c $s.csv | base64 -w 200; echo "FILE END $s"
+          done

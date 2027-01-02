@@ -11842,7 +11842,7 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-02T15:53:49Z",
+  "updated": "2027-01-02T16:22:50Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "openai/gpt-oss-20b",
   "scores": {
@@ -11888,7 +11888,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-telugu.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-hindi.md"
   ],
-  "updated": "2027-01-02T15:54:35Z",
+  "updated": "2027-01-02T16:25:36Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",
   "role": "mkt-gate",

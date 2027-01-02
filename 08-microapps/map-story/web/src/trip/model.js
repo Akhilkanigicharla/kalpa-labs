@@ -32,6 +32,7 @@ export const blank = () => ({
   flags: true,
   intro: true,
   recap: true,
+  guess: false,
   track: "upbeat",
   musicVol: 80,
   tripVol: 60,
@@ -117,6 +118,7 @@ export function clean(t) {
   };
   for (const [k, list] of Object.entries(CHOICES)) out[k] = pick(o[k], list, b[k]);
   for (const k of ["flags", "intro", "recap", "chimes", "softEnd"]) out[k] = o[k] !== false;
+  out.guess = o.guess === true; // a guessing game: the closing title stays hidden until a countdown has run
   if (own) {
     out.own = own;
     out.from = Math.min(out.from, Math.max(0, own.seconds - 1));
@@ -228,7 +230,7 @@ export function parseGpx(text, max = 1500) {
   const out = [],
     re = /<(?:trkpt|rtept)\b([^>]*)>/gi,
     s = String(text).slice(0, 20_000_000);
-  for (let m; (m = re.exec(s)); ) {
+  for (let m; (m = re.exec(s));) {
     const la = /\blat\s*=\s*["']([-\d.]+)["']/i.exec(m[1]),
       lo = /\blon\s*=\s*["']([-\d.]+)["']/i.exec(m[1]);
     if (la && lo && Math.abs(+la[1]) <= 85 && Math.abs(+lo[1]) <= 180) out.push([+lo[1], +la[1]]);

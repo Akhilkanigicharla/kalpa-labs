@@ -5,7 +5,8 @@ import { MAP_LOOKS as LOOKS } from "./looks.js";
 
 const FOV = 27; // degrees across the short side of the frame
 const LAT = 85.0511,
-  latOf = (y, n) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * 180) / Math.PI;
+  mercator = (y, n) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * 180) / Math.PI,
+  latOf = (y, n) => (y <= 0 ? 90 : y >= n ? -90 : mercator(y, n)); // the outer tiles reach the poles, so there is no hole there
 const tileVert = `varying vec2 vUv; varying vec3 vN; varying vec3 vP; uniform vec3 uO;
 void main(){ vUv=uv; vN=normalize(uO+position); vP=(modelViewMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.); }`;
 const tileFrag = `precision highp float; varying vec2 vUv; varying vec3 vN; varying vec3 vP; uniform sampler2D map; uniform vec4 uUv; uniform vec3 uCam; uniform vec4 uGrade; uniform vec3 uTint; uniform vec3 uHaze;

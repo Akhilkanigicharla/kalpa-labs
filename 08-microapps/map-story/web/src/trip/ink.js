@@ -24,4 +24,18 @@ export function shade(x, u) {
   x.shadowBlur = 18 * u;
   x.shadowOffsetY = 2 * u;
 }
+// Words broken into at most three lines that fit.
+export function lines(x, text, max) {
+  const out = [];
+  let cur = "";
+  for (const w of text.split(/\s+/)) {
+    const n = cur ? `${cur} ${w}` : w;
+    if (x.measureText(n).width > max && cur) {
+      out.push(cur);
+      cur = w;
+    } else cur = n;
+  }
+  out.push(cur);
+  return out.slice(0, 3);
+}
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

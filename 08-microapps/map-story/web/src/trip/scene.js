@@ -5,6 +5,7 @@ import { Ribbon, lift, dense } from "./ribbon.js";
 import { LINES } from "./looks.js";
 import { build } from "./vehicles.js";
 import { drawOverlay } from "./overlay.js";
+import { FLAT } from "./flat.js";
 import { makePlan, spanFor } from "./plan.js";
 import { R, measure, pointAt, soften, toVec, add, norm, cross, dot } from "./geo.js";
 
@@ -201,8 +202,8 @@ export class TripScene {
       h.matrix.makeBasis(vec(pose.fwd), vec(pose.side), vec(pose.up)).scale(new T.Vector3(L, L, L));
       h.matrix.setPosition(pose.at);
       h.matrixWorldNeedsUpdate = true;
-      this.top.add(h, this.shade(i, pose, L, (v.mode === "plane" ? 1 : 0.62) * (parts > 1 ? 0.7 : 1.05)));
-      if (i === 0) this.lead(pose, b.len * short * v.scale);
+      if (!FLAT[v.mode]) this.top.add(h, this.shade(i, pose, L, (v.mode === "plane" ? 1 : 0.62) * (parts > 1 ? 0.7 : 1.05)));
+      if (i === 0) this.lead(pose, b.len * short * v.scale, v.mode);
     });
   }
   // The soft shadow under part i of a vehicle.
@@ -219,10 +220,12 @@ export class TripScene {
     return sh;
   }
   // Where the vehicle is on screen (so names keep clear of it), and the light that follows it.
-  lead({ p, at }, size) {
+  lead({ p, at, fwd }, size, id) {
     const q = at.clone().project(this.camera),
       e = this.camera.matrixWorld.elements;
-    this.rider = { x: ((q.x + 1) / 2) * this.W, y: ((1 - q.y) / 2) * this.H, size };
+    const across = fwd[0] * e[0] + fwd[1] * e[1] + fwd[2] * e[2]; // how much it heads right (+) or left (-) on screen
+    if (Math.abs(across) > 0.45) this.left = across < 0; // it keeps facing the same way on a course that runs up or down
+    this.rider = { id, left: !!this.left, x: ((q.x + 1) / 2) * this.W, y: ((1 - q.y) / 2) * this.H, size };
     this.sun.position
       .copy(at)
       .add(new T.Vector3(e[4], e[5], e[6]).multiplyScalar(0.6))

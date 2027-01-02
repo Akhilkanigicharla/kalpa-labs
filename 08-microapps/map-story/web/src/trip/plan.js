@@ -15,6 +15,7 @@ const cruise = (x) => {
   return x < e ? (v * x * x) / (2 * e) : x > 1 - e ? 1 - (v * (1 - x) ** 2) / (2 * e) : v * (x - e / 2);
 };
 
+export const COUNTDOWN = 2.1; // seconds of 3, 2, 1 before a guessing game shows its answer
 export const PACE = Object.freeze({ calm: 1.35, normal: 1, quick: 0.68 });
 const legSeconds = (d) => clamp(1.7 + 0.88 * Math.log2(1 + d / 60), 1.9, 8.5);
 export const spanFor = (d, way) => (way === "air" || way === "sea" ? clamp(d * 0.85, 120, 9500) : clamp(d * 0.6, 42, 2600)); // km across the short side
@@ -24,7 +25,10 @@ const vec = (s) => toVec(s.lng, s.lat);
 const measured = (leg) => (leg ? (leg.km ?? leg.line.length) : 0);
 // The scenes of the film, each with its start and end second.
 function timeline(trip, legs) {
-  const pace = PACE[trip.pace] || 1,
+  const game = trip.guess,
+    pace = (PACE[trip.pace] || 1) * (game ? 0.5 : 1), // short legs and room to read each clue: a game has to keep moving
+    longest = game ? 2.2 : Infinity,
+    pause = game ? 1 : 0.55 * pace,
     segs = [];
   let t = 0;
   const push = (s, d) => {
@@ -34,37 +38,46 @@ function timeline(trip, legs) {
   if (trip.intro !== false) push({ kind: "intro" }, 2.1);
   legs.forEach((leg, i) => {
     if (!leg) return push({ kind: "jump", leg: i }, 1.15 * Math.max(0.8, pace));
-    push({ kind: "move", leg: i, mode: leg.mode }, legSeconds(leg.line.length) * pace);
-    push({ kind: "stay", leg: i }, trip.stops[i + 1].photo ? 2.4 : 0.55 * pace);
+    push({ kind: "move", leg: i, mode: leg.mode }, Math.min(longest, legSeconds(leg.line.length) * pace));
+    push({ kind: "stay", leg: i }, trip.stops[i + 1].photo ? 2.4 : pause);
   });
-  if (trip.recap !== false) push({ kind: "recap" }, 5);
+  if (trip.recap !== false) push({ kind: "recap" }, game ? COUNTDOWN + 3.2 : 5);
   return { segs, total: t };
 }
 const shot = (v, span, i) => ({ v, span, pitch: pitchFor(span), bearing: 11 * Math.sin(i * 1.9 + 0.6) });
+// A game shows a land leg from further away, so its quick cuts stay calm.
+const spanOf = ({ trip }, { line, way }) => spanFor(line.length, way) * (trip.guess && way !== "air" && way !== "sea" ? 1.6 : 1);
 // The view wanted at p (0 to 1) of each kind of scene, before smoothing.
 const SHOTS = {
-  intro({ trip, legs, whole }, s, p) {
-    const l = legs.find(Boolean),
-      near = l ? spanFor(l.line.length, l.way) : 200,
+  intro(film, s, p) {
+    const { trip, legs, whole } = film,
+      l = legs.find(Boolean),
+      near = l ? spanOf(film, l) : 200,
       far = Math.max(whole.span, near * 3),
       k = smooth(p);
     return shot(vec(trip.stops[0]), Math.exp(Math.log(far) * (1 - k) + Math.log(near) * k), 0);
   },
-  recap: ({ whole }, s, p) => ({ ...whole, pitch: Math.min(14, pitchFor(whole.span)), bearing: -5 + 10 * p }),
+  recap({ trip, whole }, s, p) {
+    const turns = trip.guess && whole.span > 11000, // a trip round the world: the globe turns once more past all of it
+      home = trip.stops[trip.stops.length - 1];
+    if (turns) return { v: toVec(home.lng + 300 * p, 12), span: whole.span, pitch: 8, bearing: 0 };
+    return { ...whole, pitch: Math.min(14, pitchFor(whole.span)), bearing: -5 + 10 * p };
+  },
   jump({ trip }, s, p) {
     const a = trip.stops[s.leg],
       b = trip.stops[s.leg + 1];
     return shot(slerp(vec(a), vec(b), smooth(p)), Math.max(90, km([a.lng, a.lat], [b.lng, b.lat]) * 1.1), 0);
   },
-  move: (film, s, p) => follow(film.legs[s.leg], s.leg, cruise(p)),
-  stay: (film, s) => follow(film.legs[s.leg], s.leg, 1),
+  move: (film, s, p) => follow(film, s.leg, cruise(p)),
+  stay: (film, s) => follow(film, s.leg, 1),
 };
 // Looks a little ahead of the traveller, and widens in the middle of a leg.
-function follow({ line, way }, i, done) {
-  const L = line.length,
+function follow(film, i, done) {
+  const { line } = film.legs[i],
+    L = line.length,
     d = done * L,
     bump = Math.sin(Math.PI * clamp(done, 0, 1));
-  return shot(pointAt(line, d + L * 0.06 * bump), spanFor(L, way) * (1 + 0.22 * Math.sin(Math.PI * done)), i);
+  return shot(pointAt(line, d + L * 0.06 * bump), spanOf(film, film.legs[i]) * (1 + 0.22 * Math.sin(Math.PI * done)), i);
 }
 // Camera track: sample the wanted shots, then blur them in time. That gives one unbroken glide through every cut.
 function cameraTrack(film, segAt) {
@@ -87,17 +100,21 @@ function cameraTrack(film, segAt) {
   };
 }
 // How strongly stop i's name shows at a moment: in before you set off or arrive, out once you are on your way.
+// In a game the next stop stays a surprise until the traveller is there, and the closing map names nothing.
 function labelAt(film, i, time, st) {
-  if (st.kind === "recap") return smooth((st.sec - 0.7 - Math.min(0.9, i * 0.07)) / 0.4);
+  const game = film.trip.guess,
+    soon = game ? 0.94 : 0.62,
+    gone = game ? 0.12 : 0.45;
+  if (st.kind === "recap") return game ? 0 : smooth((st.sec - 0.7 - Math.min(0.9, i * 0.07)) / 0.4);
   const { segs, total } = film,
     shown = [0];
   for (const m of segs.filter((s) => s.kind === "move")) {
     const len = m.t1 - m.t0;
-    if (m.leg === i) shown.push(Math.min(smooth((time - m.t0 + 0.9) / 0.35), 1 - smooth((time - m.t0 - len * 0.45) / 0.45)));
+    if (m.leg === i) shown.push(Math.min(smooth((time - m.t0 + 0.9) / 0.35), 1 - smooth((time - m.t0 - len * gone) / 0.45)));
     if (m.leg + 1 === i) {
       const next = segs.find((x) => x.t0 >= m.t1 && x.kind !== "stay"),
         end = next ? next.t0 + (next.kind === "move" ? 0 : 0.5) : total;
-      shown.push(Math.min(smooth((time - (m.t0 + len * 0.62)) / 0.35), 1 - smooth((time - end) / 0.4)));
+      shown.push(Math.min(smooth((time - (m.t0 + len * soon)) / 0.35), 1 - smooth((time - end) / 0.4)));
     }
   }
   if (st.kind === "intro" && i === 0) shown.push(smooth((st.p - 0.8) / 0.18));

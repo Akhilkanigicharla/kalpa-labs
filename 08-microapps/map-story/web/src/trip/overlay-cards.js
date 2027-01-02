@@ -1,6 +1,6 @@
 // The cards over the film: running distance, opening title, stop photo, closing totals and the map credit.
 import { smooth } from "./plan.js";
-import { FONT, clamp, fitFont, pill, shade } from "./ink.js";
+import { FONT, clamp, fitFont, lines, pill, shade } from "./ink.js";
 
 export const CREDIT = "Map: ESA WorldCover 2021, Copernicus Sentinel · Roads: © OpenStreetMap contributors";
 export const distance = (km, unit) => {
@@ -37,19 +37,6 @@ export function counter(x, { trip, st, W, H, u }) {
     x.fillText(text, W / 2, y + 56 * u);
   }
   x.restore();
-}
-function lines(x, text, max) {
-  const out = [];
-  let cur = "";
-  for (const w of text.split(/\s+/)) {
-    const n = cur ? `${cur} ${w}` : w;
-    if (x.measureText(n).width > max && cur) {
-      out.push(cur);
-      cur = w;
-    } else cur = n;
-  }
-  out.push(cur);
-  return out.slice(0, 3);
 }
 export function title(x, { trip, st, W, H, u }) {
   const o = Math.min(smooth(st.sec / 0.35), smooth(st.left / 0.4));

@@ -1,6 +1,8 @@
 // Words over the map: stop names with flag and country, arrival ring, running distance, opening title, closing card, map credit.
 import { smooth } from "./plan.js";
 import { FONT, clamp, fitFont, pill } from "./ink.js";
+import { FLAT, drawFlat } from "./flat.js";
+import * as game from "./guess.js";
 import { counter, credit, photo, recap, title } from "./overlay-cards.js";
 
 export { CREDIT, distance } from "./overlay-cards.js";
@@ -17,11 +19,13 @@ export function drawOverlay(x, { trip, plan, st, W, H, project, rider, seat = ne
     reached = new Set(trip.stops.map((_, i) => i).filter((i) => i === 0 || i <= last));
   dots(x, view, reached);
   pulse(x, view);
-  names(x, view, reached);
-  if (["move", "stay", "jump"].includes(st.kind)) counter(x, view);
+  if (rider && FLAT[rider.id])
+    drawFlat(x, { id: rider.id, px: rider.x, py: rider.y, size: rider.size * 1.05, left: rider.left, time: st.time });
+  if (!trip.guess) names(x, view, reached);
+  if (["move", "stay", "jump"].includes(st.kind)) (trip.guess ? game.clue : counter)(x, view);
   if (st.kind === "stay") photo(x, view);
-  if (st.kind === "intro" && trip.title) title(x, view);
-  if (st.kind === "recap") recap(x, view);
+  if (st.kind === "intro" && trip.title) (trip.guess ? game.opening : title)(x, view);
+  if (st.kind === "recap") (trip.guess ? game.ending : recap)(x, view);
   credit(x, view);
   x.restore();
 }

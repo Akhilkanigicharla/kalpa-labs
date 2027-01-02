@@ -65,7 +65,7 @@ export function buildLook() {
   }
   for (const k of ["title", "subtitle", "endTitle"])
     on($(`w-${k}`), "input", (e) => edit((t) => ({ ...t, [k]: e.target.value }), `w-${k}`));
-  for (const k of ["flags", "intro", "recap", "chimes"])
+  for (const k of ["flags", "intro", "recap", "guess", "chimes"])
     on($(`c-${k}`), "change", (e) => edit((t) => ({ ...t, [k]: e.target.checked })));
 }
 export function fillLook() {
@@ -76,6 +76,6 @@ export function fillLook() {
     const e = $(`w-${k}`);
     if (document.activeElement !== e) e.value = t[k];
   }
-  for (const k of ["flags", "intro", "recap", "chimes"]) $(`c-${k}`).checked = t[k];
+  for (const k of ["flags", "intro", "recap", "guess", "chimes"]) $(`c-${k}`).checked = t[k];
   fillSound();
 }

@@ -21,6 +21,10 @@ export const TRIP_SOUND = Object.freeze({
   train: "s-train",
   plane: "s-plane",
   boat: "s-boat",
+  ship: "s-boat",
+  liner: "s-boat",
+  steam: "s-train",
+  cart: "s-walk",
 });
 const JOIN = 1.2,
   TAIL = 2.1,

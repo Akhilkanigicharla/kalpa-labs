@@ -12,4 +12,8 @@ export const VEHICLES = Object.freeze({
   train: { label: "Train", len: 0.13, color: 0x1d4fb8, way: "rail", parts: 4 },
   plane: { label: "Plane", len: 0.19, color: 0x1f6fd6, way: "air" },
   boat: { label: "Boat", len: 0.14, color: 0x16406e, way: "sea" },
+  ship: { label: "Old sailing ship", len: 0.135, color: 0x7a4a28, way: "sea" },
+  liner: { label: "Steamship", len: 0.14, color: 0x23272e, way: "sea" },
+  steam: { label: "Steam train", len: 0.11, color: 0x8f2f2a, way: "rail", parts: 4 },
+  cart: { label: "Horse and cart", len: 0.13, color: 0x9a6b3f, way: "road" },
 });

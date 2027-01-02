@@ -1289,7 +1289,7 @@
    "id": "S0fadf7e3",
    "product": "hq-site",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "Add media query to defer motion.css",
    "why": "The Lighthouse report flags motion.css as a render-blocking request. By loading it only for users who do not prefer reduced motion, we remove it from the critical path for the majority of users, reducing initial load time and main-thread work.",
    "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kui/kalpa-ui.css ; https://kalpalabs.dpdns.org/motion.css",
@@ -1300,7 +1300,10 @@
    "check": "Run Lighthouse performance audit. The 'Render blocking requests' score should improve, and motion.css should no longer appear in the list of render-blocking resources for users with prefers-reduced-motion: reduce.",
    "model": "qwen/qwen3.8-27b",
    "created": "2026-12-30T04:26:51Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2027-01-02T09:30:03Z",
+   "quota_day": "2027-01-02"
   },
   {
    "id": "Sd335a0c8",

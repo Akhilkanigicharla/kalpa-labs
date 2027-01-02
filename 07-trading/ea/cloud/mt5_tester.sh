@@ -27,7 +27,9 @@ mkdir -p "${T}/MQL5/Experts/${BOT}" "${T}/MQL5/Profiles/Tester" "${T}/reports"
 cp -f "${W}/${BOTDIR}/${BOT}.ex5" "${T}/MQL5/Experts/${BOT}/"; cp -f "${W}/${BOTDIR}/${SET}" "${T}/MQL5/Profiles/Tester/"
 # brain files the bot reads (kalpa_brain_*.bin): the tester's agent reads MQL5/Files of its own folder, not the terminal's
 # A670: each run starts clean: no brain file or bot log left by an earlier run (only what this bot's folder brings)
-for a in "${T}"/Tester/Agent-*; do [ -d "$a/MQL5/Files" ] && rm -f "$a"/MQL5/Files/kalpa_brain_*.bin "$a"/MQL5/Files/*_log.csv; done
+for a in "${T}"/Tester/Agent-*; do [ -d "$a/MQL5/Files" ] && rm -f "$a"/MQL5/Files/kalpa_brain_*.bin "$a"/MQL5/Files/*_log.csv "$a"/MQL5/Files/gold4_gate.csv; done
+# A674: a dated gate file that the bot's folder brings goes to the test agent's own MQL5/Files only (never the shared Common folder, never the live terminal)
+for g in "${W}/${BOTDIR}"/gold4_gate.csv; do [ -f "$g" ] || continue; for a in "${T}"/Tester/Agent-*; do [ -d "$a" ] && mkdir -p "$a/MQL5/Files" && cp -f "$g" "$a/MQL5/Files/"; done; echo "gate file for the tester agent: $(sha256sum < "$g" | cut -c1-16)"; done
 for b in "${W}/${BOTDIR}"/*.bin; do [ -f "$b" ] || continue
   for a in "${T}/Tester/Agent-127.0.0.1-3000" "${T}"/Tester/Agent-*; do [ -d "$(dirname "$a")" ] && mkdir -p "$a/MQL5/Files" && cp -f "$b" "$a/MQL5/Files/"; done
 done
@@ -73,7 +75,7 @@ for f in $(ls -t "${T}/Tester/logs/"*.log 2>/dev/null | head -1) $(ls -td "${T}/
 done
 # A670: what the bot wrote in its own log (grid lines and refusals), counted
 for c in "${T}"/Tester/Agent-*/MQL5/Files/*_log.csv; do [ -f "$c" ] || continue; echo "--- $(basename "$c"): $(grep -c . "$c") lines"
-  for k in "IN;" "GRID FOLLOWS" "GRID;" "order 2 of" "GRID WAITS" "GRID ENDS" "GRID REFUSED" "no room for a real grid" "NOT TAKEN" "BRAIN FILE" "NEW BRAIN"; do echo "count ${k}: $(grep -c -- "$k" "$c")"; done
+  for k in "IN;" "gate" "GATE" "GRID FOLLOWS" "GRID;" "order 2 of" "GRID WAITS" "GRID ENDS" "GRID REFUSED" "no room for a real grid" "NOT TAKEN" "BRAIN FILE" "NEW BRAIN"; do echo "count ${k}: $(grep -c -- "$k" "$c")"; done
   grep -a "no room for a real grid" "$c" | head -n 3 | cut -c1-220 || true
   [ -f "${W}/${BOTDIR}/logdays.txt" ] && { echo "--- log lines of the days in logdays.txt"; grep -aE "$(head -1 "${W}/${BOTDIR}/logdays.txt" | tr -dc '0-9.|[]-')" "$c" | head -n 80 | cut -c1-260 || true; }; done   # || true: with pipefail, head closing early must not end the script
 echo "REPORT ${T}/reports/${R}"

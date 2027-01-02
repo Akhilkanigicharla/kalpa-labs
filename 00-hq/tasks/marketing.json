@@ -11833,7 +11833,7 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-02T11:24:10Z",
+  "updated": "2027-01-02T11:51:55Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "openai/gpt-oss-20b",
   "scores": {
@@ -11847,7 +11847,8 @@
   "moved": true,
   "avoid_models": [
    "gemini-4-hydrogen"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-2026w53-backcheck",

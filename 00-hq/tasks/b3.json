@@ -4998,32 +4998,30 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-27T02:48:51+00:00",
-  "updated": "2027-01-02T09:52:36Z",
+  "updated": "2027-01-02T10:22:26Z",
   "kind": "reasoning",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "gate",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
+   "usefulness": 4,
    "complete": 5,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "Moved to another model after gemma-4-26b-a4b-it failed this job three times. Last reason: FIX:\n- too thin: 30 words, at least 80 needed",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- 7 claims say UNVERIFIED and only 2 name a file: find the file for each claim or leave the claim out",
   "reopened": 1,
   "read": [
    "00-hq/agents/company-facts.md",
    "00-hq/site/llms.txt"
   ],
-  "lint_last": [
-   "too thin: 30 words, at least 80 needed"
-  ],
   "moved": true,
   "avoid_models": [
    "gemma-4-26b-a4b-it"
   ],
-  "last_error": "no model answered"
+  "draft_prev": "Keep your exam prep simple and steady. This tool is a free study tracker for Indian government and GATE exams (00-hq/site/llms.txt). The tool helps students stay consistent every day.\n\n- It shows you the topics to cover today (UNVERIFIED).\n- It picks these topics based on your syllabus and pace (UNVERIFIED).\n- If you miss a day, the tracker helps you catch up (UNVERIFIED).\n- The tool works offline without needing the internet (UNVERIFIED).\n- All your progress stays on your phone and nothing leaves the device (UNVERIFIED).\n\n[Open Tracker]\nStart your daily study session now.\n\nKalpa Labs, Hyderabad (00-hq/site/llms.txt).\nEmail: UNVERIFIED.\nGrievance Officer: UNVERIFIED.",
+  "best_rank": 19
  },
  {
   "id": "W-QUEST-b3e",
@@ -5101,13 +5099,20 @@
   "created": "2027-01-02T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
-  "updated": "2027-01-01T23:53:12Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Study Tip: Use Active Recall.\n\nClose your book after reading a topic. Try to explain the concept out loud or write it down from memory. This effort helps your brain lock in the information better than just re-reading.\n\nస్టడీ టిప్: యాక్టివ్ రీకాల్ (Active Recall) వాడండి.\n\nఒక టాపిక్ చదివిన తర్వాత పుస్తకాన్ని మూసివేయండి. ఆ విషయాన్ని గట్టిగా చెప్పడానికి లేదా గుర్తుకు వచ్చినవన్నీ రాయడానికి ప్రయత్నించండి. కేవలం మళ్ళీ చదవడం కంటే, ఇలా చేయడం వల్ల విషయాలు మెదడులో బాగా గుర్తుండిపోతాయి.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2027-01-02T10:23:12Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
+  "draft_prev": "Study Tip: Use Active Recall.\n\nClose your book after reading a topic. Try to explain the concept out loud or write it down from memory. This effort helps your brain lock in the information better than just re-reading.\n\nస్టడీ టిప్: యాక్టివ్ రీకాల్ (Active Recall) వాడండి.\n\nఒక టాపిక్ చదివిన తర్వాత పుస్తకాన్ని మూసివేయండి. ఆ విషయాన్ని గట్టిగా చెప్పడానికి లేదా గుర్తుకు వచ్చినవన్నీ రాయడానికి ప్రయత్నించండి. కేవలం మళ్ళీ చదవడం కంటే, ఇలా చేయడం వల్ల విషయాలు మెదడులో బాగా గుర్తుండిపోతాయి.",
+  "best_rank": 20
  },
  {
   "id": "R-b3-goldfish-20270102",

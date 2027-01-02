@@ -1,41 +1,23 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 2,
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 3,
   "GEMINI_API_KEY|gemini-3.5-flash-lite": 2,
   "GEMINI_API_KEY|gemini-3.6-flash": 1,
   "GEMINI_API_KEY|gemini-3.8-flash": 2,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 11,
   "GEMINI_API_KEY|gemma-4-31b-it": 16,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 16,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 1,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 21,
-  "KL_LOCAL_URL|local/gpt-oss-20b": 3,
-  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 6,
-  "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 5,
-  "ZAI_API_KEY|glm-4.7-flash": 43
+  "GROQ_API_KEY|openai/gpt-oss-120b": 1,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1,
+  "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 2
  },
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "google_date": "2027-01-01",
  "refused": {},
  "spent": [],
  "spent_models": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": "2027-01-02T00:00:00Z",
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": "2027-01-02T00:00:00Z",
   "GEMINI_API_KEY|gemini-3.6-flash": "2027-01-02T08:00:00Z",
   "GEMINI_API_KEY|gemini-3.8-flash": "2027-01-02T08:00:00Z"
  },
  "tokens": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": [
-   12873,
-   8000,
-   0
-  ],
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": [
-   15516,
-   16000,
-   0
-  ],
   "GEMINI_API_KEY|gemini-3.5-flash-lite": [
    4823,
    38,
@@ -57,39 +39,19 @@
    20441
   ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [
-   14995,
-   8887,
+   3707,
+   1486,
    0
-  ],
-  "GROQ_API_KEY|openai/gpt-oss-20b": [
-   7765,
-   8000,
-   0
-  ],
-  "GROQ_API_KEY|qwen/qwen3.8-27b": [
-   19256,
-   7049,
-   0
-  ],
-  "KL_LOCAL_URL|local/gpt-oss-20b": [
-   22788,
-   2744,
-   620
   ],
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [
-   83980,
-   109962,
-   17408
-  ],
-  "OPENROUTER_API_KEY|z-ai/glm-5.3:free": [
-   42837,
-   96000,
+   10055,
+   8454,
    0
   ],
-  "ZAI_API_KEY|glm-4.7-flash": [
-   61223,
-   47321,
-   18024
+  "OPENROUTER_API_KEY|z-ai/glm-5.3:free": [
+   9673,
+   32000,
+   0
   ]
  }
 }

@@ -606,7 +606,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "01-botbhai/botbhai/web/dashboard.html: SEARCH text found 0 times, it must appear exactly once: '.tb-name h1{font:400 20px/1.25 var(--f-display);margin:0;overflow:hidden;text-ov'",
    "title": "BotBhai owner dashboard: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
@@ -624,10 +624,14 @@
     "python3 01-botbhai/botbhai/web/test_type_dashboard.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2027-01-01T20:40:43Z",
-   "quota_day": "2027-01-01"
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2027-01-02T00:20:32Z",
+   "quota_day": "2027-01-01",
+   "pr": 475,
+   "merged_at": "2027-01-02 06:13 IST",
+   "merged_sha": "7ad1da954c9e6f26836985d8550407d5f2112afc",
+   "tested_sha": "b2f94cc08b8fc640e74db0354244902032d58ceb"
   },
   {
    "id": "T-bb-inbox-type",

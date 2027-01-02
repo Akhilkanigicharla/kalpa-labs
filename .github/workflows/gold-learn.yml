@@ -73,7 +73,7 @@ jobs:
         with: { path: /tmp/gold/m1.parquet, key: "learn-m1-v1-${{ env.MONTH }}" }
       - name: Copy the demo bot's log lines (read-only, same as gold-advisor-shadow.yml)
         continue-on-error: true
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
@@ -83,14 +83,18 @@ jobs:
       - name: Mistakes book (every closed demo trade and why)
         continue-on-error: true
         working-directory: 07-trading
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", TOTALS: "${{ vars.GOLD_TOTALS }}" }   # as in gold-advisor-shadow: totals only for a demo account, and only when GOLD_TOTALS says demo
         run: |
           python3 - <<'PY'
           import yfinance as yf
           g = yf.download("GC=F", period="730d", interval="1h", progress=False, auto_adjust=False); g.columns = [c[0] if isinstance(c, tuple) else c for c in g.columns]; g.to_csv("/tmp/gc_1h.csv")
           PY
-          mkdir -p /tmp/gold/book && python3 -m learn.mistakes /tmp/demo.log /tmp/gc_1h.csv /tmp/gold/book
+          mkdir -p /tmp/gold/book && python3 -m learn.mistakes /tmp/demo.log /tmp/gc_1h.csv /tmp/gold/book > /dev/null
+          # The book itself (each trade) stays locked: this repository and the branch gold-learn are public. The page with the totals is shown for a demo account only.
+          mkdir -p /tmp/gold/shown; bash ops/private_file.sh lock /tmp/gold/book/mistakes.csv /tmp/gold/shown/mistakes.csv.enc; cp /tmp/gold/book/learned.json /tmp/gold/shown/
+          if [ "$TOTALS" = demo ]; then cp /tmp/gold/book/mistakes.md /tmp/gold/shown/; else bash ops/private_file.sh lock /tmp/gold/book/mistakes.md /tmp/gold/shown/mistakes.md.enc; printf "## The bot's own trades\n\nThis page is public, so they are kept locked.\n" > /tmp/gold/shown/mistakes.md; fi
       - uses: actions/upload-artifact@v4
-        with: { name: learn-book, path: "/tmp/gold/live.csv\n/tmp/gold/book", retention-days: 1, if-no-files-found: warn }
+        with: { name: learn-book, path: "/tmp/gold/live.csv\n/tmp/gold/shown", retention-days: 1, if-no-files-found: warn }
   judge:
     needs: [read, prices]
     if: ${{ !cancelled() && needs.prices.result == 'success' }}
@@ -121,7 +125,7 @@ jobs:
         working-directory: 07-trading
         run: |
           set -o pipefail
-          cp /tmp/gold/book/* /tmp/learn/ 2>/dev/null || true
+          rm -f /tmp/learn/mistakes.csv; cp /tmp/gold/shown/* /tmp/learn/ 2>/dev/null || true
           python3 -m learn.loop test /tmp/learn /tmp/gold/m1.parquet
           python3 -m learn.loop shadow /tmp/learn /tmp/gold/m1.parquet /tmp/gold/live.csv /tmp/learn/learned.json
           python3 -m learn.loop report /tmp/learn
@@ -171,7 +175,7 @@ jobs:
           set -euo pipefail
           U="https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}"
           git clone -q --depth 1 -b gold-learn "$U" /tmp/b 2>/dev/null || { git init -q -b gold-learn /tmp/b; git -C /tmp/b remote add origin "$U"; }
-          cp -r /tmp/learn/. /tmp/b/; cd /tmp/b
+          cp -r /tmp/learn/. /tmp/b/; cd /tmp/b; if [ -f mistakes.csv.enc ]; then git rm -q --ignore-unmatch mistakes.csv; fi   # the open copy of the book ends here
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A; git diff --cached --quiet || git commit -q -m "gold learning loop: run ${GITHUB_RUN_ID} [skip ci]"
           git push -q origin HEAD:gold-learn

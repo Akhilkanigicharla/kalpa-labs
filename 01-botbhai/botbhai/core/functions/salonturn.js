@@ -2,10 +2,11 @@
  * BotBhai booking turn helpers for the WhatsApp webhook (whatsapp.js) — Kalpa Labs
  * Keeps whatsapp.js small: everything that runs before the rule engine (spelling, safety net, reminder taps) and
  * after it (miss counter, hand-over transcript, reminder outcomes, opt-in record, freed slots).
- * Order on every message: reminder tap? → stale tap check → safety net (person / upset / stop) → spelling → engine.
+ * Order on every message: reminder tap? → stale tap check → safety net (person / upset / stop) → spelling → time words → engine.
  * The safety net runs before the engine and before any LLM call, so "insaan se baat" never reaches a model.
  */
 const Spell = require("../spelling.js");
+const Time = require("../timewords.js"); // "4 baje", "5 ki", "shaam 4" → "4 pm" (31 Dec 2026)
 const Guard = require("../guard.js");
 const RF = require("../reminderflow.js");
 const L = require("./_lib.js");
@@ -38,7 +39,7 @@ function prepare(bot, state0, msg, text, ctx) {
   const kind = Guard.pre(text);
   if (kind === "stop") return { kind, text: "stop" };                 // the engine's own opt-out path
   if (kind && !paused && !state0.optedOut && !state0.minor && !(freeText && kind === "human")) return { kind, text, final: null, guard: kind };
-  return { kind: null, text: freeText ? text : Spell.normalize(text) };
+  return { kind: null, text: freeText ? text : Time.normalize(Spell.normalize(text), Time.hoursOf(bot.config)) };
 }
 
 // A person takes over: the engine's own "human" path (lead status, pause timer, alert), with our localised line.

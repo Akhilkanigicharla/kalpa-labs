@@ -2,63 +2,65 @@
  "version": 1,
  "credit": "Method: chrisworsey55/atlas-gic (MIT) autoresearch + Darwinian weights; Kalpa re-implementation.",
  "weights": {
-  "Ankush": 1.628894626777442,
-  "Bhasha": 1.628894626777442,
+  "Ankush": 1.7103393581163142,
+  "Bhasha": 1.7103393581163142,
   "BotBhai": 1.0,
-  "Chitra": 1.628894626777442,
-  "Chitti": 0.5987369392383786,
+  "Chitra": 1.7103393581163142,
+  "Chitti": 0.5688000922764596,
   "Deals": 1.0,
   "Disha": 1.1576250000000001,
-  "Doot": 1.1576250000000001,
+  "Doot": 1.2155062500000002,
   "Echo": 1.0,
-  "Editor": 0.5987369392383786,
+  "Editor": 0.5688000922764596,
   "FinOps": 1.0,
   "Forge": 1.1025,
-  "Ganaka": 0.9025,
-  "Ganit": 1.05,
-  "Goldfish": 0.5987369392383786,
+  "Ganaka": 0.8573749999999999,
+  "Ganit": 0.9974999999999999,
+  "Goldfish": 0.5688000922764596,
   "Guard": 0.9025,
   "Guru": 1.0,
   "HQ": 1.0,
-  "Janata": 1.4071004226562505,
+  "Janata": 1.477455443789063,
   "Kalpa": 0.95,
   "Kavi": 0.7350918906249998,
-  "Kits": 0.5987369392383786,
+  "Kits": 0.5688000922764596,
   "Ledger": 1.628894626777442,
-  "Lens": 1.628894626777442,
-  "Lifeboat": 0.5987369392383786,
-  "Linguist": 0.5987369392383786,
+  "Lens": 1.7103393581163142,
+  "Lifeboat": 0.5688000922764596,
+  "Linguist": 0.5688000922764596,
   "Mantri": 1.0,
-  "Mudra": 0.5987369392383786,
-  "Natya": 1.4071004226562505,
-  "Niti": 0.8573749999999999,
+  "Mudra": 0.5688000922764596,
+  "Natya": 1.477455443789063,
+  "Niti": 0.8145062499999999,
   "Nyaya": 1.0,
   "Oracle": 1.0,
   "Pixel": 1.0,
   "Prachar": 0.8573749999999999,
   "Pratidwandi": 1.0,
-  "Probe": 0.6302494097246091,
+  "Probe": 0.5987369392383786,
   "Quill": 1.0,
   "Raksha": 0.6983372960937497,
-  "Reel": 0.6302494097246091,
-  "Rekha": 1.628894626777442,
+  "Reel": 0.5987369392383786,
+  "Rekha": 1.7103393581163142,
   "Research": 1.0,
   "Sahaya": 0.7737809374999999,
   "Satya": 1.0,
   "Scout": 1.5513282159785162,
-  "Scribe": 0.5987369392383786,
-  "Setu": 1.628894626777442,
+  "Scribe": 0.5688000922764596,
+  "Setu": 1.7103393581163142,
   "Spardha": 1.0,
   "Sutra": 1.2155062500000002,
-  "Sutradhar": 1.628894626777442,
+  "Sutradhar": 1.7103393581163142,
   "Trading": 1.0,
   "Translator": 1.0,
-  "Vani": 1.628894626777442,
-  "Vidhi": 1.2155062500000002,
+  "Vani": 1.7103393581163142,
+  "Vidhi": 1.2762815625000004,
   "Vigil": 1.0,
-  "Mitavyayi": 0.8573749999999999
+  "Mitavyayi": 0.8145062499999999,
+  "Dukaan": 1.05,
+  "Pramana": 1.05
  },
- "last_weight_day": "2027-01-01",
+ "last_weight_day": "2027-01-02",
  "overlays": {
   "Mantri": [
    "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case."
@@ -7363,6 +7365,965 @@
     ]
    },
    "started": "2027-01-01T15:44:01Z"
+  },
+  {
+   "id": "AR067",
+   "agent": "Guard",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Only report findings that exist in the repo; verify each claim against the source files, never invent new rows, URLs, or risks, and match the task’s scope exactly."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "R-b1-security-20261221": [
+     1,
+     false
+    ],
+    "R-b1-security-20261228": [
+     2,
+     true
+    ],
+    "R-b2-security-20261208": [
+     0,
+     false
+    ],
+    "R-b2-security-20261222": [
+     0,
+     false
+    ],
+    "R-b2-rules-watch-20261223": [
+     2,
+     true
+    ],
+    "R-b2-security-20261229": [
+     0,
+     false
+    ],
+    "R-b2-rules-watch-20261230": [
+     3,
+     false
+    ],
+    "R-b3-security-20261209": [
+     2,
+     false
+    ],
+    "R-b3-security-20261223": [
+     1,
+     false
+    ],
+    "R-b4-security-20261210": [
+     2,
+     true
+    ],
+    "R-b4-security-20261217": [
+     3,
+     false
+    ],
+    "R-b4-security-20261224": [
+     1,
+     false
+    ],
+    "R-b4-security-20261231": [
+     2,
+     false
+    ],
+    "R-b5-security-20261211": [
+     1,
+     false
+    ],
+    "R-b5-security-20261218": [
+     0,
+     false
+    ],
+    "R-b5-security-20261225": [
+     3,
+     false
+    ],
+    "R-b5-security-20270101": [
+     0,
+     true
+    ],
+    "R-b6-security-20261212": [
+     0,
+     false
+    ],
+    "R-b6-security-20261219": [
+     0,
+     false
+    ],
+    "R-b6-security-20261226": [
+     1,
+     true
+    ],
+    "R-b6-security-20270102": [
+     0,
+     true
+    ],
+    "R-b7-security-20261213": [
+     2,
+     false
+    ],
+    "R-b7-security-20261220": [
+     1,
+     false
+    ],
+    "R-b7-security-20261227": [
+     0,
+     true
+    ],
+    "R-b8-security-20261221": [
+     0,
+     false
+    ],
+    "K402": [
+     1,
+     true
+    ]
+   },
+   "started": "2027-01-02T09:56:49Z"
+  },
+  {
+   "id": "AR068",
+   "agent": "cs-success",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark every single fact not found directly in the provided repository files with the explicit label 'UNVERIFIED'."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R02-new-order-checklist-20270102": [
+     3,
+     false
+    ]
+   },
+   "started": "2027-01-02T10:55:44Z"
+  },
+  {
+   "id": "AR069",
+   "agent": "Kavi",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Verify every claim, product list, date, and sale status strictly against the repo or COMPANY FACTS, mark unverified items explicitly, and cite specific evidence for all verdicts."
+   },
+   "baseline": {
+    "rate": 0.4,
+    "n": 10,
+    "passes": 4
+   },
+   "snapshot": {
+    "K001": [
+     2,
+     true
+    ],
+    "K004": [
+     1,
+     false
+    ],
+    "K032": [
+     0,
+     true
+    ],
+    "K033": [
+     0,
+     true
+    ],
+    "K058": [
+     1,
+     true
+    ],
+    "K062": [
+     0,
+     false
+    ],
+    "K226": [
+     0,
+     false
+    ],
+    "K231": [
+     1,
+     true
+    ],
+    "R-b1-post-20261208": [
+     1,
+     false
+    ],
+    "R-b1-objections-20261208": [
+     0,
+     false
+    ],
+    "R-b1-post-20261209": [
+     0,
+     false
+    ],
+    "K307": [
+     1,
+     true
+    ],
+    "K308": [
+     2,
+     true
+    ],
+    "K310": [
+     3,
+     true
+    ],
+    "K312": [
+     0,
+     false
+    ],
+    "K313": [
+     3,
+     false
+    ],
+    "K315": [
+     0,
+     true
+    ],
+    "K316": [
+     1,
+     false
+    ],
+    "K319": [
+     0,
+     true
+    ],
+    "R-b1-post-20261210": [
+     0,
+     false
+    ],
+    "R-b1-post-20261211": [
+     0,
+     false
+    ],
+    "R-b1-post-20261212": [
+     0,
+     false
+    ],
+    "R-b1-post-20261213": [
+     0,
+     false
+    ],
+    "R-b1-post-20261217": [
+     2,
+     false
+    ],
+    "R-b1-post-20261218": [
+     0,
+     false
+    ],
+    "R-b1-post-20261219": [
+     0,
+     false
+    ],
+    "R-b1-post-20261220": [
+     0,
+     false
+    ],
+    "R-b1-post-20261221": [
+     0,
+     false
+    ],
+    "R-b1-post-20261222": [
+     1,
+     false
+    ],
+    "R-b1-objections-20261222": [
+     0,
+     false
+    ],
+    "CEO-b1-20261222-2": [
+     0,
+     false
+    ],
+    "R-b1-post-20261223": [
+     0,
+     false
+    ],
+    "CEO-b1-20261223-3": [
+     3,
+     false
+    ],
+    "R-b1-post-20261224": [
+     3,
+     false
+    ],
+    "R-b1-post-20261225": [
+     1,
+     false
+    ],
+    "W-bb-first-day-help": [
+     3,
+     false
+    ],
+    "W-bb-owner-doubts": [
+     3,
+     false
+    ],
+    "W-first-product-pm-botbhai": [
+     1,
+     true
+    ],
+    "R-b1-post-20261226": [
+     0,
+     false
+    ],
+    "R-b1-post-20261227": [
+     0,
+     false
+    ],
+    "R-b1-post-20261228": [
+     0,
+     false
+    ],
+    "R-b1-post-20261229": [
+     0,
+     false
+    ],
+    "R-b1-objections-20261229": [
+     0,
+     false
+    ],
+    "CEO-b1-20261229-2": [
+     0,
+     true
+    ],
+    "R-b1-post-20261230": [
+     0,
+     false
+    ],
+    "R-b1-post-20261231": [
+     0,
+     false
+    ],
+    "CEO-b1-20261231-1": [
+     0,
+     false
+    ],
+    "R-b1-post-20270101": [
+     0,
+     false
+    ],
+    "CEO-b1-20270101-2": [
+     1,
+     false
+    ],
+    "R-b1-post-20270102": [
+     0,
+     true
+    ],
+    "R-b2-store-copy-20261212": [
+     0,
+     false
+    ],
+    "R-b2-store-copy-20261219": [
+     0,
+     false
+    ],
+    "W-photo-help-pages": [
+     0,
+     true
+    ],
+    "R-b2-store-copy-20261226": [
+     0,
+     false
+    ],
+    "R-b2-store-copy-20270102": [
+     0,
+     true
+    ],
+    "K045": [
+     0,
+     false
+    ],
+    "K078": [
+     1,
+     false
+    ],
+    "K082": [
+     0,
+     false
+    ],
+    "K087": [
+     4,
+     false
+    ],
+    "K099": [
+     3,
+     false
+    ],
+    "K211": [
+     0,
+     false
+    ],
+    "K248": [
+     1,
+     false
+    ],
+    "K263": [
+     1,
+     false
+    ],
+    "R-b3-faq-20261209": [
+     0,
+     false
+    ],
+    "R-b3-faq-20261223": [
+     0,
+     false
+    ],
+    "W-tracker-parent-page": [
+     2,
+     false
+    ],
+    "W-first-product-pm-kits": [
+     3,
+     false
+    ],
+    "W-first-content-qbank": [
+     1,
+     false
+    ],
+    "B3-Q01": [
+     3,
+     false
+    ],
+    "B3-Q02": [
+     1,
+     false
+    ],
+    "B3-Q03": [
+     2,
+     false
+    ],
+    "B3-Q04": [
+     2,
+     false
+    ],
+    "B3-Q05": [
+     0,
+     false
+    ],
+    "B3-Q06": [
+     3,
+     false
+    ],
+    "B3-Q07": [
+     3,
+     false
+    ],
+    "B3-Q08": [
+     2,
+     false
+    ],
+    "B3-Q09": [
+     1,
+     true
+    ],
+    "B3-Q10": [
+     3,
+     false
+    ],
+    "B3-Q11": [
+     3,
+     false
+    ],
+    "B3-Q12": [
+     3,
+     false
+    ],
+    "B3-Q13": [
+     3,
+     false
+    ],
+    "B3-Q14": [
+     0,
+     true
+    ],
+    "B3-Q15": [
+     3,
+     false
+    ],
+    "B3-Q16": [
+     3,
+     false
+    ],
+    "B3-Q17": [
+     3,
+     false
+    ],
+    "B3-Q18": [
+     3,
+     false
+    ],
+    "B3-Q19": [
+     1,
+     false
+    ],
+    "B3-Q20": [
+     2,
+     false
+    ],
+    "B3-Q21": [
+     3,
+     false
+    ],
+    "B3-Q22": [
+     1,
+     false
+    ],
+    "B3-Q23": [
+     3,
+     false
+    ],
+    "B3-Q24": [
+     1,
+     false
+    ],
+    "B3-Q25": [
+     2,
+     false
+    ],
+    "B3-Q26": [
+     3,
+     false
+    ],
+    "B3-Q27": [
+     3,
+     false
+    ],
+    "W-QUEST-b3e": [
+     0,
+     true
+    ],
+    "W-tab-manager-complaints": [
+     3,
+     false
+    ],
+    "W-tlb-help-pages": [
+     2,
+     false
+    ],
+    "W-chats-help-pages": [
+     0,
+     true
+    ],
+    "W-first-eng-integration": [
+     3,
+     false
+    ],
+    "W-first-sales-renewals": [
+     1,
+     false
+    ],
+    "W-first-cs-success": [
+     2,
+     true
+    ],
+    "W-first-mkt-pr": [
+     0,
+     true
+    ],
+    "W-GATE-LAUNCH-LINES": [
+     0,
+     false
+    ],
+    "W-TLB-281-STORE": [
+     0,
+     false
+    ],
+    "W-TLB-SYNC-KEEP-OLDER": [
+     0,
+     false
+    ],
+    "K249": [
+     0,
+     false
+    ],
+    "W-book-08-colouring": [
+     1,
+     true
+    ],
+    "W-book-13-recipes": [
+     3,
+     false
+    ],
+    "W-book-17-study-habits": [
+     1,
+     true
+    ],
+    "W-book-19-icons": [
+     1,
+     true
+    ],
+    "W-book-20-layouts": [
+     3,
+     false
+    ],
+    "W-book-21-prompts": [
+     3,
+     false
+    ],
+    "W-ledger-sample-story": [
+     3,
+     false
+    ],
+    "W-gold-reel-setup-rules": [
+     0,
+     true
+    ],
+    "W-qr-help-pages": [
+     2,
+     false
+    ],
+    "W-first-qa-exploratory": [
+     3,
+     false
+    ],
+    "W-first-qa-usability": [
+     3,
+     false
+    ],
+    "W-first-design-ux-research": [
+     2,
+     true
+    ],
+    "W-first-sales-closer": [
+     3,
+     false
+    ],
+    "W-first-mkt-social-youtube": [
+     0,
+     false
+    ],
+    "W-first-mkt-social-reddit": [
+     3,
+     false
+    ],
+    "W-first-sales-lead-research": [
+     1,
+     false
+    ],
+    "W-first-sales-partnerships": [
+     2,
+     false
+    ],
+    "W-first-rnd-experiment": [
+     0,
+     true
+    ],
+    "W-first-eng-performance": [
+     3,
+     false
+    ],
+    "W-first-mkt-email": [
+     0,
+     false
+    ],
+    "W-first-fin-billing": [
+     1,
+     false
+    ],
+    "W-first-legal-compliance": [
+     3,
+     false
+    ],
+    "W-first-legal-ip": [
+     3,
+     false
+    ],
+    "W-first-cs-voc": [
+     0,
+     false
+    ],
+    "W-first-design-illustrator": [
+     1,
+     true
+    ],
+    "W-first-eng-backend": [
+     3,
+     false
+    ],
+    "W-first-qa-e2e": [
+     2,
+     false
+    ],
+    "W-first-product-pm-api": [
+     3,
+     false
+    ],
+    "W-first-product-pm-apps": [
+     2,
+     true
+    ],
+    "W-first-eng-accessibility": [
+     1,
+     true
+    ],
+    "K056": [
+     3,
+     false
+    ],
+    "K068": [
+     0,
+     true
+    ],
+    "K070": [
+     1,
+     true
+    ],
+    "K188": [
+     1,
+     true
+    ],
+    "K305": [
+     0,
+     true
+    ],
+    "K318": [
+     1,
+     true
+    ],
+    "W-first-reply-set": [
+     2,
+     false
+    ],
+    "W-first-mkt-ads": [
+     3,
+     false
+    ],
+    "W-first-sales-deal-desk": [
+     3,
+     false
+    ],
+    "W-first-rnd-revenue-modeller": [
+     3,
+     false
+    ],
+    "W-first-fin-tax": [
+     3,
+     false
+    ],
+    "W-first-rnd-idea-generator": [
+     3,
+     false
+    ],
+    "W-first-design-motion": [
+     0,
+     true
+    ],
+    "W-first-eng-database": [
+     3,
+     false
+    ],
+    "W-first-exec-chief-of-staff": [
+     3,
+     false
+    ],
+    "W-first-exec-dri-keeper": [
+     3,
+     false
+    ],
+    "W-first-product-gate": [
+     0,
+     false
+    ],
+    "W-first-cs-gate": [
+     1,
+     false
+    ],
+    "W-first-cs-incident-comms": [
+     0,
+     true
+    ],
+    "W-first-eng-ml": [
+     0,
+     false
+    ],
+    "W-first-eng-sre": [
+     3,
+     false
+    ],
+    "W-HYGIENE-TMP-TRIP-MEDIA": [
+     0,
+     true
+    ],
+    "W-QUEST-hq11": [
+     0,
+     false
+    ],
+    "W-SITE-DESIGN-CLEAN": [
+     0,
+     true
+    ],
+    "W-SITE-SLOP-CALL-MAPROUTE": [
+     0,
+     false
+    ],
+    "W-FLAW-RND-TESTS": [
+     0,
+     false
+    ],
+    "W-MKT-RESERVE": [
+     0,
+     false
+    ],
+    "W-QUEST-L04": [
+     3,
+     false
+    ],
+    "W-QUEST-b6h": [
+     3,
+     false
+    ],
+    "M-tips-b3-2026w51-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-copy": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy-r2": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-copy-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-copy": [
+     2,
+     true
+    ],
+    "M-tips-b8-2026w52-copy-r2": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-copy": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-copy-r3": [
+     0,
+     true
+    ],
+    "W-map-story-faq": [
+     0,
+     true
+    ],
+    "W-mapstory-buyer-page": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-copy-r2": [
+     0,
+     true
+    ],
+    "M-b4-tab-lifeboat-2026w52-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-copy-r3": [
+     0,
+     true
+    ],
+    "M-hq-book1-part107-launch-copy": [
+     0,
+     true
+    ],
+    "M-hq-site-2026w53-copy": [
+     0,
+     true
+    ],
+    "M-hq-book1-part107-launch-copy-r2": [
+     0,
+     true
+    ],
+    "M-hq-site-2026w53-copy-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-2026w53-copy": [
+     1,
+     true
+    ],
+    "M-hq-book1-part107-launch-copy-r3": [
+     1,
+     false
+    ],
+    "M-hq-site-2026w53-copy-r3": [
+     0,
+     false
+    ]
+   },
+   "started": "2027-01-02T14:56:17Z"
   }
  ],
  "log": [
@@ -8540,6 +9501,166 @@
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.333,
    "baseline_n": 3
+  },
+  {
+   "at": "2027-01-02T00:02:11Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.7103,
+    "Bhasha": 1.7103,
+    "Chitra": 1.7103,
+    "Chitti": 0.5688,
+    "Doot": 1.2155,
+    "Editor": 0.5688,
+    "Ganaka": 0.8574,
+    "Ganit": 0.9975,
+    "Goldfish": 0.5688,
+    "Janata": 1.4775,
+    "Kits": 0.5688,
+    "Lens": 1.7103,
+    "Lifeboat": 0.5688,
+    "Linguist": 0.5688,
+    "Mudra": 0.5688,
+    "Natya": 1.4775,
+    "Niti": 0.8145,
+    "Probe": 0.5987,
+    "Reel": 0.5987,
+    "Rekha": 1.7103,
+    "Scribe": 0.5688,
+    "Setu": 1.7103,
+    "Sutradhar": 1.7103,
+    "Vani": 1.7103,
+    "Vidhi": 1.2763,
+    "Mitavyayi": 0.8145,
+    "Dukaan": 1.05,
+    "Pramana": 1.05
+   }
+  },
+  {
+   "at": "2027-01-02T09:56:49Z",
+   "event": "started",
+   "id": "AR067",
+   "agent": "Guard",
+   "line": "Only report findings that exist in the repo; verify each claim against the source files, never invent new rows, URLs, or risks, and match the task’s scope exactly.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2027-01-02T10:55:44Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T10:55:44Z",
+   "event": "started",
+   "id": "AR068",
+   "agent": "cs-success",
+   "line": "Mark every single fact not found directly in the provided repository files with the explicit label 'UNVERIFIED'.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
+  },
+  {
+   "at": "2027-01-02T11:27:30Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T11:54:17Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T12:25:50Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T12:53:44Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T13:24:31Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T13:55:43Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T14:25:50Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T14:56:17Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T14:56:17Z",
+   "event": "started",
+   "id": "AR069",
+   "agent": "Kavi",
+   "line": "Verify every claim, product list, date, and sale status strictly against the repo or COMPANY FACTS, mark unverified items explicitly, and cite specific evidence for all verdicts.",
+   "baseline_rate": 0.4,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

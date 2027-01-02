@@ -161,7 +161,7 @@ class Runner(unittest.TestCase):
             p = os.path.join(R.TASKS, w + ".json")
             if os.path.exists(p):
                 part = json.load(open(p))
-                self.assertTrue(all(t["world"] == w for t in part), w)
+                self.assertTrue(w == "recipes" or all(t["world"] == w for t in part), w)  # written jobs serve several worlds
                 q += part
         for t in q:  # numbers must be numbers, or the runner crashes adding to them (K076/K077, 12 Nov)
             for k in ("tries", "context_chars", "min_items"):

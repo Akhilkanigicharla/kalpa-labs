@@ -20,31 +20,33 @@ def check_intro(text, lead):
     lead = lead or {}
     reasons = []
 
-    if PLACEHOLDER.search(text):
-        reasons.append("(placeholder)")
+    if m := PLACEHOLDER.search(text):
+        p = m.group(0).strip("[]{}")[:40]
+        reasons.append(f"(placeholder) The placeholder {p} is still here.")
 
     if len(LINK.findall(text)) > 1:
-        reasons.append("(links)")
+        reasons.append(f"(links) There are {len(LINK.findall(text))} links; only one is allowed.")
 
     low = text.lower()
     if not any(word in low for word in OPTOUT_WORDS):
-        reasons.append("(optout)")
+        reasons.append("(optout) The message does not say how to stop hearing from us.")
 
-    if len(text.split()) > MAX_WORDS:
-        reasons.append("(long)")
+    words = text.split()
+    if len(words) > MAX_WORDS:
+        reasons.append(f"(long) There are {len(words)} words; sixty is the most.")
 
     website_text = lead.get("website_text") or ""
     website_digits = re.sub(r"\D", "", website_text)
     for m in PHONE_RUN.finditer(text):
         digits = re.sub(r"\D", "", m.group(0))
         if digits and digits not in website_digits:
-            reasons.append("(phone)")
+            reasons.append("(phone) A phone number is not on the business website.")
             break
 
     if lead.get("opted_out") is True:
-        reasons.append("(opted-out)")
+        reasons.append("(opted-out) This business asked not to be contacted.")
 
     if lead.get("intros_sent", 0) >= 1:
-        reasons.append("(twice)")
+        reasons.append("(twice) This business already got an intro.")
 
     return reasons

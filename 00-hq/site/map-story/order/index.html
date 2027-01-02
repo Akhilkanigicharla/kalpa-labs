@@ -13,6 +13,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/map-story/tokens.css">
 <link rel="stylesheet" href="/map-story/ms.css">
+<link rel="stylesheet" href="/restore-box.css">
 <link rel="stylesheet" href="/tap.css">
 <link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
 <body data-page="order">
@@ -28,8 +29,18 @@
 <p class="lead" id="price"><b>One map video: ₹499 in India, or $20 anywhere else in the world.</b> Tax included, no extra charges. 20 to 45 seconds, ready within 24 hours, one free change. You pay after you write the brief.</p>
 -->
 <p class="small" id="what-you-get">What you get: an MP4 map video in 1080p (1080 × 1920 for 9:16, or 1920 × 1080 for 16:9) with subtitles and no sound: no voice-over or music, so you can add your own in Instagram, YouTube or any editor.</p>
-<p class="lead">Step 1 of 2: tell us what the video is about. Step 2: pay. Your brief stays saved in this browser while you pay.</p>
+<p class="lead" id="lead">Step 1 of 2: tell us what the video is about. Step 2: pay. Your brief stays saved in this browser while you pay.</p>
 <p class="small" id="last" hidden><a id="lastlink" href="/map-story/order/">Open your last order</a></p>
+<details class="restore-fold" id="paidFold"><summary>Already paid? Bring back your order</summary>
+<div class="restore-box" id="restoreBox" data-unlocks="mapstory-video" data-support="hustlerlobo29@gmail.com">
+    <h2>Paid, and this page lost it?</h2>
+    <label for="rbPid">Paste your payment ID to bring back your video order</label>
+    <input id="rbPid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" maxlength="60" aria-describedby="rbHelp rbMsg">
+    <p class="muted small" id="rbHelp">It is in your receipt email and starts with pay_ (Razorpay), pp_ (PayPal) or dd_ (Dodo). This works on any phone or browser.</p>
+    <button class="btn primary" id="rbGo" type="button">Bring back my purchase</button>
+    <p class="rb-msg" id="rbMsg" role="status" aria-live="polite"></p>
+</div>
+</details>
 <form id="bf" class="card" novalidate>
   <label for="topic">What is the video about? <span class="hint">For example "How the Godavari reaches the sea", "The Silk Road in 40 seconds" or "Our new shop in Kukatpally".</span></label>
   <input type="text" id="topic" name="topic" maxlength="200" required autocomplete="off">
@@ -83,6 +94,7 @@
 </main>
 <footer><a href="/map-story/">Map Story</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><a href="/cookies">Cookies</a><br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
 <script src="/map-story/ms.js" defer></script>
+<script src="/restore-box.js" defer></script>
 <script src="/tap.js" defer></script>
 </body>
 </html>

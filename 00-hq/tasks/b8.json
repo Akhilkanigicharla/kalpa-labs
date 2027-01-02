@@ -1716,7 +1716,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:31+00:00",
-  "updated": "2027-01-02T14:24:06Z",
+  "updated": "2027-01-02T14:51:40Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1751,7 +1751,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents specific prices (₹299, ₹499) not confirmed in the provided source files.",
   "status": "todo",
   "created": "2027-01-01T02:47:38+00:00",
-  "updated": "2027-01-02T00:01:03Z",
+  "updated": "2027-01-02T14:55:29Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1768,6 +1768,12 @@
    "00-hq/marketing/launch/map-story-facts.md",
    "03-kits/institute/README.md",
    "08-microapps/map-story/SELLING-PLAN.md"
+  ],
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Partner Note: Map Story & Exam Kits**\n\n**For Exam Teachers**\n\n**What you get**\n- Map Story skill to create visual aids for history and geography.\n- Exam Kits for your students (₹99 per copy for 30+ copies).\n- Visual content for TGPSC, UPSC, and other exam prep.\n\n**What you may say**\n- \"Animated maps for exam preparation.\"\n- \"Exam kits available for TGPSC, UPSC, and more.\"\n- \"Visual study aids for your classes.\"\n\n**What you may not say**\n- \"Free study tools.\"\n- \"Guaranteed exam success.\"\n- \"Maps made from your photos.\"\n\n***\n\n**For Video Editors**\n\n**What you get**\n- Map Story skill for your Claude workflow (requires a paid Claude plan with code execution).\n- Made-for-you videos for your clients (₹499 per video).\n- Fast turnaround—usually ready within 24 hours.\n\n**What you may say**\n- \"Animated map videos for reels and YouTube.\"\n- \"Custom map videos ready within 24 hours.\"\n- \"Map Story skill for Claude users.\"\n\n**What you may not say**\n- \"Turns photos into maps.\"\n- \"No Claude plan needed for the skill.\"\n- \"Free tool.\"\n\n***\n\n**Commission**\n[To be decided]\n\n**The Rules**\n- Always mention the paid Claude plan requirement when discussing the Map Story skill.\n- Made-for-you videos do not require a Claude plan.\n- For India: Payments via Razorpay (UPI/Card).\n- For outside India: Write \"opens soon.\"\n\nVisuals that stick.",
+   "gemma-4-26b-a4b-it"
   ]
  },
  {

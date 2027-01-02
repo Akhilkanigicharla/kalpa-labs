@@ -11696,7 +11696,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md"
   ],
-  "updated": "2027-01-02T02:28:32Z",
+  "updated": "2027-01-02T02:57:52Z",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "role": "sales-sdr",
@@ -11711,7 +11711,8 @@
   "moved": true,
   "avoid_models": [
    "gemma-4-31b-it"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-site-2026w53-backcheck-r2",

@@ -48,7 +48,7 @@ def walk(o, h, l, slip, a, x, s, dist, goal, v, spread, xprofit, one):
             if q > best:
                 best = q; w = -1e9
                 for k in range(3):
-                    if v[2 * k] == v[2 * k] and best >= v[2 * k]: w = max(w, v[2 * k + 1])
+                    if v[2 * k] == v[2 * k] and best >= v[2 * k]: w = max(w, max(v[2 * k + 1], (2 * spread + .1) / R) if k == 0 else v[2 * k + 1])       # the first step locks the entry plus costs ($0.50), as in all_asks.leg and the bots
                 if v[6] == v[6] and best >= v[6]: w = max(w, v[7] * best)
                 if w > -1e8 and sd * (ent + sd * w * R - cur) > 0:
                     cur = ent + sd * w * R

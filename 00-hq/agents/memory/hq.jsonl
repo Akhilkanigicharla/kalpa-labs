@@ -266,3 +266,4 @@
 {"at": "2027-01-02T00:56Z", "task": "OW-first-eng-ml", "lesson": "Vigil asked: 8 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out"}
 {"at": "2027-01-02T01:30Z", "task": "OW-first-design-motion", "lesson": "Editor rejected 'Motion and interaction designer (Design): Which taps still give no feedback': free editor (openai/gpt-oss-20b): The draft incorrectly claims missing files and includes an invented price, preventing a complete, grounded list of controls lacking press feedback."}
 {"at": "2027-01-02T02:22Z", "task": "OW-first-eng-ml", "lesson": "Vigil asked: 3 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out"}
+{"at": "2027-01-02T03:57Z", "task": "OW-first-eng-ml", "lesson": "Vigil asked: 10 claims say UNVERIFIED and only 4 name a file: find the file for each claim or leave the claim out"}

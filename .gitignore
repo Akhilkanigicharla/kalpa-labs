@@ -35,6 +35,8 @@ docs-map-out/
 
 # Graft code map (A200): local cache
 graft/
+# CodeGraph index (code_lookup.py, 1 Jan 2027): local cache, about 150 MB
+.codegraph/
 06-finops/site/_dist/
 07-trading/deploy/dhan-cloud/dist/
 .wrangler/

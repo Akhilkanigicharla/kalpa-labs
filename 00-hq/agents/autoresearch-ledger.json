@@ -2,63 +2,65 @@
  "version": 1,
  "credit": "Method: chrisworsey55/atlas-gic (MIT) autoresearch + Darwinian weights; Kalpa re-implementation.",
  "weights": {
-  "Ankush": 1.628894626777442,
-  "Bhasha": 1.628894626777442,
+  "Ankush": 1.7103393581163142,
+  "Bhasha": 1.7103393581163142,
   "BotBhai": 1.0,
-  "Chitra": 1.628894626777442,
-  "Chitti": 0.5987369392383786,
+  "Chitra": 1.7103393581163142,
+  "Chitti": 0.5688000922764596,
   "Deals": 1.0,
   "Disha": 1.1576250000000001,
-  "Doot": 1.1576250000000001,
+  "Doot": 1.2155062500000002,
   "Echo": 1.0,
-  "Editor": 0.5987369392383786,
+  "Editor": 0.5688000922764596,
   "FinOps": 1.0,
   "Forge": 1.1025,
-  "Ganaka": 0.9025,
-  "Ganit": 1.05,
-  "Goldfish": 0.5987369392383786,
+  "Ganaka": 0.8573749999999999,
+  "Ganit": 0.9974999999999999,
+  "Goldfish": 0.5688000922764596,
   "Guard": 0.9025,
   "Guru": 1.0,
   "HQ": 1.0,
-  "Janata": 1.4071004226562505,
+  "Janata": 1.477455443789063,
   "Kalpa": 0.95,
   "Kavi": 0.7350918906249998,
-  "Kits": 0.5987369392383786,
+  "Kits": 0.5688000922764596,
   "Ledger": 1.628894626777442,
-  "Lens": 1.628894626777442,
-  "Lifeboat": 0.5987369392383786,
-  "Linguist": 0.5987369392383786,
+  "Lens": 1.7103393581163142,
+  "Lifeboat": 0.5688000922764596,
+  "Linguist": 0.5688000922764596,
   "Mantri": 1.0,
-  "Mudra": 0.5987369392383786,
-  "Natya": 1.4071004226562505,
-  "Niti": 0.8573749999999999,
+  "Mudra": 0.5688000922764596,
+  "Natya": 1.477455443789063,
+  "Niti": 0.8145062499999999,
   "Nyaya": 1.0,
   "Oracle": 1.0,
   "Pixel": 1.0,
   "Prachar": 0.8573749999999999,
   "Pratidwandi": 1.0,
-  "Probe": 0.6302494097246091,
+  "Probe": 0.5987369392383786,
   "Quill": 1.0,
   "Raksha": 0.6983372960937497,
-  "Reel": 0.6302494097246091,
-  "Rekha": 1.628894626777442,
+  "Reel": 0.5987369392383786,
+  "Rekha": 1.7103393581163142,
   "Research": 1.0,
   "Sahaya": 0.7737809374999999,
   "Satya": 1.0,
   "Scout": 1.5513282159785162,
-  "Scribe": 0.5987369392383786,
-  "Setu": 1.628894626777442,
+  "Scribe": 0.5688000922764596,
+  "Setu": 1.7103393581163142,
   "Spardha": 1.0,
   "Sutra": 1.2155062500000002,
-  "Sutradhar": 1.628894626777442,
+  "Sutradhar": 1.7103393581163142,
   "Trading": 1.0,
   "Translator": 1.0,
-  "Vani": 1.628894626777442,
-  "Vidhi": 1.2155062500000002,
+  "Vani": 1.7103393581163142,
+  "Vidhi": 1.2762815625000004,
   "Vigil": 1.0,
-  "Mitavyayi": 0.8573749999999999
+  "Mitavyayi": 0.8145062499999999,
+  "Dukaan": 1.05,
+  "Pramana": 1.05
  },
- "last_weight_day": "2027-01-01",
+ "last_weight_day": "2027-01-02",
  "overlays": {
   "Mantri": [
    "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case."
@@ -7334,6 +7336,35 @@
     ]
    },
    "started": "2026-12-31T04:01:01Z"
+  },
+  {
+   "id": "AR066",
+   "agent": "Reel",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.3333333333333333,
+    "n": 3,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-hq-youtube-20261217": [
+     1,
+     false
+    ],
+    "R-hq-youtube-20261224": [
+     0,
+     false
+    ],
+    "R-hq-youtube-20261231": [
+     1,
+     true
+    ]
+   },
+   "started": "2027-01-01T15:44:01Z"
   }
  ],
  "log": [
@@ -8502,6 +8533,49 @@
    "rate": 0.2,
    "n": 5,
    "baseline": 0.3
+  },
+  {
+   "at": "2027-01-01T15:44:01Z",
+   "event": "started",
+   "id": "AR066",
+   "agent": "Reel",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.333,
+   "baseline_n": 3
+  },
+  {
+   "at": "2027-01-02T00:02:11Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.7103,
+    "Bhasha": 1.7103,
+    "Chitra": 1.7103,
+    "Chitti": 0.5688,
+    "Doot": 1.2155,
+    "Editor": 0.5688,
+    "Ganaka": 0.8574,
+    "Ganit": 0.9975,
+    "Goldfish": 0.5688,
+    "Janata": 1.4775,
+    "Kits": 0.5688,
+    "Lens": 1.7103,
+    "Lifeboat": 0.5688,
+    "Linguist": 0.5688,
+    "Mudra": 0.5688,
+    "Natya": 1.4775,
+    "Niti": 0.8145,
+    "Probe": 0.5987,
+    "Reel": 0.5987,
+    "Rekha": 1.7103,
+    "Scribe": 0.5688,
+    "Setu": 1.7103,
+    "Sutradhar": 1.7103,
+    "Vani": 1.7103,
+    "Vidhi": 1.2763,
+    "Mitavyayi": 0.8145,
+    "Dukaan": 1.05,
+    "Pramana": 1.05
+   }
   }
  ],
  "floor_since": {}

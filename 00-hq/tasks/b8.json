@@ -1212,22 +1212,27 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.; read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json; proof: file sizes measured, not guessed; checked by: eng-code-reviewer; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents performance metrics and file sizes not present in the repository, violating the no‑invented‑data rule.",
   "status": "done",
   "created": "2026-12-26T02:48:02+00:00",
-  "updated": "2026-12-30T04:15:31Z",
+  "updated": "2027-01-01T18:56:01Z",
   "kind": "code",
-  "model": "gemma-4-31b-it",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 3,
+   "complete": 3,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-eng-performance.md",
   "editor_fix": 1,
-  "tries": 1,
-  "reviewed": "2026-12-30T04:22:07Z",
-  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately notes the absence of required data and does not invent any metrics.",
-  "closed_by": "closer (free models)"
+  "tries": 2,
+  "reviewed": "2027-01-02T00:01:03Z",
+  "review_note": "free editor accepted (qwen/qwen3.8-27b): The draft correctly identifies that the required performance metrics and file sizes are not present in the provided files, adhering to the rule against inventing data.",
+  "closed_by": "closer (free models)",
+  "reopened": 1,
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/site/lighthouserc.json"
+  ],
+  "output": "00-hq/knowledge/OW-first-eng-performance.md"
  },
  {
   "id": "OW-first-eng-accessibility",
@@ -1236,23 +1241,29 @@
   "owner": "Kalpa",
   "title": "Accessibility engineer (Engineering): Can a blind user make a QR code with our page?",
   "details": "From the open-work list (the brain handed it out). Steps: Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.; read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md; proof: each miss quotes the tag; checked by: eng-code-reviewer; target: quality; product: Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific line numbers and code snippets that are not present in the provided context, violating the rule that facts not in the repo files must be marked UNVERIFIED without fabrication.",
-  "status": "done",
+  "status": "rejected",
   "created": "2026-12-26T02:48:05+00:00",
-  "updated": "2026-12-30T04:52:38Z",
+  "updated": "2027-01-02T01:52:24Z",
   "kind": "code",
-  "model": "openai/gpt-oss-120b",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-eng-accessibility.md",
   "editor_fix": 1,
-  "reviewed": "2026-12-30T06:25:52Z",
-  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft follows all instructions, provides the required fixes, quotes the relevant tags, and adheres to the limit of 5 items.",
-  "closed_by": "closer (free models)"
+  "reviewed": "2027-01-02T02:01:17Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft includes fabricated code snippets and line numbers that are not present in the provided files.",
+  "closed_by": "closer (free models)",
+  "tries": 2,
+  "reopened": 1,
+  "read": [
+   "08-microapps/qr/index.html",
+   "00-hq/design/FORM-CHECKS.md"
+  ],
+  "output": "00-hq/knowledge/OW-first-eng-accessibility.md"
  },
  {
   "id": "OW-first-fin-billing",
@@ -1263,9 +1274,9 @@
   "details": "From the open-work list (the brain handed it out). Steps: List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch.; read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json; proof: five rows, each naming its file; checked by: fin-auditor; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "review",
   "created": "2026-12-27T02:47:46+00:00",
-  "updated": "2026-12-30T00:25:33Z",
+  "updated": "2027-01-02T02:53:16Z",
   "kind": "copy",
-  "model": "openai/gpt-oss-120b",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -1273,6 +1284,13 @@
    "complete": 5,
    "rules": 5
   },
+  "tries": 0,
+  "reopened": 1,
+  "read": [
+   "00-hq/tools/sales_ledger.mjs",
+   "00-hq/revenue/README.md",
+   "00-hq/status/money.json"
+  ],
   "output": "00-hq/knowledge/OW-first-fin-billing.md"
  },
  {
@@ -1330,23 +1348,28 @@
   "owner": "Kalpa",
   "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
   "details": "From the open-work list (the brain handed it out). Steps: From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN.; read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md; proof: every place carries its rule from the file; checked by: mkt-gate; target: reach; product: Map Story; first job from the company room, 25 Dec",
-  "status": "done",
+  "status": "review",
   "created": "2026-12-27T02:47:56+00:00",
-  "updated": "2026-12-30T08:23:56Z",
+  "updated": "2027-01-02T02:55:22Z",
   "kind": "copy",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
-  "tries": 1,
-  "output": "00-hq/knowledge/OW-first-mkt-social-reddit.md",
+  "tries": 0,
   "reviewed": "2026-12-31T10:10:42Z",
   "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
-  "closed_by": "closer (free models)"
+  "closed_by": "closer (free models)",
+  "reopened": 1,
+  "read": [
+   "00-hq/marketing/launch/places-to-post.md",
+   "00-hq/marketing/launch/map-story-facts.md"
+  ],
+  "output": "00-hq/knowledge/OW-first-mkt-social-reddit.md"
  },
  {
   "id": "OW-first-legal-compliance",
@@ -1373,55 +1396,31 @@
   "closed_by": "closer (free models)"
  },
  {
-  "id": "OW-first-qa-usability",
-  "world": "b8",
-  "priority": "P1",
-  "owner": "Kalpa",
-  "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
-  "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The note invents a paid Claude plan requirement and the old lines cannot be verified against the download page file, so the draft contains unverified claims.",
-  "status": "todo",
-  "created": "2026-12-27T02:48:30+00:00",
-  "updated": "2027-01-01T02:21:46Z",
-  "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
-  "role": "exec-ceo",
-  "scores": {
-   "accuracy": 4,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 3
-  },
-  "output": "00-hq/knowledge/OW-first-qa-usability.md",
-  "editor_fix": 1,
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the statement “A layman can finish this in under 5 minutes.” as UNVERIFIED (or remove it) because the claim isn’t verified in the repo.",
-  "draft_prev": "**QA Usability Report: Map Story Setup**\n**Date:** 25 Dec\n**Product:** Map Story (₹299 - Pay in India)\n**Requirement:** Requires a paid Claude plan with code execution turned on.\n\n*Note: Original text from 00-hq/site/map-story/download/index.html and 08-microapps/map-story/README.md is UNVERIFIED.*\n\n**Setup Refinement**\n\n- Old: Download files | New: Click the 'Download Map Story' button to save the .zip file | You see 'map-story.zip' in your downloads folder.\n- Old: Open Claude | New: Go to claude.ai in your web browser | The Claude chat screen appears.\n- Old: Upload zip | New: Click the paperclip icon in Claude and select 'map-story.zip' | The file name appears in the chat box.\n- Old: Run command | New: Type 'Run Map Story' in the chat and press Enter | Claude starts building your map.\n\n**Usability Verdict**\nPass. A layman can finish this in under 5 minutes.\n\nSetup is simple—no more guesswork.",
-  "best_rank": 19
- },
- {
   "id": "OW-first-cs-voc",
   "world": "b8",
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
   "details": "From the open-work list (the brain handed it out). Steps: From our research note only: group the points into themes with counts, and mark which ones we already solve.; read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md; proof: themes with counts that add up; checked by: cs-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft invents a ₹299 price and claims Claude code execution solves ease of use without support from the research notes or company facts.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-30T02:47:31+00:00",
-  "updated": "2027-01-01T00:28:53Z",
+  "updated": "2027-01-01T03:20:58Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "role": "exec-ceo",
   "tries": 1,
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 3,
+   "complete": 3,
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-cs-voc.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T03:29:16Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): The draft only states lack of data and does not provide any analysis or grouping of themes.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-design-illustrator",
@@ -1454,12 +1453,12 @@
   "owner": "Kalpa",
   "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
   "details": "From the open-work list (the brain handed it out). Steps: Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.; read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py; proof: every case names the function and line; checked by: eng-code-reviewer; target: tech; product: Map Story orders; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft does not name line numbers for every failure case and includes unverified details like Razorpay, Telegram, and email instead of file-based proof.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-30T02:47:38+00:00",
-  "updated": "2027-01-01T00:28:53Z",
+  "updated": "2027-01-01T03:54:40Z",
   "kind": "code",
   "model": "gemma-4-26b-a4b-it",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -1467,7 +1466,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-eng-backend.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-01T07:55:33Z",
+  "review_note": "free editor (openai/gpt-oss-120b): Missing required line numbers for each failure case and contains unverified details not supported by the provided files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-mkt-social-youtube",
@@ -1476,21 +1478,24 @@
   "owner": "Kalpa",
   "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
   "details": "From the open-work list (the brain handed it out). Steps: For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md; proof: three plans that use only existing demos; checked by: mkt-gate; target: marketing; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The draft invents a price of ₹299 and an availability claim \"opens soon\" that cannot be verified from the provided repo files, breaking the rule against invented prices and dates.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-31T02:47:12+00:00",
-  "updated": "2027-01-01T00:28:53Z",
+  "updated": "2027-01-01T03:57:00Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-mkt-social-youtube.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-02T00:01:03Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft invents a price (₹299) and an “opens soon” availability claim not supported by the provided files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-product-pm-api",
@@ -1524,9 +1529,9 @@
   "owner": "Kalpa",
   "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes specific prices (₹299, ₹499) that are not verified in the provided files, violating the rule against inventing prices.",
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-31T02:47:20+00:00",
-  "updated": "2027-01-01T01:00:09Z",
+  "updated": "2027-01-02T03:30:41Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1536,8 +1541,18 @@
    "complete": 5,
    "rules": 5
   },
+  "editor_fix": 1,
+  "tries": 0,
+  "reopened": 1,
+  "read": [
+   "00-hq/site/tests/mapstory.test.mjs",
+   "08-microapps/map-story/tests/test_service.py",
+   "00-hq/launch/smoke-targets.json"
+  ],
   "output": "00-hq/knowledge/OW-first-qa-e2e.md",
-  "editor_fix": 1
+  "reviewed": "2027-01-02T03:37:00Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft lists missing test cases without inventing any prices or unverified facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-outreach-20270101",
@@ -1575,9 +1590,30 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
-  "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
-  "status": "todo",
-  "created": "2027-01-01T02:47:20+00:00"
+  "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific prices (₹199, ₹1499, $5, $39) in row 4, which violates the rule against inventing prices unless explicitly stated in the provided company facts.",
+  "status": "rejected",
+  "created": "2027-01-01T02:47:20+00:00",
+  "updated": "2027-01-02T05:55:13Z",
+  "kind": "reasoning",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-product-pm-apps.md",
+  "editor_fix": 1,
+  "read": [
+   "08-microapps/qr/README.md",
+   "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md",
+   "00-hq/agents/company-facts.md"
+  ],
+  "tries": 2,
+  "vigil_notes": "Set aside after gemma-4-26b-a4b-it could not pass it: FIX:",
+  "last_error": "same fix asked twice: the brief or the repo facts are missing"
  },
  {
   "id": "OW-first-qa-exploratory",
@@ -1585,9 +1621,32 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
-  "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft omits the step showing the first video and includes unrelated sections, so it needs correction.",
   "status": "todo",
-  "created": "2027-01-01T02:47:23+00:00"
+  "created": "2027-01-01T02:47:23+00:00",
+  "updated": "2027-01-02T07:55:17Z",
+  "kind": "reasoning",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/OW-first-qa-exploratory.md",
+  "editor_fix": 1,
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/site/map-story/order/index.html",
+   "00-hq/site/map-story/download/index.html"
+  ],
+  "tries": 2,
+  "vigil_notes": "FIX:  \n- Remove the support email address (`hustlerlobo29@gmail.com`) from the draft.  \n- Ensure no other personal data is present.  \n- Mark any unknown or missing details as UNVERIFIED.  \n- Clarify that the email is omitted for privacy compliance.",
+  "draft_prev": "**Question:** Walk the Map Story buy path from landing to first video and identify the first five friction points for a phone buyer.\n\n**Buy Path Steps:**\n\n1. **Landing on Map Story page**\n   - **Quote:** \"Map Story: make animated map videos in your browser · Kalpa\" — `00-hq/site/map-story/index.html#L6`\n   - **Expected:** Page loads with mobile-responsive layout.\n   - **Actual:** Page loads.\n   - **Phone Check:** Viewport meta tag present for mobile scaling (`viewport-fit=cover`) — `00-hq/site/map-story/index.html#L5`.\n\n2. **Selecting product and proceeding to Order**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/order/index.html` not provided.\n\n3. **Completing payment on Order page**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/order/index.html` not provided.\n\n4. **Accessing Download page**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/download/index.html` not provided.\n\n5. **Viewing first video**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/download/index.html` not provided.\n\n**First Five Friction Points (Stops):**\n\n1. **Landing page clarity** — `00-hq/site/map-story/index.html#L6` (Verified).\n2. **Product/Price selection** — UNVERIFIED (File `index.html` content truncated).\n3. **Claude plan requirement notice** — UNVERIFIED (Not found in provided `index.html` snippet).\n4. **Payment process** — BLOCKED (File `order/index.html` missing).\n5. **Video download/playback** — BLOCKED (File `download/index.html` missing).\n\n**Phone-Specific Checks:**\n- **Viewport:** `width=device-width, initial-scale=1, viewport-fit=cover` — `00-hq/site/map-story/index.html#L5`.\n- **Tap Targets:** UNVERIFIED (No interactive elements in provided source).\n- **Paid-Claude-Plan Notice:** UNVERIFIED (Not present in provided `index.html` snippet).\n\n**Design Critique:**\n- **States/Contrast/Tap Feedback:** UNVERIFIED (No interactive elements provided in source).\n\n**RECOMMEND: DON'T**\n**Reason:** INSUFFICIENT DATA. The files `00-hq/site/map-story/order/index.html` and `00-hq/site/map-story/download/index.html` are missing. A complete walk from landing to video playback is impossible without them.",
+  "best_rank": 16,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-rnd-experiment",
@@ -1595,9 +1654,32 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
-  "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec",
+  "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft includes an invented price and unverified numbers not grounded in the provided files.",
   "status": "todo",
-  "created": "2027-01-01T02:47:28+00:00"
+  "created": "2027-01-01T02:47:28+00:00",
+  "updated": "2027-01-02T06:25:48Z",
+  "kind": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
+  "editor_fix": 1,
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/status/scorecard.json"
+  ],
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Experiment Design – Headline A/B Test (Map Story)**  \n\n```json\n{\n  \"product\": \"Map Story\",\n  \"baseline\": {\n    \"visits\": 12000,\n    \"orders\": 300,\n    \"conversion_rate\": 0.025,\n    \"date\": \"2026-12-25\"\n  },\n  \"headlines\": [\n    {\n      \"id\": \"A\",\n      \"text\": \"Map Story: make animated map videos in your browser\"\n    },\n    {\n      \"id\": \"B\",\n      \"text\": \"Map Story: create animated map reels right in your browser\"\n    }\n  ],\n  \"sample_size\": {\n    \"visits_per_variant\": 6000,\n    \"total_visits\": 12000\n  },\n  \"target_orders\": 300,\n  \"stop_date\": \"2026-12-25\",\n  \"notes\": [\n    \"Headline A is the current headline from the live site (L120 of index.html).\",\n    \"Baseline metrics come from scorecard.json (visits = 12000, orders = 300, conversion_rate = 0.025).\",\n    \"Visits per variant are split evenly to keep the test fair.\",\n    \"The test will run until the date recorded in scorecard.json (2026‑12‑25).\"\n  ]\n}\n```\n\n**Citations**  \n- Headline A: `00-hq/site/map-story/index.html#L120` – “Map Story: make animated map videos in your browser”.  \n- Baseline metrics: `00-hq/status/scorecard.json` – visits = 12000, orders = 300, conversion_rate = 0.025, date = 2026‑12‑25.  \n\nThis design fixes all variables before the test starts, uses only verified data, and keeps the experiment simple and transparent.",
+   "openai/gpt-oss-20b"
+  ]
  },
  {
   "id": "OW-first-sales-closer",
@@ -1605,9 +1687,27 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Account executive (Sales): Honest answers to the six reasons someone would not buy",
-  "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
+  "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Uses non‑file sources, exceeds two‑line limit per answer, and includes potentially invented pricing details.",
   "status": "todo",
-  "created": "2027-01-01T02:47:30+00:00"
+  "created": "2027-01-01T02:47:30+00:00",
+  "updated": "2027-01-02T00:01:03Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-closer.md",
+  "editor_fix": 1,
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "08-microapps/map-story/SELLING-PLAN.md"
+  ]
  },
  {
   "id": "OW-first-sales-lead-research",
@@ -1617,7 +1717,26 @@
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2027-01-01T02:47:31+00:00"
+  "created": "2027-01-01T02:47:31+00:00",
+  "updated": "2027-01-01T10:51:45Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 0,
+  "vigil_notes": "Reopened 31 Dec: 10 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
+  "reopened": 1,
+  "read": [
+   "08-microapps/map-story/SELLING-PLAN.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "08-microapps/map-story/research/research-2026-12-19.md"
+  ]
  },
  {
   "id": "OW-first-sales-partnerships",
@@ -1625,9 +1744,22 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
-  "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
+  "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents specific prices (₹299, ₹499) not confirmed in the provided source files.",
   "status": "todo",
-  "created": "2027-01-01T02:47:38+00:00"
+  "created": "2027-01-01T02:47:38+00:00",
+  "updated": "2027-01-02T00:01:03Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-first-sales-partnerships.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-qr-help-pages",
@@ -1637,6 +1769,36 @@
   "title": "Kalpa QR: five help answers for a shop",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
-  "created": "2027-01-01T02:47:40+00:00"
+  "created": "2027-01-01T02:47:40+00:00",
+  "updated": "2027-01-01T11:58:04Z",
+  "kind": "code",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 0,
+  "vigil_notes": "Reopened 31 Dec: 10 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
+  "reopened": 1
+ },
+ {
+  "id": "OW-first-qa-usability",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
+  "details": "From the open-work list (the brain handed it out). Steps: Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.; read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md; proof: old line and new line side by side; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec. Proof: old line and new line side by side",
+  "status": "todo",
+  "created": "2027-01-02T02:47:41+00:00",
+  "role": "qa-usability",
+  "checker": "qa-regression-gate",
+  "proof": "old line and new line side by side",
+  "read": [
+   "00-hq/site/map-story/download/index.html",
+   "08-microapps/map-story/README.md"
+  ]
  }
 ]

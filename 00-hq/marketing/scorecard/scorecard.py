@@ -128,7 +128,11 @@ def tl_visits() -> dict:
         return {"ok": False, "why": f"counter didn't answer ({type(e).__name__})"}
     day = (j.get("days") or [{}])[0]
     src = sorted(((k, v.get("view", 0), v.get("store", 0)) for k, v in (day.get("sources") or {}).items()), key=lambda r: -r[1])
-    return {"ok": True, "views": day.get("view", 0), "store": day.get("store", 0), "sources": [list(r) for r in src[:5]]}
+    pages = day.get("pages") or {}  # 1 Jan 2027: Map Story and Chart Story pages share the counter; "store" = a Buy click there
+    stories = {n: pages.get(n, {"view": 0, "store": 0}) for n in ("map-story", "chart-story")}
+    return {"ok": True, "views": day.get("view", 0) - sum(v.get("view", 0) for v in stories.values()),
+            "store": day.get("store", 0) - sum(v.get("store", 0) for v in stories.values()), "sources": [list(r) for r in src[:5]],
+            "stories": stories}
 
 
 def members(env) -> dict:
@@ -144,6 +148,17 @@ def members(env) -> dict:
         except (urllib.error.URLError, ValueError, TimeoutError):
             out[name] = None
     return {"ok": any(v is not None for v in out.values()), "channels": out}
+
+
+def posts(day: str) -> dict:
+    """Our own posts for this IST day, from the marketing queue (00-hq/marketing/autopilot/queue): posted, expired, waiting."""
+    q = ROOT / "00-hq" / "marketing" / "autopilot" / "queue" / f"{day.replace('-', '')[:4]}-{day[5:7]}-{day[8:10]}.json"
+    try:
+        items = json.loads(q.read_text()).get("items", [])
+    except (OSError, ValueError):
+        return {"ok": False, "why": "no queue file for the day"}
+    n = {k: sum(1 for i in items if i.get("status") == k) for k in ("posted", "expired", "waiting", "skipped")}
+    return {"ok": True, **n}
 
 
 def checkouts(dropoff: dict | None) -> dict:
@@ -202,6 +217,8 @@ def text(card: dict, prev: dict | None) -> str:
     if t.get("ok"):
         top = ", ".join(f"{n} {v}" for n, v, _ in t["sources"]) or "none yet"
         lines.append(f"Tab Lifeboat page visits: {t['views']}, store button clicks: {t['store']} (from: {top})")
+        for name, v in (t.get("stories") or {}).items():
+            lines.append(f"{name.replace('-', ' ').title()} page visits: {v.get('view', 0)}, Buy clicks: {v.get('store', 0)}")
     else:
         lines.append(f"Tab Lifeboat page visits: not read ({t.get('why')})")
     m = card["members"]
@@ -213,6 +230,10 @@ def text(card: dict, prev: dict | None) -> str:
             lines.append(f"{name} members: {cnt if cnt is not None else 'not read'}{d}")
     else:
         lines.append(f"Telegram members: not read ({m.get('why')})")
+    p = card.get("posts") or {"ok": False, "why": "not read"}
+    lines.append(f"Posts out: {p['posted']} (expired without a tap {p['expired']}, waiting {p['waiting']}, skipped {p['skipped']})"
+                 if p.get("ok") else f"Posts out: not read ({p.get('why')})")
+    lines.append("Replies to our posts: not read (no reply source connected yet)")
     c = card["checkouts"]
     lines.append("Checkouts opened: " + (f"{c['opened']}" if c.get("ok") else f"not read ({c.get('why')})"))
     s = card["sales"]
@@ -234,8 +255,8 @@ def build(env, now: datetime, sales_doc=None, dropoff=None, offline=False) -> di
     if offline:
         skip = {"ok": False, "why": "offline run"}
         return {"day": day, "visits": skip, "installs": skip, "members": skip, "tl": skip,
-                "checkouts": checkouts(dropoff), "sales": sales(sales_doc, now)}
-    return {"day": day, "visits": visits(env, now), "installs": installs(now), "members": members(env), "tl": tl_visits(),
+                "checkouts": checkouts(dropoff), "sales": sales(sales_doc, now), "posts": posts(day)}
+    return {"day": day, "posts": posts(day), "visits": visits(env, now), "installs": installs(now), "members": members(env), "tl": tl_visits(),
             "checkouts": checkouts(dropoff), "sales": sales(sales_doc, now)}
 
 

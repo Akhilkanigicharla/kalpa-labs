@@ -2,18 +2,19 @@
 """Keep the "Kalpa tasks & PRs" table in Sir's Notion wiki current (22 Dec 2026).
 
 Runs on a free GitHub runner (.github/workflows/notion-sync.yml). No AI model and no Claude: it reads the open pull
-requests from GitHub and writes rows through the Notion API. Only rows whose "Sync key" starts with "pr-" are touched;
-"task-..." rows are kept by people and agents and left alone.
+requests from GitHub, and the ones closed in the last few days, and writes rows through the Notion API. Only rows whose
+"Sync key" starts with "pr-" are touched; "task-..." rows are kept by people and agents and left alone.
 
 Needs: secret NOTION_TOKEN (a Notion internal integration connected to the "Kalpa Labs Wiki" page), and optionally
 variable NOTION_TASKS_DB (defaults to the wiki's table). Without NOTION_TOKEN it prints a notice and exits 0.
 Never writes links, addresses or secrets into Notion: titles are stripped of URLs.
 """
-import json, os, re, sys, urllib.request, urllib.error
+import datetime, json, os, re, sys, urllib.request, urllib.error
 
 DEFAULT_DB = "43e13b417b7c81baa852d0fdfac266dd"
 NOTION = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
+LOOKBACK_DAYS = 3  # the job runs six times a day; three days also covers missed runs
 
 RULES = [('review/|whole-company', 'Company'), ('thali|photo-studio|kids|apps/', 'Micro-apps'),
          ('motion|ui-v2|ui/', 'Website'), ('map-story|mapstory', 'Map Story'), ('pinveil', 'PinVeil'),
@@ -80,8 +81,18 @@ def notion_props(r):
             'Sync key': {'rich_text': [{'text': {'content': r['key']}}]}}
 
 
-def plan(existing, open_prs, closed_lookup):
-    """existing: {key: {'id', 'status'}}; returns list of (action, page_id_or_None, row)."""
+def recently_closed(prs, now_iso, days=LOOKBACK_DAYS):
+    """Closed pull requests whose closing time is within the last `days` days (ISO times in UTC)."""
+    now = datetime.datetime.strptime(now_iso[:19], '%Y-%m-%dT%H:%M:%S')
+    cutoff = (now - datetime.timedelta(days=days)).strftime('%Y-%m-%dT%H:%M:%S')
+    return [p for p in prs if (p.get('closed_at') or '')[:19] >= cutoff]
+
+
+def plan(existing, open_prs, closed_lookup, recent_closed=()):
+    """existing: {key: {'id', 'status'}}; returns list of (action, page_id_or_None, row).
+
+    recent_closed: pull requests closed in the last few days. One that opened and merged between two runs was never
+    in open_prs, so it gets its row here (1 Jan 2027: 123 such were missing from the table)."""
     out, seen = [], set()
     for pr in open_prs:
         r = row_for(pr)
@@ -94,6 +105,11 @@ def plan(existing, open_prs, closed_lookup):
         pr = closed_lookup(int(key[3:]))
         if pr:
             out.append(('update', page['id'], row_for(pr)))
+    for pr in recent_closed:
+        r = row_for(pr)
+        if r['key'] not in existing and r['key'] not in seen:
+            seen.add(r['key'])
+            out.append(('create', None, r))
     return out
 
 
@@ -124,6 +140,9 @@ def main():
         if len(batch) < 100:
             break
         page += 1
+    now_iso = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
+    recent = recently_closed(_req('%s/pulls?state=closed&sort=updated&direction=desc&per_page=100' % gh, gtoken),
+                             now_iso)
     existing, cursor = {}, None
     while True:
         body = {'page_size': 100}
@@ -147,7 +166,7 @@ def main():
             return None
 
     made = changed = 0
-    for action, pid, r in plan(existing, open_prs, closed_lookup):
+    for action, pid, r in plan(existing, open_prs, closed_lookup, recent):
         if action == 'create':
             _req(NOTION + '/pages', ntoken, 'POST',
                  {'parent': {'database_id': db}, 'properties': notion_props(r)}, notion=True)

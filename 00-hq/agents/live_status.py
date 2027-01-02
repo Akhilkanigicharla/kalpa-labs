@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REPO = "Akhilkanigicharla/kalpa-labs"
 ROOMS = ["hq", "b1", "b2", "b3", "b4", "b5", "b6", "b7"]
 STATE = {"todo": "queued", "doing": "working", "review": "needs review",
-         "done": "done", "rejected": "redo"}
+         "done": "done", "rejected": "redo", "replaced": "done"}
 # Which room each GitHub workflow belongs to (default hq).
 WF_ROOM = [(r"telugu|voice|botbhai|whatsapp", "b1"), (r"jobcard|b2", "b2"), (r"kit", "b3"),
            (r"lifeboat|tab", "b4"), (r"deal|b5", "b5"), (r"ledger|finops|b6", "b6"),

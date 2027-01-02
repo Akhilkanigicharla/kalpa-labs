@@ -53,6 +53,6 @@ jobs:
             git config user.name "kalpa-jobs-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add 03-kits/job-alerts/state.json
-            git commit -m "b3 job alerts: state update [skip ci]"
+            git commit -m "b3 job alerts: state update [skip ci] [skip render]"
             for _ in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
           fi

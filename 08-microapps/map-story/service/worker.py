@@ -42,6 +42,7 @@ sys.path.insert(0, HERE)
 from mapstory.geo import World  # noqa: E402
 from mapstory.story import StoryError, normalise  # noqa: E402
 from orders import cleanup, close, iso, money_back, ms, queue  # noqa: E402,F401
+from usage_log import Meter  # noqa: E402
 
 MAX_ORDERS = 3
 MAX_ATTEMPTS = 3
@@ -382,6 +383,7 @@ def process(key, order, etag, blobs, env, world, post=http_post, now=None, log=p
         tell(done_tries, why)
         return "needs_help"
     tries = done_tries + 1
+    getattr(post, "order", lambda use: None)(order.setdefault("use", {}))  # this order's model use over all its tries: usage_log.py
     cur = {**order, "state": "drafting", "attempts": tries, "worker_at": iso(now)}
     if not blobs.set(key, cur, etag):  # someone else (another run) moved it first
         log(f"  {tag}: changed under us, skipped")
@@ -401,7 +403,7 @@ def process(key, order, etag, blobs, env, world, post=http_post, now=None, log=p
             mp4 = render_fn(story, work, log=log)
             blobs.put(f"video:{pid}", mp4, f"map-story-{pid[-6:]}.mp4")
         done = {**cur, **new, "state": "ready", "attempts": 0, "ready_at": iso(now), "expires_at": iso(now + timedelta(days=KEEP_DAYS)),
-                "video_key": f"video:{pid}", "sources": ["your brief"], "model": model, "last_error": None}
+                "video_key": f"video:{pid}", "sources": ["your brief"], "model": model, "last_error": None, "use": {}}
         blobs.set(key, done)
         secs = sum(float(s.get("duration", 0)) for s in story.get("scenes", []))
         notify(f"Map Story: {tag} is ready ({secs:.0f} s, {'change' if start_state == 'revise' else 'first cut'}).", env, post)
@@ -484,12 +486,13 @@ def main(argv=None, env=None, blobs=None, post=http_post):
         print("Map Story orders: no key for a writing model is set, so no order was touched.", file=sys.stderr)
         return 1
     if not a.cleanup_only:
-        world = World()
+        world, post = World(), Meter(post, env.get("MS_USAGE_FILE"))   # counts model use for everyone, caps it per order
         for key, order, etag in queue(blobs)[: max(0, a.max)]:
             if time.monotonic() - began > START_WITHIN:
                 print("Map Story orders: the rest wait for the next run.")
                 break
             results.append(process(key, order, etag, blobs, env, world, post))
+        post.save()
     print(f"Map Story orders: {len(results)} handled: " + (", ".join(results) or "none waiting"))
     return 0
 

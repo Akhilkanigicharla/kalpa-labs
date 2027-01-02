@@ -88,7 +88,7 @@ class Refresh(unittest.TestCase):
         listing = [{"name": "b1.json", "sha": "a", "download_url": "https://raw/b1.json"}, {"name": "README.md", "sha": "r"}]
         fake = Fake([("GET", r"contents/00-hq/agents/usage", (200, listing)),
                      ("GET", r"raw/b1\.json", (200, json.dumps(team({"GROQ_API_KEY|openai/gpt-oss-120b": 7}))))])
-        s = S.Shared({}, call=fake, clock=lambda: t[0])
+        s = S.Shared({"MS_LOAD_KEY": "k"}, call=fake, clock=lambda: t[0])
         self.assertEqual(s.refresh()["calls"]["GROQ_API_KEY|openai/gpt-oss-120b"], 7)
         n = len(fake.calls)
         s.refresh()
@@ -145,11 +145,13 @@ class CustomerOrders(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("agents_quota_share", path)
         q = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(q)
-        self.assertEqual((S.PER_ORDER, S.SPARE, S.RELEASE_HOURS, S.LOAD_URL), (q.PER_ORDER, q.SPARE, q.RELEASE_HOURS, q.LOAD_URL))
+        self.assertEqual((S.PER_ORDER, S.SPARE, S.RELEASE_HOURS, S.LOAD_URL, S.LOAD_KEY_ENV, S.CF_DAY, S.CF_GUESS),
+                         (q.PER_ORDER, q.SPARE, q.RELEASE_HOURS, q.LOAD_URL, q.LOAD_KEY_ENV, q.CF_DAY, q.CF_GUESS))
+        self.assertEqual({k: v for k, v in S.NEURONS.items() if k in q.NEURONS}, q.NEURONS)
 
     def test_background_jobs_leave_room_for_open_orders_plus_one_and_akhil_always_gets_through(self):
         s = shared({"t.json": team({"GROQ_API_KEY|openai/gpt-oss-120b": 1}, {"GROQ_API_KEY|openai/gpt-oss-120b": [100_000, 0, 0]})})
-        keep = 2 * S.PER_ORDER["GROQ_API_KEY|openai/gpt-oss-120b"][1]
+        keep = S.PER_ORDER["GROQ_API_KEY|openai/gpt-oss-120b"][1]
         s.kept = 1
         self.assertEqual(s.room(GQ, own(), quick=False), 100_000 < (200_000 - keep) * 0.85)
         s.kept = 3   # two open orders plus one
@@ -158,15 +160,38 @@ class CustomerOrders(unittest.TestCase):
 
     def test_open_count_from_the_site_and_released_before_the_reset(self):
         fake = Fake([("GET", r"map-story/api/load", (200, {"open": 2})), ("GET", r"contents/00-hq/agents/usage", (200, []))])
-        s = S.Shared({}, call=fake, clock=lambda: NOW)
+        s = S.Shared({"MS_LOAD_KEY": "k"}, call=fake, clock=lambda: NOW)
         s.refresh()
         self.assertEqual(s.kept, 3)
-        late = S.Shared({}, call=fake, clock=lambda: NOW.replace(hour=22))
+        late = S.Shared({"MS_LOAD_KEY": "k"}, call=fake, clock=lambda: NOW.replace(hour=22))
         late.refresh()
         self.assertEqual(late.kept, 2)
         down = S.Shared({}, call=Fake([("GET", r"contents/00-hq/agents/usage", (200, []))]), clock=lambda: NOW)
         down.refresh()
         self.assertEqual(down.kept, S.SPARE)
+        nokey = S.Shared({}, call=fake, clock=lambda: NOW)   # no key: the private count is not asked for, SPARE stays
+        nokey.refresh()
+        self.assertEqual(nokey.kept, S.SPARE)
+
+    def test_the_key_goes_in_the_header(self):
+        seen = []
+        def call(method, url, headers=None, body=None, timeout=30, tries=3, raw=False):
+            seen.append((url, dict(headers or {})))
+            return (200, {"open": 0}) if "load" in url else (200, [])
+        S.Shared({"MS_LOAD_KEY": "secret-value"}, call=call, clock=lambda: NOW).refresh()
+        self.assertEqual([h for u, h in seen if "load" in u][0]["x-kalpa-key"], "secret-value")
+
+    def test_cloudflare_keeps_a_whole_video_and_the_log_says_so_once(self):
+        import io, contextlib
+        s = shared({"t.json": team({"CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 18})})   # 6,480 neurons
+        s.kept = 1
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertFalse(s.room(CFM, own(cf=1000), quick=False))   # 7,480 >= (10,000 - 1,800) x 0.85 = 6,970
+            self.assertFalse(s.room(CFM, own(cf=1000), quick=False))
+        self.assertEqual(err.getvalue().count("kept for customer orders"), 1)
+        s.kept = 0
+        self.assertTrue(s.room(CFM, own(cf=1000), quick=False))        # 7,480 < 8,500 with no order to keep room for
 
 
 if __name__ == "__main__":

@@ -76,6 +76,7 @@ jobs:
       - name: Agents of ${{ matrix.world }} work their queue
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MS_LOAD_KEY: ${{ secrets.MS_LOAD_KEY }}   # private count of open video orders (customer reserve)
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}  # A479: last fallback in every task route (empty until C65)
@@ -117,6 +118,7 @@ jobs:
       - name: Close drafts with free models (no Claude)
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MS_LOAD_KEY: ${{ secrets.MS_LOAD_KEY }}   # private count of open video orders (customer reserve)
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
@@ -127,12 +129,14 @@ jobs:
       - name: Agents improve their own rules (A529, atlas-gic loop; add-only, kept or reverted on the pass rate)
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MS_LOAD_KEY: ${{ secrets.MS_LOAD_KEY }}   # private count of open video orders (customer reserve)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
         run: python3 00-hq/agents/autoresearch.py --write --reflect || echo "autoresearch skipped this run"
       - name: Stars, leaderboard and one R&D idea (A530; 1 free call)
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MS_LOAD_KEY: ${{ secrets.MS_LOAD_KEY }}   # private count of open video orders (customer reserve)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}

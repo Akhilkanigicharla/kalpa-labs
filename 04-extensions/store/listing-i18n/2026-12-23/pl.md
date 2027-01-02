@@ -4,7 +4,7 @@ Voice: addresses the reader as "ty", like the extension's own Polish text. Chrom
 
 ## Title
 
-Tab Lifeboat – Zapisuj i przywracaj karty
+Tab Lifeboat – Menedżer sesji: Zapisuj i przywracaj karty
 
 ## Short description
 

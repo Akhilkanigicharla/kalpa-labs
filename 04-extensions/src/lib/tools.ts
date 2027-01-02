@@ -113,8 +113,10 @@ export function clock(at: number, now = Date.now()): string {
 /** Auto-save is stale when it has not run for 3 intervals while the browser has been running (time the browser was
  *  closed doesn't count: the clock starts again at bootAt). Returns the time it last ran (or bootAt), or null when fine. */
 export function staleSince(o: { lastRun: number | null; bootAt: number; now: number; everyMin: number }): number | null {
-  const ref = Math.max(o.lastRun ?? 0, o.bootAt);
-  return o.now - ref > 3 * o.everyMin * 60_000 ? (o.lastRun ?? o.bootAt) : null;
+  // v2.8.1: a last run "in the future" (the clock was put right) doesn't count
+  const last = o.lastRun !== null && o.lastRun > o.now + 60_000 ? null : o.lastRun;
+  const ref = Math.max(last ?? 0, o.bootAt);
+  return o.now - ref > 3 * o.everyMin * 60_000 ? (last ?? o.bootAt) : null;
 }
 
 export type BannerKind = "restart" | "update" | "chrome-update";
@@ -123,8 +125,17 @@ export const BANNER_DAYS = 3;
 
 /** The session the "your tabs are safe" banner points at: the newest automatic snapshot taken before the restart
  *  (else the newest session of any kind). null when there is nothing worth restoring. */
+/** v2.8.1 (fourth check): while this browser run's start point isn't stored yet (a start left undone), the newest
+ *  snapshot from before the run is kept too, so the tabs from before a crash can't roll out. */
+export function preBootKeep(sessions: Session[], boot: number, pointLast: unknown): string[] {
+  const pl = pointLast as { why?: unknown; at?: unknown } | undefined;
+  if (pl?.why === "start" && typeof pl.at === "number" && pl.at >= boot) return [];
+  const pre = bannerSession(sessions, boot);
+  return pre ? [pre.id] : [];
+}
 export function bannerSession(sessions: Session[], at: number): Session | null {
-  const before = sessions.filter((s) => s.createdAt <= at && s.windows.some((w) => w.tabs.length)).sort((a, b) => b.createdAt - a.createdAt);
+  // v2.8.1: strictly before (a snapshot of this run starts at or after it)
+  const before = sessions.filter((s) => s.createdAt < at && s.windows.some((w) => w.tabs.length)).sort((a, b) => b.createdAt - a.createdAt);
   const whole = before.filter((s) => !s.closed);   // v2.7: a single closed window is not "your tabs before the restart"
   return whole.find((s) => s.kind === "auto") ?? whole[0] ?? null;
 }

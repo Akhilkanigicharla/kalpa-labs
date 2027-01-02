@@ -41,3 +41,13 @@ export function planLeave(tabs: WinTab[], groups: { id: number; title?: string; 
 
 /** A space opens without its pinned tabs (pinned ones never left the window). */
 export const openPart = (s: Session): Session => ({ ...s, windows: s.windows.map((w) => ({ ...w, tabs: w.tabs.filter((t) => !t.pinned), focused: true })).filter((w) => w.tabs.length) });
+
+/** v2.8.1 (second check): what leaving a space writes. A window with nothing to keep never overwrites the space (it
+ *  used to be saved with 0 tabs). When the tabs changed, the space's old copy goes to Recently deleted first, under
+ *  its own id, so a switch can be undone for 7 days. */
+export function leaveWrites(from: Session, store: SavedWindow, now: number, oldId: string): { put: Session | null; old: Session | null } {
+  if (!store.tabs.length) return { put: null, old: null };
+  const urls = (ws: SavedWindow[]) => JSON.stringify(ws.map((w) => w.tabs.map((t) => [t.url, t.groupKey ?? null])));
+  const old = urls(from.windows) === urls([store]) ? null : { ...from, id: oldId, name: clip(`${from.name} (before switching)`, CAPS.name), source: undefined, createdAt: now };
+  return { put: { ...from, windows: [store], updatedAt: now }, old };
+}

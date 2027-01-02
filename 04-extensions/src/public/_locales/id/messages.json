@@ -1,6 +1,6 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Simpan & Pulihkan Semua Tab"
+  "message": "Tab Lifeboat – Pengelola Sesi: Simpan & Pulihkan Semua Tab"
  },
  "extDesc": {
   "message": "Tab hilang setelah crash atau update? Tab Lifeboat menyimpan jendela dan grup tiap 5 menit, lalu memulihkannya dengan satu klik."

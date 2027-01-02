@@ -4,7 +4,7 @@ Voice: addresses the reader as "tu", like the extension's own Italian text. Chro
 
 ## Title
 
-Tab Lifeboat – Salva e ripristina le schede
+Tab Lifeboat – Gestore sessioni: Salva e ripristina le schede
 
 ## Short description
 

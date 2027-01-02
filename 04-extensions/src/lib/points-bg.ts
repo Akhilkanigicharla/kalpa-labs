@@ -10,12 +10,18 @@ import { markDone, pickSomeday } from "./someday";
 import { dropAutos, getSession, listSessions, putSession } from "./store";
 import { bannerSession } from "./tools";
 
-export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro"> }
+export interface PointDeps { br: Br; plan: () => Promise<"free" | "pro">; proEnded?: () => Promise<number>; boot?: () => Promise<number>; banner?: (at: number) => Promise<void> }   // boot: when this browser run started   // proEnded: lib/points.ts proEndedAt (points made before it stay)
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 let lock: Promise<unknown> = Promise.resolve();
 const serial = <T>(f: () => Promise<T>): Promise<T> => { const r = lock.then(f, f); lock = r.catch(() => {}); return r; };
 
 async function cfg(d: PointDeps): Promise<PointCfg> { return cfgFor((await d.br.storage.local.get("points")).points, await d.plan()); }
+
+/** The only place restore points are deleted (after a new point, and when the person saves the settings): past the
+ *  newest `keep`, never a starred one, never one made during a Pro period that is already over. */
+async function dropExtraPoints(d: PointDeps, keep: number, justMade = "") {
+  return dropAutos(pointsToDrop(await listSessions(), keep, (await d.proEnded?.()) ?? 0).filter((id) => id !== justMade));   // never the point just made
+}
 
 /** Seal, store, read back and check one restore point, then keep only the newest `keep`. Returns the stored copy,
  *  or null when there was nothing to keep (no web pages, or the same tabs as the newest point). */
@@ -28,7 +34,7 @@ async function keepPoint(d: PointDeps, s: Session, why: PointWhy): Promise<Sessi
   const back = await getSession(sealed.id);   // write, then read back: a point that can't be read is reported now, not on the bad day
   const check: PointCheck = back ? await checkPoint(back) : { id: sealed.id, state: "damaged", tabs: countTabs(sealed).tabs, reopen: 0 };
   await d.br.storage.local.set({ pointLast: { at: sealed.createdAt, id: sealed.id, why, state: check.state, tabs: check.tabs } });
-  await dropAutos(pointsToDrop(await listSessions(), (await cfg(d)).keep));
+  await dropExtraPoints(d, (await cfg(d)).keep, sealed.id);
   return back ?? null;
 }
 
@@ -47,6 +53,19 @@ export function startPoint(d: PointDeps, bootAt = Date.now()): Promise<Session |
     if (!before) return null;
     return keepPoint(d, { ...before, name: `${pointLabel("start")} · ${stamp(new Date(before.createdAt))}`, createdAt: Date.now() }, "start");
   });
+}
+
+/** v2.8.1 (fourth check): what a browser start owes (the restart banner, then the start point) is noted as due in
+ *  storage.session, which lasts while the browser runs, and cleared only once both are done. A worker stopped half-way
+ *  (a busy computer right after a crash) finishes it on its next wake. Called with `boot` from onStartup, and without it
+ *  at every worker start to pick up what is still due. */
+export async function startDue(d: PointDeps, boot?: number): Promise<void> {
+  const ss = d.br.storage.session;
+  const due = boot ?? (await ss.get("startDue").catch(() => ({}) as Record<string, unknown>)).startDue;
+  if (typeof due !== "number" || !Number.isFinite(due)) return;
+  if (boot !== undefined) await ss.set({ startDue: boot });
+  await d.banner?.(due); await startPoint(d, due);
+  await ss.remove("startDue");
 }
 
 export async function armDaily(d: PointDeps, now = Date.now()) {
@@ -89,7 +108,7 @@ export async function pointsMsg(d: PointDeps, msg: Msg): Promise<Record<string, 
       let input: unknown; try { input = JSON.parse(msg.text ?? "{}"); } catch { return { ok: false, error: "Something went wrong. Try again." }; }
       const c = checkCfg(input, await d.plan()); if (typeof c === "string") return { ok: false, error: c };
       await br.storage.local.set({ points: c, pointArmed: true }); await armDaily(d);
-      await dropAutos(pointsToDrop(await listSessions(), c.keep));
+      await dropExtraPoints(d, c.keep);
       return { ok: true, cfg: c };
     }
     case "points-now": { const s = await takePoint(d, "now"); return s ? { ok: true, id: s.id, tabs: countTabs(s).tabs } : { ok: false, error: "There are no web pages open to keep." }; }
@@ -111,7 +130,8 @@ async function somedayMsg(d: PointDeps, msg: Msg): Promise<Record<string, unknow
 /** Called once from the background's top level (listeners must be added before the worker's first event finishes). */
 export function installPoints(d: PointDeps) {
   const br = d.br;
-  br.runtime.onStartup.addListener(() => { void startPoint(d).catch(() => {}); void armDaily(d).catch(() => {}); });
+  br.runtime.onStartup.addListener(() => { void (d.boot?.() ?? Promise.resolve(Date.now())).then((b) => startDue(d, b)).catch(() => { /* retried */ }); void armDaily(d).catch(() => { /* retried */ }); });
+  void startDue(d).catch(() => { /* still due: tried again on the next wake */ });   // v2.8.1: a start left half-done   // v2.8.1: the tabs from before this run, even if a snapshot ran first
   br.runtime.onInstalled.addListener(() => { void armDaily(d).catch(() => {}); });
   br.alarms.onAlarm.addListener((a) => { if (a.name === "point-daily") void takePoint(d, "daily").catch(() => {}).finally(() => void armDaily(d, Date.now() + 60_000).catch(() => {})); });
   br.tabs.onCreated.addListener(() => { clearTimeout(countT); countT = setTimeout(() => void checkLimit(d).catch(() => {}), 2000); });

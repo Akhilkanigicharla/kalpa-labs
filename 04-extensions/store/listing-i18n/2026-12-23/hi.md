@@ -4,7 +4,7 @@ Voice: addresses the reader as "आप", like the extension's own Hindi text (ev
 
 ## Title
 
-Tab Lifeboat – टैब ऑटो-सेव और रीस्टोर करें
+Tab Lifeboat – सेशन मैनेजर: टैब ऑटो-सेव और रीस्टोर करें
 
 ## Short description
 

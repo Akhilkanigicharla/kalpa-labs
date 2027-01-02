@@ -1,14 +1,14 @@
 import { withNote } from "../lib/notes";
-import { backupFileName, backupSet, parseBackup, toBackup } from "../lib/backup";
+import { backupFileName, backupSet, keepRestored, parseBackup, toBackup } from "../lib/backup";
 import { captureAll, lazyAtFor, restore, stamp } from "../lib/capture";
 import { baseline, diffTabs, SINCE, type Since } from "../lib/diff";
-import { isSpace, MAX_SPACES, openPart, planLeave, SPACE_SOURCE, spaceNameIssue } from "../lib/spaces";
+import { isSpace, leaveWrites, MAX_SPACES, openPart, planLeave, SPACE_SOURCE, spaceNameIssue } from "../lib/spaces";
 import { cleanPulled, isDeviceId, newDeviceId, syncable, toPull } from "../lib/sync";
 import { DRIVE_SCOPE, type DriveDeps, DriveError, deviceName, download as driveDownload, driveFileName, list as driveList, pack, remove as driveRemove, sha256, toPrune, unpack, upload as driveUpload, verifyBackup } from "../lib/drive";
 import { authUrl, needsWebFlow, parseRedirect, randomState, type WebToken } from "../lib/oauth";
 import { ARCHIVE_CHOICES, archiveName, type LiveTab, REST_CHOICES, toArchive, toRest } from "../lib/rest";
 import { groupBySite, groupTitle } from "../lib/sites";
-import { addSnooze, cleanSnoozed, dueNow, nextWake, notDue, SNOOZE_CHOICES, type SnoozeChoice, type Snoozed, wakeTime } from "../lib/snooze";
+import { addSnooze, cleanSnoozed, dueNow, nextWake, openDue, SNOOZE_CHOICES, type SnoozeChoice, type Snoozed, wakeTime } from "../lib/snooze";
 import { fromStored, isLocked as isLockedBytes, keyFor, LockedError, newVault, passphraseIssue, toStored, type VaultKey } from "../lib/vault";
 import { answerRating, daysLeft, RATE_DEFAULT, type RateState, STORE_REVIEW_URL, shouldAskRating, TRIAL_DAYS, trialActive, UNINSTALL_PAGE } from "../lib/feedback";
 import { supported, translate } from "../lib/i18n";
@@ -19,19 +19,19 @@ import { checkMsg, errorText, fromUs } from "../lib/messages";
 import { usageOf } from "../lib/usage";
 import { installPoints, pointsMsg } from "../lib/points-bg";
 import { appClear, appDaily, appHandoff, appPro, appRestore, appStatus } from "../lib/apppay-bg"; import { healedNote, syncSpare } from "../lib/spare";
-import { damagedCount } from "../lib/points";
+import { damagedCount } from "../lib/points"; import { lastProEnd, notePaid, notePastEnd } from "../lib/pro-end"; import { ageNow } from "../lib/age-clock";
 import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
 import { DODO_KEY, externalKey, externalShare, LICENCE_API, proState, refreshDue, replaces } from "../lib/pay";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, failWord, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry"; import { hasConsent, isFirefox } from "../lib/consent";
 import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, safeUrl, sameKey, type SavedTab, type SavedWindow, type Session } from "../lib/model";
-import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashSession, undeleteSession } from "../lib/store";
+import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashCopy, trashSession, undeleteSession } from "../lib/store";
 import { decodeShare, shareToSession } from "../lib/share";
 import { applyInvite, cleanCode, newSecret, REF_API, refCode, SECRET_RE } from "../lib/refer";
 import { checkSchedule, type Focus, focusLeft, nextAt, type Schedule, SCHEDULES } from "../lib/schedule";
 import { PACKS } from "../lib/packs";
-import { closedSession, type Live, mergeWindows, upsertLive } from "../lib/closed";
+import { closedSession, closingCopy, type Live, mergeWindows, noteTabClose, shrinkOf, upsertLive } from "../lib/closed";
 import { checkRules, type GroupRule, ruleFor } from "../lib/autogroup";
-import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
+import { BANNER_DAYS, type Banner, type BannerKind, backupDue, bannerSession, preBootKeep, clock, findDuplicates, findStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from "../lib/tools";
 
 export const SNAPSHOT_MINUTES = 5;
 
@@ -58,7 +58,7 @@ const appDeps = { get store() { return browser.storage.local as never; }, thanks
 const spareNow = () => syncSpare({ get store() { return browser.storage.local as never; }, list: listSessions, trash: () => listTrash(), restoreAll }).catch(() => 0);   // before a forever-delete too
 let spareT: ReturnType<typeof setTimeout> | undefined; const spareSoon = () => { spareT ??= setTimeout(() => { spareT = undefined; void spareNow(); }, 3000); };   // at most one run per 3 s
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
-const pointDeps = { br: browser, plan };
+const pointDeps = { br: browser, plan, proEnded: () => proUntil(), boot: () => bootAt(), banner: (at: number) => setBanner("restart", at) }; const ageClock = () => ageNow(browser.storage.local as never, Date.now());   // v2.8.1: lib/pro-end.ts, lib/age-clock.ts
 /** v2.4 payments: where the stored licence stands (lib/pay.ts). An expired key still says when it ended. */
 async function licenceStatus(now = Date.now()) {
   const { licence } = await browser.storage.local.get("licence");
@@ -86,11 +86,11 @@ async function refreshLicence(now = Date.now()) {
     if (v.ok && replaces(lic, v.licence)) { await browser.storage.local.set({ licence: r.key }); licCache = null; }   // quiet: a renewal needs no message
   }
 }
-/** Snapshots made while Pro was on (trial or paid) keep the Pro history after it ends: the later of the trial's end and
- *  a paid plan's end (with its grace days). Promised on the Pro card: "nothing you saved is deleted". */
+/** Snapshots and restore points made while Pro was on (trial or paid) are kept after it ends: the end of the last Pro
+ *  period that is over (lib/pro-end.ts). Promised on the Pro card: "nothing you saved is deleted". */
 async function proUntil(now = Date.now()): Promise<number> {
-  const st = await licenceStatus(now); const ends = (await planInfo(now)).trialEnds ?? 0;
-  return Math.max(ends, st.phase === "lifetime" ? now : (st.graceUntil ?? 0));
+  const info = await planInfo(now); const seen = await notePaid(browser.storage.local as never, info.kind === "pro", now);
+  return lastProEnd(info.trialEnds, await licenceStatus(now), seen, now);
 }
 /** The moment a key is accepted: a tick on the icon and the "Payment complete" page, straight away. */
 async function celebrate() {
@@ -104,7 +104,7 @@ async function celebrate() {
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
 async function snapshot() {
-  const s = await captureAll(browser, "auto");
+  await bootAt(); const s = await captureAll(browser, "auto");   // v2.8.1: this run's start is noted before its first snapshot, so a crash's tabs stay "before"
   // v2.3: a window of only new-tab, settings or our own pages is nothing to keep (a backup file could not restore it either)
   const empty = !s.windows.some((w) => w.tabs.some((t) => safeUrl(t.url)));
   // v0.5.1: nothing changed since the last snapshot (same tabs, pins, groups) → don't store a copy; it's still protected
@@ -114,15 +114,15 @@ async function snapshot() {
   const last = !empty && prev?.fp === fp && typeof prev.id === "string" ? await getSession(prev.id) : undefined;
   if (last && last.kind === "auto" && fingerprint(last) === fp) {
     // v2.3: thinning is by age, so it runs even when nothing changed (a still window for hours must not keep every 5-minute copy)
-    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), last.id], await proUntil());
+    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), last.id], await proUntil(), await ageClock());
     await browser.storage.local.set({ lastSnapshot: Date.now(), lastAutoRun: Date.now() }); await setBadge(null); return null;
   }
   if (!empty) {
     await putSession(s); await browser.storage.local.set({ lastSnapFp: { id: s.id, fp } });
-    await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());
+    await pruneAuto(await plan(), Date.now(), [...(await keepIds()), s.id], await proUntil(), await ageClock());   // never the copy just made
     await browser.storage.local.set({ lastSnapshot: s.createdAt }); // shown in the popup: proof backups happen
   }
-  else await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());   // thinning is by age: it runs with nothing to save too
+  else await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil(), await ageClock());   // thinning is by age: it runs with nothing to save too
   await browser.storage.local.set({ lastAutoRun: Date.now() });   // ran fine (even with nothing to save): clears the stale warning
   await setBadge(null); spareSoon();
   return empty ? null : s;
@@ -132,7 +132,7 @@ async function snapshot() {
 const ALARMS: Record<string, number> = { snapshot: SNAPSHOT_MINUTES, "daily-backup": 60, "drive-backup": 60, "tab-rest": 5 };
 /** Recreate any alarm that went missing (the usual reason auto-save silently stops). Existing alarms keep their schedule. */
 async function ensureAlarms() {
-  for (const [name, every] of Object.entries(ALARMS)) if (!(await browser.alarms.get(name))) await browser.alarms.create(name, { periodInMinutes: every });
+  for (const [name, every] of Object.entries(ALARMS)) { const a = await browser.alarms.get(name); if (!a || a.scheduledTime > Date.now() + 2 * every * 60_000) await browser.alarms.create(name, { periodInMinutes: every }); }   // v2.8.1: also one stuck in the future after the clock was put right
 }
 /** When this browser run started (storage.session is wiped when the browser closes). */
 async function bootAt(): Promise<number> {
@@ -164,7 +164,8 @@ async function readBanner(now = Date.now()): Promise<Banner | null> {
   if (!b || !BANNER_KINDS.includes(b.kind as BannerKind) || num(b.at) === null || typeof b.id !== "string") return null;
   return now - (b.at as number) > BANNER_DAYS * 864e5 ? null : (b as Banner);
 }
-const keepIds = async () => { const b = await readBanner(); return b ? [b.id] : []; };
+const keepIds = async () => { const b = await readBanner(); const { pointLast } = await browser.storage.local.get("pointLast");   // v2.8.1: lib/tools.ts preBootKeep
+  return [...(b ? [b.id] : []), ...preBootKeep(await listSessions(), await bootAt(), pointLast)]; };
 /** Remember which snapshot was taken just before Chrome restarted or updated. Never opens a tab by itself. */
 async function setBanner(kind: BannerKind, at: number) {
   const s = bannerSession(await listSessions(), at);
@@ -273,12 +274,12 @@ async function tabRest(now = false): Promise<{ rested: number; archived: number 
   if (!now && cfg.archive > 0 && (await plan()) === "pro") {
     const old = toArchive(tabs, t0, cfg.archive);
     if (old.length) {
-      const wins = new Map<number, SavedTab[]>();
-      for (const t of old) { const u = safeUrl(t.url); if (!u) continue; const w = wins.get(t.windowId) ?? []; w.push({ url: u, title: clip(t.title, CAPS.title) || u }); wins.set(t.windowId, w); }
+      const wins = new Map<number, SavedTab[]>(); const kept: number[] = [];   // v2.8.1: only tabs that were stored are closed
+      for (const t of old) { const u = safeUrl(t.url); if (!u) continue; kept.push(t.id); const w = wins.get(t.windowId) ?? []; w.push({ url: u, title: clip(t.title, CAPS.title) || u }); wins.set(t.windowId, w); }
       const session: Session = { id: newId(), name: archiveName(t0), createdAt: t0, kind: "manual", source: "archive", windows: [...wins.values()].map((x) => ({ tabs: x, groups: [] })) };
       await putSession(session);   // saved before anything closes: an archive can never lose a tab
-      await browser.tabs.remove(old.map((t) => t.id)).catch(() => {});
-      archived = old.length; const gone = new Set(old.map((t) => t.id)); tabs = tabs.filter((t) => !gone.has(t.id));
+      await browser.tabs.remove(kept).catch(() => { /* retried */ });
+      archived = kept.length; const gone = new Set(kept); tabs = tabs.filter((t) => !gone.has(t.id));
     }
   }
   const ids = toRest(tabs, t0, now ? 1e-9 : cfg.rest); let rested = 0;
@@ -308,16 +309,13 @@ async function snoozeTab(tabId: number, choice: SnoozeChoice): Promise<number> {
     return s.wakeAt;
   });
 }
-async function openSnoozed(items: Snoozed[], active = false) {
-  let windowId: number | undefined; try { windowId = (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id; } catch { /* no window: the browser makes one */ }
-  for (const s of items) await browser.tabs.create({ url: s.url, active, ...(windowId !== undefined ? { windowId } : {}) }).catch(() => {});
-}
+const openSnoozed = (items: Snoozed[], active = false) => openDue(browser as never, items, active);   // v2.8.1: returns what really opened
 /** Opens every tab whose time has come (also after the browser was closed at that time). */
 function wakeSnoozed(): Promise<number> {
   return withSnooze(async () => {
     const now = Date.now(); const list = await snoozedList(); const due = dueNow(list, now);
-    if (due.length) await openSnoozed(due);
-    const rest = notDue(list, now); await browser.storage.local.set({ snoozed: rest }); await scheduleSnooze(rest);
+    const opened = due.length ? await openSnoozed(due) : new Set<string>();
+    const rest = list.filter((s) => !opened.has(s.id)); await browser.storage.local.set({ snoozed: rest }); await scheduleSnooze(rest);   // what didn't open stays for the next try
     return due.length;
   });
 }
@@ -344,7 +342,7 @@ async function spaceMove(to: { name: string } | { id: string }): Promise<Record<
   if (act[key] === target.id) return { ok: true, same: true, name: target.name };
   // 1. keep what this window holds: in the space it was in, or in a new saved session
   const from = spaces.find((s) => s.id === act[key]);
-  if (from) await putSession({ ...from, windows: [leave.store], updatedAt: now });
+  if (from) { const w = leaveWrites(from, leave.store, now, newId()); if (w.old) await trashCopy(w.old, now); if (w.put) await putSession(w.put); }
   else if (leave.store.tabs.length) await putSession({ id: newId(), name: `Before switching to ${target.name}`.slice(0, CAPS.name), createdAt: now, kind: "manual", windows: [leave.store] });
   // 2. open the target space here, 3. only then close the old tabs
   const part = openPart(target);
@@ -621,7 +619,7 @@ async function useInvite(code: unknown, now = Date.now()) {
   const { invitedBy, trialEnds, licence } = await browser.storage.local.get(["invitedBy", "trialEnds", "licence"]);
   const r = applyInvite(code, { own: (await myCode()).code, invitedBy, trialEnds: num(trialEnds), paid: (await licenceOk(licence, now)) || (await appPro(appDeps)) }, now);
   if (!r.ok) return r;
-  await browser.storage.local.set({ invitedBy: cleanCode(code), trialEnds: r.trialEnds });
+  await notePastEnd(browser.storage.local as never, num(trialEnds), now); await browser.storage.local.set({ invitedBy: cleanCode(code), trialEnds: r.trialEnds });   // v2.8.1: the ended trial's copies stay
   await track("invite_used", { days: r.days }, now);
   return r;
 }
@@ -725,18 +723,20 @@ let liveLock: Promise<unknown> = Promise.resolve();
 const withLive = <T>(f: () => Promise<T>): Promise<T> => { const r = liveLock.then(f, f); liveLock = r.catch(() => {}); return r; };
 async function liveNow(): Promise<Live> { const v = (await browser.storage.session.get("liveWins").catch(() => ({} as Record<string, unknown>))).liveWins; return v && typeof v === "object" ? (v as Live) : {}; }
 /** The last state of every open window, a moment after any tab change (kept in storage.session: survives the worker sleeping). */
-const liveSoon = () => { clearTimeout(liveTimer); liveTimer = setTimeout(() => void withLive(async () => {
+const liveSoon = () => { if (liveTimer !== undefined) return; liveTimer = setTimeout(() => void withLive(async () => { liveTimer = undefined;   // v2.8.1: a page that keeps changing can't hold it off
   const ids: number[] = []; const s = await captureAll(browser, "auto", undefined, undefined, undefined, ids);
   await browser.storage.session.set({ liveWins: upsertLive(await liveNow(), ids, s.windows) });
 }).catch(() => {}), 1500); };
+const tabClosing = (win: number) => void withLive(async () => { const ss = browser.storage.session;   // v2.8.1: lib/closed.ts noteTabClose
+  await ss.set({ liveShrink: noteTabClose(await shrinkOf(ss as never), await liveNow(), win, Date.now()) }); }).catch(() => { /* saved as recorded */ });
 async function windowClosed(windowId: number) {
   await withLive(async () => {
-    const live = await liveNow(); const w = live[String(windowId)]; delete live[String(windowId)];
-    await browser.storage.session.set({ liveWins: live });
+    const live = await liveNow(); const sh = await shrinkOf(browser.storage.session as never); const w = closingCopy(live, sh, windowId, Date.now());
+    delete live[String(windowId)]; delete sh[String(windowId)]; await browser.storage.session.set({ liveWins: live, liveShrink: sh });
     const lang = supported((await browser.storage.local.get("lang")).lang as string ?? browser.i18n?.getUILanguage?.() ?? "en");
     const s = closedSession(w, Date.now(), `${translate("Closed window", lang)} ${stamp(new Date())}`);
     if (!s) return;
-    await putSession(s); await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());
+    await putSession(s); await pruneAuto(await plan(), Date.now(), [...(await keepIds()), s.id], await proUntil(), await ageClock());
   });
 }
 /** v2.7 review: alarms can be cleared when the extension updates. Snooze and the focus timer are set up again; after a
@@ -753,7 +753,7 @@ export default defineBackground(() => {
   // does not exist in a service worker, so the old call here did nothing; v2.7 review).
   browser.runtime.onInstalled.addListener(() => browser.alarms.create("snapshot", { periodInMinutes: SNAPSHOT_MINUTES }));
   // v0.3: after a restart or an update the popup offers the last snapshot (Restore / Dismiss); nothing opens by itself
-  browser.runtime.onStartup.addListener(() => { void setBanner("restart", Date.now()); void wakeSnoozed().catch(() => {}); });
+  browser.runtime.onStartup.addListener(() => { void wakeSnoozed().catch(() => { /* retried */ }); });   // v2.8.1: the restart banner is set by startDue
   browser.runtime.onInstalled.addListener((d) => { if (d.reason === "update" || d.reason === "chrome_update") void setBanner(d.reason === "update" ? "update" : "chrome-update", Date.now()); });
   browser.tabs.onCreated.addListener(healthSoon);
   // Right-click on the toolbar icon (contextMenus: no install warning). removeAll first so an update can't duplicate ids.
@@ -769,7 +769,7 @@ export default defineBackground(() => {
     if (c && tab?.id !== undefined) void snoozeTab(tab.id, c.id).catch(() => { /* private tab or 500 already snoozed: nothing closes */ });
   });
   browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window" || cmd === "save-close-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut", cmd === "save-close-window"); });   // checks at most once a minute while the browser is in use
-  void ensureAlarms().catch(() => {}); healthSoon(); spareSoon(); installPoints(pointDeps);   // v2.8 restore points (lib/points-bg.ts)
+  void bootAt().catch(() => { /* retried */ }); void proUntil().catch(() => { /* retried */ }); void ensureAlarms().catch(() => { /* retried */ }); healthSoon(); spareSoon(); installPoints(pointDeps);   // v2.8 restore points (lib/points-bg.ts); v2.8.1: note this run's start and whether paid Pro is on, first
   // Feedback (27 Nov 2026): the uninstall form opens once, only when the user removes Tab Lifeboat; off until Akhil sets the link.
   // v0.5: a short "why did you leave?" page on our site (sends only if the person presses Send there)
   void setUninstall();
@@ -794,10 +794,10 @@ export default defineBackground(() => {
   // v2.7 review: keep the last state of each window, and save a window when it closes
   browser.tabs.onUpdated.addListener((_id, change) => { if (change.url || change.status === "complete" || change.pinned !== undefined || change.groupId !== undefined || change.title) liveSoon(); });
   browser.tabs.onCreated.addListener(liveSoon); browser.tabs.onMoved.addListener(liveSoon); browser.tabs.onAttached.addListener(liveSoon); browser.tabs.onDetached.addListener(liveSoon);
-  browser.tabs.onRemoved.addListener((_id, info) => { if (!info.isWindowClosing) liveSoon(); });
+  browser.tabs.onRemoved.addListener((_id, info) => { if (!info.isWindowClosing) { tabClosing(info.windowId); liveSoon(); } });
   browser.tabGroups?.onUpdated.addListener(liveSoon);
   browser.windows.onRemoved.addListener((id) => { void windowClosed(id).catch((e) => oops("snapshot", e)); });
-  browser.runtime.onStartup.addListener(() => { void rearm(true).catch(() => {}); liveSoon(); });
+  browser.runtime.onStartup.addListener(() => { void rearm(true).catch(() => { /* the alarms are made again on the next wake */ }); liveSoon(); });
   browser.runtime.onInstalled.addListener(() => { void rearm(false).catch(() => {}); liveSoon(); });
   browser.runtime.onInstalled.addListener(() => { void armSchedules(); });
   browser.runtime.onInstalled.addListener(() => browser.alarms.create("daily-backup", { periodInMinutes: 60 }));
@@ -808,12 +808,12 @@ export default defineBackground(() => {
     if (a.name === "insights") { void activeDay().then(() => flush()); void setUninstall(); }
     if (a.name === "snapshot") void snapshot().catch((e) => { plainError(e); oops("snapshot", e); });   // a failed run leaves lastAutoRun old, so the warning shows; disk full says so
     else healthSoon();
-    if (a.name === "daily-backup") { void dailyBackup().catch(() => undefined); void purgeTrash().catch(() => undefined); void refreshLicence().catch(() => undefined); void appDaily(appDeps).catch(() => undefined); }
+    if (a.name === "daily-backup") { void dailyBackup().catch(() => { /* retried */ }); void spareNow().then(async () => purgeTrash(await ageClock())).catch(() => { /* tried again by tomorrow's alarm */ }); void refreshLicence().catch(() => { /* retried */ }); void appDaily(appDeps).catch(() => { /* retried */ }); }
     if (a.name === "drive-backup") void driveOnce(false).catch(() => { /* error saved for the settings page */ }).finally(() => { void syncOnce().catch(() => {}); });
     if (a.name === "tab-rest") void restOnce().catch(() => {});
-    if (a.name === "snooze") void wakeSnoozed().catch(() => {});
+    if (a.name === "snooze") void wakeSnoozed().catch(() => { /* what didn't open stays snoozed for the next alarm */ });
     if (a.name.startsWith("sched:")) { const [, kind, id] = a.name.split(":"); void runSchedule(kind === "close" ? "close" : "open", id ?? "").catch(() => {}); }
-    if (a.name === "focus") void endFocus().catch(() => {});
+    if (a.name === "focus") void endFocus().catch(() => { /* retried */ });
     if (a.name === "focus-tick") void focusBadge();
   });
 
@@ -875,7 +875,7 @@ export default defineBackground(() => {
           let key = (msg.text ?? "").replace(/\s+/g, "");
           if (!key.startsWith("TLB1.") && LICENCE_PUB && DODO_KEY.test(key)) {   // v2.6: the key Dodo emailed: swap it for ours
             const x = (await fetch(LICENCE_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dodoKey: key }), signal: AbortSignal.timeout(15000), credentials: "omit", cache: "no-store" })
-              .then((y) => (y.ok ? y.json() : null)).catch(() => null)) as { state?: string; key?: unknown } | null;
+              .then((y) => (y.ok ? y.json() : null)).catch(() => null /* offline */)) as { state?: string; key?: unknown } | null;
             if (!x) return { ok: false, error: "offline", message: "Couldn't check that key right now. Check your connection and try again." };
             if (x.state === "refunded") return { ok: false, error: "refunded", message: "This purchase was refunded, so Pro is off on this computer. Everything you saved stays." };
             if (x.state !== "ready" || typeof x.key !== "string") return { ok: false, error: "waiting", message: x.state === "bad-key" ? LICENCE_TEXT.format : "Your key isn't ready yet. Try again in a minute." };
@@ -892,7 +892,7 @@ export default defineBackground(() => {
           licCache = null; await celebrate();
           return { ok: true, kind: r.licence.kind, exp: r.licence.exp };
         }
-        case "licence-status": { void refreshLicence().catch(() => undefined); void appDaily(appDeps).catch(() => undefined); const { licenceRevokedAt } = await browser.storage.local.get("licenceRevokedAt"); return { ok: true, ...(await licenceStatus()), refundedAt: num(licenceRevokedAt) }; }
+        case "licence-status": { void refreshLicence().catch(() => { /* retried */ }); void appDaily(appDeps).catch(() => undefined); const { licenceRevokedAt } = await browser.storage.local.get("licenceRevokedAt"); return { ok: true, ...(await licenceStatus()), refundedAt: num(licenceRevokedAt) }; }
         case "licence-clear": { await browser.storage.local.remove("licence"); await appClear(appDeps); licCache = null; return { ok: true }; }
         case "pay-restore": { const r = await appRestore(appDeps, msg.text ?? ""); return r.ok ? { ok: true, ...r.state } : { ok: false, error: "pay", message: r.message }; }
         case "insights-set": {
@@ -961,11 +961,11 @@ export default defineBackground(() => {
               const part = skippedPart(s, mem);   // memory of another session's restore (or none): open nothing
               if (!part) return { ok: false, error: "Press Restore again to check which pages are open." };
               out = await restore(br, part, undefined, undefined, [], false, (mem?.here ?? false) ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined);
-              await browser.storage.session.remove("skipped").catch(() => {});
+              await browser.storage.session.remove("skipped").catch(() => { /* retried */ });
             } else {
               const openNow = await openUrlsUnlessDupes(); const openKeys = new Set(openNow.map(sameKey));
               const skipKeys = [...new Set(s.windows.flatMap((w) => w.tabs).filter((t) => restorable(t.url) && openKeys.has(sameKey(t.url))).map((t) => sameKey(t.url)))];
-              await browser.storage.session.set({ skipped: { id: s.id, keys: skipKeys, here: msg.scope === "here" } }).catch(() => {});
+              await browser.storage.session.set({ skipped: { id: s.id, keys: skipKeys, here: msg.scope === "here" } }).catch(() => { /* retried */ });
               out = await restore(br, s, undefined, undefined, openNow, false, msg.scope === "here" ? (await browser.windows.getLastFocused({ windowTypes: ["normal"] })).id : undefined, lazyAtFor((await browser.storage.local.get("restoreMode")).restoreMode));
             }
           } finally { restoring = false; }
@@ -982,8 +982,8 @@ export default defineBackground(() => {
           return { ok: true };
         }
         case "delete": await markGone(msg.id ?? "", true).catch(() => {}); return (await trashSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };   // A231: 7 days in Recently deleted
-        case "trash-list": return { ok: true, sessions: (await listTrash()).map((s) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, deletedAt: s.deletedAt, ...countTabs(s) })) };
-        case "undelete": await markGone(msg.id ?? "", false).catch(() => {}); return (await undeleteSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is no longer in Recently deleted." };
+        case "trash-list": return { ok: true, sessions: (await listTrash(await ageClock())).map((s) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, deletedAt: s.deletedAt, ...countTabs(s) })) };
+        case "undelete": await markGone(msg.id ?? "", false).catch(() => { /* retried */ }); return (await undeleteSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is no longer in Recently deleted." };
         case "delete-all": { const ids = await trashAll(); await markGone(ids, true).catch(() => {}); return { ok: true, n: ids.length }; }
         case "trash-empty": await spareNow(); return { ok: true, n: await emptyTrash() };
         case "delete-forever": await spareNow(); return (await deleteForever(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };
@@ -1040,7 +1040,7 @@ export default defineBackground(() => {
         case "drive-preview": case "drive-restore": {
           try {
             const p = parseBackup(await openBackup(msg.id ?? "", msg.text));
-            const written = msg.type === "drive-restore" ? await restoreAll(p.sessions) : p.sessions.length;   // restore: only new or changed sessions
+            const written = msg.type === "drive-restore" ? await restoreAll(keepRestored(p.sessions)) : p.sessions.length;   // restore: only new or changed sessions
             return { ok: true, sessions: written, tabs: p.tabs, groups: p.groups, skipped: p.skipped };
           } catch (e) { return e instanceof LockedError ? { ok: false, error: "locked", message: e.message } : { ok: false, error: plainError(e) }; }
         }
@@ -1080,7 +1080,7 @@ export default defineBackground(() => {
           await browser.storage.local.set({ restoreMode: msg.name }); return { ok: true };
         }
         case "space-list": {
-          const win = await browser.windows.getLastFocused({ windowTypes: ["normal"] }).catch(() => null);
+          const win = await browser.windows.getLastFocused({ windowTypes: ["normal"] }).catch(() => null /* retried */);
           const { spaces: act } = (await browser.storage.session.get("spaces").catch(() => ({}))) as { spaces?: Record<string, string> };
           const list = (await listSessions()).filter(isSpace).sort((a, b) => a.name.localeCompare(b.name));
           return { ok: true, active: (win?.id !== undefined && act?.[String(win.id)]) || null, spaces: list.map((s) => ({ id: s.id, name: s.name, tabs: countTabs(s).tabs })) };
@@ -1139,7 +1139,7 @@ export default defineBackground(() => {
         case "snooze-open": case "snooze-cancel": {
           return withSnooze(async () => {
             const list = await snoozedList(); const hit = list.find((s) => s.id === msg.id); if (!hit) return { ok: false, error: "That snoozed tab is gone." };
-            if (msg.type === "snooze-open") await openSnoozed([hit], true);
+            if (msg.type === "snooze-open" && !(await openSnoozed([hit], true)).has(hit.id)) return { ok: false, error: "That tab couldn't open. It is still snoozed." };
             const rest = list.filter((s) => s.id !== hit.id); await browser.storage.local.set({ snoozed: rest }); await scheduleSnooze(rest);
             return { ok: true };
           });
@@ -1205,7 +1205,7 @@ export default defineBackground(() => {
         case "focus-stop": { if (msg.name === "now") await endFocus(); else { await browser.storage.local.remove("focus"); await browser.alarms.clear("focus"); await browser.alarms.clear("focus-tick"); await focusBadge(); } return { ok: true }; }
         case "focus-status": { const f = await focusNow(); return { ok: true, focus: f, left: focusLeft(f) }; }
         case "preview-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: p.sessions.length, tabs: p.tabs, groups: p.groups, skipped: p.skipped, damaged: await damagedCount(p.sessions) }; }
-        case "restore-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: await restoreAll(p.sessions), tabs: p.tabs }; }
+        case "restore-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: await restoreAll(keepRestored(p.sessions)), tabs: p.tabs }; }   // v2.8.1: what you restore stays
         default: return (await pointsMsg(pointDeps, msg)) ?? { ok: false, error: "unknown message" };
       }
     })().then((r) => { const u = usageOf(msg, (r ?? {}) as Record<string, unknown>); if (u) void track(u[0], u[1]); reply(r); if (msg.type !== "status") spareSoon(); }, (e) => reply({ ok: false, error: plainError(e) }));

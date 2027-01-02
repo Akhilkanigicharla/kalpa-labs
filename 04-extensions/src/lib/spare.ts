@@ -10,26 +10,44 @@ type Store = { get(k: string | string[]): Promise<Record<string, unknown>>; set(
 export interface SpareDeps { store: Store; list: () => Promise<Session[]>; trash: () => Promise<Pick<Session, "id">[]>; restoreAll: (s: Session[]) => Promise<unknown>; now?: () => number }
 const own = (s: Pick<Session, "kind">) => s.kind !== "auto";
 export const HEALED_DAYS = 7;
+const GONE_DAYS = 30;
 
-/** Heal first, then refresh the spare copy. Returns how many sessions came back (0 almost always). */
+/** What the person deleted in the last 30 days: seen in Recently deleted, and not back among the live sessions
+ *  (v2.8.1: an Undo brings it back, so it is protected again). */
+function goneMap(stored: unknown, live: Pick<Session, "id">[], trash: Pick<Session, "id">[], now: number): Record<string, number> {
+  const gone: Record<string, number> = {};
+  for (const [id, at] of Object.entries(stored && typeof stored === "object" ? (stored as Record<string, unknown>) : {}))
+    if (typeof at === "number" && now - at < GONE_DAYS * 864e5) gone[id] = at;
+  for (const s of trash) gone[s.id] ??= now;
+  for (const s of live) delete gone[s.id];
+  return gone;
+}
+
+/** Heal first, then refresh the spare copy. Returns how many sessions came back (0 almost always).
+ *  v2.8.1 (second check, 31 Dec 2026): it also heals when only automatic copies were kept (nothing of the spare copy is
+ *  left anywhere), and when some of your own sessions vanished without passing through Recently deleted (a partial
+ *  loss). What you delete yourself is remembered for 30 days ("spareGone"), so it never comes back. */
 export async function syncSpare(d: SpareDeps): Promise<number> {
   const now = (d.now ?? Date.now)();
-  const live = await d.list();
+  const live = await d.list(), trash = await d.trash();
+  const st = await d.store.get(["spare", "spareGone"]);
+  const gone = goneMap(st.spareGone, live, trash, now);
   let healed = 0;
-  const { spare } = await d.store.get("spare");
-  if (typeof spare === "string") {
+  if (typeof st.spare === "string") {
     let saved: Session[] = [];
-    try { saved = parseBackup(spare).sessions; } catch { /* a damaged spare copy is simply replaced below */ }
-    const mine = saved.filter(own), there = new Set([...live.map((s) => s.id), ...(await d.trash()).map((s) => s.id)]);
-    // Only when NONE of your own sessions is left (in the list or in Recently deleted): that is lost storage, not a delete.
-    if (mine.length && !mine.some((s) => there.has(s.id))) {
-      await d.restoreAll(saved);
-      healed = saved.length;
-      await d.store.set({ healed: { at: now, count: mine.length } });
+    try { saved = parseBackup(st.spare).sessions; } catch { /* a damaged spare copy is simply replaced below */ }
+    const there = new Set([...live.map((s) => s.id), ...trash.map((s) => s.id)]);
+    const missing = saved.filter((s) => !there.has(s.id) && !(s.id in gone));
+    // Lost storage, not a delete: nothing of the spare copy is left anywhere, or own sessions vanished without a delete.
+    const back = saved.length && !saved.some((s) => there.has(s.id)) ? missing : missing.filter(own);
+    if (back.length) {
+      await d.restoreAll(back);
+      healed = back.length;
+      await d.store.set({ healed: { at: now, count: back.filter(own).length || back.length } });
     }
   }
   const keep = backupSet(healed ? await d.list() : live, 3);
-  await d.store.set({ spare: JSON.stringify(toBackup(keep, now)), spareAt: now });
+  await d.store.set({ spare: JSON.stringify(toBackup(keep, now)), spareAt: now, spareGone: gone });
   return healed;
 }
 

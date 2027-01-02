@@ -2,6 +2,7 @@
 import { openDB, type IDBPDatabase } from "idb";
 import { restorePlan } from "./backup";
 import { closedToDrop } from "./closed";
+import { FUTURE_SLACK } from "./points";
 import type { Session } from "./model";
 
 export const LIMITS = { freeAutoSnapshots: 3, proAutoDays: 90 }; // pending CEO approval (E7)
@@ -71,14 +72,16 @@ export function thinHistory(autos: Pick<Session, "id" | "createdAt">[], now: num
 }
 
 /** Keep manual and imported sessions forever; prune automatic snapshots by plan. */
-export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: string[] = [], graceUntil = 0) {
+export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: string[] = [], graceUntil = 0, ageNow = now) {
   // keep = the snapshot the restart banner points at: it must outlive the new snapshots taken after a crash
-  const every = await listSessions();
+  // v2.8.1: copies dated in the future (clock was ahead) are left alone and don't count; thinning by age uses ageNow
+  const every = (await listSessions()).filter((s) => s.createdAt <= now + FUTURE_SLACK);
   // v2.7 review: "Closed window" copies have their own limit (lib/closed.ts) and never push out a 5-minute snapshot
-  const autos = every.filter((s) => s.kind === "auto" && !s.closed && !s.point && !keep.includes(s.id));   // v2.8: restore points have their own limit (lib/points.ts)
+  const autos = every.filter((s) => s.kind === "auto" && !s.closed && !s.point && !s.kept && !keep.includes(s.id));   // v2.8: restore points have their own limit (lib/points.ts)
   // Free: the newest 3. Pro/trial: thinned history (above). v0.5: snapshots taken during the Pro trial
   // (createdAt <= graceUntil) keep the thinned Pro history even after it ends, so the trial ending deletes nothing new.
-  const thinned = thinHistory(plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil), now);
+  const thin = plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil);
+  const thinned = new Set([...thinHistory(thin, now), ...thinHistory(thin, Math.min(now, ageNow))]);   // new copies thin by the real clock; nothing older goes until the age clock says so
   const newest = new Set(autos.slice(0, LIMITS.freeAutoSnapshots).map((s) => s.id));
   const drop = autos.filter((s) => !thinned.has(s.id) && (plan === "pro" || !newest.has(s.id)));
   return dropAutos([...drop.map((s) => s.id), ...closedToDrop(every.filter((s) => !keep.includes(s.id)))]);
@@ -88,7 +91,7 @@ export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: st
 export async function dropAutos(ids: string[]) {
   const tx = (await db()).transaction("sessions", "readwrite"); const ss = tx.objectStore("sessions"); let n = 0;
   await all(tx, async () => {
-    for (const id of ids) { const s = (await ss.get(id)) as Session | undefined; if (s && s.kind === "auto" && !s.starred) { await ss.delete(id); n++; } }
+    for (const id of ids) { const s = (await ss.get(id)) as Session | undefined; if (s && s.kind === "auto" && !s.starred && !s.kept) { await ss.delete(id); n++; } }
   });
   return n;
 }
@@ -114,9 +117,12 @@ export async function trashSession(id: string, now = Date.now()) {
 export async function undeleteSession(id: string) {
   const tx = (await db()).transaction(["sessions", "trash"], "readwrite");
   const t = (await tx.objectStore("trash").get(id)) as Trashed | undefined;
-  if (t) { const { deletedAt: _, ...s } = t; await tx.objectStore("sessions").put(s); await tx.objectStore("trash").delete(id); }
+  // v2.8.1: if a session with this id is live again (restored from a file and edited), both are kept: the deleted one comes back as a copy
+  if (t) { const { deletedAt: _, ...s } = t; const live = await tx.objectStore("sessions").get(id); await tx.objectStore("sessions").put(live ? { ...s, id: `${id}-${Date.now().toString(36)}` } : s); await tx.objectStore("trash").delete(id); }
   await tx.done; return !!t;
 }
+/** v2.8.1: keeps a copy in Recently deleted (7 days) without touching the session list: a space's tabs before a switch. */
+export async function trashCopy(s: Session, now = Date.now()) { await (await db()).put("trash", { ...s, deletedAt: now }); }
 export async function deleteForever(id: string) {
   const d = await db(); const had = !!(await d.get("trash", id)); await d.delete("trash", id); return had;
 }
@@ -136,8 +142,9 @@ export async function purgeTrash(now = Date.now()) {
   for (const t of (await d.getAll("trash")) as Trashed[]) if (now - t.deletedAt > TRASH_DAYS * 864e5) { await d.delete("trash", t.id); n++; }
   return n;
 }
-/** Recently deleted, newest first (expired ones are purged first). */
-export async function listTrash(now = Date.now()): Promise<Trashed[]> {
-  await purgeTrash(now);
-  return ((await (await db()).getAll("trash")) as Trashed[]).sort((a, b) => b.deletedAt - a.deletedAt);
+/** Recently deleted, newest first. Reading never deletes (v2.8.1: purgeTrash, on the age clock, is the one place
+ *  that does). With `ageNow`, items past 7 days by that clock are hidden, as the popup shows them. */
+export async function listTrash(ageNow?: number): Promise<Trashed[]> {
+  const all = ((await (await db()).getAll("trash")) as Trashed[]).sort((a, b) => b.deletedAt - a.deletedAt);
+  return ageNow === undefined ? all : all.filter((t) => ageNow - t.deletedAt <= TRASH_DAYS * 864e5);
 }

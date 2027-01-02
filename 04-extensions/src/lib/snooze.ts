@@ -40,3 +40,19 @@ export function cleanSnoozed(x: unknown): Snoozed[] {
   return x.filter((s): s is Snoozed => !!s && typeof s === "object" && typeof s.id === "string" && typeof s.url === "string" && /^https?:\/\//i.test(s.url)
     && typeof s.title === "string" && Number.isFinite(s.wakeAt) && Number.isFinite(s.at)).slice(0, MAX_SNOOZED);
 }
+
+type OpenBr = { windows: { getLastFocused(o: object): Promise<{ id?: number }>; create(o: object): Promise<{ id?: number } | undefined> }; tabs: { create(o: object): Promise<unknown> } };
+/** v2.8.1 (third check): opens each snoozed tab and returns the ids that really opened. With no window open (a Mac
+ *  with every window closed) it makes one. A tab that couldn't open stays snoozed for the next try. */
+export async function openDue(br: OpenBr, items: Snoozed[], active = false): Promise<Set<string>> {
+  let windowId: number | undefined; try { windowId = (await br.windows.getLastFocused({ windowTypes: ["normal"] })).id; } catch { /* none open */ }
+  const opened = new Set<string>();
+  for (const s of items) {
+    try {
+      if (windowId === undefined) windowId = (await br.windows.create({ url: s.url, focused: active }))?.id;
+      else await br.tabs.create({ url: s.url, active, windowId });
+      opened.add(s.id);
+    } catch { /* stays snoozed */ }
+  }
+  return opened;
+}

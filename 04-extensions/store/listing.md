@@ -6,7 +6,7 @@ Images in this folder come from the real built extension (`npm run test:store` i
 
 ## Name
 
-Tab Lifeboat – Auto-save & Restore Tabs
+Tab Lifeboat – Session Manager & Tab Saver, Auto-save Tabs
 
 (39 characters; the store reads it from `extName` in `src/public/_locales/en/messages.json`. 23 Dec 2026: new title, summary and description for all 13 languages in `listing-i18n/2026-12-23/`, with the research in `research/listing-keywords-2026-12-23.md`; older translations: `listing-i18n/<code>.md`.)
 
@@ -19,7 +19,7 @@ Lost your tabs after a crash or update? Tab Lifeboat saves every window and grou
 A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps a copy of your tabs on your computer, all the time, so you can bring them back in one click. No account to make, no cap on how many tabs you keep, and it never takes over your new-tab page.
 
 • Automatic snapshots every 5 minutes of every window, pinned tab and group. A window is also saved the moment you close it.
-• One click brings everything back, with group names, colours and collapsed state. Big sets reopen asleep, so the browser doesn't freeze.
+• One click brings everything back, with group names, colours and collapsed state. On Chrome 156 or newer, sets of more than 15 tabs reopen asleep, so the browser doesn't freeze.
 • New in 2.7: send a group or saved set of tabs to a friend by WhatsApp, Telegram, email, text message, QR code or a copied link. Your friend opens every tab in one tap, with no account. The tabs travel inside the link; nothing is kept on a server.
 • Groups that open on a schedule, like your Work group at 9:00 on weekdays.
 • Auto-group rules: pages from the sites you pick always go into the group you pick, for example your work sites into the blue Work group.
@@ -32,14 +32,14 @@ A crash, an update or a cleanup can wipe a whole day of work. Tab Lifeboat keeps
 • Move in from OneTab, Session Buddy, Toby, a bookmarks file or a list of links, with a preview before anything is added.
 • Export to Markdown, CSV, a list of links, or a bookmarks file that other browsers can import.
 • Keyboard shortcuts: save all tabs (Alt+Shift+Y), save this window, or save and close this window. Change them at chrome://extensions/shortcuts.
-• Deleted items wait 7 days in Recently deleted, with Undo.
+• Deleted sessions wait 7 days in Recently deleted. A single tab taken out of a saved session can be undone for 8 seconds.
 • One backup file holds everything you saved. Loading it twice never makes doubles. A reminder comes when your last backup file is over a week old.
 • Invite a friend: they get 7 extra days of Pro. Once Pro goes on sale, you get a free month of Pro for each friend who pays (up to 12 a year).
 • In 13 languages: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe and Polski.
 
 Privacy: your tabs stay on your computer unless you send a link yourself. No account, no ads. Anonymous usage counts are off until you say yes, and never include your tabs, addresses or titles. Policy: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Free, with no daily limit: saving, restoring, imports, the backup file, the last 3 automatic snapshots plus windows saved as you close them, sending up to 20 tabs in one link, and 1 schedule. Pro adds the focus timer, up to 20 schedules and up to 100 tabs per link; every install starts with a 14-day Pro trial. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
+Free, with no daily limit: saving, restoring, imports, the backup file, the last 3 automatic snapshots plus windows saved as you close them, sending up to 20 tabs in one link, and 1 schedule. Pro adds the focus timer, up to 20 schedules and up to 100 tabs per link; every install starts with a 14-day Pro trial. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
 Moving from another tab saver? Step-by-step guides: https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html and https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
@@ -47,7 +47,7 @@ Moving from another tab saver? Step-by-step guides: https://kalpalabs.dpdns.org/
 
 1. Never lose your tabs.
 2. Your tabs, saved every few minutes, on your own computer.
-3. One click saves every tab and group. Your tabs never leave your PC.
+3. One click saves every tab and group. Your tabs stay on your computer unless you share them.
 
 ## FAQ (for the site and replies)
 

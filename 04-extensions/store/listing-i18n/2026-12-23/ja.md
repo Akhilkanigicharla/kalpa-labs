@@ -4,7 +4,7 @@ Voice: polite です・ます style, like the extension's own Japanese text. Chr
 
 ## Title
 
-Tab Lifeboat – タブを自動保存してワンクリックで復元
+Tab Lifeboat – セッションマネージャー：タブを自動保存してワンクリックで復元
 
 ## Short description
 

@@ -1,7 +1,7 @@
 // v2.8 restore points (research/tab-lifeboat-pro-research-2026-12-23.md). The 5-minute snapshots roll over fast; a
 // restore point is a copy kept apart from them: when the browser starts (the tabs from before it closed or crashed),
 // once a day at the person's time (Pro), and when the open tab count passes their limit. Each one is sealed with a
-// SHA-256 of its tabs and can be test-restored, so a damaged copy is shown as damaged, never silently lost.
+// SHA-256 of its tabs and can be test-restored, so "Check them all now" shows a damaged copy as damaged, never silently lost.
 // Pure functions only; the browser side is lib/points-bg.ts.
 import { parseBackup, toBackup } from "./backup";
 import { countTabs, fingerprint, type Session } from "./model";
@@ -52,9 +52,21 @@ export function limitStep(armed: boolean, count: number, limit: number | null): 
   return { fire: false, armed };
 }
 
-/** The restore points to delete: unstarred ones past the newest `keep`. Starred ones became the person's own. */
-export function pointsToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "point" | "starred">[], keep: number): string[] {
-  return sessions.filter((s) => s.kind === "auto" && s.point && !s.starred).sort((a, b) => b.createdAt - a.createdAt).slice(Math.max(0, keep)).map((s) => s.id);
+/** The restore points to delete: unstarred ones past the newest `keep`. Starred ones became the person's own.
+ *  `proEnded` (proEndedAt below): points made during a Pro period that is already over (the trial, or a paid plan
+ *  with its grace days) are kept and don't count toward `keep`, whatever the plan is now. So the trial ending
+ *  deletes nothing (the Pro card promises it; 25 Dec 2026 review), and neither does Pro starting again later. */
+export function pointsToDrop(sessions: Pick<Session, "id" | "createdAt" | "kind" | "point" | "starred" | "kept">[], keep: number, proEnded = 0, now = Date.now()): string[] {
+  // v2.8.1: a point dated in the future (the clock was ahead, then put right) is left alone and doesn't count, so it can't push out the new ones
+  return sessions.filter((s) => s.kind === "auto" && s.point && !s.starred && !s.kept && !(proEnded && s.createdAt <= proEnded) && s.createdAt <= now + FUTURE_SLACK).sort((a, b) => b.createdAt - a.createdAt).slice(Math.max(0, keep)).map((s) => s.id);
+}
+/** A copy more than this far in the future was made while the clock was wrong: it is never counted or deleted by count. */
+export const FUTURE_SLACK = 60_000;
+
+/** When the last Pro period that is already over ended: the trial's end, or a paid plan's end with its grace days.
+ *  0 when none has ended yet (a trial or plan still running doesn't count: its points roll over under `keep`). */
+export function proEndedAt(trialEnds: number | null, paidGraceUntil: number | null, now: number): number {
+  return Math.max(0, ...[trialEnds, paidGraceUntil].filter((t): t is number => typeof t === "number" && Number.isFinite(t) && t <= now));
 }
 /** True when the newest restore point already holds exactly these tabs (a second copy would add nothing). */
 export function samePoint(sessions: Session[], s: Pick<Session, "windows">): boolean {

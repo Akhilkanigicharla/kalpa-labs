@@ -1,0 +1,677 @@
+[
+ {
+  "id": "S1",
+  "file": "lib/store.ts",
+  "key": "export async function _clearForTests",
+  "count": 1,
+  "what": "Wipes both stores",
+  "rule": "Tests only: no file in lib/ or entrypoints/ calls it (checked by this test)",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "S2",
+  "file": "lib/store.ts",
+  "key": "export async function putSession(",
+  "count": 1,
+  "what": "Writes a session by id (overwrites a same-id copy)",
+  "rule": "Callers below each make a new id or write the same session's newer state",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "S3",
+  "file": "lib/store.ts",
+  "key": "export async function applyEdit(",
+  "count": 1,
+  "what": "Saves edits; old ids go to Recently deleted",
+  "rule": "Each removed id is copied to Recently deleted in the same transaction before it leaves",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S4",
+  "file": "lib/store.ts",
+  "key": "for (const s of puts) await ss.put(s);",
+  "count": 1,
+  "what": "Writes edited sessions",
+  "rule": "Part of S3; the version before the edit is kept for Undo",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S5",
+  "file": "lib/store.ts",
+  "key": "for (const id of trashIds) { const s = (await ss.get(id))",
+  "count": 1,
+  "what": "Moves edited-away sessions out",
+  "rule": "Copy to trash comes first, same transaction",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S6",
+  "file": "lib/store.ts",
+  "key": "export async function undoEdit(",
+  "count": 1,
+  "what": "Undo of an edit",
+  "rule": "Puts the earlier versions back; trash rows removed only because they are live again",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S7",
+  "file": "lib/store.ts",
+  "key": "for (const s of prev) await ss.put(s); for (const id of trashIds) await tr.delete(id);",
+  "count": 1,
+  "what": "Undo writes",
+  "rule": "Part of S6",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S8",
+  "file": "lib/store.ts",
+  "key": "export async function pruneAuto(",
+  "count": 1,
+  "what": "Thins automatic copies",
+  "rule": "Autos only; never starred, kept, just made, made during Pro (proEnded), future-dated, or thinned by a wrong clock (both clocks must agree); copies restored from a file (kept) are left out",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "S9",
+  "file": "lib/store.ts",
+  "key": "return dropAutos([...drop.map",
+  "count": 1,
+  "what": "Thinning call",
+  "rule": "Part of S8",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "S10",
+  "file": "lib/store.ts",
+  "key": "export async function dropAutos(",
+  "count": 1,
+  "what": "Deletes automatic copies",
+  "rule": "Re-checks each row: only kind auto, not starred, not restored from a file (kept)",
+  "test": "v28-points.test.ts"
+ },
+ {
+  "id": "S11",
+  "file": "lib/store.ts",
+  "key": "if (s && s.kind === \"auto\" && !s.starred && !s.kept)",
+  "count": 1,
+  "what": "Delete guard",
+  "rule": "Part of S10: never a starred copy or one restored from a file (kept)",
+  "test": "v28-points.test.ts"
+ },
+ {
+  "id": "S12",
+  "file": "lib/store.ts",
+  "key": "export async function restoreAll(",
+  "count": 1,
+  "what": "Restores a backup",
+  "rule": "restorePlan never overwrites a newer copy; a different copy is kept beside it",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S13",
+  "file": "lib/store.ts",
+  "key": "await putSession(x); n++;",
+  "count": 1,
+  "what": "Restore write",
+  "rule": "Part of S12",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S14",
+  "file": "lib/store.ts",
+  "key": "export async function trashSession(",
+  "count": 1,
+  "what": "Delete one session",
+  "rule": "Copied to Recently deleted in the same transaction; kept 7 days",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S15",
+  "file": "lib/store.ts",
+  "key": "if (s) { await tx.objectStore(\"trash\").put({ ...s, deletedAt: now }); await tx.objectStore(\"sessions\").delete(id); }",
+  "count": 1,
+  "what": "Delete write",
+  "rule": "Part of S14",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S16",
+  "file": "lib/store.ts",
+  "key": "export async function undeleteSession(",
+  "count": 1,
+  "what": "Undelete",
+  "rule": "If a live copy with the same id exists, both are kept (new id for the old one)",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "S17",
+  "file": "lib/store.ts",
+  "key": "const live = await tx.objectStore(\"sessions\").get(id); await tx.objectStore(\"sessions\").put(",
+  "count": 1,
+  "what": "Undelete write",
+  "rule": "Part of S16",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "S18",
+  "file": "lib/store.ts",
+  "key": "export async function trashCopy(",
+  "count": 1,
+  "what": "Adds a copy to Recently deleted",
+  "rule": "Adds only; removes nothing",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "S19",
+  "file": "lib/store.ts",
+  "key": "export async function deleteForever(",
+  "count": 1,
+  "what": "Delete forever from Recently deleted",
+  "rule": "Only the person's own press; the spare copy is refreshed first",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S20",
+  "file": "lib/store.ts",
+  "key": "const had = !!(await d.get(\"trash\", id)); await d.delete(\"trash\", id);",
+  "count": 1,
+  "what": "Delete forever write",
+  "rule": "Part of S19",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S21",
+  "file": "lib/store.ts",
+  "key": "export async function trashAll(",
+  "count": 1,
+  "what": "Delete all",
+  "rule": "Every session copied to Recently deleted in the same transaction",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S22",
+  "file": "lib/store.ts",
+  "key": "for (const s of (await tx.objectStore(\"sessions\").getAll()) as Session[]) { await tx.objectStore(\"trash\").put(",
+  "count": 1,
+  "what": "Delete all write",
+  "rule": "Part of S21",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S23",
+  "file": "lib/store.ts",
+  "key": "export async function emptyTrash(",
+  "count": 1,
+  "what": "Empty Recently deleted",
+  "rule": "Only the person's own press; spare copy refreshed first",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S24",
+  "file": "lib/store.ts",
+  "key": "const n = await d.count(\"trash\"); await d.clear(\"trash\");",
+  "count": 1,
+  "what": "Empty write",
+  "rule": "Part of S23",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "S25",
+  "file": "lib/store.ts",
+  "key": "export async function purgeTrash(",
+  "count": 1,
+  "what": "Removes Recently deleted older than 7 days",
+  "rule": "Only from the daily alarm, by the age clock that follows real running time; reading the list never deletes",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "S26",
+  "file": "lib/store.ts",
+  "key": "if (now - t.deletedAt > TRASH_DAYS * 864e5) { await d.delete(\"trash\"",
+  "count": 1,
+  "what": "Purge write",
+  "rule": "Part of S25",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "P1",
+  "file": "lib/points-bg.ts",
+  "key": "async function dropExtraPoints(",
+  "count": 1,
+  "what": "Drops restore points over the limit",
+  "rule": "pointsToDrop skips starred, made during Pro, future-dated and the point just made",
+  "test": "v28-points.test.ts"
+ },
+ {
+  "id": "P2",
+  "file": "lib/points-bg.ts",
+  "key": "return dropAutos(pointsToDrop(",
+  "count": 1,
+  "what": "Point drop",
+  "rule": "Part of P1, then S10's guard",
+  "test": "v28-points.test.ts"
+ },
+ {
+  "id": "P3",
+  "file": "lib/points-bg.ts",
+  "key": "await putSession(sealed);",
+  "count": 1,
+  "what": "New restore point",
+  "rule": "New id",
+  "test": "v28-points.test.ts"
+ },
+ {
+  "id": "P4",
+  "file": "lib/points-bg.ts",
+  "key": "await dropExtraPoints(d, (await cfg(d)).keep, sealed.id);",
+  "count": 1,
+  "what": "After a new point",
+  "rule": "Part of P1",
+  "test": "v28-points.test.ts"
+ },
+ {
+  "id": "P5",
+  "file": "lib/points-bg.ts",
+  "key": "await dropExtraPoints(d, c.keep);",
+  "count": 1,
+  "what": "After settings are saved",
+  "rule": "Part of P1; Pro-period points stay",
+  "test": "v28-points.test.ts"
+ },
+ {
+  "id": "SP1",
+  "file": "lib/spare.ts",
+  "key": "await d.restoreAll(back);",
+  "count": 1,
+  "what": "Self-repair from the spare copy",
+  "rule": "Only lost sessions; deleted ones are skipped by tombstone; Undo clears the tombstone",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "SP2",
+  "file": "lib/spare.ts",
+  "key": "await d.store.set({ spare: JSON.stringify(toBackup(keep, now)), spareAt: now, spareGone: gone });",
+  "count": 1,
+  "what": "Rewrites the spare copy",
+  "rule": "Written from the current sessions after any repair; starred (restored) copies are in it (fourth check)",
+  "test": "v281-fourth.test.ts"
+ },
+ {
+  "id": "B1",
+  "file": "entrypoints/background.ts",
+  "key": "await pruneAuto(await plan(), Date.now(), [...(await keepIds()), last.id]",
+  "count": 1,
+  "what": "Snapshot unchanged: thin",
+  "rule": "S8 rules; last copy kept",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "B2",
+  "file": "entrypoints/background.ts",
+  "key": "await putSession(s); await browser.storage.local.set({ lastSnapFp",
+  "count": 1,
+  "what": "New automatic copy",
+  "rule": "New id",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B3",
+  "file": "entrypoints/background.ts",
+  "key": "await pruneAuto(await plan(), Date.now(), [...(await keepIds()), s.id], await proUntil(), await ageClock());   // never",
+  "count": 1,
+  "what": "Snapshot: thin",
+  "rule": "S8 rules; copy just made kept",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "B4",
+  "file": "entrypoints/background.ts",
+  "key": "else await pruneAuto(await plan(), Date.now(), await keepIds()",
+  "count": 1,
+  "what": "Nothing to save: thin",
+  "rule": "S8 rules",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "B5",
+  "file": "entrypoints/background.ts",
+  "key": "await applyEdit(puts, trashed);",
+  "count": 1,
+  "what": "Session edit from a page",
+  "rule": "S3 rules; Undo kept for 30 s",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B6",
+  "file": "entrypoints/background.ts",
+  "key": "async function closeSaved(",
+  "count": 1,
+  "what": "Closes tabs after a save",
+  "rule": "Only tabs whose save was read back from the database",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B7",
+  "file": "entrypoints/background.ts",
+  "key": "if (ids.length) await browser.tabs.remove(ids);",
+  "count": 1,
+  "what": "Close write",
+  "rule": "Part of B6",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B8",
+  "file": "entrypoints/background.ts",
+  "key": "if (close) await closeSaved(stored, only?.windowId, session.id);",
+  "count": 1,
+  "what": "Save and close",
+  "rule": "B6 rules",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B8b",
+  "file": "entrypoints/background.ts",
+  "key": "closed: await closeSaved(stored, only?.windowId, session.id)",
+  "count": 1,
+  "what": "Save and close from the popup",
+  "rule": "B6 rules",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B9",
+  "file": "entrypoints/background.ts",
+  "key": "await putSession(s);",
+  "count": 6,
+  "what": "Save a new session",
+  "rule": "New id",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B10",
+  "file": "entrypoints/background.ts",
+  "key": "await putSession(session);   // saved before anything closes",
+  "count": 1,
+  "what": "Archive save",
+  "rule": "Saved first",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B11",
+  "file": "entrypoints/background.ts",
+  "key": "await browser.tabs.remove(kept)",
+  "count": 1,
+  "what": "Archive close",
+  "rule": "Only tabs that are in the saved archive (long addresses included)",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B12",
+  "file": "entrypoints/background.ts",
+  "key": "await browser.storage.local.set({ snoozed: list }); await scheduleSnooze(list);   // stored before",
+  "count": 1,
+  "what": "Snooze a tab",
+  "rule": "Stored before the tab closes",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B13",
+  "file": "entrypoints/background.ts",
+  "key": "await browser.tabs.remove(tabId)",
+  "count": 1,
+  "what": "Snooze close",
+  "rule": "Only after B12 is stored",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B14",
+  "file": "entrypoints/background.ts",
+  "key": "const rest = list.filter((s) => !opened.has(s.id)); await browser.storage.local.set({ snoozed: rest });",
+  "count": 1,
+  "what": "Wake snoozed tabs",
+  "rule": "Only tabs that really opened leave the list (a window is made if none is open)",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B15",
+  "file": "entrypoints/background.ts",
+  "key": "await putSession(s); act[key] = s.id;",
+  "count": 1,
+  "what": "Space: first save",
+  "rule": "New id",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B16",
+  "file": "entrypoints/background.ts",
+  "key": "const w = leaveWrites(from, leave.store, now, newId()); if (w.old) await trashCopy(w.old, now); if (w.put) await putSession(w.put);",
+  "count": 1,
+  "what": "Space: leave",
+  "rule": "An empty window writes nothing; a changed space keeps the old version in Recently deleted",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "B17",
+  "file": "entrypoints/background.ts",
+  "key": "else if (leave.store.tabs.length) await putSession({ id: newId()",
+  "count": 1,
+  "what": "Space: before switching",
+  "rule": "New id",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B18",
+  "file": "entrypoints/background.ts",
+  "key": "await browser.tabs.remove(leave.close)",
+  "count": 1,
+  "what": "Space: close tabs",
+  "rule": "Only after B16/B17 are written",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "B19",
+  "file": "entrypoints/background.ts",
+  "key": "added += await restoreAll(syncable(p.sessions).filter((s) => !gone.has(s.id)));",
+  "count": 1,
+  "what": "Sync from Drive",
+  "rule": "S12 rules; deleted ones stay deleted",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B20",
+  "file": "entrypoints/background.ts",
+  "key": "await applyEdit([{ ...sess, windows, updatedAt: Date.now() }, old], [old.id]);",
+  "count": 1,
+  "what": "Merge",
+  "rule": "Merged copy written, the old one to Recently deleted, Undo kept",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B21",
+  "file": "entrypoints/background.ts",
+  "key": "for (const w of new Set(stored.map((t) => t.windowId))) await closeSaved(",
+  "count": 1,
+  "what": "Merge close",
+  "rule": "B6 rules",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B22",
+  "file": "entrypoints/background.ts",
+  "key": "await putSession(cap); await closeSaved(stored, f.windowId, cap.id);",
+  "count": 1,
+  "what": "Focus end",
+  "rule": "Saved, read back, then closed",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B23",
+  "file": "entrypoints/background.ts",
+  "key": "await browser.storage.session.set({ liveWins: upsertLive(",
+  "count": 1,
+  "what": "Live window record",
+  "rule": "Kept for the browser run only; written every few seconds even while a page keeps changing",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B24",
+  "file": "entrypoints/background.ts",
+  "key": "delete live[String(windowId)]; delete sh[String(windowId)]; await browser.storage.session.set({ liveWins: live, liveShrink: sh });",
+  "count": 1,
+  "what": "Live record on window close",
+  "rule": "The closed window is saved before its entry leaves; if its tabs were being closed one by one until it closed, the fuller record from before that run is saved (fourth check)",
+  "test": "v281-fourth.test.ts"
+ },
+ {
+  "id": "B25",
+  "file": "entrypoints/background.ts",
+  "key": "await putSession(s); await pruneAuto(await plan(), Date.now(), [...(await keepIds()), s.id]",
+  "count": 1,
+  "what": "Closed window copy",
+  "rule": "New id; S8 rules; the copy just made kept",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B26",
+  "file": "entrypoints/background.ts",
+  "key": "void snoozeTab(tab.id, c.id)",
+  "count": 1,
+  "what": "Snooze from the menu",
+  "rule": "B12 rules",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B27",
+  "file": "entrypoints/background.ts",
+  "key": "void spareNow().then(async () => purgeTrash(await ageClock()))",
+  "count": 1,
+  "what": "Daily purge",
+  "rule": "S25 rules; spare refreshed first",
+  "test": "v281.test.ts"
+ },
+ {
+  "id": "B28",
+  "file": "entrypoints/background.ts",
+  "key": "await undoEdit(e.prev, e.trashed);",
+  "count": 1,
+  "what": "Undo",
+  "rule": "Same rule as S6",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B29",
+  "file": "entrypoints/background.ts",
+  "key": "return (await trashSession(msg.id ?? \"\"))",
+  "count": 1,
+  "what": "Delete",
+  "rule": "Same rule as S14",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B30",
+  "file": "entrypoints/background.ts",
+  "key": "return (await undeleteSession(msg.id ?? \"\"))",
+  "count": 1,
+  "what": "Undelete",
+  "rule": "Same rule as S16",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B31",
+  "file": "entrypoints/background.ts",
+  "key": "const ids = await trashAll();",
+  "count": 1,
+  "what": "Delete all",
+  "rule": "Same rule as S21",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B32",
+  "file": "entrypoints/background.ts",
+  "key": "n: await emptyTrash()",
+  "count": 1,
+  "what": "Empty",
+  "rule": "Same rule as S23",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B33",
+  "file": "entrypoints/background.ts",
+  "key": "return (await deleteForever(msg.id ?? \"\"))",
+  "count": 1,
+  "what": "Delete forever",
+  "rule": "Same rule as S19",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B34",
+  "file": "entrypoints/background.ts",
+  "key": "await applyEdit(fresh);",
+  "count": 1,
+  "what": "Import",
+  "rule": "New ids only",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B35",
+  "file": "entrypoints/background.ts",
+  "key": "await putSession(await captureAll(br, \"manual\", \"Before cleanup\"));",
+  "count": 1,
+  "what": "Cleanup",
+  "rule": "Everything saved first",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B36",
+  "file": "entrypoints/background.ts",
+  "key": "await browser.tabs.remove(ids); return { ok: true, closed: ids.length };",
+  "count": 1,
+  "what": "Cleanup close",
+  "rule": "Only after B35",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B37",
+  "file": "entrypoints/background.ts",
+  "key": "await restoreAll(keepRestored(p.sessions)) : p.sessions.length;",
+  "count": 1,
+  "what": "Drive restore",
+  "rule": "S12 rules; restored automatic copies are starred, as for a file (fourth check)",
+  "test": "lifeboat.test.ts"
+ },
+ {
+  "id": "B38",
+  "file": "entrypoints/background.ts",
+  "key": "case \"snooze-list\": return { ok: true, snoozed:",
+  "count": 1,
+  "what": "Snooze list read",
+  "rule": "Reads only",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B39",
+  "file": "entrypoints/background.ts",
+  "key": "const rest = list.filter((s) => s.id !== hit.id); await browser.storage.local.set({ snoozed: rest });",
+  "count": 1,
+  "what": "Open one snoozed tab now",
+  "rule": "Leaves the list only if the tab opened",
+  "test": "v281-third.test.ts"
+ },
+ {
+  "id": "B40",
+  "file": "entrypoints/background.ts",
+  "key": "const s = shareToSession(sh, newId()); await putSession(s);",
+  "count": 1,
+  "what": "Open a share",
+  "rule": "New id",
+  "test": "removal-paths.test.ts"
+ },
+ {
+  "id": "B41",
+  "file": "entrypoints/background.ts",
+  "key": "sessions: await restoreAll(keepRestored(p.sessions)), tabs: p.tabs",
+  "count": 1,
+  "what": "Restore a backup file",
+  "rule": "S12 rules; restored automatic copies are marked kept, so no automatic limit removes them (not starred, so they keep their place in lists)",
+  "test": "v281-third.test.ts"
+ }
+]

@@ -4,7 +4,7 @@ Voice: addresses the reader as "Anda", like the extension's own Indonesian text.
 
 ## Title
 
-Tab Lifeboat – Simpan & Pulihkan Semua Tab
+Tab Lifeboat – Pengelola Sesi: Simpan & Pulihkan Semua Tab
 
 ## Short description
 

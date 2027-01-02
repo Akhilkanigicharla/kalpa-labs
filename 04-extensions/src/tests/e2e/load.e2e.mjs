@@ -31,6 +31,11 @@ try {
   const t0 = Date.now();
   const r = await msg({ type: "restore-backup", text: JSON.stringify({ format: "tab-lifeboat-backup", version: 1, exportedAt: "", sessions }) });
   check(r.ok && r.sessions === 450, `450 sessions / ${r.tabs} tabs loaded from a backup file in ${Date.now() - t0} ms`);
+  // v2.8.1 (fourth check): copies restored from a file are kept for good, so the thinning check below needs the 300
+  // snapshots as the browser's own history. They are written straight into the database in place of the restored ones.
+  const own = sessions.filter((x) => x.kind === "auto");
+  await sw.evaluate((rows) => new Promise((res, rej) => { const q = indexedDB.open("tab-lifeboat"); q.onerror = () => rej(q.error);
+    q.onsuccess = () => { const tx = q.result.transaction("sessions", "readwrite"); for (const x of rows) tx.objectStore("sessions").put(x); tx.oncomplete = () => { q.result.close(); res(); }; tx.onerror = () => rej(tx.error); }; }), own);
 
   // popup speed with a big library
   const t1 = Date.now(); await pg.reload(); await pg.waitForSelector("#list:not([aria-busy]) .sess");

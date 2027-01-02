@@ -1,0 +1,20 @@
+// Scenarios from the 31 Dec 2026 fourth check of Tab Lifeboat 2.8.1 (L1, F1, R1); each records what it saw in OUT.
+import { World, D, H, M, S } from "./h.mjs";
+const ids = (w, s) => w.rows(s).map((r) => r.id).sort();
+export const OUT = []; const P = (n, v) => OUT.push([n, String(v)]);
+const T0 = Date.parse("2026-12-31T06:00:00Z");
+async function up(o = {}) { const w = new World(o.t0 ?? T0); w.local = { installedAt: T0 - 40 * D, trialEnds: o.trial ?? T0 - 5 * D, ...(o.local ?? {}) }; if (o.noWin !== true) w.win(o.urls ?? ["https://now.test/", "https://now2.test/"]); for (const s of o.s ?? []) w.put(s); for (const s of o.trash ?? []) w.put(s, "trash"); w.idb.has("trash") || w.idb.set("trash", new Map()); w.boot(); if (!o.quiet) { await w.settle(); await w.adv(4000); } return w; }
+export const T = {};
+const autos = (p, n, gap, o = {}) => Array.from({ length: n }, (_, i) => S(p + i, T0 - 3 * D - i * gap, o));
+const cnt = (w, p) => ids(w).filter((x) => x.startsWith(p)).length;
+T.R1 = async () => { // restored copies: protected by self-repair and backup files?
+  const old = await up({ trial: T0 + 5 * D, s: [...autos("oa", 14, D), S("om", T0 - 3 * D, { kind: "manual" })] }); const f = (await old.msg({ type: "export" })).json; P("R1", "file holds " + JSON.parse(f).sessions.length);
+  const w = await up({ s: [] }); await w.msg({ type: "restore-backup", text: f }); await w.alarm(); for (let i = 0; i < 3; i++) { w.wins[0].tabs.push(w.mk(`https://n${i}.test/`, w.wins[0].id)); await w.alarm(); }
+  P("R1", "Free, restored autos kept: " + cnt(w, "oa") + "; new export holds " + JSON.parse((await w.msg({ type: "export" })).json).sessions.filter((s) => s.id.startsWith("oa")).length + "; spare holds " + JSON.parse(w.local.spare).sessions.filter((s) => s.id.startsWith("oa")).length);
+  await w.adv(5000); w.idb.clear(); w.boot(); await w.settle(); await w.adv(4000); P("R1", "database emptied, repaired: " + cnt(w, "oa") + " restored autos, manual " + cnt(w, "om"));
+  const b = await up({ trial: T0 + 5 * D, local: { dailyBackupOn: true } }); /* the daily file is Pro: checked in the trial */ b.perms = ["downloads"]; await b.msg({ type: "restore-backup", text: f }); await b.alarm("daily-backup"); await b.alarm(); const u = b.downloads[0]?.url; P("R1", "daily file has restored autos: " + (u ? (decodeURIComponent(u).match(/"id":"oa\d+"/g) || []).length || (Buffer.from(u.split(",")[1] || "", "base64").toString().match(/"id":\s*"oa\d+"/g) || []).length : "no file")); };
+T.L1 = async (pace = 400) => { // closing tabs quickly one by one, then the window
+  const w = await up({}); const x = w.win(Array.from({ length: 10 }, (_, i) => `https://q${i}.test/`)); w.fire("tabCreated", x.tabs[0]); await w.adv(5000); while (x.tabs.length > 1) { const t = x.tabs.pop(); w.fire("tabRemoved", t.id, { windowId: x.id, isWindowClosing: false }); await w.adv(pace); } w.wins = w.wins.filter((y) => y !== x); w.fire("winRemoved", x.id); await w.settle(); await w.adv(3000); P("L1", "Ctrl+W held, 10 tabs in 4 s, then the window: closed copy tabs " + w.rows().filter((r) => r.closed).map((r) => r.windows[0].tabs.length)); };
+T.F1 = async () => { // refund: checked daily afterwards; do free points roll?
+  const unlock = { item: "tab-lifeboat", pid: "pay_abcdefgh", exp: T0 + 300 * D, sig: "a".repeat(64) }; const w = await up({ trial: T0 - 40 * D, local: { appPro: { unlock, checkedAt: T0 - 2 * D, ok: true, kind: "year" } }, s: autos("p", 9, D) }); w.fetchFake = async () => ({ ok: false, status: 402, json: async () => ({ ok: false }) });
+  await w.msg({ type: "licence-status" }); await w.settle(); for (let i = 0; i < 20; i++) { w.skew += D; w.boot(); await w.settle(); await w.msg({ type: "licence-status" }); await w.settle(); w.wins[0].tabs.push(w.mk(`https://n${i}.test/`, w.wins[0].id)); await w.msg({ type: "points-now" }); await w.alarm(); } P("F1", "refunded, 20 days on Free: points " + w.rows().filter((r) => r.point).length + " (Free keeps 3), snapshots " + w.rows().filter((r) => !r.point && r.id[0] !== "p").length + " (3); made in Pro kept " + cnt(w, "p") + " (9)"); };

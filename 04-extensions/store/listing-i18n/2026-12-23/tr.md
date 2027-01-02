@@ -4,7 +4,7 @@ Voice: addresses the reader with the polite "siz", like the extension's own Turk
 
 ## Title
 
-Tab Lifeboat – Sekmeleri Kaydet ve Geri Getir
+Tab Lifeboat – Oturum Yöneticisi: Sekmeleri Kaydet ve Geri Getir
 
 ## Short description
 

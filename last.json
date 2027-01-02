@@ -1,19 +1,19 @@
 {
  "fetch": {
-  "found": 5,
+  "found": 4,
   "problems": [
-   "arxiv: TimeoutError The read operation timed out"
+   "arxiv: HTTPError HTTP Error 429: Unknown Error"
   ],
-  "at": "2027-01-02 05:34:54"
+  "at": "2027-01-02 05:45:16"
  },
  "build": {
-  "read": 5,
+  "read": 3,
   "left": 0,
-  "rules": 3,
-  "at": "2027-01-02 05:38:48"
+  "rules": 0,
+  "at": "2027-01-02 06:06:54"
  },
  "test": {
-  "read_rules": 3,
+  "read_rules": 2,
   "mixes": 1500,
   "passed_learning": 0,
   "looks": 0,
@@ -22,13 +22,13 @@
    "watch": 0,
    "fail": 0
   },
-  "at": "2027-01-02 05:41:38"
+  "at": "2027-01-02 06:09:25"
  },
  "shadow": {
   "in_shadow": 0,
   "ready": 0,
   "moves": [],
   "offered": 0,
-  "at": "2027-01-02 05:41:39"
+  "at": "2027-01-02 06:09:27"
  }
 }

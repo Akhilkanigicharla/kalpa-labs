@@ -1,7 +1,7 @@
 {
  "cursor": {
   "arxiv": {
-   "q": 50,
+   "q": 51,
    "start": {
     "0": 0,
     "1": 0,
@@ -18,8 +18,12 @@
    }
   },
   "books": {
-   "at": 0,
-   "i": 3
+   "at": 42000,
+   "file": "https://archive.org/download/stockmarketbarom00hamirich/stockmarketbarom00hamirich_djvu.txt",
+   "i": 3,
+   "title": "The stock market barometer; a study of its forecast value based on Charles H. Dow's theory of the price movement. With an analysis of the ma",
+   "url": "https://archive.org/details/stockmarketbarom00hamirich",
+   "year": "1922"
   },
   "github": {
    "page": {
@@ -32,10 +36,10 @@
     "6": 1,
     "7": 1
    },
-   "q": 54
+   "q": 57
   },
   "hugging": {
-   "q": 42
+   "q": 45
   }
  },
  "day_start": {
@@ -45,7 +49,7 @@
  "looks_day": {
   "2027-01-02": 0
  },
- "mix_seed": 23,
- "tried": 33174,
- "tried_seen": 33174
+ "mix_seed": 24,
+ "tried": 34676,
+ "tried_seen": 34676
 }

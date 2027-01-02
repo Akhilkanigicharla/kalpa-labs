@@ -3371,9 +3371,9 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks the requested instruction change and is not fully grounded in the provided files.",
   "status": "todo",
   "created": "2026-12-26T02:47:56+00:00",
-  "updated": "2027-01-02T01:53:06Z",
+  "updated": "2027-01-02T02:22:10Z",
   "kind": "code",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -3381,12 +3381,12 @@
    "complete": 5,
    "rules": 5
   },
-  "tries": 2,
+  "tries": 1,
   "editor_fix": 1,
   "reviewed": "2026-12-30T01:01:48Z",
   "review_note": "free editor accepted (nvidia/nemotron-3.5-super-vl:free): It correctly blocks the task due to missing source files, marks all unknowns UNVERIFIED, and invents no counts, customers, results, or dates.",
   "closed_by": "closer (free models)",
-  "vigil_notes": "FIX:\n- 8 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out",
+  "vigil_notes": "Moved to another model after qwen/qwen3.8-27b failed this job three times. Last reason: FIX:\n- 3 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out",
   "reopened": 1,
   "read": [
    "03-kits/research/factcheck/free_llm.py",
@@ -3394,9 +3394,10 @@
    "00-hq/llm-router/README.md",
    "00-hq/marketing/ml/README.md"
   ],
-  "draft_prev": "Assumes the judge notes for this week are not in the provided context; I work from the KALPA RULES, COMPANY FACTS, and the marketing README supplied.\n\n---\n\n**Why so many agent drafts come back:** agents write claims the locked rules forbid or cannot prove — prices, results, customer counts, \"on sale\" status, WhatsApp Business API — so the reviewer sends them back for UNVERIFIED or forbidden content.\n\n**Common reasons (up to five, grounded in the guardrails visible in the repo):**\n\n1. **Unverified or forbidden claims** — prices, savings %, guarantees, customer numbers, or results not in COMPANY FACTS.  \n   *Avoid:* open COMPANY FACTS before any product mention; copy the exact line that authorises it; if no line exists, write \"opens soon\" or cut the mention. UNVERIFIED.\n\n2. **Wrong sale status** — marking a product \"on sale\", \"buy now\", \"available now\", or adding a payment link when COMPANY FACTS says \"opens soon\".  \n   *Avoid:* check the ON SALE TODAY section; only Map Story, Chart Story, both skills together, and made-for-you video are live in India; everything else is \"opens soon\". UNVERIFIED.\n\n3. **Missing paid-Claude-plan disclaimer** — promoting Map Story or Chart Story skills without stating they need a paid Claude plan with code execution turned on.  \n   *Avoid:* every post for those skills must include the paid-Claude-plan requirement. UNVERIFIED.\n\n4. **WhatsApp Business API claimed** — the WhatsApp number is parked; website chat and Telegram are the live channels.  \n   *Avoid:* never write \"WhatsApp Business API\" or imply a live WhatsApp channel. UNVERIFIED.\n\n5. **Tone and format violations** — sales language, AI clichés, decorative headings, bold as decoration, lists longer than five, curly quotes, chatbot residue.  \n   *Avoid:* write like a person — plain short English (or Telugu/Hindi/Tenglish/Hinglish when asked), lists of five at most, no decorative markup. UNVERIFIED.\n\n**One instruction change that would save the most (UNVERIFIED — not sourced from a repo file):**  \nAdd a mandatory pre-write gate to every agent prompt: *\"Before you mention any product, price, or status, open COMPANY FACTS and copy the exact line that authorises it. If no line exists, write 'opens soon' or cut the mention.\"*",
-  "best_rank": 20,
-  "last_error": "no model answered"
+  "moved": true,
+  "avoid_models": [
+   "qwen/qwen3.8-27b"
+  ]
  },
  {
   "id": "OW-first-exec-chief-of-staff",
@@ -3748,7 +3749,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the locked price list with the price in each product file and list every mismatch.; read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md; proof: each mismatch quotes both files; checked by: exec-gatekeeper; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:31+00:00",
-  "updated": "2027-01-01T05:51:10Z",
+  "updated": "2027-01-02T02:25:25Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -3767,7 +3768,8 @@
    "04-extensions/BUSINESS.md",
    "00-hq/site/llms.txt",
    "08-microapps/qr/README.md"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-rnd-revenue-modeller",

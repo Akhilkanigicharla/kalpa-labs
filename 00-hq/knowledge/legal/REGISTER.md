@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-hq-site-2026w53-pack-r2 · Legal check of M-hq-site-2026w53-pack-r2 (marketing): Marketing pack for legal review: pos
+_2027-01-02T11:51:06Z · `00-hq/knowledge/L-M-hq-site-2026w53-pack-r2.md`_
+- 1. P0 · L12 · "Reply STOP and we won't write again." · Rule: Unsolicited commercial communication must include proper opt-in mechanism under TRAI guidelines · Fix: Add explicit opt-in confirmation reference before sending outreach messages.
+- Lawyer read: NEEDS LAWYER - none needed for these findings
+
 ### L-K011 · Legal check of K011 (b4): Tab Lifeboat launch posts: Product Hunt text, 3 Reddit posts for
 _2027-01-02T08:28:02Z · `00-hq/knowledge/L-K011.md`_
 - 1. P0 · L3 · "Pro Yearly $12 / ₹499, Pro Lifetime $29 / ₹1 199" · Rule: Only live items may show a price; Pro is not on sale and forbidden prices must never be stated. · Fix: Cut all Pro prices and write that the extension is free in the Chrome Web Store.

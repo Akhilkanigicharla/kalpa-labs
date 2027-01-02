@@ -3713,16 +3713,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "M-hq-site-2026w53-pack-r2",
   "pack": true,
-  "updated": "2027-01-02T11:21:48Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "SCORES accuracy=5 usefulness=5 complete=5 rules=5\nScope: M-hq-site-2026w53-r2.md · Legal review of marketing pack posts, page and outreach\nFindings (max 10, P0 first):\n1. P0 · L12 · \"Reply STOP and we won't write again.\" · Rule: Unsolicited commercial communication must include proper opt-in mechanism under TRAI guidelines · Fix: Add explicit opt-in confirmation reference before sending outreach messages.\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - none needed for these findings",
-   "gemini-3.5-flash-lite"
-  ]
+  "updated": "2027-01-02T11:51:06Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-hq-site-2026w53-pack-r2.md"
  }
 ]

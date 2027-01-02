@@ -1,0 +1,25 @@
+# Kalpa crypto PRACTICE bot: pretend money, no exchange account, no orders (Akhil, 24 Dec 2026).
+# Hard caps so it can never starve the gold bot on the same 1 GB server: it is stopped first, the gold bot never.
+[Unit]
+Description=Kalpa crypto practice bot (pretend money, no orders)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=kcrypto
+Group=kcrypto
+# Telegram token and chat id stay in the root-only file the gold alerts already use; "-" = fine if it is missing
+EnvironmentFile=-/etc/kalpa/telegram.env
+ExecStart=/usr/bin/python3 /opt/kalpa-crypto/practice_bot.py --dir /var/lib/kalpa-crypto
+TimeoutStartSec=300
+MemoryMax=150M
+MemorySwapMax=0
+CPUQuota=25%
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/kalpa-crypto

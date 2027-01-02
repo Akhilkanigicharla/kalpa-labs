@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "id": "msg-20270102T083217Z-claude-de0455",
+ "thread": "handover-company-brain",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-02T08:32:17.253824+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Task: Job 4 of the work list: the brain's shared record, its feeds and its speed\nUrgent: 2\nDone: Third unseen test failed, the exact-change check is built and being tested\nFiles: branches hq/work-record (423), hq/brain-feeds (467), ag/brain-speed (433)\nQuestions for Akhil: none\nNever: merge, install, change a server or the demo, update the site, delete anything, spend money, open accounts, accept terms, post publicly or write to customers without Akhil's own yes; remove anything he called good; fake a number; tune anything on the unseen questions; push to main, which installs the brain\nPrivate Doc: thread work-queue in the shared Doc, 2 January 08:32 UTC",
+ "next": [
+  "write the fourth question set, 20 questions, without reading the answering code, into the private folder",
+  "verdict on 467's newest version",
+  "433's question test after Sunday 5:30 AM India time, started by Claude"
+ ],
+ "refs": []
+}

@@ -3718,7 +3718,7 @@
   "owner": "Kalpa",
   "title": "What stops a stranger paying today, product by product",
   "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft omits product names, file references, ranking, and may contain inaccurate stuck points or fixes.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-31T02:47:30+00:00",
   "updated": "2027-01-01T03:52:26Z",
   "kind": "reasoning",
@@ -3732,7 +3732,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-sale-gaps.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-02T00:01:03Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly analyzes products, payment status, stuck points, file references, and ranking based on COMPANY FACTS without inventing details.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-sales-deal-desk",

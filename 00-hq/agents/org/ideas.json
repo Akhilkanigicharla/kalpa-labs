@@ -9633,6 +9633,38 @@
    "rice": 0.0,
    "id": "IDEA0601",
    "at": "2027-01-01T23:27:09Z"
+  },
+  {
+   "title": "Support Quality Recovery",
+   "kind": "reliability",
+   "why": "The support agent has the lowest performance rating (3.0 stars) and the lowest success rate (only 1 good task out of 9).",
+   "by": "cs-gate",
+   "reach": 0.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0602",
+   "at": "2027-01-02T00:03:51Z"
+  },
+  {
+   "title": "Help Documentation Overhaul",
+   "kind": "content",
+   "why": "The help docs writer has a low success rate, with only 2 out of 6 tasks marked as good.",
+   "by": "cs-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0603",
+   "at": "2027-01-02T00:03:51Z"
   }
  ]
 }

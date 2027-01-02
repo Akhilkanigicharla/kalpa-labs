@@ -1,15 +1,11 @@
 {
  "id": "fix-409",
- "title": "n8n: refresh the backup copy, then the small repairs",
+ "title": "Small repairs left after change 409",
  "next": [
-  "the 7:30 AM note is proven: success on its own clock on 1 Jan, 02:00 to 02:01 UTC",
-  "Render is back since 00:55 UTC on 1 Jan: run n8n-sync.yml so the backup n8n gets the repaired councils job (asked Sir first)",
-  "Render rebuilds kalpa-llm-router on every commit to main (18 builds in one hour on 1 Jan), which used up December's free build minutes: limit its build filter to 00-hq/llm-router/** (a dashboard setting)",
-  "Stop handing out the same team job twice: feeder.py adds W-<id> and the brain's task_intake.py adds OW-<id>",
-  "n8n: let the Telegram send step try again after a dropped connection (29 Dec's 9 PM note was lost that way)"
+  "For Antigravity, as drafts: one task is handed out twice (feeder.py W-<id> and task_intake.py OW-<id>), and the daily Telegram note should try again when a send fails. Laptop, Akhil: the router's build filter on Render"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2027-01-01T02:18:27+00:00",
+ "touched": "2027-01-02T08:39:36+00:00",
  "at": "2026-12-31T10:06:29+00:00"
 }

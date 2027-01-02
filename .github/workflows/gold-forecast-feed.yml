@@ -44,13 +44,13 @@ jobs:
         working-directory: 07-trading
         run: python3 research/forecast_feed.py --hist /tmp/oanda_m1.parquet --recent /tmp/gc_1h.csv --out /tmp/kalpa_forecast.csv
       - name: Write it on the server (unless GOLD_FORECAST_FEED is off)
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", FEED: "${{ vars.GOLD_FORECAST_FEED }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", FEED: "${{ vars.GOLD_FORECAST_FEED }}" }
         run: |
           if [ "$FEED" = "off" ]; then echo "GOLD_FORECAST_FEED is off: forecast printed only, server untouched"; exit 0; fi
           set -euo pipefail
           echo "::add-mask::$HOST"
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          tail -n 1 /tmp/kalpa_forecast.csv | ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'sudo -n -u mt5 tee -a "/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files/kalpa_forecast.csv" > /dev/null'
+          tail -n 1 /tmp/kalpa_forecast.csv | ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'sudo -n -u mt5 tee -a "/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files/kalpa_forecast.csv" > /dev/null' > /dev/null
           rm -f ~/.ssh/k
           echo "written"

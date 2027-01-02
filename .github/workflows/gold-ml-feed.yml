@@ -19,7 +19,7 @@ jobs:
           python3 -m pip install -q pytest==9.1.1
           cd 07-trading && python3 -m pytest -q -p no:cacheprovider tests/test_mlfeed.py
       - name: SSH key
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}" }
         run: |
           echo "::add-mask::$HOST"
           [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
@@ -28,17 +28,17 @@ jobs:
           printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::server does not answer on SSH"; exit 1; }
       - name: Install and run once
-        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        env: { HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
           set -euo pipefail
           echo "::add-mask::$HOST"
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           scp -q "${O[@]}" 07-trading/ea/cloud/kalpa_mlfeed.py 07-trading/ea/cloud/install_mlfeed.sh "$U@$HOST:~/"
-          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/install_mlfeed.sh ~/kalpa_mlfeed.py'
+          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/install_mlfeed.sh ~/kalpa_mlfeed.py && echo "PUBLIC installed"' 2>&1 | python3 07-trading/ops/public_log.py
           # dry run with a throw-away state: print only how many events of each kind it would send
-          ssh "${O[@]}" "$U@$HOST" 'sudo -u mt5 env KALPA_STATE=$(sudo -u mt5 mktemp -d) python3 /usr/local/bin/kalpa-mlfeed --dry-run | python3 -c "import sys,json,collections; c=collections.Counter(json.loads(l)[\"event\"] for l in sys.stdin); print(\"would send:\", dict(c))"'
-          ssh "${O[@]}" "$U@$HOST" 'sudo systemctl start kalpa-mlfeed.service && echo "first send: ok" || { echo "first send: failed"; sudo journalctl -u kalpa-mlfeed -n 5 --no-pager | grep -o "send failed ([A-Za-z]*)" || true; exit 1; }'
-          ssh "${O[@]}" "$U@$HOST" 'echo "timer: $(systemctl is-active kalpa-mlfeed.timer)"'
+          ssh "${O[@]}" "$U@$HOST" 'sudo -u mt5 env KALPA_STATE=$(sudo -u mt5 mktemp -d) python3 /usr/local/bin/kalpa-mlfeed --dry-run | python3 -c "import sys,json,collections; c=collections.Counter(json.loads(l)[\"event\"] for l in sys.stdin); print(\"PUBLIC would send\", sum(c.values()), \"events\")"' 2>&1 | python3 07-trading/ops/public_log.py
+          ssh "${O[@]}" "$U@$HOST" 'sudo systemctl start kalpa-mlfeed.service && echo "PUBLIC first send ok" || { echo "PUBLIC first send failed"; sudo journalctl -u kalpa-mlfeed -n 5 --no-pager | grep -o "send failed ([A-Za-z]*)" | sed "s/^/PUBLIC /" || true; exit 1; }' 2>&1 | python3 07-trading/ops/public_log.py
+          ssh "${O[@]}" "$U@$HOST" 'echo "PUBLIC timer $(systemctl is-active kalpa-mlfeed.timer)"' 2>&1 | python3 07-trading/ops/public_log.py
       - name: Remove the key
         if: always()
         run: rm -f ~/.ssh/oracle

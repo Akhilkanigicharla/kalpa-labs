@@ -8541,6 +8541,295 @@
     ]
    },
    "started": "2027-01-02T15:27:11Z"
+  },
+  {
+   "id": "AR071",
+   "agent": "Kalpa",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Every claim, price, and UNVERIFIED tag must cite its exact source file; omit any uncited claim or declare INSUFFICIENT DATA if files are missing."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K005": [
+     1,
+     false
+    ],
+    "OW-bb-first-day-help": [
+     1,
+     true
+    ],
+    "OW-bb-owner-doubts": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-botbhai": [
+     1,
+     true
+    ],
+    "OW-photo-help-pages": [
+     2,
+     false
+    ],
+    "OW-first-content-qbank": [
+     1,
+     true
+    ],
+    "OW-first-product-pm-kits": [
+     0,
+     true
+    ],
+    "OW-tracker-parent-page": [
+     2,
+     false
+    ],
+    "OW-tlb-help-pages": [
+     3,
+     false
+    ],
+    "OW-first-cs-success": [
+     1,
+     true
+    ],
+    "OW-chats-help-pages": [
+     3,
+     false
+    ],
+    "OW-first-eng-integration": [
+     0,
+     false
+    ],
+    "OW-first-mkt-pr": [
+     0,
+     false
+    ],
+    "OW-first-sales-renewals": [
+     0,
+     true
+    ],
+    "OW-tab-manager-complaints": [
+     0,
+     false
+    ],
+    "OW-book-08-colouring": [
+     2,
+     true
+    ],
+    "OW-book-17-study-habits": [
+     2,
+     false
+    ],
+    "OW-book-13-recipes": [
+     1,
+     false
+    ],
+    "OW-book-21-prompts": [
+     3,
+     false
+    ],
+    "OW-book-19-icons": [
+     0,
+     true
+    ],
+    "OW-book-20-layouts": [
+     0,
+     true
+    ],
+    "OW-ledger-sample-story": [
+     0,
+     false
+    ],
+    "OW-gold-reel-setup-rules": [
+     0,
+     true
+    ],
+    "OW-first-design-ux-research": [
+     1,
+     true
+    ],
+    "OW-first-eng-performance": [
+     2,
+     true
+    ],
+    "OW-first-eng-accessibility": [
+     2,
+     false
+    ],
+    "OW-first-fin-billing": [
+     0,
+     true
+    ],
+    "OW-first-legal-ip": [
+     0,
+     true
+    ],
+    "OW-first-mkt-email": [
+     0,
+     false
+    ],
+    "OW-first-mkt-social-reddit": [
+     0,
+     true
+    ],
+    "OW-first-legal-compliance": [
+     0,
+     false
+    ],
+    "OW-first-cs-voc": [
+     1,
+     false
+    ],
+    "OW-first-design-illustrator": [
+     2,
+     false
+    ],
+    "OW-first-eng-backend": [
+     0,
+     false
+    ],
+    "OW-first-mkt-social-youtube": [
+     0,
+     false
+    ],
+    "OW-first-product-pm-api": [
+     0,
+     true
+    ],
+    "OW-first-qa-e2e": [
+     0,
+     true
+    ],
+    "OW-first-product-pm-apps": [
+     2,
+     false
+    ],
+    "OW-first-qa-exploratory": [
+     2,
+     false
+    ],
+    "OW-first-rnd-experiment": [
+     3,
+     false
+    ],
+    "OW-first-sales-closer": [
+     0,
+     true
+    ],
+    "OW-first-sales-lead-research": [
+     1,
+     false
+    ],
+    "OW-first-sales-partnerships": [
+     1,
+     false
+    ],
+    "OW-qr-help-pages": [
+     0,
+     false
+    ],
+    "OW-first-qa-usability": [
+     0,
+     false
+    ],
+    "K016": [
+     1,
+     false
+    ],
+    "K017": [
+     1,
+     false
+    ],
+    "K018": [
+     0,
+     true
+    ],
+    "K024": [
+     0,
+     true
+    ],
+    "K047": [
+     1,
+     true
+    ],
+    "R-hq-chief-20261208": [
+     0,
+     false
+    ],
+    "OW-first-cs-incident-comms": [
+     1,
+     true
+    ],
+    "OW-first-design-motion": [
+     2,
+     false
+    ],
+    "OW-first-eng-ml": [
+     2,
+     false
+    ],
+    "OW-first-exec-chief-of-staff": [
+     2,
+     false
+    ],
+    "OW-first-exec-dri-keeper": [
+     0,
+     true
+    ],
+    "OW-first-fin-tax": [
+     0,
+     true
+    ],
+    "OW-first-eng-sre": [
+     3,
+     false
+    ],
+    "OW-first-cs-gate": [
+     0,
+     true
+    ],
+    "OW-first-eng-database": [
+     2,
+     false
+    ],
+    "OW-first-mkt-ads": [
+     3,
+     false
+    ],
+    "OW-first-product-gate": [
+     0,
+     true
+    ],
+    "OW-first-reply-set": [
+     0,
+     false
+    ],
+    "OW-first-rnd-idea-generator": [
+     3,
+     false
+    ],
+    "OW-first-sale-gaps": [
+     0,
+     true
+    ],
+    "OW-first-sales-deal-desk": [
+     0,
+     false
+    ],
+    "OW-first-rnd-revenue-modeller": [
+     1,
+     false
+    ],
+    "OW-mapstory-buyer-page": [
+     2,
+     false
+    ]
+   },
+   "started": "2027-01-02T16:55:44Z"
   }
  ],
  "log": [
@@ -9942,6 +10231,26 @@
     "R02-new-order-checklist-20270102"
    ],
    "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T16:55:44Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T16:55:44Z",
+   "event": "started",
+   "id": "AR071",
+   "agent": "Kalpa",
+   "line": "Every claim, price, and UNVERIFIED tag must cite its exact source file; omit any uncited claim or declare INSUFFICIENT DATA if files are missing.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

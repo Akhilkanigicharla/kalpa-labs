@@ -10449,6 +10449,38 @@
    "rice": 0.0,
    "id": "IDEA0652",
    "at": "2027-01-02T16:28:14Z"
+  },
+  {
+   "title": "Implement a 'First Contact Resolution' Protocol for Support",
+   "kind": "process",
+   "why": "The Support agent role has the lowest performance (3.0 stars) and the lowest success rate (1/9 tasks good). Improving this directly reduces churn and increases reliability, which is a core value proposition for Kalpa Labs.",
+   "by": "cs-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0653",
+   "at": "2027-01-02T16:55:48Z"
+  },
+  {
+   "title": "Standardize Help Documentation Quality",
+   "kind": "content",
+   "why": "Help docs writer has a moderate success rate (2/6 good) and 3.5 stars. High-quality docs reduce support load (linking to the support issue) and improve the professional image of the 'exam kits' and 'APIs' sold worldwide.",
+   "by": "cs-gate",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0654",
+   "at": "2027-01-02T16:55:48Z"
   }
  ]
 }

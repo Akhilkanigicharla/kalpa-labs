@@ -1229,7 +1229,7 @@
    "id": "S9cfd5cc5",
    "product": "hq-site",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "Preload fonts on the home page to reduce CLS",
    "why": "The 404 page preloads fonts with a comment explaining it fixes CLS (0.10-0.12), but the home page does not. Preloading the same fonts on the home page will prevent layout shift when the web fonts arrive, improving the Lighthouse performance score.",
    "evidence": "lighthouse: Minimize main-thread work (score 0.00) 6.9 s",
@@ -1240,7 +1240,10 @@
    "check": "Lighthouse performance audit for Cumulative Layout Shift (CLS) should show 0 or near-0, and the font files should appear as preloaded in the Network tab.",
    "model": "qwen/qwen3.8-27b",
    "created": "2026-12-29T04:26:45Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2027-01-02T06:29:23Z",
+   "quota_day": "2027-01-02"
   },
   {
    "id": "Sd4497a23",

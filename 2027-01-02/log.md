@@ -1,5 +1,5 @@
 # The gold brain's weekend relearn for Monday 2027-01-04
-Made 2027-01-02 03:16 UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.
+Made 2027-01-02 08:33 UTC on a cloud machine, market closed. Simulated lessons, plus the demo's own closed trades. Not a promise of profit.
 
 ## The brain that picks the lot
 - Kept for Monday: **the new brain**

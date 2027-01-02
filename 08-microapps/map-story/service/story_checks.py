@@ -113,6 +113,15 @@ def scene_texts(sc):
     return out
 
 
+def shared_names(i, sc, world):
+    """One line for each pin or route end whose bare town name fits towns in several countries."""
+    ends = [("pin", p.get("place")) for p in sc.get("pins") or [] if isinstance(p, dict)]
+    ends += [(f"route {e}", r.get(e)) for r in sc.get("routes") or [] if isinstance(r, dict) for e in ("from", "to")]
+    found = [(what, name, world.town_ambiguous(name, sc.get("view"))) for what, name in ends] if hasattr(world, "town_ambiguous") else []
+    return [f'Scene {i}: {what} "{name}" fits towns in more than one country ({", ".join(sorted(codes))}); '
+            f'name the one the brief means, as "{name}, CODE".' for what, name, codes in found if codes]
+
+
 def check(story, brief, world):
     """Problems as plain lines for the writer (empty list = fine)."""
     errs, seen = [], {}
@@ -126,24 +135,12 @@ def check(story, brief, world):
             place = pin.get("place")
             if not _coord_ok(place, brief):
                 errs.append(f"Scene {i}: pin {place} is typed coordinates; use the place's name from the map, or leave it out.")
-            elif isinstance(place, str) and getattr(world, "town_ambiguous", None):
-                amb = world.town_ambiguous(place, sc.get("view"))
-                if amb:
-                    c_list = ", ".join(sorted(amb))
-                    errs.append(f'Scene {i}: pin "{place}" fits towns in more than one country ({c_list}); name the one the brief means, as "{place}, CODE".')
-            if english and not _label_ok(place, pin.get("label"), world):
+            elif english and not _label_ok(place, pin.get("label"), world):
                 errs.append(f"Scene {i}: pin label \"{pin.get('label')}\" does not name its place \"{place}\".")
         for r in sc.get("routes") or []:
-            if isinstance(r, dict):
-                if not (_coord_ok(r.get("from"), brief) and _coord_ok(r.get("to"), brief)):
-                    errs.append(f"Scene {i}: a route starts or ends at typed coordinates; use place names from the map (via points may stay).")
-                for end in ("from", "to"):
-                    pt = r.get(end)
-                    if isinstance(pt, str) and getattr(world, "town_ambiguous", None):
-                        amb = world.town_ambiguous(pt, sc.get("view"))
-                        if amb:
-                            c_list = ", ".join(sorted(amb))
-                            errs.append(f'Scene {i}: route {end} "{pt}" fits towns in more than one country ({c_list}); name the country.')
+            if isinstance(r, dict) and not (_coord_ok(r.get("from"), brief) and _coord_ok(r.get("to"), brief)):
+                errs.append(f"Scene {i}: a route starts or ends at typed coordinates; use place names from the map (via points may stay).")
+        errs += shared_names(i, sc, world)
         dur = float(sc.get("duration") or 0) or 1.0
         words = len(str(sc.get("subtitle") or "").split())
         if words > WORDS_PER_SECOND * dur + 0.5:

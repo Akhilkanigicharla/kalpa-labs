@@ -7,7 +7,14 @@
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T02:15:50+00:00",
+ "touched": "2027-01-02T07:58:58+00:00",
  "world": "marketing",
- "at": "2026-12-24T22:37:57+00:00"
+ "at": "2026-12-24T22:37:57+00:00",
+ "money_score": 12,
+ "partner": "antigravity",
+ "needs_akhil": false,
+ "director": {
+  "why": "claude already holds this job (world marketing=2, direct revenue/checkout, urgent 2)",
+  "thread": "mission-map-story-faq"
+ }
 }

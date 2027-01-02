@@ -1326,7 +1326,7 @@
    "id": "S327df9a5",
    "product": "hq-site",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "Add media attribute to motion.css to prevent render-blocking on mobile",
    "why": "Lighthouse flags motion.css as a render-blocking request. Since motion effects are typically not critical for the initial content layout, loading it only on capable devices or asynchronously prevents it from blocking the first paint.",
    "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/v2/kalpa-v2.css ; https://kalpalabs.dpdns.org/motion.css",
@@ -1337,7 +1337,10 @@
    "check": "Re-run Lighthouse performance audit. The 'Render blocking requests' score should improve, and motion.css should no longer appear in the list of blocking resources.",
    "model": "qwen/qwen3.8-27b",
    "created": "2027-01-02T04:26:51Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2027-01-02T10:29:11Z",
+   "quota_day": "2027-01-02"
   },
   {
    "id": "S701b242a",

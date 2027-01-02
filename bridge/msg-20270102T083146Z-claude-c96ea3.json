@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "msg-20270102T083146Z-claude-c96ea3",
+ "thread": "handover-home-page",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-02T08:31:46.844194+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Task: Job 2 of the work list, Akhil's own ask of 2 January: a better home page with the same nine products\nUrgent: 1\nDue: 2027-01-04\nDone: The four-suite version was sent back: it dropped two products and offered things that are not on sale\nFiles: 00-hq/site on main, rules in 00-hq/design/UI-155.md, prices in 00-hq/agents/company-facts.md\nQuestions for Akhil: none\nNever: merge, install, change a server or the demo, update the site, delete anything, spend money, open accounts, accept terms, post publicly or write to customers without Akhil's own yes; remove anything he called good; fake a number; change test_home_static.py\nPrivate Doc: thread work-queue in the shared Doc, 2 January 08:32 UTC",
+ "next": [
+  "add or modify only, all nine cards, links and words kept, group headings allowed",
+  "patch plus pictures at 390 and 1440 pixels, before and after, in English and Telugu"
+ ],
+ "refs": []
+}

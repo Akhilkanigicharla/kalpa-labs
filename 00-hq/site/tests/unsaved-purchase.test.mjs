@@ -19,13 +19,13 @@ const STORES = {
 };
 
 // A stand-in page: every id exists, starts hidden or shown as the real page has it, and remembers what was done to it.
-function standIn(src, { page = "", shown = [], store = "refuses", replies = {}, search = "", referrer = "" } = {}) {
+function standIn(src, { page = "", shown = [], store = "refuses", replies = {}, search = "", referrer = "", fonts } = {}) {
   const els = {}, listeners = {}, sent = [], state = { replaced: null };
   const mk = (id) => ({ id, hidden: !shown.includes(id), value: "", textContent: "", className: "", checked: false, disabled: false, href: "", on: {},
     addEventListener(t, f) { this.on[t] = f; }, focus() {}, scrollIntoView(o) { this.scrolled = o; }, select() {}, replaceChildren() {}, appendChild() {}, prepend() {}, remove() {}, click() {},
-    setAttribute() {}, querySelector: () => mk("x") });
+    setAttribute() {}, getBoundingClientRect() {}, querySelector: () => mk("x") });
   const $ = (id) => (els[id] ||= mk(id));
-  const document = { referrer, body: { getAttribute: () => page, appendChild() {} }, getElementById: $, createElement: () => mk("new"),
+  const document = { referrer, fonts, body: { getAttribute: () => page, appendChild() {} }, getElementById: $, createElement: () => mk("new"),
     addEventListener: (t, f) => { (listeners[t] ||= []).push(f); } };
   const fetchFn = async (url, init) => { const body = JSON.parse(init.body); sent.push({ url, body });
     const [status, json] = (replies[url] || (() => [500, {}]))(body); return { ok: status === 200, status, json: async () => json, headers: { get: () => "" }, blob: async () => ({}) }; };
@@ -112,10 +112,13 @@ test("Map Story video: the 'Already paid?' line opens by itself only for a buyer
   for (const from of ["", "https://kalpa.test/map-story/", "https://kalpa.test/apps/pay/chartstory-in/", "https://evil.test/apps/pay/mapstory-video-in/", "https://kalpa.test/"]) assert.equal(open(from), false, from || "straight here");
 });
 
-test("Map Story video: opened by itself, the line comes onto the screen when it does not fit there, and nothing moves for a new buyer", () => {
-  const fold = (referrer) => standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf", "paidFold"], referrer }).$("paidFold");
-  assert.deepEqual(fold("https://kalpa.test/apps/pay/mapstory-video-in/").scrolled, { block: "nearest" }, "nearest: no scroll when it is already fully on the screen");
-  assert.equal(fold("").scrolled, undefined);
+test("Map Story video: opened by itself, the line comes onto the screen when it does not fit there, and nothing moves for a new buyer", async () => {
+  let fontsIn; const fonts = { ready: new Promise((r) => { fontsIn = r; }) };   // a late font moves the text, so the page waits for it
+  const fold = (referrer, f) => standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf", "paidFold"], referrer, fonts: f }).$("paidFold");
+  const PAY = "https://kalpa.test/apps/pay/mapstory-video-in/", late = fold(PAY, fonts), old = fold(PAY), fresh = fold("");
+  await tick(); assert.equal(late.scrolled, undefined, "not before the fonts are in"); assert.equal(late.open, true);
+  fontsIn(); await tick(); assert.deepEqual(late.scrolled, { block: "nearest" }, "nearest: no scroll when it is already fully on the screen");
+  assert.deepEqual(old.scrolled, { block: "nearest" }, "a browser that cannot tell about fonts"); assert.equal(fresh.scrolled, undefined);
 });
 
 test("Map Story video: once the payment is in hand the page no longer asks 'Already paid?'", async () => {

@@ -110,7 +110,30 @@ def has(expect, ans):
     return re.search((r"(?<![-\d.])" if e[:1].isdigit() else "") + re.escape(e), money(ans)) is not None
 
 
+def probe(post_=None):
+    """One tiny call to each model before a set (2 Jan 2027, Antigravity: some free services refill only at 00:00 UTC). The set
+    runs only when at least two families answer and one of them is not a small model; else it is not run, so missing answers
+    are never counted as the record's own mistakes. Returns (ok, answered)."""
+    answered = []
+    for fam, key, url, model in MODELS:
+        if not os.environ.get(key) or ("{CLOUDFLARE" in url and not os.environ.get("CLOUDFLARE_ACCOUNT_ID")):
+            continue
+        try:
+            if ((post_ or post)(key, url, model, [{"role": "user", "content": "Reply with the word ok."}]) or "").strip():
+                answered.append(f"{fam}:{model}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  probe {model}: {type(e).__name__} {getattr(e, 'code', '')}", file=sys.stderr)
+    fams = {a.split(":")[0] for a in answered}
+    big = [a for a in answered if not any(x in a for x in SMALL)]
+    print(f"PROBE: {len(answered)} models answered ({', '.join(answered) or 'none'})", flush=True)
+    return len(fams) >= 2 and bool(big), answered
+
+
 def main(which):
+    ok, _ = probe()
+    if not ok:
+        print("NOT RUN: fewer than two model families answer, or only small models; run again after the free limits refill")
+        return 2
     qs = json.load(open(os.path.join(HERE, "questions.json"), encoding="utf-8"))
     idx = json.load(open(os.path.join(HERE, "index.json"), encoding="utf-8"))
     sets, failed = (["tune", "unseen"] if which == "all" else [which]), False

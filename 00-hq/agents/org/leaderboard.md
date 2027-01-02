@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-02T18:23:38Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-02T19:00:15Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@ _Updated 2027-01-02T18:23:38Z. Stars from reviewer scores, real outcomes and Sir
 | 5 | Product and UI designer (`design-ui`) | Design | ★★★★ 4.0 provisional | 8 (8) | keep |
 | 6 | Brand designer (`design-brand`) | Design | ★★★★ 4.0 provisional | 8 (8) | keep |
 | 7 | Voice and narration (`content-voice`) | Content | ★★★★ 4.0 provisional | 8 (8) | keep |
-| 8 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
+| 8 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★ 4.0 provisional | 8 (8) | keep |
 | 9 | Video producer and editor (`content-video`) | Content | ★★★★ 4.0 provisional | 9 (8) | keep |
 | 10 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★ 4.0 | 12 (10) | keep |
 | 11 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 59 (35) | keep |
@@ -21,7 +21,7 @@ _Updated 2027-01-02T18:23:38Z. Stars from reviewer scores, real outcomes and Sir
 | 15 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 61 (26) | keep |
 | 16 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 17 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
-| 18 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 86 (29) | keep |
+| 18 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 87 (30) | keep |
 | 19 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 5 (3) | keep |
 | 20 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
 | 21 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 3 (2) | keep |
@@ -38,7 +38,7 @@ _Updated 2027-01-02T18:23:38Z. Stars from reviewer scores, real outcomes and Sir
 | 32 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★ 3.0 | 13 (5) | keep |
 | 33 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★½ 2.5 | 18 (5) | keep |
 | 34 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
-| 35 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 29 (6) | keep |
+| 35 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 30 (7) | keep |
 | 36 | SEO specialist (`mkt-seo`) | Marketing | ★★★ 3.0 | 36 (7) | keep |
 | 37 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
 | 38 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (4) | keep |

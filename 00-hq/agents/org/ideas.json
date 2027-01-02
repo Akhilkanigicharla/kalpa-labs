@@ -10545,6 +10545,22 @@
    "rice": 0.0,
    "id": "IDEA0658",
    "at": "2027-01-02T18:24:09Z"
+  },
+  {
+   "title": "Launch a 'Support Reliability' API for Exam Kit Users",
+   "kind": "api",
+   "why": "Kalpa sells exam kits and apps. Given the low 'good' task ratio for support agents (1/9), there is a risk of poor customer experience. A simple API that provides status updates or automated FAQ resolution for common support issues can reduce manual load and improve perceived reliability, potentially justifying a premium tier or reducing refund rates.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0659",
+   "at": "2027-01-02T19:00:16Z"
   }
  ]
 }

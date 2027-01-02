@@ -3679,7 +3679,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K011",
   "lane": "oldest",
@@ -3694,6 +3694,9 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-K011.md"
+  "output": "00-hq/knowledge/L-K011.md",
+  "reviewed": "2027-01-02T08:36:55Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  }
 ]

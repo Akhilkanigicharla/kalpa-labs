@@ -4846,7 +4846,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ts-dsc-sgt Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ts-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft provides only 10 questions instead of the required 15, so it is incomplete and needs additional original questions to meet the task.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/exam-kits/exams/ts-dsc-sgt.json",
    "03-kits/ACCEPTANCE.md",
@@ -4868,7 +4868,10 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/B3-Q25.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-02T08:36:55Z",
+  "review_note": "free editor (openai/gpt-oss-20b): Draft contains only 10 questions, but the task requires 15 original questions.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "B3-Q26",

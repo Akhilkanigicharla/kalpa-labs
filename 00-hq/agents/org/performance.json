@@ -1,13 +1,13 @@
 {
- "at": "2027-01-02T07:58:21Z",
+ "at": "2027-01-02T08:36:58Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 56,
-   "rejected": 32
+   "n": 57,
+   "rejected": 33
   },
   {
    "agent": "Chief of staff",
@@ -53,9 +53,9 @@
    "agent": "Product manager, browser extensions",
    "role": "product-pm-extensions",
    "dept": "product",
-   "stars": 3.0,
+   "stars": 2.5,
    "n": 18,
-   "rejected": 12
+   "rejected": 13
   },
   {
    "agent": "Product manager, apps and micro-apps",
@@ -86,7 +86,7 @@
    "role": "product-analyst",
    "dept": "product",
    "stars": 3.5,
-   "n": 1,
+   "n": 2,
    "rejected": 1
   },
   {
@@ -542,8 +542,8 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 2.5,
-   "n": 27,
-   "rejected": 25
+   "n": 28,
+   "rejected": 26
   },
   {
    "agent": "Translator (Telugu and Hindi)",
@@ -725,8 +725,8 @@
    "agent": "Deal desk",
    "role": "sales-deal-desk",
    "dept": "sales",
-   "stars": 3.0,
-   "n": 1,
+   "stars": 3.5,
+   "n": 2,
    "rejected": 1
   },
   {
@@ -830,7 +830,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 103,
+   "n": 104,
    "rejected": 17
   },
   {
@@ -858,17 +858,17 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-02T07:58:21Z",
+ "updated": "2027-01-02T08:36:58Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 56,
+   "tasks": 57,
    "good": 23,
    "stars": 3.5,
-   "score": 3.5,
-   "rank_score": 0.2917,
+   "score": 3.49,
+   "rank_score": 0.2862,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -937,10 +937,10 @@
    "name": "Product manager, browser extensions",
    "dept": "product",
    "tasks": 18,
-   "good": 6,
-   "stars": 3.0,
-   "score": 2.87,
-   "rank_score": 0.1628,
+   "good": 5,
+   "stars": 2.5,
+   "score": 2.73,
+   "rank_score": 0.125,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -984,11 +984,11 @@
   "product-analyst": {
    "name": "Product analyst",
    "dept": "product",
-   "tasks": 1,
-   "good": 0,
+   "tasks": 2,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.28,
-   "rank_score": 0.0,
+   "score": 3.43,
+   "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1668,11 +1668,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 27,
+   "tasks": 28,
    "good": 2,
    "stars": 2.5,
-   "score": 2.59,
-   "rank_score": 0.0206,
+   "score": 2.6,
+   "rank_score": 0.0198,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1944,11 +1944,11 @@
   "sales-deal-desk": {
    "name": "Deal desk",
    "dept": "sales",
-   "tasks": 1,
-   "good": 0,
-   "stars": 3.0,
-   "score": 3.25,
-   "rank_score": 0.0,
+   "tasks": 2,
+   "good": 1,
+   "stars": 3.5,
+   "score": 3.4,
+   "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2100,11 +2100,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 103,
-   "good": 82,
+   "tasks": 104,
+   "good": 83,
    "stars": 4.0,
    "score": 4.02,
-   "rank_score": 0.7083,
+   "rank_score": 0.711,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2257,8 +2257,8 @@
  },
  "company_mean": 0.578,
  "dept_mean": {
-  "exec": 0.59,
-  "product": 0.398,
+  "exec": 0.589,
+  "product": 0.385,
   "rnd": 0.519,
   "eng": 0.425,
   "quality": 0.442,
@@ -2266,9 +2266,9 @@
   "design": 0.866,
   "content": 0.585,
   "marketing": 0.583,
-  "sales": 0.554,
+  "sales": 0.567,
   "customer": 0.533,
   "finance": 0.452,
-  "legal": 0.732
+  "legal": 0.733
  }
 }

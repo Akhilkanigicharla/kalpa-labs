@@ -5,11 +5,11 @@ on:
     branches: [gold-hedge-90]
     paths: [".github/workflows/gold-first-step.yml"]
 permissions: { contents: read, actions: read }
-concurrency: { group: gold-first-step, cancel-in-progress: true }
+concurrency: { group: "gold-first-step-${{ github.sha }}", cancel-in-progress: false }
 defaults: { run: { working-directory: 07-trading } }
 jobs:
   one:
-    strategy: { fail-fast: false, matrix: { test: [tenday, selfupd, fourteen] } }
+    strategy: { fail-fast: false, matrix: { test: [rest] } }
     name: ${{ matrix.test }}
     env: { KALPA_FIRST_STEP: cost }
     runs-on: ubuntu-latest
@@ -43,15 +43,15 @@ jobs:
         with: { pattern: "{kronos,prep,tabicl,model}", path: /tmp/f14, run-id: "53115945368", github-token: "${{ github.token }}" }
       - run: |
           python3 -c "import pandas as pd; d = pd.read_csv('/tmp/in/outside.csv')[['date', 'gvz']].dropna(); d.to_csv('/tmp/gvz.csv', index=False)"
-          P=/tmp/in/oanda_m1_vol.parquet; E=/tmp/in/outside.csv; M=/tmp/in/macro.csv; R="python3 -u -W ignore research"
-          case ${{ matrix.test }} in
-            tenday) $R/ten_a_day.py join /tmp/preds /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out;;
-            selfupd) $R/self_update.py join /tmp/preds /tmp/upd /tmp/in/fx $P $E $M /tmp/out;;
-            fourteen) $R/fourteen.py test /tmp/in/fb $P /tmp/in/fx $E $M /tmp/in/gc.csv /tmp/in/flow /tmp/f14/kronos/kronos.csv /tmp/f14/prep /tmp/out /tmp/f14/tabicl/tabicl.npz /tmp/f14/model/model.csv;;
-            e8) $R/gold_brain.py /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out /tmp/out/lot.mqh;;
-            grid) $R/real_grid.py /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out;;
-            onebot) $R/one_bot.py /tmp/preds /tmp/in/fb $P /tmp/in/fx $E $M /tmp/gvz.csv /tmp/out;;
-            lot) $R/relearn_or_not.py lot /tmp/in/fb /tmp/in/fx $P $E $M;;
-            half) $R/relearn_or_not.py join /tmp/preds /tmp/new /tmp/in/fx $P $E $M;;
-            rest) $R/rest_rule.py /tmp/preds /tmp/in/fx $P $E $M;;
+          P=/tmp/in/oanda_m1_vol.parquet; E=/tmp/in/outside.csv; M=/tmp/in/macro.csv; r() { python3 -u -W ignore "research/$1" "${@:2}"; }
+          case "${{ matrix.test }}" in
+            tenday) r ten_a_day.py join /tmp/preds /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/gvz.csv /tmp/out;;
+            selfupd) r self_update.py join /tmp/preds /tmp/upd /tmp/in/fx "$P" "$E" "$M" /tmp/out;;
+            fourteen) r fourteen.py test /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/in/gc.csv /tmp/in/flow /tmp/f14/kronos/kronos.csv /tmp/f14/prep /tmp/out /tmp/f14/tabicl/tabicl.npz /tmp/f14/model/model.csv;;
+            e8) r gold_brain.py /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/gvz.csv /tmp/out /tmp/out/lot.mqh;;
+            grid) r real_grid.py /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/gvz.csv /tmp/out;;
+            onebot) r one_bot.py /tmp/preds /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/gvz.csv /tmp/out;;
+            lot) r relearn_or_not.py lot /tmp/in/fb /tmp/in/fx "$P" "$E" "$M";;
+            half) r relearn_or_not.py join /tmp/preds /tmp/new /tmp/in/fx "$P" "$E" "$M";;
+            rest) r rest_rule.py /tmp/preds /tmp/in/fx "$P" "$E" "$M";;
           esac

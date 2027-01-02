@@ -1244,23 +1244,23 @@
   "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): Each chapter contains only 5 headings instead of the required 6.",
   "status": "todo",
   "created": "2026-12-26T02:47:26+00:00",
-  "updated": "2027-01-02T00:20:46Z",
+  "updated": "2027-01-02T00:51:12Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
    "usefulness": 4,
-   "complete": 3,
-   "rules": 2
+   "complete": 5,
+   "rules": 5
   },
-  "tries": 2,
+  "tries": 1,
   "editor_fix": 1,
   "reviewed": "2026-12-28T07:27:59Z",
   "review_note": "free editor accepted (gemma-4-31b-it): The draft correctly provides six headings per chapter with all required components and adheres to all constraints.",
   "closed_by": "closer (free models)",
-  "vigil_notes": "FIX:\n- Add an OKR entry for the book project with a unique number and target date.\n- Assign an owner role (e.g., “Content Lead”) to the OKR.\n- Include a gate decision verdict (go/kill/hold/recycle) with a brief reason citing the evidence (e.g., “go – schedule aligns with Akhil’s approval timeline”).\n- Ensure the verdict and reason are placed in a separate “Gate Decision” section after the schedule.\n- Verify that any new statements follow the UNVERIFIED marking rule if not sourced.",
+  "vigil_notes": "Moved to another model after qwen/qwen3.8-27b failed this job three times. Last reason: FIX:\n- 5 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out",
   "reopened": 1,
   "read": [
    "03-kits/research/factcheck/free_model_check.py",
@@ -1268,8 +1268,10 @@
    "04-extensions/chat-vault/tests/model-check.mjs",
    "00-hq/launch/check.py"
   ],
-  "draft_prev": "Book 17 of 22: Study habits book.\nDraft: 21 Feb 2027 (**UNVERIFIED**)\nBuyer check: 24 Feb 2027 (**UNVERIFIED**)\nShown to Akhil: 26 Feb 2027 (**UNVERIFIED**)\nPublish: 28 Feb 2027 (**UNVERIFIED**, only after Akhil's yes)\n\nChapter 1: Pretesting and learning from mistakes\n\n| Heading | Question | Exercise | Proof Method |\n| :--- | :--- | :--- | :--- |\n| Pretesting | Does guessing before reading help? | Take a quiz before reading the chapter. | Compare scores of pre-tested vs non-pre-tested sessions. |\n| Error Analysis | Why did I get this wrong? | Write the correct logic next to every mistake. | Track the reduction in similar mistakes over a week. |\n| Gap Detection | What do I not know? | List topics missed in a practice test. | Check if unknown topics move to known after study. |\n| Immediate Feedback | How fast should I fix errors? | Check answers immediately after a practice set. | Compare retention of immediate vs delayed feedback. |\n| Active Retrieval | Can I recall without notes? | Close the book and write everything known. | Compare the written list to the actual textbook. |\n| Error Patterns | Am I repeating mistakes? | Categorize errors (e.g., reading vs logic). | Track if specific error categories decrease over time. |\n\nStudy concepts: UNKNOWN\n\nChapter 2: The last month, mock tests and steady habits\n\n| Heading | Question | Exercise | Proof Method |\n| :--- | :--- | :--- | :--- |\n| Mock Simulation | Can I handle the exam clock? | Take a full-length test with a timer. | Compare mock timing to the actual exam duration. |\n| Environment Control | Does my surroundings matter? | Study in a room similar to the exam hall. | Compare performance in quiet vs noisy settings. |\n| Review Habits | Is testing enough? | Spend double the test time reviewing answers. | Compare scores after review-heavy vs review-light sessions. |\n| Daily Consistency | Is daily work better than cramming? | Study for 2 hours every day for a month. | Compare daily progress to a single long study session. |\n| Sleep Hygiene | Does rest help memory? | Maintain a fixed 7-hour sleep schedule. | Check the link between sleep hours and test scores. |\n| Tapering | Should I push hard at the end? | Reduce study intensity 48 hours before the exam. | Compare mental clarity on exam day vs high-intensity days. |\n\nStudy concepts: UNKNOWN",
-  "best_rank": 20
+  "moved": true,
+  "avoid_models": [
+   "qwen/qwen3.8-27b"
+  ]
  },
  {
   "id": "OW-book-13-recipes",
@@ -1307,18 +1309,18 @@
   "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The table contains 56 jobs instead of the requested 50.",
   "status": "todo",
   "created": "2026-12-26T02:47:31+00:00",
-  "updated": "2027-01-02T00:32:51Z",
+  "updated": "2027-01-02T00:53:19Z",
   "kind": "reasoning",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 4,
+   "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
-  "tries": 1,
+  "tries": 2,
   "reviewed": "2026-12-28T04:54:24Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides a clear, internally focused plan with sample content and proper caveats, containing no invented data or unsafe information.",
   "closed_by": "closer (free models)",
@@ -1330,7 +1332,10 @@
    "06-finops/consulting/p2_guardrails/templates/prompt-injection-data-leak-tests.md"
   ],
   "output": "00-hq/knowledge/OW-book-21-prompts.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- 6 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out",
+  "draft_prev": "# AI Prompt Workbook — Raw Material (Book 21 of 22)\n\n**Status:** Raw material only — not the finished book. Publishing waits for Akhil's yes.  \n**Planned publish date:** 14 Mar 2027 — **UNVERIFIED** (only after Akhil's yes)  \n**Internal schedule:** Draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar — **UNVERIFIED** (not in repo files)  \n**Book title \"Book 21 of 22\" and \"50 Everyday Jobs\":** **UNVERIFIED** (not in repo files)  \n**No brand names, no private data, plain English.** Claims without a repo source are marked **UNKNOWN**.\n\n---\n\n## 50 Everyday Jobs — Weak Request, What's Missing, How to Check\n\n| # | Job | Weak Request (what most people type) | What's Missing | How to Check the Answer |\n|---|-----|--------------------------------------|----------------|-------------------------|\n| 1 | Weekly status update | \"Write my status update\" | Context: what changed, blockers, next steps, audience | Read it aloud — does a teammate know what you did, what's stuck, and what's next without asking? |\n| 2 | Summarize email thread | \"Summarize this thread\" | Decision needed, action items, who owns what, deadlines | Forward the summary to a colleague — can they act on it without reading the original? |\n| 3 | Project brief | \"Write a brief for my project\" | Problem statement, success metrics, constraints, stakeholders, timeline | Hand it to someone new — can they explain the project back in two sentences? |\n| 4 | Meeting agenda | \"Make an agenda for tomorrow's meeting\" | Desired outcomes, time boxes, pre-reads, decision points, owner per item | Run the meeting — did every item get a decision or a clear next owner? |\n| 5 | Follow-up email | \"Write a follow-up email\" | Reference to prior conversation, specific ask, deadline, easy reply path | Send to yourself — would you reply within 5 minutes? |\n| 6 | Proposal from notes | \"Turn these notes into a proposal\" | Client problem, your approach, pricing logic, timeline, risks, next step | Ask a peer: \"Would you sign this?\" Note where they hesitate. |\n| 7 | Explain technical concept | \"Explain this to a non-technical person\" | Audience knowledge level, analogy, why it matters, one concrete example | Read it to a non-technical friend — can they explain it back? |\n| 8 | Contract review | \"Check this contract for issues\" | Your role, jurisdiction, deal-breakers, fallback positions, questions for legal | Highlight every clause you'd change — does the list match your deal-breakers? |\n| 9 | Sprint backlog | \"Plan the next sprint\" | Capacity, carry-over, priority order, definition of done, dependencies | At sprint end — did the team finish what they committed to without heroics? |\n| 10 | Job description | \"Write a job description for a developer\" | Real day-to-day, must-haves vs nice-to-haves, team context, salary band, hiring stages | Post it — do qualified candidates apply, or only mismatches? |\n| 11 | Performance review | \"Write a performance review\" | Specific examples, impact, growth areas tied to role, calibration with peers | Share with the reviewee — do they recognize themselves and see a path forward? |\n| 12 | Presentation outline | \"Outline a presentation on Q3 results\" | Audience, one key message, data that supports it, story arc, time limit | Present to a colleague — can they state the key message after 30 seconds? |\n| 13 | Debug code error | \"Fix this error\" | Full stack trace, environment, recent changes, expected vs actual behavior | Run the fix — does the test pass and no new failures appear? |\n| 14 | Write unit tests | \"Write tests for this function\" | Edge cases, happy path, error paths, mocking strategy, coverage target | Run mutation testing — do the tests catch introduced bugs? |\n| 15 | Document API endpoint | \"Document this endpoint\" | Auth, request/response schemas, error codes, rate limits, example calls | Give to a new developer — can they make a successful call in 5 minutes? |\n| 16 | Refactor function | \"Clean up this code\" | Current behavior (tests), performance budget, naming conventions, scope of change | Run benchmarks and full suite — behavior unchanged, faster or clearer? |\n| 17 | Estimate feature effort | \"How long will this take?\" | Definition of done, team velocity, unknowns, dependencies, buffer | Track actuals — was the estimate within 20%? |\n| 18 | Release notes | \"Write release notes for v2.3\" | User-facing changes, upgrade steps, known issues, links to docs | Send to support — do they get fewer \"what changed?\" tickets? |\n| 19 | Incident runbook | \"Create a runbook for this alert\" | Symptoms, diagnosis steps, escalation paths, rollback, post-incident steps | Run a fire drill — does a new on-call engineer resolve it in target time? |\n| 20 | Database schema | \"Design a schema for orders\" | Access patterns, query shapes, consistency needs, growth, migration path | Load test — does it handle 10x projected load without schema changes? |\n| 21 | SQL query | \"Write a query for monthly revenue\" | Grain, filters, time zone, handling nulls, performance on production volume | EXPLAIN ANALYZE — does it use indexes and finish in <500ms? |\n| 22 | CI/CD config | \"Set up a pipeline for this repo\" | Environments, test stages, approval gates, rollback, secrets handling | Push a bad commit — does it stop at the right gate? |\n| 23 | Pull request review | \"Review this PR\" | Context, testing done, screenshots, risk level, specific questions | Merge — does production stay healthy and does the author learn something? |\n| 24 | Post-mortem | \"Write a post-mortem for the outage\" | Timeline, root cause, impact, action items with owners, prevention | Re-read in 30 days — are action items done and did similar incidents stop? |\n| 25 | Quarterly roadmap | \"Plan Q2 roadmap\" | Strategy link, capacity, dependencies, risks, success metrics, review cadence | End of quarter — did you ship the top 3 priorities? |\n| 26 | Weekly meal plan | \"Plan meals for the week\" | Dietary needs, prep time, budget, leftovers strategy, shopping list | Cook it — does the fridge empty without waste and no takeout orders? |\n| 27 | Grocery list from recipes | \"Make a grocery list from these recipes\" | Servings, pantry check, store layout, substitutions, quantities | Shop once — did you buy everything and nothing extra? |\n| 28 | Bedtime story | \"Write a bedtime story for my 5-year-old\" | Child's interests, length, tone, recurring characters, moral or just fun | Read it — does the child ask for it again or fall asleep mid-way? |\n| 29 | Homework help | \"Explain this math problem\" | Grade level, curriculum, step-by-step vs answer, common misconceptions | Child solves a similar problem alone — do they get it right? |\n| 30 | Weekend trip itinerary | \"Plan a weekend trip to the mountains\" | Travel time, budget, activity level, weather backup, food options, packing | Go on the trip — did you feel rushed, bored, or surprised by gaps? |\n| 31 | Compare insurance | \"Compare these two policies\" | Coverage details, exclusions, deductibles, claim process, premium trajectory | File a hypothetical claim — does the policy cover what you assumed? |\n| 32 | Complaint letter | \"Write a complaint letter\" | Facts, dates, evidence, desired resolution, deadline, escalation path | Send it — do you get a substantive response within the deadline? |\n| 33 | Household budget | \"Make a monthly budget\" | Income, fixed vs variable, savings goals, irregular expenses, review rhythm | Track 3 months — does actual spending stay within 10% of plan? |\n| 34 | Birthday party plan | \"Plan a 7-year-old's birthday party\" | Guest count, venue, theme, food allergies, timeline, backup plan | Party day — do kids stay engaged and parents know pickup time? |\n| 35 | Thank-you note | \"Write a thank-you note\" | Specific gift/act, why it mattered, personal detail, warmth without fluff | Recipient mentions it later — did it land? |\n| 36 | Organize digital photos | \"Organize my photo library\" | Folder logic, naming, deduplication, backup, search tags | Search for \"beach 2023\" — do you find the right p",
+  "best_rank": 20
  },
  {
   "id": "OW-book-19-icons",

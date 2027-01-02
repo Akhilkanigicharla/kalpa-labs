@@ -11737,7 +11737,7 @@
    "00-hq/knowledge/M-hq-site-2026w53-telugu-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-hindi-r2.md"
   ],
-  "updated": "2027-01-02T06:54:39Z",
+  "updated": "2027-01-02T07:25:06Z",
   "model": "@cf/zai-org/glm-4.7-flash",
   "vmodel": "openai/gpt-oss-20b",
   "role": "mkt-gate",

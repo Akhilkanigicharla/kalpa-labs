@@ -3652,7 +3652,7 @@
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K009",
   "lane": "oldest",
-  "updated": "2027-01-02T05:26:11Z",
+  "updated": "2027-01-02T05:53:09Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
   "lint_last": [

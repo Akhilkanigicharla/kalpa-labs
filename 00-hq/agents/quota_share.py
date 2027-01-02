@@ -83,7 +83,8 @@ def refresh(fetch=None, now=None, folder=None, world=None, env=None):
     env = os.environ if env is None else env
     try:
         hdr = {"User-Agent": "kalpa-agents", "x-kalpa-key": env[LOAD_KEY_ENV]}
-        body = fetch(LOAD_URL, hdr) if fetch else urllib.request.urlopen(urllib.request.Request(LOAD_URL, headers=hdr), timeout=5).read()
+        req = urllib.request.Request(LOAD_URL, headers=hdr)
+        body = fetch(LOAD_URL, hdr) if fetch else urllib.request.urlopen(req, timeout=5).read()
         n = int(_json.loads(body)["open"])
     except Exception:  # noqa: BLE001
         n = 0

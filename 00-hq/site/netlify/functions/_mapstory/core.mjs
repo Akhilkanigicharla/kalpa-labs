@@ -277,6 +277,7 @@ export async function skillFile(req, { env = process.env, store, ip, fetchImpl =
 // count: no order, brief or payment ID. Every order is read (Netlify's list fetches all pages); cached a minute.
 const OPEN = new Set(["queued", "drafting", "rendering", "revise"]);
 let loadCache = null;
+// In: the request (x-kalpa-key header) and {store, ip, env, now}. Out: 200 {open, at}, 404, 429 or 503.
 export async function openLoad(req, { store, ip, env = process.env, now = Date.now() } = {}) {
   if (limited(ip, now, "ms-load", 30)) return json(429, { error: "Too many checks. Please wait a minute." });
   const key = String(env.MS_LOAD_KEY || "");
@@ -291,4 +292,5 @@ export async function openLoad(req, { store, ip, env = process.env, now = Date.n
   loadCache = { open, at: now };
   return json(200, loadCache, priv);
 }
+// For tests: forget the cached count.
 export const _resetLoad = () => { loadCache = null; };

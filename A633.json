@@ -2,10 +2,10 @@
  "id": "A633",
  "title": "Sale alert names what is owed, way back after paying, page watch (draft 420)",
  "next": [
-  "Draft 420 is green at 803d122 and waits for Akhil's yes to merge; no site deploy without his own yes. Antigravity read the fix at 7c5b7ba (same code as the head) on 1 Jan and found no fault; it could not check real payments or a real phone. With the next push: the log entry of 04:40 IST 1 Jan says 8 tests in unsaved-purchase.test.mjs, it is 7 (8 of 19 failed before the fix). Small and open: one wrong payment ID on the Map Story download page uses up to 4 of the 10 restore asks a minute. After the January site update: one real payment in a private window on a phone, then paste the payment ID on the order page."
+  "Draft 420 at d0468100 waits for Akhil's yes to merge; no site deploy without his own yes. The video order page now has 'Already paid? Bring back your order' above the form (pictures: branch shots/order-page). Antigravity read the box at 7c5b7ba; the order page change is newer and not yet read by it. Small and open: a buyer whose payment was brought back still reads 'Step 2: pay' above the form; one wrong payment ID on the Map Story download page uses up to 4 of the 10 restore asks a minute. After the January site update: one real payment in a private window on a phone, then paste the payment ID on the order page."
  ],
  "waits": "akhil",
  "status": "open",
- "touched": "2027-01-01T03:55:40+00:00",
+ "touched": "2027-01-02T08:23:25+00:00",
  "at": "2026-12-31T10:32:34+00:00"
 }

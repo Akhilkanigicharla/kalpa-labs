@@ -30,8 +30,9 @@ DAILY_RX = re.compile(r"per[- ]?day|daily", re.I)
 #   * always room for SPARE full videos, each with one retry, so a new order starts at once;
 #   * while paid orders are open (the site's count, LOAD_URL), room for every open order plus SPARE;
 #   * in the last RELEASE_HOURS before 00:00 UTC, when the day resets, only what open orders still need.
-# PER_ORDER = what one full video (writer, code checks, fact check) used on a GitHub runner: (calls, tokens) per key or model.
-PER_ORDER = {"GROQ_API_KEY|openai/gpt-oss-120b": (4, 24_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (2, 6_000), "CLOUDFLARE_API_TOKEN": (1, 0)}
+# PER_ORDER = what one full video (writer drafts, code checks, fact check) used at most in the 2 Jan 2027 test runs on a GitHub
+# runner (runs 53236129866 and 53237316811): (calls, tokens) per Groq model; for Cloudflare (calls, neurons). Kept x2: one retry.
+PER_ORDER = {"GROQ_API_KEY|openai/gpt-oss-120b": (3, 14_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (2, 4_000), "CLOUDFLARE_API_TOKEN": (5, 650)}
 SPARE, RELEASE_HOURS = 1, 3
 LOAD_URL = "https://kalpalabs.dpdns.org/map-story/api/load"
 KEPT = SPARE   # full videos (each with one retry) kept right now; refresh() sets it once per run

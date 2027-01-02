@@ -34,7 +34,7 @@ CF_GUESS = 360              # neurons for a call whose tokens nobody wrote down 
 # questions (quick) always get through. Copies of 00-hq/agents/quota_share.py (the brain is installed without that folder);
 # test_shared_quota.py checks they match. Room for every open order plus SPARE videos, each with one retry; in the last
 # RELEASE_HOURS before 00:00 UTC only the open orders'. The open count comes from the site (LOAD_URL), read with the teams' files.
-PER_ORDER = {"GROQ_API_KEY|openai/gpt-oss-120b": (4, 24_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (2, 6_000), "CLOUDFLARE_API_TOKEN": (1, 0)}
+PER_ORDER = {"GROQ_API_KEY|openai/gpt-oss-120b": (3, 14_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (2, 4_000), "CLOUDFLARE_API_TOKEN": (5, 650)}
 SPARE, RELEASE_HOURS = 1, 3
 LOAD_URL = "https://kalpalabs.dpdns.org/map-story/api/load"
 
@@ -155,7 +155,7 @@ class Shared:
             rc, rt = (0, 0) if quick else (2 * self.kept * x for x in PER_ORDER.get(f"{key}|{name}", (0, 0)))
             return mine + day["calls"].get(f"{key}|{name}", 0) < (GROQ_DAY[0] - rc) * share and used_tok < (GROQ_DAY[1] - rt) * share
         if prov == CF:
-            keep = 0 if quick else 2 * self.kept * PER_ORDER[CF][0] * CF_GUESS
+            keep = 0 if quick else 2 * self.kept * PER_ORDER[CF][1]   # neurons measured per video
             return own.get("cf_neurons", 0) + day["neurons"] < (CF_DAY - keep) * share
         if prov == OR:
             return own.get("or_calls", 0) + day["or_calls"] < OR_DAY * share

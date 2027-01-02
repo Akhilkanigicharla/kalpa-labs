@@ -1268,7 +1268,7 @@
    "id": "S5954c74b",
    "product": "kits-tracker",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "Eliminate render‑blocking CSS and fix missing stylesheet",
    "why": "Lighthouse reports render‑blocking requests for app.css and tokens.css and logs browser errors (likely 404 for tap.css). Preloading the CSS and applying it via JavaScript removes the blocking load, and dropping the non‑existent tap.css eliminates the console errors.",
    "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/app/app.css ; https://kalpalabs.dpdns.org/kits/app/tokens.css",
@@ -1280,7 +1280,10 @@
    "check": "Run Lighthouse again – the “Render‑blocking resources” score should improve and the console should no longer show 404 errors for tap.css.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-29T04:27:54Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2027-01-02T08:29:53Z",
+   "quota_day": "2027-01-02"
   },
   {
    "id": "S0fadf7e3",

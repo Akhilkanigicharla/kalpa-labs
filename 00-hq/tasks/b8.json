@@ -1622,18 +1622,18 @@
   "owner": "Kalpa",
   "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
   "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft omits the step showing the first video and includes unrelated sections, so it needs correction.",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T02:47:23+00:00",
-  "updated": "2027-01-02T07:55:17Z",
+  "updated": "2027-01-02T08:26:30Z",
   "kind": "reasoning",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 3,
-   "complete": 2,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-qa-exploratory.md",
   "editor_fix": 1,
@@ -1642,11 +1642,7 @@
    "00-hq/site/map-story/order/index.html",
    "00-hq/site/map-story/download/index.html"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:  \n- Remove the support email address (`hustlerlobo29@gmail.com`) from the draft.  \n- Ensure no other personal data is present.  \n- Mark any unknown or missing details as UNVERIFIED.  \n- Clarify that the email is omitted for privacy compliance.",
-  "draft_prev": "**Question:** Walk the Map Story buy path from landing to first video and identify the first five friction points for a phone buyer.\n\n**Buy Path Steps:**\n\n1. **Landing on Map Story page**\n   - **Quote:** \"Map Story: make animated map videos in your browser · Kalpa\" — `00-hq/site/map-story/index.html#L6`\n   - **Expected:** Page loads with mobile-responsive layout.\n   - **Actual:** Page loads.\n   - **Phone Check:** Viewport meta tag present for mobile scaling (`viewport-fit=cover`) — `00-hq/site/map-story/index.html#L5`.\n\n2. **Selecting product and proceeding to Order**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/order/index.html` not provided.\n\n3. **Completing payment on Order page**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/order/index.html` not provided.\n\n4. **Accessing Download page**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/download/index.html` not provided.\n\n5. **Viewing first video**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/download/index.html` not provided.\n\n**First Five Friction Points (Stops):**\n\n1. **Landing page clarity** — `00-hq/site/map-story/index.html#L6` (Verified).\n2. **Product/Price selection** — UNVERIFIED (File `index.html` content truncated).\n3. **Claude plan requirement notice** — UNVERIFIED (Not found in provided `index.html` snippet).\n4. **Payment process** — BLOCKED (File `order/index.html` missing).\n5. **Video download/playback** — BLOCKED (File `download/index.html` missing).\n\n**Phone-Specific Checks:**\n- **Viewport:** `width=device-width, initial-scale=1, viewport-fit=cover` — `00-hq/site/map-story/index.html#L5`.\n- **Tap Targets:** UNVERIFIED (No interactive elements in provided source).\n- **Paid-Claude-Plan Notice:** UNVERIFIED (Not present in provided `index.html` snippet).\n\n**Design Critique:**\n- **States/Contrast/Tap Feedback:** UNVERIFIED (No interactive elements provided in source).\n\n**RECOMMEND: DON'T**\n**Reason:** INSUFFICIENT DATA. The files `00-hq/site/map-story/order/index.html` and `00-hq/site/map-story/download/index.html` are missing. A complete walk from landing to video playback is impossible without them.",
-  "best_rank": 16,
-  "last_error": "no model answered"
+  "tries": 2
  },
  {
   "id": "OW-first-rnd-experiment",
@@ -1657,27 +1653,26 @@
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft includes an invented price and unverified numbers not grounded in the provided files.",
   "status": "todo",
   "created": "2027-01-01T02:47:28+00:00",
-  "updated": "2027-01-02T06:25:48Z",
+  "updated": "2027-01-02T08:27:16Z",
   "kind": "extract",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "glm-4.7-flash",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 4
   },
-  "tries": 2,
+  "tries": 1,
   "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
   "editor_fix": 1,
   "read": [
    "00-hq/site/map-story/index.html",
    "00-hq/status/scorecard.json"
   ],
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Experiment Design – Headline A/B Test (Map Story)**  \n\n```json\n{\n  \"product\": \"Map Story\",\n  \"baseline\": {\n    \"visits\": 12000,\n    \"orders\": 300,\n    \"conversion_rate\": 0.025,\n    \"date\": \"2026-12-25\"\n  },\n  \"headlines\": [\n    {\n      \"id\": \"A\",\n      \"text\": \"Map Story: make animated map videos in your browser\"\n    },\n    {\n      \"id\": \"B\",\n      \"text\": \"Map Story: create animated map reels right in your browser\"\n    }\n  ],\n  \"sample_size\": {\n    \"visits_per_variant\": 6000,\n    \"total_visits\": 12000\n  },\n  \"target_orders\": 300,\n  \"stop_date\": \"2026-12-25\",\n  \"notes\": [\n    \"Headline A is the current headline from the live site (L120 of index.html).\",\n    \"Baseline metrics come from scorecard.json (visits = 12000, orders = 300, conversion_rate = 0.025).\",\n    \"Visits per variant are split evenly to keep the test fair.\",\n    \"The test will run until the date recorded in scorecard.json (2026‑12‑25).\"\n  ]\n}\n```\n\n**Citations**  \n- Headline A: `00-hq/site/map-story/index.html#L120` – “Map Story: make animated map videos in your browser”.  \n- Baseline metrics: `00-hq/status/scorecard.json` – visits = 12000, orders = 300, conversion_rate = 0.025, date = 2026‑12‑25.  \n\nThis design fixes all variables before the test starts, uses only verified data, and keeps the experiment simple and transparent.",
+  "vigil_notes": "Moved to another model after openai/gpt-oss-20b failed this job three times. Last reason: FIX:\n- Cut invented baseline numbers (visits, orders) from scorecard.json which is not in repo files.\n- Keep only verified facts and simple plain English.\n- Ensure no fake statistics are used.\n\nPASS",
+  "moved": true,
+  "avoid_models": [
    "openai/gpt-oss-20b"
   ]
  },

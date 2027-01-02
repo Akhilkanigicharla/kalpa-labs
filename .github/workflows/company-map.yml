@@ -1,0 +1,32 @@
+# The brain's team view, fresh every 3 hours (1 Jan 2027, Akhil: "All these tools needs to communicate through brain"; on
+# 1 Jan at 10:30 PM the team view the brain held was 13 hours old). Rebuilds 00-hq/status/company-map.json from the repo's
+# own files (00-hq/tools/company_map.py, no model, no Claude) and saves it only when it changed. The commit carries
+# [skip ci], so it starts no other job. ceo-autopilot.yml still rebuilds it at 9:10 AM with the money note.
+name: company-map
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: company-map, cancel-in-progress: false }
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: python3 00-hq/tools/test_company_map.py
+      - name: Rebuild and save when changed
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 00-hq/tools/company_map.py > /dev/null
+            python3 -c 'import json,subprocess,sys; o=json.loads(subprocess.run(["git","show","HEAD:00-hq/status/company-map.json"],capture_output=True,text=True).stdout or "{}"); n=json.load(open("00-hq/status/company-map.json")); [d.pop("built",None) for d in (o,n)]; sys.exit(0 if o==n else 1)' && { echo "team view unchanged (only its time would change)"; exit 0; }
+            git add 00-hq/status/company-map.json
+            git commit -q -m "company-map: team view $(TZ=Asia/Kolkata date '+%F %H:%M') IST [skip ci] [skip render]"
+            git push -q origin HEAD:main && { echo "team view saved"; exit 0; }
+            sleep $((i * 15))
+          done; exit 1

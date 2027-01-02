@@ -1,0 +1,21 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "c65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Sir, 1 Jan 2027: all these tools need to communicate through the brain",
+ "changed": "The brain's record reads three more sources by code every 30 minutes: the shared work record (Claude, Antigravity and brain entries, and each fact's newest value), the marketing queue (each post's state, never its words) and the Notion wiki (titles of changed pages); the team view is rebuilt every 3 hours",
+ "where": [
+  "brain"
+ ],
+ "proof": [
+  "test_feeds.py"
+ ],
+ "result": "unknown",
+ "known": "seen",
+ "cause": "The brain missed tonight's chat decisions, Antigravity's notes, channel posts and wiki changes, and its team view was 13 hours old",
+ "next": "Merge after 423 (Sir's yes), then ask the three fixed live questions again",
+ "at": "2027-01-01T18:20:23Z",
+ "id": "20270101T182023Z-claude-c65a"
+}

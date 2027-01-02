@@ -1,0 +1,21 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Coordinator, 2 Jan 2027: check the bridge thread's four faults in draft 467 in the code, repair what holds",
+ "changed": "Brain feeds keep posts and facts as they stand now (one per id, newest state, timed when first seen); the log gets a line only when a state changes; planned posts show as one line; each wiki page is its own source",
+ "where": [
+  "PR 467"
+ ],
+ "proof": [
+  "test_feeds.py section 5 (local)"
+ ],
+ "result": "works",
+ "known": "seen",
+ "cause": "All four faults held: a post's old and new state both stayed with its due time; a fact's two values of one day shared 12:00 UTC; future posts sorted first and pushed news out; wiki lines of a day shared one source id",
+ "next": "Antigravity's own read of 467; merges only after 423 and Sir's yes",
+ "at": "2027-01-01T21:13:08Z",
+ "id": "20270101T211308Z-claude-c65a"
+}

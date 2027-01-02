@@ -8,7 +8,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "skill", "map-story", "scripts"))
-from mapstory.geo import World  # noqa: E402
+from mapstory.geo import World, _norm  # noqa: E402
 
 W = World()
 
@@ -46,6 +46,64 @@ class Features(unittest.TestCase):
     def test_an_unknown_place_still_fails(self):
         with self.assertRaises(KeyError):
             W.place("Strait of Nowhere Special")
+
+    def test_strait_aliases_and_missing_straits(self):
+        self.assertEqual(W.place("Strait of Gibraltar"), W.place("Gibraltar Strait"))
+        self.assertEqual(W.place("Strait of Malacca"), W.place("Malacca Strait"))
+        self.assertEqual(W.place("Bosporus"), W.place("Bosphorus"))
+        self.assertLess(km(W.place("Bering Strait"), (-168.966, 65.975)), 15)
+        self.assertLess(km(W.place("Strait of Hormuz"), (56.40, 26.56)), 15)
+
+    def test_peak_aliases(self):
+        self.assertEqual(W.place("Mount Kilimanjaro"), W.place("Kilimanjaro"))
+        self.assertEqual(W.place("Mount Kilimanjaro"), W.place("Mt Kilimanjaro"))
+        self.assertEqual(W.place("Mount Everest"), W.place("Everest"))
+        self.assertEqual(W.place("Mount Everest"), W.place("Mt Everest"))
+        self.assertEqual(W.place("Mount Fuji"), W.place("Fuji"))
+
+    def test_twin_cities_and_country_disambiguation(self):
+        self.assertNotEqual(W.place("Hyderabad, IND"), W.place("Hyderabad, PAK"))
+        self.assertEqual(W.place("Hyderabad, India"), W.place("Hyderabad, IND"))
+        self.assertEqual(W.place("Hyderabad, Pakistan"), W.place("Hyderabad, PAK"))
+        self.assertNotEqual(W.place("Athens, Greece"), W.place("Athens, USA"))
+        self.assertEqual(W.place("London, UK"), W.place("London, GBR"))
+        self.assertEqual(W.place("Birmingham, UK"), W.place("Birmingham, GBR"))
+        self.assertNotEqual(W.place("Birmingham, UK"), W.place("Birmingham, USA"))
+        self.assertEqual(W.place("Paris, USA"), W.place("Paris, US"))
+        self.assertEqual(W.place("Cambridge, USA"), W.place("Cambridge, MA"))
+
+    def test_telugu_script_places_and_regions(self):
+        self.assertEqual(W.place("హైదరాబాద్"), W.place("Hyderabad"))
+        self.assertEqual(W.place("విజయవాడ"), W.place("Vijayawada"))
+        self.assertEqual(W.place("విశాఖపట్నం"), W.place("Vishakhapatnam"))
+        self.assertEqual(W.place("తిరుపతి"), W.place("Tirupati"))
+        self.assertEqual(W.place("వరంగల్"), W.place("Warangal"))
+        self.assertEqual(W.place("భారతదేశం"), W.place("India"))
+        self.assertEqual(W.view("తెలంగాణ"), W.view("Telangana"))
+        self.assertEqual(W.view("ఆంధ్రప్రదేశ్"), W.view("Andhra Pradesh"))
+
+    def test_old_names_never_move_and_bare_straits_refused(self):
+        # A short name made by code may never replace a name the map already has
+        self.assertEqual(W.place("Bali"), (115.215, -8.36))          # island, not Bali Strait
+        self.assertEqual(W.place("Korea"), (128.052, 36.454))        # peninsula, not Korea Strait
+        self.assertEqual(W.place("Luzon"), (121.4, 16.977))          # island, not Luzon Strait
+        self.assertEqual(W.place("Hainan"), (109.676, 19.16))        # island, not Hainan Strait
+        self.assertEqual(W.place("Abbe"), (41.771, 11.189))          # lake Abbe (716), not Lake Abbe (292)
+        self.assertEqual(W.place("Pico"), (-28.377, 38.476))         # Pico Island, not Mount Pico
+        self.assertEqual(W.place("Olympus"), (32.875, 34.966))       # Cyprus Mount Olympus, not Greece
+        self.assertEqual(W.place("Gibraltar"), (-5.378, 36.132))     # town, not Strait of Gibraltar
+        # Bare names of straits and ISO-2 standalone codes are refused
+        for refused in ["Cook", "IN"]:
+            with self.assertRaises(KeyError, msg=f"{refused} should be refused"):
+                W.place(refused)
+        # Every old feature in features.json sits at its exact point
+        with open(os.path.join(HERE, "skill", "map-story", "assets", "features.json"), encoding="utf-8") as fh:
+            for f in json.load(fh)["f"]:
+                pos = W.place(f["n"])
+                # Towns and regions take precedence for shared names (e.g. Victoria, Nicaragua)
+                if _norm(f["n"]) not in W._places and _norm(f["n"]) not in W._regions:
+                    expected = W._features[_norm(f["n"])]
+                    self.assertEqual(pos, (expected["x"], expected["y"]), f["n"])
 
 
 if __name__ == "__main__":

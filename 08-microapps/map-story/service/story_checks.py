@@ -50,7 +50,7 @@ def split_places(text):
         for p in [x.strip(" .") for x in re.split(r",|\band\b|\s&\s", part)]:
             if not p:
                 continue
-            if re.fullmatch(r"[A-Z]{3}", p) and out:   # "Hyderabad, IND"
+            if re.fullmatch(r"[A-Z]{2,3}", p) and out:   # "Hyderabad, IND" or "London, UK"
                 out[-1] += ", " + p
             else:
                 out.append(p)

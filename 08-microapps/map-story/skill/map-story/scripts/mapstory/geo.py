@@ -25,8 +25,42 @@ SEAS = [
 ]
 
 
+ISO2_TO_ISO3 = {
+    "UK": "GBR", "GB": "GBR", "US": "USA", "IN": "IND", "PK": "PAK",
+    "FR": "FRA", "DE": "DEU", "IT": "ITA", "ES": "ESP", "CN": "CHN",
+    "JP": "JPN", "RU": "RUS", "AU": "AUS", "CA": "CAN", "NZ": "NZL",
+    "ZA": "ZAF", "BR": "BRA", "MX": "MEX", "ID": "IDN", "EG": "EGY",
+    "SA": "SAU", "AE": "ARE", "BD": "BGD", "LK": "LKA", "NP": "NPL",
+    "SG": "SGP", "MY": "MYS", "TH": "THA", "VN": "VNM", "KR": "KOR",
+    "TR": "TUR", "GR": "GRC", "NL": "NLD", "BE": "BEL", "CH": "CHE",
+}
+
+TELUGU_NAMES = {
+    "హైదరాబాద్": "Hyderabad", "విజయవాడ": "Vijayawada", "విశాఖపట్నం": "Vishakhapatnam",
+    "వైజాగ్": "Vishakhapatnam", "తిరుపతి": "Tirupati", "వరంగల్": "Warangal",
+    "గుంటూరు": "Guntur", "నెల్లూరు": "Nellore", "కర్నూలు": "Kurnool",
+    "రాజమండ్రి": "Rajahmundry", "రాజమహేంద్రవరం": "Rajahmundry", "కడప": "Kadapa",
+    "అనంతపురం": "Anantapur", "నిజామాబాద్": "Nizamabad", "ఖమ్మం": "Khammam", "నల్గొండ": "Nalgonda",
+    "భారతదేశం": "India", "భారత్": "India", "ఇండియా": "India", "తెలంగాణ": "Telangana",
+    "ఆంధ్రప్రదేశ్": "Andhra Pradesh", "ఆంధ్ర ప్రదేశ్": "Andhra Pradesh",
+    "బెంగళూరు": "Bengaluru", "చెన్నై": "Chennai", "ముంబై": "Mumbai",
+    "ఢిల్లీ": "Delhi", "కోల్‌కతా": "Kolkata", "అమరావతి": "Amaravati",
+}
+
+EXTRA_FEATURES = [
+    {"n": "Bering Strait", "k": "strait", "x": -168.966, "y": 65.975, "a": ["Strait of Bering"], "b": [-171.0, 65.5, -167.0, 66.5]},
+    {"n": "Strait of Hormuz", "k": "strait", "x": 56.40, "y": 26.56, "a": ["Hormuz Strait"], "b": [55.8, 25.8, 57.0, 27.2]},
+    {"n": "Tarifa", "k": "city", "x": -5.604, "y": 36.013, "c": "ESP", "a": ["Tarifa, Spain", "Tarifa, ESP"]},
+    {"n": "Paris, USA", "k": "city", "x": -95.555, "y": 33.660, "a": ["Paris, US", "Paris, TX", "Paris TX", "Paris USA"]},
+    {"n": "Cambridge, USA", "k": "city", "x": -71.106, "y": 42.375, "a": ["Cambridge, US", "Cambridge, MA", "Cambridge MA", "Cambridge USA"]},
+]
+
+
 def _norm(s):
-    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    raw = str(s or "").strip()
+    if any("\u0c00" <= ch <= "\u0c7f" for ch in raw):
+        raw = TELUGU_NAMES.get(raw) or TELUGU_NAMES.get(raw.strip(" .,")) or raw
+    s = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode().lower()
     return "".join(ch for ch in s if ch.isalnum())
 
 
@@ -51,21 +85,89 @@ class World:
             self._places.setdefault(_norm(p["n"]), p)
             self._places.setdefault(_norm(p["n"] + p["c"]), p)
         for p in ranked:  # then other names ("a": Nashik for Nasik, Poona for Pune), never over a town's own name
-            for name in p.get("a", []):
+            names = list(p.get("a", []))
+            if p["n"] == "Vishakhapatnam":
+                names.extend(["Visakhapatnam", "Vizag"])
+            for name in names:
                 self._places.setdefault(_norm(name), p)
                 self._places.setdefault(_norm(name + p["c"]), p)
         # Lakes, seas, straits, canals, mountains, islands (assets/features.json, Natural Earth, public domain): found after
         # towns and regions, so "Victoria" stays the city and "Lake Victoria" is the lake.
         self._features = {}
         fpath = os.path.join(os.path.dirname(path) if path else ASSETS, "features.json")
+        drawn = {_norm(lk.get("name") or "") for lk in self.lakes}
+        raw_features = []
         if os.path.exists(fpath):
             with open(fpath, encoding="utf-8") as fh:
-                drawn = {_norm(lk.get("name") or "") for lk in self.lakes}
-                for f in json.load(fh)["f"]:
+                raw_features = json.load(fh)["f"]
+                for f in raw_features:
                     for name in [f["n"], *f.get("a", [])]:
                         self._features.setdefault(_norm(name), f)
                     if f.get("r") and not drawn & {_norm(n) for n in [f["n"], *f.get("a", [])]}:
                         self.lakes.append({"name": f["n"], "rings": f["r"]})   # smaller lakes, same 0.01-degree packing
+
+        for f in EXTRA_FEATURES:
+            for name in [f["n"], *f.get("a", [])]:
+                self._features.setdefault(_norm(name), f)
+
+        # Pre-existing names set: a short name made by code may never replace a name the map already has
+        existing_keys = set(self._places.keys()) | set(self._regions.keys()) | set(self._features.keys())
+
+        # Safe feature aliases (bare names of straits are never added; existing keys are never overwritten)
+        for f in raw_features + EXTRA_FEATURES:
+            fnames = [f["n"], *f.get("a", [])]
+            for n in fnames:
+                nl = n.lower()
+                # Mountains / peaks
+                if nl.startswith("mount "):
+                    short = n[6:].strip()
+                    for alias in [short, "Mt " + short, "Mt. " + short]:
+                        k = _norm(alias)
+                        if k and k not in existing_keys:
+                            self._features.setdefault(k, f)
+                elif nl.startswith("mt. "):
+                    short = n[4:].strip()
+                    for alias in [short, "Mount " + short, "Mt " + short]:
+                        k = _norm(alias)
+                        if k and k not in existing_keys:
+                            self._features.setdefault(k, f)
+                elif nl.startswith("mt "):
+                    short = n[3:].strip()
+                    for alias in [short, "Mount " + short, "Mt. " + short]:
+                        k = _norm(alias)
+                        if k and k not in existing_keys:
+                            self._features.setdefault(k, f)
+
+                # Straits: NO bare strait names!
+                if nl.startswith("strait of "):
+                    b = n[10:].strip()
+                    for alias in [f"{b} Strait", f"{b} Straits"]:
+                        k = _norm(alias)
+                        if k and k not in existing_keys:
+                            self._features.setdefault(k, f)
+                elif nl.endswith(" strait"):
+                    b = n[:-7].strip()
+                    alias = f"Strait of {b}"
+                    k = _norm(alias)
+                    if k and k not in existing_keys:
+                        self._features.setdefault(k, f)
+                elif nl.endswith(" straits"):
+                    b = n[:-8].strip()
+                    alias = f"Strait of {b}"
+                    k = _norm(alias)
+                    if k and k not in existing_keys:
+                        self._features.setdefault(k, f)
+
+                if "bosporus" in nl:
+                    alt = n.replace("Bosporus", "Bosphorus").replace("bosporus", "bosphorus")
+                    k = _norm(alt)
+                    if k and k not in existing_keys:
+                        self._features.setdefault(k, f)
+                elif "bosphorus" in nl:
+                    alt = n.replace("Bosphorus", "Bosporus").replace("bosphorus", "bosporus")
+                    k = _norm(alt)
+                    if k and k not in existing_keys:
+                        self._features.setdefault(k, f)
 
     # ---------- lookup ----------
     def region(self, name):
@@ -84,17 +186,31 @@ class World:
             if not (-180 <= lon <= 180 and -90 <= lat <= 90):
                 raise KeyError(f"lonlat {spec} is out of range: give [longitude, latitude]")
             return lon, lat
-        p = self._places.get(_norm(str(spec)))
+        s_str = str(spec or "")
+        p = self._places.get(_norm(s_str))
         if p:
             return p["x"], p["y"]
-        hit = self._regions.get(_norm(str(spec)))
+        if "," in s_str:
+            city, _, cpart = s_str.partition(",")
+            city = city.strip()
+            cpart = cpart.strip()
+            iso = ISO2_TO_ISO3.get(cpart.upper()) or cpart.upper()
+            if len(iso) != 3:
+                try:
+                    iso = self.region(cpart).get("iso") or iso
+                except KeyError:
+                    pass
+            p = self._places.get(_norm(city + iso))
+            if p:
+                return p["x"], p["y"]
+        hit = self._regions.get(_norm(s_str))
         if hit:
             r = hit[1]
             if r.get("lx") is not None:
                 return r["lx"], r["ly"]
             b = r["bbox"]
             return (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-        f = self._features.get(_norm(str(spec)))
+        f = self._features.get(_norm(s_str))
         if f:
             return f["x"], f["y"]
         raise KeyError(self._suggest(spec, {**self._places, **self._regions, **self._features}, "place") +

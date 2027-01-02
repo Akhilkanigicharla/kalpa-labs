@@ -1,5 +1,5 @@
 # A597 31 Dec: raw demo trades since 24 Dec for the backtest audit. A595 31 Dec: is the gold demo bot alive since the 28 Dec v2.8 install. A480 (A565 23-24 Dec: full trade history): READ-ONLY look at an Oracle server (what runs there, is the gold bot alive). Changes nothing on the server.
-# Uses secret ORACLE_SSH_KEY. Prints no password; the MT5 login number is masked to its last 4 digits.
+# Uses secret ORACLE_SSH_KEY. A675: public logs, so it shows counts and names only (lines the server starts with PUBLIC), keeps no download.
 name: oracle-inspect
 on:
   workflow_dispatch:
@@ -21,19 +21,24 @@ jobs:
         host: ["${{ inputs.host }}"]
     steps:
       - name: Inspect (read-only)
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", IN_HOST: "${{ matrix.host }}", VAR_HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", IN_HOST: "${{ matrix.host }}", VAR_HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
           set -uo pipefail
           HOST="${IN_HOST:-$VAR_HOST}"
           [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
           [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
-          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
-          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
-          L="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/logs"
-          echo "== A661 how the terminal writes its trades"; sudo -n ls "$L" | tail -n 9
-          for d in 20261223 20261224 20261231; do echo "-- $d"; sudo -n cat "$L/$d.log" 2>/dev/null | tr -d "\000\r" | grep -aE "Trades" | grep -av "modify" | sed -E "s/'[0-9]+'/'(acct)'/" | cut -c1-230 | tail -n 60; done
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::the server does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt 2>&1 <<'REMOTE' || echo "::error::SSH login failed"
+          # A675 (2 Jan 2027): the repository and its logs are public. Only lines that start with "PUBLIC " are shown, and only counts and names:
+          # never an account, a balance, a trade line or an address. Nothing is kept as a download.
+          T="/home/mt5/.wine/drive_c/Program Files/MT5 Tester"
+          echo "PUBLIC tester runs started in the newest step: $(grep -ac 'tester start' /home/ubuntu/kalpa-tester.log 2>/dev/null)"
+          echo "PUBLIC newest run: $(grep -a 'tester start' /home/ubuntu/kalpa-tester.log 2>/dev/null | tail -n 1 | sed -E 's/^.*UTC: //; s/ [0-9]+$//' | cut -c1-100)"
+          echo "PUBLIC reports on the server: $(sudo -n sh -c 'ls "$0"/reports/' "$T" 2>/dev/null | grep -c htm)"
+          echo "PUBLIC live terminal running: $(pgrep -fc 'MetaTrader 5/terminal64')"
           REMOTE
-          rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
-      - uses: actions/upload-artifact@v4
-        with: { name: "oracle-inspect-${{ github.run_id }}", path: /tmp/inspect.txt, retention-days: 30 }
+          rm -f ~/.ssh/k
+          echo "lines held back: $(grep -vc '^PUBLIC ' /tmp/inspect.txt)"; echo '=== FILE START'
+          grep -a '^PUBLIC ' /tmp/inspect.txt | cut -c8- | sed -E 's/[0-9]{6,}/<number>/g; s/([0-9]{1,3}\.){3}[0-9]{1,3}/<address>/g' | grep -aivE 'account|login|balance|equity|deal|order|position|profit'
+          echo '=== FILE END'

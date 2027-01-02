@@ -1,8 +1,8 @@
 # Gold brain, what it learned on 2027-01-02
 
-Read 6 books, 5 Hugging Face pages, 3 GitHub projects; 10 new rules from them, 4508 rules tested in all, 0 reached the unseen years, 0 passed.
+Read 9 books, 7 Hugging Face pages, 6 GitHub projects, 2 papers; 16 new rules from them, 6014 rules tested in all, 0 reached the unseen years, 0 passed.
 
-In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 34676 rules, 1 looks at the unseen years.
+In the shadow run 0, ready for the demo 0, on the demo 0, dropped 0. Tested since the start: 36182 rules, 1 looks at the unseen years.
 
 Test and shadow results are simulated. Only the demo line is a real demo record. No result promises a profit.
 
@@ -22,6 +22,16 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 - [The stock market barometer; a study of its forecast value based on Charles H. Dow's theory of the price movement. With an analysis of the ma (1922), 6% read](https://archive.org/details/stockmarketbarom00hamirich) (book, public domain, full text, in parts): 0 rules, 0 new
 - [The stock market barometer; a study of its forecast value based on Charles H. Dow's theory of the price movement. With an analysis of the ma (1922), 9% read](https://archive.org/details/stockmarketbarom00hamirich) (book, public domain, full text, in parts): 0 rules, 0 new
 - [Manush09876543/xauusd](https://huggingface.co/datasets/Manush09876543/xauusd) (Hugging Face page, cc-by-4.0, its page): 0 rules, 0 new
+- [Statistical Arbitrage in Polish Equities Market Using Deep Learning Techniques](https://arxiv.org/abs/2512.02037) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [Compiling and forecasting implied volatility surfaces via survey sampling, tempered inverse-probability sequence learning, and causal activi](https://arxiv.org/abs/2610.33438) (paper, arXiv, read only, full text): 0 rules, 0 new
+- [The stock market barometer; a study of its forecast value based on Charles H. Dow's theory of the price movement. With an analysis of the ma (1922), 12% read](https://archive.org/details/stockmarketbarom00hamirich) (book, public domain, full text, in parts): 0 rules, 0 new
+- [The stock market barometer; a study of its forecast value based on Charles H. Dow's theory of the price movement. With an analysis of the ma (1922), 15% read](https://archive.org/details/stockmarketbarom00hamirich) (book, public domain, full text, in parts): 3 rules, 3 new
+- [The stock market barometer; a study of its forecast value based on Charles H. Dow's theory of the price movement. With an analysis of the ma (1922), 17% read](https://archive.org/details/stockmarketbarom00hamirich) (book, public domain, full text, in parts): 0 rules, 0 new
+- [xmootoo/OpTrade  30 stars](https://github.com/xmootoo/OpTrade) (GitHub project, mit, readme and 0 strategy files): 0 rules, 0 new
+- [sbauwow/schwagent  30 stars](https://github.com/sbauwow/schwagent) (GitHub project, mit, readme and 3 strategy files): 3 rules, 3 new
+- [babbage9010/quant rv  27 stars](https://github.com/babbage9010/quant_rv) (GitHub project, mit, readme and 0 strategy files): 0 rules, 0 new
+- [AmeedShaik/AI-XAUUSD-Trading](https://huggingface.co/AmeedShaik/AI-XAUUSD-Trading) (Hugging Face page, mit, its page): 0 rules, 0 new
+- [anggakayy/xauusd-regime-switching-ensemble](https://huggingface.co/anggakayy/xauusd-regime-switching-ensemble) (Hugging Face page, mit, its page): 0 rules, 0 new
 
 ## Tested from what was read
 
@@ -37,6 +47,12 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 | H1 both: prior level mode follow period day; only if trend n 50 tf D1; stop 2.0x ATR; lock A; exit none | dustin2050/finrag-trading-expert-qwen3-32b | -22.8R in 946 trades | dropped: loses after costs; could be luck |
 | D1 buy: prior level mode follow period week; stop 1.0x ATR; lock C; exit none | The stock market barometer; a study of its forecast value ba | +6.9R in 82 trades | dropped: too few trades; too many losing years; could be luck |
 | D1 sell: prior level mode follow period week; stop 1.0x ATR; lock C; exit none | The stock market barometer; a study of its forecast value ba | -10.4R in 69 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| D1 sell: breakout n 55; only if trend n 200 tf D1; stop 2.0x ATR; lock A; exit none | The stock market barometer; a study of its forecast value ba | -0.6R in 11 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| D1 sell: big bar k 2.0 mode fade; stop 1.5x ATR; lock A; exit none | The stock market barometer; a study of its forecast value ba | -4.4R in 14 trades | dropped: too few trades; loses after costs; too many losing years; could be luck |
+| D1 both: prior level mode fade period week; stop 1.0x ATR; lock A; exit none | The stock market barometer; a study of its forecast value ba | -1.8R in 166 trades | dropped: loses after costs; too many losing years; could be luck |
+| H1 both: breakout n 10; only if trend n 50 tf H4; stop 2.0x ATR; lock D; exit none | sbauwow/schwagent  30 stars | +52.6R in 1084 trades | dropped: could be luck |
+| H4 buy: ma cross fast 20 slow 50; only if rsi side level 50 n 14; stop 1.5x ATR; lock A; exit none | sbauwow/schwagent  30 stars | +0.3R in 100 trades | dropped: too few trades; wins too small for its losses; too many losing years; could be luck |
+| H1 buy: band k 2.0 mode fade n 20; stop 2.0x ATR; lock C; exit none | sbauwow/schwagent  30 stars | -69.7R in 813 trades | dropped: loses after costs; too many losing years; could be luck |
 
 ## Rules being followed
 
@@ -48,11 +64,11 @@ Test and shadow results are simulated. Only the demo line is a real demo record.
 
 ## Why rules fail most
 
-- could be luck: 187
-- too many losing years: 161
-- loses after costs: 119
-- too few trades: 58
-- wins too small for its losses: 13
+- could be luck: 193
+- too many losing years: 166
+- loses after costs: 123
+- too few trades: 61
+- wins too small for its losses: 14
 - worst losing stretch too deep: 1
 
 ## The bot's own trades

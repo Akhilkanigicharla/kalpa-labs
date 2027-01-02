@@ -1,12 +1,12 @@
 {
  "id": "MKT-TESTORDER",
- "title": "Map Story test order without payment (draft PR 471)",
+ "title": "Map Story test order: videos made 2 Jan; place pins need a check (PRs 471, 477)",
  "next": [
-  "reserve part of the free model allowance for customer video orders so a paid order never waits on other agents"
+  "brain thread reads draft PR 477 (customer reserve) before any merge ask"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2027-01-01T21:08:42+00:00",
+ "touched": "2027-01-02T02:54:32+00:00",
  "pr": 471,
  "at": "2027-01-01T21:08:42+00:00"
 }

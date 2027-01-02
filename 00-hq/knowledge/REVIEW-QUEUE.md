@@ -7,11 +7,11 @@
 |---|---|---|---|---|---|---|
 | 1 | [R-b1-post-20270102](R-b1-post-20270102.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 0 d |
 | 2 | [CEO-b1-20270101-1](CEO-b1-20270101-1.md) Outreach drafts for BotBhai (first‑10‑customers plan) | b1 | Doot | 5/4/4/5 |  | 0 d |
-| 3 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 11 d |
+| 3 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 12 d |
 | 4 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 56 d |
 | 5 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 56 d |
 | 6 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 56 d |
-| 7 | [R-b5-post-20270101](R-b5-post-20270101.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/5/5/5 |  | 1 d |
+| 7 | [R-b5-post-20270102](R-b5-post-20270102.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/5/5/5 |  | 0 d |
 | 8 | [R-b6-insight-20270101](R-b6-insight-20270101.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 1 d |
 | 9 | [R-b6-outreach-20261231](R-b6-outreach-20261231.md) Outreach drafts for AI FinOps + guardrails (first-10-customers plan) | b6 | Doot | 5/5/5/5 |  | 2 d |
 | 10 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 24 d |

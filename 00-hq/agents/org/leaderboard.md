@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-02T03:37:02Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-02T04:03:00Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@ _Updated 2027-01-02T03:37:02Z. Stars from reviewer scores, real outcomes and Sir
 | 13 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 67 (33) | keep |
 | 14 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
 | 15 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 54 (22) | keep |
+| 16 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 55 (23) | keep |
 | 17 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
 | 18 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 87 (30) | keep |
 | 19 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 5 (3) | keep |
@@ -45,8 +45,8 @@ _Updated 2027-01-02T03:37:02Z. Stars from reviewer scores, real outcomes and Sir
 | 39 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (4) | keep |
 | 40 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 41 | Store listing specialist (`mkt-store-listing`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 42 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 30 (5) | keep |
-| 43 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
+| 42 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
+| 43 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 31 (5) | keep |
 | 44 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
 | 45 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 26 (3) | keep |
 | 46 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 5 (1) | keep |

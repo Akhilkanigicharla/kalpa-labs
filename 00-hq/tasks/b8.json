@@ -1272,11 +1272,11 @@
   "owner": "Kalpa",
   "title": "Billing and refunds (Finance): What must match when the first real sale arrives",
   "details": "From the open-work list (the brain handed it out). Steps: List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch.; read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json; proof: five rows, each naming its file; checked by: fin-auditor; target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:47:46+00:00",
-  "updated": "2027-01-02T02:24:51Z",
+  "updated": "2027-01-02T02:53:16Z",
   "kind": "copy",
-  "model": "openai/gpt-oss-120b",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -1285,14 +1285,13 @@
    "rules": 5
   },
   "tries": 0,
-  "vigil_notes": "Reopened 31 Dec: 5 claims say UNVERIFIED and only 4 name a file: find the file for each claim or leave the claim out.",
   "reopened": 1,
   "read": [
    "00-hq/tools/sales_ledger.mjs",
    "00-hq/revenue/README.md",
    "00-hq/status/money.json"
   ],
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/OW-first-fin-billing.md"
  },
  {
   "id": "OW-first-legal-ip",
@@ -1349,12 +1348,12 @@
   "owner": "Kalpa",
   "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
   "details": "From the open-work list (the brain handed it out). Steps: From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN.; read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md; proof: every place carries its rule from the file; checked by: mkt-gate; target: reach; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T02:47:56+00:00",
-  "updated": "2026-12-30T08:23:56Z",
+  "updated": "2027-01-02T02:55:22Z",
   "kind": "copy",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -1365,12 +1364,12 @@
   "reviewed": "2026-12-31T10:10:42Z",
   "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
   "closed_by": "closer (free models)",
-  "vigil_notes": "Reopened 31 Dec: 5 claims say UNVERIFIED and only 1 name a file: find the file for each claim or leave the claim out.",
   "reopened": 1,
   "read": [
    "00-hq/marketing/launch/places-to-post.md",
    "00-hq/marketing/launch/map-story-facts.md"
-  ]
+  ],
+  "output": "00-hq/knowledge/OW-first-mkt-social-reddit.md"
  },
  {
   "id": "OW-first-legal-compliance",

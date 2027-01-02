@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:29:37Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 265: hq: finish list for every Kalpa product (24 Dec)",
+ "where": [
+  "PR 265"
+ ],
+ "proof": [
+  "merge commit 1ab04302a"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122937Z-claude-a-claude-session-pr265"
+}

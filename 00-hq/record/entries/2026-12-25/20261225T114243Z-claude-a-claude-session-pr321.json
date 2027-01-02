@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T11:42:43Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 321: White pages everywhere (A626)",
+ "where": [
+  "PR 321"
+ ],
+ "proof": [
+  "merge commit f856541ff"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114243Z-claude-a-claude-session-pr321"
+}

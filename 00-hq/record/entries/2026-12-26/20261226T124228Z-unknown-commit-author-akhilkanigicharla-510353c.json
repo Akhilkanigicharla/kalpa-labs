@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T12:42:28Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(thali): integrate PR #4 (Kalpa Thali Indian food calorie tracker)",
+ "where": [
+  "commit 510353cba"
+ ],
+ "proof": [
+  "commit 510353cba"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T124228Z-unknown-commit-author-akhilkanigicharla-510353c"
+}

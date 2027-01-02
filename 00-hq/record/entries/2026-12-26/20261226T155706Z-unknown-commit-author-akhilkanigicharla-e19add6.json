@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T15:57:06Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(amazon): add Book 1 FAA Part 107 Remote Pilot Study Guide 2027 (19.6k words, 60-Q mock exam, KDP-lint clean)",
+ "where": [
+  "commit e19add6d4"
+ ],
+ "proof": [
+  "commit e19add6d4"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T155706Z-unknown-commit-author-akhilkanigicharla-e19add6"
+}

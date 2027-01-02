@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-31T10:56:21Z",
+ "asked": "Why is the site not updating, and why are the Pay buttons still open",
+ "changed": "Site deploys paused until the Netlify billing cycle resets about 10 Jan; the fix closing the Pay buttons is ready but not live",
+ "where": [
+  "PR 415",
+  "branch site/close-three-pay-live",
+  "Netlify"
+ ],
+ "proof": [
+  "Netlify mail 27 Dec 11:12 UTC: the team used all credits, production deploys paused till the cycle resets (11 Dec-10 Jan cycle), read by the site thread"
+ ],
+ "result": "partial",
+ "known": "inferred",
+ "cause": "Netlify's free credits ran out on 27 Dec (each production deploy costs 15 of 300 a month), so no site change can go live until the cycle resets about 10 Jan; the change that closes the Pay buttons (PR 415 and a branch from the live version) waits for that",
+ "next": "deploy PR 415's change when credits return (Sir's yes)",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "id": "20261231T105621Z-claude-c65a"
+}

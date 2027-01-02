@@ -1,0 +1,25 @@
+{
+ "asked": "Sir's correction, 1 Jan 2027: \"I don't said anywhere fixed lot I said dynamic lot\"",
+ "changed": "Gold bots on the demo size every order dynamically (the bot's lot sizer or the brain's pick) inside the one 2% open-risk cap; a fixed 0.01 lot was our choice, not his, and is being replaced",
+ "where": [
+  "gold bot demo",
+  "grid v2.10",
+  "joined formula",
+  "everything version"
+ ],
+ "proof": [
+  "Sir's message relayed by the coordinator session, 1 Jan 2027",
+  "gold bot thread status, 1 Jan 2027"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "cause": "The grid went on the demo at a fixed 0.01 lot that an agent chose; Sir had asked for dynamic lots",
+ "next": "Grid, joined formula and the everything version trade with dynamic lots on the demo; proof from each bot's own log",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "at": "2027-01-01T12:23:40Z",
+ "id": "20270101T122340Z-claude-c65a"
+}

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-27T04:55:08Z",
+ "who": {
+  "kind": "agent",
+  "name": "free builder",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 397: Autoship: PinVeil: fewer corner styles",
+ "where": [
+  "PR 397"
+ ],
+ "proof": [
+  "merge commit 335896c6f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261227T045508Z-agent-free-builder-pr397"
+}

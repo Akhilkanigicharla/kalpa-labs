@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T22:13:17Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 390: feat(trading): add soft_cap_mid and soft_cap_win policies",
+ "where": [
+  "PR 390"
+ ],
+ "proof": [
+  "merge commit 2139ddc5b"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T221317Z-unknown-akhilkanigicharla-pr390"
+}

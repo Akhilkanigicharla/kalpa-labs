@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T02:23:08Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 302: Reel tools of 24 Dec: read, sorted and added for every world (A622)",
+ "where": [
+  "PR 302"
+ ],
+ "proof": [
+  "merge commit 0f3de3720"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T022308Z-claude-a-claude-session-pr302"
+}

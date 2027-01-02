@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T12:45:42Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(map-story): integrate PR #259 (live in-browser Map Story studio rebuild)",
+ "where": [
+  "commit b9959e9ad"
+ ],
+ "proof": [
+  "commit b9959e9ad"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T124542Z-unknown-commit-author-akhilkanigicharla-b9959e9"
+}

@@ -1,0 +1,31 @@
+{
+ "key": "gold.demo.result_real",
+ "kind": "real",
+ "unit": "USD",
+ "period": "real demo, 30 Nov 2026 to 1 Jan 2027 (47 closed trades)",
+ "history": [
+  {
+   "value": "-250.36",
+   "unit": "USD",
+   "period": "real demo, 30 Nov-31 Dec 2026, 44 closed trades",
+   "as_of": "2026-12-31",
+   "source": "gold audit 31 Dec 2026 (broker deal lines and the bot's log; the trade list stays private)",
+   "checked_by": "the coordinator session (recounted the 44 trades)",
+   "note": "",
+   "status": "replaced",
+   "replaced_by": "2027-01-01"
+  },
+  {
+   "value": "-222.74",
+   "unit": "USD",
+   "period": "real demo, 30 Nov 2026 to 1 Jan 2027 (47 closed trades)",
+   "as_of": "2027-01-01",
+   "source": "the gold brain thread's count of the demo's deal lines, 1 Jan 2027 (the trade list stays private)",
+   "checked_by": null,
+   "note": "not yet checked against the broker's deal lines; the 31 Dec audit counted 44 closed, 12 won, -250.36 USD",
+   "status": "current",
+   "by": "C65a"
+  }
+ ],
+ "label": "Gold bot, real demo result"
+}

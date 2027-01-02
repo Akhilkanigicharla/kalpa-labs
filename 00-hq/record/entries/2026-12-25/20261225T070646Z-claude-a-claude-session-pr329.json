@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T07:06:46Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 329: Launch: no placeholder address can ship with the site",
+ "where": [
+  "PR 329"
+ ],
+ "proof": [
+  "merge commit 5b3f94273"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T070646Z-claude-a-claude-session-pr329",
+ "purpose": "From the PR's own text (before the change): when Kalpa QR or PinVeil is staged onto the company site, some of their files still carried `kalpa-qr.netlify.app` or `pinveil.netlify.app`. Those addresses were never deployed and nobody holds the names, so anyone could register one, and our pages would point customers and search engines at a stranger's site."
+}

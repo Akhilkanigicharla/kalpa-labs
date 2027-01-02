@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-31T11:08:00Z",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Why is gold losing (Sir asks)",
+ "changed": "Gold bot results after the gold audit of 31 Dec: why the bot loses",
+ "where": [
+  "gold audit 31 Dec 2026",
+  "GitHub run 51720556180"
+ ],
+ "proof": [
+  "gold audit 31 Dec 2026: broker deal lines for 44 trades, re-run with corrected fills"
+ ],
+ "result": "works",
+ "known": "seen",
+ "checked_by": "the coordinator session (recounted the 44 trades)",
+ "replaces": "20261231T105619Z-claude-c65a",
+ "cause": "About 1 trade in 4 wins (real demo 30 Nov-31 Dec: 12 of 44, 27%, minus $250.36; 8 of 40 without four tiny wins). The 40% and 62% given before were simulated and counted trades closed cents past entry as wins, and the 24 December profit totals came from a replay error",
+ "next": "44 trades cannot prove or disprove a long-run profit; more demo weeks are needed",
+ "id": "20261231T110800Z-claude-c65a"
+}

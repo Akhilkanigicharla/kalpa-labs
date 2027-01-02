@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T12:04:31Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 346: Map Story orders on time: the Oracle timer starts paid orders every 15 minutes",
+ "where": [
+  "PR 346"
+ ],
+ "proof": [
+  "merge commit 0e7f4dfba"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T120431Z-claude-a-claude-session-pr346"
+}

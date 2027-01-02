@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T12:30:04Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 349: Akhil's yes without Claude: plain-words merge card, never on money or keys, undo when main breaks",
+ "where": [
+  "PR 349"
+ ],
+ "proof": [
+  "merge commit 4e70bb6b3"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T123004Z-claude-a-claude-session-pr349",
+ "purpose": "From the PR's own text (before the change): when a change was green and waiting, the brain could already send Akhil a Merge / Skip card on Telegram and merge exactly the commit he saw, only while its checks were still green. But the card showed only the title, any change could get a card (payments and prices included), and nothing happened if the merge then broke main."
+}

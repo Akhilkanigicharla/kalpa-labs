@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T12:32:28Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 181: Agents' studio and sales desk: carousel + reel makers, encrypted CRM, follow-ups (dry run, nothing sent)",
+ "where": [
+  "PR 181"
+ ],
+ "proof": [
+  "merge commit d3872ec88"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123228Z-claude-a-claude-session-pr181",
+ "purpose": "From the PR's own text (before the change): the marketing swarm wrote carousel and reel scripts that nobody turned into pictures or video, and Kalpa Leads found organisations that nobody tracked, wrote to, followed up or closed."
+}

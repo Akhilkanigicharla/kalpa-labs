@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-25T12:27:06Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session (commit author Claude)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "autoship: keep one site deploy back for Akhil again (the one-time use for the home page has started)",
+ "where": [
+  "commit 3dfd3422d"
+ ],
+ "proof": [
+  "commit 3dfd3422d"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261225T122706Z-unknown-commit-author-claude-3dfd342"
+}

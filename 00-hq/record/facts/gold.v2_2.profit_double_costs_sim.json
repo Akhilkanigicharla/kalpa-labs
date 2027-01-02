@@ -1,0 +1,41 @@
+{
+ "key": "gold.v2_2.profit_double_costs_sim",
+ "kind": "simulated",
+ "unit": "USD",
+ "period": "2018-2026, broker lot steps and swap, double costs",
+ "history": [
+  {
+   "value": "6047",
+   "unit": "USD",
+   "period": "2018-2026 walk-forward, fixed 10K list sizes, double costs",
+   "as_of": "2026-12-24",
+   "source": "07-trading/research/validation/entry-brain-2026-12-24.md",
+   "checked_by": null,
+   "note": "",
+   "status": "replaced",
+   "replaced_by": "2026-12-25"
+  },
+  {
+   "value": "-743",
+   "unit": "USD",
+   "period": "2018-2026, broker lot sizes, double costs",
+   "as_of": "2026-12-25",
+   "source": "GitHub run 51720556180 (broker-lot table)",
+   "checked_by": null,
+   "note": "the old 24 Dec figure of 6047 was wrong because that table used fixed 10K list sizes; with the broker's own lot sizes and double costs v2.2 loses 743 over 2018-2026 (simulated). The gold audit replaces this when it lands.",
+   "status": "replaced",
+   "replaced_by": "2026-12-31"
+  },
+  {
+   "value": "-743",
+   "unit": "USD",
+   "period": "2018-2026, broker lot steps and swap, double costs",
+   "as_of": "2026-12-31",
+   "source": "GitHub run 51720556180; confirmed by the gold audit 31 Dec 2026",
+   "checked_by": "the coordinator session (recounted the 44 trades)",
+   "note": "the old 24 Dec figure of 6047 came from a replay error with fixed 10K list sizes; with the list's own lot sizes at double costs it is +1,982 and with broker lot steps and swap it is -743",
+   "status": "current"
+  }
+ ],
+ "label": "Gold bot v2.2, simulated profit over 2018-2026 at double costs"
+}

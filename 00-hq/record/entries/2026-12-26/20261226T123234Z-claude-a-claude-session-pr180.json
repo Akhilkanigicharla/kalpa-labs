@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T12:32:34Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 180: Gold bot research: quick-trade ML brains A520-A521 (research only)",
+ "where": [
+  "PR 180"
+ ],
+ "proof": [
+  "merge commit fbd95f040"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123234Z-claude-a-claude-session-pr180",
+ "purpose": "From the PR's own text (before the change): we had not tested whether many quick gold trades, picked by an ML brain, could beat v1.9 after costs."
+}

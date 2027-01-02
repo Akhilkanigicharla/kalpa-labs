@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-31T10:56:19Z",
+ "asked": "Why is gold losing (Sir asks)",
+ "changed": "Gold bot results: what is known about the losses, from the tests and the demo record",
+ "where": [
+  "07-trading/research/validation/entry-brain-2026-12-24.md",
+  "GitHub run 51720556180"
+ ],
+ "proof": [
+  "GitHub run 51720556180",
+  "demo trade exports 11-24 Dec and 27 Nov-24 Dec (private), counted by code"
+ ],
+ "result": "partial",
+ "known": "inferred",
+ "cause": "Part of it is known: the 39.4% win rate and $6,047 profit for v2.2 were simulated with fixed list sizes and costs too low; at the broker's lot sizes and double costs the same test loses $743 over 2018-2026; on the real demo the bot won 25.0% of trades (11-24 Dec) and 23.8% (27 Nov-24 Dec)",
+ "next": "why the real win rate is so far below the simulated one: the gold audit (31 Dec) will answer it",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "id": "20261231T105619Z-claude-c65a"
+}

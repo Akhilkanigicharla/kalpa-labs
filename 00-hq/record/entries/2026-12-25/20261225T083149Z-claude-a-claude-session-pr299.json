@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T08:31:49Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 299: Autopilot: save each card's status as soon as it is sent",
+ "where": [
+  "PR 299"
+ ],
+ "proof": [
+  "merge commit 0fe54aa3d"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T083149Z-claude-a-claude-session-pr299"
+}

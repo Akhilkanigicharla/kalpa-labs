@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:26:59Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 295: Ledger Peaks: a UUID that ends like a phone number is not one",
+ "where": [
+  "PR 295"
+ ],
+ "proof": [
+  "merge commit e98d3cce6"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122659Z-claude-a-claude-session-pr295"
+}

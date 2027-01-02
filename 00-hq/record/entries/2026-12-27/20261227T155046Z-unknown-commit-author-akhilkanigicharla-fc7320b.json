@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-27T15:50:46Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "fix(deploy,site): bundle voice-call.mjs in stage_site.sh and add Call Kalpa AI button on homepage",
+ "where": [
+  "commit fc7320bc1"
+ ],
+ "proof": [
+  "commit fc7320bc1"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261227T155046Z-unknown-commit-author-akhilkanigicharla-fc7320b"
+}

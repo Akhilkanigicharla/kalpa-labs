@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:27:23Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 288: Health check: say so when the nightly backup saved nothing",
+ "where": [
+  "PR 288"
+ ],
+ "proof": [
+  "merge commit 46431b3ca"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122723Z-claude-a-claude-session-pr288"
+}

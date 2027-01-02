@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-31T10:56:22Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (no decision by Sir found for these prices)",
+ "changed": "Map Story Pro added with its prices: Rs 249 for 30 days, Rs 999 lifetime, $5 and $19 abroad, set on sale in the checkout list (feat(map-story): integrate PR #259 (live in-browser Map Story studio rebuild))",
+ "where": [
+  "commit b9959e9",
+  "00-hq/site/netlify/functions/_apps/catalog.json"
+ ],
+ "proof": [
+  "git log -S mapstory-pass on catalog.json: first appears in commit b9959e9 (26 Dec)"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "replaces": "20261226T124542Z-unknown-commit-author-akhilkanigicharla-b9959e9",
+ "next": "Sir decides the Map Story Pro prices",
+ "id": "20261231T105622Z-unknown-likely-antigravity-made-straight-to-main",
+ "when": "2026-12-26T12:45:42Z"
+}

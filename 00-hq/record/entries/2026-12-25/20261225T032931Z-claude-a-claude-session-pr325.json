@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T03:29:31Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 325: Brain install: put the company loop's three new files in /opt (fixes the 310 install)",
+ "where": [
+  "PR 325"
+ ],
+ "proof": [
+  "merge commit ffece486b"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T032931Z-claude-a-claude-session-pr325",
+ "purpose": "From the PR's own text (before the change): installing PR 310 stopped at step 3 (config check) with \"No module named 'agent_cards'\". brain.yml copied the three new files to the server, but install.sh's own install line didn't put them in /opt/kalpa-brain. The running brain still has the old code loaded; the new brain.py on disk can't start until this lands."
+}

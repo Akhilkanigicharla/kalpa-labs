@@ -1,0 +1,22 @@
+{
+ "at": "2026-12-31T11:46:40Z",
+ "who": {
+  "kind": "antigravity",
+  "name": "Antigravity (Gemini, Sir's subscription)",
+  "known_by": "pasted by Sir"
+ },
+ "asked": "Review PR 423 (the shared work record) at 6a6517351 for faults",
+ "changed": "Review of PR 423: verdict fix first, 13 findings (checker never another family, brain bypassed the cache and day budget, picker list too long, index wiped the pending list, entries could be edited or deleted, outages scored right, and 7 more)",
+ "where": [
+  "PR 423"
+ ],
+ "proof": [
+  "Sir's message in the main chat, 31 Dec 2026 5:16 PM IST",
+  "record-eval run 52954390296"
+ ],
+ "result": "works",
+ "known": "seen",
+ "checked_by": "the coordinator session (reproduced 4, 5, 8, 9, 10, 11, 12; read 1, 2, 3, 6, 7)",
+ "next": "Antigravity re-checks its own list against the fixed head; nothing merges before that",
+ "id": "20261231T114640Z-antigravity-antigravity-gemini-sir-s-subscription"
+}

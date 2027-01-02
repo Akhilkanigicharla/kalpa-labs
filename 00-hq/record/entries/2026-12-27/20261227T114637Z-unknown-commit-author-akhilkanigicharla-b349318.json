@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-27T11:46:37Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "fix(smoke): surface exact FAIL lines from tap sweep instead of count only",
+ "where": [
+  "commit b3493181a"
+ ],
+ "proof": [
+  "commit b3493181a"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261227T114637Z-unknown-commit-author-akhilkanigicharla-b349318"
+}

@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T15:34:48Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 356: Brain record knows what the company does; nothing private on the public list",
+ "where": [
+  "PR 356"
+ ],
+ "proof": [
+  "merge commit 013fb1cf9"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T153448Z-claude-a-claude-session-pr356",
+ "purpose": "From the PR's own text (before the change): the brain's company record kept merges, failed runs, missed jobs, his card taps, open work and sales. It didn't know about installs, deploys, test results or what waits on Akhil, and nothing stopped account numbers, bank codes, ID numbers, street addresses or card numbers from going onto the public open-work list."
+}

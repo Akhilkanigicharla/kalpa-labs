@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T17:21:21Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 378: chore(b3): queue original qbank tasks for all 27 exams",
+ "where": [
+  "PR 378"
+ ],
+ "proof": [
+  "merge commit 0b98e6bf4"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T172121Z-unknown-akhilkanigicharla-pr378"
+}

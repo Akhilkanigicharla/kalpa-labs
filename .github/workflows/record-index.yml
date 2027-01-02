@@ -1,0 +1,36 @@
+name: record-index
+# The work record's index for the brain (31 Dec 2026): 00-hq/record/index.json, rebuilt on every change to the entries
+# or facts, so the brain's server (no checkout) answers why / who / figures from one file read through GitHub.
+# Its lists (what is on sale, what waits on Akhil) come from the checkout list and the open-work branch, so it also
+# rebuilds when the checkout list or the record's code changes, and every hour for the open-work list (a push to that
+# branch runs that branch's own workflows, not this one). The open-work branch is fetched first: without it the build
+# stops rather than write an empty "what waits on Akhil".
+on:
+  push:
+    branches: [main]
+    paths: ["00-hq/record/entries/**", "00-hq/record/facts/**", "00-hq/record/*.py", "00-hq/site/netlify/functions/_apps/catalog.json"]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: record-index, cancel-in-progress: false }
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Test and build
+        run: |
+          git fetch -q --depth=1 origin open-work:refs/remotes/origin/open-work
+          python3 00-hq/record/test_work.py && python3 00-hq/record/test_review423.py && python3 00-hq/record/ask.py index
+      - name: Save
+        run: |
+          git config user.name "kalpa-agents"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/record/index.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "record: index $(date -u +%FT%TZ) [skip ci]"
+          for _ in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1

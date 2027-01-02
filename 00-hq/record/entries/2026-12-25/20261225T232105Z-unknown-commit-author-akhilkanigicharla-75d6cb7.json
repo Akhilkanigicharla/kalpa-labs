@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-25T23:21:05Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(marketing): auto-render product Reel MP4s inside autopilot plan",
+ "where": [
+  "commit 75d6cb7a7"
+ ],
+ "proof": [
+  "commit 75d6cb7a7"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261225T232105Z-unknown-commit-author-akhilkanigicharla-75d6cb7"
+}

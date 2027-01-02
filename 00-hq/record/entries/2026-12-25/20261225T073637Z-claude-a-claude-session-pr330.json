@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T07:36:37Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 330: Company brain: answers that don't wait on spent free limits, and every clock right (IST for Akhil, provider days for models)",
+ "where": [
+  "PR 330"
+ ],
+ "proof": [
+  "merge commit af344bac9"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T073637Z-claude-a-claude-session-pr330",
+ "purpose": "From the PR's own text (before the change): on 25 Dec morning only 2 of 8 free models answered, a plain answer took 58 s and the council 72 s. Chat questions tried one model at a time, each with up to 30 s. Groq's free tier had fallen to 100 calls a day per model (console.groq.com/docs/rate-limits). Background jobs could use up a model's whole day before Akhil asked anything. The brain's clocks were mixed too: his daily limits and every mod"
+}

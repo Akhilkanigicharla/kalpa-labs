@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T22:50:35Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 391: feat(kits): expand 12 skeleton exam syllabi (TS/AP + Banking/Railway)",
+ "where": [
+  "PR 391"
+ ],
+ "proof": [
+  "merge commit e8f3853c6"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T225035Z-unknown-akhilkanigicharla-pr391"
+}

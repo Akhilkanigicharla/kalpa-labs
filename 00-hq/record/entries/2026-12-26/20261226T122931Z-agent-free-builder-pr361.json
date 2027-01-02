@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T12:29:31Z",
+ "who": {
+  "kind": "agent",
+  "name": "free builder",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 361: Autoship: Akhil's one-deploy switch for the kept-back site deploy",
+ "where": [
+  "PR 361"
+ ],
+ "proof": [
+  "merge commit 4a878b307"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122931Z-agent-free-builder-pr361",
+ "purpose": "From the PR's own text (before the change): the site deploy job always kept the month's last Netlify deploy back for Akhil, and nothing could release it. On 25 Dec it held the new home page (PRs 303 and 321) although Akhil had said to put it live."
+}

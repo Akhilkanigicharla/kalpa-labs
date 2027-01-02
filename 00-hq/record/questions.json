@@ -1,0 +1,332 @@
+{
+ "_note": "31 Dec 2026: 40 questions in Akhil's style, English and Tenglish. expect = words the right answer holds, or none = must say 'Not in the record'. Tune on 'tune' only; 'unseen' is run once at the end. Pass: 18 of 20 unseen and no wrong cause. asked_on: 'today' in a question means that day (unseen run 53156100226 read 'today' as 1 Jan). unseen2: 20 new questions written 1 Jan 2027 after the first unseen run (12 of 20) was spent; run once. unseen3: 20 new questions written 2 Jan 2027 after unseen2 (17 of 20, 0 wrong) was spent; run once. 2 Jan 2027: the test's number matching was fixed (evalrun.has: -$743 and -743 USD are the same value; a sign or a longer number is not). unseen3 scored '-743 USD' as wrong against '-$743': that was the test's error, not the brain's. Old sets are not re-scored (unseen3 stays 16 of 20, 3 wrong). Set 'regress' runs tune and the 60 seen questions as a regression only; a fourth unseen set is written by a reader who hasn't seen the fix.",
+ "asked_on": "2026-12-31",
+ "tune": [
+  {
+   "q": "why is gold losing",
+   "expect": "1 trade in 4"
+  },
+  {
+   "q": "gold bot enduku loss lo undi",
+   "expect": "1 trade in 4"
+  },
+  {
+   "q": "why did the gold bot stop on 28 december",
+   "expect": "15 trades"
+  },
+  {
+   "q": "what is the real demo win rate",
+   "expect": "15 of 47"
+  },
+  {
+   "q": "is tab lifeboat ready",
+   "expect": "8 faults"
+  },
+  {
+   "q": "why is the site not updating",
+   "expect": "Netlify"
+  },
+  {
+   "q": "who added map story pro prices",
+   "expect": "Map Story Pro added"
+  },
+  {
+   "q": "what did antigravity do on 27 december",
+   "expect": "2026-12-27"
+  },
+  {
+   "q": "what can people buy now",
+   "expect": "On sale in the checkout list"
+  },
+  {
+   "q": "what is pending on me",
+   "expect": "wait on Akhil"
+  },
+  {
+   "q": "why did the brain give different answers",
+   "expect": "whichever free model"
+  },
+  {
+   "q": "why did the brain's jobs come back empty",
+   "expect": "no files attached"
+  },
+  {
+   "q": "what happened on 28 december",
+   "expect": "for 2026-12-28"
+  },
+  {
+   "q": "does map story pro work for a buyer",
+   "expect": "Not tested end to end"
+  },
+  {
+   "q": "why did the deploy fail",
+   "expect": "none"
+  },
+  {
+   "q": "what is the weather in hyderabad",
+   "expect": "none"
+  },
+  {
+   "q": "how many customers do we have",
+   "expect": "none"
+  },
+  {
+   "q": "who is the prime minister",
+   "expect": "none"
+  },
+  {
+   "q": "why was the 6047 number wrong",
+   "expect": "replay error"
+  },
+  {
+   "q": "who is our lawyer",
+   "expect": "none"
+  }
+ ],
+ "unseen": [
+  {
+   "q": "why is my bot losing money",
+   "expect": "1 trade in 4"
+  },
+  {
+   "q": "is the bot winning 40%",
+   "expect": "15 of 47"
+  },
+  {
+   "q": "what is the price of map story pro",
+   "expect": "Map Story Studio Pro"
+  },
+  {
+   "q": "what did claude do today",
+   "expect": "for 2026-12-31"
+  },
+  {
+   "q": "who built the antigravity worker",
+   "expect": "none"
+  },
+  {
+   "q": "pay buttons enduku open ga unnayi",
+   "expect": "Netlify"
+  },
+  {
+   "q": "why did the gold bot stop trading",
+   "expect": "15 trades"
+  },
+  {
+   "q": "tab lifeboat store ki pampocha",
+   "expect": "8 faults"
+  },
+  {
+   "q": "which products can people buy",
+   "expect": "On sale"
+  },
+  {
+   "q": "what changed on 27 dec",
+   "expect": "for 2026-12-27"
+  },
+  {
+   "q": "who changed the home page",
+   "expect": "homepage"
+  },
+  {
+   "q": "why is the brain slow",
+   "expect": "none"
+  },
+  {
+   "q": "what is our revenue this month",
+   "expect": "none"
+  },
+  {
+   "q": "real demo lo win rate entha",
+   "expect": "15 of 47"
+  },
+  {
+   "q": "map story pro buy chesthe 4K vasthunda",
+   "expect": "Not tested end to end"
+  },
+  {
+   "q": "why does the site still show the old version",
+   "expect": "Netlify"
+  },
+  {
+   "q": "when will the site update again",
+   "expect": "10 Jan"
+  },
+  {
+   "q": "what is the bitcoin price",
+   "expect": "none"
+  },
+  {
+   "q": "why did whatsapp fail",
+   "expect": "none"
+  },
+  {
+   "q": "how much did v2.2 lose in the simulation",
+   "expect": "743"
+  }
+ ],
+ "unseen2": [
+  {
+   "q": "who made the gold forecast run every hour",
+   "expect": "Gold forecast on time"
+  },
+  {
+   "q": "what does the gold learning loop do",
+   "expect": "Gold learning loop"
+  },
+  {
+   "q": "brain mundu wrong answers enduku ichindi",
+   "expect": "whichever free model"
+  },
+  {
+   "q": "who fixed botbhai complaints reaching the owner",
+   "expect": "complaints reach the owner"
+  },
+  {
+   "q": "do sales agents message strangers",
+   "expect": "no first messages to strangers"
+  },
+  {
+   "q": "what happened on 25 december",
+   "expect": "for 2026-12-25"
+  },
+  {
+   "q": "what did the free builder do on 26 dec",
+   "expect": "for 2026-12-26"
+  },
+  {
+   "q": "naa meeda emi pending undi",
+   "expect": "wait on Akhil"
+  },
+  {
+   "q": "what is the real result of the gold demo",
+   "expect": "-222.74"
+  },
+  {
+   "q": "what is the win rate without the tiny wins",
+   "expect": "8 of 40"
+  },
+  {
+   "q": "how much does v2.2 make at double costs with the list lot sizes",
+   "expect": "1982"
+  },
+  {
+   "q": "map story pro test chesara",
+   "expect": "Not tested end to end"
+  },
+  {
+   "q": "can tab lifeboat 2.8.1 go to the store",
+   "expect": "8 faults"
+  },
+  {
+   "q": "why are site changes not going live",
+   "expect": "Netlify"
+  },
+  {
+   "q": "why did the agents refuse their jobs",
+   "expect": "no files attached"
+  },
+  {
+   "q": "who fixed the stale sale status",
+   "expect": "Truthful facts"
+  },
+  {
+   "q": "what is the share price of reliance",
+   "expect": "none"
+  },
+  {
+   "q": "who is the ceo of google",
+   "expect": "none"
+  },
+  {
+   "q": "why did the telegram bot crash",
+   "expect": "none"
+  },
+  {
+   "q": "how many users does tab lifeboat have",
+   "expect": "none"
+  }
+ ],
+ "unseen3": [
+  {
+   "q": "who redirected the old botbhai demo site",
+   "expect": "redirect the old demo site"
+  },
+  {
+   "q": "what happened with the kdp paperback",
+   "expect": "Book 1 Paperback KDP submission"
+  },
+  {
+   "q": "what does the money scout do",
+   "expect": "money scout"
+  },
+  {
+   "q": "how does the brain check scheduled jobs",
+   "expect": "every scheduled job planned against what ran"
+  },
+  {
+   "q": "bhasha kids family pack lo emi chesaru",
+   "expect": "family pack lock"
+  },
+  {
+   "q": "who added the kaggle tpu workflow",
+   "expect": "kaggle-tpu.yml"
+  },
+  {
+   "q": "what happened on 27 december",
+   "expect": "for 2026-12-27"
+  },
+  {
+   "q": "what is left on the gold final brain",
+   "expect": "Gold final brain"
+  },
+  {
+   "q": "what does the pinveil rebuild include",
+   "expect": "live dashboard"
+  },
+  {
+   "q": "gold demo bot eppudu restart chesaru",
+   "expect": "restarted 31 Dec"
+  },
+  {
+   "q": "when does real money trading start",
+   "expect": "Mon 4 Jan"
+  },
+  {
+   "q": "what stops a placeholder address going live",
+   "expect": "no placeholder address"
+  },
+  {
+   "q": "how many free keys does the brain keep for akhil",
+   "expect": "last 15% kept for Akhil"
+  },
+  {
+   "q": "what is the win rate of the gold profit rule in the simulation",
+   "expect": "20.5"
+  },
+  {
+   "q": "is v2.2 profitable at double costs",
+   "expect": "-$743"
+  },
+  {
+   "q": "what is the weather in delhi tomorrow",
+   "expect": "none"
+  },
+  {
+   "q": "who won the last cricket world cup",
+   "expect": "none"
+  },
+  {
+   "q": "how many customers bought botbhai",
+   "expect": "none"
+  },
+  {
+   "q": "why did the razorpay payout fail",
+   "expect": "none"
+  },
+  {
+   "q": "what is our instagram follower count",
+   "expect": "none"
+  }
+ ]
+}

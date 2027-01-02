@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T08:20:49Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 340: Marketing on time: the Oracle timer starts the autopilot (cards stop expiring)",
+ "where": [
+  "PR 340"
+ ],
+ "proof": [
+  "merge commit a4b3d40c6"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T082049Z-claude-a-claude-session-pr340"
+}

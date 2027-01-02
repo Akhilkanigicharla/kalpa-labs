@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T20:56:20Z",
+ "who": {
+  "kind": "agent",
+  "name": "free builder",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 393: Autoship: Study tracker: fewer corner styles",
+ "where": [
+  "PR 393"
+ ],
+ "proof": [
+  "merge commit d0e98031d"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T205620Z-agent-free-builder-pr393"
+}

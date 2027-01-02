@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T06:38:24Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 311: Truthful facts: fix stale sale status + gate false free claims + daily live check",
+ "where": [
+  "PR 311"
+ ],
+ "proof": [
+  "merge commit f9b18a81b"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T063824Z-claude-a-claude-session-pr311",
+ "purpose": "From the PR's own text (before the change): ** company-facts.md said \"ON SALE TODAY: NOTHING\" while kalpalabs.dpdns.org/map-story was already selling via Razorpay (Map Story skill ₹299, Chart Story skill ₹299, both ₹499, made-for-you ₹499; India live, outside India opens soon; the skills need a paid Claude plan with code execution). So the agents were told not to sell the only things a stranger can buy. A separate A/B harness that fed the m"
+}

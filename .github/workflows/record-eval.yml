@@ -1,0 +1,47 @@
+name: record-eval
+# The work record's question test (31 Dec 2026): a free model picks records, another family checks, code prints.
+# Questions are written by Claude in Akhil's style (no private words); answers come from the public record. Free keys only.
+on:
+  push:  # a branch record-eval/<set> runs that set (a workflow new to a branch can't be started by hand until it is on main)
+    branches: ["record-eval/**"]
+  workflow_dispatch:
+    inputs:
+      set: { description: "tune | unseen | unseen2 | unseen3 | all | regress", default: "tune" }
+permissions: { contents: read }
+jobs:
+  sets:  # regress (2 Jan 2027): the tuning 20 and all 60 questions already seen, one set at a time, as a regression only
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.s.outputs.list }}" }
+    steps:
+      - id: s
+        env: { SET: "${{ inputs.set || github.ref_name }}" }
+        run: |
+          SET="${SET#record-eval/}"
+          case "$SET" in
+            regress) echo 'list=["tune","unseen","unseen2","unseen3"]' >> "$GITHUB_OUTPUT" ;;
+            tune|unseen|unseen2|unseen3|all) echo "list=[\"$SET\"]" >> "$GITHUB_OUTPUT" ;;
+            *) echo "set must be tune, unseen, unseen2, unseen3, all or regress"; exit 1 ;;
+          esac
+  eval:
+    needs: sets
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      max-parallel: 1  # one set at a time, so the sets don't share the free per-minute limits
+      fail-fast: false
+      matrix: { set: "${{ fromJSON(needs.sets.outputs.list) }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Build the index (record, checkout list, open-work list)
+        run: git fetch -q --depth=1 origin open-work:refs/remotes/origin/open-work && python3 00-hq/record/ask.py index
+      - name: Ask the questions
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          SET: ${{ matrix.set }}
+        run: cd 00-hq/record && python3 evalrun.py "$SET"

@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T12:30:25Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 267: botbhai: redirect the old demo site to /botbhai/ (needs Akhil's yes to deploy)",
+ "where": [
+  "PR 267"
+ ],
+ "proof": [
+  "merge commit 191b1da8f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T123025Z-claude-a-claude-session-pr267",
+ "purpose": "From the PR's own text (before the change): the old demo site kalpa-botbhai.netlify.app is still public. It is dark, still sells a \"WhatsApp bot\", and shows internal tools to clients."
+}

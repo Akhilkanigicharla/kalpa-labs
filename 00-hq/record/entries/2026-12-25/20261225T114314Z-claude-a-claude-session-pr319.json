@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T11:43:14Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 319: The brain's eyes and hands: a daily customer's look at every product page (A627)",
+ "where": [
+  "PR 319"
+ ],
+ "proof": [
+  "merge commit 9ecaee4e0"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114314Z-claude-a-claude-session-pr319",
+ "purpose": "From the PR's own text (before the change): nothing looked at our live product pages the way a customer does. Broken buttons, missing pages and dark pages were found by Akhil, not by the company."
+}

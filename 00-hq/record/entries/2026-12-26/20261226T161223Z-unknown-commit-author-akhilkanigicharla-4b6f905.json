@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-26T16:12:23Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "ci(amazon): add amazon-books.yml KDP build workflow",
+ "where": [
+  "commit 4b6f90559"
+ ],
+ "proof": [
+  "commit 4b6f90559"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261226T161223Z-unknown-commit-author-akhilkanigicharla-4b6f905"
+}

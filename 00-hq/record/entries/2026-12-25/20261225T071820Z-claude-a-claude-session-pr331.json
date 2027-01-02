@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T07:18:20Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 331: Tab Lifeboat: the old address only forwards to our own site (waits for go)",
+ "where": [
+  "PR 331"
+ ],
+ "proof": [
+  "merge commit 3a301e7e6"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T071820Z-claude-a-claude-session-pr331",
+ "purpose": "From the PR's own text (before the change): the Tab Lifeboat listing on the Chrome Web Store still links its privacy policy to the old GitHub Pages address, which names the account and the code repository. That page still shows the full old site."
+}

@@ -1,0 +1,20 @@
+{
+ "asked": "Sir, 1 Jan 2027: grid trading, the joined formula and an \"everything\" version on the demo",
+ "changed": "Gold grid (v2.10) installed on the demo beside v2.9 (34 setups loaded, trading allowed); the joined formula with its grid and the everything version are going onto two more demo charts, one 2% cap across all bots",
+ "where": [
+  "gold bot demo"
+ ],
+ "proof": [
+  "gold bot thread report, 1 Jan 2027 12:07 UTC (the demo server's own log)"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "next": "First trades after the market reopens on 2 Jan, losers shown",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "at": "2027-01-01T12:23:40Z",
+ "id": "20270101T122340Z-claude-c65a-2"
+}

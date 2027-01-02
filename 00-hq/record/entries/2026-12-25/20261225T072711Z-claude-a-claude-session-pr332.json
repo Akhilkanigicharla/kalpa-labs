@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T07:27:11Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 332: brain-task.yml: stop GitHub cancelling the brain's hand-offs",
+ "where": [
+  "PR 332"
+ ],
+ "proof": [
+  "merge commit 49e4db8fd"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T072711Z-claude-a-claude-session-pr332",
+ "purpose": "From the PR's own text (before the change): on 25 Dec at 09:17 IST the newly installed company loop started five work-list jobs at once. brain-task.yml had a concurrency group, and GitHub keeps only one waiting run per group, so three of the five were cancelled before they ran: hand-offs and closings lost until the next morning."
+}

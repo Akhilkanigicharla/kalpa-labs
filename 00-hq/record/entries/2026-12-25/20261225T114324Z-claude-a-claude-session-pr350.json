@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T11:43:24Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 350: Handover, 25 Dec: what runs without Claude, every open job, what waits for Akhil",
+ "where": [
+  "PR 350"
+ ],
+ "proof": [
+  "merge commit 6b081a69c"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114324Z-claude-a-claude-session-pr350"
+}

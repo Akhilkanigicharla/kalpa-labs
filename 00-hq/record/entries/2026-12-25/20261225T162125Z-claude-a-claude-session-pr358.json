@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T16:21:25Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 358: Gold forecast on time, every hour the market is open",
+ "where": [
+  "PR 358"
+ ],
+ "proof": [
+  "merge commit 2069e980f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T162125Z-claude-a-claude-session-pr358",
+ "purpose": "From the PR's own text (before the change): the gold demo's 24-hour forecast should be refreshed every hour, but GitHub's own schedule started it only about four times a day on 24 and 25 December. The bot ignores a forecast older than 150 minutes, so most of the day it traded without one."
+}

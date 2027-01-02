@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T13:07:28Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 326: Gold v2.7: the final brain for the demo (103 inputs), and the A585 quant study",
+ "where": [
+  "PR 326"
+ ],
+ "proof": [
+  "merge commit f56d62e57"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T130728Z-claude-a-claude-session-pr326",
+ "purpose": "From the PR's own text (before the change): the gold demo runs v2.6b. Akhil's trailing rule is on every trade, and a small model with 10 inputs sets the lot. Order flow, fair value gaps and VWAP are not used, and volume profile and order blocks are only setups of their own."
+}

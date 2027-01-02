@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T11:41:50Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 324: Tests: a change runs only what it can break, and a day's real count of finished jobs",
+ "where": [
+  "PR 324"
+ ],
+ "proof": [
+  "merge commit 06dcb408a"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114150Z-claude-a-claude-session-pr324"
+}

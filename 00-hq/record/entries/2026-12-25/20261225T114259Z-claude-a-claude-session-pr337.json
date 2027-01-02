@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T11:42:59Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 337: Brain: one count of the free keys shared with the agent teams, last 15% kept for Akhil",
+ "where": [
+  "PR 337"
+ ],
+ "proof": [
+  "merge commit 8352b444c"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114259Z-claude-a-claude-session-pr337",
+ "purpose": "From the PR's own text (before the change): the brain counted only its own calls. The GitHub agent teams use the same free Groq, Gemini, Cloudflare and OpenRouter keys, so by 10:24 IST on 25 Dec they had spent them, a plain answer took 68 s and the council got 0 answers. A \"used up for today\" answer also shut a model for 24 hours, though Cloudflare and OpenRouter start again at 00:00 UTC."
+}

@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T12:26:31Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 342: BotBhai: complaints reach the owner, no double invoices, and fourteen small faults fixed",
+ "where": [
+  "PR 342"
+ ],
+ "proof": [
+  "merge commit f6935f67e"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122631Z-claude-a-claude-session-pr342",
+ "purpose": "From the PR's own text (before the change): a visitor who complained on a salon's website was told \"I've alerted the team\", but nobody was alerted. Tapping \"create\" twice made two invoices. An owner could not record ₹1,150.10. A translated reply could come back with two prices swapped and still be sent."
+}

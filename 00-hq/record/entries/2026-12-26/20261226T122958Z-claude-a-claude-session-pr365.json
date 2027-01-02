@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T12:29:58Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 365: Gold final brain: result as installed, and what is left (A593)",
+ "where": [
+  "PR 365"
+ ],
+ "proof": [
+  "merge commit 28355696f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122958Z-claude-a-claude-session-pr365",
+ "purpose": "From the PR's own text (before the change): the result table shows the brain only with the wider trailing steps, which are switched off on the demo."
+}

@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T12:28:42Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 290: Sales desk: 18 problems the review loop found, fixed (A621)",
+ "where": [
+  "PR 290"
+ ],
+ "proof": [
+  "merge commit b446dd682"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122842Z-claude-a-claude-session-pr290",
+ "purpose": "From the PR's own text (before the change): the sales desk (A582, switched off) looked finished and its 53 checks passed. A review in the new loop (PR 278) found that it would never have written to anyone, and that switched on it could have broken its own promises."
+}

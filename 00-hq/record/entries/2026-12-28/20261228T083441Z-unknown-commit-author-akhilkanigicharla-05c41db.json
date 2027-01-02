@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-28T08:34:41Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(brain): enable brain-intel-tpu and marketing-studio-gpu tasks in kaggle-tpu.yml",
+ "where": [
+  "commit 05c41db0f"
+ ],
+ "proof": [
+  "commit 05c41db0f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261228T083441Z-unknown-commit-author-akhilkanigicharla-05c41db"
+}

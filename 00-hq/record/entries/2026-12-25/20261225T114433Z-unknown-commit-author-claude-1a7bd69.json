@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-25T11:44:33Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session (commit author Claude)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "autoship: go from Akhil (chat, 25 Dec 04:00 UTC: \"Yes, put it live\", PRs 303 + 321)",
+ "where": [
+  "commit 1a7bd69b6"
+ ],
+ "proof": [
+  "commit 1a7bd69b6"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261225T114433Z-unknown-commit-author-claude-1a7bd69"
+}

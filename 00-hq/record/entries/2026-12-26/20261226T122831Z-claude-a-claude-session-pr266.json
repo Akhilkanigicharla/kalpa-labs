@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:28:31Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 266: Six new roles for the free agent team, and where every reel tool went (A613)",
+ "where": [
+  "PR 266"
+ ],
+ "proof": [
+  "merge commit bc932ae4f"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122831Z-claude-a-claude-session-pr266"
+}

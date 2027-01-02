@@ -1,0 +1,21 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Coordinator, 2 Jan 2027: make the exact-change check as a draft; fix the test's number matching first and say so in the record",
+ "changed": "The record's second-family check now asks whether each item is the exact change, person, date or number asked about and must copy the words that prove it (confirm.py); same-product entries are checked side by side and, when more than one passes, both are shown with their dates and a not-sure line. The question test now treats -$743 and -743 USD as the same value; old sets are not re-scored. Each answer logs its picker and checker model; a set where small models made half the picks or more does not count. New set regress = tune plus the 60 seen questions, one set at a time.",
+ "where": [
+  "PR 423"
+ ],
+ "proof": [
+  "local: test_review423, test_work, test_record_ask pass"
+ ],
+ "result": "unknown",
+ "known": "seen",
+ "cause": "Three unseen sets (45 of 60 right, 6 wrong): the checker confirmed near neighbours because they were on topic; in unseen3 most picks came from one small model; one wrong was the test's own number matching",
+ "next": "Run record-eval/regress after the free limits reset; report; Antigravity writes the fourth unseen set",
+ "at": "2027-01-01T20:50:57Z",
+ "id": "20270101T205057Z-claude-c65a"
+}

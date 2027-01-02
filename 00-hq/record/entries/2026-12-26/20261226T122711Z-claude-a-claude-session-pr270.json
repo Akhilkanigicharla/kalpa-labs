@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:27:11Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 270: Smoother progress bars in Ledger Peaks (A614)",
+ "where": [
+  "PR 270"
+ ],
+ "proof": [
+  "merge commit d8003fe0c"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122711Z-claude-a-claude-session-pr270"
+}

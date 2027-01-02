@@ -1,0 +1,22 @@
+{
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Sir, 31 Dec: the brain must finish work with Claude and Antigravity out of tokens; why the brain's jobs came back empty",
+ "changed": "Handed jobs name their files; refusals and answers with no file behind them never pass; 13 empty or hollow hand-outs reopened; written jobs; one move to another model",
+ "where": [
+  "PR 417"
+ ],
+ "proof": [
+  "test_grounding.py passes",
+  "agent-eval run 52947761571"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "cause": "jobs reached free models with no files attached, so models refused or marked claims UNVERIFIED, and the judges still scored them 5/5",
+ "next": "free reviewers read PR 417; real answers after the free allowance resets",
+ "at": "2026-12-31T10:46:28Z",
+ "id": "20261231T104628Z-claude-c65a"
+}

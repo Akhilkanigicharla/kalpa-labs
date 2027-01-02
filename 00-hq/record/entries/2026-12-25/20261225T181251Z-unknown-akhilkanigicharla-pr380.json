@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T18:12:51Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 380: fix(b3): update incomplete syllabi, add official resources to all 27 exams, and add Telangana Movement mock",
+ "where": [
+  "PR 380"
+ ],
+ "proof": [
+  "merge commit 8612467fb"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T181251Z-unknown-akhilkanigicharla-pr380"
+}

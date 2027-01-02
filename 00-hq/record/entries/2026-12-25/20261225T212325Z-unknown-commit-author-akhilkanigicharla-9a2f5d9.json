@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-25T21:23:25Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "chore(kits): wire Amazon Associates tag kalpalabs21-21 into books.json",
+ "where": [
+  "commit 9a2f5d958"
+ ],
+ "proof": [
+  "commit 9a2f5d958"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261225T212325Z-unknown-commit-author-akhilkanigicharla-9a2f5d9"
+}

@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-25T11:42:56Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 348: Brain job check: every scheduled job planned against what ran, twice a day, no model",
+ "where": [
+  "PR 348"
+ ],
+ "proof": [
+  "merge commit 983f332d8"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T114256Z-claude-a-claude-session-pr348",
+ "purpose": "From the PR's own text (before the change): only the Oracle timer's own jobs were watched (oracle-backup.yml). On 24 Dec GitHub started the marketing job 4 of ~36 times and nobody noticed. In the 48 hours to 25 Dec 12:30 IST, GitHub started Map Story orders on time 8 of 188 times, the n8n watchdog 8 of 94 and oracle-backup itself 8 of 188."
+}

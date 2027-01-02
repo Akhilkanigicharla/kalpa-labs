@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T22:49:40Z",
+ "who": {
+  "kind": "agent",
+  "name": "free builder",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 394: Autoship: Ledger Peaks sales page: one set of text sizes",
+ "where": [
+  "PR 394"
+ ],
+ "proof": [
+  "merge commit 22481ea72"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T224940Z-agent-free-builder-pr394"
+}

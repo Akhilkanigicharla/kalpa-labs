@@ -1,0 +1,19 @@
+{
+ "key": "gold.demo.win_rate_real_no_tiny_wins",
+ "kind": "real",
+ "unit": "% of trades won (8 of 40)",
+ "period": "real demo, 30 Nov-31 Dec 2026, without four tiny quick wins of $1 to $15",
+ "history": [
+  {
+   "value": "20",
+   "unit": "% of trades won (8 of 40)",
+   "period": "real demo, 30 Nov-31 Dec 2026, without four tiny quick wins of $1 to $15",
+   "as_of": "2026-12-31",
+   "source": "gold audit 31 Dec 2026 (broker deal lines and the bot's log; the trade list stays private)",
+   "checked_by": "the coordinator session (recounted the 44 trades)",
+   "note": "",
+   "status": "current"
+  }
+ ],
+ "label": "Gold bot, real demo win rate without the four tiny wins"
+}

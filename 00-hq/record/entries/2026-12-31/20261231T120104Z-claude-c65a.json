@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-31T12:01:04Z",
+ "who": {
+  "kind": "claude",
+  "name": "C65a",
+  "known_by": "session:cse_01CYFoi2iku6dDSu9hXFCAnG"
+ },
+ "asked": "Fix every finding of Antigravity's review of PR 423, each with a test that fails on 1d502fbe1",
+ "changed": "Work record fixes: checker of another family or 'not confirmed', brain asks after cache and budget with no race, picker list under 11,000 characters, index needs the open-work list, entries never edited, outages are no result",
+ "where": [
+  "PR 423",
+  "00-hq/record",
+  "00-hq/brain/record_ask.py"
+ ],
+ "proof": [
+  "00-hq/record/test_review423.py",
+  "00-hq/brain/test_record_ask.py"
+ ],
+ "result": "partial",
+ "known": "seen",
+ "cause": "The first build compared a model name with a config id, so the checker's family was never excluded; the record answer ran before the cache and the day's budget; the picker list grew with every entry",
+ "next": "Antigravity re-checks; addresses leave the public logs only once Sir saves them as repository secrets",
+ "id": "20261231T120104Z-claude-c65a"
+}

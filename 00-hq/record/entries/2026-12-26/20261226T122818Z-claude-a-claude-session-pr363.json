@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:28:18Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 363: A625: update skills for all 101 agents + audio/video tool tests + weekly auto-update",
+ "where": [
+  "PR 363"
+ ],
+ "proof": [
+  "merge commit 126a4172a"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122818Z-claude-a-claude-session-pr363"
+}

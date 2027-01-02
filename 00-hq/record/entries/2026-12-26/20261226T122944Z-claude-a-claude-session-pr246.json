@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-26T12:29:44Z",
+ "who": {
+  "kind": "claude",
+  "name": "a Claude session",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 246: Product audit and rebuild plan (23 Dec)",
+ "where": [
+  "PR 246"
+ ],
+ "proof": [
+  "merge commit 5f4b2dcd4"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261226T122944Z-claude-a-claude-session-pr246"
+}

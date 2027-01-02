@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-25T18:28:10Z",
+ "who": {
+  "kind": "unknown",
+  "name": "Akhilkanigicharla",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from the pull request)",
+ "changed": "PR 381: fix(pinveil): remove user-enumeration error in passkey registration",
+ "where": [
+  "PR 381"
+ ],
+ "proof": [
+  "merge commit 779447457"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "next": null,
+ "id": "20261225T182810Z-unknown-akhilkanigicharla-pr381"
+}

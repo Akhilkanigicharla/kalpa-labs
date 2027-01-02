@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-27T08:53:57Z",
+ "who": {
+  "kind": "unknown",
+  "name": "likely Antigravity: made straight to main while Claude was at its weekly limit (25 Dec 10 PM to 31 Dec 2:30 PM IST)",
+  "known_by": "inferred"
+ },
+ "asked": "not recorded (back-filled from a commit made straight to main)",
+ "changed": "feat(scale): add composite B-Tree SQL indexes across all worlds and Locust 10-100-1000 load-test + 5-pillar scale audit",
+ "where": [
+  "commit c04aacbc4"
+ ],
+ "proof": [
+  "commit c04aacbc4"
+ ],
+ "result": "unknown",
+ "known": "inferred",
+ "id": "20261227T085357Z-unknown-commit-author-akhilkanigicharla-c04aacb"
+}

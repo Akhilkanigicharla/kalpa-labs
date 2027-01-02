@@ -3336,7 +3336,7 @@
   "owner": "Kalpa",
   "title": "Motion and interaction designer (Design): Which taps still give no feedback",
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-26T02:47:44+00:00",
   "updated": "2027-01-02T01:21:54Z",
   "kind": "reasoning",
@@ -3351,8 +3351,8 @@
    "rules": 5
   },
   "editor_fix": 1,
-  "reviewed": "2026-12-30T00:34:16Z",
-  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft accurately flags missing file contents, avoids inventing facts, and correctly requests needed data.",
+  "reviewed": "2027-01-02T01:30:02Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft incorrectly claims missing files and includes an invented price, preventing a complete, grounded list of controls lacking press feedback.",
   "closed_by": "closer (free models)",
   "reopened": 1,
   "read": [

@@ -25,6 +25,16 @@
 <section id="brief">
 <p class="lead">Step 1 of 2: tell us what the video is about. Step 2: pay. Your brief stays saved in this browser while you pay.</p>
 <p class="small" id="last" hidden><a id="lastlink" href="/map-story/order/">Open your last order</a></p>
+<details class="restore-fold" id="paidFold"><summary>Already paid? Bring back your order</summary>
+<div class="restore-box" id="restoreBox" data-unlocks="mapstory-video" data-support="hustlerlobo29@gmail.com">
+    <h2>Paid, and this page lost it?</h2>
+    <label for="rbPid">Paste your payment ID to bring back your video order</label>
+    <input id="rbPid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" maxlength="60" aria-describedby="rbHelp rbMsg">
+    <p class="muted small" id="rbHelp">It is in your receipt email and starts with pay_ (Razorpay), pp_ (PayPal) or dd_ (Dodo). This works on any phone or browser.</p>
+    <button class="btn primary" id="rbGo" type="button">Bring back my purchase</button>
+    <p class="rb-msg" id="rbMsg" role="status" aria-live="polite"></p>
+</div>
+</details>
 <form id="bf" class="card" novalidate>
   <label for="topic">What is the video about? <span class="hint">For example "How the Godavari reaches the sea" or "Our new shop in Kukatpally".</span></label>
   <input type="text" id="topic" name="topic" maxlength="200" required autocomplete="off">
@@ -52,14 +62,6 @@
   <div class="pick"><a class="btn primary" href="/apps/pay/mapstory-video-in/">Pay ₹499 (India)</a><a class="btn" href="/apps/pay/mapstory-video-intl/">Pay $20 (outside India)</a></div>
   <p class="small"><button class="btn" id="edit" type="button">Change my brief</button></p>
 </section>
-<div class="restore-box" id="restoreBox" data-unlocks="mapstory-video" data-support="hustlerlobo29@gmail.com">
-    <h2>Paid, and this page lost it?</h2>
-    <label for="rbPid">Paste your payment ID to bring back your video order</label>
-    <input id="rbPid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" maxlength="60" aria-describedby="rbHelp rbMsg">
-    <p class="muted small" id="rbHelp">It is in your receipt email and starts with pay_ (Razorpay), pp_ (PayPal) or dd_ (Dodo). This works on any phone or browser.</p>
-    <button class="btn primary" id="rbGo" type="button">Bring back my purchase</button>
-    <p class="rb-msg" id="rbMsg" role="status" aria-live="polite"></p>
-</div>
 <p class="small muted">Paid already on another phone? Restore it on the payment page with your payment ID, then come back here.</p>
 </section>
 

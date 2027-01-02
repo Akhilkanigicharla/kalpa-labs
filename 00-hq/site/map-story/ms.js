@@ -73,6 +73,8 @@
     vu = d; unsaved = true; e.preventDefault(); start();
   });
   start();
+  // "Already paid?" above the form is one closed line, and opens by itself for a buyer who comes from this video's payment page.
+  if (String(document.referrer || "").indexOf(location.origin + "/apps/pay/mapstory-video") === 0) $("paidFold").open = true;
 
   // Where this buyer stands: not paid (the brief form), paid with a brief waiting (claim it), or paid with no brief here.
   function start() {
@@ -113,6 +115,7 @@
     var last = read("ms-status"), waiting = !!read("ms-brief-id") && !vu;
     $("last").hidden = !last; if (last) $("lastlink").href = last;
     $("bf").hidden = waiting; $("pay").hidden = !waiting;
+    $("paidFold").hidden = !!vu;   // the payment is in hand: nothing to bring back
     if (vu) $("save").textContent = "Send my brief";
     say($(waiting ? "pmsg" : "bmsg"), text || "", cls || "");
   }

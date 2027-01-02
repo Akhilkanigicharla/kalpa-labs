@@ -23,15 +23,18 @@ def check(ok, msg):
 html = (SITE / "botbhai" / "index.html").read_text(encoding="utf-8")
 js = (SITE / "app.js").read_bytes()
 ver = hashlib.sha256(js).hexdigest()[:8]
-m = re.search(r'src="/app\.js\?v=([0-9a-f]{8})"', html)
-if "--fix" in sys.argv and m and m.group(1) != ver:
-    html = html.replace(m.group(0), f'src="/app.js?v={ver}"')
-    (SITE / "botbhai" / "index.html").write_text(html, encoding="utf-8")
-    m = re.search(r'src="/app\.js\?v=([0-9a-f]{8})"', html)
+for page in ("index.html", "botbhai/index.html"):
+    p_text = (SITE / page).read_text(encoding="utf-8")
+    m = re.search(r'src="/app\.js\?v=([0-9a-f]{8})"', p_text)
+    if "--fix" in sys.argv and m and m.group(1) != ver:
+        p_text = p_text.replace(m.group(0), f'src="/app.js?v={ver}"')
+        (SITE / page).write_text(p_text, encoding="utf-8")
+        m = re.search(r'src="/app\.js\?v=([0-9a-f]{8})"', p_text)
+    check(m and m.group(1) == ver, f"{page}: app.js version is stale: run with --fix (want {ver})")
 # A302: Anek Telugu (~85 KB a file) must carry a unicode-range, or the browser fetches it for any
 # glyph Anek Latin lacks and it lands in the LCP chain on English pages; the one Telugu word on the
 # English page (the language button) uses a 2 KB subset with only its own letters (22 Dec 2026).
-for page in ("botbhai/index.html", "404.html", "privacy.html"):
+for page in ("index.html", "botbhai/index.html", "404.html", "privacy.html"):
     for face in re.findall(r'@font-face\{font-family:"Anek Telugu";[^}]*\}', (SITE / page).read_text(encoding="utf-8")):
         check("unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F" in face, f"{page}: Anek Telugu @font-face has no Telugu unicode-range")
 check('html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Telugu Label","Anek Latin"' in html
@@ -41,9 +44,8 @@ check('html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Telugu L
 import subprocess  # noqa: E402
 syn = subprocess.run(["node", "--check", str(SITE / "app.js")], capture_output=True, text=True)
 check(syn.returncode == 0, "app.js syntax error: " + syn.stderr.strip()[:200])
-check(m and m.group(1) == ver, f"app.js version is stale: run with --fix (want {ver})")
 
-for page in ("botbhai/index.html", "404.html"):
+for page in ("index.html", "botbhai/index.html", "404.html"):
     text = (SITE / page).read_text(encoding="utf-8")
     for tag in re.findall(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>", text):
         check(False, f"{page}: inline script would be blocked by CSP: {tag}")

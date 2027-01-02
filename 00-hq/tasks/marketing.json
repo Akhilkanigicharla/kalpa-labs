@@ -11654,7 +11654,7 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-02T00:28:00Z",
+  "updated": "2027-01-02T00:58:03Z",
   "model": "gemma-4-31b-it",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "tries": 1,
@@ -11669,7 +11669,8 @@
   "moved": true,
   "avoid_models": [
    "gemma-4-31b-it"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-2026w53-outreach",

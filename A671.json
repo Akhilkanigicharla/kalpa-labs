@@ -1,11 +1,11 @@
 {
  "id": "A671",
- "title": "Gold: real-price recommendation and one brain swap",
+ "title": "Gold: one recommendation before Monday's open, from MetaTrader's real prices",
  "next": [
-  "1) After Sunday 2:40 PM IST relearn: run gold-brain-pair, show both unseen-week results, one swap. 2) When MetaTrader's 2025 and early 2026 tick reports are in: two-answer recommendation (demo on Monday, real money). 3) Drafts 476, 478, 479, 480 wait for the owner's yes; 481 waits for three more jobs."
+  "All of 2026 is in the results file. Wait for 2025 and the version with no copied order (tester batches 8 to 10), then write two answers: what runs on the demo on Monday, and whether any version is ready for real money, each with losers, worst drop, results without the best 3 and 5 orders and 2022 to 2024 beside them."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2027-01-02T03:45:14+00:00",
+ "touched": "2027-01-02T06:26:47+00:00",
  "at": "2027-01-02T02:48:14+00:00"
 }

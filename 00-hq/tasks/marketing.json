@@ -11842,7 +11842,7 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-02T16:52:15Z",
+  "updated": "2027-01-02T17:22:14Z",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
@@ -11858,7 +11858,8 @@
    "gemini-4-hydrogen"
   ],
   "draft_prev": "POST 1 | channels: telegram\nStop guessing on airspace regulations and Remote ID rules.\n1. Meet Kalpa Labs' own FAA Part 107 Remote Pilot Study Guide 2027.\n2. Read the complete 19,596-word guide for the US commercial drone license.\n3. This is Kalpa Labs' own product for your exam prep.\nLINK_HERE\n\nPOST 2 | channels: telegram\nStruggling with worked calculations and the practice exam?\n1. Meet Kalpa Labs' own FAA Part 107 Remote Pilot Study Guide 2027.\n2. Study worked calculations and a 60-question practice exam.\n3. This is Kalpa Labs' own product for drone license aspirants.\nLINK_HERE\n\nPOST 3 | channels: telegram\nConfused by airspace rules and exam prep?\n1. Meet Kalpa Labs' own FAA Part 107 Remote Pilot Study Guide 2027.\n2. Read the complete 19,596-word guide for the US commercial drone license.\n3. Use this Kalpa Labs' own product to prepare for the exam.\nLINK_HERE",
-  "best_rank": 20
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-2026w53-backcheck",

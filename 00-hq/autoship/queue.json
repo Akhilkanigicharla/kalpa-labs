@@ -1248,8 +1248,8 @@
   {
    "id": "Sd4497a23",
    "product": "kits-shop",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53260353149)",
    "title": "Preload tap.css to reduce render‑blocking impact",
    "why": "Lighthouse flags “Render blocking requests” for tap.css. Preloading the stylesheet lets the browser fetch it earlier, decreasing the time the main thread waits for CSS before painting, improving the render‑blocking score.",
    "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/tap.css",
@@ -1260,7 +1260,9 @@
    "check": "Run Lighthouse again – the “Render blocking requests” audit should show an improved score.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-29T04:27:33Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-02T06:33:57Z"
   },
   {
    "id": "S5954c74b",

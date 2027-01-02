@@ -9,7 +9,7 @@ refuses the second, so two builders can never hold one job. Nothing on main chan
 import argparse, datetime, json, os, re, subprocess, sys
 
 ID_RX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{1,48}$")
-BUILDERS, HOURS = ("claude", "free-builder"), 24
+BUILDERS, HOURS = ("claude", "antigravity", "free-builder"), 24
 
 
 def git(root, *args, ok=True, **kw):

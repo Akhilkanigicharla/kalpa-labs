@@ -128,7 +128,11 @@ def tl_visits() -> dict:
         return {"ok": False, "why": f"counter didn't answer ({type(e).__name__})"}
     day = (j.get("days") or [{}])[0]
     src = sorted(((k, v.get("view", 0), v.get("store", 0)) for k, v in (day.get("sources") or {}).items()), key=lambda r: -r[1])
-    return {"ok": True, "views": day.get("view", 0), "store": day.get("store", 0), "sources": [list(r) for r in src[:5]]}
+    pages = day.get("pages") or {}  # 1 Jan 2027: Map Story and Chart Story pages share the counter; "store" = a Buy click there
+    stories = {n: pages.get(n, {"view": 0, "store": 0}) for n in ("map-story", "chart-story")}
+    return {"ok": True, "views": day.get("view", 0) - sum(v.get("view", 0) for v in stories.values()),
+            "store": day.get("store", 0) - sum(v.get("store", 0) for v in stories.values()), "sources": [list(r) for r in src[:5]],
+            "stories": stories}
 
 
 def members(env) -> dict:
@@ -213,6 +217,8 @@ def text(card: dict, prev: dict | None) -> str:
     if t.get("ok"):
         top = ", ".join(f"{n} {v}" for n, v, _ in t["sources"]) or "none yet"
         lines.append(f"Tab Lifeboat page visits: {t['views']}, store button clicks: {t['store']} (from: {top})")
+        for name, v in (t.get("stories") or {}).items():
+            lines.append(f"{name.replace('-', ' ').title()} page visits: {v.get('view', 0)}, Buy clicks: {v.get('store', 0)}")
     else:
         lines.append(f"Tab Lifeboat page visits: not read ({t.get('why')})")
     m = card["members"]

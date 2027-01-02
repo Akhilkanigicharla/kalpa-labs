@@ -11,7 +11,7 @@ import datetime as dt, json, os, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path[:0] = [os.path.join(ROOT, "00-hq", d) for d in ("tools", "crew", "autoship")]
 import autoship as A  # noqa: E402
-import agy_jobs, answers, bridge, handover, open_work, research_desk, review, review_asks  # noqa: E402
+import agy_jobs, answers, bridge, director, handover, open_work, research_desk, review, review_asks  # noqa: E402
 from daily_brief import IST, private_chat  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
@@ -102,6 +102,11 @@ def main(argv):
         print("R&D: " + ("; ".join(research_desk.run(ROOT, bridge, open_work, now, A.control()["paused"])) or "nothing new"))
     except (Exception, SystemExit) as e:
         print(f"R&D: not run: {str(e)[:120]}")
+    try:   # Brain Director: money-first simultaneous Claude <-> Antigravity intake, pairing, cross-review & stall alerts (director.py)
+        pulls = api("pulls?state=open&sort=updated&direction=desc&per_page=50", token)
+        print("Director: " + ("; ".join(director.run(ROOT, bridge, open_work, now, pulls=pulls, paused=A.control()["paused"])) or "nothing to route"))
+    except (Exception, SystemExit) as e:
+        print(f"Director: not run: {str(e)[:120]}")
     key, new = last.isoformat() if last else "", {}
     if start and not A.control()["paused"]:
         busy = [r for s in ("queued", "in_progress") for r in api(f"actions/workflows/autoship.yml/runs?branch=main&status={s}", token)["workflow_runs"]]

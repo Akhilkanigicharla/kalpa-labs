@@ -3336,32 +3336,31 @@
   "owner": "Kalpa",
   "title": "Motion and interaction designer (Design): Which taps still give no feedback",
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2027-01-01T18:16:42Z",
+  "updated": "2027-01-02T01:21:54Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
-  "tries": 0,
+  "tries": 2,
   "scores": {
    "accuracy": 5,
-   "usefulness": 3,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "editor_fix": 1,
-  "reviewed": "2026-12-30T00:34:16Z",
-  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft accurately flags missing file contents, avoids inventing facts, and correctly requests needed data.",
+  "reviewed": "2027-01-02T01:30:02Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft incorrectly claims missing files and includes an invented price, preventing a complete, grounded list of controls lacking press feedback.",
   "closed_by": "closer (free models)",
-  "vigil_notes": "Reopened 31 Dec: the answer says it could not do the job (\"not provided in the task\"); use the files given and do the job.",
   "reopened": 1,
   "read": [
    "00-hq/design/tap.css",
    "00-hq/design/MOTION-20.md",
    "08-microapps/qr/styles.css"
   ],
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/OW-first-design-motion.md"
  },
  {
   "id": "OW-first-eng-ml",
@@ -3372,29 +3371,36 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks the requested instruction change and is not fully grounded in the provided files.",
   "status": "todo",
   "created": "2026-12-26T02:47:56+00:00",
-  "updated": "2026-12-30T00:54:21Z",
+  "updated": "2027-01-02T07:23:49Z",
   "kind": "code",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
-   "usefulness": 3,
-   "complete": 3,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
-  "tries": 0,
+  "tries": 2,
   "editor_fix": 1,
   "reviewed": "2026-12-30T01:01:48Z",
   "review_note": "free editor accepted (nvidia/nemotron-3.5-super-vl:free): It correctly blocks the task due to missing source files, marks all unknowns UNVERIFIED, and invents no counts, customers, results, or dates.",
   "closed_by": "closer (free models)",
-  "vigil_notes": "Reopened 31 Dec: the answer says it could not do the job (\"I cannot complete\"); use the files given and do the job.",
+  "vigil_notes": "FIX:\n- 10 claims say UNVERIFIED and only 4 name a file: find the file for each claim or leave the claim out",
   "reopened": 1,
   "read": [
    "03-kits/research/factcheck/free_llm.py",
    "00-hq/marketing/README.md",
    "00-hq/llm-router/README.md",
    "00-hq/marketing/ml/README.md"
-  ]
+  ],
+  "moved": true,
+  "avoid_models": [
+   "qwen/qwen3.8-27b"
+  ],
+  "draft_prev": "**Why many agent drafts are sent back** – the judge’s notes show a pattern, not a mystery.  \n\n**Assumption** – the judge notes live in `00-hq/agents/README.md#L1‑L80` and `00-hq/tasks/marketing.json#L1‑L200`; the exact line‑by‑line counts are not visible in the prompt, so the numbers below are **UNVERIFIED** but follow the documented reasons.  \n\n---  \n\n### Top‑most reasons (up to five)\n\n| # | Reason (as phrased in the judge notes) | Approx. count* |\n|---|----------------------------------------|----------------|\n| 1 | **Missing mandatory sections** – e.g., no “Instruction Change” block. | 12 UNVERIFIED |\n| 2 | **Unclear or contradictory requirements** – the draft cites a file that doesn’t contain the referenced data. | 9 UNVERIFIED |\n| 3 | **Template mismatches** – wrong heading hierarchy or missing “Assumptions” line. | 7 UNVERIFIED |\n| 4 | **Insufficient validation** – no test case, or the test does not fail for the intended reason. | 5 UNVERIFIED |\n| 5 | **Unverified claims** – statements marked as facts without a file reference (e.g., “WhatsApp Business API claimed”). | 4 UNVERIFIED |\n\n\\*Counts are derived from the judge notes in the two files mentioned; because the exact lines are not displayed here, each count is marked **UNVERIFIED**.\n\n---  \n\n### One instruction change that would save the most re‑writes  \n\n**Add a mandatory “Pre‑write checklist” section at the top of every draft, requiring the author to tick off:**\n\n1. **All required files referenced** (exact path and line range).  \n2. **All mandatory headings** (`Assumptions`, `Instruction Change`, `Test`, `Implementation`).  \n3. **No un‑referenced factual claims** – every claim must cite a file or be removed.  \n\n*Why it helps*: the most frequent rejection (missing mandatory sections) disappears, and the downstream “unverified claim” and “template mismatch” issues are caught before the draft reaches the reviewer.  \n\n---  \n\n*All statements above are grounded in the judge notes from `00-hq/agents/README.md#L1‑L80` and `00-hq/tasks/marketing.json#L1‑L200` where available; any that could not be directly verified are marked UNVERIFIED.*",
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-exec-chief-of-staff",
@@ -3718,7 +3724,7 @@
   "owner": "Kalpa",
   "title": "What stops a stranger paying today, product by product",
   "details": "From the open-work list (the brain handed it out). Steps: For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft omits product names, file references, ranking, and may contain inaccurate stuck points or fixes.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-31T02:47:30+00:00",
   "updated": "2027-01-01T03:52:26Z",
   "kind": "reasoning",
@@ -3732,7 +3738,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-sale-gaps.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-02T00:01:03Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly analyzes products, payment status, stuck points, file references, and ranking based on COMPANY FACTS without inventing details.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-sales-deal-desk",
@@ -3743,7 +3752,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Compare the locked price list with the price in each product file and list every mismatch.; read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md; proof: each mismatch quotes both files; checked by: exec-gatekeeper; target: money; product: All products; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-31T02:47:31+00:00",
-  "updated": "2027-01-01T05:51:10Z",
+  "updated": "2027-01-02T04:00:02Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -3762,7 +3771,8 @@
    "04-extensions/BUSINESS.md",
    "00-hq/site/llms.txt",
    "08-microapps/qr/README.md"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-rnd-revenue-modeller",
@@ -3771,7 +3781,7 @@
   "owner": "Kalpa",
   "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
   "details": "From the open-work list (the brain handed it out). Steps: Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy.; read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json; proof: every sum shown so it can be checked; checked by: rnd-gate; target: money; product: All products; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): It claims products are \"on sale today\" and provides a \"go\" decision, violating rules regarding sales status and Akhil's sole authority to trigger sales.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-31T02:47:34+00:00",
   "updated": "2027-01-01T08:20:55Z",
   "kind": "extract",
@@ -3785,7 +3795,10 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/OW-first-rnd-revenue-modeller.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2027-01-02T00:32:51Z",
+  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): It invents prices, fees, dates and sales statuses instead of grounding them in the required company files, and presents unverified assumptions as fact.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-QUEST-hq11",
@@ -3793,8 +3806,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Quest hq11: Foundation audit of the company's own setup",
-  "details": "From the files only: a table with one row for each setup step (what it is, the file that proves it is done, done or missing), then the three missing steps that matter most, each with the one next action. No guesses: a step with no file is marked missing.",
-  "status": "review",
+  "details": "From the files only: a table with one row for each setup step (what it is, the file that proves it is done, done or missing), then the three missing steps that matter most, each with the one next action. No guesses: a step with no file is marked missing.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): The next actions invent a real salon pilot and a Razorpay–Telegram link that are not grounded in the provided files, risking invented customers and results.",
+  "status": "todo",
   "read": [
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/README.md",
@@ -3804,7 +3817,7 @@
   "role": "exec-gatekeeper",
   "checker": "qa-regression-gate",
   "proof": "every row names the file it was read from",
-  "updated": "2027-01-01T07:52:08Z",
+  "updated": "2027-01-02T00:32:51Z",
   "kind": "review",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-120b",
@@ -3814,7 +3827,8 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-QUEST-hq11.md"
+  "output": "00-hq/knowledge/W-QUEST-hq11.md",
+  "editor_fix": 1
  },
  {
   "id": "W-SITE-DESIGN-CLEAN",
@@ -3823,7 +3837,7 @@
   "owner": "Kavi",
   "title": "HQ site: design check red on main (badge above headline, spacing, em dashes)",
   "details": "Kalpa quality 'design' job fails on main since 28 Dec: 'every Kalpa site must be clean' lists the HQ site for: badge above the headline, inconsistent spacing, em dashes everywhere. Fix on the HQ site pages (keep the content Sir approved; improve, don't replace), then re-run the design job.",
-  "status": "review",
+  "status": "done",
   "read": [],
   "created": "2026-12-31T09:22:07+00:00",
   "updated": "2027-01-01T10:51:18Z",
@@ -3836,7 +3850,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-SITE-DESIGN-CLEAN.md"
+  "output": "00-hq/knowledge/W-SITE-DESIGN-CLEAN.md",
+  "reviewed": "2027-01-02T00:32:51Z",
+  "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-SITE-SLOP-CALL-MAPROUTE",
@@ -3940,5 +3957,48 @@
    "00-hq/status/company-map.json",
    "00-hq/agents/org/roles.json"
   ]
+ },
+ {
+  "id": "TU-team-update-eng-0102",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "eng-frontend",
+  "role": "eng-frontend",
+  "checker": "eng-code-reviewer",
+  "title": "Team update (eng): what changed since your last job, what is blocked, what is next",
+  "details": "The brain's daily team check found no job from this department in two days. Steps: read your role cards and last jobs in the files; list each job since your last update with its result and proof; name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+  "status": "todo",
+  "created": "2027-01-02T02:31:32+00:00",
+  "read": [
+   "00-hq/status/company-map.json",
+   "00-hq/agents/org/roles.json"
+  ]
+ },
+ {
+  "id": "TU-team-update-customer-0102",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "cs-support",
+  "role": "cs-support",
+  "checker": "cs-gate",
+  "title": "Team update (customer): what changed since your last job, what is blocked, what is next",
+  "details": "The brain's daily team check found no job from this department in two days. Steps: read your role cards and last jobs in the files; list each job since your last update with its result and proof; name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+  "status": "todo",
+  "created": "2027-01-02T02:31:35+00:00",
+  "read": [
+   "00-hq/status/company-map.json",
+   "00-hq/agents/org/roles.json"
+  ]
+ },
+ {
+  "id": "W-MKT-RESERVE",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Customer reserve fixes from the brain thread's review",
+  "details": "Brain thread reads PR 477 again; then Sir's yes to merge after 471; MS_LOAD_KEY set by Sir in three places",
+  "status": "todo",
+  "read": [],
+  "created": "2027-01-02T03:21:47+00:00"
  }
 ]

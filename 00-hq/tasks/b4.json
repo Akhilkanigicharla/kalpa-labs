@@ -1016,7 +1016,7 @@
   "owner": "Kavi",
   "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
   "details": "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short. read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md proof: three texts that match the price list checked by: sales-deal-desk target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "04-extensions/BUSINESS.md",
    "00-hq/worldwide-readiness.md"
@@ -1025,7 +1025,7 @@
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
   "proof": "three texts that match the price list",
-  "updated": "2027-01-01T18:02:27Z",
+  "updated": "2027-01-01T21:22:05Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1038,7 +1038,9 @@
   "tries": 1,
   "output": "00-hq/knowledge/W-first-sales-renewals.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "reviewed": "2027-01-01T21:27:19Z",
+  "review_note": "claim problems: free-claim \"free version\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-cs-success",
@@ -1137,11 +1139,11 @@
   "owner": "Kalpa",
   "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
   "details": "From the open-work list (the brain handed it out). Steps: From the readme and listing: the three moments that make a user stay and what the extension shows at each.; read: 04-extensions/README.md, 04-extensions/store/listing.md; proof: three moments, each tied to a screen we have; checked by: cs-gate; target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec\nEDITOR FIX (redo once): claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:39+00:00",
-  "updated": "2027-01-01T17:33:57Z",
+  "updated": "2027-01-01T21:23:32Z",
   "kind": "copy",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -1409,7 +1411,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Tab Lifeboat: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b4. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -1428,7 +1430,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b4-seo-20261230.md"
+  "output": "00-hq/knowledge/R-b4-seo-20261230.md",
+  "reviewed": "2027-01-01T20:28:40Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-listing-20261231",
@@ -1566,5 +1571,61 @@
   "reviewed": "2027-01-01T01:58:41Z",
   "review_note": "legal: 1. P0 · L26 · \"Sync drops older edits\" · Rule: Data retention and deletion route must be clear. · Fix: Link to privacy policy explaining how sync conflicts and data deletion are handled.; 2. P0 · L26 · MISSING: Privacy URL stating purpose,",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b4-faq-20270102",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Sahaya",
+  "title": "Customer FAQ for Tab Lifeboat: 5 questions a first-time user really asks",
+  "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying it: what it does, what it costs, what data it keeps, how to get help, how to remove it safely. Answer every question from tab-lifeboat-facts.md only (it is live and free in the Chrome Web Store; Pro is not on sale and has no price yet). If the sheet has no answer, leave that question out and pick another one it can answer. Never write UNVERIFIED or NEEDS AKHIL in the answers. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "review",
+  "read": [
+   "00-hq/marketing/launch/tab-lifeboat-facts.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2027-01-02T00:00:00Z",
+  "recurring": "faq",
+  "playbook": "support-legal-compliance-checker",
+  "kind": "mkt_copy",
+  "updated": "2027-01-01T21:53:16Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b4-faq-20270102.md"
+ },
+ {
+  "id": "R-b4-store-listing-20270102",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Dukaan",
+  "title": "Store listing check: Tab Lifeboat on the Chrome Web Store",
+  "details": "Follow your SOP for our Chrome listing.",
+  "status": "review",
+  "read": [
+   "04-extensions/store/listing.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2027-01-02T00:00:00Z",
+  "recurring": "store-listing",
+  "role": "mkt-store-listing",
+  "playbook": "store-listing",
+  "kind": "mkt_copy",
+  "context_chars": 30000,
+  "updated": "2027-01-01T21:55:56Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b4-store-listing-20270102.md"
  }
 ]

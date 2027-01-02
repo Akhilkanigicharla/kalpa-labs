@@ -8747,6 +8747,17 @@
    "line": "Mark every single fact not found directly in the provided repository files with the explicit label 'UNVERIFIED'.",
    "baseline_rate": 0.0,
    "baseline_n": 3
+  },
+  {
+   "at": "2027-01-02T11:27:30Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
   }
  ],
  "floor_since": {}

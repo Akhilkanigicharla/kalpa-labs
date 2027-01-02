@@ -1,0 +1,60 @@
+{
+ "product": "BotBhai",
+ "checked": "live page kalpalabs.dpdns.org/botbhai read 31 Dec 2026; real chat code run on a made-up salon. Reminders and inbox replies need WhatsApp, so they are not in the script.",
+ "lines": [
+  {
+   "id": "b01",
+   "text": "It's eleven at night. A customer wants a slot tomorrow."
+  },
+  {
+   "id": "b02",
+   "text": "You're asleep. BotBhai answers.",
+   "say": "You're asleep. [BotBhai](/bˈɑtbˌI/) answers."
+  },
+  {
+   "id": "b03",
+   "text": "It shows the free times, takes the name, and books the slot."
+  },
+  {
+   "id": "b04",
+   "text": "Customers write the way they talk. English, Telugu, Hindi, or a mix."
+  },
+  {
+   "id": "b05",
+   "text": "It uses only your prices and your timings. It never makes up a price."
+  },
+  {
+   "id": "b06",
+   "text": "If someone asks for a person, it stops talking, and marks the chat for you."
+  },
+  {
+   "id": "b07",
+   "text": "Every chat sits in one inbox."
+  },
+  {
+   "id": "b08",
+   "text": "And your day is one list. Who is coming, for what, and at what time."
+  },
+  {
+   "id": "b09",
+   "text": "It works in your website chat, and on Telegram, today. WhatsApp comes next."
+  },
+  {
+   "id": "b10",
+   "text": "Here's how to start. Ask for the free pilot on our page."
+  },
+  {
+   "id": "b11",
+   "text": "Tell us your prices and timings. We set it up with you."
+  },
+  {
+   "id": "b12",
+   "text": "Use it for fourteen days. You pay nothing unless you say yes."
+  },
+  {
+   "id": "b13",
+   "text": "BotBhai. Your front desk, even at eleven at night.",
+   "say": "[BotBhai](/bˈɑtbˌI/). Your front desk, even at eleven at night."
+  }
+ ]
+}

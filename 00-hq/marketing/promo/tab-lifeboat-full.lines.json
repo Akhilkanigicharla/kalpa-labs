@@ -1,0 +1,181 @@
+{
+ "product": "Tab Lifeboat, every feature",
+ "store_version_checked": "2.8.0, filmed 31 Dec 2026. Pro is part of the 14-day trial and is not on sale. Google Drive backup is not switched on in 2.8.0, so it is not mentioned.",
+ "lines": [
+  {
+   "id": "t01",
+   "text": "So... you've got twelve tabs open, and Chrome just closes. All of it. Gone.",
+   "tone": "Thinking"
+  },
+  {
+   "id": "t02",
+   "text": "But with Tab Lifeboat, you press Restore, and... oh, there they are!",
+   "tone": "Amused"
+  },
+  {
+   "id": "t03",
+   "text": "Every single one. Same groups, same colors.",
+   "tone": "Happy"
+  },
+  {
+   "id": "c1",
+   "text": "So here's everything it does. The free part first.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t04",
+   "text": "It saves a copy of all your tabs, every five minutes. You don't have to do a thing.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n1",
+   "text": "Closed a whole window by mistake? It's already in the list. Press Restore, and it's back.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t05",
+   "text": "Done for the day? Save and close. Tomorrow, one click, and you're right where you left off.",
+   "tone": "Happy"
+  },
+  {
+   "id": "t06",
+   "text": "Can't remember where you saw something? Just type a word. It looks through every tab you've saved.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n2",
+   "text": "You can leave yourself a little note, add a tag... and find it by that later.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n3",
+   "text": "And this one's handy. What changed? It lists the pages you've closed since this morning, and opens them again.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n4",
+   "text": "Deleted the wrong thing? Press Undo. And if you don't notice... it still waits for seven days.",
+   "tone": "Amused"
+  },
+  {
+   "id": "n5",
+   "text": "About to do something risky? Keep a restore point. It even gets tested, so you know it'll open.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n6",
+   "text": "Okay, so... too many tabs. One press, and they're grouped by site.",
+   "tone": "Amused"
+  },
+  {
+   "id": "n7",
+   "text": "Or make it a rule. From then on, your work sites go into the work group by themselves.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n8",
+   "text": "Not now, but you don't want to lose it? Snooze it. The tab closes, and comes back tomorrow morning.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n9",
+   "text": "Computer getting slow? Rest the tabs you're not using. They stay right there. They just stop using memory.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n11",
+   "text": "And if you use it a lot, you can keep it open on the side.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t08",
+   "text": "Give each job its own space. One click, and your study tabs turn into... your trip.",
+   "tone": "Happy"
+  },
+  {
+   "id": "n10",
+   "text": "And if Chrome's running, it can open your work tabs at nine. Every weekday.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t07",
+   "text": "Planning with a friend? Send them the whole group as one link, or a QR code.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t09",
+   "text": "Coming from OneTab? Paste your list in, and you'll see what it found before anything's added.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t10",
+   "text": "And one file holds everything you've saved. Keep it wherever you like.",
+   "tone": "Natural"
+  },
+  {
+   "id": "n12",
+   "text": "Or take it out as a plain list, that any app can read.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t11",
+   "text": "There's no account to make, and your tabs stay on your own computer.",
+   "tone": "Natural"
+  },
+  {
+   "id": "c2",
+   "text": "Now... Pro. You get all of it free, for your first fourteen days.",
+   "tone": "Happy"
+  },
+  {
+   "id": "p5",
+   "text": "It keeps ninety days of copies, not just the last three. So you can go back a day, or a whole month.",
+   "tone": "Natural"
+  },
+  {
+   "id": "p1",
+   "text": "Give one group twenty five minutes. When the time's up, it's saved, and closed. Done.",
+   "tone": "Natural"
+  },
+  {
+   "id": "p2",
+   "text": "Same page open twice? Or, um... three times? Clean up closes the doubles, and saves everything first.",
+   "tone": "Amused"
+  },
+  {
+   "id": "p3",
+   "text": "Where did that tab go? Paste the address, and it tells you when you last had it open.",
+   "tone": "Natural"
+  },
+  {
+   "id": "p4",
+   "text": "And you can lock your backup file, so only your passphrase opens it.",
+   "tone": "Natural"
+  },
+  {
+   "id": "c3",
+   "text": "After the fourteen days, the free part just carries on. And Pro isn't on sale yet, so there's nothing to pay.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t12",
+   "text": "Want to try it? Find Tab Lifeboat in the Chrome Web Store, and press Add to Chrome.",
+   "tone": "Happy"
+  },
+  {
+   "id": "t13",
+   "text": "Click the puzzle piece, and pin the lifeboat.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t14",
+   "text": "That's it. Your first copy is saved within five minutes.",
+   "tone": "Natural"
+  },
+  {
+   "id": "t15",
+   "text": "So... go on. Close that window.",
+   "tone": "Amused"
+  }
+ ]
+}

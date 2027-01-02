@@ -1,0 +1,68 @@
+# Voice-over for the promo videos on a free runner: Kokoro-82M speaks, whisperX listens back and times each word.
+# Chatterbox (MIT) was tried on 25 Dec 2026 and scored lower than Kokoro, so it is not used. All allow commercial use.
+# The sound job fetches Mixkit music and effects; its raw files leave the runner encrypted, as the licence asks.
+# Audio lands on the branch shots/promo-voice for the video build.
+name: Promo voice
+on:
+  workflow_dispatch:
+  push:
+    branches: ["promo/**"]
+    paths: ["00-hq/marketing/promo/*.script.json"]
+permissions:
+  contents: write
+concurrency:
+  group: promo-voice
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng
+          python -m venv /tmp/say && /tmp/say/bin/pip -q install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/say/bin/pip -q install kokoro==0.9.4 soundfile
+          python -m venv /tmp/hear && /tmp/hear/bin/pip -q install torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/hear/bin/pip -q install whisperx==3.8.6
+      - name: Speak, then listen back
+        run: |
+          set -e
+          cd 00-hq/marketing/promo
+          todo=$(git diff --name-only --relative HEAD~1 -- '*.script.json' || true); [ -n "$todo" ] || todo=$(ls ./*.script.json)  # only the scripts this push changed
+          for s in $todo; do
+            out="$RUNNER_TEMP/voice/${s%.script.json}"
+            /tmp/say/bin/python voice_kokoro.py "$s" "$out" af_heart am_michael bf_emma
+            /tmp/hear/bin/python voice_check.py "$s" "$out"
+          done
+      - name: Hand the audio to the video build
+        run: |
+          cd "$RUNNER_TEMP/voice" && git init -q -b shots/promo-voice
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "promo voice $GITHUB_RUN_ID"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" shots/promo-voice
+  sound:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[sound]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+          pip -q install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip -q install transformers==4.57.1 librosa==0.11.0 soundfile
+      - run: python 00-hq/marketing/promo/sound_pick.py "$RUNNER_TEMP/sound"
+      - name: Lock the raw files and hand them over
+        run: |
+          mkdir -p "$RUNNER_TEMP/out" && cp "$RUNNER_TEMP/sound/report.json" "$RUNNER_TEMP/out/"
+          tar cf - -C "$RUNNER_TEMP/sound" music sfx | openssl cms -encrypt -aes256 -binary -stream -outform DER -out "$RUNNER_TEMP/out/sound.tar.cms" 00-hq/marketing/promo/sound-lock.pem
+          cd "$RUNNER_TEMP/out" && git init -q -b shots/promo-sound
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "promo sound $GITHUB_RUN_ID"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" shots/promo-sound

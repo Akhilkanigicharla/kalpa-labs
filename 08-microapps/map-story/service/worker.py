@@ -144,7 +144,7 @@ def chat(models, messages, env, post=http_post, avoid=None, wait=20.0, max_token
             url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", env["CLOUDFLARE_ACCOUNT_ID"])
         hdr = {"Authorization": f"Bearer {env[key]}", "Content-Type": "application/json"}
         # Groq free: 8,000 tokens a minute, and the request's max_tokens counts, so prompt (~2,000) + answer stays under it.
-        pay = {"model": model, "messages": messages, "temperature": 0.4, "max_tokens": max_tokens}
+        pay = {"model": model, "messages": messages, "temperature": 0.4, "max_tokens": max_tokens if "groq" in url else 8000}  # Cloudflare has no per-minute cap; its gpt-oss-20b check was cut off at 2,500 (2 Jan)
         for turn in range(2):
             try:
                 body = post(url, hdr, pay)

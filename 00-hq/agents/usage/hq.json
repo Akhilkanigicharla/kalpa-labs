@@ -3,8 +3,8 @@
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 1,
   "GEMINI_API_KEY|gemini-3.6-flash": 2,
   "GEMINI_API_KEY|gemini-3.8-flash": 1,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 20,
-  "GEMINI_API_KEY|gemma-4-31b-it": 21,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 21,
+  "GEMINI_API_KEY|gemma-4-31b-it": 22,
   "GROQ_API_KEY|openai/gpt-oss-120b": 7,
   "GROQ_API_KEY|openai/gpt-oss-20b": 2,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 11,
@@ -15,7 +15,7 @@
  "date": "2027-01-02",
  "google_date": "2027-01-02",
  "refused": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it|timeout": 1,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it|503": 1,
   "GEMINI_API_KEY|gemma-4-31b-it|503": 1
  },
  "spent": [],

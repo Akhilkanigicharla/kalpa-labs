@@ -10289,6 +10289,38 @@
    "rice": 0.0,
    "id": "IDEA0642",
    "at": "2027-01-02T12:53:45Z"
+  },
+  {
+   "title": "Standardize Support Response Templates",
+   "kind": "process",
+   "why": "The support agent role has the lowest performance (3.0 stars, only 1/9 tasks good) compared to other roles (3.5 stars). Implementing standardized, high-quality response templates for common issues can improve consistency, reduce error rates, and boost customer satisfaction scores.",
+   "by": "cs-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0643",
+   "at": "2027-01-02T13:24:32Z"
+  },
+  {
+   "title": "Automated Customer Feedback Loop",
+   "kind": "app",
+   "why": "The Voice of Customer analyst role had 0 good tasks out of 1, indicating a gap in systematically capturing and acting on customer insights. A lightweight app or integration that automatically aggregates feedback from support tickets and surveys can ensure no critical insights are missed, improving product reliability and reducing churn.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0644",
+   "at": "2027-01-02T13:24:32Z"
   }
  ]
 }

@@ -55,8 +55,8 @@ def to_srv(t) -> pd.DatetimeIndex:
     return utc_to_srv(pd.DatetimeIndex(t))
 
 
-def real_trades() -> pd.DataFrame:
-    t = pd.read_csv(REAL, parse_dates=["t_in", "t_out"])
+def real_trades(path=REAL) -> pd.DataFrame:
+    t = pd.read_csv(path, parse_dates=["t_in", "t_out"])
     t["in_srv"] = to_srv(t.t_in).floor("min"); t["out_srv"] = to_srv(t.t_out).floor("min")
     t["ran_on"] = [version_at(x) for x in t.t_in]
     return t

@@ -50,9 +50,9 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - name: Build 0.7.0, the version on the store now, for the update test
+      - name: Build 2.8.0, the version on the store now (published 25 Dec 2026 from e0ad6c98), for the update test
         run: |
-          git worktree add "$RUNNER_TEMP/old-0.7" 06b11962ca22ce28fbe1e839e6cb5fdb0ab5ed4c
+          git worktree add "$RUNNER_TEMP/old-0.7" e0ad6c9872656cf061f1e373af5db6e711f9945c
           cd "$RUNNER_TEMP/old-0.7/04-extensions/src" && npm ci --no-audit --no-fund && npx wxt build
       - run: npm run build
       # users on the store version keep every saved session after the update (17 Dec 2026: this step had no old build to compare)

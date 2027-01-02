@@ -7486,6 +7486,27 @@
     ]
    },
    "started": "2027-01-02T09:56:49Z"
+  },
+  {
+   "id": "AR068",
+   "agent": "cs-success",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark every single fact not found directly in the provided repository files with the explicit label 'UNVERIFIED'."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R02-new-order-checklist-20270102": [
+     3,
+     false
+    ]
+   },
+   "started": "2027-01-02T10:55:44Z"
   }
  ],
  "log": [
@@ -8706,6 +8727,26 @@
    "line": "Only report findings that exist in the repo; verify each claim against the source files, never invent new rows, URLs, or risks, and match the task’s scope exactly.",
    "baseline_rate": 0.3,
    "baseline_n": 10
+  },
+  {
+   "at": "2027-01-02T10:55:44Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T10:55:44Z",
+   "event": "started",
+   "id": "AR068",
+   "agent": "cs-success",
+   "line": "Mark every single fact not found directly in the provided repository files with the explicit label 'UNVERIFIED'.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
   }
  ],
  "floor_since": {}

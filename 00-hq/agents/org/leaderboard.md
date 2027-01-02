@@ -1,10 +1,10 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-02T10:29:27Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-02T10:55:44Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 16 (16) | keep |
+| 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 17 (17) | keep |
 | 2 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 36 (33) | keep |
 | 3 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 | 10 (10) | keep |
 | 4 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 104 (83) | keep |
@@ -32,21 +32,21 @@ _Updated 2027-01-02T10:29:27Z. Stars from reviewer scores, real outcomes and Sir
 | 26 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
 | 27 | Illustrator (`design-illustrator`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
 | 28 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 29 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 30 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 31 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
-| 32 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
-| 33 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★ 3.0 | 13 (5) | keep |
-| 34 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★½ 2.5 | 18 (5) | keep |
-| 35 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
-| 36 | SEO specialist (`mkt-seo`) | Marketing | ★★★ 3.0 | 37 (8) | keep |
-| 37 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 29 (6) | keep |
-| 38 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
-| 39 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (4) | keep |
-| 40 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 41 | Product analyst (`product-analyst`) | Product | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 42 | Store listing specialist (`mkt-store-listing`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 43 | Deal desk (`sales-deal-desk`) | Sales | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 29 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 30 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
+| 31 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
+| 32 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★ 3.0 | 13 (5) | keep |
+| 33 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★½ 2.5 | 18 (5) | keep |
+| 34 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
+| 35 | SEO specialist (`mkt-seo`) | Marketing | ★★★ 3.0 | 37 (8) | keep |
+| 36 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 29 (6) | keep |
+| 37 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
+| 38 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (4) | keep |
+| 39 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 40 | Product analyst (`product-analyst`) | Product | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 41 | Store listing specialist (`mkt-store-listing`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 42 | Deal desk (`sales-deal-desk`) | Sales | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 43 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 44 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 8 (2) | keep |
 | 45 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 31 (5) | keep |
 | 46 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |

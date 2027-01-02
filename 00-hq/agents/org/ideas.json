@@ -10145,6 +10145,38 @@
    "rice": 0.0,
    "id": "IDEA0633",
    "at": "2027-01-02T10:29:28Z"
+  },
+  {
+   "title": "Standardized Customer Support & Help Desk Macro System",
+   "kind": "reliability",
+   "why": "Customer support agent results are critically low with only 1 good task out of 9 and an average 3.0-star rating. Implementing structured troubleshooting templates and standardized operating workflows directly improves resolution quality and customer satisfaction.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0634",
+   "at": "2027-01-02T10:55:48Z"
+  },
+  {
+   "title": "Self-Serve Knowledge Base & Documentation Audit",
+   "kind": "content",
+   "why": "Help docs writer output scored only 2 good out of 6 tasks (3.5 stars), leading to unresolved customer queries and escalated tickets. Auditing and expanding self-serve docs for Kalpa's exam kits, extensions, and BotBhai chatbots deflects support load and prevents churn.",
+   "by": "cs-gate",
+   "reach": 1000.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.5,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0635",
+   "at": "2027-01-02T10:55:48Z"
   }
  ]
 }

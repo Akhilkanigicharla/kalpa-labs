@@ -30,12 +30,12 @@ jobs:
           if [ -n "$R" ]; then gh run download "$R" -R "$GITHUB_REPOSITORY" -n ea-compile -D ea_art; cp "$(find ea_art -name EA_XAUUSD.ex5 | head -1)" kit/bank_test/; ls -la kit/bank_test; fi
           (cd kit && zip -qr ../tester_kit.zip .); ls -la tester_kit.zip
       - name: SSH key
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}" }
         run: |
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
       - name: Runs (the inputs, or every line of 07-trading/ea/cloud/mt5_tester_runs.txt on a push), one after another
-        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", BOT: "${{ inputs.bot }}", SET: "${{ inputs.settings }}", FROM: "${{ inputs.from }}", TO: "${{ inputs.to }}", MODEL: "${{ inputs.model }}", DEP: "${{ inputs.deposit }}" }
+        env: { HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", BOT: "${{ inputs.bot }}", SET: "${{ inputs.settings }}", FROM: "${{ inputs.from }}", TO: "${{ inputs.to }}", MODEL: "${{ inputs.model }}", DEP: "${{ inputs.deposit }}" }
         run: |
           set -uo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20); mkdir -p out

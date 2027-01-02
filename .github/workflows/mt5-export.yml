@@ -18,12 +18,12 @@ jobs:
       - name: Kit
         run: mkdir -p kit && cp -r 07-trading/ea/kalpa_export kit/ && (cd kit && zip -qr ../export_kit.zip .) && ls -la export_kit.zip
       - name: SSH key
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}" }
         run: |
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
       - name: Export on the server and fetch the files
-        env: { HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", JOBS: "${{ inputs.jobs }}" }
+        env: { HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", JOBS: "${{ inputs.jobs }}" }
         run: |
           set -euo pipefail
           [ -n "$JOBS" ] || JOBS="$(grep -v '^#' 07-trading/ea/cloud/mt5_export_jobs.txt | tr -d ' \n')"   # a push runs the jobs in this file

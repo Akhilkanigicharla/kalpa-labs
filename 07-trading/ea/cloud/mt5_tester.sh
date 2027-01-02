@@ -70,12 +70,11 @@ ls -la "${T}/reports/" | grep -F "$R" || echo "no report written"
 # 4) what the tester said about the history it used (first and last lines of its own logs)
 for f in $(ls -t "${T}/Tester/logs/"*.log 2>/dev/null | head -1) $(ls -td "${T}/Tester/Agent-"* 2>/dev/null | head -1 | sed 's#$#/logs#'); do
   [ -d "$f" ] && f="$(ls -t "$f"/*.log 2>/dev/null | head -1)"; [ -f "$f" ] || continue
-  echo "--- $(basename "$f")"; iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aiE "history|ticks|synchroniz|begins|final balance|test passed|error|stopped|memory" | head -n 30 | cut -c1-220
-  iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aE "TARGET|account_size|refuses|HALF-HOUR PART|BRAIN FILE|NEW BRAIN" | head -n 40 | cut -c1-260   # A667: the bank-at-target check
+  echo "--- $(basename "$f")"; iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aiE "history|ticks|synchroniz|begins|test passed|error|stopped|memory" | grep -aivE "balance|equity|deal|order|position|profit|login|account" | head -n 30 | cut -c1-220
+  for k in "TARGET REACHED" "account_size" "refuses" "HALF-HOUR PART RESTS" "HALF-HOUR PART TRADES" "BRAIN FILE" "NEW BRAIN"; do echo "agent log count ${k}: $(iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | grep -ac -- "$k")"; done   # A667/A675: counts only
 done
 # A670: what the bot wrote in its own log (grid lines and refusals), counted
 for c in "${T}"/Tester/Agent-*/MQL5/Files/*_log.csv; do [ -f "$c" ] || continue; echo "--- $(basename "$c"): $(grep -c . "$c") lines"
   for k in "IN;" "gate" "GATE" "GRID FOLLOWS" "GRID;" "order 2 of" "GRID WAITS" "GRID ENDS" "GRID REFUSED" "no room for a real grid" "NOT TAKEN" "BRAIN FILE" "NEW BRAIN"; do echo "count ${k}: $(grep -c -- "$k" "$c")"; done
-  grep -a "no room for a real grid" "$c" | head -n 3 | cut -c1-220 || true
-  [ -f "${W}/${BOTDIR}/logdays.txt" ] && { echo "--- log lines of the days in logdays.txt"; grep -aE "$(head -1 "${W}/${BOTDIR}/logdays.txt" | tr -dc '0-9.|[]-')" "$c" | head -n 80 | cut -c1-260 || true; }; done   # || true: with pipefail, head closing early must not end the script
+  done   # A675: counts only in the public job log; the bot's own lines stay on the server (Tester/Agent-*/MQL5/Files)   # || true: with pipefail, head closing early must not end the script
 echo "REPORT ${T}/reports/${R}"

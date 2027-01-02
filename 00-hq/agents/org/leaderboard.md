@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-02T04:56:00Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-02T05:29:47Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -23,17 +23,17 @@ _Updated 2027-01-02T04:56:00Z. Stars from reviewer scores, real outcomes and Sir
 | 17 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
 | 18 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 87 (30) | keep |
 | 19 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 5 (3) | keep |
-| 20 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 21 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 22 | Product manager, apps and micro-apps (`product-pm-apps`) | Product | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 23 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 24 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 25 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 26 | Illustrator (`design-illustrator`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 27 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 28 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 29 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 30 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 25 (9) | keep |
+| 20 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 26 (10) | keep |
+| 21 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
+| 22 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 3 (2) | keep |
+| 23 | Product manager, apps and micro-apps (`product-pm-apps`) | Product | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 24 | Experiment designer (`rnd-experiment`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 25 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 26 | Motion and interaction designer (`design-motion`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 27 | Illustrator (`design-illustrator`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 28 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 29 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 30 | Incident communications (`cs-incident-comms`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
 | 31 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 32 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 6 (3) | keep |
 | 33 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★ 3.0 | 13 (5) | keep |

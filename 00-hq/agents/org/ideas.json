@@ -9873,6 +9873,38 @@
    "rice": 0.0,
    "id": "IDEA0616",
    "at": "2027-01-02T04:56:01Z"
+  },
+  {
+   "title": "Standardize Support Agent Response Quality",
+   "kind": "reliability",
+   "why": "The Support Agent role has the lowest performance (3.0 stars) with only 1 out of 9 tasks rated good (11% success rate), indicating inconsistent customer service which can lead to churn and lost sales.",
+   "by": "cs-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0617",
+   "at": "2027-01-02T05:29:47Z"
+  },
+  {
+   "title": "Implement QA Checklist for Help Docs",
+   "kind": "process",
+   "why": "The Help Docs Writer has a 33% success rate (2/6 good) despite a decent 3.5-star rating, suggesting that while the tone may be acceptable, the accuracy or completeness is lacking, which can increase support load and reduce self-service resolution.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0618",
+   "at": "2027-01-02T05:29:47Z"
   }
  ]
 }

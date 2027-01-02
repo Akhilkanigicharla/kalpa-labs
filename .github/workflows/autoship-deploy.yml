@@ -78,7 +78,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); b['token_note']=a.get('token_note'); json.dump(b,open(sys.argv[2],'w'),indent=1,ensure_ascii=False); open(sys.argv[2],'a').write('\n')" "$RUNNER_TEMP/state.json" 00-hq/autoship/state.json
             git add 00-hq/autoship/state.json; git diff --cached --quiet && exit 0
-            git commit -q -m "autoship: Netlify key reminder sent" && git push -q origin HEAD:main && exit 0
+            git commit -q -m "autoship: Netlify key reminder sent [skip render]" && git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
           done; exit 1
       - name: Draft deploy (not visible to visitors) + pen test + 390 px tap sweep on it
@@ -138,7 +138,7 @@ jobs:
             python3 00-hq/autoship/autoship.py record --deploy-id "$ID" --sha "$SHA" --rolled-back-to "$BACK"
             [ -f "$RUNNER_TEMP/smoke.json" ] && cp "$RUNNER_TEMP/smoke.json" 00-hq/launch/smoke-results.json
             git add 00-hq/log/deploys.csv 00-hq/autoship/state.json 00-hq/autoship/control.json 00-hq/launch/smoke-results.json
-            git commit -q -m "autoship: deploy $(echo "$ID" | cut -c1-8) of main $(echo "$SHA" | cut -c1-7)${BACK:+ (rolled back)}" || true
+            git commit -q -m "autoship: deploy $(echo "$ID" | cut -c1-8) of main $(echo "$SHA" | cut -c1-7)${BACK:+ (rolled back)} [skip render]" || true
             git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
           done; exit 1
@@ -165,6 +165,6 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); b['held_note']=a.get('held_note'); json.dump(b,open(sys.argv[2],'w'),indent=1,ensure_ascii=False); open(sys.argv[2],'a').write('\n')" "$RUNNER_TEMP/state.json" 00-hq/autoship/state.json
             git add 00-hq/autoship/state.json; git diff --cached --quiet && exit 0
-            git commit -q -m "autoship: held changes noted" && git push -q origin HEAD:main && exit 0
+            git commit -q -m "autoship: held changes noted [skip render]" && git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
           done; exit 1

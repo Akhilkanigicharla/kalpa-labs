@@ -29,5 +29,5 @@ jobs:
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add 00-hq/agents/usage/model-scout.md
           git diff --cached --quiet && exit 0
-          git commit -q -m "agents(scout): free model list $(date -u +%F)"
+          git commit -q -m "agents(scout): free model list $(date -u +%F) [skip render]"
           for _ in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

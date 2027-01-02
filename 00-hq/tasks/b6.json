@@ -1100,5 +1100,25 @@
   "reviewed": "2027-01-02T00:01:03Z",
   "review_note": "free editor accepted (openai/gpt-oss-120b): The draft correctly identifies missing or vague items, provides precise fixes, and includes concrete tests without inventing completed work.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b6-chart-check-20270103",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Chitragupta",
+  "title": "Chart check: Ledger Peaks dashboard",
+  "details": "Follow your SOP for every chart and number card on the dashboard.",
+  "status": "todo",
+  "read": [
+   "06-finops/design/dashboard.html"
+  ],
+  "created": "2027-01-03T00:00:00Z",
+  "recurring": "chart-check",
+  "role": "design-charts",
+  "playbook": "chart-checker",
+  "kind": "review",
+  "context_chars": 30000,
+  "updated": "2027-01-02T18:55:46Z",
+  "last_error": "no model answered"
  }
 ]

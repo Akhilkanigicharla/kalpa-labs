@@ -12,9 +12,9 @@ and only that one.
 
 **B. Sign in on the server**
 4. Press the Windows key, type **PowerShell**, press Enter.
-5. Paste this and press Enter. It uses the server key you downloaded from Oracle on 4 December. If it asks "Are you sure you want to continue", type **yes**.
+5. Paste this, change **SERVER** at the end to your small server's address (Claude gives it to you in your chat; it isn't written here because this page is public), and press Enter. It uses the server key you downloaded from Oracle on 4 December. If it asks "Are you sure you want to continue", type **yes**.
 ```
-ssh -i (Get-ChildItem $HOME\Downloads\ssh-key*.key | Sort-Object LastWriteTime | Select-Object -Last 1).FullName ubuntu@129.159.237.246
+ssh -i (Get-ChildItem $HOME\Downloads\ssh-key*.key | Sort-Object LastWriteTime | Select-Object -Last 1).FullName ubuntu@SERVER
 ```
 6. The line should now start with **ubuntu@**. If it says "Permission denied", close it and tell Claude; don't send anyone the key.
 7. Paste `sudo kalpa-agy signin` and press Enter. It shows a long link that starts with **https://accounts.google.com** or **https://antigravity.google**.

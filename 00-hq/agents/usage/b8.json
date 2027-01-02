@@ -1,73 +1,74 @@
 {
  "calls": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 1,
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": 2,
+  "GEMINI_API_KEY|gemini-3.5-flash-lite": 1,
   "GEMINI_API_KEY|gemini-3.6-flash": 1,
-  "GEMINI_API_KEY|gemini-3.8-flash": 3,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 20,
-  "GEMINI_API_KEY|gemma-4-31b-it": 27,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 8,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 2,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 13,
-  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 2,
-  "ZAI_API_KEY|glm-4.7-flash": 42
+  "GEMINI_API_KEY|gemini-3.8-flash": 1,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 35,
+  "GEMINI_API_KEY|gemma-4-31b-it": 42,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 6,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 3,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 8,
+  "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 2,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 1,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1,
+  "ZAI_API_KEY|glm-4.7-flash": 12
  },
- "date": "2026-12-31",
- "google_date": "2026-12-31",
+ "date": "2027-01-02",
+ "google_date": "2027-01-01",
+ "refused": {
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it|503": 1,
+  "GEMINI_API_KEY|gemma-4-31b-it|503": 1
+ },
  "spent": [],
  "spent_models": {
-  "GEMINI_API_KEY|gemini-3.6-flash": "2027-01-01T08:00:00Z"
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": "2027-01-03T00:00:00Z"
  },
  "tokens": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": [
-   2460,
-   2725,
-   0
-  ],
   "GEMINI_API_KEY|gemini-3.5-flash-lite": [
-   4145,
-   94,
+   2448,
+   214,
    0
   ],
-  "GEMINI_API_KEY|gemini-3.8-flash": [
-   5753,
-   989,
+  "GEMINI_API_KEY|gemini-3.6-flash": [
+   2530,
+   553,
    0
   ],
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
-   2287,
-   286,
+   20045,
+   2017,
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
-   17651,
-   1563,
-   0
-  ],
-  "GROQ_API_KEY|openai/gpt-oss-120b": [
-   16092,
-   7432,
+   34296,
+   2698,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-20b": [
-   3556,
-   5513,
+   9811,
+   5731,
    0
   ],
   "GROQ_API_KEY|qwen/qwen3.8-27b": [
-   9657,
-   1453,
+   3762,
+   607,
+   0
+  ],
+  "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": [
+   3548,
+   2052,
    0
   ],
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [
-   3275,
-   3238,
+   3195,
+   2625,
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   21152,
-   1346,
-   7547
+   22573,
+   1045,
+   1260
   ]
  }
 }

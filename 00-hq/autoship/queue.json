@@ -57,7 +57,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Turn store reviews and goodbye answers into a weekly fix list",
    "why": "Tab Lifeboat gets feedback from three places and nobody turns it into work. A ranked list tells the builder what users actually want fixed first.",
@@ -78,15 +78,21 @@
     "python3 04-extensions/feedback-loop/test_fixlist.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-26b-a4b-it",
+   "last_try": "2027-01-01T06:30:57Z",
+   "pr": 447,
+   "merged_at": "2027-01-01 12:24 IST",
+   "merged_sha": "ec5eaa21655e3284d0022f0ad59934c44dc7c00d",
+   "tested_sha": "0369667b0748b04116047eb22b6b7271d1471eb1"
   },
   {
    "id": "T-A111-policy-lint",
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "d `test_js_import_scripts_http_forbidden` contain hardcoded external URLs (`http://kalpalabs.dpdns.org`) which violates the constraint against adding outside script references or network-related text in tests.; Th; gates: rules success, checks success, review failure, merge skipped (run 53112805272)",
    "title": "Chrome store rule check for a built extension folder",
    "why": "A rejected upload costs days. A check that reads the built extension catches the usual refusal reasons before anyone uploads.",
    "evidence": "ROADMAP A111",
@@ -104,7 +110,12 @@
     "python3 04-extensions/store-check/test_store_rules.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 2,
+   "coder_model": "qwen/qwen3.8-27b",
+   "last_try": "2027-01-01T10:31:26Z",
+   "merged_at": "2027-01-01 16:24 IST",
+   "merged_sha": "71cd3bd71be9d38ce96ee66219d17225881e6a65",
+   "tested_sha": "2398a1f1158f0738fc52521327f524f439e10f96"
   },
   {
    "id": "T-b6-spend-jump",
@@ -139,7 +150,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Know when a lead asks us to stop, in five languages",
    "why": "A lead who says stop must never hear from us again, also when they say it in Telugu, Hindi, Tenglish or Hinglish.",
@@ -158,15 +169,21 @@
     "python3 01-botbhai/botbhai/leadfinder/test_opt_out.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "openai/gpt-oss-120b",
+   "last_try": "2027-01-01T10:57:18Z",
+   "pr": 452,
+   "merged_at": "2027-01-01 16:51 IST",
+   "merged_sha": "db4970553a9de68d302137673f9c2408f0680b2d",
+   "tested_sha": "e0759a32bbef63b5d157e6b989977f1d0f3d768c"
   },
   {
    "id": "T-A543-1225",
    "kind": "task",
    "product": "b1",
    "priority": "P2",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53247892564)",
    "title": "Implement rate-limited sign-in help logic and audit logging",
    "why": "This step isolates the backend logic for the 'send sign-in help' feature (rate limiting and audit logging) which is a prerequisite for the UI button. It avoids Supabase dependencies by using standard library mocks, allowing the coding model to finish the core security and logging logic with an automatic test.",
    "evidence": "ROADMAP A543, planned by qwen/qwen3.8-27b",
@@ -186,14 +203,16 @@
     "node --test 01-botbhai/botbhai/core/signin_help.test.js"
    ],
    "created": "2026-12-25T00:11:50Z",
-   "tries": 0
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-02T04:31:44Z"
   },
   {
    "id": "T-A232-1225",
    "kind": "task",
    "product": "b4",
    "priority": "P2",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Add script to generate Netlify security headers file",
    "why": "Provides the first concrete step toward moving the Tab Lifeboat site to a host that sends required security headers, enabling automated verification that the headers are present before deployment.",
@@ -215,7 +234,13 @@
     "python3 04-extensions/site/test_generate_security_headers.py"
    ],
    "created": "2026-12-25T00:51:38Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-02T04:58:50Z",
+   "pr": 483,
+   "merged_at": "2027-01-02 10:52 IST",
+   "merged_sha": "135bb276101e1e4cc6746d82c8912202e7bcc452",
+   "tested_sha": "f9e10bf5a4fd2730f8d7c139c0b94025000b4fce"
   },
   {
    "id": "T-A349-1225",
@@ -285,8 +310,8 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "01-botbhai/botbhai/leadfinder/test_presend.py: SEARCH text found 0 times, it must appear exactly once: 'def test_placeholder_braces(self):\\n        self.assertIn(\"(placeholder)\", presen'",
    "title": "Say in words why a BotBhai intro was stopped",
    "why": "check_intro returns only a code such as (phone). The person who reads it has to guess what is wrong with the message.",
    "evidence": "open work list",
@@ -301,7 +326,13 @@
     "python3 01-botbhai/botbhai/leadfinder/test_presend.py"
    ],
    "created": "2026-12-25T02:11:01Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "glm-4.7-flash",
+   "last_try": "2027-01-01T18:45:23Z",
+   "pr": 469,
+   "merged_at": "2027-01-02 00:38 IST",
+   "merged_sha": "9379cf392eb074ce0f25f8f2161f3e80606c2d91",
+   "tested_sha": "045068475e4f119e5f4b577b02d0a6b3026f0fee"
   },
   {
    "id": "T-tlb-fields-16",
@@ -370,8 +401,8 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "04-extensions/src/entrypoints/popup/index.html: SEARCH text found 0 times, it must appear exactly once: '<li class=\"sk-row kl-m-skel\" aria-hidden=\"true\"></li><li class=\"sk-row kl-m-skel'; 04-extensions/src/entrypoints/options/index.html: SEARCH text found 0 times, it must appear exactly once: '<li class=\"empty\">Loading…</li>'; 04-extensions/src/entrypoints/popup/style.css: SEARCH text found 0 times, it must appear exactly once: '/* Existing rules */'",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53060127990)",
    "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
    "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
    "evidence": "open work list",
@@ -390,9 +421,9 @@
     "python3 04-extensions/src/tests/test_loading_shapes.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 1,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-31T15:31:00Z",
+   "tries": 2,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2027-01-01T00:19:34Z",
    "quota_day": "2026-12-31"
   },
   {
@@ -434,8 +465,8 @@
    "kind": "task",
    "product": "b3",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "03-kits/tracker-app/web/app.css: SEARCH text found 0 times, it must appear exactly once: '.banner{max-width:640px;margin:12px auto 0;padding:12px 14px;border-radius:var(-'",
+   "status": "merged",
+   "why_status": "no free reviewer answered; the next run asks again; gates: rules success, checks success, review failure, merge skipped (run 53088147574)",
    "title": "Study tracker: one set of text sizes instead of thirteen",
    "why": "The tracker uses 13 different text sizes. Other Kalpa products use 13, 14, 16, 18, 20, 24, 30 and 36 px, and that is part of why the products look as if different people made them.",
    "evidence": "open work list",
@@ -452,10 +483,14 @@
     "python3 03-kits/tracker-app/tests/test_type_scale.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-31T18:52:17Z",
-   "quota_day": "2026-12-31"
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-01T02:35:00Z",
+   "quota_day": "2026-12-31",
+   "pr": 446,
+   "merged_at": "2027-01-01 11:56 IST",
+   "merged_sha": "763b558f88b81cb845f4034d054676b4238fe50c",
+   "tested_sha": "4cbc295aee8cf0a7628b1ac0b6b7e26b49a82657"
   },
   {
    "id": "T-A106-1225",
@@ -579,8 +614,8 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "merged",
+   "why_status": "01-botbhai/botbhai/web/dashboard.html: SEARCH text found 0 times, it must appear exactly once: '.tb-name h1{font:400 20px/1.25 var(--f-display);margin:0;overflow:hidden;text-ov'",
    "title": "BotBhai owner dashboard: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -597,14 +632,21 @@
     "python3 01-botbhai/botbhai/web/test_type_dashboard.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2027-01-02T00:20:32Z",
+   "quota_day": "2027-01-01",
+   "pr": 475,
+   "merged_at": "2027-01-02 06:13 IST",
+   "merged_sha": "7ad1da954c9e6f26836985d8550407d5f2112afc",
+   "tested_sha": "b2f94cc08b8fc640e74db0354244902032d58ceb"
   },
   {
    "id": "T-bb-inbox-type",
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "BotBhai inbox: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
@@ -622,14 +664,20 @@
     "python3 01-botbhai/botbhai/web/test_type_inbox.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-01T20:48:55Z",
+   "pr": 472,
+   "merged_at": "2027-01-02 02:45 IST",
+   "merged_sha": "ba01a832db46645771b2098ec3bcca0fada49232",
+   "tested_sha": "dcdb979b28e7771aecdebbb9ec00d3de3af1c0b4"
   },
   {
    "id": "T-bb-onboard-type",
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "BotBhai set-up form: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
@@ -647,7 +695,13 @@
     "python3 01-botbhai/botbhai/web/test_type_onboard.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-01T22:09:50Z",
+   "pr": 473,
+   "merged_at": "2027-01-02 04:04 IST",
+   "merged_sha": "e1472842b32cca47a3beb500fcf5f24faa5bca27",
+   "tested_sha": "807561e9284bf31e3933baef7b4b2c7edd7569d6"
   },
   {
    "id": "T-bb-404-type",
@@ -679,7 +733,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P0",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Tab Lifeboat site: no text under 12 px",
    "why": "Two labels in the product pictures are 10 and 11 px, too small to read on a phone.",
@@ -697,7 +751,13 @@
     "python3 04-extensions/site/test_type_site.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-31T23:37:52Z",
+   "pr": 444,
+   "merged_at": "2027-01-01 05:31 IST",
+   "merged_sha": "99b630173e66292b8c5e036b7eb1f1bd6bb6f9c0",
+   "tested_sha": "fbbede899571d79463a077abb47a8013c68207b5"
   },
   {
    "id": "T-tlb-site-corners",
@@ -729,7 +789,7 @@
    "kind": "task",
    "product": "b4",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "SearchMyAIChats: one set of text sizes, nothing under 12 px",
    "why": "The menu labels are 10.5 px, too small to read, and there are 13 sizes in all.",
@@ -747,7 +807,13 @@
     "python3 04-extensions/chat-vault/tests/test_type.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "qwen/qwen3.8-27b",
+   "last_try": "2027-01-01T22:45:18Z",
+   "pr": 474,
+   "merged_at": "2027-01-02 04:39 IST",
+   "merged_sha": "420ef3ab2a6695192fa3f8d68bfb07acc7aa7a67",
+   "tested_sha": "4eca5379bb4ce6a5ac96d406c65a8d6c74a4a662"
   },
   {
    "id": "T-chats-phone-height",
@@ -1142,8 +1208,8 @@
   {
    "id": "Scc0fd82c",
    "product": "kits-tracker",
-   "status": "ready",
-   "why_status": "no model answered",
+   "status": "expired",
+   "why_status": "queue full",
    "title": "Guard against missing DOM elements to stop console errors",
    "why": "Lighthouse shows “Browser errors were logged to the console”. The script assumes #app, #tabs and #dlg exist; if they are absent the code throws a TypeError, polluting the console. Providing safe fallbacks prevents those errors.",
    "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
@@ -1156,13 +1222,14 @@
    "created": "2026-12-28T04:28:39Z",
    "tries": 0,
    "coder_model": null,
-   "last_try": "2026-12-31T12:46:13Z"
+   "last_try": "2027-01-01T12:29:53Z",
+   "quota_day": "2027-01-01"
   },
   {
    "id": "S9cfd5cc5",
    "product": "hq-site",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "Preload fonts on the home page to reduce CLS",
    "why": "The 404 page preloads fonts with a comment explaining it fixes CLS (0.10-0.12), but the home page does not. Preloading the same fonts on the home page will prevent layout shift when the web fonts arrive, improving the Lighthouse performance score.",
    "evidence": "lighthouse: Minimize main-thread work (score 0.00) 6.9 s",
@@ -1173,13 +1240,16 @@
    "check": "Lighthouse performance audit for Cumulative Layout Shift (CLS) should show 0 or near-0, and the font files should appear as preloaded in the Network tab.",
    "model": "qwen/qwen3.8-27b",
    "created": "2026-12-29T04:26:45Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2027-01-02T06:29:23Z",
+   "quota_day": "2027-01-02"
   },
   {
    "id": "Sd4497a23",
    "product": "kits-shop",
-   "status": "ready",
-   "why_status": "in scope",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53260353149)",
    "title": "Preload tap.css to reduce render‑blocking impact",
    "why": "Lighthouse flags “Render blocking requests” for tap.css. Preloading the stylesheet lets the browser fetch it earlier, decreasing the time the main thread waits for CSS before painting, improving the render‑blocking score.",
    "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/kits/tap.css",
@@ -1190,7 +1260,9 @@
    "check": "Run Lighthouse again – the “Render blocking requests” audit should show an improved score.",
    "model": "@cf/openai/gpt-oss-120b",
    "created": "2026-12-29T04:27:33Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-02T06:33:57Z"
   },
   {
    "id": "S5954c74b",
@@ -1242,6 +1314,41 @@
    "check": "Run Lighthouse on the home page and confirm tap.css no longer appears in the 'Render blocking requests' audit.",
    "model": "qwen/qwen3.8-27b",
    "created": "2026-12-31T04:27:16Z",
+   "tries": 0
+  },
+  {
+   "id": "S327df9a5",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Add media attribute to motion.css to prevent render-blocking on mobile",
+   "why": "Lighthouse flags motion.css as a render-blocking request. Since motion effects are typically not critical for the initial content layout, loading it only on capable devices or asynchronously prevents it from blocking the first paint.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/v2/kalpa-v2.css ; https://kalpalabs.dpdns.org/motion.css",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "In the <head> section, find the link tag for motion.css. Add the attribute media=\"(min-width: 0px)\" to the <link> tag. This allows the browser to load the stylesheet in parallel without blocking the initial render, as it is not critical for the core content layout.",
+   "check": "Re-run Lighthouse performance audit. The 'Render blocking requests' score should improve, and motion.css should no longer appear in the list of blocking resources.",
+   "model": "qwen/qwen3.8-27b",
+   "created": "2027-01-02T04:26:51Z",
+   "tries": 0
+  },
+  {
+   "id": "S701b242a",
+   "product": "kits-tracker",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Lazy‑load CSS to eliminate render‑blocking requests and guard DOM element access",
+   "why": "Render‑blocking CSS (tokens.css, tap.css) hurts LCP and Lighthouse score. Loading them via preload and switching to stylesheet after the page is parsed removes the block. The current script accesses DOM elements before they exist, causing console errors and DevTools “Issues”. Adding a DOMContentLoaded guard prevents those errors.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpn.../tokens.css ; https://kalpalabs.dpn.../tap.css\nlighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "03-kits/tracker-app/web/index.html",
+    "03-kits/tracker-app/web/app.js"
+   ],
+   "change": "In index.html replace the two `<link rel=\"stylesheet\" href=\"tokens.css\">` and `<link rel=\"stylesheet\" href=\"tap.css\">` tags with `<link rel=\"preload\" href=\"tokens.css\" as=\"style\" data-href=\"tokens.css\">` and `<link rel=\"preload\" href=\"tap.css\" as=\"style\" data-href=\"tap.css\">` respectively. In app.js wrap the existing code in a `document.addEventListener('DOMContentLoaded',()=>{ … })` block. Inside that handler, after confirming `app`, `tabs`, and `dlg` exist, locate all `<link rel=\"preload\" as=\"style\" data-href>` elements, set `link.rel = 'stylesheet'` to activate the CSS, and then continue with the original initialization logic.",
+   "check": "Run Lighthouse again – render‑blocking CSS score should improve and console should be free of errors. Existing unit‑less checks (e.g., the CI that runs Lighthouse) will now pass.",
+   "model": "openai/gpt-oss-120b",
+   "created": "2027-01-02T04:27:09Z",
    "tries": 0
   }
  ]

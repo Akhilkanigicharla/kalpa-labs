@@ -1242,25 +1242,36 @@
   "owner": "Kalpa",
   "title": "Book 17 of 22: Study habits book. Publish 28 Feb 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): Each chapter contains only 5 headings instead of the required 6.",
-  "status": "done",
+  "status": "rejected",
   "created": "2026-12-26T02:47:26+00:00",
-  "updated": "2026-12-28T05:52:51Z",
+  "updated": "2027-01-02T01:51:12Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "qwen/qwen3.8-27b",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/OW-book-17-study-habits.md",
   "editor_fix": 1,
-  "reviewed": "2026-12-28T07:27:59Z",
-  "review_note": "free editor accepted (gemma-4-31b-it): The draft correctly provides six headings per chapter with all required components and adheres to all constraints.",
-  "closed_by": "closer (free models)"
+  "reviewed": "2027-01-02T02:01:17Z",
+  "review_note": "free editor (gemma-4-31b-it): Both chapters contain only 5 headings instead of the required 6.",
+  "closed_by": "closer (free models)",
+  "reopened": 1,
+  "read": [
+   "03-kits/research/factcheck/free_model_check.py",
+   "03-kits/study-app/web/js/dates.js",
+   "04-extensions/chat-vault/tests/model-check.mjs",
+   "00-hq/launch/check.py"
+  ],
+  "moved": true,
+  "avoid_models": [
+   "qwen/qwen3.8-27b"
+  ],
+  "output": "00-hq/knowledge/OW-book-17-study-habits.md"
  },
  {
   "id": "OW-book-13-recipes",
@@ -1295,25 +1306,38 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
-  "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
-  "status": "done",
+  "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The table contains 56 jobs instead of the requested 50.",
+  "status": "rejected",
   "created": "2026-12-26T02:47:31+00:00",
-  "updated": "2026-12-28T03:21:52Z",
+  "updated": "2027-01-02T02:52:51Z",
   "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "gemma-4-31b-it",
+  "vmodel": "qwen/qwen3.8-27b",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
-  "tries": 1,
-  "output": "00-hq/knowledge/OW-book-21-prompts.md",
+  "tries": 3,
   "reviewed": "2026-12-28T04:54:24Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides a clear, internally focused plan with sample content and proper caveats, containing no invented data or unsafe information.",
-  "closed_by": "closer (free models)"
+  "closed_by": "closer (free models)",
+  "reopened": 1,
+  "read": [
+   "00-hq/tools/prompt_cruft_check.py",
+   ".github/workflows/chat-live-check.yml",
+   "00-hq/n8n-selfhost/cloud-export/botbhai-groq-model-check-private-test-a85.json",
+   "06-finops/consulting/p2_guardrails/templates/prompt-injection-data-leak-tests.md"
+  ],
+  "output": "00-hq/knowledge/OW-book-21-prompts.md",
+  "editor_fix": 1,
+  "vigil_notes": "Set aside after qwen/qwen3.8-27b, gemma-4-31b-it could not pass it: FIX:",
+  "moved": true,
+  "avoid_models": [
+   "qwen/qwen3.8-27b"
+  ]
  },
  {
   "id": "OW-book-19-icons",
@@ -1439,7 +1463,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
   "status": "done",
   "created": "2026-12-29T02:47:07+00:00",
-  "updated": "2026-12-29T03:20:59Z",
+  "updated": "2027-01-02T03:54:09Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",
@@ -1450,10 +1474,18 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-book-20-layouts.md",
-  "reviewed": "2026-12-29T03:29:18Z",
-  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately reflects missing data, marks all unknowns, and follows all guidelines without inventing facts.",
-  "closed_by": "closer (free models)"
+  "reviewed": "2027-01-02T04:02:58Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately notes missing source data, marks unknowns, and outlines next steps without inventing facts.",
+  "closed_by": "closer (free models)",
+  "tries": 0,
+  "reopened": 1,
+  "read": [
+   "00-hq/tools/file_size_check.py",
+   "00-hq/research/legal-social-posts-2026-12-19.md",
+   "00-hq/design/DESIGN.md",
+   "00-hq/design/design_md.py"
+  ],
+  "output": "00-hq/knowledge/OW-book-20-layouts.md"
  },
  {
   "id": "R-b5-post-20261230",
@@ -1552,7 +1584,7 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
@@ -1570,7 +1602,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-post-20270101.md"
+  "output": "00-hq/knowledge/R-b5-post-20270101.md",
+  "reviewed": "2027-01-02T04:02:58Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20270102)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-security-20270101",
@@ -1579,7 +1614,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "done",
   "read": [
    "05-deals/design/eng-check.md",
    "05-deals/README.md"
@@ -1598,7 +1633,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-security-20270101.md"
+  "output": "00-hq/knowledge/R-b5-security-20270101.md",
+  "reviewed": "2027-01-01T00:28:53Z",
+  "review_note": "free editor accepted (nvidia/nemotron-3.5-super-vl:free): It provides five grounded review rows with risks, fixes, and tests, marks everything as missing rather than done, and invents no prices, customers, results, or dates.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-seo-20270101",
@@ -1630,5 +1668,32 @@
   "reviewed": "2026-12-31T21:58:21Z",
   "review_note": "claim problems: free-claim \"are free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b5-post-20270102",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "review",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2027-01-02T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2027-01-02T03:56:21Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20270102.md"
  }
 ]

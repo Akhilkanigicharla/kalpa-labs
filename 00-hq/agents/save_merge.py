@@ -14,7 +14,7 @@ import os
 import subprocess
 import sys
 
-RANK = {"todo": 0, "review": 1, "rejected": 1, "done": 2}
+RANK = {"todo": 0, "review": 1, "rejected": 1, "replaced": 2, "done": 2}
 
 
 def _rows(text):

@@ -178,7 +178,7 @@ jobs:
             [ -f "$RUNNER_TEMP/usage.json" ] && cp "$RUNNER_TEMP/usage.json" 00-hq/agents/usage/autoship.json
             git add 00-hq/autoship/queue.json 00-hq/autoship/build-tasks.json 00-hq/agents/usage/autoship.json 2>/dev/null || git add 00-hq/autoship/queue.json
             git diff --cached --quiet && { echo "queue unchanged"; exit 0; }
-            git commit -q -m "autoship: queue $(TZ=Asia/Kolkata date +%F' '%H:%M) IST"
+            git commit -q -m "autoship: queue $(TZ=Asia/Kolkata date +%F' '%H:%M) IST [skip render]"
             git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
           done; exit 1

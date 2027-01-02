@@ -13,7 +13,8 @@ import base64, datetime as dt, fcntl, json, os, re, shutil, subprocess, sys, tem
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "oracle-coder")]   # install.sh puts kalpa_coder.py beside this file
 import kalpa_coder as K  # noqa: E402
-from agy_list import GOOGLE_KEY, entry_for, hide, jobs, put, save_result, started  # noqa: E402
+import agy_read  # noqa: E402
+from agy_list import GOOGLE_KEY, bridge_send, entry_for, hide, jobs, keep, put, safe_push_ok, save_result, started  # noqa: E402
 
 STATE_DIR = "/var/lib/kalpa-agy"
 USER, HOME, CHECKER = "kalpaagy", "/home/kalpaagy", "kalpacheck"
@@ -74,20 +75,24 @@ def newest():
     git(["clean", "-qfdx"])
 
 
+def copy_out(what="HEAD"):
+    """The agent's copy of root's clone: no remote, no token, owned by the agent's user."""
+    shutil.rmtree(WORK, ignore_errors=True)
+    os.makedirs(WORK)
+    with subprocess.Popen(["git", "archive", what], cwd=REPO, stdout=subprocess.PIPE) as tar:   # streamed: 200 MB on a 1 GB server
+        subprocess.run(["tar", "-x", "-C", WORK], stdin=tar.stdout, check=True)
+    K.sh(["git", "init", "-q", WORK])
+    if AS:
+        K.sh(["chown", "-R", f"{USER}:{USER}", WORK])
+
+
 def fresh():
-    """Root's clone at the newest main, and the agent's copy of it: no remote, no token, owned by the agent's user."""
     try:
         newest()
     except (RuntimeError, subprocess.SubprocessError):   # a run that was cut off can leave a lock or half a clone
         shutil.rmtree(REPO, ignore_errors=True)
         newest()
-    shutil.rmtree(WORK, ignore_errors=True)
-    os.makedirs(WORK)
-    with subprocess.Popen(["git", "archive", "HEAD"], cwd=REPO, stdout=subprocess.PIPE) as tar:   # streamed: 200 MB on a 1 GB server
-        subprocess.run(["tar", "-x", "-C", WORK], stdin=tar.stdout, check=True)
-    K.sh(["git", "init", "-q", WORK])
-    if AS:
-        K.sh(["chown", "-R", f"{USER}:{USER}", WORK])
+    copy_out()
 
 
 def end_all(user):
@@ -159,22 +164,26 @@ def record(job, item):
 
 def deliver(token, job, item, words, private):
     branch = f"agy/{job['id'].lower()}"
+    blocked, lease = safe_push_ok(lambda a, **kw: git(a, env=git_env(token), **kw), branch)
+    if blocked:
+        return None, blocked
     git(["checkout", "-q", "-B", branch])
     git(["add", "--", *[f for f in item["files"] if os.path.isfile(f"{REPO}/{f}")], record(job, item)])
     git(["-c", "user.name=kalpa-antigravity", "-c", "user.email=84580207+Akhilkanigicharla@users.noreply.github.com", "commit", "-q",
          "--no-verify", "-m", f"antigravity: {item['title'][:70]}", "-m", f"Open work {job['id']}, built by Google Antigravity.\n\nWorked-by: antigravity"])
-    git(["push", "-q", "--no-verify", "--force", "origin", f"{branch}:refs/heads/{branch}"], env=git_env(token), timeout=300)
-    words = words[:1500] if not private.found(words) else "(left out: it held something that looked private)"
+    git(["push", "-q", "--no-verify", f"--force-with-lease=refs/heads/{branch}:{lease}", "origin", f"{branch}:refs/heads/{branch}"], env=git_env(token), timeout=300)
+    words = hide(words)[:1500] if not private.found(words) else "(left out: it held something that looked private)"
+    why_txt, chg_txt, chk_txt = hide(item["why"]), hide(item["change"][:900]), hide(" ; ".join(item["check"]))
     code, pr = K.github(token, "POST", f"/repos/{K.REPO}/pulls", {
         "title": f"antigravity: {item['title'][:70]}", "head": branch, "base": "main", "draft": True,
-        "body": f"Before: {item['why']}\n\nAfter: {item['change'][:900]}\n\nBuilt by Google Antigravity as open work `{job['id']}`. It passed the free "
-                f"builder's rules and `{' ; '.join(item['check'])}`. What it says about its work:\n\n{words}\n\nNothing merges without the reviewer, "
+        "body": f"Before: {why_txt}\n\nAfter: {chg_txt}\n\nBuilt by Google Antigravity as open work `{job['id']}`. It passed the free "
+                f"builder's rules and `{chk_txt}`. What it says about its work:\n\n{words}\n\nNothing merges without the reviewer, "
                 "the checks and the usual yes."})
     if code == 201:
-        return pr["number"]
+        return pr["number"], ""
     owner = K.REPO.split("/")[0]   # a second try pushes the same branch: its draft is already there
     code, open_ = K.github(token, "GET", f"/repos/{K.REPO}/pulls?state=open&head={owner}:{branch}")
-    return open_[0]["number"] if code == 200 and open_ else None
+    return (open_[0]["number"], "") if code == 200 and open_ else (None, "GitHub didn't open the draft")
 
 
 def work(token, job, J, A, B, door):
@@ -205,16 +214,10 @@ def work(token, job, J, A, B, door):
         finally:
             end_all(CHECKER)
         if not wrong:
-            no = deliver(token, job, item, words, private)
-            return (f"draft {no}" if no else "failed: GitHub didn't open the draft"), door
+            no, err = deliver(token, job, item, words, private)
+            return (f"draft {no}" if no else f"failed: {err}"), door
         words = wrong[0]
     return "failed: " + words[:500], door
-
-
-def keep(path, st):
-    with open(path + ".new", "w", encoding="utf-8") as f:
-        json.dump(st, f)
-    os.replace(path + ".new", path)
 
 
 def main(mode="run"):
@@ -265,7 +268,8 @@ def go(mode):
         for j in [j for j in waiting if j.get("running")]:   # we hold the lock, so nothing runs: that one was cut off (memory, restart)
             save_result(token, j, "failed: cut off in the middle")
             waiting.remove(j)
-        if waiting:
+        what, door = agy_read.turn(sys.modules[__name__], token, J, door, st, path)   # a waiting second read goes first, four a day
+        if waiting and not what:
             st["runs"] += 1
             keep(path, st)   # before the work: a run that is cut off still counts
             put(token, J.DOOR, lambda old: door, "open work: Antigravity takes a job")
@@ -277,11 +281,16 @@ def go(mode):
             what = hide(what)
             print(waiting[0]["id"], what)
             save_result(token, waiting[0], what)
+            pr_no = int(what.split()[1]) if what.startswith("draft ") else 0
+            bridge_send(token, "handoff" if pr_no else "alert", f"{waiting[0]['id']}: {what}", job=waiting[0]["id"],
+                        pr=pr_no, branch=f"agy/{waiting[0]['id'].lower()}" if pr_no else "", thread=f"job-{waiting[0]['id'].lower()}",
+                        next_steps=["Review draft PR" if pr_no else "Check failure and re-queue or take over"], at=now())
     door["at"] = now().isoformat(timespec="seconds")
     put(token, J.DOOR, lambda old: door, "open work: Antigravity's door")
     if door["state"] == "signed_out" and st.get("told") != today and dt.time(3) <= now().time() <= dt.time(15):   # 8:30 AM to 8:30 PM IST
         K.telegram(env, "Google Antigravity on our server is signed out. The company carries on with the free builder. Sign in again when you are "
                         "at your laptop: the steps are in the guide.")
+        bridge_send(token, "alert", "Antigravity worker is signed out; fallback to free builder.", thread="ops", next_steps=["Akhil signs in via SIGN-IN.md"], at=now())
         st["told"] = today
     keep(path, st)
     return 0

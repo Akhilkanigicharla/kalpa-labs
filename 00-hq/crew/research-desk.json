@@ -1,0 +1,12 @@
+{
+ "_about": "What the daily R&D ask looks at, first the products closest to a sale (31 Dec 2026). research_desk.py takes the one that waited longest. Gold has its own lane and its own blind checks.",
+ "desk": [
+  {"id": "map-story", "world": "b8", "name": "Map Story", "does": "typed lines become an animated map video", "read": ["00-hq/site/map-story/index.html"]},
+  {"id": "botbhai", "world": "b1", "name": "BotBhai", "does": "chat and voice booking for salons, gyms and clinics", "read": ["00-hq/site/botbhai/index.html"]},
+  {"id": "tab-lifeboat", "world": "b4", "name": "Tab Lifeboat", "does": "a browser extension that never loses open tabs", "read": ["04-extensions/README.md"]},
+  {"id": "exam-kits", "world": "b3", "name": "Exam kits", "does": "syllabus tracker and study kits for public exams", "read": ["03-kits/README.md"]},
+  {"id": "chart-story", "world": "b8", "name": "Chart Story", "does": "a pasted table becomes a chart video", "read": ["00-hq/site/chart-story/index.html"]},
+  {"id": "kalpa-qr", "world": "b8", "name": "Kalpa QR", "does": "picture QR codes whose target can be changed later", "read": ["08-microapps/qr/README.md"]},
+  {"id": "company-tools", "world": "hq", "name": "Kalpa's own brain and free agents", "does": "company work on free models, checked before use", "read": ["00-hq/RUNS-WITHOUT-CLAUDE.md"]}
+ ]
+}

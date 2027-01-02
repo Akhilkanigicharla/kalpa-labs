@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-02",
  "money": {
   "today": {},
   "d7": {},
@@ -57,7 +57,7 @@
  ],
  "deals_posted_7d": 6,
  "assigned": [
-  "CEO-b1-20261231-1"
+  "CEO-b1-20270102-1"
  ],
- "model": "qwen/qwen3.8-27b"
+ "model": "gemma-4-31b-it"
 }

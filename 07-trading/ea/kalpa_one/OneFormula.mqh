@@ -24,9 +24,10 @@ void Signal(const int part, const int side, const double stop, const double dist
    for(int way = 0; way < 4; way++) { if(way == 1 && InpGridFollows && InpGridWay == 2) continue; SWant w = Want(10 * way + part, side, stop, dist, InpFormulaRisk * share * scale); w.goalR = way == 3 ? 0 : goalR; if(way == 1) w.orders = InpGridOrders; if(way == 3) { w.both = true; w.units = 6; } Open(w); }
   }
 
+// the last day's line that had been written by now; in MetaTrader's tester the file is a dated history in the terminals' common folder (mql_check/gate_history.py makes it)
 bool Gate()
   {
-   int h = FileOpen(InpGateFile, FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE); if(h == INVALID_HANDLE) return false; string at = ""; while(!FileIsEnding(h)) { string s = FileReadString(h); if(StringLen(s) > 10) at = s; } FileClose(h);
+   int h = FileOpen(InpGateFile, FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE | (MQLInfoInteger(MQL_TESTER) ? FILE_COMMON : 0)); if(h == INVALID_HANDLE) return false; string at = ""; while(!FileIsEnding(h)) { string s = FileReadString(h); if(StringLen(s) > 10 && StringToTime(StringSubstr(s, 0, 10)) <= TimeCurrent()) at = s; } FileClose(h);
    string f[]; if(StringSplit(at, ';', f) < 3) return false; if(TimeCurrent() - StringToTime(f[0]) > InpGateMaxDays * 86400) { Log("GATE file is old: H4 buys wait"); return false; } return StringToInteger(f[1]) > 0 || StringToInteger(f[2]) > 0;
   }
 

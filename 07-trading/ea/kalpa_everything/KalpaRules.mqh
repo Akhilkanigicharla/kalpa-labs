@@ -57,8 +57,8 @@ void Break(const int rule, const ENUM_TIMEFRAMES t, const double goal = 0)      
 
 void DayReset(const datetime d)
   {
-   dailyDone = TimeCurrent() > d + 7200 + 1800; vwapTrades = 0; priorDone = 0; threeState = 0; threeSide = 0; gvz = 0; vegaWay = 0; int h = FileOpen("gold4_gate.csv", FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE);
-   if(h != INVALID_HANDLE) { string q = ""; while(!FileIsEnding(h)) { string z = FileReadString(h); if(StringLen(z) > 10) q = z; } FileClose(h); string f[]; if(StringSplit(q, ';', f) > 3 && TimeCurrent() - StringToTime(f[0]) < 6 * 86400) { gvz = StringToDouble(f[3]); double v = ArraySize(f) > 4 ? StringToDouble(f[4]) : 0, m = C(PERIOD_D1, 1) - C(PERIOD_D1, 6); if(gvz > 0 && v > 0 && m != 0 && gvz != v) vegaWay = (gvz > v) == (m > 0) ? 1 : -1; } }
+   dailyDone = TimeCurrent() > d + 7200 + 1800; vwapTrades = 0; priorDone = 0; threeState = 0; threeSide = 0; gvz = 0; vegaWay = 0; int h = FileOpen("gold4_gate.csv", FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE | (MQLInfoInteger(MQL_TESTER) ? FILE_COMMON : 0));
+   if(h != INVALID_HANDLE) { string q = ""; while(!FileIsEnding(h)) { string z = FileReadString(h); if(StringLen(z) > 10 && StringToTime(StringSubstr(z, 0, 10)) <= TimeCurrent()) q = z; } FileClose(h); string f[]; if(StringSplit(q, ';', f) > 3 && TimeCurrent() - StringToTime(f[0]) < 6 * 86400) { gvz = StringToDouble(f[3]); double v = ArraySize(f) > 4 ? StringToDouble(f[4]) : 0, m = C(PERIOD_D1, 1) - C(PERIOD_D1, 6); if(gvz > 0 && v > 0 && m != 0 && gvz != v) vegaWay = (gvz > v) == (m > 0) ? 1 : -1; } }
    // yesterday's time at each dollar (reel_methods.py, d_shape): most-used price, and the 70% area around it
    poc = 0; int cnt[2000]; ArrayInitialize(cnt, 0); datetime y = TM(PERIOD_D1, 1); double lo = L(PERIOD_D1, 1), hi = H(PERIOD_D1, 1); int base = (int)MathFloor(lo), all = 0, p = 0;
    for(int i = iBarShift(_Symbol, PERIOD_M1, d - 1, false); TM(PERIOD_M1, i) >= y && i < 5000; i++) { if(TM(PERIOD_M1, i) >= d) continue; int b = (int)MathFloor(C(PERIOD_M1, i)) - base; if(b >= 0 && b < 2000) { cnt[b]++; all++; } }

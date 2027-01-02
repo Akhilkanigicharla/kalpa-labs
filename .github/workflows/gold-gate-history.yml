@@ -1,0 +1,25 @@
+# A673: the dated history of the four-hour buys' permission, for MetaTrader's tester. Public figures. No server, no orders. The file is printed packed, between two lines.
+name: gold-gate-history
+on:
+  push:
+    branches: [gold-hedge-90]
+    paths: [".github/workflows/gold-gate-history.yml", "07-trading/ea/mql_check/gate_history.py"]
+permissions: { contents: read, actions: read }
+concurrency: { group: gold-gate-history, cancel-in-progress: true }
+defaults: { run: { working-directory: 07-trading } }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas
+      - uses: actions/download-artifact@v4
+        with: { name: in, path: /tmp/in, run-id: "53115945368", github-token: "${{ github.token }}" }
+      - run: |
+          python3 -c "import pandas as pd; pd.read_csv('/tmp/in/outside.csv')[['date', 'gvz']].dropna().to_csv('/tmp/gvz.csv', index=False); d = pd.read_csv('/tmp/in/macro.csv'); print(list(d), d.date.iloc[-1])"
+          python3 ea/mql_check/gate_history.py /tmp/in/macro.csv /tmp/gvz.csv /tmp/gold4_gate.csv 2022-01-01
+          sha256sum /tmp/gold4_gate.csv; tail -n 12 /tmp/gold4_gate.csv
+          echo "FILE START"; gzip -9 -n -c /tmp/gold4_gate.csv | base64 -w 200; echo "FILE END"

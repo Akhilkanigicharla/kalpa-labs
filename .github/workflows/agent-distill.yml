@@ -1,0 +1,46 @@
+# A571: skill distillation (00-hq/agents/distill.py; loop from sybil-solutions/skill-distill, MIT, Akhil's reel 23 Dec 2026).
+# A free open model learns a recurring job from a teacher's reference answer: baseline vs skill versions, 3 trials each,
+# judged by free models of other families. Free keys only; nothing is posted, no queue or live skill is changed.
+# The first run (23 Dec) ran on the PR branch by a push trigger, removed after it. Results are written back to the branch the run started on (distill/results + distill/out), never to main.
+name: Agent skill distill
+on:
+  workflow_dispatch:
+    inputs:
+      case: { description: "case folder under 00-hq/agents/distill/cases", default: desk }
+      max_iter: { description: "skill versions to try after the baseline", default: "3" }
+      trials: { description: "tries per job and skill version", default: "3" }
+permissions:
+  contents: write
+concurrency: { group: agent-distill, cancel-in-progress: false }
+jobs:
+  distill:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Distill (baseline, then skill versions)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          KL_RETRY_WAIT: "20"
+          KL_EVAL_WAIT: "15"
+          CASE: ${{ inputs.case || 'desk' }}
+          MAX_ITER: ${{ inputs.max_iter || '3' }}
+          TRIALS: ${{ inputs.trials || '3' }}
+        run: |
+          case "$CASE" in ''|*[!a-z0-9_-]*) echo "case must be a folder name"; exit 1;; esac
+          case "$MAX_ITER$TRIALS" in ''|*[!0-9]*) echo "max_iter and trials must be numbers"; exit 1;; esac
+          python3 00-hq/agents/distill.py --case "$CASE" --max-iter "$MAX_ITER" --trials "$TRIALS"
+      - name: Save results on this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 00-hq/agents/distill/results 00-hq/agents/distill/out 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "agents: A571 distill results (workflow run ${GITHUB_RUN_ID})"
+          for _ in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1

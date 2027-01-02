@@ -179,6 +179,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: python3 00-hq/tools/test_hq_office.py && python3 00-hq/agents/test_d1_push.py
+      - run: python3 00-hq/agents/test_distill.py  # A571 skill distillation (own line, away from the often-edited agents line)
       - run: node 00-hq/design/kingdom-launch.test.js && node 00-hq/design/kingdom-streak.test.js && node 00-hq/design/kingdom-safety.test.js
       - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
       - run: python 00-hq/design/test_kingdom_ux.py && python 00-hq/design/test_hq_office_ux.py

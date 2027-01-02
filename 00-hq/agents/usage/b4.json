@@ -1,15 +1,35 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 1,
-  "GEMINI_API_KEY|gemma-4-31b-it": 1
+  "GEMINI_API_KEY|gemini-4-hydrogen": 2,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 6,
+  "GEMINI_API_KEY|gemma-4-31b-it": 7,
+  "ZAI_API_KEY|glm-4.7-flash": 10
  },
  "date": "2027-01-01",
  "google_date": "2027-01-01",
- "refused": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it|503": 1,
-  "GEMINI_API_KEY|gemma-4-31b-it|503": 1
- },
+ "refused": {},
  "spent": [],
  "spent_models": {},
- "tokens": {}
+ "tokens": {
+  "GEMINI_API_KEY|gemini-4-hydrogen": [
+   11056,
+   985,
+   0
+  ],
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
+   3676,
+   145,
+   0
+  ],
+  "GEMINI_API_KEY|gemma-4-31b-it": [
+   4103,
+   145,
+   0
+  ],
+  "ZAI_API_KEY|glm-4.7-flash": [
+   13864,
+   68,
+   5148
+  ]
+ }
 }

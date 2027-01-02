@@ -1,0 +1,64 @@
+{
+ "items": [
+  {
+   "id": "20270104-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Satavahanas, Ikshvakus, Vishnukundins",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-04T03:00:00+00:00",
+   "text": "TGPSC Group 3 · Satavahanas, Ikshvakus, Vishnukundins: 3 memory tricks from the syllabus\n\n1. Satavahanas, Ikshvakus, Vishnukundins\n   పాలన వరుస: శాతవాహనులు, ఇక్ష్వాకులు, విష్ణుకుండినులు, తర్వాత ముదిగొండ, వేములవాడ చాళుక్యులు. శాతవాహనుల గుర్తులు: కోటిలింగాలలో తొలి నాణేలు, హాలుడు గాథాసప్తశతి రాశాడు, గౌతమీపుత్ర శాతకర్ణి గొప్ప రాజు. ఇక్ష్వాకుల రాజధాని: విజయపురి (నాగార్జునకొండ).\n   Order of rule: Satavahanas, Ikshvakus, Vishnukundins, then the Chalukyas of Mudigonda and Vemulawada. Satavahana hooks: early coins at Kotilingala, Hala wrote Gathasaptasati, Gautamiputra Satakarni the great king. Ikshvaku capital: Vijayapuri (Nagarjunakonda).\n\n2. Asaf Jahi dynasty\n   అసఫ్ జాహీ పాలన 1724 నుంచి 1948 వరకు, ఏడుగురు నిజాంలు. మొదటివాడు: నిజాం-ఉల్-ముల్క్. ఏడవ, చివరివాడు: మీర్ ఉస్మాన్ అలీఖాన్, ఇతని కాలంలో ఉస్మానియా విశ్వవిద్యాలయం మొదలైంది (1918). మొదటి సాలార్ జంగ్ 1853 నుంచి 1883 వరకు ప్రధానమంత్రి: రెవెన్యూ, జిల్లాలు, పోలీసు, కోర్టులు.\n   Asaf Jahi rule ran from 1724 to 1948 with seven Nizams. First: Nizam-ul-Mulk. Seventh and last: Mir Osman Ali Khan, in whose time Osmania University began (1918). Salar Jung I was Prime Minister from 1853 to 1883: revenue, districts, police, courts.\n\n3. Socio-cultural and political awakening\n   శ్రీకృష్ణదేవరాయ ఆంధ్ర భాషా నిలయం గ్రంథాలయం 1901లో హైదరాబాద్‌లో ప్రారంభమైంది. ఆంధ్ర జన సంఘం 1921లో మొదలైంది. తొలి ఆంధ్ర మహాసభ 1930లో జోగిపేటలో సురవరం ప్రతాపరెడ్డి అధ్యక్షతన జరిగింది. భాగ్యరెడ్డి వర్మ ఆది-హిందూ ఉద్యమానికి నాయకత్వం వహించాడు.\n   Sri Krishna Devaraya Andhra Bhasha Nilayam library opened in Hyderabad in 1901. Andhra Jana Sangham began in 1921. The first Andhra Maha Sabha met at Jogipet in 1930 under Suravaram Pratapa Reddy. Bhagya Reddy Varma led the Adi-Hindu movement.\n\nSave this post for revision. #TGPSC #Group3",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 671,
+   "made_at": "2027-01-02T00:32:33.957431+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2027-01-02T00:33:43.808401+00:00",
+   "card_fp": "df7d5d8db816abca"
+  },
+  {
+   "id": "20270104-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Intermediate code generation",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-04T14:00:00+00:00",
+   "text": "GATE CS · Intermediate code generation: 3 memory tricks from the syllabus\n\n1. Intermediate code generation\n   Three-address code has at most one operator on the right side: t1 = b * c; t2 = a + t1. It is stored as quadruples (op, arg1, arg2, result), triples (results are referred to by position) or indirect triples (a list of pointers to triples). Static single assignment gives every variable exactly one assignment and uses φ functions where paths join. A DAG shares common sub-expressions.\n\n2. Local optimisation\n   Local means inside one basic block: a straight run of code with one entry and one exit. Leaders start blocks: the first statement, any target of a jump and any statement right after a jump. Local optimisations: constant folding (2 * 3 → 6), common sub-expression elimination, copy propagation, dead code elimination, strength reduction (x * 2 → x + x) and algebraic simplification (x + 0 → x).\n\n3. Data flow analyses\n   Liveness is a backward analysis: IN[B] = USE[B] ∪ (OUT[B] − DEF[B]), and OUT[B] is the union of IN of the successors. A variable is live at a point if its value may be used later before it is overwritten. Constant propagation and available expressions (used for common sub-expression elimination) are forward analyses; available expressions joins paths by intersection.\n\nSave this post for revision. #GATE #GATECSE",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 672,
+   "made_at": "2027-01-02T00:33:11.694980+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2027-01-02T00:33:44.290722+00:00",
+   "card_fp": "76362f9e81e2d0b2"
+  }
+ ]
+}

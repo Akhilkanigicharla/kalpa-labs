@@ -9123,12 +9123,12 @@
   "owner": "Kalpa",
   "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
   "details": "From the open-work list (the brain handed it out). Steps: Write the text of a short buyer section for the Map Story page: what you get, who it is for, three real uses, what it cannot do, what happens after paying. Use only facts in the files. Plain words, no dashes, no sales talk. Mark anything missing as UNKNOWN.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-29T03:13:29+00:00",
-  "updated": "2027-01-01T17:33:14Z",
+  "updated": "2027-01-01T22:29:37Z",
   "kind": "reasoning",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
@@ -9136,15 +9136,15 @@
    "complete": 5,
    "rules": 5
   },
-  "tries": 0,
-  "vigil_notes": "Reopened 31 Dec: 7 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
+  "tries": 2,
+  "vigil_notes": "Set aside after gemma-4-31b-it could not pass it: FIX:",
   "reopened": 1,
   "read": [
    "00-hq/site/map-story/index.html",
    "08-microapps/map-story/README.md",
    "00-hq/site/refunds.html"
   ],
-  "last_error": "no model answered"
+  "last_error": "same fix asked twice: the brief or the repo facts are missing"
  },
  {
   "id": "M-b3-tracker-2026w52-backcheck-r2",
@@ -11635,7 +11635,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-b8-map-story-2026w53",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2027-01-01T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "seo",
@@ -11654,21 +11654,21 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-01T15:53:04Z",
+  "updated": "2027-01-02T01:55:54Z",
   "model": "gemini-4-hydrogen",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "false claim \"https://kalpalabs.dpdns.org/map-story/\": the fact sheet lists this under 'never say' (it is not true of the product)"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- false claim \"https://kalpalabs.dpdns.org/map-story/\": the fact sheet lists this under 'never say' (it is not true of the product)",
-  "draft_prev": "Target query: animated map explainer video\n\nTitle (under 60 characters): Animated Map Explainer Videos for Reels and YouTube\nMeta description (under 155 characters): Make animated vintage-map explainer videos with English, Telugu, or Hindi subtitles. Use the skill for Claude or order a custom video.\nH1: How to Make Animated Map Explainer Videos\n\nBody:\nYou can make an animated map explainer video for reels or YouTube without installing complex editing software. Map Story creates animated vintage-map videos where the camera glides over an old-style atlas, routes draw themselves, numbers roll into place, and subtitles appear word by word in English, Telugu, or Hindi.\n\nThere are two ways to get a video.\n\nThe first option is the Map Story skill for Claude. You add it to the Claude app once with nothing to install, then ask for a map video on any topic. It supports reels (9:16), YouTube (16:9), square, and 4:5 formats. You can make as many videos as you like and use them anywhere, including paid work. The Claude app makes an MP4 where it can, otherwise an animated GIF. This skill needs a paid Claude plan with code execution turned on, because custom skills are not on the free plan. In India, the skill costs ₹299 as a one-time payment via Razorpay UPI or card. Paying from outside India opens soon.\n\nThe second option is a made-for-you video. You write a short brief with your topic, key facts and places, language, and format. We write the script and make a 20 to 45 second video as a reel (9:16) or for YouTube (16:9), with English, Telugu, or Hindi subtitles. It is usually ready in a few hours, and at most 24 hours, with one free change included. No Claude plan is needed for this option. You watch and download the MP4 on a private order page. In India, a made-for-you video costs ₹499 as a one-time payment. Paying from outside India opens soon.\n\nAll videos are silent, so you can add your own voice-over or music when you post. Maps come from Natural Earth (public domain), with India drawn with its full borders as India shows them. Demos made with Map Story include the Salt March (1930, reel, 23 s), Telangana's formation in Telugu (reel, 13 s), and why the Suez Canal matters (YouTube 16:9, night style, 14 s).\n\nNo phone number or email is needed to order. Your brief and video are deleted 30 days after delivery, and an unpaid brief is deleted after 2 days. Skill purchases have a full refund within 7 days if the setup steps do not give a first video or GIF. Made-for-you videos have a full refund if not delivered within 24 hours.\n\nClaude is a trademark of Anthropic. Anthropic did not make, and does not endorse or partner with, Map Story.\n\nFAQ:\n1. Do I need a paid Claude plan?\nYes, the Map Story skill for Claude needs a paid Claude plan with code execution turned on.\nIf you order a made-for-you video instead, no Claude plan is needed.\n\n2. Can I use my own photos to trace a route?\nNo, Map Story does not turn your photos into a map.\nYou give a topic or a short brief with key facts and places, and it animates the route on a vintage-style atlas.\n\n3. How long does a made-for-you video take?\nIt is usually ready in a few hours, and at most 24 hours, with one free change included.\nIf it is not delivered within 24 hours, you get a full refund.\n\nInternal link: https://kalpalabs.dpdns.org/map-story/",
-  "best_rank": -1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Target query: animated map explainer video\n\nTitle (under 60 characters): Animated Map Explainer Videos for Reels and YouTube\nMeta description (under 155 characters): Make animated vintage-map explainer videos with English, Telugu, or Hindi subtitles. Use the skill for Claude or order a custom video.\nH1: How to Make Animated Map Explainer Videos\n\nBody:\nYou can make an animated map explainer video for reels or YouTube without installing complex editing software. Map Story creates animated vintage-map videos where the camera glides over an old-style atlas, routes draw themselves, numbers roll into place, and subtitles appear word by word in English, Telugu, or Hindi.\n\nThere are two ways to get a video.\n\nThe first option is the Map Story skill for Claude. You add it to the Claude app once with nothing to install, then ask for a map video on any topic. It supports reels (9:16), YouTube (16:9), square, and 4:5 formats. You can make as many videos as you like and use them anywhere, including paid work. The Claude app makes an MP4 where it can, otherwise an animated GIF. This skill needs a paid Claude plan with code execution turned on, because custom skills are not on the free plan. In India, the skill costs ₹299 as a one-time payment via Razorpay UPI or card. Paying from outside India opens soon.\n\nThe second option is a made-for-you video. You write a short brief with your topic, key facts and places, language, and format. We write the script and make a 20 to 45 second video as a reel (9:16) or for YouTube (16:9), with English, Telugu, or Hindi subtitles. It is usually ready in a few hours, and at most 24 hours, with one free change included. No Claude plan is needed for this option. You watch and download the MP4 on a private order page. In India, a made-for-you video costs ₹499 as a one-time payment. Paying from outside India opens soon.\n\nAll videos are silent, so you can add your own voice-over or music when you post. Maps come from Natural Earth (public domain), with India drawn with its full borders as India shows them. Demos made with Map Story include the Salt March (1930, reel, 23 s), Telangana's formation in Telugu (reel, 13 s), and why the Suez Canal matters (YouTube 16:9, night style, 14 s).\n\nNo phone number or email is needed to order. Your brief and video are deleted 30 days after delivery, and an unpaid brief is deleted after 2 days. Skill purchases have a full refund within 7 days if the setup steps do not give a first video or GIF. Made-for-you videos have a full refund if not delivered within 24 hours.\n\nClaude is a trademark of Anthropic. Anthropic did not make, and does not endorse or partner with, Map Story.\n\nFAQ:\n1. Do I need a paid Claude plan?\nYes, the Map Story skill for Claude needs a paid Claude plan with code execution turned on.\nIf you order a made-for-you video instead, no Claude plan is needed.\n\n2. Can I add my own voice-over or music?\nYes, all videos are silent so you can add your own voice-over or music when you post.\nSubtitles appear word by word in English, Telugu, or Hindi.\n\n3. How long does a made-for-you video take?\nIt is usually ready in a few hours, and at most 24 hours, with one free change included.\nIf it is not delivered within 24 hours, you get a full refund.\n\nInternal link: https://kalpalabs.dpdns.org/map-story/",
-   "gemini-4-hydrogen"
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "tries": 3,
+  "vigil_notes": "Set aside after gemma-4-31b-it, gemini-4-hydrogen could not pass it: FIX:",
+  "role": "mkt-seo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "moved": true,
+  "avoid_models": [
+   "gemma-4-31b-it"
   ]
  },
  {
@@ -11680,7 +11680,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-b8-map-story-2026w53",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2027-01-01T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "outreach",
@@ -11696,8 +11696,22 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md"
   ],
-  "updated": "2027-01-01T15:55:52Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-02T06:53:53Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "role": "sales-sdr",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 3,
+  "vigil_notes": "Set aside after gemma-4-31b-it, openai/gpt-oss-120b could not pass it: FIX:",
+  "moved": true,
+  "avoid_models": [
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "M-hq-site-2026w53-backcheck-r2",
@@ -11722,7 +11736,22 @@
    "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-telugu-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-hindi-r2.md"
-  ]
+  ],
+  "updated": "2027-01-02T07:25:06Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Provide a full Telugu translation for Post 2 that matches the English meaning.  \n- Provide a full Telugu translation for Post 3 that matches the English meaning.  \n- Add the Hindi translations for all three posts (Post 1, 2, 3).  \n- Remove any residual English text from the Telugu/Hindi files.  \n- Verify that no prices or sale statements appear in the translations.",
+  "draft_prev": "POST 1 TE: OK | back: You do not need a big app for every small task. 1. Pick a small task you want to finish today. 2. Open Kalpa Labs to find a focused AI tool for that job. 3. Try Map Story, Chart Story, or Tab Lifeboat from anywhere in the world.\nPOST 2 TE: OK | back: Study trackers do not have to be expensive or complicated. 1. List the exam topics you need to cover this week. 2. Open the free exam study trackers on Kalpa Labs. 3. Track your daily progress from anywhere in the world.\nPOST 3 TE: OK | back: Three ways to organize your browser tabs more efficiently. 1. Close any tab you have not used this week. 2. Group your remaining tabs by the task you are doing. 3. Use Tab Lifeboat on Kalpa Labs to keep your tabs organized.\n\nNote: The Hindi file (M-hq-site-2026w53-hindi-r2.md) is not visible in the provided context and cannot be checked.",
+  "best_rank": 11,
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-book1-part107-launch-pack-r2",

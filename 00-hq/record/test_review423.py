@@ -172,6 +172,9 @@ assert P.route("which products can people buy", now) == "L:sale" and not P.sale_
 assert E.has("-$743", "Gold: -743 USD (2018-26)") and E.has("$1,200", "1200 USD") and E.has("27 %", "rate 27 % now")
 assert not E.has("-$743", "743 USD") and not E.has("$743", "-743 USD") and not E.has("$743", "1743 USD")
 assert E.counts({"google:gemini-3.8-flash": 15, "zhipu:glm-4.7-flash": 5}) and not E.counts({"zhipu:glm-4.7-flash": 18, "g:x": 2})
+os.environ.setdefault("GROQ_API_KEY", "t"); os.environ.setdefault("ZAI_API_KEY", "t"); os.environ.setdefault("GEMINI_API_KEY", "t")
+assert E.probe(lambda k, u, m, msg: "ok" if "glm" in m else None)[0] is False  # one small family alone: not run
+assert E.probe(lambda k, u, m, msg: "ok" if ("glm" in m or "gpt-oss" in m) else None)[0] is True
 assert E.asked_on({"asked_on": "2026-12-31"}).date().isoformat() == "2026-12-31" and E.asked_on({}) is None
 # unseen2 run 53173186961: a second look by code, confirmed by a checker, when the picker's choice gave nothing
 import guards as G  # noqa: E402

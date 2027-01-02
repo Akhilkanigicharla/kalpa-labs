@@ -86,3 +86,10 @@ test("counts older than 12 months are deleted", async () => {
   assert.equal(await prune(st, NOW), 1);
   assert.equal(st.m.size, 1);
 });
+
+test("Map Story and Chart Story pages are counted by page, buy clicks as store", async () => {
+  const { hitKey } = await import("../netlify/functions/_tlb/count.mjs");
+  const k = hitKey({ e: "store", p: "map-story", s: "telegram" }, { now: Date.UTC(2027, 0, 1) });
+  assert.equal(k, "d/2027-01-01/store/map-story/telegram/none");
+  assert.match(hitKey({ e: "view", p: "chart-story" }, { now: Date.UTC(2027, 0, 1) }), /\/view\/chart-story\/direct\//);
+});

@@ -83,5 +83,5 @@ jobs:
           git add 00-hq/money-scout 00-hq/status/money-scout.json 00-hq/agents/org/pipeline.json 00-hq/agents/org/audit.jsonl \
                   00-hq/agents/org/ideas.json 00-hq/tasks 00-hq/agents/memory 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -q -m "money scout: $CMD $(date -u +%FT%TZ)"
+          git commit -q -m "money scout: $CMD $(date -u +%FT%TZ) [skip render]"
           for _ in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 10 + 3)); done; exit 1

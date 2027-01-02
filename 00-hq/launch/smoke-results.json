@@ -1,10 +1,75 @@
 {
- "at": "2027-01-02T14:38:36Z",
+ "at": "2027-01-02T18:43:49Z",
  "results": [
+  {
+   "name": "agent-team",
+   "url": "https://kalpalabs.dpdns.org/agent-team/",
+   "at": "2027-01-02T18:44:16Z",
+   "ok": true,
+   "detail": "page",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    }
+   }
+  },
+  {
+   "name": "agent-team-pay",
+   "url": "https://kalpalabs.dpdns.org/apps/pay/agentteam-in/",
+   "at": "2027-01-02T18:44:16Z",
+   "ok": true,
+   "detail": "page",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    }
+   }
+  },
+  {
+   "name": "botbhai-page",
+   "url": "https://kalpalabs.dpdns.org/botbhai/",
+   "at": "2027-01-02T18:44:17Z",
+   "ok": true,
+   "detail": "page",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    }
+   }
+  },
+  {
+   "name": "chart-story",
+   "url": "https://kalpalabs.dpdns.org/chart-story/",
+   "at": "2027-01-02T18:44:15Z",
+   "ok": true,
+   "detail": "page",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    }
+   }
+  },
+  {
+   "name": "chart-story-pay",
+   "url": "https://kalpalabs.dpdns.org/apps/pay/chartstory-in/",
+   "at": "2027-01-02T18:44:16Z",
+   "ok": true,
+   "detail": "page",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    }
+   }
+  },
   {
    "name": "hq-site",
    "url": "https://kalpalabs.dpdns.org/",
-   "at": "2027-01-02T14:38:36Z",
+   "at": "2027-01-02T18:43:49Z",
    "ok": true,
    "detail": "page, headers, chat, tap",
    "steps": {
@@ -18,7 +83,7 @@
     },
     "chat": {
      "ok": true,
-     "detail": "answered (103 chars)"
+     "detail": "answered (82 chars)"
     },
     "tap": {
      "ok": true,
@@ -29,7 +94,7 @@
   {
    "name": "kits-pay",
    "url": "https://kalpalabs.dpdns.org/kits/pay/ssc-cgl/",
-   "at": "2027-01-02T14:39:04Z",
+   "at": "2027-01-02T18:44:14Z",
    "ok": true,
    "detail": "page, headers",
    "steps": {
@@ -46,7 +111,7 @@
   {
    "name": "kits-shop",
    "url": "https://kalpalabs.dpdns.org/kits/",
-   "at": "2027-01-02T14:38:55Z",
+   "at": "2027-01-02T18:44:06Z",
    "ok": true,
    "detail": "page, headers, tap",
    "steps": {
@@ -67,7 +132,7 @@
   {
    "name": "kits-tracker",
    "url": "https://kalpalabs.dpdns.org/kits/app/",
-   "at": "2027-01-02T14:39:03Z",
+   "at": "2027-01-02T18:44:13Z",
    "ok": true,
    "detail": "page, headers, tap",
    "steps": {
@@ -86,9 +151,35 @@
    }
   },
   {
+   "name": "map-story",
+   "url": "https://kalpalabs.dpdns.org/map-story/",
+   "at": "2027-01-02T18:44:14Z",
+   "ok": true,
+   "detail": "page",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    }
+   }
+  },
+  {
+   "name": "map-story-pay",
+   "url": "https://kalpalabs.dpdns.org/apps/pay/mapstory-in/",
+   "at": "2027-01-02T18:44:15Z",
+   "ok": true,
+   "detail": "page",
+   "steps": {
+    "page": {
+     "ok": true,
+     "detail": "200 HTML"
+    }
+   }
+  },
+  {
    "name": "tab-lifeboat-site",
    "url": "https://kalpalabs.dpdns.org/tab-lifeboat/",
-   "at": "2027-01-02T14:38:46Z",
+   "at": "2027-01-02T18:43:57Z",
    "ok": true,
    "detail": "page, tap",
    "steps": {

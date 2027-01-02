@@ -11654,23 +11654,24 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-02T00:58:03Z",
-  "model": "gemma-4-31b-it",
+  "updated": "2027-01-02T01:26:48Z",
+  "model": "gemini-4-hydrogen",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
-  "tries": 1,
-  "vigil_notes": "Moved to another model after gemma-4-31b-it failed this job three times. Last reason: FIX:\n- Fill the empty \"two ways to get a video\" section with the skill and made-for-you options from map-story-facts.md.\n- For a worldwide page, do not use rupee-only prices; say \"opens soon\" for buyers outside India (locked COMPANY FACTS override the campaign card's $9/$20).\n- State the paid-Claude-plan requirement in the main body for the skill, not only in the FAQ.\n- Replace \"without installing complex editing software\" with the verified \"with nothing to install\" to avoid an unverified claim.\n- Keep the single H1, title and meta description; target query is already named.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
   "role": "mkt-seo",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 3
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "moved": true,
   "avoid_models": [
    "gemma-4-31b-it"
   ],
-  "last_error": "no model answered"
+  "draft_prev": "Target query: animated map explainer videos\n\nTitle (under 60 characters): How to Make Animated Map Explainer Videos | Kalpa Labs\nMeta description (under 155 characters): Make animated map videos for reels and YouTube in English, Telugu, or Hindi. Use the Map Story skill for Claude or order a custom video.\n\nH1: How to Make Animated Map Explainer Videos\n\nMap Story makes animated map videos for reels and YouTube. The camera glides over an old-style atlas, routes draw themselves, numbers roll into place, and subtitles appear word by word in English, Telugu, or Hindi.\n\nVideos are silent, so you can add your own voice-over or music when you post. India is drawn with its full borders as India shows them, using public-domain Natural Earth maps and Noto fonts.\n\n## Two ways to get a video\n\n1. **The Map Story skill for Claude**: Add it to Claude once, then ask for a map video on any topic. It works inside the Claude app with nothing to install. You can make videos in reels (9:16), YouTube (16:9), square, and 4:5 formats, and use them anywhere, including paid work. The skill needs a paid Claude plan with code execution turned on, because Claude's custom skills are not on the free plan. The Claude app makes an MP4 where it can, or an animated GIF otherwise.\n2. **We make it for you**: Write a short brief with your topic, key facts and places, language, and format. We write the script and make a 20 to 45 second video as a reel (9:16) or for YouTube (16:9), with English, Telugu, or Hindi subtitles. No Claude plan is needed. Your video is usually ready in a few hours, and at most 24 hours, with one free change. You watch and download the MP4 on a private order page.\n\n## Pricing and availability\n\nIn India, you can pay by UPI or card through Razorpay. The Map Story skill is ₹299 (one payment), or ₹499 for both the Map Story and Chart Story skills together. A made-for-you map video is ₹499 per video (one payment). Paying from outside India opens soon.\n\n## Privacy and refunds\n\nNo phone number or email is needed to order. Your brief and video are deleted 30 days after delivery, and an unpaid brief is deleted after 2 days.\n\nFor the skill, you get a full refund within 7 days if the setup steps do not give you a first video or GIF. For a made-for-you video, you get a full refund if it is not delivered within 24 hours. For help, write to hustlerlobo29@gmail.com.\n\n*Claude is a trademark of Anthropic.*\n\n## FAQ\n\n**Do I need a paid Claude plan?**\nYes, for the Map Story skill you need a paid Claude plan with code execution turned on. If you order a made-for-you video, no Claude plan is needed.\n\n**What formats and languages are supported?**\nSubtitles are available in English, Telugu, and Hindi. The skill supports 9:16, 16:9, square, and 4:5 formats, while made-for-you videos come in 9:16 or 16:9.\n\n**Can I use the videos for paid work?**\nYes, you can make as many videos as you like with the skill and use them anywhere, including paid work.\n\nInternal link: https://kalpalabs.dpdns.org/map-story/",
+  "best_rank": 20
  },
  {
   "id": "M-b8-map-story-2026w53-outreach",
@@ -11697,7 +11698,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md"
   ],
-  "updated": "2027-01-02T00:32:16Z",
+  "updated": "2027-01-02T01:29:34Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "role": "sales-sdr",
@@ -11710,7 +11711,8 @@
   "tries": 2,
   "vigil_notes": "FIX:\n- Send only to someone who wrote first or whom Sir named; this is cold outreach.\n- Remove internal references \"(map-story-facts.md)\" and \"(campaign card)\" from customer copy.\n- Cut the unverified \"Who it suits\" line (educators, institutes, history creators are not in the facts file).\n- Keep the one-tap STOP line, stay under 80 words, and quote no prices.",
   "draft_prev": "Subject: Animated map videos for your content\n\nMessage:\nHi, I am from Kalpa Labs. We create animated vintage-map videos for reels and YouTube with subtitles in English, Telugu, or Hindi. You can use our Claude skill to make your own or have us create a custom video for you.\n\nWould you like to see some demos?\n\nDetails here: https://kalpalabs.dpdns.org/map-story/\n\nReply STOP and we won't write again.\n\nWho it suits: Educators, exam prep institutes, and history content creators.",
-  "best_rank": 20
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-site-2026w53-backcheck-r2",

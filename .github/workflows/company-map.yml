@@ -26,7 +26,7 @@ jobs:
             python3 00-hq/tools/company_map.py > /dev/null
             python3 -c 'import json,subprocess,sys; o=json.loads(subprocess.run(["git","show","HEAD:00-hq/status/company-map.json"],capture_output=True,text=True).stdout or "{}"); n=json.load(open("00-hq/status/company-map.json")); [d.pop("built",None) for d in (o,n)]; sys.exit(0 if o==n else 1)' && { echo "team view unchanged (only its time would change)"; exit 0; }
             git add 00-hq/status/company-map.json
-            git commit -q -m "company-map: team view $(TZ=Asia/Kolkata date '+%F %H:%M') IST [skip ci]"
+            git commit -q -m "company-map: team view $(TZ=Asia/Kolkata date '+%F %H:%M') IST [skip ci] [skip render]"
             git push -q origin HEAD:main && { echo "team view saved"; exit 0; }
             sleep $((i * 15))
           done; exit 1

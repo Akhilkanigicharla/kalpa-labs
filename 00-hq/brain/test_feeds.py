@@ -55,6 +55,26 @@ with mock.patch.object(record, "now_utc", lambda: NOW):
     except record.NotRead:
         pass
 
+# 2b. brain.gh.file raises on a missing file (GitHub 404): today's queue not written yet must not hide yesterday's news
+def gh404(files):
+    def f(p):
+        if p not in files:
+            raise RuntimeError(f"GitHub 404 on /repos/x/contents/{p}")
+        return files[p]
+    return f
+yb = brain({})
+yb.gh.file = gh404({"00-hq/marketing/autopilot/queue/2026-12-31.json": json.dumps({"items": [dict(QUEUE["items"][0], status="posted")]})})
+with mock.patch.object(record, "now_utc", lambda: NOW):
+    got = feeds.posts(yb, SINCE)
+assert [r["result"] for r in got] == ["posted"], got
+yb.gh.file = gh404({})
+try:
+    with mock.patch.object(record, "now_utc", lambda: NOW):
+        feeds.posts(yb, SINCE)
+    raise AssertionError("no queue file at all must say it was not read")
+except record.NotRead:
+    pass
+
 # 3. wiki: titles of pages changed since, from the brain's own search file
 d = os.path.join(tempfile.mkdtemp(), "notion.sqlite")
 db = sqlite3.connect(d)

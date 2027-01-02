@@ -31,8 +31,18 @@ def _change(store, key, state, at, **extra):
     return cur["state"] if cur else None
 
 
+def _file(brain, path):
+    """A file on main, or None when GitHub says it isn't there (brain.gh.file raises on a 404); other errors still raise."""
+    try:
+        return brain.gh.file(path)
+    except RuntimeError as e:
+        if "GitHub 404" in str(e):
+            return None
+        raise
+
+
 def _index(brain):
-    raw = brain.gh.file("00-hq/record/index.json")
+    raw = _file(brain, "00-hq/record/index.json")
     if not raw:
         raise R.NotRead("the shared record's index is not on main yet")
     return json.loads(raw)
@@ -66,7 +76,7 @@ def posts(brain, since):
     out, read, now, store, present = [], 0, since + WINDOW, _now(brain)["posts"], set()
     for back in (0, 1):
         day = (R.now_utc() - timedelta(days=back)).astimezone(IST).strftime("%Y-%m-%d")
-        raw = brain.gh.file(f"00-hq/marketing/autopilot/queue/{day}.json")
+        raw = _file(brain, f"00-hq/marketing/autopilot/queue/{day}.json")  # today's may not exist yet: yesterday's still counts
         if not raw:
             continue
         read += 1

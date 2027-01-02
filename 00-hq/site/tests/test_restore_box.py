@@ -147,6 +147,7 @@ def order_page(browser, base):
     line, go = page.locator("#paidFold summary").bounding_box(), page.locator("#rbGo").bounding_box()
     bar = page.locator("header.top").bounding_box()   # stays on top while the page scrolls
     assert line["y"] >= bar["y"] + bar["height"], f"short phone: the top bar covers the line ({line['y']} px)"
+    assert line["height"] <= 50, f"360 px wide: the line breaks in two ({line['height']} px tall)"
     assert go["y"] + go["height"] <= short["height"], f"short phone: line at {line['y']} px, button ends at {go['y'] + go['height']} px"
     ctx.close()
 

@@ -45,6 +45,7 @@ for _mod, _attrs in {
     "pipecat.services.sarvam.tts": {"SarvamTTSService": object},
     "pipecat.transports.websocket.fastapi": {"FastAPIWebsocketParams": object},
     "recorded_tts": {},
+    "callhooks": {"add_routes": lambda *a, **k: None},  # needs pipecat; its own tests are test_callhooks.py
 }.items():
     _stub(_mod, _attrs)
 

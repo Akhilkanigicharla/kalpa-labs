@@ -36,6 +36,9 @@ from pipecat.transports.websocket.fastapi import FastAPIWebsocketParams
 
 import json
 from pathlib import Path
+import calllog as C
+import callhooks as K
+import handover as H
 import prompt as P
 import recorded_tts as R
 import turns as T
@@ -69,8 +72,9 @@ async def whatsapp(session, phone_number_id: str, to: str, text: str):
 @app.post("/plivo/answer")
 async def plivo_answer(request: Request):
     client = request.query_params.get("client", "")
+    frm = K.plivo_caller(await request.body())  # Plivo's stream carries no caller number, so pass it along ourselves
     xml = (f'<?xml version="1.0" encoding="UTF-8"?><Response><Stream bidirectional="true" keepCallAlive="true" '
-           f'contentType="audio/x-mulaw;rate=8000">wss://{os.getenv("PUBLIC_HOST")}/ws?client={client}</Stream></Response>')
+           f'contentType="audio/x-mulaw;rate=8000">wss://{os.getenv("PUBLIC_HOST")}/ws?client={client}&amp;from={frm}</Stream></Response>')
     return Response(content=xml, media_type="application/xml")
 
 
@@ -79,15 +83,15 @@ async def ws(websocket: WebSocket):
     await websocket.accept()
     client_id = websocket.query_params.get("client", "")
     transport_type, call_data = await parse_telephony_websocket(websocket)
-    caller = "".join(ch for ch in str(call_data.get("from_number") or call_data.get("body", {}).get("from", "")) if ch.isdigit())
+    caller = "".join(ch for ch in str(call_data.get("from_number") or call_data.get("from") or call_data.get("body", {}).get("from", "")
+                                      or websocket.query_params.get("from", "")) if ch.isdigit())[:15]
     async with aiohttp.ClientSession() as http:
         rows = await sb(http, f"clients?id=eq.{client_id}&active=eq.true&select=*&limit=1")
         if not rows:
             await websocket.close()
             return
-        client = rows[0]
-        cfg = P.load_setup(client["niche"], client.get("config") or {})
-        await run_call(websocket, transport_type, call_data, http, client, cfg, caller)
+        cfg = P.load_setup(rows[0]["niche"], rows[0].get("config") or {})
+        await run_call(websocket, transport_type, call_data, http, rows[0], cfg, caller)
 
 
 async def run_call(websocket, transport_type, call_data, http, client, cfg, caller):
@@ -96,6 +100,7 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
         FastAPIWebsocketParams(audio_in_enabled=True, audio_out_enabled=True),  # VAD lives in the user aggregator (turns.py)
         transport_type, call_data)
     vp = P.voice_profile(cfg)
+    call, call_uuid, guard = C.CallLog(client["id"], caller, T.tts_language(cfg)), str(call_data.get("call_id") or ""), K.guard(cfg)  # guard: bookguard.py
     specs = P.tools(cfg)
     schemas = [FunctionSchema(name=t["name"], description=t["description"], properties=t["properties"], required=t["required"]) for t in specs]
     gemini = P.voice_engine() == "gemini_live"
@@ -105,8 +110,7 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
         llm = GeminiLiveLLMService(api_key=os.getenv("GOOGLE_API_KEY"), voice_id=os.getenv("GEMINI_VOICE", "Aoede"),
                                    system_instruction=P.system_prompt(cfg), tools=ToolsSchema(standard_tools=schemas))
     else:
-        # codemix: understands Tenglish/Hinglish the way people actually speak. saaras:v4 + keyterms (Pipecat 1.13):
-        # the business name, services and areas are biased so "Glow Studio" / "hair spa" are heard right.
+        # codemix: understands Tenglish/Hinglish as people speak. saaras:v4 + keyterms (Pipecat 1.13) bias the business name, services and areas.
         stt = SarvamSTTService(api_key=os.getenv("SARVAM_API_KEY"), mode="codemix", keyterms=T.stt_keyterms(cfg),
                                settings=SarvamSTTService.Settings(model=T.STT_MODEL))
         tts = SarvamTTSService(api_key=os.getenv("SARVAM_API_KEY"), settings=SarvamTTSService.Settings(model="bulbul:v3", voice=vp["voice"], language=T.pipecat_language(cfg), pace=vp["pace"], temperature=vp["temperature"]))
@@ -117,6 +121,8 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
 
     async def book(params):
         a = dict(params.arguments)
+        if await K.stopped(guard, a, context.get_messages(), call, params):
+            return
         details = {k: v for k, v in a.items() if k != "name"}
         date_iso = details.get("date")
         if date_iso:
@@ -128,6 +134,7 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
             "p_client": client["id"], "p_contact": contact, "p_name": a.get("name"), "p_service": details.get("service") or details.get("goal"),
             "p_date": date_iso, "p_slot": details.get("slot"), "p_capacity": (client.get("config") or {}).get("capacity", 1), "p_source": "voice"})
         if booked is False:
+            call.event("slot_taken")
             await params.result_callback({"status": "slot_taken", "say": "That time was just taken. Offer the caller another time."})
             return
         await sb(http, "leads?on_conflict=client_id,contact", "POST", {
@@ -135,24 +142,28 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
             "score": "hot", "status": "booked", "source": "voice", "details": dict(details, customer_name=a.get("name")),
             "updated_at": datetime.utcnow().isoformat() + "Z"}, prefer="resolution=merge-duplicates")
         summary = ", ".join(f"{k}: {v}" for k, v in details.items() if k != "date_iso")
+        call.event("booked", name=a.get("name"), **{k: v for k, v in details.items() if k != "date_iso"})
         await whatsapp(http, client.get("phone_number_id"), caller, f"✅ Booked with {cfg['business']} — {summary}. Reply here if anything changes.")
         await whatsapp(http, client.get("phone_number_id"), client.get("owner_whatsapp"), f"📞 Voice booking: {a.get('name')} ({caller}) — {summary}")
+        guard.record(a, {"status": "booked", "confirmation": summary})
         await params.result_callback({"status": "booked", "confirmation": summary})
 
     async def request_callback(params):
+        moved = H.plan(client.get("config") or {}, call.lang)["action"] == "transfer" and await K.transfer(http, call_uuid, client["id"])  # put through now, else call back
+        call.event("handed_over" if moved else "callback", reason=params.arguments.get("reason"))
         await sb(http, "leads?on_conflict=client_id,contact", "POST", {
             "client_id": client["id"], "contact": caller or "call:unknown", "name": params.arguments.get("name"),
             "score": "warm", "status": "callback", "source": "voice", "details": {"reason": params.arguments.get("reason")},
             "updated_at": datetime.utcnow().isoformat() + "Z"}, prefer="resolution=merge-duplicates")
         await whatsapp(http, client.get("phone_number_id"), client.get("owner_whatsapp"), f"🙋 Call back {caller}: {params.arguments.get('reason')}")
-        await params.result_callback({"status": "team will call back"})
+        await params.result_callback({"status": "connecting the caller to the team now" if moved else "team will call back"})
 
-    llm.register_function("book", book)
-    llm.register_function("request_callback", request_callback)
+    for name, fn in (("book", book), ("request_callback", request_callback)):
+        llm.register_function(name, fn)
 
-    stages = [transport.input(), agg.user(), llm, transport.output(), agg.assistant()] if gemini else [transport.input(), stt, agg.user(), llm, tts, transport.output(), agg.assistant()]
-    pipeline = Pipeline(stages)
-    task = PipelineWorker(pipeline, params=PipelineParams(audio_in_sample_rate=8000, audio_out_sample_rate=8000, enable_metrics=True))
+    stages = [transport.input(), agg.user(), llm, transport.output(), agg.assistant()] if gemini else [transport.input(), stt, K.LangFollow(call, T.tts_language(cfg), SarvamTTSService.Settings), agg.user(), llm, tts, transport.output(), agg.assistant()]
+    task = PipelineWorker(Pipeline(stages), params=PipelineParams(audio_in_sample_rate=8000, audio_out_sample_rate=8000, enable_metrics=True),
+                          observers=[K.latency_observer(call)])  # reply time of every turn goes on the call record
 
     @transport.event_handler("on_client_connected")
     async def greet(_t, _c):
@@ -163,7 +174,26 @@ async def run_call(websocket, transport_type, call_data, http, client, cfg, call
     async def bye(_t, _c):
         await task.cancel()
 
-    await PipelineRunner(handle_sigint=False).run(task)
+    async def owner_note(text):  # bookings and callbacks already message the owner; this covers every other call
+        if call.outcome() in ("info", "failed", "handed_over"):
+            await whatsapp(http, client.get("phone_number_id"), client.get("owner_whatsapp"), text)
+
+    try:
+        await PipelineRunner(handle_sigint=False).run(task)
+    except Exception:  # the assistant broke mid-call: ring the owner instead of leaving the caller in silence
+        logging.exception("call failed")
+        call.event("failed", reason="assistant error")
+        await K.transfer(http, call_uuid, client["id"], "fault")
+    finally:
+        await K.finish(call, context.get_messages(), cfg["business"], owner_note)
+
+
+async def load_client(client_id: str):
+    async with aiohttp.ClientSession() as http:
+        return next(iter(await sb(http, f"clients?id=eq.{client_id}&active=eq.true&select=*&limit=1") or []), None)
+
+
+K.add_routes(app, load_client)
 
 
 # ---- Outbound caller: consented Meta leads only, 9 AM – 9 PM IST, via Plivo

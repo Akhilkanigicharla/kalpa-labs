@@ -1,0 +1,111 @@
+# Voice agent: the 20 test calls (01-botbhai/botbhai/voice/evals). Runs the phone agent's real instructions
+# and tools against the language model that will take calls, marks every call, and makes three calls
+# listenable. Invented test text only: no real caller, no phone line, nothing is published or sent.
+name: Voice test calls
+on:
+  workflow_dispatch:
+  push:
+    branches: ["voice/**"]
+    paths:
+      - "01-botbhai/botbhai/voice/**"
+      - "01-botbhai/botbhai/setups/**"
+      - ".github/workflows/voice-eval.yml"
+permissions:
+  contents: read
+concurrency:
+  group: voice-eval-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  calls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (no network)
+        working-directory: 01-botbhai/botbhai
+        run: |
+          (cd voice && python3 test_callparts.py)
+          python3 voice/evals/test_evals.py
+      - name: Run and mark the 20 test calls
+        working-directory: 01-botbhai/botbhai
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          VOICE_EVAL_GAP: "4"
+        run: python3 voice/evals/run_calls.py --out "$RUNNER_TEMP/voice-calls" --minutes 22
+      - name: Make three calls listenable
+        if: always()
+        working-directory: 01-botbhai/botbhai
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 voice/evals/listen.py --results "$RUNNER_TEMP/voice-calls/results.json" --out "$RUNNER_TEMP/voice-calls"
+      # The web practice call (voice/webcall.py), phoned by a robot caller. Runs only on this machine: nothing is
+      # reachable from outside, the key lives for this job only, and the caller is a computer voice reading test text.
+      - name: Install the voice packages (pinned in requirements.txt)
+        if: always()
+        working-directory: 01-botbhai/botbhai/voice
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Web call tests (no network)
+        if: always()
+        working-directory: 01-botbhai/botbhai/voice
+        run: |
+          python3 test_webcall.py 2>&1 | tail -2
+          python3 test_callhooks.py 2>&1 | tail -2
+          python3 test_turns.py 2>&1 | tail -2
+      - name: Robot caller phones the web call
+        if: always()
+        working-directory: 01-botbhai/botbhai/voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LOGURU_LEVEL: INFO
+        run: |
+          key="$(openssl rand -hex 24)"; echo "::add-mask::$key"
+          export WEBCALL_KEY="$key" WEBCALL_MAX_SECONDS=300
+          mkdir -p "$RUNNER_TEMP/voice-calls" "$RUNNER_TEMP/server-logs"   # server logs stay out of the saved files
+          WEBCALL_ENGINE=live python3 -m uvicorn webcall:app --port 8080 --log-level warning > "$RUNNER_TEMP/server-logs/live.log" 2>&1 &
+          WEBCALL_ENGINE=trio python3 -m uvicorn webcall:app --port 8081 --log-level warning > "$RUNNER_TEMP/server-logs/trio.log" 2>&1 &
+          sleep 15
+          timeout 600 python3 evals/selfcall.py --url ws://127.0.0.1:8080 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label live 02-te-book || true
+          timeout 400 python3 evals/selfcall.py --url ws://127.0.0.1:8081 --key "$key" --out "$RUNNER_TEMP/voice-calls" --label trio 06-en-one-line || true
+          for f in live trio; do echo "--- $f server: warnings and errors"; grep -E "WARNING|ERROR|Error|Exception|refused|denied|quota|not found" "$RUNNER_TEMP/server-logs/$f.log" | sed -E 's/(key=)[A-Za-z0-9_-]+/\1[hidden]/g' | cut -c1-400 | tail -25 || true; done
+      # The recorded robot calls go to the owner's own private chat only (never the public deals channel), so he can
+      # hear the assistant on his phone. The files hold a computer voice reading invented test text: no real person.
+      - name: Send the recorded calls to the owner's private chat
+        if: always() && contains(github.event.head_commit.message, '[send-call]')   # only when a commit asks for it, so pushes do not fill his chat
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ vars.CEO_CHAT_ID || '1905524851' }}   # the owner's private chat, as autoship.yml and 00-hq/HANDOFF.md have it
+        run: |
+          shopt -s nullglob
+          for j in "$RUNNER_TEMP"/voice-calls/webcall-*.json; do
+            echo "--- $(basename "$j")"
+            python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('gaps', d['gaps_ms'], '| page notes', [n for n in d['notes'] if n.get('type') != 'reply_ms'], '| reply_ms', [n['ms'] for n in d['notes'] if n.get('type') == 'reply_ms'], '| record', d['record'].get('summary'), d['record'].get('events'))" "$j" || true
+          done
+          if [ -z "$TOKEN" ]; then echo "no bot token: nothing sent"; exit 0; fi
+          sent=0
+          for f in "$RUNNER_TEMP"/voice-calls/webcall-*.wav; do
+            [ "$(stat -c %s "$f")" -gt 400000 ] || { echo "skipped $(basename "$f"): under about 12 seconds"; continue; }
+            out="$f"; kind=sendDocument; field=document
+            if command -v ffmpeg >/dev/null && ffmpeg -loglevel error -y -i "$f" -codec:a libmp3lame -q:a 4 "${f%.wav}.mp3"; then out="${f%.wav}.mp3"; kind=sendAudio; field=audio; fi
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 90 "https://api.telegram.org/bot${TOKEN}/${kind}" \
+              -F "chat_id=${CHAT}" -F "title=BotBhai voice test call" \
+              -F "caption=BotBhai voice test call ($(basename "${f%.wav}")). A robot caller with a computer voice speaks to the practice web call. Not a real customer; bookings are practice only." \
+              -F "${field}=@${out}") || code="curl failed"
+            echo "sent $(basename "$out") as ${kind}: ${code}"; sent=$((sent+1))
+          done
+          echo "files tried: $sent"
+      - name: Report
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/voice-calls/report.md" >> "$GITHUB_STEP_SUMMARY" || true
+          cat "$RUNNER_TEMP/voice-calls/listen.txt" >> "$GITHUB_STEP_SUMMARY" || true
+          cat "$RUNNER_TEMP/voice-calls/webcall.txt" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-test-calls
+          path: ${{ runner.temp }}/voice-calls
+          retention-days: 30

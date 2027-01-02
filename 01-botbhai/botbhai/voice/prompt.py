@@ -1,5 +1,6 @@
 """Builds the voice agent's instructions and tools from a BotBhai setup (pure Python, unit-tested)."""
 import json
+import re
 import pathlib
 from datetime import datetime, timedelta, timezone
 
@@ -65,11 +66,38 @@ HUMAN_RULES = """How to sound like a real, warm receptionist on the phone:
 - End warmly: "Done! You'll get a WhatsApp confirmation in a minute. Have a lovely day."
 """
 
+_CHAT_MARKS = re.compile("[*_`#]|[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]")
+
+
+def spoken(text: str) -> str:
+    """Chat answers carry emoji and bold marks; a voice would read them aloud, so they are taken out."""
+    return " ".join(_CHAT_MARKS.sub("", str(text)).split())
+
+
+def calendar(now: datetime, days: int = 14) -> str:
+    """The coming days with their dates, so the model reads a date off a list and never works one out."""
+    out = []
+    for i in range(days):
+        d = now + timedelta(days=i)
+        out.append(f"{d.strftime('%A %d %B')} = {d.strftime('%Y-%m-%d')}" + (" (today)" if i == 0 else " (tomorrow)" if i == 1 else ""))
+    return "; ".join(out)
+
+
+CALL_RULES = """
+Rules that matter most on this call:
+- Language: reply in the language of the caller's latest turn. Write Telugu in Telugu script and Hindi in Devanagari script, even when the caller's words reach you in English letters, because the voice reads the script. Keep service names in English.
+- Length: never more than two short sentences in one turn.
+- Booking: read the details back and call the book tool only after the caller says yes. Call it once for each appointment and never again after it answers booked. If it answers that the time is taken, offer another time and book only after a new yes. Tell the caller it is booked only after the book tool has answered booked; if it answered anything else, do what it says.
+- A person: if the caller asks for a person, the owner or the manager in any language, or is upset, call the request_callback tool straight away and then tell them the team will call.
+- If asked whether you are a person or a machine, say in the caller's language that you are an AI assistant.
+- The common answers below were written for chat. Say them in your own spoken words and never say "reply", "chat", "tap" or "type"."""
+
+
 def system_prompt(cfg: dict, now: datetime | None = None) -> str:
     now = now or datetime.now(IST)
     v = cfg["_voice"]
     catalog = "\n".join(f"- {c['name']}: {c['price']}" for c in cfg["catalog"])
-    faqs = "\n".join(f"- About {', '.join(f['k'][:3])}: {f['a']}".replace("{phone}", cfg["phone"]) for f in cfg["faqs"])
+    faqs = "\n".join(spoken(f"- About {', '.join(f['k'][:3])}: {f['a']}".replace("{phone}", cfg["phone"])) for f in cfg["faqs"])
     fields = "\n".join(
         f"- {f['field']}" + (f" (one of: {', '.join(f['choices'])})" if f["choices"] else " (a date, convert to YYYY-MM-DD)" if f["type"] == "date" else "")
         for f in booking_fields(cfg)
@@ -78,6 +106,7 @@ def system_prompt(cfg: dict, now: datetime | None = None) -> str:
     return HUMAN_RULES.replace("{persona}", vp["persona"]).replace("{business}", cfg["business"]) + f"""
 You are {vp['persona']}, the voice assistant answering phone calls for {cfg['business']}, acting as the {v['role']}.
 Today is {now.strftime('%A %d %B %Y')}, time {now.strftime('%I:%M %p')} IST.
+Dates for the coming days (read the date from here, never work it out): {calendar(now)}.
 Speak the caller's language: English, Hindi or Telugu, mixing naturally if they do. Keep every reply to one or two short sentences, because this is a phone call. Never use lists, emojis or markdown.
 
 Your goals: {'; '.join(v['goals'])}.
@@ -94,21 +123,22 @@ Common questions:
 
 To book, collect these one at a time, confirm them back in one sentence, then call the book tool:
 {fields}
-If the caller wants a person, or is upset, call the request_callback tool. Before ending, tell them a WhatsApp confirmation is on its way."""
+If the caller wants a person, or is upset, call the request_callback tool. Before ending, tell them a WhatsApp confirmation is on its way.
+""" + CALL_RULES
 
 
 def tools(cfg: dict) -> list[dict]:
     props = {}
     for f in booking_fields(cfg):
         p = {"type": "string", "description": f["field"]}
-        if f["choices"]:
-            p["enum"] = f["choices"]
+        if f["choices"]:  # said in words, checked in bookguard.py: a strict list here makes the model service refuse the whole turn on one slip
+            p["description"] = f"{f['field']}, exactly one of: {', '.join(f['choices'])}"
         if f["type"] == "date":
             p["description"] = "date in YYYY-MM-DD"
         props[f["field"]] = p
     return [
-        {"name": "book", "description": f"Book the {cfg.get('bookWord', 'appointment')} once every field is confirmed.", "properties": props, "required": list(props)},
-        {"name": "request_callback", "description": "Ask a human from the team to call back.", "properties": {"reason": {"type": "string"}, "name": {"type": "string"}}, "required": ["reason"]},
+        {"name": "book", "description": f"Book the {cfg.get('bookWord', 'appointment')} once every field is confirmed. Only after the caller has said yes to the read-back, and only once.", "properties": props, "required": list(props)},
+        {"name": "request_callback", "description": "Ask a human from the team to call back. Use it whenever the caller asks for a person, the owner or the manager, or is upset.", "properties": {"reason": {"type": "string"}, "name": {"type": "string"}}, "required": ["reason"]},
     ]
 
 

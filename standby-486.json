@@ -1,0 +1,11 @@
+{
+ "id": "standby-486",
+ "title": "Backup n8n sends the daily notes a second time (change 486)",
+ "next": [
+  "After Akhil's yes: merge 486 (it installs itself through n8n-sync), then next day run n8n-sync with runs_only=yes and see that the 9:12 PM and 7:42 AM runs stop at 'Go on only if it is down=0'"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-02T08:39:18+00:00",
+ "at": "2027-01-02T08:39:18+00:00"
+}

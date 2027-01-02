@@ -1716,7 +1716,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:31+00:00",
-  "updated": "2027-01-02T11:53:41Z",
+  "updated": "2027-01-02T14:24:06Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1836,7 +1836,7 @@
   "owner": "Doot",
   "title": "Help-first reply drafts for map video makers (Map Story)",
   "details": "Read the Map Story facts sheet and the communities list first. Pick two real kinds of question these makers ask (from the threads listed: how to make smooth map animations and map explainer videos). For each, write a reply that solves the problem fully with free tools first (steps a person can follow today), then one line: 'We made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.' Use only prices and facts from the sheets. No links in the reply; no personal names; under 120 words each. Name which place each reply is for. Draft only: it waits for Akhil's OK and is never posted by an agent.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/launch/map-story-facts.md",
    "00-hq/marketing/launch/communities-map-chart.md"
@@ -1845,21 +1845,18 @@
   "recurring": "helpfirst",
   "playbook": "sales-offer-lead-gen-strategist",
   "kind": "mkt_outreach",
-  "updated": "2027-01-02T13:55:06Z",
+  "updated": "2027-01-02T14:22:50Z",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
   "role": "sales-sdr",
   "lint_last": [
-   "too long: 147 words, at most 120"
+   "too long: 123 words, at most 120"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- too long: 147 words, at most 120",
+  "tries": 3,
+  "vigil_notes": "Set aside after gemini-3.5-flash-lite, gemma-4-31b-it could not pass it: FIX:",
   "moved": true,
   "avoid_models": [
    "gemini-3.5-flash-lite"
-  ],
-  "draft_prev": "Place: Reddit (r/VideoEditing)\nTry Google Earth Studio. It is a free web tool for cinematic map fly-overs. Set your start and end points as keyframes, and it renders the smooth movement. Export the sequence and bring it into a video editor to add music.\n\nWe made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.\n\nPlace: YouTube Community\nUse a static map and a free editor like CapCut. Download a high-resolution map from Natural Earth. Import it into the editor and use keyframes to pan and zoom across the locations you are explaining. Add text labels to highlight key points.\n\nWe made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  ]
  }
 ]

@@ -8,7 +8,7 @@ name: brain
 run-name: ${{ github.event_name == 'workflow_dispatch' && format('brain {0}', inputs.action) || github.workflow }}
 on:
   pull_request:
-    paths: ["00-hq/brain/**", ".github/workflows/brain.yml"]
+    paths: ["00-hq/brain/**", "00-hq/record/**", ".github/workflows/brain.yml"]
   push:
     branches: [main]
     paths: ["00-hq/brain/**", ".github/workflows/brain.yml"]
@@ -33,18 +33,14 @@ jobs:
           python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
           python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py && python3 00-hq/brain/test_private.py && python3 00-hq/brain/test_resources.py && python3 00-hq/brain/test_team_check.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
-          bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
+          bash -n 00-hq/brain/install.sh
+          bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
       - name: Every brain test again, one by one (2 Jan 2027)
         # bash -e ignores a failure in the middle of "a && b && c" when more lines follow, so the list above stayed green with
-        # a failing test and skipped every test after it. This step stops the install on any failure, and new test
-        # files are in it without being listed.
-        run: |
-          shopt -s nullglob; bad=""
-          for t in 00-hq/brain/test_*.py 00-hq/record/test_*.py; do
-            if python3 "$t" > "$RUNNER_TEMP/t.log" 2>&1; then echo "ok   $t"; else bad="$bad $t"; echo "FAIL $t"; tail -40 "$RUNNER_TEMP/t.log"; fi
-          done
-          [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
+        # a failing test and skipped every test after it. This step stops the install on any failure, also one inside a
+        # thread, and new test files are in it without being listed.
+        run: python3 00-hq/brain/run_tests.py 00-hq/brain 00-hq/record
       - name: Dry run on the real repo (free models; writes nothing, sends nothing)
         if: github.event_name == 'pull_request'
         env:

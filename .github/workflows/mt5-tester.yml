@@ -27,7 +27,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           set -euo pipefail; mkdir -p kit
-          for d in kalpa_gold4 kalpa_half kalpa_everything kalpa_one kalpa_every_bin bank_test real_grid real_one real_one_t4 real_one_t5; do [ -d 07-trading/ea/$d ] && cp -r 07-trading/ea/$d kit/; done
+          for d in kalpa_gold4 kalpa_half kalpa_everything kalpa_one kalpa_every_bin bank_test real_grid real_one real_one_t4 real_one_t5 real_one_t5b; do [ -d 07-trading/ea/$d ] && cp -r 07-trading/ea/$d kit/; done
           # A667: bank_test takes EA_XAUUSD.ex5 from the ea-compile run named in bank_test/EA_XAUUSD.from_run (built by MetaEditor there)
           R="$(tr -dc 0-9 < 07-trading/ea/bank_test/EA_XAUUSD.from_run 2>/dev/null || true)"
           if [ -n "$R" ]; then gh run download "$R" -R "$GITHUB_REPOSITORY" -n ea-compile -D ea_art; cp "$(find ea_art -name EA_XAUUSD.ex5 | head -1)" kit/bank_test/; ls -la kit/bank_test; fi

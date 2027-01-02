@@ -71,7 +71,7 @@ ls -la "${T}/reports/" | grep -F "$R" || echo "no report written"
 for f in $(ls -t "${T}/Tester/logs/"*.log 2>/dev/null | head -1) $(ls -td "${T}/Tester/Agent-"* 2>/dev/null | head -1 | sed 's#$#/logs#'); do
   [ -d "$f" ] && f="$(ls -t "$f"/*.log 2>/dev/null | head -1)"; [ -f "$f" ] || continue
   echo "--- $(basename "$f")"; iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | tr -d '\r' | grep -aiE "history|ticks|synchroniz|begins|test passed|error|stopped|memory" | grep -aivE "balance|equity|deal|order|position|profit|login|account" | head -n 30 | cut -c1-220
-  for k in "TARGET REACHED" "account_size" "refuses" "HALF-HOUR PART RESTS" "HALF-HOUR PART TRADES" "BRAIN FILE" "NEW BRAIN"; do echo "agent log count ${k}: $(iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | grep -ac -- "$k")"; done   # A667/A675: counts only
+  for k in "GATE file found" "GATE" "TARGET REACHED" "account_size" "refuses" "HALF-HOUR PART RESTS" "HALF-HOUR PART TRADES" "BRAIN FILE" "NEW BRAIN"; do echo "agent log count ${k}: $(iconv -f UTF-16 -t UTF-8 "$f" 2>/dev/null | grep -ac -- "$k")"; done   # A667/A675: counts only
 done
 # A670: what the bot wrote in its own log (grid lines and refusals), counted
 for c in "${T}"/Tester/Agent-*/MQL5/Files/*_log.csv; do [ -f "$c" ] || continue; echo "--- $(basename "$c"): $(grep -c . "$c") lines"

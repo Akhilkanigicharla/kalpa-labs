@@ -1,11 +1,11 @@
 {
  "id": "A633",
- "title": "Sale alert names what is owed, way back after paying, page watch (draft 420)",
+ "title": "Sale alert names what is owed, way back after paying, page watch: merged 2 Jan (420), not live",
  "next": [
-  "Draft 420 at d0468100 waits for Akhil's yes to merge; no site deploy without his own yes. The video order page now has 'Already paid? Bring back your order' above the form (pictures: branch shots/order-page). Antigravity read the box at 7c5b7ba; the order page change is newer and not yet read by it. Small and open: a buyer whose payment was brought back still reads 'Step 2: pay' above the form; one wrong payment ID on the Map Story download page uses up to 4 of the 10 restore asks a minute. After the January site update: one real payment in a private window on a phone, then paste the payment ID on the order page."
+  "Goes live with the January site update, on Akhil's own yes for that update (merge d6e4e4300). After it, on a phone: open the video order page and see the closed line 'Already paid? Bring back your order' above the form; then one real payment in a private window, paste the payment ID there, and the page must ask for the brief, not for money. Small and open: one wrong payment ID on the Map Story download page uses up to 4 of the 10 restore asks a minute."
  ],
  "waits": "akhil",
  "status": "open",
- "touched": "2027-01-02T08:23:25+00:00",
+ "touched": "2027-01-02T15:11:16+00:00",
  "at": "2026-12-31T10:32:34+00:00"
 }

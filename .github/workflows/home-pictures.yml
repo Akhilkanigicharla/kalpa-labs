@@ -5,18 +5,21 @@ on:
     branches: ["check/home-pictures-2027-01-02"]
 permissions:
   contents: write
+concurrency:
+  group: home-pictures
+  cancel-in-progress: true
 jobs:
   shots:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 3 }
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q playwright==1.56.0 && python -m playwright install --with-deps chromium
       - run: |
-          git worktree add -q --detach "$RUNNER_TEMP/main" HEAD~2
+          git worktree add -q --detach "$RUNNER_TEMP/main" origin/main
           (cd 00-hq/site && python -m http.server 8101 >/dev/null 2>&1 &)
           (cd "$RUNNER_TEMP/main/00-hq/site" && python -m http.server 8102 >/dev/null 2>&1 &)
           sleep 2
@@ -38,7 +41,7 @@ jobs:
                               except Exception as e: print("lang", e)
                           H = g.evaluate("document.documentElement.scrollHeight")
                           for y in range(0, H, 500): g.evaluate(f"scrollTo(0,{y})"); g.wait_for_timeout(120)
-                          g.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))")
+                          g.evaluate("Promise.race([Promise.all([...document.images].map(i=>i.decode().catch(()=>0))),new Promise(r=>setTimeout(r,4000))])")
                           g.evaluate("scrollTo(0,0)"); g.wait_for_timeout(500)
                           over = g.evaluate("document.documentElement.scrollWidth-innerWidth")
                           broken = g.evaluate("[...document.images].filter(i=>!i.naturalWidth).length")
@@ -50,7 +53,7 @@ jobs:
                                   if l and l.startswith("/"):
                                       r = c.request.get("http://127.0.0.1:8101" + l.split("#")[0])
                                       if not r.ok: bad.append(f"{l} {r.status}")
-                          print(name, w, lang, "height", H, "sideways", over, "broken pictures", broken, "links", len(links), "bad", bad)
+                          print(name, w, lang, "height", H, "sideways", over, "broken pictures", broken, "links", len(links), "bad", bad, flush=True)
                           g.screenshot(path=f"{out}/{name}-{w}-{lang}-whole.png", full_page=True)
                           s = g.locator("#all-products")
                           if s.count(): s.screenshot(path=f"{out}/{name}-{w}-{lang}-products.png")

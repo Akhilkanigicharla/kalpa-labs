@@ -10433,6 +10433,22 @@
    "rice": 0.0,
    "id": "IDEA0651",
    "at": "2027-01-02T15:55:52Z"
+  },
+  {
+   "title": "Standardised Documentation Process & Review Checklist",
+   "kind": "process",
+   "why": "Help‑docs writers logged 6 tasks with only 2 good outcomes and a 3.5‑star rating. Introducing a repeatable documentation workflow, peer‑review checklist, and template library will raise content quality, reduce rework, and make the brand appear more professional.",
+   "by": "cs-gate",
+   "reach": 5.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0652",
+   "at": "2027-01-02T16:28:14Z"
   }
  ]
 }

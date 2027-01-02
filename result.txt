@@ -1,0 +1,18 @@
+   from nowhere px from the top: {'#restoreBox': 403, '#rbPid': 498, '#bf': 420, '#topic': 692}
+   from map-story/ px from the top: {'#restoreBox': 403, '#rbPid': 498, '#bf': 420, '#topic': 692}
+   from apps/pay/chartstory-in/ px from the top: {'#restoreBox': 403, '#rbPid': 498, '#bf': 420, '#topic': 692}
+   from nowhere px from the top: {'#restoreBox': 403, '#rbPid': 498, '#bf': 420, '#topic': 692}
+   from apps/pay/mapstory-video-in/ px from the top: {'#restoreBox': 403, '#rbPid': 498, '#bf': 740, '#topic': 1012}
+   from apps/pay/mapstory-video-intl/ px from the top: {'#restoreBox': 403, '#rbPid': 498, '#bf': 740, '#topic': 1012}
+   from apps/pay/mapstory-video-in/ px from the top: {'#restoreBox': 129, '#rbPid': 224, '#bf': 466, '#topic': 759}
+ok order page: the line above the form, for a new buyer and for one from the payment page
+ok agent-team/download/ works
+ok agent-team/download/ full
+ok agent-team/download/ off
+ok map-story/download/ works
+ok map-story/download/ full
+ok map-story/download/ off
+ok map-story/order/ works
+ok map-story/order/ full
+ok map-story/order/ off
+PASS restore box: 3 pages x 3 kinds of storage

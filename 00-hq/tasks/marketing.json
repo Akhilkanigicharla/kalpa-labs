@@ -11696,21 +11696,22 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md"
   ],
-  "updated": "2027-01-02T02:00:40Z",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "updated": "2027-01-02T02:28:32Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "role": "sales-sdr",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Send only to someone who wrote first or whom Sir named; this is cold outreach.\n- Remove internal references \"(map-story-facts.md)\" and \"(campaign card)\" from customer copy.\n- Cut the unverified \"Who it suits\" line (educators, institutes, history creators are not in the facts file).\n- Keep the one-tap STOP line, stay under 80 words, and quote no prices.",
-  "draft_prev": "Subject: Animated map videos for your content\n\nMessage:\nHi, I am from Kalpa Labs. We create animated vintage-map videos for reels and YouTube with subtitles in English, Telugu, or Hindi. You can use our Claude skill to make your own or have us create a custom video for you.\n\nWould you like to see some demos?\n\nDetails here: https://kalpalabs.dpdns.org/map-story/\n\nReply STOP and we won't write again.\n\nWho it suits: Educators, exam prep institutes, and history content creators.",
-  "best_rank": 20,
-  "last_error": "no model answered"
+  "tries": 1,
+  "vigil_notes": "Moved to another model after gemma-4-31b-it failed this job three times. Last reason: FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
+  "moved": true,
+  "avoid_models": [
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "M-hq-site-2026w53-backcheck-r2",
@@ -11735,7 +11736,21 @@
    "00-hq/knowledge/M-hq-site-2026w53-copy-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-telugu-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-hindi-r2.md"
-  ]
+  ],
+  "updated": "2027-01-02T02:29:57Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Provide a full Telugu translation for Post 2 that matches the English meaning.  \n- Provide a full Telugu translation for Post 3 that matches the English meaning.  \n- Add the Hindi translations for all three posts (Post 1, 2, 3).  \n- Remove any residual English text from the Telugu/Hindi files.  \n- Verify that no prices or sale statements appear in the translations.",
+  "draft_prev": "POST 1 TE: OK | back: You do not need a big app for every small task. 1. Pick a small task you want to finish today. 2. Open Kalpa Labs to find a focused AI tool for that job. 3. Try Map Story, Chart Story, or Tab Lifeboat from anywhere in the world.\nPOST 2 TE: OK | back: Study trackers do not have to be expensive or complicated. 1. List the exam topics you need to cover this week. 2. Open the free exam study trackers on Kalpa Labs. 3. Track your daily progress from anywhere in the world.\nPOST 3 TE: OK | back: Three ways to organize your browser tabs more efficiently. 1. Close any tab you have not used this week. 2. Group your remaining tabs by the task you are doing. 3. Use Tab Lifeboat on Kalpa Labs to keep your tabs organized.\n\nNote: The Hindi file (M-hq-site-2026w53-hindi-r2.md) is not visible in the provided context and cannot be checked.",
+  "best_rank": 11
  },
  {
   "id": "M-hq-book1-part107-launch-pack-r2",

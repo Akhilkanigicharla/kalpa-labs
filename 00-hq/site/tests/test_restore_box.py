@@ -145,7 +145,9 @@ def order_page(browser, base):
     ctx, page = arrive(browser, base, "apps/pay/mapstory-video-in/", phone=short)
     shot(page, "3-from-payment-page-short-phone")
     line, go = page.locator("#paidFold summary").bounding_box(), page.locator("#rbGo").bounding_box()
-    assert line["y"] >= 0 and go["y"] + go["height"] <= short["height"], f"short phone: line at {line['y']} px, button ends at {go['y'] + go['height']} px"
+    bar = page.locator("header.top").bounding_box()   # stays on top while the page scrolls
+    assert line["y"] >= bar["y"] + bar["height"], f"short phone: the top bar covers the line ({line['y']} px)"
+    assert go["y"] + go["height"] <= short["height"], f"short phone: line at {line['y']} px, button ends at {go['y'] + go['height']} px"
     ctx.close()
 
 

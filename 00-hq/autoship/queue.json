@@ -1346,7 +1346,7 @@
    "id": "S701b242a",
    "product": "kits-tracker",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "Lazy‑load CSS to eliminate render‑blocking requests and guard DOM element access",
    "why": "Render‑blocking CSS (tokens.css, tap.css) hurts LCP and Lighthouse score. Loading them via preload and switching to stylesheet after the page is parsed removes the block. The current script accesses DOM elements before they exist, causing console errors and DevTools “Issues”. Adding a DOMContentLoaded guard prevents those errors.",
    "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpn.../tokens.css ; https://kalpalabs.dpn.../tap.css\nlighthouse: Browser errors were logged to the console (score 0.00)",
@@ -1358,7 +1358,10 @@
    "check": "Run Lighthouse again – render‑blocking CSS score should improve and console should be free of errors. Existing unit‑less checks (e.g., the CI that runs Lighthouse) will now pass.",
    "model": "openai/gpt-oss-120b",
    "created": "2027-01-02T04:27:09Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2027-01-02T10:54:26Z",
+   "quota_day": "2027-01-02"
   }
  ]
 }

@@ -25,24 +25,28 @@ jobs:
         with: { python-version: "3.12" }
       - name: Copy the EA log lines (read-only)
         if: steps.window.outputs.run == '1'
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'F="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files"; sudo -n awk "/2026.12.10 23:51:21/{f=1} f" "$F/EA_XAUUSD_log.txt"; sudo -n cat "$F/kalpa_alerts.log" 2>/dev/null || true' > /tmp/demo.log
           rm -f ~/.ssh/k
-          wc -l /tmp/demo.log
+          echo "server lines copied: $(wc -l < /tmp/demo.log)"
       - name: Compare and save
         if: steps.window.outputs.run == '1'
         run: |
           pip install -q pandas==3.0.6
-          cd 07-trading && python3 research/demo_vs_replay.py /tmp/demo.log "reports/demo-daily/$(date -u +%F).md" research/validation/v17-replay-trades-2026-09-01.csv v2.0   # A506: yardstick = the version that runs (A562: v2.0 since 23 Dec 13:38 server)
+          (cd 07-trading && python3 research/demo_vs_replay.py /tmp/demo.log "reports/demo-daily/$(date -u +%F).md" research/validation/v17-replay-trades-2026-09-01.csv v2.0 > /dev/null) && echo "report written: $(wc -l < "07-trading/reports/demo-daily/$(date -u +%F).md") lines"   # A675: the report holds trades, so the public log shows only its length. A506: yardstick = the version that runs (A562: v2.0 since 23 Dec 13:38 server)
       # .gitignore keeps 07-trading/reports out of git (b7 rule), so the report is kept as a 30-day run artifact (A488).
-      - name: Keep the report (run artifact)
+      - name: Lock the report (A675, it holds trades and the repository is public)
+        if: steps.window.outputs.run == '1'
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
+        run: mkdir -p /tmp/locked && bash 07-trading/ops/private_file.sh lock "07-trading/reports/demo-daily/$(date -u +%F).md" "/tmp/locked/demo-daily-$(date -u +%F).md.enc"
+      - name: Keep the locked report (run artifact)
         if: steps.window.outputs.run == '1'
         uses: actions/upload-artifact@v4
-        with: { name: "demo-daily-${{ github.run_id }}", path: 07-trading/reports/demo-daily/, retention-days: 30 }
+        with: { name: "demo-daily-${{ github.run_id }}", path: "/tmp/locked/*.enc", retention-days: 30 }
       - name: Telegram (private chat)
         if: steps.window.outputs.run == '1'
         env:

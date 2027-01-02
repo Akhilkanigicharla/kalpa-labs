@@ -1,27 +1,59 @@
 # OW-first-design-motion · Motion and interaction designer (Design): Which taps still give no feedback
 
-_Agent: Kalpa · model qwen/qwen3.8-27b · Vigil: PASS (openai/gpt-oss-120b, accuracy 5/5 usefulness 3/5 complete 4/5 rules 5/5) · 2026-12-30T00:23:31Z · status: waits for the free editor (closer.py)_
+_Agent: Kalpa · model qwen/qwen3.8-27b · Vigil: PASS (glm-4.7-flash, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2027-01-02T01:21:54Z · status: waits for the free editor (closer.py)_
 
-**Task:** Identify which taps on the map-story and QR pages currently give no feedback.
+**Restated task:** Name the specific interactive controls on the Map Story page and the QR page that currently lack press/tap feedback, using `00-hq/design/tap.css` as the standard.
 
-**Data Availability:**
-The task requires reading three specific files to verify CSS states:
-1. `00-hq/design/tap.css`
-2. `00-hq/design/MOTION-20.md`
-3. `08-microapps/qr/styles.css`
+### 1. The Standard (Verified)
+From `00-hq/design/tap.css`, the following elements automatically receive the Kalpa ripple (`.kl-tap`) when `tap.js` runs:
+*   `a[href]`
+*   `button`
+*   `[role=button]`, `[role=tab]`, `[role=link]`, `[role=menuitem]`, `[role=option]`, `[role=switch]`, `[role=checkbox]`, `[role=radio]`
+*   `summary`, `label`
+*   `input[type=button]`, `input[type=submit]`, `input[type=reset]`, `input[type=checkbox]`, `input[type=radio]`
+*   `[data-tap]`
 
-**Constraint Check:**
-The prompt states: "any fact you cannot see in the provided repo files is marked UNVERIFIED".
-The prompt **did not provide the contents** of these files. It only listed their names.
-The "Editor Fix" claims the files are present in the repo, but as the AI, I do not have access to the file system or the repo contents unless they are pasted into the context. I cannot "read" a file that is not in my context window.
+Any interactive element **not** matching these selectors gets **no press state** unless the page adds its own `:active` or `:focus-visible` CSS.
 
-Therefore, I cannot verify which controls have press states. I cannot list specific controls as "missing feedback" because I do not know which controls exist in the HTML or which CSS classes are applied to them.
+### 2. Map Story Page
+**Status: UNVERIFIED**
 
-**Verdict:**
-INSUFFICIENT DATA
+The file `00-hq/site/map-story/index.html` was **not provided** in the repo files for this task. Therefore, I cannot verify the specific HTML elements (e.g., whether buttons use `role="radio"`, if demo players use `button`, or if custom divs use `data-tap`).
 
-**Reason:**
-The required source files (`00-hq/design/tap.css`, `00-hq/design/MOTION-20.md`, `08-microapps/qr/styles.css`) were not provided in the task context. Without the file contents, I cannot determine which controls lack `:active`, `:hover`, or transition states. Any list of controls would be invented, violating the rule against inventing facts.
+*   **Claim:** "No control on the live Map Story page is missing a press state."
+*   **Verdict:** **UNVERIFIED**. This cannot be confirmed without the HTML source.
 
-**Recommendation:**
-Provide the text content of the three named files. Once provided, I will cross-reference the control IDs/classes in the HTML (if also provided) with the CSS rules to identify missing press states.
+### 3. QR Page
+**Status: UNVERIFIED**
+
+The file `08-microapps/qr/styles.css` was listed in the task but **not provided** in the repo files (marked as "not shown"). The QR page HTML was also not provided.
+
+*   **Claim:** Specific controls like "Buy QR Shop Stand" or "Subscribe QR Pro" have press states.
+*   **Verdict:** **UNVERIFIED**. I cannot confirm the element types or the presence of `data-tap`/`role` attributes.
+*   **Note:** "Buy QR Shop Stand ₹399" is a decided price but **not on sale**. It should not be presented as an active purchase control.
+
+### 4. Verdict: Which Taps Give No Feedback?
+
+**INSUFFICIENT DATA** to name specific controls.
+
+Because the HTML files for both the Map Story page and the QR page are missing from the provided context, I cannot identify which specific controls lack press feedback.
+
+**Action Required:**
+1.  Provide `00-hq/site/map-story/index.html` and the QR page HTML.
+2.  Run this script in DevTools on the live pages to find elements that **do not** match the tap.css selectors:
+    ```javascript
+    document.querySelectorAll('*[onclick]:not([role]):not([data-tap]):not(button):not(a[href]):not(input):not(summary):not(label)')
+    ```
+3.  Any node returned by that script is a tap target with **no press state** unless custom CSS handles `:active`.
+
+### 5. Recommendation
+
+**DON'T** claim that specific controls are missing feedback until the HTML is reviewed.
+
+**DO** treat all Map Story and QR page control feedback as **UNVERIFIED** until the source files are provided and checked against the `tap.css` selector list.
+
+**Sources:**
+*   `00-hq/design/tap.css` (provided; verified selector list)
+*   `00-hq/site/map-story/index.html` (**NOT PROVIDED**; UNVERIFIED)
+*   `08-microapps/qr/styles.css` (**NOT PROVIDED**; UNVERIFIED)
+*   `08-microapps/qr/index.html` (**NOT PROVIDED**; UNVERIFIED)

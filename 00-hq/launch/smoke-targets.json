@@ -43,5 +43,54 @@
       "headers"
     ],
     "_why": "Kit pay page (Netlify function, own CSP); audit 17 Dec 2026 eng 17: it answered live but nothing watched it"
+  },
+  "map-story": {
+    "url": "https://kalpalabs.dpdns.org/map-story/",
+    "checks": [
+      "page"
+    ],
+    "_why": "A633, 31 Dec 2026: a broken page here went unseen (only five pages were watched). One plain GET every 6 hours, no tap sweep, so no extra load"
+  },
+  "map-story-pay": {
+    "url": "https://kalpalabs.dpdns.org/apps/pay/mapstory-in/",
+    "checks": [
+      "page"
+    ],
+    "_why": "As map-story: one plain GET, page check only"
+  },
+  "chart-story": {
+    "url": "https://kalpalabs.dpdns.org/chart-story/",
+    "checks": [
+      "page"
+    ],
+    "_why": "As map-story: one plain GET, page check only"
+  },
+  "chart-story-pay": {
+    "url": "https://kalpalabs.dpdns.org/apps/pay/chartstory-in/",
+    "checks": [
+      "page"
+    ],
+    "_why": "As map-story: one plain GET, page check only"
+  },
+  "agent-team": {
+    "url": "https://kalpalabs.dpdns.org/agent-team/",
+    "checks": [
+      "page"
+    ],
+    "_why": "As map-story: one plain GET, page check only"
+  },
+  "agent-team-pay": {
+    "url": "https://kalpalabs.dpdns.org/apps/pay/agentteam-in/",
+    "checks": [
+      "page"
+    ],
+    "_why": "As map-story: one plain GET, page check only"
+  },
+  "botbhai-page": {
+    "url": "https://kalpalabs.dpdns.org/botbhai/",
+    "checks": [
+      "page"
+    ],
+    "_why": "As map-story: one plain GET, page check only"
   }
 }

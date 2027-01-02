@@ -59,6 +59,18 @@
  ],
  "INDUSINDBK": [
   {
+   "title": "INDUSIND BANK LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor…",
+   "publisher": "NSE filing, announcement",
+   "date": "2026-12-31",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_1656_WebXMLFile_20261231_183346988.xml"
+  },
+  {
+   "title": "IndusInd Bank Limited has informed the Exchange about Change in Management. SUBJECT: Chan…",
+   "publisher": "NSE filing, announcement",
+   "date": "2026-12-31",
+   "url": "https://nsearchives.nseindia.in/corporate/INDUSINDBK3_31122026182554_SE_Int_Sriram_Ganesan_superannuation_signed.pdf"
+  },
+  {
    "title": "INDUSIND BANK LIMITED has informed the Exchange about Board Meeting to be held on 23-Jan-…",
    "publisher": "NSE filing, announcement",
    "date": "2026-12-22",
@@ -90,6 +102,12 @@
   }
  ],
  "SHRIRAMFIN": [
+  {
+   "title": "Confirmation of Redemption/Payment of Interest and Principal SUBJECT: Confirmation of Red…",
+   "publisher": "NSE filing, announcement",
+   "date": "2027-01-01",
+   "url": "https://nsearchives.nseindia.in/content/debt/WDM/Mathew_01012027150216_BSENSE_01012027.pdf"
+  },
   {
    "title": "Shriram Finance Limited has informed the Exchange about Closure of Trading Window SUBJECT…",
    "publisher": "NSE filing, announcement",
@@ -143,12 +161,6 @@
    "publisher": "NSE filing, announcement",
    "date": "2026-12-24",
    "url": "https://nsearchives.nseindia.in/content/debt/WDM/Mathew_24122026103427_NSERecordDateCP.pdf"
-  },
-  {
-   "title": "Shriram Finance Limited has informed the Exchange about Action s taken or orders passed s…",
-   "publisher": "NSE filing, announcement",
-   "date": "2026-12-22",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_1464_WebXMLFile_20261222_133705608.xml"
   }
  ]
 }

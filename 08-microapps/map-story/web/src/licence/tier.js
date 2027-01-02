@@ -29,7 +29,9 @@ export function storedUnlocks(storage) {
   return out.sort((a, b) => (a.exp === 0 ? -1 : 0) - (b.exp === 0 ? -1 : 0));
 }
 
-const expired = (u, now) => u.exp > 0 && u.exp * 1000 <= now;
+// exp is milliseconds, as the checkout signs it (pay-core issue: paidAt + days * DAY); 0 = for ever.
+const DAY_MS = 86400000;
+const expired = (u, now) => u.exp > 0 && u.exp <= now;
 
 // Returns {pro, item, exp, why}. why: "checked" | "cached" | "offline" | "none" | "refunded" | "expired" | "refused" | "off".
 export async function checkPro({ storage, fetchImpl = fetch, now = Date.now(), timeoutMs = 6000 } = {}) {
@@ -40,7 +42,7 @@ export async function checkPro({ storage, fetchImpl = fetch, now = Date.now(), t
   let last = { pro: false, why: "refused" };
   for (const u of list) {
     if (expired(u, now)) { last = { pro: false, why: "expired", item: u.item, exp: u.exp }; continue; }
-    const fresh = cache && cache.pid === u.pid && cache.item === u.item && now - cache.at < GRACE_MS;
+    const fresh = cache && cache.pid === u.pid && cache.item === u.item && cache.at <= now && now - cache.at < GRACE_MS;
     let r;
     try {
       const res = await fetchImpl("/apps/api/unlock", {
@@ -70,7 +72,7 @@ export async function checkPro({ storage, fetchImpl = fetch, now = Date.now(), t
 export function describe(state, now = Date.now()) {
   if (state.pro) {
     if (state.exp > 0) {
-      const days = Math.max(0, Math.ceil((state.exp * 1000 - now) / 86400000));
+      const days = Math.max(0, Math.ceil((state.exp - now) / DAY_MS));
       return `Pro, ${days} day${days === 1 ? "" : "s"} left`;
     }
     return "Pro";

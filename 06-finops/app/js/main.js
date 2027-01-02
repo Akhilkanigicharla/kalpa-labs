@@ -4,7 +4,7 @@
 // an SVG attribute, never innerHTML.
 // Network: GET the dated price file and the live price table; POST the buyer's own unlock to /ledger-peaks/api/pack and
 // a payment ID to /apps/api/restore. Usage files are never sent anywhere (tests/test_app_ui.py checks every request).
-import { $, h, xIcon, download, showAlert, hideAlert, announce, toast, hideToast, UNDO_MS } from "./dom.js";
+import { $, h, xIcon, download, within, showAlert, hideAlert, announce, toast, hideToast, UNDO_MS } from "./dom.js";
 import { st, KEYS, startWorker, send } from "./state.js";
 import { num, day } from "./view.js";
 import { draw, syncShell } from "./dash.js";
@@ -41,12 +41,12 @@ function usePrices(t, live) {
 }
 async function loadPrices() {
   try {
-    const r = await fetch("/ledger-peaks/data/prices.json", { headers: { accept: "application/json" } });
+    const r = await fetch("/ledger-peaks/data/prices.json", { signal: within(12000), headers: { accept: "application/json" } });
     const t = r.ok ? await r.json() : null;
     if (validTable(t)) usePrices(t, false);
   } catch { /* the live table below may still answer */ }
   try {
-    const r = await fetch("/ledger-peaks/api/prices", { headers: { accept: "application/json" } });
+    const r = await fetch("/ledger-peaks/api/prices", { signal: within(12000), headers: { accept: "application/json" } });
     const t = r.ok ? await r.json() : null;
     if (validTable(t) && (!st.table || Date.parse(t.as_of) >= Date.parse(st.table.as_of))) usePrices(t, true);
   } catch { /* keep the dated copy */ }

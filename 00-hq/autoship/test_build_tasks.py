@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import autoship as A  # noqa: E402
 import build_tasks as B  # noqa: E402
 import plan_tasks as P  # noqa: E402
+import waiting  # noqa: E402
 
 POL = A.load(A.POLICY)
 CODE = "01-botbhai/botbhai/leadfinder/adder.py"
@@ -154,6 +155,36 @@ class Builder(unittest.TestCase):
                 self.assertEqual((q["items"][0]["tries"], A.pick_next(q, "2026-12-24", POL)["id"]), (tries, nxt), model)
         finally:
             A.QUEUE = old
+
+    def test_a_job_that_is_with_antigravity_is_skipped_until_it_comes_back(self):
+        B.add_specs(self.q, POL, "2026-12-24T01:00:00Z", [spec(), {**spec(), "id": "T-2"}], self.root)
+        self.assertTrue(P.hold([{"id": "1", "waits": "antigravity"}, {"id": "2", "waits": "builder"}], self.q))
+        self.assertEqual(A.pick_next(self.q, "2026-12-24", POL)["id"], "T-2")
+        self.assertFalse(P.hold([{"id": "1", "waits": "antigravity"}], self.q))
+        self.assertTrue(P.hold([{"id": "1", "waits": "builder"}], self.q))
+        self.assertEqual(A.pick_next(self.q, "2026-12-24", POL)["id"], "T-1")
+
+    def test_a_task_no_free_model_can_take_does_not_block_the_others(self):  # 27 to 31 Dec 2026: one did, for four days
+        B.add_specs(self.q, POL, "2026-12-24T01:00:00Z", [spec(), {**spec(), "id": "T-2"}], self.root)
+        old, A.QUEUE = A.QUEUE, os.path.join(self.root, "q.json")
+        try:
+            for env, nxt in (({}, "T-1"), ({"KL_LOCAL_URL": "http://127.0.0.1:8088"}, "T-2")):
+                q = json.loads(json.dumps(self.q))
+                q["items"][0]["tries"] = 1
+                A.finish_code(None, env, q, q["items"][0], False, ["no model answered"], None)
+                self.assertEqual((q["items"][0]["tries"], A.pick_next(q, "2026-12-24", POL)["id"]), (0, nxt), env)
+        finally:
+            A.QUEUE = old
+
+    def test_company_tasks_never_expire_and_dropped_ones_come_back(self):
+        B.add_specs(self.q, POL, "2026-12-24T01:00:00Z", [spec(), {**spec(), "id": "T-2"}], self.root)
+        self.q["items"] += [{"id": f"S{n}", "status": "ready"} for n in range(4)]
+        waiting.expire_ideas(self.q["items"], 3)
+        self.assertEqual([i["id"] for i in self.q["items"] if i["status"] == "expired"], ["S0"])
+        self.q["items"][0].update(status="expired", why_status="queue full")
+        self.q["items"][1].update(status="rejected", why_status="gates")
+        B.add_specs(self.q, POL, "2026-12-31T01:00:00Z", [], self.root)
+        self.assertEqual([i["status"] for i in self.q["items"][:3]], ["ready", "rejected", "expired"])
 
     def test_checks_that_are_red_everywhere_are_not_the_tasks_fault(self):
         others = {"a": {"hygiene", "x"}, "b": {"hygiene"}}

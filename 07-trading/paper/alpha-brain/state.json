@@ -1,14 +1,14 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "paper_only": true,
- "rebalance_day": false,
- "run_ist": "2026-12-30 23:31",
+ "rebalance_day": true,
+ "run_ist": "2027-01-02 00:02",
  "picks": {
   "SHRIRAMFIN": 2000,
+  "MON100": 2000,
   "RELIANCE": 2000,
   "TATASTEEL": 2000,
-  "BAJAJFINSV": 2000,
-  "SBIN": 2000
+  "BAJAJFINSV": 2000
  },
  "top10": [
   [
@@ -17,39 +17,39 @@
   ],
   [
    "SHRIRAMFIN",
-   0.99
+   0.971
+  ],
+  [
+   "MON100",
+   0.952
   ],
   [
    "RELIANCE",
-   0.942
+   0.933
   ],
   [
    "TATASTEEL",
-   0.904
-  ],
-  [
-   "MARUTI",
-   0.846
-  ],
-  [
-   "HEROMOTOCO",
-   0.788
-  ],
-  [
-   "HINDUNILVR",
-   0.779
+   0.913
   ],
   [
    "BAJAJFINSV",
-   0.74
+   0.798
   ],
   [
    "ULTRACEMCO",
-   0.731
+   0.788
   ],
   [
-   "SBIN",
-   0.731
+   "HDFCLIFE",
+   0.779
+  ],
+  [
+   "MARUTI",
+   0.75
+  ],
+  [
+   "DRREDDY",
+   0.702
   ]
  ]
 }

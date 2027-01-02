@@ -1,0 +1,113 @@
+[
+ {
+  "id": "R01-sale-gaps-20270102",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "product-analyst",
+  "role": "product-analyst",
+  "checker": "product-gate",
+  "kind": "reasoning",
+  "status": "review",
+  "created": "2027-01-02T08:23:30Z",
+  "title": "What stops a stranger paying today, for each product that can take an order",
+  "read": [
+   "00-hq/status/money-loop.json",
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt",
+   "00-hq/marketing/launch/map-story-facts.md"
+  ],
+  "recipe": "R01-sale-gaps",
+  "check": {
+   "table_rows_min": 3,
+   "every_row_names_a_file": true
+  },
+  "details": "Written job R01-sale-gaps. Read only the files given; every fact names the file path it comes from (a fact from the company facts is written as 00-hq/agents/company-facts.md).\nSteps:\n1. List every product the files say can take money today, and every one they say is closed.\n2. For each open product, walk the steps a stranger takes from the page to paid, using only the files.\n3. Name the first step where a stranger gets stuck, quoting the file line that shows it.\n4. Give the one change that removes that step; leave out anything that changes a price or needs money.\n5. Rank the products by the fewest steps left to a first sale.\n\nFinished example (the shape to follow, not facts to copy):\n| Product | Pays today? | First stuck step | One change | File |\n|---|---|---|---|---|\n| Map Story made video | yes, India only | buyer abroad sees 'opens soon' and leaves | add an email box 'tell me when it opens' | 00-hq/marketing/launch/map-story-facts.md |\n\nThe answer must pass: a table with at least 3 rows; every row or step names a file.\nWhere it goes: 00-hq/knowledge/<id>.md; the morning plan reads the top row.\nWaits for Akhil's yes: any change to a live page, a price or a payment setting. Draft it; never send, post, pay or change a live page.",
+  "proof": "Passes the written job's check; each row or step names the file it comes from.",
+  "updated": "2027-01-02T08:24:17Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R01-sale-gaps-20270102.md"
+ },
+ {
+  "id": "R02-new-order-checklist-20270102",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "cs-success",
+  "role": "cs-success",
+  "checker": "cs-gate",
+  "kind": "advice",
+  "status": "rejected",
+  "created": "2027-01-02T08:23:30Z",
+  "title": "New Map Story made-video order: every step from payment to delivery and the first follow-up",
+  "read": [
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/site/map-story/order/index.html",
+   "00-hq/site/map-story/download/index.html",
+   "00-hq/site/netlify/functions/ms-status.mjs"
+  ],
+  "recipe": "R02-new-order-checklist",
+  "check": {
+   "numbered_steps_min": 6,
+   "every_row_names_a_file": true,
+   "mentions": [
+    "24 hours",
+    "refund"
+   ]
+  },
+  "details": "Written job R02-new-order-checklist. Read only the files given; every fact names the file path it comes from (a fact from the company facts is written as 00-hq/agents/company-facts.md).\nSteps:\n1. From the files, write the order's life in numbered steps: payment confirmed, brief received, video made, delivered, the one free change, the 24-hour refund promise, the follow-up.\n2. For each step say who or what does it (a page, a function, a person) and the file line that shows it.\n3. Mark each step 'runs by itself' or 'needs Sir', and say why for each one that needs Sir.\n4. Name each step the files do not cover, as a gap, without inventing how it works.\n5. Draft the follow-up message the buyer gets one day after delivery, under 60 words, as a draft that waits for Sir's yes.\n\nFinished example (the shape to follow, not facts to copy):\n1. Payment confirmed: Razorpay marks the order paid; runs by itself (00-hq/site/netlify/functions/ms-status.mjs).\n\nThe answer must pass: at least 6 numbered steps; every row or step names a file; says \"24 hours\"; says \"refund\".\nWhere it goes: 00-hq/knowledge/<id>.md; the brain's new-order step list.\nWaits for Akhil's yes: every message to a buyer, every refund. Draft it; never send, post, pay or change a live page.",
+  "proof": "Passes the written job's check; each row or step names the file it comes from.",
+  "updated": "2027-01-02T10:51:08Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "lint_last": [
+   "add 'Sources:' with the repo files (in `backticks`) your numbers came from"
+  ],
+  "tries": 3,
+  "vigil_notes": "Set aside after gemini-3.5-flash-lite, qwen/qwen3.8-27b could not pass it: FIX:",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 5
+  },
+  "moved": true,
+  "avoid_models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "last_error": "same fix asked twice: the brief or the repo facts are missing"
+ },
+ {
+  "id": "R03-price-check-20270102",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "sales-deal-desk",
+  "role": "sales-deal-desk",
+  "checker": "exec-gatekeeper",
+  "kind": "code",
+  "status": "review",
+  "created": "2027-01-02T08:23:30Z",
+  "title": "One price sheet: every price in the product files checked against the locked price list",
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "00-hq/site/llms.txt",
+   "08-microapps/qr/README.md",
+   "04-extensions/BUSINESS.md"
+  ],
+  "recipe": "R03-price-check",
+  "check": {
+   "table_rows_min": 3,
+   "every_row_names_a_file": true
+  },
+  "details": "Written job R03-price-check. Read only the files given; every fact names the file path it comes from (a fact from the company facts is written as 00-hq/agents/company-facts.md).\nSteps:\n1. Take the locked prices from 00-hq/agents/company-facts.md.\n2. List every price each other file states, with the product and the currency.\n3. Mark each one 'matches' or 'differs', quoting both files' lines when it differs.\n4. Never suggest a new price: a price is Sir's decision. Only report what differs.\n\nFinished example (the shape to follow, not facts to copy):\n| Product | Locked price | Other file says | File | Matches? |\n|---|---|---|---|---|\n| Map Story skill | ₹299 | ₹299 | 00-hq/site/llms.txt | matches |\n\nThe answer must pass: a table with at least 3 rows; every row or step names a file.\nWhere it goes: 00-hq/knowledge/<id>.md; a 'differs' row goes on Sir's list.\nWaits for Akhil's yes: any price change. Draft it; never send, post, pay or change a live page.",
+  "proof": "Passes the written job's check; each row or step names the file it comes from.",
+  "output": "00-hq/knowledge/R03-price-check-20270102.md",
+  "vigil_notes": ""
+ }
+]

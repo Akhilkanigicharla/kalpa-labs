@@ -39,7 +39,7 @@ from datetime import timedelta
 
 from knowledge import Knowledge
 from agent_cards import card_text; from company import Company; from models import Models  # noqa: E702
-from talk import Talk; import jobs_watch; import record; import merge_card  # noqa: E702
+from talk import Talk; import jobs_watch; import record; import merge_card; import team_check  # noqa: E702
 from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
                   redact)
@@ -967,7 +967,7 @@ class Brain(Talk, Company):
         for job, fn in (("kb", self.kb_refresh), ("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check),
                         ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync), ("company", self.company),
                         ("jobs_am", lambda: jobs_watch.run(self)), ("jobs_pm", lambda: jobs_watch.run(self)),
-                        ("record", lambda: record.collect(self))):
+                        ("record", lambda: record.collect(self)), ("teams", lambda: team_check.run(self))):
             if force or self.due(job):
                 try:
                     did[job] = fn()

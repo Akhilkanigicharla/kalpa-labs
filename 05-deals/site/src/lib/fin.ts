@@ -20,12 +20,13 @@
 // every sum reads one dated place (kept inside fin.ts: 03-kits loads this file with plain Node, so it has no imports).
 // rates.test.ts fails the day after `validUntil`: update this block when the Ministry of
 // Finance announces the next quarter (usually the last working day before it starts), then re-run the tests.
-// Source for Oct–Dec 2026 (Q3 FY27, unchanged from Q2): Ministry of Finance notification of 30 Sept 2026, reported in
-// https://www.businesstoday.in/personal-finance/story/small-savings-scheme-interest-rates-unchanged-for-q3-fy27-check-ppf-scss-ssy-rates-558892-2026-09-30
+// Source for Jan–Mar 2027 (Q4 FY27, unchanged from Q3): Ministry of Finance (Department of Economic Affairs) Office Memorandum
+// of 31 Dec 2026, checked 1 Jan 2027 in three reports: postalstudy.in (quotes the OM), nationpress.com and thehawk.in:
+// PPF 7.1%, post office 5-year RD 6.7%, from 1 Jan to 31 Mar 2027.
 export const SMALL_SAVINGS = {
-  quarter: { en: "Oct–Dec 2026", te: "అక్టో–డిసెం 2026", enLong: "October–December 2026", teLong: "అక్టోబర్–డిసెంబర్ 2026" },
-  validFrom: "2026-10-01",
-  validUntil: "2026-12-31", // last day (IST) these rates apply
+  quarter: { en: "Jan–Mar 2027", te: "జన–మార్చి 2027", enLong: "January–March 2027", teLong: "జనవరి–మార్చి 2027" },
+  validFrom: "2027-01-01",
+  validUntil: "2027-03-31", // last day (IST) these rates apply
   ppf: 0.071,               // Public Provident Fund, a year
   postOfficeRd: 0.067,      // Post office 5-year recurring deposit, a year
 };

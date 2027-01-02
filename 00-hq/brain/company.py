@@ -84,7 +84,7 @@ class Company:
                     merged = bool(self.gh.pull(job["pr"]).get("merged_at"))
                 except Exception:
                     merged = False
-                if merged and waits == "builder":
+                if merged and waits in ("builder", "antigravity"):
                     proof = f"PR {job['pr']} merged"
                 elif merged:
                     claude.append(f"{title} (PR {job['pr']} merged; its next step still says: {(job.get('next') or ['?'])[0][:80]})")
@@ -248,6 +248,7 @@ class Company:
         need = stuck[:2] + akhil[:3] + ([f"{mk['waiting']} marketing draft(s) wait for your tap in Telegram"] if mk["waiting"] else [])
         lines = [f"🧠 Morning, Sir. {len(need) or 'Nothing'} thing{'s' if len(need) != 1 else ''} need{'s' if len(need) == 1 else ''} you."]
         lines += [f"{i}. {x}" for i, x in enumerate(need, 1)]
+        lines += [x for x in [(self.st.d.get("team_check") or {}).get("line")] if x]  # the 8 AM team check (team_check.py)
         if money:
             sell = [n for n, st in money if st.startswith("buy page takes")]
             lines.append(f"Money: {head}. Taking payments now: {', '.join(sell) or 'nothing'}.")

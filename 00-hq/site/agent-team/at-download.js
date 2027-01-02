@@ -1,12 +1,21 @@
 /* Agent Team Template download page (24 Dec 2026). Reads the signed purchase record the app checkout saved in this browser
    (kalpa-unlock:agentteam or kalpa-unlock:agentteam-setup), asks /agent-team/api/link for a 10-minute signed link, then
-   starts the download. Talks only to this site. No library, no tracking. */
+   starts the download. Talks only to this site. No library, no tracking.
+   In a browser that will not save, the restore box hands the same record over and the page opens for this view. */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   function unlock(name) { try { var v = JSON.parse(localStorage.getItem("kalpa-unlock:" + name) || "null"); return v && v.sig ? v : null; } catch (e) { return null; } }
   var u = unlock("agentteam-setup") || unlock("agentteam");
-  if (!u) return;
+  if (u) { openPage(); return; }
+  // The restore box found the purchase in a browser that will not save it: open it for this page view (restore-box.js).
+  document.addEventListener("kalpa:restored", function (e) {
+    var d = e.detail;
+    if (u || !d || !d.sig || (d.item !== "agentteam" && d.item !== "agentteam-setup")) return;
+    u = d; openPage(); e.preventDefault();
+  });
+  // Show the download, the steps and, for the setup offer, the call card. Uses the purchase record in u.
+  function openPage() {
   $("none").hidden = true; $("have").hidden = false; $("steps").hidden = false;
   if (u.item === "agentteam-setup") {
     $("call").hidden = false;
@@ -43,4 +52,5 @@
     (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { say("Link copied. Open it on your other device within the time shown.", "okmsg"); },
       function () { $("link").select(); say("Select the link and copy it.", ""); });
   });
+  }
 })();

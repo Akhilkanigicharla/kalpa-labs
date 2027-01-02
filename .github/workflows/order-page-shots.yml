@@ -1,0 +1,48 @@
+# Video order page pictures for review (Akhil: "before going to live or demo show me what you built"; A633, 2 Jan 2027).
+# Opens /map-story/order/ from this branch in a real browser at phone size (390 px) as a new buyer and as one who has paid, and
+# pushes the pictures to the bot-only branch shots/order-page (force-pushed each run; nothing else ever lives there).
+# Same pattern as botbhai-page-shots.yml. The site is served on the runner only, its server is faked; the live site is not touched.
+name: Order page screenshots
+on:
+  pull_request:
+    paths: ["00-hq/site/map-story/order/**", "00-hq/site/map-story/ms.js", "00-hq/site/restore-box.*", "00-hq/site/tests/test_restore_box.py", ".github/workflows/order-page-shots.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write   # only to push the pictures branch
+concurrency:
+  group: order-page-shots
+  cancel-in-progress: true
+jobs:
+  shots:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04 (same pin as quality.yml)
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: The order page at 390 px, for a new buyer and a paid one, with pictures
+        id: run
+        run: |
+          set +e
+          python 00-hq/site/tests/test_restore_box.py --shots "$RUNNER_TEMP/shots" | tee "$RUNNER_TEMP/result.txt"
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Push the pictures to shots/order-page
+        working-directory: ${{ runner.temp }}
+        env:
+          REF: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cd out
+          cp ../shots/*.png . 2>/dev/null || true
+          cp ../result.txt . 2>/dev/null || true
+          printf '# Video order page pictures\n\nFrom commit %s, at 390 px. Not the live site.\n' "$REF" > README.md
+          git init -q -b shots/order-page
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Video order page pictures from $REF"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" shots/order-page
+      - name: Fail the run if the page test failed
+        if: steps.run.outputs.code != '0'
+        run: exit 1

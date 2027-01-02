@@ -1,0 +1,64 @@
+{
+ "items": [
+  {
+   "id": "20270103-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-03T03:00:00+00:00",
+   "text": "పరీక్షలకు సిద్ధంగా ఉన్నారా? కల్ప కిట్స్ ఉచిత ఆఫ్లైన్ స్టడీ ట్రాకర్ తయారు చేశాము. హైదరాబాద్ నుండి మీకు. తెలుగు, ఇంగ్లీష్ మరియు హిందీలో ఉపయోగించవచ్చు. యూపీఎస్సీ, ఎస్సెస్సీ, టీజేపీఎస்சி, గేట్, బ్యాంకింగ్, ఆర్ఆర్బీల కోసం ఉపయోగించవచ్చు.\n\n1. ట్రాకర్ డౌన్‌లోడ్ చేసుకోండి.\n2. మీ పరీక్ష ఎంచుకోండి.\n3. ప్రతిరోజూ పురోగతి గమనించండి.\n\nAre you preparing for exams? Kalpa Kits built a free offline study tracker. From Hyderabad to you. It works in Telugu, English and Hindi. For UPSC, SSC, TGPSC, GATE, Banking and RRB.\n\n1. Download the tracker.\n2. Choose your exam.\n3. Track your progress daily.\n\n#Hyderabad #KalpaKits #StudyTracker\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 3,
+   "results": {},
+   "card": 671,
+   "made_at": "2027-01-02T00:31:46.018588+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2027-01-02T00:33:43.808301+00:00",
+   "card_fp": "4d4fef4f9febe7dc"
+  },
+  {
+   "id": "20270103-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2027-01-03T14:00:00+00:00",
+   "text": "ఉచిత ఆఫ్‌లైన్ స్టడీ ట్రాకర్. ఇది UPSC, SSC, TGPSC, GATE, బ్యాంకింగ్, RRB వంటి రాష్ట్ర, కేంద్ర పరీక్షల కోసం. ఇది తెలుగులో, ఇంగ్లీషులో, హిందీలో అందుబాటులో. ఇది మీ చదువు పథకాన్ని సులభంగా నిర్వహించడానికి సహాయపడుతుంది.  \n\n1. మీ చదువు షెడ్యూల్‌ని సెట్ చేయండి.  \n2. ప్రతి రోజు లక్ష్యాలను గుర్తించండి.  \n3. పురోగతిని ట్రాక్ చేయండి.  \n\nఈ టూల్‌ని ప్రయత్నించండి!  \n\n#KalpaKits #StudyTracker #Education  \n\nFree offline study tracker. It is for UPSC, SSC, TGPSC, GATE, Banking, RRB state and central exams. It is available in Telugu, English and Hindi. It helps you manage your study plan easily.  \n\n1. Set your study schedule.  \n2. Note daily targets.  \n3. Track your progress.  \n\n#KalpaKits #StudyTracker #Education  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 671,
+   "made_at": "2027-01-01T00:31:41.258002+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2027-01-02T00:33:43.808369+00:00",
+   "card_fp": "6be5e204309678fd"
+  }
+ ]
+}

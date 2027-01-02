@@ -9,7 +9,7 @@ concurrency: { group: "gold-first-step-${{ github.sha }}", cancel-in-progress: f
 defaults: { run: { working-directory: 07-trading } }
 jobs:
   one:
-    strategy: { fail-fast: false, matrix: { test: [rest] } }
+    strategy: { fail-fast: false, matrix: { test: [fourteen] } }
     name: ${{ matrix.test }}
     env: { KALPA_FIRST_STEP: cost }
     runs-on: ubuntu-latest
@@ -47,7 +47,11 @@ jobs:
           case "${{ matrix.test }}" in
             tenday) r ten_a_day.py join /tmp/preds /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/gvz.csv /tmp/out;;
             selfupd) r self_update.py join /tmp/preds /tmp/upd /tmp/in/fx "$P" "$E" "$M" /tmp/out;;
-            fourteen) r fourteen.py test /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/in/gc.csv /tmp/in/flow /tmp/f14/kronos/kronos.csv /tmp/f14/prep /tmp/out /tmp/f14/tabicl/tabicl.npz /tmp/f14/model/model.csv;;
+            fourteen)      # the trades are made anew with the right first step; before, this read stored ones and nothing changed
+              A=(/tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/in/gc.csv /tmp/in/flow /tmp/f14/kronos/kronos.csv)
+              r fourteen.py prep "${A[@]}" /tmp/prep14
+              r fourteen_again.py /tmp/f14/prep /tmp/prep14 /tmp/f14/tabicl/tabicl.npz /tmp/f14/model/model.csv /tmp/new14
+              r fourteen.py test "${A[@]}" /tmp/prep14 /tmp/out /tmp/new14/tabicl.npz /tmp/new14/model.csv;;
             e8) r gold_brain.py /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/gvz.csv /tmp/out /tmp/out/lot.mqh;;
             grid) r real_grid.py /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/gvz.csv /tmp/out;;
             onebot) r one_bot.py /tmp/preds /tmp/in/fb "$P" /tmp/in/fx "$E" "$M" /tmp/gvz.csv /tmp/out;;

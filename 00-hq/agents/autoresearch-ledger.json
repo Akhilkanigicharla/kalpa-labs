@@ -9898,6 +9898,17 @@
    "line": "Never output internal prompt labels, meta-commentary, or absolute safety claims lacking explicit repo proof.",
    "baseline_rate": 0.5,
    "baseline_n": 10
+  },
+  {
+   "at": "2027-01-02T15:33:33Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
   }
  ],
  "floor_since": {}

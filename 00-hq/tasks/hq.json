@@ -3371,7 +3371,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks the requested instruction change and is not fully grounded in the provided files.",
   "status": "todo",
   "created": "2026-12-26T02:47:56+00:00",
-  "updated": "2027-01-02T02:54:54Z",
+  "updated": "2027-01-02T03:35:36Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",
@@ -3987,5 +3987,16 @@
    "00-hq/status/company-map.json",
    "00-hq/agents/org/roles.json"
   ]
+ },
+ {
+  "id": "W-MKT-RESERVE",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Customer reserve fixes from the brain thread's review",
+  "details": "Brain thread reads PR 477 again; then Sir's yes to merge after 471; MS_LOAD_KEY set by Sir in three places",
+  "status": "todo",
+  "read": [],
+  "created": "2027-01-02T03:21:47+00:00"
  }
 ]

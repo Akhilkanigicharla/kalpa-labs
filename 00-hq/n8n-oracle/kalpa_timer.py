@@ -59,6 +59,11 @@ def due(t):
     # ignores a forecast older than 150 minutes. Every hour the gold market is open: Sunday 22:05 to Friday 21:05 UTC.
     if t.minute == 5 and ((t.weekday() < 4) or (t.weekday() == 4 and t.hour <= 21) or (t.weekday() == 6 and t.hour >= 22)):
         out.append("gold-forecast-feed.yml")
+    # Gold's weekend relearn (A661; 2 Jan 2027): GitHub's own cron did not start Saturday's run at all (looked at 51 minutes after
+    # its time). Same two times: Saturday 07:10 and Sunday 14:40 IST, gold closed. Its GitHub cron stays as a second clock and
+    # skips when a run from the last 6 hours is there.
+    if (t.weekday(), t.hour, t.minute) in ((5, 1, 40), (6, 9, 10)):
+        out.append("gold-weekend.yml")
     if (t.hour, t.minute) == (6, 35) and t.day % 2 == 0:
         out.append("facts-audit.yml")
     if (t.hour, t.minute) == (3, 40):  # 09:10 IST: daily CEO job (money note + tasks), after the 08:35 worlds note

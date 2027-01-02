@@ -77,4 +77,6 @@ K.run(_d26(0, 5), {}, "t", call=lambda m, u, h=None, b=None: _b.append((u, b)) o
 _x = [json.loads(b) for u, b in _b if "agent-distill.yml/dispatches" in u]
 check(_x == [{"ref": "research/reel-skill-distill-2026-12-23", "inputs": {"max_iter": "2", "trials": "2"}}], "branch and two inputs")
 check(K.main(["--now", "2026-12-11T15:30:00Z", "--dry-run"]) == 0, "dry run")
+_w = [(d, h, m) for d in range(4, 11) for h in range(24) for m in range(0, 60, 5) if "gold-weekend.yml" in K.due(datetime(2027, 1, d, h, m, tzinfo=timezone.utc))]
+check(_w == [(9, 1, 40), (10, 9, 10)], "gold's weekend relearn: Saturday 07:10 and Sunday 14:40 IST, no other time in a week")
 print(f"PASS kalpa timer: {n} checks")

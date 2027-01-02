@@ -4,7 +4,7 @@ name: gold-weekend
 on:
   workflow_dispatch:
   schedule:
-    - cron: "40 1 * * 6"      # Saturday 7:10 AM IST, hours after the close; runs by itself once this file is on main
+    - cron: "40 1 * * 6"      # Saturday 7:10 AM IST, hours after the close. The Oracle timer starts it at this time; this is the second clock (GitHub dropped it on 2 Jan 2027)
     - cron: "10 9 * * 0"      # Sunday 2:40 PM IST: once more, in case Saturday's run or a source failed
   push:
     branches: [gold-hedge-90]
@@ -13,7 +13,25 @@ permissions: { contents: write, actions: read }
 concurrency: { group: gold-weekend, cancel-in-progress: false }
 defaults: { run: { working-directory: 07-trading } }
 jobs:
+  needed:      # GitHub's own clock only: nothing to do when a run from the last 6 hours is there, finished well or still going
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: "." } }
+    outputs: { go: "${{ steps.look.outputs.go }}" }
+    steps:
+      - id: look
+        env: { GH_TOKEN: "${{ github.token }}", EVENT: "${{ github.event_name }}" }
+        run: |
+          go=yes
+          if [ "$EVENT" = schedule ]; then
+            since=$(date -u -d '6 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/gold-weekend.yml/runs?created=>=$since&per_page=20" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and (.status != \"completed\" or .conclusion == \"success\"))] | length") || n=0
+            if [ "$n" -gt 0 ]; then go=no; fi
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
   relearn:
+    needs: needed
+    if: needs.needed.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

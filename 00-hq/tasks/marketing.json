@@ -11825,7 +11825,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-hq-book1-part107-launch",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): FAA Part 107 Remote Pilot Study Guide 2027 - Complete 19,596-word US commercial drone license study guide with Remote ID, airspace, METARs, worked calculations, and a full 60-question practice exam ($6.99 eBook, $16.99 paperback). Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Stop guessing on airspace regulations and Remote ID rules.\n2. Study worked calculations and a 60-question practice exam.\n3. Move from confusing airspace rules to clear exam prep.\nTHE LEGAL TEAM (Vidhi) FOUND THESE; FIX EACH ONE:\n1. P0 · L1 · \"We are Kalpa Labs. We are introducing the FAA Part 107 Remote Pilot Study Guide 2027.\" · Rule: Must provide complete legal identity, support and grievance officer details in outreach · Fix: Add Kalpa Labs, Hyderabad, grievance officer designation and email, with 48h/1 month response timelines.\n2. P1 · L26 · MISSING · Rule: Missing privacy notice stating data purpose, retention, deletion route and contact for outreach/opt-in · Fix: Include a link to https://kalpalabs.dpdns.org/privacy detailing data handling.\n3. P1 · L27 · \"Reply STOP and we won't write again.\" · Rule: Must provide an explicit separate consent mechanism for messaging opt-in · Fix: State clear prior consent collection terms before sending outreach.\nLawyer read: NEEDS LAWYER - outreach opt-in compliance and grievance display rules | none needed for these findings",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "campaign": "M-hq-book1-part107-launch",
   "stage": "copy",
@@ -11842,7 +11842,7 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-02T18:22:06Z",
+  "updated": "2027-01-02T18:57:48Z",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
@@ -11852,14 +11852,11 @@
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
   "moved": true,
   "avoid_models": [
    "gemini-4-hydrogen"
   ],
-  "draft_prev": "POST 1 | channels: telegram\nStop guessing on airspace regulations and Remote ID rules.\n1. Meet Kalpa Labs' own FAA Part 107 Remote Pilot Study Guide 2027.\n2. Read the complete 19,596-word guide for the US commercial drone license.\n3. This is Kalpa Labs' own product for your exam prep.\nLINK_HERE\n\nPOST 2 | channels: telegram\nStruggling with worked calculations and the practice exam?\n1. Meet Kalpa Labs' own FAA Part 107 Remote Pilot Study Guide 2027.\n2. Study worked calculations and a 60-question practice exam.\n3. This is Kalpa Labs' own product for drone license aspirants.\nLINK_HERE\n\nPOST 3 | channels: telegram\nConfused by airspace rules and exam prep?\n1. Meet Kalpa Labs' own FAA Part 107 Remote Pilot Study Guide 2027.\n2. Read the complete 19,596-word guide for the US commercial drone license.\n3. Use this Kalpa Labs' own product to prepare for the exam.\nLINK_HERE",
-  "best_rank": 20,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/M-hq-book1-part107-launch-copy-r3.md"
  },
  {
   "id": "M-b8-map-story-2026w53-backcheck",
@@ -11870,7 +11867,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b8-map-story-2026w53",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): Map Story & Studio Pro - Animated vintage-map explainer videos with English, Telugu or Hindi subtitles: buy the Claude skill ($9 / ₹299) or order a custom video made for you ($20 / ₹499). Link: https://kalpalabs.dpdns.org/map-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-01T00:00:00Z",
   "campaign": "M-b8-map-story-2026w53",
   "stage": "backcheck",
@@ -11885,9 +11882,9 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-telugu.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-hindi.md"
   ],
-  "updated": "2027-01-02T16:55:07Z",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "openai/gpt-oss-20b",
+  "updated": "2027-01-02T18:59:06Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "role": "mkt-gate",
   "scores": {
    "accuracy": 5,
@@ -11896,15 +11893,7 @@
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
-  "draft_prev": "POST 1 TE: OK | back: Map animations don't need high cost or technical knowledge; add the skill to Claude without installing, use code execution on a paid plan, or choose a made-for-you video.\nPOST 1 HI: OK | back: Making map animations is no longer expensive or difficult; add the skill to Claude without installing, use code execution on a paid plan, or choose a made-for-you video.\nPOST 2 TE: OK | back: Two ways to get vintage map videos: use English, Telugu, or Hindi subtitles with the Map Story skill on a paid Claude plan, or request a made-for-you video without a plan.\nPOST 2 HI: OK | back: Two ways to get vintage map videos: use English, Telugu, or Hindi subtitles with the Map Story skill on a paid Claude plan, or request a made-for-you video without a plan.\nPOST 3 TE: OK | back: Don't pay high fees for simple map explainers; use the Map Story skill on a paid Claude plan for history topics like the Salt March, or order a made-for-you video with subtitles.\nPOST 3 HI: OK | back: Don't pay heavy fees for simple map explainers; use the Map Story skill on a paid Claude plan for history topics like the Salt March, or order a made-for-you video with subtitles.",
-  "best_rank": 20,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Sources used for comparison:\n- English posts: `00-hq/knowledge/M-b8-map-story-2026w53-copy.md`\n- Telugu posts: `00-hq/knowledge/M-b8-map-story-2026w53-telugu.md`\n- Hindi posts: `00-hq/knowledge/M-b8-map-story-2026w53-hindi.md`\n\nPOST 1 TE: OK | back: Map animations don't need high cost or technical knowledge; add the skill to Claude without installing, use code execution on a paid plan, or choose a made-for-you video.\nPOST 1 HI: OK | back: Making map animations is no longer expensive or difficult; add the skill to Claude without installing, use code execution on a paid plan, or choose a made-for-you video.\nPOST 2 TE: OK | back: Two ways to get vintage map videos for your channel: use English, Telugu, or Hindi subtitles with the Map Story skill on a paid Claude plan, or request a made-for-you video without a plan.\nPOST 2 HI: OK | back: Two ways to get vintage map videos for your channel: use English, Telugu, or Hindi subtitles with the Map Story skill on a paid Claude plan, or request a made-for-you video without a plan.\nPOST 3 TE: OK | back: Don't pay high fees for simple map explainers; make animated vintage-map explainers for history topics like the Dandi Yatra (Salt March), use the Map Story skill on a paid Claude plan, or order a made-for-you video with subtitles.\nPOST 3 HI: OK | back: Don't pay heavy fees for simple map explainers; make animated vintage-map explainers for history topics like the Dandi March (Salt March), use the Map Story skill on a paid Claude plan, or order a made-for-you video with subtitles.",
-   "gemma-4-31b-it"
-  ]
+  "output": "00-hq/knowledge/M-b8-map-story-2026w53-backcheck.md"
  },
  {
   "id": "M-b8-chart-story-2026w53-competitor",

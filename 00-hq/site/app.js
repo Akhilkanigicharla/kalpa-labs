@@ -406,7 +406,7 @@ const WALK=[ // branch, name (code only, never shown), tool, tasks [en, te]; col
  [5,'Ganaka','calc',[['Finding savings in a cloud bill','క్లౌడ్ బిల్లులో ఆదా వెతుకుతోంది'],['Finding a cheaper server plan','చౌకైన సర్వర్ ప్లాన్ వెతుకుతోంది']]]];
 const bubbles=document.getElementById('bubbles');
 /* birds resting in the tree: tap one (or shake the tree) and they fly off; they come back after a while */
-const PERCH=[[0,.24,1],[1,.22,-1],[6,.62,1]].map(([b,at,face],k)=>{
+const PERCH=[[0,.24,1],[1,.22,-1],[5,.62,1]].map(([b,at,face],k)=>{
  const pt=G(paths[b]).getPointAtLength(G(paths[b]).getTotalLength()*at);
  const g=el('g',{class:'perch','aria-hidden':'true',transform:`translate(${pt.x.toFixed(1)} ${(pt.y-4).toFixed(1)}) scale(${face*1.15} 1.15)`,style:'--pd:'+(k*1.3)+'s'},tfront);
  el('circle',{cx:0,cy:-12,r:30,fill:'transparent'},g); // 44 px tap target on a phone

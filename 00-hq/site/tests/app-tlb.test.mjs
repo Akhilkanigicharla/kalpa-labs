@@ -21,7 +21,7 @@ test("catalog: Tab Lifeboat Pro at Akhil's prices, off sale until he says go, on
   for (const [id, [amount, currency, days, unlocks]] of Object.entries(WANT)) {
     const p = product(id);
     assert.ok(p, id); assert.equal(p.amount, amount, id); assert.equal(p.currency, currency, id); assert.equal(p.days, days, id);
-    assert.equal(p.unlocks, unlocks, id); assert.equal(p.on_sale, true, `${id} is on sale`);
+    assert.equal(p.unlocks, unlocks, id); assert.equal(p.on_sale, false, `${id} stays off sale until a test order works (Akhil, 31 Dec 2026)`);
     assert.equal(p.extension, "kkdmhgljkdoclnifiegbiaklgjmnbfcc", "only the Chrome Web Store build gets the hand-over");
     assert.match(p.off, /isn't on sale yet/); assert.doesNotMatch(p.what, /renew/i);
   }

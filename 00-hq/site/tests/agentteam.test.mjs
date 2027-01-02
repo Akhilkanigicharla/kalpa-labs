@@ -32,7 +32,7 @@ test("catalog: ₹299 / $9 and ₹499 / $15 with the setup call (Akhil's 12 Dec 
   assert.deepEqual([it["agentteam-intl"].amount, it["agentteam-intl"].currency], [900, "USD"]);
   assert.deepEqual([it["agentteam-setup-in"].amount, it["agentteam-setup-intl"].amount], [49900, 1500]);
   for (const k of ["agentteam-in", "agentteam-intl", "agentteam-setup-in", "agentteam-setup-intl"]) {
-    assert.equal(it[k].on_sale, true, k);
+    assert.equal(it[k].on_sale, false, `${k} stays off sale until a test order works (Akhil, 31 Dec 2026)`);
     assert.equal(it[k].days, 0, k);
     assert.equal(it[k].app, "/agent-team/download/");
     assert.ok(existsSync(new URL("../agent-team/download/index.html", import.meta.url)));

@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
-HTML = (SITE / "botbhai" / "index.html").read_text(encoding="utf-8")
+HTML = (SITE / "index.html").read_text(encoding="utf-8")
+BOTBHAI_HTML = (SITE / "botbhai" / "index.html").read_text(encoding="utf-8")
 JS = (SITE / "app.js").read_text(encoding="utf-8")
 NO_MOTION = "@media (prefers-reduced-motion:no-preference){"
 
@@ -27,7 +28,9 @@ def inside(css, i, opener):
 class Home(unittest.TestCase):
     def test_app_js_cache_bust_is_current(self):  # row 44: app.js is cached for a year, so ?v= must follow its contents
         want = hashlib.sha256((SITE / "app.js").read_bytes()).hexdigest()[:8]
-        self.assertIn(f'src="/app.js?v={want}"', HTML, "stale app.js?v=: run python3 00-hq/site/tests/test_assets.py --fix")
+        for page in ("index.html", "botbhai/index.html"):
+            text = (SITE / page).read_text(encoding="utf-8")
+            self.assertIn(f'src="/app.js?v={want}"', text, f"{page}: stale app.js?v=: run python3 00-hq/site/tests/test_assets.py --fix")
 
     def test_products_panel_is_in_the_html(self):  # UX 2 skeleton / no empty section before app.js
         panel = re.search(r'<div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai"[^>]*>(.*?)</div></div>', HTML, re.S)
@@ -148,6 +151,19 @@ class CreamPages(unittest.TestCase):
             for m in re.finditer(r"@media \(prefers-color-scheme:dark\)\{([^{]*)\{([^}]*)\}", page):
                 self.assertIn(":not([data-theme=light])", m.group(1), f"{name}: a dark block must not override data-theme=light")
                 self.assertLessEqual(set(re.findall(r"#[0-9A-Fa-f]{6}", m.group(2))), self.TOKENS_DARK, f"{name}: dark values come from tokens.css")
+
+
+class BotBhaiPage(Home):
+    """The same checks on /botbhai/, which carries its own copy of the page (2 Jan 2027: they used to run only there)."""
+    @classmethod
+    def setUpClass(cls):
+        global HTML
+        cls.home, HTML = HTML, BOTBHAI_HTML
+
+    @classmethod
+    def tearDownClass(cls):
+        global HTML
+        HTML = cls.home
 
 
 if __name__ == "__main__":

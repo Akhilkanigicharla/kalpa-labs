@@ -1624,7 +1624,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.; read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html; proof: a numbered list where every stop quotes the page; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft omits the step showing the first video and includes unrelated sections, so it needs correction.",
   "status": "todo",
   "created": "2027-01-01T02:47:23+00:00",
-  "updated": "2027-01-02T06:25:00Z",
+  "updated": "2027-01-02T06:53:14Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",
@@ -1645,7 +1645,8 @@
   "tries": 2,
   "vigil_notes": "FIX:  \n- Remove the support email address (`hustlerlobo29@gmail.com`) from the draft.  \n- Ensure no other personal data is present.  \n- Mark any unknown or missing details as UNVERIFIED.  \n- Clarify that the email is omitted for privacy compliance.",
   "draft_prev": "**Question:** Walk the Map Story buy path from landing to first video and identify the first five friction points for a phone buyer.\n\n**Buy Path Steps:**\n\n1. **Landing on Map Story page**\n   - **Quote:** \"Map Story: make animated map videos in your browser · Kalpa\" — `00-hq/site/map-story/index.html#L6`\n   - **Expected:** Page loads with mobile-responsive layout.\n   - **Actual:** Page loads.\n   - **Phone Check:** Viewport meta tag present for mobile scaling (`viewport-fit=cover`) — `00-hq/site/map-story/index.html#L5`.\n\n2. **Selecting product and proceeding to Order**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/order/index.html` not provided.\n\n3. **Completing payment on Order page**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/order/index.html` not provided.\n\n4. **Accessing Download page**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/download/index.html` not provided.\n\n5. **Viewing first video**\n   - **Status:** BLOCKED.\n   - **Reason:** `00-hq/site/map-story/download/index.html` not provided.\n\n**First Five Friction Points (Stops):**\n\n1. **Landing page clarity** — `00-hq/site/map-story/index.html#L6` (Verified).\n2. **Product/Price selection** — UNVERIFIED (File `index.html` content truncated).\n3. **Claude plan requirement notice** — UNVERIFIED (Not found in provided `index.html` snippet).\n4. **Payment process** — BLOCKED (File `order/index.html` missing).\n5. **Video download/playback** — BLOCKED (File `download/index.html` missing).\n\n**Phone-Specific Checks:**\n- **Viewport:** `width=device-width, initial-scale=1, viewport-fit=cover` — `00-hq/site/map-story/index.html#L5`.\n- **Tap Targets:** UNVERIFIED (No interactive elements in provided source).\n- **Paid-Claude-Plan Notice:** UNVERIFIED (Not present in provided `index.html` snippet).\n\n**Design Critique:**\n- **States/Contrast/Tap Feedback:** UNVERIFIED (No interactive elements provided in source).\n\n**RECOMMEND: DON'T**\n**Reason:** INSUFFICIENT DATA. The files `00-hq/site/map-story/order/index.html` and `00-hq/site/map-story/download/index.html` are missing. A complete walk from landing to video playback is impossible without them.",
-  "best_rank": 16
+  "best_rank": 16,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-rnd-experiment",

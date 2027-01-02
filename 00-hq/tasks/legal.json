@@ -3698,5 +3698,31 @@
   "reviewed": "2027-01-02T08:36:55Z",
   "review_note": "its draft was closed (rejected)",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-M-hq-site-2026w53-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-hq-site-2026w53-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-hq-site-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-hq-site-2026w53-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-02T00:00:00Z",
+  "source_task": "M-hq-site-2026w53-pack-r2",
+  "pack": true,
+  "updated": "2027-01-02T11:21:48Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "SCORES accuracy=5 usefulness=5 complete=5 rules=5\nScope: M-hq-site-2026w53-r2.md · Legal review of marketing pack posts, page and outreach\nFindings (max 10, P0 first):\n1. P0 · L12 · \"Reply STOP and we won't write again.\" · Rule: Unsolicited commercial communication must include proper opt-in mechanism under TRAI guidelines · Fix: Add explicit opt-in confirmation reference before sending outreach messages.\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - none needed for these findings",
+   "gemini-3.5-flash-lite"
+  ]
  }
 ]

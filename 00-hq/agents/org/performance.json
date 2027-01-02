@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T09:56:51Z",
+ "at": "2027-01-02T10:29:27Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -670,7 +670,7 @@
    "role": "mkt-gate",
    "dept": "marketing",
    "stars": 4.0,
-   "n": 7,
+   "n": 8,
    "rejected": 0
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 1
   }
  ],
- "updated": "2027-01-02T09:56:51Z",
+ "updated": "2027-01-02T10:29:27Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1047,7 +1047,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.25,
+   "score": 3.26,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1095,7 +1095,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.5,
-   "score": 3.26,
+   "score": 3.27,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1860,11 +1860,11 @@
   "mkt-gate": {
    "name": "Marketing reviewer",
    "dept": "marketing",
-   "tasks": 7,
-   "good": 7,
+   "tasks": 8,
+   "good": 8,
    "stars": 4.0,
    "score": 3.97,
-   "rank_score": 0.6457,
+   "rank_score": 0.6756,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2255,7 +2255,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.579,
+ "company_mean": 0.58,
  "dept_mean": {
   "exec": 0.602,
   "product": 0.385,
@@ -2265,7 +2265,7 @@
   "security": 0.488,
   "design": 0.866,
   "content": 0.585,
-  "marketing": 0.585,
+  "marketing": 0.586,
   "sales": 0.567,
   "customer": 0.533,
   "finance": 0.452,

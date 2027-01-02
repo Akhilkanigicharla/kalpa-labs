@@ -128,6 +128,22 @@ def sync_workflows(cred_ids):
     return bad
 
 
+def steps_of(run_id):
+    """Which steps a run really took and how many items each handed on: names and counts only, never the content."""
+    st, e = api("GET", f"/executions/{run_id}?includeData=true")
+    if st != 200:
+        return f"not readable (HTTP {st})"
+    data = ((e.get("data") or {}).get("resultData") or {}).get("runData") or {}
+    out = []
+    for name, tries in data.items():
+        main = ((tries[-1].get("data") or {}).get("main") or [[]])
+        items = main[0] or []
+        bad = tries[-1].get("error") or (items and (items[0].get("json") or {}).get("error"))
+        code = f" refused {(bad.get('httpCode') or bad.get('status') or '') if isinstance(bad, dict) else ''}".rstrip() if bad else ""
+        out.append(f"{name}={len(items)}{code}")
+    return ", ".join(out) or "none saved"
+
+
 def show_runs(limit=15):
     """Print the latest executions (workflow, status, start) so a sprint can prove a scheduled run happened."""
     st, wfs = api("GET", "/workflows?limit=250")
@@ -141,6 +157,7 @@ def show_runs(limit=15):
         print(f"no saved runs (successful runs aren't kept; failed runs are kept {os.environ.get('EXECUTIONS_DATA_MAX_AGE', '72')} h)")
     for e in ex.get("data", []):
         print(f"run {names.get(e.get('workflowId'), e.get('workflowId'))} | {e.get('status')} | {e.get('startedAt')}")
+        print(f"    steps: {steps_of(e.get('id'))}")
     return 0
 
 

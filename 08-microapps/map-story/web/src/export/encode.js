@@ -15,11 +15,12 @@ export class Cancelled extends Error {
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
-// draw(i) paints frame i onto `canvas`. Returns a Blob (video/mp4).
-export async function encodeWebCodecs({ plan, canvas, frames, draw, VideoEncoder, VideoFrame, Muxer, ArrayBufferTarget, onProgress = () => {}, signal, now = () => Date.now() }) {
+// draw(i) paints frame i onto `canvas`; prepare(i), when given, loads what that frame needs first. audio = {config: {mux}, write(muxer)}
+// adds a sound track. Returns a Blob (video/mp4).
+export async function encodeWebCodecs({ plan, canvas, frames, draw, prepare = null, audio = null, VideoEncoder, VideoFrame, Muxer, ArrayBufferTarget, onProgress = () => {}, signal, now = () => Date.now() }) {
   const { W, H, fps, config } = plan;
   const target = new ArrayBufferTarget();
-  const muxer = new Muxer({ target, video: { codec: "avc", width: W, height: H, frameRate: fps }, fastStart: "in-memory", firstTimestampBehavior: "offset" });
+  const muxer = new Muxer({ target, video: { codec: "avc", width: W, height: H, frameRate: fps }, ...(audio ? { audio: { codec: audio.config.mux, numberOfChannels: 2, sampleRate: 48000 } } : {}), fastStart: "in-memory", firstTimestampBehavior: "offset" });
   let failure = null;
   const encoder = new VideoEncoder({
     output: (chunk, meta) => { try { muxer.addVideoChunk(chunk, meta); } catch (e) { failure = failure || e; } },
@@ -31,6 +32,7 @@ export async function encodeWebCodecs({ plan, canvas, frames, draw, VideoEncoder
     for (let i = 0; i < frames; i++) {
       if (signal && signal.aborted) throw new Cancelled();
       if (failure) throw failure;
+      if (prepare) await prepare(i);
       draw(i);
       const frame = new VideoFrame(canvas, { timestamp: Math.round(i * step), duration: Math.round(step) });
       try { encoder.encode(frame, { keyFrame: i % keyEvery === 0 }); } finally { frame.close(); }
@@ -43,6 +45,7 @@ export async function encodeWebCodecs({ plan, canvas, frames, draw, VideoEncoder
     }
     await encoder.flush();
     if (failure) throw failure;
+    if (audio) await audio.write(muxer);
     muxer.finalize();
     return new Blob([target.buffer], { type: "video/mp4" });
   } finally {

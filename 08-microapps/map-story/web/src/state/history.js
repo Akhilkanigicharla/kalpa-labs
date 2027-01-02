@@ -23,6 +23,14 @@ export function createHistory(initial, { now = () => Date.now(), onChange = () =
       emit("edit");
       return present;
     },
+    // A change the buyer didn't make (a place found for a name they typed): not a step of its own to undo.
+    amend(fn) {
+      const next = fn(present);
+      if (next === present || next == null) return present;
+      present = next;
+      emit("amend");
+      return present;
+    },
     undo() {
       if (!past.length) return present;
       future.push(present); present = past.pop(); lastKey = null;

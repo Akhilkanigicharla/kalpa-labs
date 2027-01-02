@@ -53,10 +53,15 @@
 # they get a second, stricter CSP on top of /* (both are enforced): scripts and styles from this site only, fetches only to this
 # site (/map-story/api/data proxies the World Bank, /apps/api/* checks Pro), no frames, no plugins. Videos are made in the page
 # and saved through a download link, so no blob: media source is needed.
+# frame-src 'self' (31 Dec 2026): only for the pay sheet, /apps/sheet/*, a page of ours that carries its own policy for Razorpay or
+# PayPal, so neither company's script ever runs in the studio. Their windows open from that frame, which needs payment=(...) and
+# same-origin-allow-popups here (a bank's window must be able to answer).
 [[headers]]
   for = "/map-story/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(self \"https://api.razorpay.com\" \"https://checkout.razorpay.com\" \"https://www.paypal.com\"), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; frame-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
 
 [[headers]]
   for = "/map-story/data/*"

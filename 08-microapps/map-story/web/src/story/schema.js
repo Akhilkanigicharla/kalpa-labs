@@ -2,6 +2,8 @@
 // (scene id, lang, numfmt, choropleth). clean() takes anything (an imported file, an old autosave) and returns a safe story:
 // unknown keys dropped, strings cut to their caps, numbers clamped. Nothing here touches the DOM.
 
+import { keyOf, usedPlaces, withPoints } from "./names.js";
+
 export const LIMITS = Object.freeze({
   scenes: 40, total: 180, minDur: 0.8, maxDur: 20, pins: 12, routes: 6, highlights: 20, stops: 8,
   subtitle: 220, card: 80, label: 40, title: 60, credit: 120, number: 24, stamp: 12, note: 300, importBytes: 256 * 1024,
@@ -94,11 +96,23 @@ function scene(s) {
   return out;
 }
 
+// Places found for names the built-in map doesn't know: {key: {n: name, x: lng, y: lat, note: "Karnataka, India", ok}}, ok = the buyer chose it.
+function foundPlaces(v) {
+  const out = {};
+  for (const [k, p] of Object.entries(v && typeof v === "object" && !Array.isArray(v) ? v : {}).slice(0, 200)) {
+    const x = Number(p && p.x), y = Number(p && p.y);
+    if (!keyOf(k) || !p || !Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x) > 180 || Math.abs(y) > 90) continue;
+    out[keyOf(k)] = { n: str(p.n, 80), x, y, note: str(p.note, 80), ...(p.ok === true ? { ok: true } : {}) };
+  }
+  return out;
+}
+
 export function clean(input) {
   const s = input && typeof input === "object" ? input : {};
   const scenes = list(s.scenes).slice(0, LIMITS.scenes).map(scene);
-  return {
+  const st = {
     title: str(s.title, LIMITS.title) || "Untitled story",
+    ...(s.named === true ? { named: true } : {}), // the buyer typed this title, so nothing replaces it
     aspect: pick(s.aspect, Object.keys(ASPECTS), "9:16"),
     style: pick(s.style, STYLES, "atlas"),
     lang: pick(s.lang, LANGS, "en"),
@@ -107,6 +121,8 @@ export function clean(input) {
     credit: str(s.credit, LIMITS.credit),
     scenes: scenes.length ? scenes : [scene({ duration: 4, view: "world" })],
   };
+  const places = usedPlaces({ ...st, places: foundPlaces(s.places) });
+  return Object.keys(places).length ? { ...st, places } : st;
 }
 
 export const totalSeconds = (story) => story.scenes.reduce((a, s) => a + s.duration, 0);
@@ -127,10 +143,17 @@ export function warnings(story) {
 
 // The story as the Claude skill reads it: studio-only keys removed (the skill refuses unknown scene keys).
 const SKILL_SCENE = ["duration", "view", "highlight", "pins", "routes", "card", "number", "stamp", "subtitle", "note"];
+function usePoints(o, places) {
+  const pt = (v) => withPoints(v, places);
+  o.view = pt(o.view);
+  if (o.pins) o.pins = o.pins.map((p) => ({ ...p, place: pt(p.place), label: p.label == null && typeof p.place === "string" ? p.place : p.label }));
+  if (o.routes) o.routes = o.routes.map((r) => ({ ...r, from: pt(r.from), to: pt(r.to), via: (r.via || []).map(pt) }));
+}
 export function toSkill(story) {
   const scenes = story.scenes.map((s) => {
     const o = {};
     for (const k of SKILL_SCENE) if (s[k] !== undefined) o[k] = s[k];
+    if (story.places) usePoints(o, story.places);
     if (o.number) { o.number = { ...o.number }; delete o.number.live; }
     return JSON.parse(JSON.stringify(o));
   });

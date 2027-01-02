@@ -1,0 +1,51 @@
+# Builds the trip video maker's map files for the whole world on GitHub's free machines: road and rail tiles, places, and
+# satellite pictures (zoom 7 to 10). Sources and licences: 08-microapps/map-story/tools/trip/README.md. The results are kept as
+# downloads of the run for 30 days; nothing is published. Start: change tools/trip/BUILD.txt on the maker's branch, or by hand.
+name: trip-map-data
+on:
+  workflow_dispatch:
+  push: { branches: ["map-story/trip-maker"], paths: ["08-microapps/map-story/tools/trip/BUILD.txt"] }
+permissions: { contents: read }
+concurrency: { group: trip-map-data, cancel-in-progress: false }
+env: { TOOLS: "${{ github.workspace }}/08-microapps/map-story/tools/trip" }
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r "$TOOLS/requirements.txt"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && mkdir -p data
+          python3 "$TOOLS/places_fetch.py" data/div.parquet
+          python3 "$TOOLS/landmarks_fetch.py" data/landmarks.parquet
+          python3 "$TOOLS/places_build.py" data/div.parquet out/places data/landmarks.parquet
+          tar cf places.tar -C out places
+      - uses: actions/upload-artifact@v4
+        with: { name: places, path: "${{ runner.temp }}/w/places.tar", retention-days: 30, compression-level: 0, if-no-files-found: error }
+  roads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r "$TOOLS/requirements.txt"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && mkdir -p data
+          python3 "$TOOLS/roads_world.py" ${{ matrix.shard }}/12 out/roads
+          tar cf roads.tar -C out roads
+      - uses: actions/upload-artifact@v4
+        with: { name: "roads-${{ matrix.shard }}", path: "${{ runner.temp }}/w/roads.tar", retention-days: 30, compression-level: 0, if-no-files-found: error }
+  satellite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r "$TOOLS/requirements.txt"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && mkdir -p data
+          python3 "$TOOLS/sat_world.py" ${{ matrix.shard }}/16 out/sat
+          tar cf sat.tar -C out sat
+      - uses: actions/upload-artifact@v4
+        with: { name: "sat-${{ matrix.shard }}", path: "${{ runner.temp }}/w/sat.tar", retention-days: 30, compression-level: 0, if-no-files-found: error }

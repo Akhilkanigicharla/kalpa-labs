@@ -1,0 +1,11 @@
+{
+  "_note": "Pay sheets: what a paid app shows when it asks for money without leaving its page (sheet.mjs). offers[].in / .intl are ids in catalog.json; the first offer is the one shown, the others are a small line under it. Prices come from catalog.json only.",
+  "mapstory-pro": {
+    "title": "Map Story Pro",
+    "points": ["1080p and 4K, no Kalpa mark", "Use your videos in paid work"],
+    "offers": [
+      { "in": "mapstory-pro-in", "intl": "mapstory-pro-intl", "label": "Lifetime", "note": "One payment. Yours to keep." },
+      { "in": "mapstory-pass-in", "intl": "mapstory-pass-intl", "label": "30 days", "note": "One payment. It does not renew." }
+    ]
+  }
+}

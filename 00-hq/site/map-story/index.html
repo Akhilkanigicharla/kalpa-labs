@@ -7,6 +7,7 @@
 <meta name="description" content="Make old-atlas map videos for reels and YouTube in your browser: camera moves, glowing countries, routes, live data, English, Telugu or Hindi. Free 720p.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAFAF8">
+<meta name="trip-data" content="/map-story/trip/data">
 <link rel="canonical" href="https://kalpalabs.dpdns.org/map-story/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kalpa Labs">
@@ -23,6 +24,7 @@
 <link rel="stylesheet" href="/map-story/tokens.css">
 <link rel="stylesheet" href="/map-story/ms.css">
 <link rel="stylesheet" href="/tap.css">
+<link rel="stylesheet" href="/pay/sheet.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","name":"Kalpa Map Story Studio","url":"https://kalpalabs.dpdns.org/map-story/","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","browserRequirements":"Chrome, Edge, Safari 17+ or Firefox","description":"Make animated old-atlas map videos in the browser: camera moves, highlighted countries and Indian states, routes, pins, rolling numbers, live World Bank figures and word-by-word subtitles in English, Telugu or Hindi. Exports MP4 on your own device.","image":"https://kalpalabs.dpdns.org/map-story/media/og.jpg","inLanguage":["en","te","hi"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free: every editing feature, 720p MP4 with a small Kalpa mark"},"publisher":{"@type":"Organization","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/"}},
 {"@type":"Product","name":"Map Story skill for Claude","description":"A Claude skill that makes short vintage-map explainer videos with routes, pins, numbers and English, Telugu or Hindi subtitles.","brand":{"@type":"Brand","name":"Kalpa Labs"},"image":"https://kalpalabs.dpdns.org/map-story/media/og.jpg","offers":{"@type":"Offer","price":"299","priceCurrency":"INR","url":"https://kalpalabs.dpdns.org/map-story/#buy"}},
@@ -50,7 +52,7 @@
 <section class="studio" id="studio" aria-labelledby="ms-h1">
   <div class="studio-head">
     <h1 id="ms-h1">Map Story <span>animated map videos, made in your browser</span></h1>
-    <p class="lead">Type your story, watch the map fly as you edit, export an MP4 for reels or YouTube. Your stories stay on this device.</p>
+    <p class="lead">Type your story, watch the map fly as you edit, export an MP4 for reels or YouTube. Your stories stay on this device. <a href="#trips">New: turn a trip into a map video</a></p>
   </div>
   <noscript><p class="note">The studio needs JavaScript. The demos and offers below work without it.</p></noscript>
   <div class="studio-grid">
@@ -58,7 +60,7 @@
       <div class="stage" id="ms-stage" data-aspect="9:16" aria-busy="true">
         <canvas id="ms-canvas" width="360" height="640" role="img" aria-label="Video preview, loading"></canvas>
         <div class="stage-skel" id="ms-skel" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="stage-error" id="ms-error" role="alert" hidden><p id="ms-error-text">The map could not load.</p><button type="button" class="btn primary" id="ms-retry">Try again</button></div>
+        <div class="stage-error" id="ms-error" role="alert" hidden><p id="ms-error-text"></p><button type="button" class="btn primary" id="ms-retry">Try again</button></div>
       </div>
       <div class="transport" role="group" aria-label="Playback">
         <button type="button" class="ib play" id="ms-play" aria-label="Play" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg></button>
@@ -89,7 +91,7 @@
           <legend id="ms-scene-legend">Scene 1</legend>
 
           <div class="field">
-            <label for="f-view">Camera shows <span class="hint">A country, an Indian state, a city, or "world"</span></label>
+            <label for="f-view">Camera shows <span class="hint">A country, an Indian state, a city, town or village, or "world"</span></label>
             <input type="text" id="f-view" list="ms-places" maxlength="80" aria-describedby="f-view-err" data-place="view">
             <p class="ferr" id="f-view-err" aria-live="polite"></p>
             <label class="check"><input type="checkbox" id="f-fly"> Fly in from another place</label>
@@ -223,6 +225,17 @@
     <div><h3>Pro</h3><ul class="ticks"><li>1080p and 4K, no mark</li><li>Night look</li><li>Use the videos in paid and client work</li><li>Lifetime Pro adds the Map Story skill for Claude</li></ul>
     <button type="button" class="btn primary" id="ms-pro-open2">See Pro</button></div>
   </div>
+</section>
+
+<section class="card trips" id="trips" aria-labelledby="trips-h">
+  <h2 id="trips-h">Turn your trip into a map video</h2>
+  <p class="lead">Type where you start, where you end and every stop between. The maker finds the way and draws it on a satellite map, with the distance counting up.</p>
+  <div class="trips-in"><video controls playsinline preload="none" poster="/map-story/media/trip-demo.jpg" width="1280" height="720" aria-label="How the trip video maker works, with captions"><source src="/map-story/media/trip-demo.mp4" type="video/mp4"></video>
+  <div><h3>How it works</h3><ol class="steps"><li><b>Type your places,</b> or paste the whole list. Up to 120 stops.</li><li><b>Pick how you travel:</b> car, bus, train, plane, boat, bicycle, on foot and more.</li><li><b>Choose the look and the sound:</b> three music tracks, or your own audio file.</li><li><b>Press Export</b> and download the MP4. It is made on your own device.</li></ol><p><a class="btn primary" href="/map-story/trip/">Make a trip video</a></p></div></div>
+  <div class="tiers"><div><h3>What you get free</h3><ul class="ticks"><li>Every tool in the maker, no account</li><li>720p MP4 with music and a small Kalpa mark</li><li>Shapes for Reels, Shorts, square posts and YouTube</li></ul></div>
+  <div><h3>What Pro adds</h3><ul class="ticks"><li>1080p, and 4K where your device can make it</li><li>No Kalpa mark</li><li>Use the videos in paid and client work</li><li>The same Pro covers map stories and trip videos: ₹999 / $19 once, or ₹249 / $5 for 30 days</li></ul><button type="button" class="btn" id="ms-pro-open3">See Pro</button></div></div>
+  <h3>What happens after you pay</h3>
+  <ol class="steps"><li><b>You pay without leaving the maker:</b> one price, one box to tick, one button. Outside India you may pay on Dodo Payments' own page and come back.</li><li><b>Right away:</b> Pro turns on by itself, your trip stays as it was, and the 1080p export you asked for starts. The payment company emails your receipt.</li><li><b>Page closed or connection lost?</b> Open the maker again in the same browser. It finds your payment and finishes by itself.</li><li><b>Another phone or computer:</b> open Pro, press "Open Pro on another device", scan the code and tap once. The payment ID on your receipt works too, under "Paid already? Restore Pro".</li><li><b>Need help?</b> Write to <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> with your payment ID.</li></ol>
 </section>
 
 <h2 id="demos">Made with Map Story</h2>
@@ -375,9 +388,12 @@
       <p class="label" id="x-q-l">Quality</p>
       <div class="seg col" role="radiogroup" aria-labelledby="x-q-l" id="x-q"></div>
       <p class="note" id="x-plan">Checking what this device can make…</p>
+      <label for="x-name">Video name <span class="hint">Also the name of the file</span></label>
+      <input type="text" id="x-name" maxlength="60" autocomplete="off">
       <p class="fwarn" id="x-night" hidden>The night look is part of Pro. <button type="button" class="link" id="x-to-atlas">Switch to the old atlas look</button> or get Pro.</p>
       <p class="fwarn" id="x-issues" hidden></p>
       <div class="row"><button type="button" class="btn primary" id="x-go">Make the video</button></div>
+      <p class="small muted" id="x-pay" hidden>This size is part of Pro. You pay once, right here, and your video starts.</p>
     </div>
     <div id="x-run" hidden>
       <p id="x-run-h"><b>Making your video…</b> Keep this tab open.</p>
@@ -414,6 +430,8 @@
     </div>
     <p class="small muted" data-hold-show hidden>Buying from the EU or UK opens soon.</p>
     <p class="small muted">UPI and cards in India through Razorpay; cards from other countries through Dodo Payments (or PayPal). The pay page shows the final price before you pay. <button type="button" data-region-switch class="link"></button></p>
+    <div id="d-pro-move" hidden></div>
+    <p class="small muted" id="d-pro-id" hidden></p>
     <details id="d-pro-restore"><summary>Paid already? Restore Pro</summary>
       <label for="d-pro-pid">Payment ID <span class="hint">From your receipt: starts with pay_, pp_ or dd_</span></label>
       <input type="text" id="d-pro-pid" maxlength="44" autocapitalize="off" spellcheck="false" aria-describedby="d-pro-msg">
@@ -436,9 +454,12 @@
 </dialog>
 
 <div class="toasts" id="ms-toasts" aria-live="polite"></div>
-<footer><a href="/">Kalpa Labs</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><a href="/cookies">Cookies and storage</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>Maps: Natural Earth (public domain), India shown with its official borders. Live figures: World Bank World Development Indicators (CC BY 4.0). Fonts: Noto and IBM Plex (SIL Open Font License).<br>Claude is a trademark of Anthropic. Kalpa Labs is not linked to or endorsed by Anthropic.<br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
+<footer><a href="/">Kalpa Labs</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><a href="/cookies">Cookies and storage</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>Maps: Natural Earth (public domain), India shown with its official borders. Towns and villages: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation (ODbL). Live figures: World Bank World Development Indicators (CC BY 4.0). Fonts: Noto and IBM Plex (SIL Open Font License).<br>Claude is a trademark of Anthropic. Kalpa Labs is not linked to or endorsed by Anthropic.<br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
 <script src="/tap.js" defer></script>
 <script src="/region.js" defer></script>
+<script src="/pay/orders.js" defer></script>
+<script src="/pay/sheet.js" defer></script>
+<script src="/pay/move.js" defer></script>
 <script src="/stories-count.js" defer></script>
 <script src="/map-story/studio.js" defer></script>
 </body>

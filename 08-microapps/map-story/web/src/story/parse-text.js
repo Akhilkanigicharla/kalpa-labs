@@ -1,6 +1,6 @@
 // "Type your story": one line per scene, turned into a story the editor can refine. No AI, so it is instant, private and
 // predictable. Line forms (place names as in the editor: a country, an Indian state or a city):
-//   India: In 1930 the British taxed salt.            camera flies to India, India lights up, subtitle
+//   India: In 1930 the British taxed salt.            camera flies to India, India lights up (a town gets a pin), subtitle
 //   Gujarat (1930): Gandhi set out on foot.           same, plus an ink stamp "1930"
 //   Sabarmati Ashram -> Dandi: 385 km in 24 days.     a route (also → or =>) with pins at both ends
 //   They reached the sea on 5 April.                  no colon: subtitle only, the camera stays
@@ -12,6 +12,13 @@ const ARROW = /\s*(?:->|→|=>)\s*/;
 const READ_CPS = 12; // comfortable reading speed (Kruger et al. 2022 found comprehension falling from 12 cps upward)
 
 export const durationFor = (text) => Math.round(Math.min(8, Math.max(3, (text || "").length / READ_CPS + 1)) * 10) / 10;
+
+// A title from the story itself: "Hyderabad to Leh" for a trip, else the first line's place.
+function titleOf(scenes, lines) {
+  const trips = scenes.flatMap((s) => s.routes || []);
+  if (trips.length && scenes[0].routes) return `${trips[0].from} to ${trips[trips.length - 1].to}`.slice(0, LIMITS.title);
+  return (lines[0] || "My story").replace(/:.*/, "").slice(0, LIMITS.title);
+}
 
 export function parseText(text, { title = "", lang = "en", aspect = "9:16", isRegion = () => true } = {}) {
   const lines = String(text || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, LIMITS.scenes);
@@ -37,12 +44,13 @@ export function parseText(text, { title = "", lang = "en", aspect = "9:16", isRe
     } else if (place) {
       sc.view = { from: focus, to: place };
       if (isRegion(place)) sc.highlight = [{ region: place, at: 0.8 }];
+      else sc.pins = [{ place, at: 0.8 }];
       focus = place;
     }
     if (stamp) sc.stamp = { text: stamp, at: 0.6 };
     return sc;
   });
-  return clean({ title: title || (lines[0] || "My story").replace(/:.*/, "").slice(0, LIMITS.title), lang, aspect, scenes });
+  return clean({ title: title || titleOf(scenes, lines), lang, aspect, scenes });
 }
 
 // The reverse, for the "Type your story" box when a story is already open: one line per scene, best effort.

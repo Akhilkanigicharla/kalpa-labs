@@ -61,16 +61,19 @@ async function call(k, path, { method = "GET", body, requestId, fetchImpl = fetc
 
 export const value = (amount) => (amount / 100).toFixed(2);   // PayPal takes "4.99", the catalog keeps cents
 
-export async function createPaypalOrder(k, item, id, { origin, fetchImpl = fetch, invoice } = {}) {
+export async function createPaypalOrder(k, item, id, { origin, fetchImpl = fetch, invoice, sheet = false } = {}) {
   const back = `${origin}/apps/pay/${encodeURIComponent(id)}/`;
   const r = await call(k, "/v2/checkout/orders", { method: "POST", fetchImpl, requestId: invoice, body: {
     intent: "CAPTURE",
     purchase_units: [{ custom_id: id, invoice_id: invoice, description: item.name.slice(0, 127),
       amount: { currency_code: item.currency, value: value(item.amount) } }],
-    payment_source: { paypal: { experience_context: { brand_name: "Kalpa Labs", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING",
-      return_url: `${back}?pp=return`, cancel_url: `${back}?pp=cancel` } } },
+    // PayPal's own buttons (the pay sheet) choose the way to pay themselves, so that order names no payment source.
+    ...(sheet ? { application_context: { brand_name: "Kalpa Labs", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING" } }
+      : { payment_source: { paypal: { experience_context: { brand_name: "Kalpa Labs", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING",
+        return_url: `${back}?pp=return`, cancel_url: `${back}?pp=cancel` } } } }),
   } });
   if (!r.ok || !ORDER.test(String(r.j.id || ""))) return { ok: false, status: r.status };
+  if (sheet) return { ok: true, order_id: r.j.id, approve: null };
   const link = (r.j.links || []).find((l) => l && (l.rel === "payer-action" || l.rel === "approve"));
   let href = null;
   try { const u = new URL(String(link && link.href)); if (u.protocol === "https:" && APPROVE_HOSTS.has(u.hostname)) href = u.href; } catch { /* no link */ }
@@ -90,6 +93,15 @@ export async function capturePaypalOrder(k, orderId, { fetchImpl = fetch } = {})
   const pu = (r.j.purchase_units || [])[0] || {};
   const c = ((pu.payments && pu.payments.captures) || [])[0] || null;
   return { ok: true, order_status: r.j.status, custom_id: String(pu.custom_id || (c && c.custom_id) || ""), capture: c };
+}
+
+// Where an order stands, without taking any money: CREATED, APPROVED, COMPLETED ...
+export async function getPaypalOrder(k, orderId, { fetchImpl = fetch } = {}) {
+  if (!ORDER.test(String(orderId || ""))) return { ok: false, status: 400 };
+  const r = await call(k, `/v2/checkout/orders/${orderId}`, { fetchImpl });
+  if (!r.ok) return { ok: false, status: r.status };
+  const pu = (r.j.purchase_units || [])[0] || {}, cap = ((pu.payments && pu.payments.captures) || [])[0];
+  return { ok: true, order_status: String(r.j.status || ""), capture: String((cap && cap.status) || ""), email: String((r.j.payer && r.j.payer.email_address) || "") };
 }
 
 export async function getCapture(k, captureId, { fetchImpl = fetch } = {}) {

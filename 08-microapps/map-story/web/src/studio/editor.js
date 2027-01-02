@@ -6,6 +6,7 @@ import { LIMITS, SAFE_CPS, newId } from "../story/schema.js";
 import { $, clear, clone, on, show, text, toast } from "../ui/dom.js";
 import { joinView, parseSpec, specText, splitView } from "../ui/view-spec.js";
 import { app, edit, editScene, scene, story } from "./ctx.js";
+import { isWaiting } from "./places.js";
 import { select, undo } from "./preview.js";
 
 export function fillEditor() {
@@ -46,10 +47,16 @@ export function placeMessage(name, kind = "view") {
   if (!t) return "";
   const ok = kind === "region" ? app.world.region(t) : kind === "place" ? app.world.place(parseSpec(t)) : app.world.view(parseSpec(t));
   if (ok) return "";
-  const sug = app.world.suggest(t.split(" + ")[0]);
-  return `We can't find "${t.slice(0, 40)}".` + (sug.length ? ` Did you mean ${sug.join(", ")}?` : " Try a country, an Indian state or a city.");
+  const lost = kind === "region" ? t : t.split(" + ").find((n) => !app.world.knows(n)) || t, sug = app.world.suggest(lost);
+  if (kind !== "region" && isWaiting(lost)) return `Looking for "${lost.slice(0, 40)}"…`;
+  return `We can't find "${lost.slice(0, 40)}".` + (sug.length ? ` Did you mean ${sug.join(", ")}?` : " Check the spelling, or add the country after a comma.");
 }
 
+// The big place list has answered: look again at every box that showed a message.
+export function recheck() {
+  for (const id of ["f-view", "f-from"]) if ($(id + "-err").textContent) setErr(id, placeMessage($(id).value));
+  for (const li of [...$("ms-pins").children, ...$("ms-routes").children]) if (li.recheck) li.recheck();
+}
 export function bindScene() {
   on($("f-view"), "input", (e) => editScene((s) => { const v = splitView(s.view); return { ...s, view: joinView({ ...v, to: parseSpec(e.target.value, v.to) }) }; }, "view"));
   on($("f-from"), "input", (e) => editScene((s) => { const v = splitView(s.view); return { ...s, view: joinView({ ...v, from: parseSpec(e.target.value, v.from) }) }; }, "from"));
@@ -144,7 +151,9 @@ export function renderPins() {
     place.value = specText(p.place); label.value = p.label || "";
     const upd = (patch, key) => editScene((s) => ({ ...s, pins: s.pins.map((x, j) => (j === k ? { ...x, ...patch } : x)) }), key + k);
     on(place, "input", () => upd({ place: parseSpec(place.value, p.place) }, "pinplace"));
-    on(place, "blur", () => { const m = placeMessage(place.value, "place"); text(err, m); m ? place.setAttribute("aria-invalid", "true") : place.removeAttribute("aria-invalid"); });
+    const check = () => { const m = placeMessage(place.value, "place"); text(err, m); m ? place.setAttribute("aria-invalid", "true") : place.removeAttribute("aria-invalid"); };
+    on(place, "blur", check);
+    li.recheck = () => err.textContent && check();
     on(label, "input", () => upd({ label: label.value || undefined }, "pinlabel"));
     const del = li.querySelector(".item-del");
     on(del, "click", () => { editScene((s) => ({ ...s, pins: s.pins.filter((_, j) => j !== k) })); renderPins(); $("f-pin-add").focus(); });
@@ -161,6 +170,7 @@ export function renderRoutes() {
     on(to, "input", () => upd({ to: parseSpec(to.value, r.to) }, "rto"));
     const check = () => { const m = placeMessage(from.value, "place") || placeMessage(to.value, "place"); text(err, m); };
     on(from, "blur", check); on(to, "blur", check);
+    li.recheck = () => err.textContent && check();
     on(mode, "change", () => upd({ mode: mode.value }));
     on(label, "input", () => upd({ label: label.value || undefined }, "rlabel"));
     on(km, "change", () => upd({ distance: km.checked ? "km" : undefined }));

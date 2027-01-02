@@ -10401,6 +10401,22 @@
    "rice": 0.0,
    "id": "IDEA0649",
    "at": "2027-01-02T15:27:13Z"
+  },
+  {
+   "title": "Standardized Customer Success Playbook & Training",
+   "kind": "process",
+   "why": "The 'Support agent' role has the lowest rating (3.0 stars) and lowest success rate (1/9 good), indicating a gap in handling customer issues compared to other roles. A standardized playbook based on the successful 'Incident communications' and 'Customer success manager' patterns (3.5 stars) would improve reliability and professional perception.",
+   "by": "cs-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0650",
+   "at": "2027-01-02T15:45:45Z"
   }
  ]
 }

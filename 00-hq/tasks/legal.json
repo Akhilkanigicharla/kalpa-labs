@@ -3652,7 +3652,7 @@
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K009",
   "lane": "oldest",
-  "updated": "2027-01-02T02:57:14Z",
+  "updated": "2027-01-02T03:34:15Z",
   "model": "@cf/zai-org/glm-4.7-flash",
   "vmodel": "facts_check",
   "lint_last": [
@@ -3670,7 +3670,8 @@
   "moved": true,
   "avoid_models": [
    "@cf/zai-org/glm-4.7-flash"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "L-K011",

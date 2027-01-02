@@ -29,29 +29,9 @@ jobs:
             if [ "$n" -gt 0 ]; then go=no; fi
           fi
           echo "go=$go" | tee -a "$GITHUB_OUTPUT"
-  demo:      # the demo's own closed trades since 31 December 2026, from the terminal's journal. Reads lines only; the account number is cut out. If it fails, the relearn goes on with the trades it has
+  relearn:
     needs: needed
     if: needs.needed.outputs.go == 'yes'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults: { run: { working-directory: "." } }
-    steps:
-      - env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
-        run: |
-          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
-          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > journal.txt <<'REMOTE' || echo "::warning::the demo's journal could not be read"
-          L="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/logs"
-          for d in $(sudo -n ls "$L" | grep -oE "^[0-9]{8}" | awk '$0 >= "20261231"'); do
-            echo "-- $d"; sudo -n cat "$L/$d.log" | tr -d "\000\r" | grep -aE "Trades.*XAUUSD" | sed -E "s/'[0-9]+'/'(acct)'/"
-          done
-          REMOTE
-          rm -f ~/.ssh/k; wc -l journal.txt
-      - uses: actions/upload-artifact@v4
-        with: { name: demo-journal, path: journal.txt, retention-days: 3 }
-  relearn:
-    needs: [needed, demo]
-    if: ${{ !cancelled() && needs.needed.outputs.go == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -59,14 +39,25 @@ jobs:
         with: { ref: gold-hedge-90 }      # the gold research lives there until pull request 436 is merged
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with: { name: demo-journal, path: /tmp/demo }
-      - name: The demo's own closed trades since the last file
+      # The demo's own closed trades since 31 December 2026, from its terminal's journal. Read, cleaned and used inside this job alone: the lines are never printed, never kept with the run, and gone with the machine.
+      # Before any package is installed, so nothing else runs while the key is here. The account number is cut out before a line leaves the server. If the reading fails, the relearn goes on with the trades it has.
+      - name: The demo's new trades (read-only; only counts are shown)
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
-          echo "KALPA_NEW_TRADES=/tmp/demo/new.csv" >> "$GITHUB_ENV"
-          if [ -s /tmp/demo/journal.txt ]; then python3 research/demo_trades.py /tmp/demo/journal.txt /tmp/demo/new.csv; else echo "::warning::no journal: this relearn has no new demo trades"; fi
+          umask 077; mkdir -p /tmp/demo ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/demo/journal.txt 2>/dev/null <<'REMOTE' || echo "::warning::the demo's journal could not be read"
+          L="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/logs"
+          for d in $(sudo -n ls "$L" | grep -oE "^[0-9]{8}" | awk '$0 >= "20261231"'); do
+            echo "-- $d"; sudo -n cat "$L/$d.log" | tr -d "\000\r" | grep -aE "Trades.*XAUUSD" | sed -E "s/'[0-9]+'/'(acct)'/"
+          done
+          REMOTE
+          rm -f ~/.ssh/k; echo "lines read: $(wc -l < /tmp/demo/journal.txt)"
+      - run: pip install -r requirements.txt
+      - name: Turn them into trades
+        run: |
+          if [ -s /tmp/demo/journal.txt ]; then python3 research/demo_trades.py /tmp/demo/journal.txt /tmp/demo/new.csv; else echo "::warning::this relearn has no new demo trades"; fi
+          rm -f /tmp/demo/journal.txt; echo "KALPA_NEW_TRADES=/tmp/demo/new.csv" >> "$GITHUB_ENV"
       - name: Every setup's simulated trades with their inputs (kept on the branch gold-weekend after the first run; the run they come from is deleted by GitHub on 8 January)
         run: |
           mkdir -p /tmp/in/fb

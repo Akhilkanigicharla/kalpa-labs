@@ -35,6 +35,16 @@ jobs:
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
+      - name: Every brain test again, one by one (2 Jan 2027)
+        # bash -e ignores a failure in the middle of "a && b && c" when more lines follow, so the list above stayed green with
+        # a failing test and skipped every test after it. This step stops the install on any failure, and new test
+        # files are in it without being listed.
+        run: |
+          shopt -s nullglob; bad=""
+          for t in 00-hq/brain/test_*.py 00-hq/record/test_*.py; do
+            python3 "$t" > "$RUNNER_TEMP/t.log" 2>&1 && echo "ok   $t" || { bad="$bad $t"; echo "FAIL $t"; tail -40 "$RUNNER_TEMP/t.log"; }
+          done
+          [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
       - name: Dry run on the real repo (free models; writes nothing, sends nothing)
         if: github.event_name == 'pull_request'
         env:

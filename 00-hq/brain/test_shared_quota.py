@@ -2,7 +2,7 @@
 """One count of the free days the brain shares with the agent teams (shared_quota.py, 25 Dec 2026: at 10:24 IST the teams
 had spent the shared keys and the brain's council got 0 answers). Akhil's chat may use a whole free day, the brain's own
 jobs stop at 85%, and a team's "used up for today" closes the model for the brain too."""
-import json, unittest
+import json, os, unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
@@ -126,7 +126,7 @@ class InTheBrain(unittest.TestCase):
                 self.assertEqual(cool.get(name), "2026-12-26T00:01:00Z", name)  # 05:31 IST, not 24 hours later
 
     def test_a_model_on_this_machine_spends_no_cloudflare_day(self):  # CI's llama-server; the server's slot is Workers AI
-        cfg = json.load(open("config.json"))
+        cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"), encoding="utf-8"))
         on_box = models.Models(cfg, {"KL_LOCAL_URL": "http://127.0.0.1:8088"}, {}, call=lambda *a, **k: None)
         backup = models.Models(cfg, {"KL_LOCAL_URL": "https://brain-watch.example.workers.dev"}, {}, call=lambda *a, **k: None)
         self.assertEqual(S.bills(on_box.models["local"]), "KL_LOCAL_URL")

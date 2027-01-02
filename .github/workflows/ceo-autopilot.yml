@@ -25,7 +25,8 @@ jobs:
         with: { node-version: "22" }
       - name: Tests
         run: |
-          python3 00-hq/tools/test_ceo_autopilot.py && python3 00-hq/tools/test_company_map.py
+          python3 00-hq/tools/test_ceo_autopilot.py
+          python3 00-hq/tools/test_company_map.py   # its own line: bash -e ignores a failure before && when more lines follow
           npm install --no-save --no-package-lock --no-audit --no-fund @netlify/blobs@11.1.12
           node --test 00-hq/tools/test_sales_ledger.mjs 00-hq/tools/test_checkout_dropoff.mjs
       - name: Read real sales (read-only)

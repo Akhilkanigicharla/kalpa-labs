@@ -40,7 +40,7 @@ def read(text):
 
 def main(journal, out, since="2026-12-31 20:00"):
     rows, lost, live = read(open(journal, encoding="utf-8", errors="replace").read()); D = pd.DataFrame(rows, columns="t_in,t_out,setup,side,lot,entry,exit,stop,target,usd,reason,version,raw_deal_lines".split(",")); D = D[pd.DatetimeIndex(D.t_in) >= since]; D.to_csv(out, index=False)
-    print("DEMO TRADES FROM THE JOURNAL", dict(closed=len(D), won=int((D.usd > 0).sum()), lost=int((D.usd <= 0).sum()), dollars_without_swap=round(float(D.usd.sum()), 2), still_open=len(live), closes_not_tied=len(lost)), flush=True)
+    print("DEMO TRADES FROM THE JOURNAL", dict(closed=len(D), still_open=len(live), closes_not_tied=len(lost)), flush=True)
 
 
 if __name__ == "__main__": main(*sys.argv[1:])

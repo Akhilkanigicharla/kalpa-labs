@@ -10353,6 +10353,22 @@
    "rice": 0.0,
    "id": "IDEA0646",
    "at": "2027-01-02T13:55:45Z"
+  },
+  {
+   "title": "Premium Support Subscription (SLA‑backed)",
+   "kind": "service",
+   "why": "Overall task‑good ratios are low (≈30 % good) and star ratings hover around 3.5 ★, indicating reliability gaps. Offering a paid tier with guaranteed response times, dedicated CSM, and incident‑communication priority can both raise perceived professionalism and generate recurring revenue.",
+   "by": "cs-gate",
+   "reach": 250.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0647",
+   "at": "2027-01-02T14:56:50Z"
   }
  ]
 }

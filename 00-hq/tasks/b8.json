@@ -1529,11 +1529,11 @@
   "owner": "Kalpa",
   "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
   "details": "From the open-work list (the brain handed it out). Steps: Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.; read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json; proof: a list of missing cases, worst first; checked by: qa-regression-gate; target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes specific prices (₹299, ₹499) that are not verified in the provided files, violating the rule against inventing prices.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-31T02:47:20+00:00",
-  "updated": "2027-01-01T04:53:12Z",
+  "updated": "2027-01-02T03:30:41Z",
   "kind": "code",
-  "model": "gemma-4-26b-a4b-it",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
@@ -1543,13 +1543,13 @@
   },
   "editor_fix": 1,
   "tries": 0,
-  "vigil_notes": "Reopened 31 Dec: 7 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
   "reopened": 1,
   "read": [
    "00-hq/site/tests/mapstory.test.mjs",
    "08-microapps/map-story/tests/test_service.py",
    "00-hq/launch/smoke-targets.json"
-  ]
+  ],
+  "output": "00-hq/knowledge/OW-first-qa-e2e.md"
  },
  {
   "id": "R-b8-outreach-20270101",
@@ -1590,7 +1590,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific prices (₹199, ₹1499, $5, $39) in row 4, which violates the rule against inventing prices unless explicitly stated in the provided company facts.",
   "status": "todo",
   "created": "2027-01-01T02:47:20+00:00",
-  "updated": "2027-01-02T00:01:03Z",
+  "updated": "2027-01-02T03:33:27Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -1607,7 +1607,8 @@
    "08-microapps/qr/README.md",
    "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md",
    "00-hq/agents/company-facts.md"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-qa-exploratory",
@@ -1630,7 +1631,12 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-qa-exploratory.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/site/map-story/order/index.html",
+   "00-hq/site/map-story/download/index.html"
+  ]
  },
  {
   "id": "OW-first-rnd-experiment",
@@ -1653,7 +1659,11 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/status/scorecard.json"
+  ]
  },
  {
   "id": "OW-first-sales-closer",

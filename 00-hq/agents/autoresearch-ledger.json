@@ -9920,6 +9920,17 @@
     "R02-new-order-checklist-20270102"
    ],
    "proposal": "a specialist or a fuller brief for this kind of task"
+  },
+  {
+   "at": "2027-01-02T15:55:51Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
   }
  ],
  "floor_since": {}

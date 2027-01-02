@@ -9,13 +9,13 @@
  "owner": "Disha",
  "role": "product-analyst",
  "checker": "product-gate",
- "proof": "a table whose every row names a file",
+ "proof": "file 00-hq/knowledge/OW-first-sale-gaps.md (judges passed it)",
  "read": [
   "00-hq/status/money-loop.json",
   "00-hq/agents/company-facts.md",
   "00-hq/site/llms.txt"
  ],
- "status": "open",
- "touched": "2026-12-25T02:33:59+00:00",
+ "status": "done",
+ "touched": "2027-01-02T02:47:43+00:00",
  "at": "2026-12-25T02:33:59+00:00"
 }

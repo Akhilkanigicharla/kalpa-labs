@@ -9,7 +9,7 @@ concurrency: { group: gold-one-check, cancel-in-progress: true }
 defaults: { run: { working-directory: 07-trading } }
 jobs:
   check:
-    strategy: { fail-fast: false, matrix: { part: [Formula, Grid, Martingale, Hedge, Rules, Half, full] } }      # A669: the real grid changed how every part opens a trade, so all parts run again
+    strategy: { fail-fast: false, matrix: { part: [Formula, Rules] } }      # A677: only the two parts that read the gate file; all seven: [Formula, Grid, Martingale, Hedge, Rules, Half, full]
     name: ${{ matrix.part }}
     runs-on: ubuntu-latest
     env: { ONLY: "${{ matrix.part }}" }

@@ -6,7 +6,15 @@
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T07:16:13+00:00",
+ "touched": "2027-01-02T07:58:58+00:00",
  "pr": 247,
- "at": "2026-12-25T07:16:13+00:00"
+ "at": "2026-12-25T07:16:13+00:00",
+ "world": "",
+ "money_score": 11,
+ "partner": "antigravity",
+ "needs_akhil": true,
+ "director": {
+  "why": "restricted money/workflow/trading/legal/live scope (Antigravity reviews only) (direct revenue/checkout, urgent 2)",
+  "thread": "mission-chats-247"
+ }
 }

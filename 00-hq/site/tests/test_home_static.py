@@ -2,6 +2,7 @@
 Run: python3 00-hq/site/tests/test_home_static.py
 Each check names the audit row it guards (00-hq/design/UX-PATTERNS.md, DESIGN-POLISH.md, ENGINEERING-CHECKS.md)."""
 import hashlib
+import html
 import re
 import unittest
 from pathlib import Path
@@ -27,7 +28,9 @@ def inside(css, i, opener):
 class Home(unittest.TestCase):
     def test_app_js_cache_bust_is_current(self):  # row 44: app.js is cached for a year, so ?v= must follow its contents
         want = hashlib.sha256((SITE / "app.js").read_bytes()).hexdigest()[:8]
-        self.assertIn(f'src="/app.js?v={want}"', HTML, "stale app.js?v=: run python3 00-hq/site/tests/test_assets.py --fix")
+        for page in ("index.html", "botbhai/index.html"):
+            text = (SITE / page).read_text(encoding="utf-8")
+            self.assertIn(f'src="/app.js?v={want}"', text, f"{page}: stale app.js?v=: run python3 00-hq/site/tests/test_assets.py --fix")
 
     def test_products_panel_is_in_the_html(self):  # UX 2 skeleton / no empty section before app.js
         panel = re.search(r'<div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai"[^>]*>(.*?)</div></div>', HTML, re.S)
@@ -50,25 +53,25 @@ class Home(unittest.TestCase):
     def test_tabs_follow_the_aria_tab_pattern(self):  # row 75 accessibility, L18 at most 5 choices
         for needle in ("aria-controls','pview'", "aria-labelledby','ptab-'", "ArrowRight", "ArrowLeft", "b.tabIndex=on?0:-1"):
             self.assertIn(needle, JS)
-        self.assertEqual(len(re.findall(r"\{id:'\w+',rest:1,", JS)), 4, "four products share the More tools tab")
+        self.assertEqual(len(re.findall(r"\{id:'\w+',rest:1,", JS)), 2, "two products share the More tools tab")
 
-    def test_product_count_is_honest(self):  # audit fix 6; 31 Dec 2026: the tree, its tips and the cards name the same products
+    def test_product_count_is_honest(self):  # audit fix 6; 31 Dec 2026 / 2 Jan 2027: the tree, its tips and the cards name the same products
         tree = re.search(r"const BR=\[.*?\]\];", JS, re.S)[0]
         fruits = re.findall(r",\d+,'(\w+)','([^']+)','--l\d'\]", tree)
         described = dict(re.findall(r"\{id:'(\w+)',(?:rest:1,)?c:'--l\d',name:'([^']+)'", JS))
         self.assertEqual(dict(fruits), described, "every fruit opens its own product")
-        cards = re.findall(r'<article class="pc[ "].*?<h4>([^<]+)</h4>', (SITE / "index.html").read_text(encoding="utf-8"))
+        cards = [html.unescape(c) for c in re.findall(r'<article class="pc[ "].*?<h4>([^<]+)</h4>', (SITE / "index.html").read_text(encoding="utf-8"))]
         self.assertEqual(sorted(cards), sorted(described.values()))
-        n = len(re.findall(r'<article class="pc[ "]', (SITE / "index.html").read_text(encoding="utf-8")))  # 25 Dec: count every product
+        n = len(re.findall(r'<article class="pc[ "]', (SITE / "index.html").read_text(encoding="utf-8")))  # count every product
         self.assertIn(">Our products, each for one job</h2>", HTML)
         self.assertIn(f'<b class="gold">{n}</b>', HTML)
         self.assertIn(f'data-i="ft0">{n} products', HTML)
-        self.assertNotIn("Six products", HTML); self.assertNotIn("Seven products", HTML)
+        self.assertNotIn("Seven products", HTML); self.assertNotIn("Eight products", HTML); self.assertNotIn("Nine products", HTML)
 
-    def test_home_shows_only_usable_products(self):  # 31 Dec 2026 (Akhil: "Only put finally developed products on the site", then his pick "The 9 usable today"; it replaces his 24 Dec "every developed product")
+    def test_home_shows_only_usable_products(self):  # 2 Jan 2027: 6 consolidated usable products
         home = (SITE / "index.html").read_text(encoding="utf-8")
-        cards = re.findall(r'<article class="pc[ "].*?<h4>([^<]+)</h4>', home)
-        self.assertEqual(sorted(cards), ["Agent Team Template", "BotBhai", "BotBhai Add-ons", "Chart Story", "Free exam notes", "Map Story", "Study tracker", "Tab Lifeboat", "Telugu Deals"])
+        cards = [html.unescape(c) for c in re.findall(r'<article class="pc[ "].*?<h4>([^<]+)</h4>', home)]
+        self.assertEqual(sorted(cards), ["Agent Team Template", "BotBhai & Add-ons", "Exam Kits & Study Tracker", "Map & Chart Story", "Tab Lifeboat", "Telugu Deals"])
         self.assertNotIn("Coming soon", home); self.assertNotIn("Trading Lab", cards)  # Trading Lab is own use, never for sale
         self.assertIn(f'<b class="gold">{len(cards)}</b>', home); self.assertIn(f'data-i="ft0">{len(cards)} products', home)
         section = re.findall(r'id="all-products".*?</section>', home, re.S)[0]
@@ -79,7 +82,7 @@ class Home(unittest.TestCase):
         chat = (SITE / "netlify/functions/chat.mjs").read_text(encoding="utf-8")
         for name in cards:
             self.assertIn(name.lower().removesuffix(" add-ons"), chat.lower(), "the chat must know every product on the home page")
-        self.assertLess(section.index("<h4>Map Story</h4>"), section.index("<h4>BotBhai</h4>"))
+        self.assertLess(section.index("<h4>Map &amp; Chart Story</h4>"), section.index("<h4>BotBhai &amp; Add-ons</h4>"))
         for a in re.findall(r'<article class="pc[ "].*?</article>', section):
             if 'class="pst soon"' in a: self.assertNotRegex(a, r"(?i)\b(buy|pay now|order now|add to cart)\b|₹|\$")
 

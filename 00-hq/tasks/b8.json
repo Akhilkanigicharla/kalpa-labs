@@ -1716,31 +1716,27 @@
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:31+00:00",
-  "updated": "2027-01-02T14:51:40Z",
+  "updated": "2027-01-02T15:20:06Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
+   "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
-  "tries": 0,
-  "vigil_notes": "Reopened 31 Dec: 10 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out.",
+  "tries": 1,
+  "vigil_notes": "FIX:\n- 6 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out",
   "reopened": 1,
   "read": [
    "08-microapps/map-story/SELLING-PLAN.md",
    "00-hq/marketing/launch/map-story-facts.md",
    "08-microapps/map-story/research/research-2026-12-19.md"
   ],
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Ten buyer personas for the ₹499 made-for-you map video.\n\nRanking (1-10): **UNVERIFIED** speculation.\n\n**Group 1**\n1. Exam Teachers (`SELLING-PLAN.md`) — visualizing exam topics — search: \"exam map animation\"\n2. YouTube Explainers (`SELLING-PLAN.md`) — adding visual depth — search: \"YouTube map video\"\n3. Reel Creators (`SELLING-PLAN.md`) — creating high-engagement clips — search: \"map reel animation\"\n4. Exam Kit Developers (`SELLING-PLAN.md`) — adding map-revision reels — search: \"exam kit map video\"\n5. Paid Claude Users (`SELLING-PLAN.md`) — outsourcing video creation — search: \"map video service\"\n\n**Group 2**\n6. History Channels (**UNVERIFIED**) — visualizing historical movements — search: \"history map animation\"\n7. Travel Creators (**UNVERIFIED**) — showing travel routes — search: \"travel route map\"\n8. News Pages (**UNVERIFIED**) — explaining regional news — search: \"news map animation\"\n9. Geography Teachers (**UNVERIFIED**) — visual aids for lessons — search: \"geography lesson maps\"\n10. Documentary Makers (**UNVERIFIED**) — B-roll for documentaries — search: \"documentary map footage\"",
-   "gemma-4-26b-a4b-it"
-  ]
+  "draft_prev": "Ten buyer personas for the ₹499 made-for-you map video.\n\nRanking (1-10): **UNVERIFIED** speculation.\n\n**Group 1**\n1. Exam Teachers (`SELLING-PLAN.md`) — visualizing exam topics — search: \"exam map animation\"\n2. YouTube Explainers (`SELLING-PLAN.md`) — adding visual depth — search: \"YouTube map video\"\n3. Reel Creators (`SELLING-PLAN.md`) — creating high-engagement clips — search: \"map reel animation\"\n4. Exam Kit Developers (`SELLING-PLAN.md`) — adding map-revision reels — search: \"exam kit map video\"\n5. Paid Claude Users (`SELLING-PLAN.md`) — outsourcing video creation — search: \"map video service\"\n\n**Group 2**\n6. History Channels (**UNVERIFIED**) — visualizing historical movements — search: \"history map animation\"\n7. Travel Creators (**UNVERIFIED**) — showing travel routes — search: \"travel route map\"\n8. News Pages (**UNVERIFIED**) — explaining regional news — search: \"news map animation\"\n9. Geography Teachers (**UNVERIFIED**) — visual aids for lessons — search: \"geography lesson maps\"\n10. Documentary Makers (**UNVERIFIED**) — B-roll for documentaries — search: \"documentary map footage\"",
+  "best_rank": 20
  },
  {
   "id": "OW-first-sales-partnerships",
@@ -1751,9 +1747,9 @@
   "details": "From the open-work list (the brain handed it out). Steps: One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide.; read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md; proof: one page with no invented commission; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft invents specific prices (₹299, ₹499) not confirmed in the provided source files.",
   "status": "todo",
   "created": "2027-01-01T02:47:38+00:00",
-  "updated": "2027-01-02T14:55:29Z",
+  "updated": "2027-01-02T15:20:56Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
@@ -1769,12 +1765,10 @@
    "03-kits/institute/README.md",
    "08-microapps/map-story/SELLING-PLAN.md"
   ],
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Partner Note: Map Story & Exam Kits**\n\n**For Exam Teachers**\n\n**What you get**\n- Map Story skill to create visual aids for history and geography.\n- Exam Kits for your students (₹99 per copy for 30+ copies).\n- Visual content for TGPSC, UPSC, and other exam prep.\n\n**What you may say**\n- \"Animated maps for exam preparation.\"\n- \"Exam kits available for TGPSC, UPSC, and more.\"\n- \"Visual study aids for your classes.\"\n\n**What you may not say**\n- \"Free study tools.\"\n- \"Guaranteed exam success.\"\n- \"Maps made from your photos.\"\n\n***\n\n**For Video Editors**\n\n**What you get**\n- Map Story skill for your Claude workflow (requires a paid Claude plan with code execution).\n- Made-for-you videos for your clients (₹499 per video).\n- Fast turnaround—usually ready within 24 hours.\n\n**What you may say**\n- \"Animated map videos for reels and YouTube.\"\n- \"Custom map videos ready within 24 hours.\"\n- \"Map Story skill for Claude users.\"\n\n**What you may not say**\n- \"Turns photos into maps.\"\n- \"No Claude plan needed for the skill.\"\n- \"Free tool.\"\n\n***\n\n**Commission**\n[To be decided]\n\n**The Rules**\n- Always mention the paid Claude plan requirement when discussing the Map Story skill.\n- Made-for-you videos do not require a Claude plan.\n- For India: Payments via Razorpay (UPI/Card).\n- For outside India: Write \"opens soon.\"\n\nVisuals that stick.",
-   "gemma-4-26b-a4b-it"
-  ]
+  "tries": 1,
+  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
+  "draft_prev": "**Partner Note: Map Story & Exam Kits**\n\n**For Exam Teachers**\n\n**What you get**\n- Map Story skill to create visual aids for history and geography.\n- Exam Kits for your students (₹99 per copy for 30+ copies).\n- Visual content for TGPSC, UPSC, and other exam prep.\n\n**What you may say**\n- \"Animated maps for exam preparation.\"\n- \"Exam kits available for TGPSC, UPSC, and more.\"\n- \"Visual study aids for your classes.\"\n\n**What you may not say**\n- \"Free study tools.\"\n- \"Guaranteed exam success.\"\n- \"Maps made from your photos.\"\n\n***\n\n**For Video Editors**\n\n**What you get**\n- Map Story skill for your Claude workflow (requires a paid Claude plan with code execution).\n- Made-for-you videos for your clients (₹499 per video).\n- Fast turnaround—usually ready within 24 hours.\n\n**What you may say**\n- \"Animated map videos for reels and YouTube.\"\n- \"Custom map videos ready within 24 hours.\"\n- \"Map Story skill for Claude users.\"\n\n**What you may not say**\n- \"Turns photos into maps.\"\n- \"No Claude plan needed for the skill.\"\n- \"Free tool.\"\n\n***\n\n**Commission**\n[To be decided]\n\n**The Rules**\n- Always mention the paid Claude plan requirement when discussing the Map Story skill.\n- Made-for-you videos do not require a Claude plan.\n- For India: Payments via Razorpay (UPI/Card).\n- For outside India: Write \"opens soon.\"\n\nVisuals that stick.",
+  "best_rank": 20
  },
  {
   "id": "OW-qr-help-pages",

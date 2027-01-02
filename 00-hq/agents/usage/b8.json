@@ -12,14 +12,11 @@
   "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 2,
   "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 1,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1,
-  "ZAI_API_KEY|glm-4.7-flash": 26
+  "ZAI_API_KEY|glm-4.7-flash": 28
  },
  "date": "2027-01-02",
  "google_date": "2027-01-02",
- "refused": {
-  "GEMINI_API_KEY|gemma-4-31b-it|timeout": 1,
-  "ZAI_API_KEY|glm-4.7-flash|429": 1
- },
+ "refused": {},
  "spent": [],
  "spent_models": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": "2027-01-03T00:00:00Z"
@@ -66,9 +63,9 @@
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   32068,
-   1981,
-   1268
+   38444,
+   2574,
+   3518
   ]
  }
 }

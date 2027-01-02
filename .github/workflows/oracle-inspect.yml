@@ -39,6 +39,6 @@ jobs:
           echo "PUBLIC live terminal running: $(pgrep -fc 'MetaTrader 5/terminal64')"
           REMOTE
           rm -f ~/.ssh/k
-          echo "lines held back: $(grep -vc '^PUBLIC ' /tmp/inspect.txt)"; echo '=== FILE START'
+          h=$(grep -vc '^PUBLIC ' /tmp/inspect.txt); echo "lines held back: $h"; echo '=== FILE START'
           grep -a '^PUBLIC ' /tmp/inspect.txt | cut -c8- | sed -E 's/[0-9]{6,}/<number>/g; s/([0-9]{1,3}\.){3}[0-9]{1,3}/<address>/g' | grep -aivE 'account|login|balance|equity|deal|order|position|profit'
           echo '=== FILE END'

@@ -1,0 +1,11 @@
+{
+ "id": "A671",
+ "title": "Gold: a grid without the copied first order, and the weekend timer fix (pull requests 436, 476)",
+ "next": [
+  "Read runs gold-grid-follow and gold-break-guard, then the real-tick run t4; one recommendation to Akhil before Monday's open; nothing on the demo without his yes"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2027-01-02T02:48:14+00:00",
+ "at": "2027-01-02T02:48:14+00:00"
+}

@@ -3371,7 +3371,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks the requested instruction change and is not fully grounded in the provided files.",
   "status": "todo",
   "created": "2026-12-26T02:47:56+00:00",
-  "updated": "2027-01-02T18:22:58Z",
+  "updated": "2027-01-02T18:53:59Z",
   "kind": "code",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",

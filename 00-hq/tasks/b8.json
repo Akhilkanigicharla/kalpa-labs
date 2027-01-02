@@ -1716,7 +1716,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.; read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md; proof: ten ranked rows, each reason from a file; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2027-01-01T02:47:31+00:00",
-  "updated": "2027-01-02T15:20:06Z",
+  "updated": "2027-01-02T15:32:56Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1736,7 +1736,8 @@
    "08-microapps/map-story/research/research-2026-12-19.md"
   ],
   "draft_prev": "Ten buyer personas for the ₹499 made-for-you map video.\n\nRanking (1-10): **UNVERIFIED** speculation.\n\n**Group 1**\n1. Exam Teachers (`SELLING-PLAN.md`) — visualizing exam topics — search: \"exam map animation\"\n2. YouTube Explainers (`SELLING-PLAN.md`) — adding visual depth — search: \"YouTube map video\"\n3. Reel Creators (`SELLING-PLAN.md`) — creating high-engagement clips — search: \"map reel animation\"\n4. Exam Kit Developers (`SELLING-PLAN.md`) — adding map-revision reels — search: \"exam kit map video\"\n5. Paid Claude Users (`SELLING-PLAN.md`) — outsourcing video creation — search: \"map video service\"\n\n**Group 2**\n6. History Channels (**UNVERIFIED**) — visualizing historical movements — search: \"history map animation\"\n7. Travel Creators (**UNVERIFIED**) — showing travel routes — search: \"travel route map\"\n8. News Pages (**UNVERIFIED**) — explaining regional news — search: \"news map animation\"\n9. Geography Teachers (**UNVERIFIED**) — visual aids for lessons — search: \"geography lesson maps\"\n10. Documentary Makers (**UNVERIFIED**) — B-roll for documentaries — search: \"documentary map footage\"",
-  "best_rank": 20
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-sales-partnerships",

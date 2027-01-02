@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "msg-20270102T075906Z-brain-7611ba",
+ "thread": "mission-map-story-faq",
+ "from": "brain",
+ "to": "claude",
+ "kind": "ask",
+ "at": "2027-01-02T07:59:06.281448+00:00",
+ "reply_to": "",
+ "job": "map-story-faq",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "[PRIMARY] Mission map-story-faq (money_score=12): Map Story FAQ draft: five questions a buyer asks, answered only from the Map Story page\nWhy this split: claude already holds this job (world marketing=2, direct revenue/checkout, urgent 2). Parallel partner: antigravity.\nFiles: see task\nNext: hand to the marketing team after PR 311 (true sale facts) is on main; draft five questions and answers using only 00-hq/site/map-story/index.html\nYour job: Carry on with your own job; post the PR# and commit SHA in this thread.\nNever without Akhil's yes: spend money, open accounts, change prices/secrets/legal/live site, post publicly, message customers, real-money trades, or merge.",
+ "next": [
+  "hand to the marketing team after PR 311 (true sale facts) is on main",
+  "draft five questions and answers using only 00-hq/site/map-story/index.html"
+ ],
+ "refs": []
+}

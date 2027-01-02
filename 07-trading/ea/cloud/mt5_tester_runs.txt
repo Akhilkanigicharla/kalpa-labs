@@ -3,6 +3,6 @@
 # Batch 6 (1-2 Jan night, A672): KalpaOne a6e8700c, the gold brain thread's three settings (sums checked), REAL TICKS, $9,777, tester only.
 # t1 formula alone, t2 formula + grid of up to 3 at 0.5%, t3 formula + grid of up to 5 at 1%. Newest months first.
 # Real ticks run about 1 hour per half year here, so the nine runs go in batches of three (a job stops at 350 minutes).
-real_one KalpaOne One_t1_formula_alone.set 2026.07.01 2026.12.31 4 9777
-real_one KalpaOne One_t2_formula_grid3_05.set 2026.07.01 2026.12.31 4 9777
-real_one KalpaOne One_t3_formula_grid5_10.set 2026.07.01 2026.12.31 4 9777
+real_one KalpaOne One_t1_formula_alone.set 2026.01.01 2026.06.30 4 9777
+real_one KalpaOne One_t2_formula_grid3_05.set 2026.01.01 2026.06.30 4 9777
+real_one KalpaOne One_t3_formula_grid5_10.set 2026.01.01 2026.06.30 4 9777

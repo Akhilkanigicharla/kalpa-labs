@@ -3652,17 +3652,25 @@
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K009",
   "lane": "oldest",
-  "updated": "2027-01-02T02:29:27Z",
+  "updated": "2027-01-02T02:57:14Z",
   "model": "@cf/zai-org/glm-4.7-flash",
   "vmodel": "facts_check",
   "lint_last": [
-   "price ₹1199 is not in the price files or the repo files given"
+   "price ₹1199 is not in the price files or the repo files given",
+   "line 6: name the checklist rule it breaks (L1-L30)",
+   "line 7: name the checklist rule it breaks (L1-L30)",
+   "line 8: name the checklist rule it breaks (L1-L30)",
+   "line 9: name the checklist rule it breaks (L1-L30)",
+   "line 10: name the checklist rule it breaks (L1-L30)",
+   "line 11: name the checklist rule it breaks (L1-L30)",
+   "line 12: name the checklist rule it breaks (L1-L30)"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- price ₹1199 is not in the price files or the repo files given",
-  "draft_prev": "SCORES accuracy=10 usefulness=10 complete=10 rules=8\n\nScope: 00-hq/knowledge/K009.md · Chrome Web Store listing for Tab Lifeboat\n\nFindings (max 10, P0 first):\n1. P0 · L3 · \"Pro (one‑time licence) – $12 / ₹499 /year or $29 / ₹1 199 lifetime\" · Rule: COMPANY FACTS: Nothing is on sale yet; never state a Pro price. · Fix: Remove all Pro pricing.\n2. P0 · L3 · \"Pro Yearly | $12 / ₹499\" · Rule: COMPANY FACTS: Nothing is on sale yet; never state a Pro price. · Fix: Remove the pricing table.\n3. P0 · L24 · \"verified against Dodo Payments’ public endpoint\" · Rule: COMPANY FACTS: India payments are via Razorpay; Dodo Payments is not a verified source. · Fix: Remove reference to Dodo Payments.\n4. P1 · L17 · \"the only Chrome extension that backs up every tab, window and tab‑group\" · Rule: Superlatives require a dated source. · Fix: Change \"the only\" to \"a\".\n5. P1 · L26 · \"All data stays on the device or in your Drive.\" · Rule: Privacy URL must state purpose, retention, deletion route and contact. · Fix: MISSING: Link to https://kalpalabs.dpdns.org/tab-lifeboat/privacy.\n6. P1 · L26 · \"Automatic snapshots every 5 minutes\" · Rule: PRODUCT FACTS: Pro backup is every hour. · Fix: Change \"5 minutes\" to \"every hour\".\n7. P1 · L26 · \"90‑day history\" · Rule: PRODUCT FACTS: Pro has \"longer snapshot history\" but does not specify 90 days. · Fix: Change \"90‑day\" to \"longer\".\n8. P1 · L26 · \"All Pro features on up to 3 devices\" · Rule: COMPANY FACTS: Pro supports up to 12 spaces. · Fix: Change \"3 devices\" to \"12 devices\".\n\nFacts check: Pro prices ($12/₹499 and $29/₹1199) differ from COMPANY FACTS ($19/yr and $36 lifetime) and are not on sale. Pro features (90-day history, 5-min snapshots, 3 devices) differ from PRODUCT FACTS (longer history, hourly snapshots, 12 spaces).\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "tries": 1,
+  "vigil_notes": "Moved to another model after @cf/zai-org/glm-4.7-flash failed this job three times. Last reason: FIX:\n- price ₹1199 is not in the price files or the repo files given\n- line 6: name the checklist rule it breaks (L1-L30)\n- line 7: name the checklist rule it breaks (L1-L30)\n- line 8: name the checklist rule it breaks (L1-L30)\n- line 9: name the checklist rule it breaks (L1-L30)",
+  "moved": true,
+  "avoid_models": [
+   "@cf/zai-org/glm-4.7-flash"
+  ]
  },
  {
   "id": "L-K011",
@@ -3681,6 +3689,20 @@
   "status": "todo",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K011",
-  "lane": "oldest"
+  "lane": "oldest",
+  "updated": "2027-01-02T03:01:21Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- raise accuracy (scored 2 of 5)\n- raise usefulness (scored 2 of 5)\n- raise rules (scored 2 of 5)",
+  "draft_prev": "Scope: 00-hq/knowledge/K011.md · Launch posts for Tab Lifeboat\n\nFindings (max 10, P0 first):\n1. P0 · L3 · \"Pro Yearly $12 / ₹499, Pro Lifetime $29 / ₹1 199\" · Rule: No pricing for products not on sale. · Fix: Remove all Pro pricing.\n2. P0 · L3 · \"Founding Lifetime badge for $19 / ₹899\" · Rule: No pricing for products not on sale. · Fix: Remove this offer.\n3. P1 · L12 · \"daily backups to your own Google Drive\" · Rule: Claims must match product facts. · Fix: Change to \"backup to your own Google Drive every hour\".\n4. P1 · L12 · \"automatic snapshots every 5 minutes, a 90-day history\" · Rule: Claims must match product facts. · Fix: Change to \"longer snapshot history\".\n5. P1 · L12 · \"verified against Dodo Payments\" · Rule: No unverified facts. · Fix: Remove mention of Dodo Payments.\n\nFacts check:\n- Pro pricing: Fails (COMPANY FACTS: \"Nothing is on sale yet\"; \"Never state a Pro price\")\n- Pro features: Fails (Daily vs Hourly; 90-day/5-min not in facts)\n- Free plan: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - Pricing structures and payment provider mentions.",
+  "best_rank": 9
  }
 ]

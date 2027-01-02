@@ -21,7 +21,7 @@ double DayAtr(const int n = 20)
 void Signal(const int part, const int side, const double stop, const double dist, const double goalR)
   {
    double c1 = iClose(_Symbol, PERIOD_D1, 1), share = part == 0 ? InpW_ASIA : part == 1 ? InpW_H4 : part == 2 ? InpW_MS : InpW_FIVE, scale = InpMedianAtrPct > 0 && c1 > 0 ? MathMin(1.5, MathMax(0.5, InpMedianAtrPct / (DayAtr() / c1))) : 1.0;
-   for(int way = 0; way < 4; way++) { SWant w = Want(10 * way + part, side, stop, dist, InpFormulaRisk * share * scale); w.goalR = way == 3 ? 0 : goalR; if(way == 1) w.orders = InpGridOrders; if(way == 3) { w.both = true; w.units = 6; } Open(w); }
+   for(int way = 0; way < 4; way++) { if(way == 1 && InpGridFollows && InpGridWay == 2) continue; SWant w = Want(10 * way + part, side, stop, dist, InpFormulaRisk * share * scale); w.goalR = way == 3 ? 0 : goalR; if(way == 1) w.orders = InpGridOrders; if(way == 3) { w.both = true; w.units = 6; } Open(w); }
   }
 
 bool Gate()

@@ -177,7 +177,7 @@ bool OppositeOpen(const int side)
 
 void Enter(const int part, const int side, double stop, const double dist, const double goalR)
   {
-   if(Mine(part)) return;
+   if(Mine(part) || (InpGridFollow > 0 && InpGridWay == 2 && InpGrid > 1)) return;   // a grid that follows the formula opens no first order of its own
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), e = side > 0 ? ask : bid; if(stop <= 0) stop = e - side * dist;
    double R = side * (e - stop), w = part == P_ASIA ? InpW_ASIA : part == P_H4 ? InpW_H4 : part == P_MS ? InpW_MS : InpW_FIVE, eq = AccountInfoDouble(ACCOUNT_EQUITY); int opened, lost; Today(opened, lost, part);
    string why = Killed() ? "kill switch" : OppositeOpen(side) ? "the firm forbids a buy and a sell at once" : R < 1.5 ? "stop too near" : ask - bid > InpMaxSpread ? "spread" : opened >= InpMaxDay ? "trades a day" : lost >= 2 ? "two losers today" : eq - dayStart <= -InpDayStopPct / 100 * dayStart ? "day stop" : "";

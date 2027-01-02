@@ -11833,19 +11833,21 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-02T10:52:57Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2027-01-02T11:24:10Z",
+  "model": "gemini-4-hydrogen",
   "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
-   "rules": 5
+   "rules": 4
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
-  "draft_prev": "POST 1 | channels: telegram\nStop guessing on airspace regulations and Remote ID rules.\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Study Remote ID, airspace, and METAR weather reports.\n3. Use the 60-question practice exam to test your knowledge.\nLINK_HERE\n\nPOST 2 | channels: telegram\nStruggling with complex calculations for the FAA Part 107 exam?\n1. Introducing the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Review worked calculations for the US commercial drone license.\n3. Practice with a full 60-question exam.\nLINK_HERE\n\nPOST 3 | channels: telegram\nMove from confusing airspace rules to clear exam prep.\n1. Meet the FAA Part 107 Remote Pilot Study Guide 2027.\n2. Read the complete 19,596-word guide for the US commercial drone license.\n3. Study METARs, airspace, and Remote ID rules.\nLINK_HERE",
-  "best_rank": 20
+  "tries": 1,
+  "vigil_notes": "Moved to another model after gemini-4-hydrogen failed this job three times. Last reason: FIX:  \n- Add “Kalpa Labs’ own” before the product name in each post so the product is identified as Kalpa Labs’ own.  \n- Ensure each post explicitly states it is Kalpa Labs’ own product.  \n- Keep the LINK_HERE placeholder unchanged.  \n- Verify no banned words or extra exclamation marks are present.  \n- Confirm each post stays within the required word limits.",
+  "moved": true,
+  "avoid_models": [
+   "gemini-4-hydrogen"
+  ]
  },
  {
   "id": "M-b8-map-story-2026w53-backcheck",
@@ -11871,7 +11873,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-telugu.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-hindi.md"
   ],
-  "updated": "2027-01-02T10:55:06Z",
+  "updated": "2027-01-02T11:26:56Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",
   "role": "mkt-gate",
@@ -11884,7 +11886,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
   "draft_prev": "POST 1 TE: OK | back: Map animations don't need high cost or technical knowledge; add the skill to Claude without installing, use code execution on a paid plan, or choose a made-for-you video.\nPOST 1 HI: OK | back: Making map animations is no longer expensive or difficult; add the skill to Claude without installing, use code execution on a paid plan, or choose a made-for-you video.\nPOST 2 TE: OK | back: Two ways to get vintage map videos: use English, Telugu, or Hindi subtitles with the Map Story skill on a paid Claude plan, or request a made-for-you video without a plan.\nPOST 2 HI: OK | back: Two ways to get vintage map videos: use English, Telugu, or Hindi subtitles with the Map Story skill on a paid Claude plan, or request a made-for-you video without a plan.\nPOST 3 TE: OK | back: Don't pay high fees for simple map explainers; use the Map Story skill on a paid Claude plan for history topics like the Salt March, or order a made-for-you video with subtitles.\nPOST 3 HI: OK | back: Don't pay heavy fees for simple map explainers; use the Map Story skill on a paid Claude plan for history topics like the Salt March, or order a made-for-you video with subtitles.",
-  "best_rank": 20
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-chart-story-2026w53-competitor",

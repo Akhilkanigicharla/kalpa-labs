@@ -50,6 +50,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MS_LOAD_KEY: ${{ secrets.MS_LOAD_KEY }}   # private count of open video orders (customer reserve)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 00-hq/tools/ceo_autopilot.py --sales "$RUNNER_TEMP/sales.json" --dry-run
       # 25 Dec 2026 (one morning message): the note is no longer sent here. It is saved in 00-hq/log/ceo/<date>.md and the
@@ -60,6 +61,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MS_LOAD_KEY: ${{ secrets.MS_LOAD_KEY }}   # private count of open video orders (customer reserve)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 00-hq/tools/ceo_autopilot.py --sales "$RUNNER_TEMP/sales.json" --decide-to "$RUNNER_TEMP/picks.json"
       - name: Give the tasks to the agent teams

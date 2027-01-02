@@ -436,6 +436,7 @@ jobs:
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_map_story.py
           npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_orders.py    # paid orders that got stuck, failed or must be deleted
+          /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_usage_log.py   # model use counted for everyone, capped per order (customer reserve)
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_service.py   # order worker: fake models + local Blobs server
           /tmp/mapstory/bin/python 08-microapps/chart-story/tests/test_chart_story.py   # b8 Chart Story skill: races, lines, number formats, resume, GIF, zip
       - name: Expo app, tsc + Jest (A36)

@@ -269,3 +269,28 @@ export async function skillFile(req, { env = process.env, store, ip, fetchImpl =
   return new Response(zip, { status: 200, headers: { "content-type": "application/zip", "cache-control": "private, no-store",
     "content-disposition": `attachment; filename="${name}"`, "x-content-type-options": "nosniff" } });
 }
+
+// GET /map-story/api/load -> {open, at}: how many paid video orders are waiting or being made (2 Jan 2027). The company's
+// agents and the brain read it to size the free model allowance they keep back for customer orders (00-hq/agents/quota_share.py).
+// Private: the count is our sales volume, so it answers only with the key from the site setting MS_LOAD_KEY in the x-kalpa-key
+// header (the same value is a GitHub secret for the agents and an env line for the brain), and 404 to anyone else. Only a
+// count: no order, brief or payment ID. Every order is read (Netlify's list fetches all pages); cached a minute.
+const OPEN = new Set(["queued", "drafting", "rendering", "revise"]);
+let loadCache = null;
+// In: the request (x-kalpa-key header) and {store, ip, env, now}. Out: 200 {open, at}, 404, 429 or 503.
+export async function openLoad(req, { store, ip, env = process.env, now = Date.now() } = {}) {
+  if (limited(ip, now, "ms-load", 30)) return json(429, { error: "Too many checks. Please wait a minute." });
+  const key = String(env.MS_LOAD_KEY || "");
+  if (key.length < 16 || !same(req.headers.get("x-kalpa-key") || "", key)) return json(404, { error: "Not found." });
+  const priv = { "cache-control": "private, no-store" };
+  if (loadCache && now - loadCache.at < 60_000) return json(200, loadCache, priv);
+  let open = 0;
+  try {
+    const { blobs } = await store.list({ prefix: "order:" });
+    for (const b of blobs || []) { const o = (await getJson(store, b.key)).v; if (o && OPEN.has(o.state)) open += 1; }
+  } catch { return json(503, { error: "The order book can't be read just now." }); }
+  loadCache = { open, at: now };
+  return json(200, loadCache, priv);
+}
+// For tests: forget the cached count.
+export const _resetLoad = () => { loadCache = null; };

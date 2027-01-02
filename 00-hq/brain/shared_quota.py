@@ -30,6 +30,20 @@ OR_DAY = 50                 # requests; whole key
 BACKGROUND = 0.85           # the brain's own jobs stop here; the rest of the day is Akhil's
 EVERY = timedelta(minutes=10)
 CF_GUESS = 360              # neurons for a call whose tokens nobody wrote down (a 7K-in / 2K-out gpt-oss-120b answer)
+# Customer orders first (2 Jan 2027): room for paid Map Story videos that the brain's background jobs may not use; Akhil's own
+# questions (quick) always get through. Copies of 00-hq/agents/quota_share.py (the brain is installed without that folder);
+# test_shared_quota.py checks they match. Room for every open order plus SPARE orders, each PER_ORDER = the most one order
+# may use over all its tries (the video worker refuses a model past it); in the last RELEASE_HOURS before 00:00 UTC only
+# the open orders'. The open count comes from the site (LOAD_URL, private: the MS_LOAD_KEY env line is sent as x-kalpa-key),
+# read with the teams' files; what orders spent is in the teams' folder too (usage/mapstory.json).
+PER_ORDER = {"GROQ_API_KEY|openai/gpt-oss-120b": (6, 28_000), "GROQ_API_KEY|qwen/qwen3.8-27b": (4, 8_000), "CLOUDFLARE_API_TOKEN": (6, 1_800)}
+SPARE, RELEASE_HOURS = 1, 3
+LOAD_URL = "https://kalpalabs.dpdns.org/map-story/api/load"
+LOAD_KEY_ENV = "MS_LOAD_KEY"
+
+
+def orders_kept(open_orders, hour_utc):
+    return max(0, open_orders) + (0 if hour_utc >= 24 - RELEASE_HOURS else SPARE)
 NEURONS = {  # per million tokens: (in, out)
     "@cf/openai/gpt-oss-120b": (31818, 68182), "@cf/openai/gpt-oss-20b": (18182, 27273),
     "@cf/zai-org/glm-4.7-flash": (5500, 36400), "@cf/google/gemma-4-26b-a4b-it": (9091, 27273),
@@ -91,13 +105,20 @@ class Shared:
 
     def __init__(self, env, call=http, clock=now_utc):
         self.env, self.call, self.clock = env, call, clock
-        self.files, self.shas, self.read_at, self.day = {}, {}, None, team_day({})
+        self.files, self.shas, self.read_at, self.day, self.kept = {}, {}, None, team_day({}), SPARE
+        self.noted = set()   # models the reserve alone turned away since the last read (logged once each)
 
     def refresh(self, force=False):
         now = self.clock()
         if not force and self.read_at and now - self.read_at < EVERY:
             return self.day
         self.read_at = now
+        try:  # open paid video orders; unreadable (no key, site down or not updated yet) counts as none, SPARE keeps one
+            st, j = self.call("GET", LOAD_URL, {"x-kalpa-key": self.env[LOAD_KEY_ENV]}, timeout=5, tries=1)
+            n = int(j["open"]) if st == 200 and isinstance(j, dict) else 0
+        except Exception:  # noqa: BLE001
+            n = 0
+        self.kept, self.noted = orders_kept(n, now.hour), set()
         tok = self.env.get("GH_TOKEN") or self.env.get("GITHUB_TOKEN")
         hdr = {"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {tok}"} if tok else {})}
         st, listing = self.call("GET", LIST, hdr, timeout=8, tries=1)
@@ -123,6 +144,14 @@ class Shared:
         self.day = team_day(self.files, now)
         return self.day
 
+    def _kept(self, name, ok, ok_without_reserve):
+        """ok, and one log line when the customer orders' reserve, and nothing else, turned this model away."""
+        if not ok and ok_without_reserve and name not in self.noted:
+            self.noted.add(name)
+            import sys
+            print(f"shared_quota: {name} kept for customer orders ({self.kept} kept), not used by the brain's own job", file=sys.stderr)
+        return ok
+
     def room(self, m, own, quick):
         """May the brain ask model m now? own = the brain's own day: {"calls": {model: n}, "tok": {model: [in, out]},
         "cf_neurons": n, "or_calls": n} (models.Models.own). quick = Akhil is waiting in the chat."""
@@ -135,9 +164,14 @@ class Shared:
         if prov == GROQ:
             t = day["tokens"].get(f"{key}|{name}", [0, 0])
             used_tok = sum(t) + sum(own.get("tok", {}).get(name, [0, 0]))
-            return mine + day["calls"].get(f"{key}|{name}", 0) < GROQ_DAY[0] * share and used_tok < GROQ_DAY[1] * share
+            rc, rt = (0, 0) if quick else (self.kept * x for x in PER_ORDER.get(f"{key}|{name}", (0, 0)))
+            calls = mine + day["calls"].get(f"{key}|{name}", 0)
+            return self._kept(name, calls < (GROQ_DAY[0] - rc) * share and used_tok < (GROQ_DAY[1] - rt) * share,
+                              calls < GROQ_DAY[0] * share and used_tok < GROQ_DAY[1] * share)
         if prov == CF:
-            return own.get("cf_neurons", 0) + day["neurons"] < CF_DAY * share
+            keep = 0 if quick else self.kept * PER_ORDER[CF][1]   # neurons: a whole video made on Cloudflare
+            spent = own.get("cf_neurons", 0) + day["neurons"]
+            return self._kept(name, spent < (CF_DAY - keep) * share, spent < CF_DAY * share)
         if prov == OR:
             return own.get("or_calls", 0) + day["or_calls"] < OR_DAY * share
         if m.get("real_cap"):

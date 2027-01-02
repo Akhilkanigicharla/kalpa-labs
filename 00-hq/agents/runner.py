@@ -305,7 +305,7 @@ def day_totals(folder=USAGE_DIR, skip=None):
 
 
 def load_usage(world, folder=USAGE_DIR):
-    RUN_SKIP.clear()
+    RUN_SKIP.clear(); quota_share.refresh(folder=folder, world=world) if folder == USAGE_DIR else None  # customer orders first
     own = {}
     try:
         own = json.load(open(os.path.join(folder, world + ".json"), encoding="utf-8"))
@@ -365,10 +365,10 @@ def model_out(key, model):
 
 def at_cap(key, model):
     (m, p), w = used(key, model), USAGE.get("world")  # drafting teams stop at 60% of a day (quota_share.py)
-    if model_out(key, model) or tokens_today(key, model) >= 0.95 * quota_share.allowed(CAP_TOKENS_MODEL.get(key, 10**12), w):
+    if model_out(key, model) or quota_share.over(tokens_today(key, model) / 0.95, CAP_TOKENS_MODEL.get(key, 10**12), w, key, model, "tokens"):
         return True
-    return (m >= quota_share.allowed(min(CAP_MODEL.get(key, 10**9), CAP_MODEL_ID.get(model, 10**9)), w)
-            or p >= quota_share.allowed(CAP_PROVIDER.get(key, 10**9), w) or quota_share.team_full(key, model, m, p, w))
+    return (quota_share.over(m, min(CAP_MODEL.get(key, 10**9), CAP_MODEL_ID.get(model, 10**9)), w, key, model)
+            or p >= quota_share.allowed(CAP_PROVIDER.get(key, 10**9), w) or quota_share.team_full(key, model, m, p, w, USAGE))
 
 
 RUN_SKIP = set()  # providers (key) or models (key|model) that are busy or still rate-limited: skipped until the next run

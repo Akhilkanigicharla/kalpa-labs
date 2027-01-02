@@ -23,7 +23,7 @@ def team(calls, tokens=None, date="2026-12-25", google="2026-12-24", closed=None
 def shared(files):
     s = S.Shared({}, call=Fake(), clock=lambda: NOW)
     s.read_at, s.files = NOW, files
-    s.day = S.team_day(files, NOW)
+    s.day, s.kept = S.team_day(files, NOW), 0   # no room kept for customer orders here: those cases are in CustomerOrders
     return s
 
 
@@ -88,14 +88,14 @@ class Refresh(unittest.TestCase):
         listing = [{"name": "b1.json", "sha": "a", "download_url": "https://raw/b1.json"}, {"name": "README.md", "sha": "r"}]
         fake = Fake([("GET", r"contents/00-hq/agents/usage", (200, listing)),
                      ("GET", r"raw/b1\.json", (200, json.dumps(team({"GROQ_API_KEY|openai/gpt-oss-120b": 7}))))])
-        s = S.Shared({}, call=fake, clock=lambda: t[0])
+        s = S.Shared({"MS_LOAD_KEY": "k"}, call=fake, clock=lambda: t[0])
         self.assertEqual(s.refresh()["calls"]["GROQ_API_KEY|openai/gpt-oss-120b"], 7)
         n = len(fake.calls)
         s.refresh()
         self.assertEqual(len(fake.calls), n)  # within 10 minutes: no new read
         t[0] = NOW + timedelta(minutes=11)
         s.refresh()
-        self.assertEqual(len(fake.calls), n + 1)  # listing only: b1.json's sha did not change
+        self.assertEqual(len(fake.calls), n + 2)  # the open-orders count and the listing: b1.json's sha did not change
         fake.table[0] = ("GET", r"contents/00-hq/agents/usage", (502, {}))
         t[0] = NOW + timedelta(minutes=22)
         self.assertEqual(s.refresh()["calls"]["GROQ_API_KEY|openai/gpt-oss-120b"], 7)
@@ -135,6 +135,63 @@ class InTheBrain(unittest.TestCase):
     def test_next_reset_on_each_clock(self):
         self.assertEqual(models.next_reset({}, NOW), 19 * 60 + 1)                      # 00:00 UTC
         self.assertEqual(models.next_reset({"resets": "pacific"}, NOW), 3 * 60 + 1)     # 08:00 UTC = midnight Pacific
+
+
+class CustomerOrders(unittest.TestCase):
+    """2 Jan 2027: room kept for paid Map Story videos; Akhil's questions always get through."""
+    def test_same_numbers_as_the_agents(self):
+        import importlib.util, os
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agents", "quota_share.py")
+        spec = importlib.util.spec_from_file_location("agents_quota_share", path)
+        q = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(q)
+        self.assertEqual((S.PER_ORDER, S.SPARE, S.RELEASE_HOURS, S.LOAD_URL, S.LOAD_KEY_ENV, S.CF_DAY, S.CF_GUESS),
+                         (q.PER_ORDER, q.SPARE, q.RELEASE_HOURS, q.LOAD_URL, q.LOAD_KEY_ENV, q.CF_DAY, q.CF_GUESS))
+        self.assertEqual({k: v for k, v in S.NEURONS.items() if k in q.NEURONS}, q.NEURONS)
+
+    def test_background_jobs_leave_room_for_open_orders_plus_one_and_akhil_always_gets_through(self):
+        s = shared({"t.json": team({"GROQ_API_KEY|openai/gpt-oss-120b": 1}, {"GROQ_API_KEY|openai/gpt-oss-120b": [100_000, 0, 0]})})
+        keep = S.PER_ORDER["GROQ_API_KEY|openai/gpt-oss-120b"][1]
+        s.kept = 1
+        self.assertEqual(s.room(GQ, own(), quick=False), 100_000 < (200_000 - keep) * 0.85)
+        s.kept = 3   # two open orders plus one
+        self.assertEqual(s.room(GQ, own(), quick=False), 100_000 < (200_000 - 3 * keep) * 0.85)
+        self.assertTrue(s.room(GQ, own(), quick=True))
+
+    def test_open_count_from_the_site_and_released_before_the_reset(self):
+        fake = Fake([("GET", r"map-story/api/load", (200, {"open": 2})), ("GET", r"contents/00-hq/agents/usage", (200, []))])
+        s = S.Shared({"MS_LOAD_KEY": "k"}, call=fake, clock=lambda: NOW)
+        s.refresh()
+        self.assertEqual(s.kept, 3)
+        late = S.Shared({"MS_LOAD_KEY": "k"}, call=fake, clock=lambda: NOW.replace(hour=22))
+        late.refresh()
+        self.assertEqual(late.kept, 2)
+        down = S.Shared({}, call=Fake([("GET", r"contents/00-hq/agents/usage", (200, []))]), clock=lambda: NOW)
+        down.refresh()
+        self.assertEqual(down.kept, S.SPARE)
+        nokey = S.Shared({}, call=fake, clock=lambda: NOW)   # no key: the private count is not asked for, SPARE stays
+        nokey.refresh()
+        self.assertEqual(nokey.kept, S.SPARE)
+
+    def test_the_key_goes_in_the_header(self):
+        seen = []
+        def call(method, url, headers=None, body=None, timeout=30, tries=3, raw=False):
+            seen.append((url, dict(headers or {})))
+            return (200, {"open": 0}) if "load" in url else (200, [])
+        S.Shared({"MS_LOAD_KEY": "secret-value"}, call=call, clock=lambda: NOW).refresh()
+        self.assertEqual([h for u, h in seen if "load" in u][0]["x-kalpa-key"], "secret-value")
+
+    def test_cloudflare_keeps_a_whole_video_and_the_log_says_so_once(self):
+        import io, contextlib
+        s = shared({"t.json": team({"CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 18})})   # 6,480 neurons
+        s.kept = 1
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertFalse(s.room(CFM, own(cf=1000), quick=False))   # 7,480 >= (10,000 - 1,800) x 0.85 = 6,970
+            self.assertFalse(s.room(CFM, own(cf=1000), quick=False))
+        self.assertEqual(err.getvalue().count("kept for customer orders"), 1)
+        s.kept = 0
+        self.assertTrue(s.room(CFM, own(cf=1000), quick=False))        # 7,480 < 8,500 with no order to keep room for
 
 
 if __name__ == "__main__":

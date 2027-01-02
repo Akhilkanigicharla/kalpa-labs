@@ -76,5 +76,80 @@ class Share(unittest.TestCase):
         self.assertFalse(Q.gone_today(429, "per minute") or Q.gone_today(503, "daily"))
 
 
+class CustomerOrdersFirst(unittest.TestCase):
+    """2 Jan 2027: a moving part of each free day is kept for paid Map Story videos (quota_share.PER_ORDER)."""
+    def tearDown(self):
+        Q.KEPT, Q.BASE_NEURONS = Q.SPARE, 0.0
+        Q.NOTED.clear()
+
+    def test_room_for_one_order_at_all_times_and_every_open_order_plus_one(self):
+        self.assertEqual(Q.orders_kept(0, 10), 1)
+        self.assertEqual(Q.orders_kept(3, 10), 4)
+
+    def test_released_in_the_last_hours_before_the_reset(self):
+        self.assertEqual(Q.orders_kept(0, 21), 0)
+        self.assertEqual(Q.orders_kept(2, 23), 2)   # open orders keep their room to the end of the day
+
+    def test_count_from_the_site_with_the_private_key_and_no_false_alarm_when_it_cannot_be_read(self):
+        import datetime
+        ten = datetime.datetime(2027, 1, 2, 10, tzinfo=datetime.timezone.utc)
+        sent = []
+        def site(url, hdr):
+            sent.append(hdr)
+            return b'{"open": 2}'
+        self.assertEqual(Q.refresh(fetch=site, now=ten, env={"MS_LOAD_KEY": "k"}), 3)
+        self.assertEqual(sent[0]["x-kalpa-key"], "k")
+        self.assertEqual(Q.refresh(fetch=site, now=ten, env={}), 1)   # no key: the count is not asked for, SPARE stays
+        def down(u, h):
+            raise OSError("down")
+        self.assertEqual(Q.refresh(fetch=down, now=ten, env={"MS_LOAD_KEY": "k"}), 1)
+
+    def test_every_user_stops_short_of_it(self):
+        Q.KEPT = 1
+        groq, day = "GROQ_API_KEY", 200_000
+        keep = Q.PER_ORDER[f"{groq}|openai/gpt-oss-120b"][1]
+        for world in ("b1", "marketing", "autoship", "brain", None):
+            self.assertLessEqual(Q.allowed(day, world, groq, "openai/gpt-oss-120b", "tokens"), day - keep, world)
+        self.assertEqual(Q.allowed(day, None, groq, "openai/gpt-oss-20b", "tokens"), day)   # a model the videos don't use
+        Q.KEPT = 0
+        self.assertEqual(Q.allowed(day, None, groq, "openai/gpt-oss-120b", "tokens"), day)
+
+    def test_cloudflare_is_counted_in_neurons_and_kept_for_a_whole_video(self):
+        Q.KEPT = 1
+        m = "@cf/openai/gpt-oss-120b"
+        row = {"calls": {f"{Q.CF}|{m}": 10}, "tokens": {f"{Q.CF}|{m}": [70_000, 20_000, 0]}}
+        self.assertAlmostEqual(Q.day_neurons(row), (70_000 * 31818 + 20_000 * 68182) / 1e6)
+        self.assertEqual(Q.day_neurons({"calls": {f"{Q.CF}|{m}": 2}}), 2 * Q.CF_GUESS)   # no tokens written down
+        Q.BASE_NEURONS = Q.CF_DAY - Q.PER_ORDER[Q.CF][1] - 1
+        self.assertFalse(Q.team_full(Q.CF, m, 0, 0, "brain", {}))
+        Q.BASE_NEURONS += 2
+        self.assertTrue(Q.team_full(Q.CF, m, 0, 0, "brain", {}))     # the last 1,800 neurons are the order's
+        self.assertTrue(Q.team_full(Q.CF, m, 0, 0, None, {}))
+        Q.KEPT, Q.BASE_NEURONS = 0, 100
+        self.assertFalse(Q.team_full(Q.CF, m, 0, 0, "b1", {}))
+        Q.BASE_NEURONS = Q.TEAM_NEURONS
+        self.assertTrue(Q.team_full(Q.CF, m, 0, 0, "b1", {}))        # drafting teams still stop at their own part
+
+    def test_refresh_adds_up_the_other_worlds_neurons(self):
+        import datetime, json as _json, tempfile, os as _os
+        d = tempfile.mkdtemp()
+        day = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+        for w in ("b1", "mapstory", "b2"):
+            with open(_os.path.join(d, w + ".json"), "w") as fh:
+                _json.dump({"date": day, "calls": {f"{Q.CF}|@cf/openai/gpt-oss-20b": 1}, "tokens": {}}, fh)
+        Q.refresh(fetch=lambda u, h: b'{"open": 0}', folder=d, world="b2", env={"MS_LOAD_KEY": "k"})
+        self.assertEqual(Q.BASE_NEURONS, 2 * Q.CF_GUESS)   # b1 and the video worker, not b2's own file
+
+    def test_the_log_says_when_the_reserve_alone_refused(self):
+        import io, contextlib
+        Q.KEPT = 1
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertTrue(Q.over(95, 100, None, "GROQ_API_KEY", "openai/gpt-oss-120b"))   # 100 - 6 kept = 94
+            self.assertTrue(Q.over(96, 100, None, "GROQ_API_KEY", "openai/gpt-oss-120b"))   # said once per run
+            self.assertTrue(Q.over(100, 100, None, "GROQ_API_KEY", "qwen/qwen3.8-27b"))     # the day itself is used up
+        self.assertEqual(out.getvalue().count("reserve:"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

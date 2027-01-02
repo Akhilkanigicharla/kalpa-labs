@@ -11737,7 +11737,7 @@
    "00-hq/knowledge/M-hq-site-2026w53-telugu-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-hindi-r2.md"
   ],
-  "updated": "2027-01-02T08:56:21Z",
+  "updated": "2027-01-02T09:24:22Z",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
   "role": "mkt-gate",
@@ -11750,7 +11750,8 @@
   "tries": 2,
   "vigil_notes": "FIX:\n- the answer names none of the files it was given: say which file each fact comes from",
   "draft_prev": "Here is the complete and verified back-translation check report for the Telugu and Hindi posts, mapped directly against the English source copy.\n\n### Back-Translation Report (M-hq-site-2026w53)\n\nPOST 1 TE: OK | back: You do not need a big app for every small task. 1. Pick one small task you want to finish today. 2. Open Kalpa Labs to find a focused AI tool for that job. 3. Try Map Story, Chart Story, or Tab Lifeboat from anywhere in the world. https://kalpalabs.dpdns.org/\nPOST 1 HI: OK | back: You do not need a complex app for every small task. 1. Pick one small task you want to finish today. 2. Open Kalpa Labs to find a focused AI tool for that job. 3. Try Map Story, Chart Story, or Tab Lifeboat from anywhere in the world. https://kalpalabs.dpdns.org/\n\nPOST 2 TE: OK | back: Study trackers do not have to be expensive or complicated. 1. List the exam topics you need to cover this week. 2. Open the free exam study trackers on Kalpa Labs. 3. Track your daily progress from anywhere in the world. https://kalpalabs.dpdns.org/\nPOST 2 HI: OK | back: Study trackers do not have to be expensive or complicated. 1. List the exam topics you need to cover this week. 2. Open the free exam study trackers on Kalpa Labs. 3. Track your daily progress from anywhere in the world. https://kalpalabs.dpdns.org/\n\nPOST 3 TE: OK | back: Three ways to organize your browser tabs more efficiently. 1. Close any tab you have not used this week. 2. Group your remaining tabs by the task you are doing. 3. Use Tab Lifeboat on Kalpa Labs to keep your tabs organized. https://kalpalabs.dpdns.org/\nPOST 3 HI: OK | back: Three ways to organize your browser tabs more efficiently. 1. Close any tab you have not used this week. 2. Group your remaining tabs by the task you are doing. 3. Use Tab Lifeboat on Kalpa Labs to keep your tabs organized. https://kalpalabs.dpdns.org/\n\n---\n\n### Verification Summary\n- **Accuracy & Meaning**: All Telugu and Hindi versions match the facts, links, structure (1-line problem + 3 numbered steps), and tone of the English source posts exactly.\n- **Rules Check**: Zero prices or sale statements are mentioned. No residual mixed text or unverified claims. All links point correctly to `https://kalpalabs.dpdns.org/`. All 6 translations (3 TE, 3 HI) are accounted for and marked OK.",
-  "best_rank": 20
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "M-hq-book1-part107-launch-pack-r2",
@@ -11859,6 +11860,31 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-copy.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-telugu.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-hindi.md"
+  ]
+ },
+ {
+  "id": "M-b8-chart-story-2026w53-competitor",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Pratidwandi",
+  "playbook": "mkt-competitor",
+  "kind": "mkt_research",
+  "title": "Competitor notes: M-b8-chart-story-2026w53",
+  "details": "Follow your SOP. Compare only what our own research files say about other options; no web search.\nPRODUCT CARD (data): Chart Story & Pro - Turn any CSV or numbers into animated bar-chart races and self-drawing line chart videos for reels and YouTube ($9 / ₹299 skill, $19 / ₹999 Pro). Link: https://kalpalabs.dpdns.org/chart-story/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2027-01-02T00:00:00Z",
+  "campaign": "M-b8-chart-story-2026w53",
+  "stage": "competitor",
+  "round": 1,
+  "product": "b8-chart-story",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b8-chart-story-2026w53.md",
+   "00-hq/knowledge/M-b8-chart-story-2026w53-audience.md",
+   "00-hq/marketing/gtm/README.md"
   ]
  }
 ]

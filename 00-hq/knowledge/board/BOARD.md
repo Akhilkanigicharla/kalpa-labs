@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-30T00:55 | marketing | handoff | M-hq-site-2026w53-hooks | Ankush | Scout -> Ankush |
 | 2026-12-30T01:55 | marketing | handoff | M-b8-map-story-2026w53-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-30T02:52 | marketing | handoff | M-hq-book1-part107-launch-copy | Kavi | Ankush -> Kavi |
 | 2026-12-30T05:21 | marketing | handoff | M-hq-site-2026w53-copy | Kavi | Ankush -> Kavi |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2027-01-01T09:21 | marketing | handoff | M-hq-book1-part107-launch-copy-r3 | Kavi | legal findings back to Kavi |
 | 2027-01-01T12:32 | autopilot | blocked | 20270103-tg-study | marketing | legal review blocked: 1. P0 · L25 · "Struggling to keep track of your exam prep?" · Rule: No misleading exam prep or outcome guarantees/pressure claims · Fix: <none needed for L25 specifically, wait> |
 | 2027-01-01T15:39 | marketing | handoff | M-b8-map-story-2026w53-backcheck | Setu | Bhasha + Vani -> Setu |
+| 2027-01-02T09:22 | marketing | handoff | M-b8-chart-story-2026w53-competitor | Pratidwandi | Janata -> Pratidwandi |

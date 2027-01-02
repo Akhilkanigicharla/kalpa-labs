@@ -1,11 +1,11 @@
 {
  "id": "A671",
- "title": "Gold: a grid without the copied first order, and the weekend timer fix (pull requests 436, 476)",
+ "title": "Gold: real-price recommendation and one brain swap",
  "next": [
-  "Read runs gold-grid-follow and gold-break-guard, then the real-tick run t4; one recommendation to Akhil before Monday's open; nothing on the demo without his yes"
+  "1) After Sunday 2:40 PM IST relearn: run gold-brain-pair, show both unseen-week results, one swap. 2) When MetaTrader's 2025 and early 2026 tick reports are in: two-answer recommendation (demo on Monday, real money). 3) Drafts 476, 478, 479, 480 wait for the owner's yes; 481 waits for three more jobs."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2027-01-02T02:48:14+00:00",
+ "touched": "2027-01-02T03:45:14+00:00",
  "at": "2027-01-02T02:48:14+00:00"
 }

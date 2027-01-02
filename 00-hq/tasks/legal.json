@@ -3679,24 +3679,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K011",
   "lane": "oldest",
-  "updated": "2027-01-02T07:52:49Z",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "updated": "2027-01-02T08:28:02Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "legal-contracts",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- raise accuracy (scored 2 of 5)\n- raise usefulness (scored 2 of 5)\n- raise rules (scored 2 of 5)",
-  "draft_prev": "Scope: 00-hq/knowledge/K011.md · Launch posts for Tab Lifeboat\n\nFindings (max 10, P0 first):\n1. P0 · L3 · \"Pro Yearly $12 / ₹499, Pro Lifetime $29 / ₹1 199\" · Rule: No pricing for products not on sale. · Fix: Remove all Pro pricing.\n2. P0 · L3 · \"Founding Lifetime badge for $19 / ₹899\" · Rule: No pricing for products not on sale. · Fix: Remove this offer.\n3. P1 · L12 · \"daily backups to your own Google Drive\" · Rule: Claims must match product facts. · Fix: Change to \"backup to your own Google Drive every hour\".\n4. P1 · L12 · \"automatic snapshots every 5 minutes, a 90-day history\" · Rule: Claims must match product facts. · Fix: Change to \"longer snapshot history\".\n5. P1 · L12 · \"verified against Dodo Payments\" · Rule: No unverified facts. · Fix: Remove mention of Dodo Payments.\n\nFacts check:\n- Pro pricing: Fails (COMPANY FACTS: \"Nothing is on sale yet\"; \"Never state a Pro price\")\n- Pro features: Fails (Daily vs Hourly; 90-day/5-min not in facts)\n- Free plan: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - Pricing structures and payment provider mentions.",
-  "best_rank": 9,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/L-K011.md"
  }
 ]

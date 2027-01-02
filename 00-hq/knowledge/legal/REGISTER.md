@@ -2,6 +2,18 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-K011 · Legal check of K011 (b4): Tab Lifeboat launch posts: Product Hunt text, 3 Reddit posts for
+_2027-01-02T08:28:02Z · `00-hq/knowledge/L-K011.md`_
+- 1. P0 · L3 · "Pro Yearly $12 / ₹499, Pro Lifetime $29 / ₹1 199" · Rule: Only live items may show a price; Pro is not on sale and forbidden prices must never be stated. · Fix: Cut all Pro prices and write that the extension is free in the Chrome Web Store.
+- 2. P0 · L3 · "Founding Lifetime badge for $19 / ₹899" · Rule: Prices not approved in COMPANY FACTS cannot be quoted or offered for sale. · Fix: Cut the Founding Lifetime badge offer entirely.
+- 3. P0 · L1 · MISSING: Kalpa Labs legal identity and contact details · Rule: Promotional packs must state legal entity name and verified contact once for the pack. · Fix: Add Kalpa Labs, Hyderabad and support contact hustlerlobo29@gmail.com.
+- 4. P0 · L2 · MISSING: Grievance officer contact details · Rule: Consumer protection rules require a clear grievance contact mechanism. · Fix: Add grievance redressal contact to hustlerlobo29@gmail.com.
+- 5. P1 · L12 · "daily backups to your own Google Drive" · Rule: Product features must strictly match product facts. · Fix: Change to "Backup to your own Google Drive every hour".
+- 6. P1 · L12 · "automatic snapshots every 5 minutes, a 90-day history" · Rule: Product claims must match product facts without inventing retention windows. · Fix: Change to "longer snapshot history".
+- 7. P1 · L12 · "verified against Dodo Payments" · Rule: Payment gateway claims must match company operations. · Fix: Remove mention of Dodo Payments.
+- 8. P1 · L12 · "https://github.com/kalpa-labs/tab-lifeboat" · Rule: Internal repository links must never be published. · Fix: Replace GitHub repo link with the public privacy policy or support email.
+- Lawyer read: NEEDS LAWYER - Unapproved pricing structures, payment gateway terms, and third-party merchant integration.
+
 ### L-CEO-b1-20270101-2 · Legal check of CEO-b1-20270101-2 (b1): Social post draft for BotBhai (rotating industry fo
 _2027-01-02T02:23:26Z · `00-hq/knowledge/L-CEO-b1-20270101-2.md`_
 - 1. P0 · L7 · "Starter pack: ₹999." · Rule: "Opens soon" or availability claims must be true and dated. · Fix: "Starter pack: ₹999 (opens soon; available from 1 Jan 2027)."

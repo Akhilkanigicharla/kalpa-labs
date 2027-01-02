@@ -1695,5 +1695,28 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b5-post-20270102.md"
+ },
+ {
+  "id": "R-b5-post-20270103",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2027-01-03T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2027-01-02T18:52:10Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "#ad\nమీ మనీ ప్లానింగ్ కోసం ఒక సింపుల్ టూల్.\n[Calculator Name] ఉపయోగించి మీ లెక్కలు ఈజీగా వేసుకోండి.\nNo login, no fees.\n\nలింక్: [LINK]",
+   "gemma-4-31b-it"
+  ]
  }
 ]

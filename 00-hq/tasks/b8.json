@@ -1274,7 +1274,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch.; read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json; proof: five rows, each naming its file; checked by: fin-auditor; target: money; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-27T02:47:46+00:00",
-  "updated": "2027-01-02T01:57:09Z",
+  "updated": "2027-01-02T02:24:51Z",
   "kind": "copy",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -1630,7 +1630,12 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-product-pm-apps.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "read": [
+   "08-microapps/qr/README.md",
+   "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md",
+   "00-hq/agents/company-facts.md"
+  ]
  },
  {
   "id": "OW-first-qa-exploratory",

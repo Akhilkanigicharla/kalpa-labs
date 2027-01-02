@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "id": "msg-20270102T083245Z-claude-b18ebc",
+ "thread": "handover-open-drafts",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-02T08:32:45.682345+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Task: Job 5 of the work list: the other drafts, one by one\nUrgent: 3\nDone: 420 and 407 are repaired by their owners with green checks\nFiles: 420 site/sale-owed-way-back-2026-12-31, 407 map-story/trip-maker, then 430, 434, 468, 428, 419, 405, 412\nQuestions for Akhil: none\nNever: merge, install, change a server or the demo, update the site, delete anything, spend money, open accounts, accept terms, post publicly or write to customers without Akhil's own yes; remove anything he called good; fake a number; touch 476, 478, 481, 482 and 462\nPrivate Doc: thread work-queue in the shared Doc, 2 January 08:32 UTC",
+ "next": [
+  "read 420's folded line and repair the leftover Step 2: pay heading after a payment is brought back",
+  "read 407's button repair",
+  "five-line verdict on each of the others"
+ ],
+ "refs": []
+}

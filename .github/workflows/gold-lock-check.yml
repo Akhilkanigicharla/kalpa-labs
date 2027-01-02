@@ -1,0 +1,43 @@
+# After 479 and 480 (2 January 2027): do the locked notes of the first runs open again, and does any trade in them stand in the open anywhere? Says only yes or no. Saves nothing, changes nothing.
+name: gold-lock-check
+on:
+  push:
+    branches: [gold-hedge-90]
+    paths: [".github/workflows/gold-lock-check.yml"]
+permissions: { contents: read, actions: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { ADVISER: "53254742019", LEARN: "53254743608" }
+    steps:
+      - name: Open, look for the same trades in the open, forget
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+        run: |
+          set -euo pipefail; umask 077; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; mkdir "$W/open" "$W/lock" "$W/seen"
+          gh api "repos/$R/contents/07-trading/ops/private_file.sh?ref=main" -q .content | base64 -d > "$W/p.sh"
+          for id in $ADVISER $LEARN; do
+            mkdir -p "$W/seen/files-$id"; gh run download "$id" -R "$R" -D "$W/seen/files-$id" > /dev/null 2>&1 || echo "no files with run $id"
+            for j in $(gh api "repos/$R/actions/runs/$id/jobs" -q '.jobs[].id'); do gh api "repos/$R/actions/jobs/$j/logs" > "$W/seen/log-$id-$j.txt" 2>/dev/null || true; done
+          done
+          git clone -q --depth 1 -b gold-learn "https://github.com/$R" "$W/seen/branch"; rm -rf "$W/seen/branch/.git"
+          find "$W/seen" -name '*.enc' | while read -r f; do n=$(echo "${f#"$W/seen/"}" | tr '/' '_'); mv "$f" "$W/lock/$n"; done
+          for f in "$W/lock/"*; do [ -e "$f" ] || continue; b=$(basename "$f" .enc); bash "$W/p.sh" open "$f" "$W/open/$b" 2>/dev/null && echo "opens: yes  ${b##*_}" || { echo "opens: NO  ${b##*_}"; rm -f "$W/open/$b"; }; done
+          W="$W" python3 - <<'PY'
+          import csv, json, os, re
+          from pathlib import Path
+          W = Path(os.environ["W"]); marks, whole = set(), 0
+          for f in (W / "open").iterdir():
+              t = f.read_text(errors="replace")
+              if f.name.endswith("advisor.json"):
+                  rows = json.loads(t)["rows"]; whole += bool(rows); marks |= {str(r["t_in"])[:16] for r in rows}
+              if f.name.endswith("mistakes.csv"):
+                  rows = list(csv.DictReader(t.splitlines())); whole += bool(rows); marks |= {r[k][:16] for r in rows for k in ("t_in", "t_out") if r.get(k)}
+          marks = {m for m in marks if re.match(r"\d{4}-\d\d-\d\d \d\d:\d\d", m)}; marks |= {m.replace(" ", "T") for m in marks} | {m.replace("-", ".") for m in marks}
+          print("locked lists that hold trades: " + ("yes" if whole else "NO"), flush=True); hit = []
+          for f in (W / "seen").rglob("*"):
+              if f.is_file() and not f.name.endswith(".parquet"):
+                  rel = str(f.relative_to(W / "seen")); t = f.read_text(errors="replace"); t = re.sub(r"(?m)^\d{4}-\d\d-\d\dT[\d:.]+Z ", "", t) if rel.startswith("log-") else t
+                  if any(m in t for m in marks) or f.name == "mistakes.csv": hit.append(re.sub(r"\d{6,}", "N", rel))
+          print("places in the open with the time of one of those trades: " + (", ".join(sorted(set(hit))) or "none"))
+          PY

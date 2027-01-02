@@ -4,8 +4,8 @@
   "GEMINI_API_KEY|gemini-3.5-flash-lite": 2,
   "GEMINI_API_KEY|gemini-3.6-flash": 2,
   "GEMINI_API_KEY|gemini-4-hydrogen": 3,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 14,
-  "GEMINI_API_KEY|gemma-4-31b-it": 18,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 15,
+  "GEMINI_API_KEY|gemma-4-31b-it": 19,
   "GROQ_API_KEY|openai/gpt-oss-120b": 9,
   "GROQ_API_KEY|openai/gpt-oss-20b": 7,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 10,
@@ -16,8 +16,8 @@
  "date": "2027-01-02",
  "google_date": "2027-01-02",
  "refused": {
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it|timeout": 1,
-  "GEMINI_API_KEY|gemma-4-31b-it|503": 1
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it|503": 1,
+  "GEMINI_API_KEY|gemma-4-31b-it|timeout": 1
  },
  "spent": [],
  "spent_models": {},

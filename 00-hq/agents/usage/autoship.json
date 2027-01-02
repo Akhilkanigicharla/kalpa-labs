@@ -9,16 +9,11 @@
  },
  "date": "2027-01-02",
  "google_date": "2027-01-02",
- "refused": {
-  "GEMINI_API_KEY|gemma-4-31b-it|429": 1
- },
+ "refused": {},
  "spent": [
   "OPENROUTER_API_KEY"
  ],
- "spent_models": {
-  "GROQ_API_KEY|openai/gpt-oss-120b": "2027-01-02T11:06:39Z",
-  "GROQ_API_KEY|qwen/qwen3.8-27b": "2027-01-02T11:06:39Z"
- },
+ "spent_models": {},
  "tokens": {
   "GROQ_API_KEY|openai/gpt-oss-120b": [
    7470,

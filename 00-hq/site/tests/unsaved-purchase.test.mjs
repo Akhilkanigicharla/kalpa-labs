@@ -19,18 +19,18 @@ const STORES = {
 };
 
 // A stand-in page: every id exists, starts hidden or shown as the real page has it, and remembers what was done to it.
-function standIn(src, { page = "", shown = [], store = "refuses", replies = {}, search = "" } = {}) {
+function standIn(src, { page = "", shown = [], store = "refuses", replies = {}, search = "", referrer = "" } = {}) {
   const els = {}, listeners = {}, sent = [], state = { replaced: null };
   const mk = (id) => ({ id, hidden: !shown.includes(id), value: "", textContent: "", className: "", checked: false, disabled: false, href: "", on: {},
     addEventListener(t, f) { this.on[t] = f; }, focus() {}, scrollIntoView() {}, select() {}, replaceChildren() {}, appendChild() {}, prepend() {}, remove() {}, click() {},
     setAttribute() {}, querySelector: () => mk("x") });
   const $ = (id) => (els[id] ||= mk(id));
-  const document = { body: { getAttribute: () => page, appendChild() {} }, getElementById: $, createElement: () => mk("new"),
+  const document = { referrer, body: { getAttribute: () => page, appendChild() {} }, getElementById: $, createElement: () => mk("new"),
     addEventListener: (t, f) => { (listeners[t] ||= []).push(f); } };
   const fetchFn = async (url, init) => { const body = JSON.parse(init.body); sent.push({ url, body });
     const [status, json] = (replies[url] || (() => [500, {}]))(body); return { ok: status === 200, status, json: async () => json, headers: { get: () => "" }, blob: async () => ({}) }; };
   new Function("document", "localStorage", "fetch", "location", "navigator", "AbortSignal", "URLSearchParams", "URL", "setTimeout", "setInterval", "clearInterval", src)(
-    document, STORES[store](), fetchFn, { search, pathname: "/map-story/order/", replace: (u) => { state.replaced = u; } }, { onLine: true }, {}, URLSearchParams,
+    document, STORES[store](), fetchFn, { search, origin: "https://kalpa.test", pathname: "/map-story/order/", replace: (u) => { state.replaced = u; } }, { onLine: true }, {}, URLSearchParams,
     { createObjectURL: () => "blob:x", revokeObjectURL() {} }, () => 0, () => 0, () => {});
   // What the restore box does when the browser will not save: hand the signed record to the page. True when the page took it.
   const restored = (unlock) => { const ev = { type: "kalpa:restored", detail: unlock, taken: false, preventDefault() { this.taken = true; } };
@@ -104,6 +104,20 @@ test("Map Story video: a buyer whose browser does save is handled exactly as bef
   const p = standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf"], store: "ok", replies: ORDER });
   fill(p); await send(p);
   assert.deepEqual(p.sent.map((s) => s.url), ["/map-story/api/brief"]); assert.deepEqual([p.$("bf").hidden, p.$("pay").hidden], [true, false], "not paid yet: brief, then the Pay buttons");
+});
+
+test("Map Story video: the 'Already paid?' line opens by itself only for a buyer who comes from this video's payment page", () => {
+  const open = (referrer) => !!standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf", "paidFold"], referrer }).$("paidFold").open;
+  for (const from of ["/apps/pay/mapstory-video-in/", "/apps/pay/mapstory-video-intl/?pp=return&token=X"]) assert.equal(open("https://kalpa.test" + from), true, from);
+  for (const from of ["", "https://kalpa.test/map-story/", "https://kalpa.test/apps/pay/chartstory-in/", "https://evil.test/apps/pay/mapstory-video-in/", "https://kalpa.test/"]) assert.equal(open(from), false, from || "straight here");
+});
+
+test("Map Story video: once the payment is in hand the page no longer asks 'Already paid?'", async () => {
+  const p = standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf", "paidFold"], replies: ORDER });
+  assert.equal(p.$("paidFold").hidden, false, "a buyer who has not paid sees the line");
+  p.restored(UNLOCK("mapstory-video")); await tick(); assert.equal(p.$("paidFold").hidden, true);
+  const gone = standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf", "paidFold"], replies: { ...ORDER, "/map-story/api/link": () => [402, { error: "This payment was refunded." }] } });
+  gone.restored(UNLOCK("mapstory-video")); await tick(); assert.equal(gone.$("paidFold").hidden, false, "the payment is not good any more: the line is back");
 });
 
 // The checkout page's own script, as the server sends it.

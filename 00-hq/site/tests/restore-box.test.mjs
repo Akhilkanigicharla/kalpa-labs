@@ -58,6 +58,14 @@ test("each return page has the box, asks for what that page can open, and loads 
   }
 });
 
+test("video order page: the box is one folded line above the form, closed in the page itself, with every word it had", () => {
+  const html = site("map-story/order/index.html"), at = (s) => { const i = html.indexOf(s); assert.ok(i > 0, s); return i; };
+  const fold = at('<details class="restore-fold" id="paidFold">'), end = html.indexOf("</details>", fold);
+  assert.ok(fold > at('<section id="brief">') && end < at('<form id="bf"'), "inside the brief step, above its form");
+  assert.match(html.slice(fold, end), /<summary>Already paid\? Bring back your order<\/summary>\s*<div class="restore-box" id="restoreBox"/);
+  for (const words of ["Paid, and this page lost it?", "Paste your payment ID to bring back your video order", "It is in your receipt email and starts with pay_ (Razorpay), pp_ (PayPal) or dd_ (Dodo). This works on any phone or browser.", "Bring back my purchase"]) assert.ok(html.slice(fold, end).includes(words), words);
+});
+
 test("nothing that was on the pages before is gone: the older ways to restore are still there", () => {
   assert.match(site("agent-team/download/index.html"), /href="\/apps\/pay\/agentteam-setup-in\/">Restore with setup call \(₹\)/);
   assert.match(site("map-story/download/index.html"), /href="\/apps\/pay\/storypack-in\/">Restore both skills/);

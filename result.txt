@@ -1,0 +1,8 @@
+live-now 390 en height 15072 sideways 0 broken pictures 14 links 21 bad []
+live-now 1440 en height 10587 sideways 0 broken pictures 0 links 21 bad []
+main 390 en height 12004 sideways 0 broken pictures 0 links 23 bad []
+main 1440 en height 7927 sideways 0 broken pictures 0 links 23 bad []
+draft 390 en height 12154 sideways 0 broken pictures 0 links 23 bad ['/privacy 404', '/kits/app/ 404', '/terms 404', '/refunds 404', '/shipping 404', '/cookies 404']
+draft 390 te height 12810 sideways 0 broken pictures 0 links 23 bad []
+draft 1440 en height 8065 sideways 0 broken pictures 0 links 23 bad []
+draft 1440 te height 8562 sideways 0 broken pictures 0 links 23 bad []

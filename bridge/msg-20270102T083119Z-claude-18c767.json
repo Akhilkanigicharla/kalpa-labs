@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "id": "msg-20270102T083119Z-claude-18c767",
+ "thread": "handover-gold-brain",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-02T08:31:19.092086+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Task: Job 1 of the work list: one draft recommendation for the gold demo and for real money\nUrgent: 1\nDue: 2027-01-04\nDone: Long tests by both sides agree; private handover and results are in the gold folder\nFiles: branch gold-hedge-90 (draft 436), reports on branch mt5-tester-results\nQuestions for Akhil: none\nNever: merge, install, change a server or the demo, update the site, delete anything, spend money, open accounts, accept terms, post publicly or write to customers without Akhil's own yes; remove anything he called good; fake a number; open the two sealed files before your own tables stand\nPrivate Doc: thread work-queue in the shared Doc, 2 January 08:32 UTC",
+ "next": [
+  "own grid plan, Sunday 10 AM India time",
+  "own strategy and parts, Sunday 1 PM",
+  "draft recommendation, Sunday 6 PM"
+ ],
+ "refs": []
+}

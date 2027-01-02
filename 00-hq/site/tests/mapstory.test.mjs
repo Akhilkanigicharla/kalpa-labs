@@ -27,6 +27,7 @@ function memStore() {
       m.set(k, { v, meta: o.metadata, etag: `"${++writes}"` }); return { modified: true };
     },
     async setJSON(k, v, o = {}) { return this.set(k, JSON.stringify(v), o); },
+    async list({ prefix = "" } = {}) { return { blobs: [...m.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }; },
   };
 }
 
@@ -62,6 +63,21 @@ test("catalog: Chart Story ₹299 / $9 and both skills ₹499 / $15 (22 Dec 2026
   for (const k of ["chartstory-in", "chartstory-intl", "storypack-in", "storypack-intl"]) {
     assert.equal(c[k].days, 0); assert.equal(c[k].app, "/map-story/download/");
   }
+});
+
+test("at most 10 video orders a UTC day: the 11th brief is refused before payment, paid orders are kept", async () => {
+  const s = memStore(), now = Date.parse("2027-01-02T18:00:00Z");
+  await s.setJSON("order:pay_OLD", { state: "ready", at: Date.parse("2027-01-01T23:59:00Z") });   // yesterday's does not count
+  for (let i = 0; i < 9; i++) await s.setJSON(`order:pay_T${i}`, { state: "queued", at: now - 3600_000 });
+  const ninth = await saveBrief(post("/map-story/api/brief", BRIEF), { store: s, ip: ip(), now, env: {} });
+  assert.equal(ninth.status, 200, "9 orders today: still open");
+  await s.setJSON("order:pay_T9", { state: "queued", at: now });
+  const full = await saveBrief(post("/map-story/api/brief", BRIEF), { store: s, ip: ip(), now, env: {} });
+  assert.equal(full.status, 429);
+  const j = await full.json();
+  assert.ok(j.full && /00:00 UTC/.test(j.error) && /Nothing was charged/.test(j.error));
+  assert.equal((await saveBrief(post("/map-story/api/brief", BRIEF), { store: s, ip: ip(), now: Date.parse("2027-01-03T00:01:00Z"), env: {} })).status, 200, "a new UTC day opens again");
+  assert.equal((await saveBrief(post("/map-story/api/brief", BRIEF), { store: s, ip: ip(), now, env: { MS_DAILY_MAX: "20" } })).status, 200, "the site setting raises it");
 });
 
 test("brief: checks fields, strips markup and control characters, refuses bots", async () => {

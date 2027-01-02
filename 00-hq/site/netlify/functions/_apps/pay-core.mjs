@@ -390,7 +390,7 @@ export async function createDodo(req, { env = process.env, fetchImpl = fetch, ip
   if (!p.on_sale) return json(409, { error: offLine(p) });
   if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
   const k = dodoKeys(env), prod = dodoProduct(env, id);
-  if (!k || !prod || !unlockKey(env)) return json(503, { error: "Paying from the EU, EEA or UK opens soon. Nothing was charged." });
+  if (!k || !prod || !unlockKey(env)) return json(503, { error: "Paying from outside India opens soon. Nothing was charged." });
   if (b.age !== "yes" || b.waive !== "yes") return json(400, { error: "Please tick both boxes first." });
   const r = await createDodoCheckout(k, prod, id, { origin, fetchImpl });
   if (!r.ok) {
@@ -535,8 +535,8 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title>${CHECKOUT_TOKENS}<style>${CHECKOUT_CSS}</style></head><body><main><h1>Not found</h1><p class="what">This checkout page does not exist.</p><a class="btn primary" href="/">Kalpa Labs home</a></main></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
-  // dd: EU/EEA/UK always use Dodo; other international buyers also use Dodo when PayPal is unset.
-  const dd = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id)), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
+  // dd: Dodo (seller of record, handles sales tax and VAT) for every buyer outside India once set up for this offer (1 Jan 2027, Akhil: Dodo for international payments); EU/EEA/UK wait for it, elsewhere PayPal is the fallback.
+  const dd = viaDodo(p, country) || (viaPaypal(p) && dodoReady(env, id)), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
   const gone = !p.on_sale && !!p.paused, anyLive = (ready(env) || paypalReady(env) || !!dodoKeys(env)) && !gone, back = gone ? "/" : p.app;
   const why = !p.on_sale ? `<p id="off"><b>${esc(offLine(p))}</b></p>`
     : dd ? `<p id="off"><b>Paying from the EU, EEA or UK opens soon.</b> Nothing is charged until then.</p>`
@@ -562,10 +562,10 @@ ${CHECKOUT_CSS}
 <ul class="ticks">${ticks}</ul></section>
 ${on ? `<div class="step"><p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund and cancellation policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
 <label class="tick"><span class="kl-m-box"><input type="checkbox" id="age"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.</span></label>
-${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="waive"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I want my purchase delivered now, and I understand that I lose my 14-day right to cancel once delivery starts.</span></label>` : ""}
+${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="waive"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I want my purchase delivered now. In the EU, EEA or UK, I understand that I lose my 14-day right to cancel once delivery starts.</span></label>` : ""}
 <button id="pay" class="btn primary" type="button" disabled>Pay ${cost} with ${via}</button>
 <p class="why">Tick ${dd ? "both boxes" : "the box"} above to pay.</p>
-<p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${dd ? "Dodo Payments sells this to buyers in the EU, EEA and UK for us and handles the VAT; its page shows the final price, with any VAT, before you pay. We never see your card." : pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
+<p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${dd ? "Dodo Payments sells this to you for us as the seller of record and handles any sales tax or VAT; its page shows the final price, with any tax, before you pay. We never see your card." : pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
     : `<div class="notice">${ICON.clock}${why}</div><a class="btn" href="${esc(back)}">${gone ? "Kalpa Labs home" : `Back to ${esc(p.app_name)}`}</a>`}
 <p id="msg" role="status" aria-live="polite"></p></div>
 <section class="card done" id="done" hidden aria-labelledby="doneH">

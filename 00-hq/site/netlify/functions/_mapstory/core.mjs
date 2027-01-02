@@ -100,8 +100,20 @@ export function checkBrief(b) {
   return { brief, errs };
 }
 
+// At most DAILY_MAX paid video orders a UTC day (2 Jan 2027, first limit): the free models' day resets at 00:00 UTC and one
+// day makes about 20 videos with a retry each, shared with the company's own jobs. A new brief is refused once today's orders
+// reach it, before anyone pays; a paid order is always taken. MS_DAILY_MAX (site setting) changes the number.
+export const DAILY_MAX = 10;
+async function ordersToday(store, now) {
+  const start = Date.parse(new Date(now).toISOString().slice(0, 10) + "T00:00:00Z");
+  const { blobs } = await store.list({ prefix: "order:" });
+  let n = 0;
+  for (const b of blobs || []) { const o = (await getJson(store, b.key)).v; if (o && Number(o.at) >= start) n += 1; }
+  return n;
+}
+
 // POST /map-story/api/brief
-export async function saveBrief(req, { store, ip, now = Date.now() } = {}) {
+export async function saveBrief(req, { store, ip, env = process.env, now = Date.now() } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, now, "ms-brief", 10)) return json(429, { error: "Too many tries. Please wait a minute." });
   const b = await readJson(req);
@@ -114,6 +126,11 @@ export async function saveBrief(req, { store, ip, now = Date.now() } = {}) {
   const { brief, errs } = checkBrief(b);
   if (errs.length) return json(400, { error: errs.join(" "), errors: errs });
   if (!store) return json(503, { error: `Orders are not open yet. Please write to ${SUPPORT}.` });
+  let today = 0;
+  try { today = await ordersToday(store, now); } catch { today = 0; }   // the count can't be read: take the brief
+  if (today >= (Number(env.MS_DAILY_MAX) || DAILY_MAX)) {
+    return json(429, { error: "Today's video orders are full: we make a few each day so every one is checked. New orders open at 00:00 UTC (5:30 AM in India). Nothing was charged.", full: true });
+  }
   const id = randomBytes(12).toString("hex");
   try { await store.setJSON(`brief:${id}`, { brief, state: "unpaid", at: now }); }
   catch { return json(503, { error: "We could not save your brief just now. Please try again." }); }

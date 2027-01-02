@@ -42,7 +42,7 @@ jobs:
         run: |
           shopt -s nullglob; bad=""
           for t in 00-hq/brain/test_*.py 00-hq/record/test_*.py; do
-            python3 "$t" > "$RUNNER_TEMP/t.log" 2>&1 && echo "ok   $t" || { bad="$bad $t"; echo "FAIL $t"; tail -40 "$RUNNER_TEMP/t.log"; }
+            if python3 "$t" > "$RUNNER_TEMP/t.log" 2>&1; then echo "ok   $t"; else bad="$bad $t"; echo "FAIL $t"; tail -40 "$RUNNER_TEMP/t.log"; fi
           done
           [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
       - name: Dry run on the real repo (free models; writes nothing, sends nothing)

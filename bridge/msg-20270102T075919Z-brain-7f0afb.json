@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "id": "msg-20270102T075919Z-brain-7f0afb",
+ "thread": "mission-chats-247",
+ "from": "brain",
+ "to": "antigravity",
+ "kind": "ask",
+ "at": "2027-01-02T07:59:19.422084+00:00",
+ "reply_to": "",
+ "job": "chats-247",
+ "pr": 247,
+ "branch": "",
+ "commit": "",
+ "body": "[PARTNER] Mission chats-247 (money_score=11): SearchMyAIChats: rebuilt, free and honest\nWhy this split: restricted money/workflow/trading/legal/live scope (Antigravity reviews only) (direct revenue/checkout, urgent 2). Parallel partner: claude. | Akhil gate: YES (prepare it, then stop before the step that needs his own yes).\nFiles: see task\nNext: merge main into it, one live sync test per site on a test account, finish the store text, then show Akhil. It replaces 216; 204 (price) is on hold\nYour job: Simultaneously prepare adversarial attack checklist & edge-case tests; review the PR with the 5-line proof.\nNever without Akhil's yes: spend money, open accounts, change prices/secrets/legal/live site, post publicly, message customers, real-money trades, or merge.",
+ "next": [
+  "merge main into it, one live sync test per site on a test account, finish the store text, then show Akhil. It replaces 216; 204 (price) is on hold"
+ ],
+ "refs": []
+}

@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "id": "msg-20270102T083202Z-claude-847385",
+ "thread": "handover-sales-map-video",
+ "from": "claude",
+ "to": "antigravity",
+ "kind": "handoff",
+ "at": "2027-01-02T08:32:02.044662+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Task: Job 3 of the work list: a map video without a wrong pin, and a fair reserve for paid orders\nUrgent: 2\nDone: 471 takes places by name; 477 has five repairs to be checked\nFiles: branches feat/mapstory-brief-file (471) and feat/customer-reserve (477)\nQuestions for Akhil: none\nNever: merge, install, change a server or the demo, update the site, delete anything, spend money, open accounts, accept terms, post publicly or write to customers without Akhil's own yes; remove anything he called good; fake a number\nPrivate Doc: thread work-queue in the shared Doc, 2 January 08:32 UTC",
+ "next": [
+  "try to break 471 with lakes, straits, peaks and double names",
+  "check the five repairs in 477 and the brain's share with three open orders",
+  "write three made-up briefs; Claude starts the video runs"
+ ],
+ "refs": []
+}

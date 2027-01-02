@@ -1656,28 +1656,30 @@
   "details": "From the open-work list (the brain handed it out). Steps: Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.; read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json; proof: a test card with the pass mark set first; checked by: rnd-gate; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft includes an invented price and unverified numbers not grounded in the provided files.",
   "status": "todo",
   "created": "2027-01-01T02:47:28+00:00",
-  "updated": "2027-01-02T08:27:16Z",
+  "updated": "2027-01-02T08:52:00Z",
   "kind": "extract",
-  "model": "openai/gpt-oss-20b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 4,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 2,
+   "rules": 5
   },
-  "tries": 1,
+  "tries": 2,
   "output": "00-hq/knowledge/OW-first-rnd-experiment.md",
   "editor_fix": 1,
   "read": [
    "00-hq/site/map-story/index.html",
    "00-hq/status/scorecard.json"
   ],
-  "vigil_notes": "Moved to another model after openai/gpt-oss-20b failed this job three times. Last reason: FIX:\n- Cut invented baseline numbers (visits, orders) from scorecard.json which is not in repo files.\n- Keep only verified facts and simple plain English.\n- Ensure no fake statistics are used.\n\nPASS",
+  "vigil_notes": "FIX:  \n- Define a clear stop condition (e.g., stop after 500 order‑page visits or 30 days).  \n- Provide baseline numbers or expected ranges for comparison.  \n- Add a brief note on how visits will be tracked (e.g., Google Analytics event).  \n- Specify the duration of the A/B test (e.g., 2‑week run).  \n- Clarify that the test will be conducted only in India unless otherwise noted.",
   "moved": true,
   "avoid_models": [
    "openai/gpt-oss-20b"
-  ]
+  ],
+  "draft_prev": "1. Product: Map Story (₹299 skill, ₹499 made-for-you video via Razorpay in India, opens soon outside India).\n2. Headline A: Map Story: make animated map videos in your browser.\n3. Headline B: Type your story, watch the map fly as you edit, export an MP4 for reels or YouTube.\n4. Number to watch: Order page visits.\n5. Stop condition and required visit count: UNVERIFIED (pending Akhil's baseline numbers).",
+  "best_rank": 16
  },
  {
   "id": "OW-first-sales-closer",
@@ -1688,7 +1690,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.; read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md; proof: six answers, each with its file line; checked by: sales-deal-desk; target: money; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Uses non‑file sources, exceeds two‑line limit per answer, and includes potentially invented pricing details.",
   "status": "todo",
   "created": "2027-01-01T02:47:30+00:00",
-  "updated": "2027-01-02T00:01:03Z",
+  "updated": "2027-01-02T08:56:47Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -1705,7 +1707,8 @@
    "00-hq/site/map-story/index.html",
    "00-hq/marketing/launch/map-story-facts.md",
    "08-microapps/map-story/SELLING-PLAN.md"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-sales-lead-research",
@@ -1757,7 +1760,12 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/OW-first-sales-partnerships.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "read": [
+   "00-hq/marketing/launch/map-story-facts.md",
+   "03-kits/institute/README.md",
+   "08-microapps/map-story/SELLING-PLAN.md"
+  ]
  },
  {
   "id": "OW-qr-help-pages",

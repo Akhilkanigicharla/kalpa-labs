@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "id": "msg-20270102T075913Z-brain-833cf3",
+ "thread": "mission-gate-kit",
+ "from": "brain",
+ "to": "antigravity",
+ "kind": "ask",
+ "at": "2027-01-02T07:59:13.844996+00:00",
+ "reply_to": "",
+ "job": "gate-kit",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "[PARTNER] Mission gate-kit (money_score=11): GATE CS 2027 kit: the first exam kit worth paying for (his yes to build is given)\nWhy this split: core architecture/backend/system task fits Claude best (direct revenue/checkout, urgent 2). Parallel partner: claude.\nFiles: see task\nNext: mock 1 is checked twice; write mocks 2 and 3 and the ten subject tests in the private project folder, check every answer by code and by a second reader, then show him. Nothing on sale before that\nYour job: Simultaneously design adversarial tests and loophole checks; review Claude's PR with the 5-line proof.\nNever without Akhil's yes: spend money, open accounts, change prices/secrets/legal/live site, post publicly, message customers, real-money trades, or merge.",
+ "next": [
+  "mock 1 is checked twice; write mocks 2 and 3 and the ten subject tests in the private project folder, check every answer by code and by a second reader, then show him. Nothing on sale before that"
+ ],
+ "refs": []
+}

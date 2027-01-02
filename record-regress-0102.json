@@ -1,0 +1,14 @@
+{
+ "id": "record-regress-0102",
+ "title": "Shared record 423: regression run, then a fourth unseen set by a reader who didn't tune it",
+ "next": [
+  "Read run 53270009411 (or re-run after the 5:30 AM refill); pass = 18 of 20, none wrong, per set",
+  "Antigravity writes unseen4 (Claude tuned the code, must not write it)",
+  "Merge 423 then 467 only on Sir's yes"
+ ],
+ "waits": "antigravity",
+ "status": "open",
+ "touched": "2027-01-02T08:31:44+00:00",
+ "pr": 423,
+ "at": "2027-01-02T08:31:44+00:00"
+}

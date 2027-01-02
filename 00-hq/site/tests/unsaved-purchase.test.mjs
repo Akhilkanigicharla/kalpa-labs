@@ -22,7 +22,7 @@ const STORES = {
 function standIn(src, { page = "", shown = [], store = "refuses", replies = {}, search = "", referrer = "" } = {}) {
   const els = {}, listeners = {}, sent = [], state = { replaced: null };
   const mk = (id) => ({ id, hidden: !shown.includes(id), value: "", textContent: "", className: "", checked: false, disabled: false, href: "", on: {},
-    addEventListener(t, f) { this.on[t] = f; }, focus() {}, scrollIntoView() {}, select() {}, replaceChildren() {}, appendChild() {}, prepend() {}, remove() {}, click() {},
+    addEventListener(t, f) { this.on[t] = f; }, focus() {}, scrollIntoView(o) { this.scrolled = o; }, select() {}, replaceChildren() {}, appendChild() {}, prepend() {}, remove() {}, click() {},
     setAttribute() {}, querySelector: () => mk("x") });
   const $ = (id) => (els[id] ||= mk(id));
   const document = { referrer, body: { getAttribute: () => page, appendChild() {} }, getElementById: $, createElement: () => mk("new"),
@@ -110,6 +110,12 @@ test("Map Story video: the 'Already paid?' line opens by itself only for a buyer
   const open = (referrer) => !!standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf", "paidFold"], referrer }).$("paidFold").open;
   for (const from of ["/apps/pay/mapstory-video-in/", "/apps/pay/mapstory-video-intl/?pp=return&token=X"]) assert.equal(open("https://kalpa.test" + from), true, from);
   for (const from of ["", "https://kalpa.test/map-story/", "https://kalpa.test/apps/pay/chartstory-in/", "https://evil.test/apps/pay/mapstory-video-in/", "https://kalpa.test/"]) assert.equal(open(from), false, from || "straight here");
+});
+
+test("Map Story video: opened by itself, the line comes onto the screen when it does not fit there, and nothing moves for a new buyer", () => {
+  const fold = (referrer) => standIn(site("map-story/ms.js"), { page: "order", shown: ["brief", "bf", "paidFold"], referrer }).$("paidFold");
+  assert.deepEqual(fold("https://kalpa.test/apps/pay/mapstory-video-in/").scrolled, { block: "nearest" }, "nearest: no scroll when it is already fully on the screen");
+  assert.equal(fold("").scrolled, undefined);
 });
 
 test("Map Story video: once the payment is in hand the page no longer asks 'Already paid?'", async () => {

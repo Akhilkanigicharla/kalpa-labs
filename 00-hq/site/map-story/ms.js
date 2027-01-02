@@ -74,7 +74,8 @@
   });
   start();
   // "Already paid?" above the form is one closed line, and opens by itself for a buyer who comes from this video's payment page.
-  if (String(document.referrer || "").indexOf(location.origin + "/apps/pay/mapstory-video") === 0) $("paidFold").open = true;
+  // "nearest" scrolls only when the opened box does not fit on the screen.
+  if (String(document.referrer || "").indexOf(location.origin + "/apps/pay/mapstory-video") === 0) { $("paidFold").open = true; $("paidFold").scrollIntoView({ block: "nearest" }); }
 
   // Where this buyer stands: not paid (the brief form), paid with a brief waiting (claim it), or paid with no brief here.
   function start() {

@@ -91,9 +91,9 @@ def shot(page, name):
         page.screenshot(path=str(SHOTS / f"{name}.png"))
 
 
-def arrive(browser, base, came_from, scheme="light"):
+def arrive(browser, base, came_from, scheme="light", phone=PHONE):
     """Open the video order page by tapping a link on `came_from`, or directly when it is None. Out: the page and its context."""
-    ctx = browser.new_context(viewport=PHONE, color_scheme=scheme)
+    ctx = browser.new_context(viewport=phone, color_scheme=scheme)
     page = ctx.new_page()
     page.route("**/api/**", api("mapstory-video", []))
     page.route("**/apps/pay/**", lambda r: r.fulfill(status=200, content_type="text/html",
@@ -140,6 +140,13 @@ def order_page(browser, base):
         assert page.locator("#bf").is_visible(), "the form is still there"
         assert page.evaluate("document.documentElement.scrollWidth") <= 391, "sideways scroll"
         ctx.close()
+    # a short phone: the box does not fit under the text above it, so the page brings its button onto the screen
+    short = {"width": 360, "height": 520}
+    ctx, page = arrive(browser, base, "apps/pay/mapstory-video-in/", phone=short)
+    shot(page, "3-from-payment-page-short-phone")
+    line, go = page.locator("#paidFold summary").bounding_box(), page.locator("#rbGo").bounding_box()
+    assert line["y"] >= 0 and go["y"] + go["height"] <= short["height"], f"short phone: line at {line['y']} px, button ends at {go['y'] + go['height']} px"
+    ctx.close()
 
 
 if __name__ == "__main__":

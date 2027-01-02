@@ -1307,20 +1307,20 @@
   "owner": "Kalpa",
   "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
   "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The table contains 56 jobs instead of the requested 50.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-26T02:47:31+00:00",
-  "updated": "2027-01-02T02:22:22Z",
+  "updated": "2027-01-02T02:52:51Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
   },
-  "tries": 2,
+  "tries": 3,
   "reviewed": "2026-12-28T04:54:24Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides a clear, internally focused plan with sample content and proper caveats, containing no invented data or unsafe information.",
   "closed_by": "closer (free models)",
@@ -1333,13 +1333,11 @@
   ],
   "output": "00-hq/knowledge/OW-book-21-prompts.md",
   "editor_fix": 1,
-  "vigil_notes": "FIX:\n- Mark every “UNKNOWN” date or status as **UNVERIFIED** (e.g., Draft: 7 Mar 2027 UNVERIFIED) to comply with the invented‑facts rule.  \n- Reduce the giant “prompt workbook” table to **no more than 5 rows** (or split it into separate, clearly‑titled tables) because Kalpa rules limit lists to five items.  \n- Add an **OKR section** that includes a numbered OKR, a target date, an owner role, and a verdict (go/kill/hold/recycle) with a brief reason, as required by the Executive/PMO gate‑keeping board.  \n- Remove any unverified claims about pricing, sales, or product availability that are not in the COMPANY FACTS; if such info is needed, label it **UNVERIFIED**.  \n- Verify that the entire draft is in plain short English (no Telugu, Hindi, Tenglish, or Hinglish) and contains no personal data.",
+  "vigil_notes": "Set aside after qwen/qwen3.8-27b, gemma-4-31b-it could not pass it: FIX:",
   "moved": true,
   "avoid_models": [
    "qwen/qwen3.8-27b"
-  ],
-  "draft_prev": "Book 21 of 22: AI prompt workbook (UNKNOWN)\nDraft: 7 Mar 2027 (UNKNOWN)\nBuyer check: 10 Mar 2027 (UNKNOWN)\nShown to Akhil: 12 Mar 2027 (UNKNOWN)\nPublish: 14 Mar 2027 (UNKNOWN), only after Akhil's yes.\n\n| Job | Weak Request | What is Missing | How to Check |\n| :--- | :--- | :--- | :--- |\n| Email drafting | Write an email to my boss. | Tone, specific goal, context of the project. | Read aloud for natural flow. |\n| Meeting notes | Summarize these notes. | Key action items, owners, deadlines. | Compare with the original recording. |\n| Project timeline | Make a project schedule. | Start date, milestones, dependencies. | Check if dates overlap realistically. |\n| Report outline | Outline a business report. | Target audience, main objective, length. | Match against the required sections. |\n| Client apology | Write an apology to a client. | The specific mistake, the fix, the offer. | Ensure it sounds sincere, not robotic. |\n| Job description | Write a job post for a manager. | Required skills, years of experience, culture. | Compare with industry standards. |\n| Performance review | Write a review for an employee. | Specific examples of wins and failures. | Verify if the tone is fair and balanced. |\n| Presentation slides | Give me slides for a pitch. | Slide count, key message per slide, goal. | Check if the story flows logically. |\n| Data summary | Summarize this data. | The key question being answered, format. | Manually verify two random data points. |\n| Onboarding list | Make a new hire checklist. | Role, department, first-week goals. | Walk through the list as a new hire. |\n| Budget proposal | Write a budget request. | Total amount, justification, ROI. | Check the math for accuracy. |\n| Feedback response | Respond to a bad review. | The specific complaint, the resolution. | Ensure no defensive language is used. |\n| Training manual | Write a guide for this tool. | User skill level, step-by-step goals. | Follow the steps to see if they work. |\n| Market research | Summarize this market trend. | Timeframe, region, specific competitors. | Cross-reference with a news source. |\n| Interview questions | Give me questions for a dev. | Seniority level, specific tech stack. | Test the questions on a peer. |\n| Product description | Write a product description. | Unique selling point, target buyer, limit. | Check if it highlights a benefit, not just a feature. |\n| Newsletter draft | Write a weekly newsletter. | Main theme, call to action, audience. | Check if the hook is engaging. |\n| Policy update | Write a new office policy. | The reason for change, effective date. | Check for loopholes or ambiguities. |\n| Tech documentation | Document this function. | Input types, output types, edge cases. | Run the code using the documentation. |\n| Brainstorming | Give me ideas for a project. | Constraints, goal, target audience. | Filter for feasibility and cost. |\n| Agenda creation | Make a meeting agenda. | Time limit, goal, required attendees. | Check if the time allocated is realistic. |\n| Executive summary | Summarize this long paper. | Key takeaway, intended reader, length. | Ensure the main conclusion is prominent. |\n| Vendor comparison | Compare these two vendors. | Evaluation criteria, budget, priority. | Verify the pricing from the vendor site. |\n| Project risk list | List risks for this project. | Project scope, industry, team size. | Check if the risks are specific or generic. |\n| Goal setting | Write OKRs for my team. | Current quarter goals, metrics for success. | Ensure goals are measurable. |\n| Meal planning | Give me a meal plan. | Dietary needs, household size, budget. | Check if ingredients are in season. |\n| Grocery list | Make a shopping list. | Number of meals, pantry staples, budget. | Cross-check with the meal plan. |\n| Workout routine | Give me a workout plan. | Equipment available, fitness level, goal. | Check for balanced muscle groups. |\n| Travel itinerary | Plan a trip to a city. | Dates, interests, daily budget. | Check if the locations are near each other. |\n| Home budgeting | Help me save money. | Monthly income, fixed costs, goal. | Verify the math on the totals. |\n| Gift ideas | Give me gift ideas for a dad. | Age, hobbies, budget, occasion. | Check if the items are available online. |\n| Cleaning schedule | Make a cleaning plan. | Home size, frequency, number of people. | Try the plan for one week. |\n| Gardening plan | What should I plant? | Climate zone, sunlight, space available. | Check a local planting calendar. |\n| Study schedule | Make a study plan for an exam. | Exam date, subjects, daily free time. | Ensure there are breaks included. |\n| Landlord letter | Write a letter to my landlord. | The specific issue, requested fix, date. | Check if the tone is firm but polite. |\n| Recipe modification | Make this recipe vegan. | Specific dislikes, available substitutes. | Check if the texture remains similar. |\n| Kids' activities | Give me ideas for kids. | Age group, indoor/outdoor, duration. | Test one activity for engagement. |\n| Packing list | Make a packing list for a trip. | Destination weather, duration, activities. | Check against a standard travel list. |\n| Pet care guide | How do I care for a puppy? | Breed, age, living environment. | Compare with a vet's advice. |\n| Event planning | Plan a birthday party. | Guest count, theme, budget, venue. | Check if the timeline allows for setup. |\n| Wedding budget | Help me budget a wedding. | Total limit, priority items, guest count. | Verify current vendor market rates. |\n| Renovation steps | How do I paint a room? | Room size, current wall condition. | Check for missing safety steps. |\n| Reading list | Suggest books on history. | Specific era, interest level, length. | Check reviews on a book site. |\n| Sleep hygiene | Give me tips for better sleep. | Current habits, sleep environment. | Try one tip for three nights. |\n| Meditation guide | Write a meditation script. | Duration, focus goal, experience level. | Read it slowly to check the pacing. |\n| Wardrobe organization | How to organize a closet? | Closet size, clothing volume, goals. | Check if the method fits the space. |\n| DIY repair | How to fix a leaky tap? | Tap type, tools available. | Check if the steps are safe. |\n| Holiday cards | Write holiday messages. | Relationship to recipient, tone. | Ensure the message is inclusive. |\n| Party budgeting | Budget for a dinner party. | Number of guests, menu type, limit. | Check the cost per person. |\n| Habit tracker | Make a habit tracker. | Habits to track, timeframe, reward. | Check if the habits are too ambitious. |",
-  "best_rank": 8
+  ]
  },
  {
   "id": "OW-book-19-icons",
@@ -1465,7 +1463,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Design layout recipe book, raw material: 60 layouts (posters, menus, social posts, flyers, cards, one-page documents), each with size, a grid in simple fractions, text sizes, spacing and when not to use it. No brand or app names.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
   "status": "todo",
   "created": "2026-12-29T02:47:07+00:00",
-  "updated": "2027-01-02T02:27:08Z",
+  "updated": "2027-01-02T02:57:37Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",

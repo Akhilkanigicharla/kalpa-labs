@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """company.py: the brain takes work, closes it only with proof, checks marketing and money, and sends one morning message.
 No network, no model. Run: python3 test_company.py"""
-import base64, json, unittest
+import base64, json, re, unittest
 
 from testkit import R, make as make_brain
 
@@ -133,11 +133,11 @@ class CompanyTests(unittest.TestCase):
         from money_note import ceo_note
         log = "# CEO autopilot\n\n```\n💰 Kalpa money · Fri 25 Dec\nSales: today ₹0\n🟢 Taking money: Photo Studio\n👉 Your part: tap\n🧭 Today's CEO picks (rules): b8 Sutra: FAQ\nRuns on free tools; no Claude needed.\n```\n"
         def read(path):
-            if path.endswith(".md") and "2026-12" in path:
+            if re.search(r"/log/ceo/\d{4}-\d\d-\d\d\.md$", path):  # any day: the note is looked up by today's date
                 return log
             raise RuntimeError("404")
         out = ceo_note(read)
-        self.assertTrue(out[0].startswith("CEO job's money note (2026-12-") or out[0].startswith("CEO job's money note ("))
+        self.assertRegex(out[0], r"^CEO job's money note \(\d{4}-\d\d-\d\d, 09:10\):$")
         self.assertIn("🧭 Today's CEO picks (rules): b8 Sutra: FAQ", out)
         self.assertFalse(any("Runs on free tools" in x or "Taking money" in x or "Your part" in x for x in out))
         self.assertEqual(ceo_note(lambda p: (_ for _ in ()).throw(RuntimeError("404"))), [])

@@ -1,107 +1,107 @@
 {
- "date": "2026-12-31",
- "ranked_on": "2027-01-01",
+ "date": "2027-01-01",
+ "ranked_on": "2027-01-02",
  "relevance": "char-3gram gate + multilingual-e5-small rank",
  "topics": [
-  {
-   "topic": "Goods and Services Tax (India)",
-   "wiki": "en.wikipedia",
-   "views": 482,
-   "source": "syllabus watch",
-   "growth_z": 2.388,
-   "relevance": 1.0,
-   "pillar": "exam-prep",
-   "score": 0.8994
-  },
   {
    "topic": "Directive Principles",
    "wiki": "en.wikipedia",
    "views": 10,
    "source": "syllabus watch",
-   "growth_z": 1.316,
+   "growth_z": 1.219,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.7565
+   "score": 0.7497
   },
   {
    "topic": "परीक्षा पे चर्चा",
    "wiki": "hi.wikipedia",
-   "views": 352,
+   "views": 167,
    "source": "top list",
-   "growth_z": 0.511,
+   "growth_z": 0.019,
    "relevance": 0.924,
    "pillar": "exam-prep",
-   "score": 0.6187
-  },
-  {
-   "topic": "विधान परिषद",
-   "wiki": "hi.wikipedia",
-   "views": 149,
-   "source": "top list",
-   "growth_z": 0.111,
-   "relevance": 0.885,
-   "pillar": "exam-prep",
-   "score": 0.5498
+   "score": 0.5593
   },
   {
    "topic": "National Payments Corporation of India",
    "wiki": "en.wikipedia",
-   "views": 89898,
+   "views": 99529,
    "source": "top list",
-   "growth_z": 0.016,
+   "growth_z": -0.297,
    "relevance": 0.89,
    "pillar": "exam-prep",
-   "score": 0.5391
+   "score": 0.5036
   },
   {
-   "topic": "తెలంగాణ ఆసరా పింఛను పథకం",
+   "topic": "ఆంధ్రప్రదేశ్",
    "wiki": "te.wikipedia",
-   "views": 36,
+   "views": 43,
    "source": "top list",
-   "growth_z": -0.004,
-   "relevance": 0.853,
-   "pillar": "exam-prep",
-   "score": 0.5217
-  },
-  {
-   "topic": "ఆంధ్రప్రదేశ్ ముఖ్యమంత్రుల జాబితా",
-   "wiki": "te.wikipedia",
-   "views": 30,
-   "source": "top list",
-   "growth_z": -0.135,
-   "relevance": 0.884,
-   "pillar": "exam-prep",
-   "score": 0.5166
-  },
-  {
-   "topic": "తెలంగాణ",
-   "wiki": "te.wikipedia",
-   "views": 39,
-   "source": "top list",
-   "growth_z": -0.884,
+   "growth_z": -0.973,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.4631
+   "score": 0.4575
   },
   {
-   "topic": "भूगोल",
+   "topic": "భారతదేశ చరిత్ర",
+   "wiki": "te.wikipedia",
+   "views": 27,
+   "source": "top list",
+   "growth_z": -0.926,
+   "relevance": 0.946,
+   "pillar": "exam-prep",
+   "score": 0.4421
+  },
+  {
+   "topic": "भारत का इतिहास",
    "wiki": "hi.wikipedia",
-   "views": 190,
+   "views": 174,
    "source": "top list",
-   "growth_z": -0.928,
-   "relevance": 1.0,
+   "growth_z": -0.952,
+   "relevance": 0.939,
    "pillar": "exam-prep",
-   "score": 0.4573
+   "score": 0.4359
   },
   {
-   "topic": "భారత రాజ్యాంగం",
-   "wiki": "te.wikipedia",
-   "views": 37,
+   "topic": "भारत का संविधान",
+   "wiki": "hi.wikipedia",
+   "views": 562,
    "source": "top list",
-   "growth_z": -0.875,
-   "relevance": 0.973,
+   "growth_z": -0.983,
+   "relevance": 0.945,
    "pillar": "exam-prep",
-   "score": 0.4535
+   "score": 0.4341
+  },
+  {
+   "topic": "विधान सभा",
+   "wiki": "hi.wikipedia",
+   "views": 194,
+   "source": "top list",
+   "growth_z": -1.006,
+   "relevance": 0.898,
+   "pillar": "exam-prep",
+   "score": 0.4123
+  },
+  {
+   "topic": "ఆంధ్రప్రదేశ్ జిల్లాల జాబితా",
+   "wiki": "te.wikipedia",
+   "views": 41,
+   "source": "top list",
+   "growth_z": -1.005,
+   "relevance": 0.888,
+   "pillar": "exam-prep",
+   "score": 0.4084
+  },
+  {
+   "topic": "భూ భారతి పొర్టల్ తెలంగాణ రాష్ట్ర ప్రభుత్వం",
+   "wiki": "te.wikipedia",
+   "views": 29,
+   "source": "top list",
+   "growth_z": -1.209,
+   "relevance": 0.865,
+   "pillar": "exam-prep",
+   "score": 0.372
   }
  ],
  "exams": [
@@ -109,40 +109,40 @@
    "exam": "GATE 2027 CS",
    "event": "City allotment notification",
    "date": "2027-01-04",
-   "days": 3,
-   "nearness": 0.905,
+   "days": 2,
+   "nearness": 0.936,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   },
   {
    "exam": "UPSC CSE 2027",
    "event": "Notification: CSE 2027",
    "date": "2027-01-13",
-   "days": 12,
-   "nearness": 0.67,
+   "days": 11,
+   "nearness": 0.693,
    "source": "https://www.upsc.gov.in/examinations/exam-calendar"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-06",
-   "days": 36,
-   "nearness": 0.301,
+   "days": 35,
+   "nearness": 0.311,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-07",
-   "days": 37,
-   "nearness": 0.291,
+   "days": 36,
+   "nearness": 0.301,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Result",
    "date": "2027-03-19",
-   "days": 77,
-   "nearness": 0.077,
+   "days": 76,
+   "nearness": 0.079,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   }
  ],

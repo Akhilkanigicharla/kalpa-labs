@@ -34,7 +34,7 @@ jobs:
         run: pip install -q numpy==2.5.4 pandas==3.0.6 scikit-learn==1.9.1 lightgbm==4.7.0 yfinance==1.7.0
       - name: Copy the EA log lines (read-only)
         if: steps.window.outputs.run == '1'
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
@@ -54,10 +54,13 @@ jobs:
       - name: Advisory desk (shadow)
         if: steps.window.outputs.run == '1'
         working-directory: 07-trading
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", TOTALS: "${{ vars.GOLD_TOTALS }}" }   # GOLD_TOTALS = demo shows the totals of a demo account; without it, and always for a real account, nothing of the account is shown
         run: |
           set -o pipefail
-          python3 research/advisor.py /tmp/demo.log /tmp/gc_1h.csv /tmp/gc_5m.csv /tmp/desk 2>&1 | tee /tmp/desk.log
-          cat /tmp/desk/advisor.md >> "$GITHUB_STEP_SUMMARY"
+          python3 research/advisor.py /tmp/demo.log /tmp/gc_1h.csv /tmp/gc_5m.csv /tmp/desk > /tmp/desk.log 2>&1 || { echo "::error::the desk stopped with an error"; exit 1; }
+          echo "The desk reviewed the bot's trades. The repository is public, so the trades stay locked." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TOTALS" = demo ]; then sed '/^Last trades:/,$d' /tmp/desk/advisor.md >> "$GITHUB_STEP_SUMMARY"; fi
+          mkdir -p /tmp/locked; for f in advisor.json advisor.md; do bash ops/private_file.sh lock "/tmp/desk/$f" "/tmp/locked/$f.enc"; done
       - uses: actions/upload-artifact@v4
         if: steps.window.outputs.run == '1'
-        with: { name: "advisor-${{ github.run_id }}", path: /tmp/desk/, retention-days: 30 }
+        with: { name: "advisor-${{ github.run_id }}", path: "/tmp/locked/*.enc", retention-days: 30 }

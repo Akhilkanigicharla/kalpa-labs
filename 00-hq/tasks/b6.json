@@ -962,7 +962,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for AI FinOps + guardrails: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b6. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -982,7 +982,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b6-seo-20261230.md"
+  "output": "00-hq/knowledge/R-b6-seo-20261230.md",
+  "reviewed": "2027-01-01T17:33:57Z",
+  "review_note": "claim problems: open question left in a public draft (UNVERIFIED): answer it from the fact sheet or cut the line",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-ai-cost-20261230",
@@ -1066,5 +1069,36 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b6-insight-20270101.md"
+ },
+ {
+  "id": "R-b6-security-20270102",
+  "world": "b6",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 06-finops (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "done",
+  "read": [
+   "06-finops/design/eng-check.md",
+   "06-finops/README.md"
+  ],
+  "created": "2027-01-02T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2027-01-01T20:57:19Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sec-appsec",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-security-20270102.md",
+  "reviewed": "2027-01-02T00:01:03Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft correctly identifies missing or vague items, provides precise fixes, and includes concrete tests without inventing completed work.",
+  "closed_by": "closer (free models)"
  }
 ]

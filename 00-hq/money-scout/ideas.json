@@ -2947,7 +2947,7 @@
    "world": "b2",
    "blocked_why": "",
    "licence_note": "",
-   "researched": "2026-12-31T18:45:24.752863+00:00"
+   "researched": "2027-01-01T19:15:37.561246+00:00"
   },
   "MS0062": {
    "id": "MS0062",
@@ -4391,6 +4391,50 @@
    "world": "hq",
    "blocked_why": "",
    "licence_note": ""
+  },
+  "MS0096": {
+   "id": "MS0096",
+   "concept": "Palm-Controlled Browser Games",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/markjeff/i-brake-earlier-with-my-palm-than-i-ever-did-with-keys-22ho",
+     "title": "I brake earlier with my palm than I ever did with keys",
+     "text": "I brake earlier with my palm than I ever did with keys I built Hello Hand, a free Chrome extension that lets you steer browser games with your palm in front...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 0
+     },
+     "licence": "n/a",
+     "at": "2027-01-01T16:59:58Z",
+     "ok": true,
+     "concept": "Palm-Controlled Browser Games",
+     "who_pays": "Users (premium) or Advertisers",
+     "how_earns": "Ads or in-app purchases",
+     "kalpa_angle": "Build a Chrome extension using free APIs and open-source hand-tracking libraries like MediaPipe",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Users (premium) or Advertisers",
+   "how_earns": "Ads or in-app purchases",
+   "kalpa_angle": "Build a Chrome extension using free APIs and open-source hand-tracking libraries like MediaPipe",
+   "stage": "new",
+   "found": "2027-01-01T18:17:28.830033+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "score": 43.3,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": ""
   }
  },
  "seen": [
@@ -4518,7 +4562,8 @@
   "https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297",
   "https://dev.to/nabeelbaghoor/i-asked-my-own-saas-how-many-calls-last-week-it-has-three-answers-1ch9",
   "https://news.ycombinator.com/item?id=51123718",
-  "https://news.ycombinator.com/item?id=50797321"
+  "https://news.ycombinator.com/item?id=50797321",
+  "https://dev.to/markjeff/i-brake-earlier-with-my-palm-than-i-ever-did-with-keys-22ho"
  ],
  "stats": {
   "github": {
@@ -4532,7 +4577,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 28,
+   "finds": 29,
    "planned": 0,
    "wins": 0
   },
@@ -4553,5 +4598,5 @@
   }
  },
  "tap_mark": "",
- "next_id": 95
+ "next_id": 96
 }

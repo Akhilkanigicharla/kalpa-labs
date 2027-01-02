@@ -289,12 +289,12 @@ class Approvals(Base):
 
     def tap(self, data, who=BOSS):
         self.fake.updates.append({"update_id": len(self.fake.calls) + 1, "callback_query": {
-            "id": "cq", "from": {"id": int(who)}, "data": data, "message": {"message_id": 5, "chat": {"id": int(BOSS)}}}})
+            "id": "cq", "from": {"id": int(who)}, "data": data, "message": {"message_id": next((i.get("card") for i in self.items() if i.get("card") and i["id"].startswith(data.split(":", 2)[-1])), 5), "chat": {"id": int(BOSS)}}}})
         return ap.poll()
 
     def test_cards_go_only_to_the_private_chat(self):
         sent = ap.ask_cards()
-        self.assertEqual(sent, 4)  # 2 posts + 2 "approve all" cards
+        self.assertEqual(sent, 1)  # one card holds both posts (digest.py)
         chats = {kw["body"]["chat_id"] for m, u, kw in self.fake.calls if u.endswith("sendMessage")}
         self.assertEqual(chats, {BOSS})
         self.assertTrue(all(i["status"] == "waiting" for i in self.items()))

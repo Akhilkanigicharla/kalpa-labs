@@ -956,5 +956,32 @@
   "reviewed": "2027-01-01T01:00:09Z",
   "review_note": "free editor (openai/gpt-oss-20b): The draft cites a source and date that may not match specs.json and incorrectly labels the privacy statement as UNVERIFIED.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b2-store-copy-20270102",
+  "world": "b2",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "Store listing draft for one b2 app (rotate: Photo Studio, Jyotish, Bhasha Kids)",
+  "details": "Take the app whose store draft in 00-hq/knowledge is oldest or missing. Write a Play Store listing draft: name up to 30 chars, short description up to 80 chars, full description up to 4,000 chars, 5 screenshot captions. Claim only what that app's README says is built; no price, no ratings, no 'best', no 'guaranteed'. English first, then Telugu and Hindi. Draft only: publishing needs Akhil's Play Console account and his go.",
+  "status": "review",
+  "read": [
+   "02-jobcard/apps/photo-studio/README.md",
+   "02-jobcard/apps/jyotish/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md"
+  ],
+  "created": "2027-01-02T00:00:00Z",
+  "recurring": "store-copy",
+  "updated": "2027-01-01T20:53:08Z",
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-store-copy-20270102.md"
  }
 ]

@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **R-advisory-promotion-20270102** Promotion review: which free channel brings the first paying customers (Saturday) → RECOMMEND TGPSC Telegram Channels - Highest concentrated audience with a hard deadline (TG TET exam 3-15 Jan). (`00-hq/knowledge/R-advisory-promotion-20270102.md`)
+
 - **R-advisory-rivals-kits-20270101** Competitor read-out: exam kits (Friday) → RECOMMEND Move 1 - Lowest time cost for Akhil and uses existing automation. (`00-hq/knowledge/R-advisory-rivals-kits-20270101.md`)
 
 - **R-advisory-rivals-lifeboat-20261229** Competitor read-out: Tab Lifeboat (Tuesday) → INSUFFICIENT DATA - Tab Lifeboat’s own pricing, backup implementation, and performance are not in any supplied file, so no rival can be ranked against it and no move can be endorsed. (`00-hq/knowledge/R-advisory-rivals-lifeboat-20261229.md`)

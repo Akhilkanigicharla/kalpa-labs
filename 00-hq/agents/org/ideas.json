@@ -9665,6 +9665,38 @@
    "rice": 0.0,
    "id": "IDEA0603",
    "at": "2027-01-02T00:03:51Z"
+  },
+  {
+   "title": "Implement a 'Zero-Good Task' Escalation Protocol",
+   "kind": "process",
+   "why": "The Voice of Customer Analyst and Customer Reviewer roles have 0 'good' tasks out of 1, indicating a complete failure in quality control or task definition for these specific roles. This suggests that the current workflow for these roles is broken or the tasks are too ambiguous, leading to unreliable customer insights. Fixing this stops the loss of valuable customer data and improves the reliability of the feedback loop.",
+   "by": "cs-gate",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0604",
+   "at": "2027-01-02T00:35:15Z"
+  },
+  {
+   "title": "Standardize Support Agent Task Quality",
+   "kind": "reliability",
+   "why": "The Support Agent role has the highest volume (9 tasks) but the lowest quality (only 1 good, 3.0 stars). This indicates a systemic issue in how support tasks are defined or executed, likely leading to inconsistent customer experiences and potential churn. Improving this high-volume role will have the largest immediate impact on customer satisfaction and retention.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0605",
+   "at": "2027-01-02T00:35:15Z"
   }
  ]
 }

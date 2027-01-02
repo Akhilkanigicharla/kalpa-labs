@@ -1304,10 +1304,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Book 21 of 22: AI prompt workbook. Publish 14 Mar 2027, only after Akhil's yes",
-  "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The table contains 56 jobs instead of the requested 50.",
+  "status": "todo",
   "created": "2026-12-26T02:47:31+00:00",
-  "updated": "2027-01-02T00:24:06Z",
+  "updated": "2027-01-02T00:32:51Z",
   "kind": "reasoning",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "glm-4.7-flash",
@@ -1329,7 +1329,8 @@
    "00-hq/n8n-selfhost/cloud-export/botbhai-groq-model-check-private-test-a85.json",
    "06-finops/consulting/p2_guardrails/templates/prompt-injection-data-leak-tests.md"
   ],
-  "output": "00-hq/knowledge/OW-book-21-prompts.md"
+  "output": "00-hq/knowledge/OW-book-21-prompts.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-book-19-icons",

@@ -1,22 +1,32 @@
 {
  "calls": {
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 1,
   "GEMINI_API_KEY|gemini-3.5-flash-lite": 1,
+  "GEMINI_API_KEY|gemma-4-31b-it": 1,
   "GROQ_API_KEY|openai/gpt-oss-120b": 12,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 2
+  "GROQ_API_KEY|openai/gpt-oss-20b": 1,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 2,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 3
  },
  "date": "2027-01-02",
  "google_date": "2027-01-01",
  "refused": {
-  "GROQ_API_KEY|openai/gpt-oss-120b|429": 1
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b|429": 1,
+  "GROQ_API_KEY|openai/gpt-oss-20b|413": 1
  },
  "spent": [],
  "spent_models": {
-  "GROQ_API_KEY|openai/gpt-oss-120b": "2027-01-02T00:16:33Z"
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": "2027-01-03T00:00:00Z"
  },
  "tokens": {
   "GEMINI_API_KEY|gemini-3.5-flash-lite": [
    2829,
    33,
+   0
+  ],
+  "GEMINI_API_KEY|gemma-4-31b-it": [
+   2646,
+   23,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [
@@ -27,6 +37,11 @@
   "GROQ_API_KEY|qwen/qwen3.8-27b": [
    1802,
    98,
+   0
+  ],
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [
+   3656,
+   8777,
    0
   ]
  }

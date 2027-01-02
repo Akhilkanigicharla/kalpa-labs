@@ -3546,7 +3546,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-QUEST-b3e",
   "updated": "2027-01-02T00:25:25Z",
@@ -3560,7 +3560,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-W-QUEST-b3e.md"
+  "output": "00-hq/knowledge/L-W-QUEST-b3e.md",
+  "reviewed": "2027-01-02T00:32:51Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-W-SITE-DESIGN-CLEAN",
@@ -3576,7 +3579,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-SITE-DESIGN-CLEAN",
   "updated": "2027-01-02T00:26:11Z",
@@ -3589,7 +3592,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-W-SITE-DESIGN-CLEAN.md"
+  "output": "00-hq/knowledge/L-W-SITE-DESIGN-CLEAN.md",
+  "reviewed": "2027-01-02T00:32:51Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-CEO-b1-20270101-2",

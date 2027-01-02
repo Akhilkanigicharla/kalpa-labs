@@ -5037,7 +5037,7 @@
   "owner": "Kavi",
   "title": "Quest b3e: Exam kits: a week of channel posts and ten picture posts",
   "details": "Drafts only, nothing is posted. Seven short channel posts and ten texts for picture posts (title of at most 60 letters, two lines, the free tracker as the next step). Every fact comes from the files. No promise of marks or a job, and no kit offered for sale.",
-  "status": "review",
+  "status": "done",
   "read": [
    "03-kits/README.md",
    "03-kits/ACCEPTANCE.md"
@@ -5056,7 +5056,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-QUEST-b3e.md"
+  "output": "00-hq/knowledge/W-QUEST-b3e.md",
+  "reviewed": "2027-01-02T00:32:51Z",
+  "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-tip-20270101",

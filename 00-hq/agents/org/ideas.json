@@ -9697,6 +9697,38 @@
    "rice": 0.0,
    "id": "IDEA0605",
    "at": "2027-01-02T00:35:15Z"
+  },
+  {
+   "title": "Self‑service Knowledge‑Base API",
+   "kind": "api",
+   "why": "Support agents completed 9 tasks with only 1 rated good (3.0★). A searchable knowledge‑base API would let customers resolve common issues instantly, lowering support load and improving reliability.",
+   "by": "cs-gate",
+   "reach": 2000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0606",
+   "at": "2027-01-02T01:01:02Z"
+  },
+  {
+   "title": "Premium Documentation Kit",
+   "kind": "kit",
+   "why": "Help‑docs writer logged 6 tasks with just 2 good (3.5★). Offering a professionally written, sellable documentation kit (PDF, video tutorials, cheat‑sheets) can boost perceived professionalism and generate direct sales.",
+   "by": "cs-gate",
+   "reach": 1500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0607",
+   "at": "2027-01-02T01:01:02Z"
   }
  ]
 }

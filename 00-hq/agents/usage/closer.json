@@ -10,10 +10,7 @@
  },
  "date": "2027-01-02",
  "google_date": "2027-01-01",
- "refused": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b|429": 1,
-  "GROQ_API_KEY|openai/gpt-oss-20b|413": 1
- },
+ "refused": {},
  "spent": [],
  "spent_models": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": "2027-01-03T00:00:00Z"

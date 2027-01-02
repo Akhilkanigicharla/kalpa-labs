@@ -84,3 +84,4 @@
 {"at": "2027-01-02T00:53Z", "task": "OW-book-21-prompts", "lesson": "Vigil asked: 6 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out"}
 {"at": "2027-01-02T01:21Z", "task": "OW-book-17-study-habits", "lesson": "Vigil asked: 2 claims say UNVERIFIED and only 0 name a file: find the file for each claim or leave the claim out"}
 {"at": "2027-01-02T01:52Z", "task": "OW-book-21-prompts", "lesson": "Vigil asked: 12 claims say UNVERIFIED and only 1 name a file: find the file for each claim or leave the claim out"}
+{"at": "2027-01-02T02:01Z", "task": "OW-book-17-study-habits", "lesson": "Editor rejected 'Book 17 of 22: Study habits book. Publish 28 Feb 2027, only after Akhil's yes': free editor (gemma-4-31b-it): Both chapters contain only 5 headings instead of the required 6."}

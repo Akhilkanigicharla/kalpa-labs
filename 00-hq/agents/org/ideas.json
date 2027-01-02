@@ -9745,6 +9745,38 @@
    "rice": 0.0,
    "id": "IDEA0608",
    "at": "2027-01-02T01:31:18Z"
+  },
+  {
+   "title": "Self‑serve FAQ & Knowledge‑Base API",
+   "kind": "api",
+   "why": "Support agents handled 9 tasks with only 1 rated good (3.0★) indicating high friction. An API that serves up curated FAQ answers can deflect routine tickets, improve response quality, and raise support star ratings.",
+   "by": "cs-gate",
+   "reach": 4000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 5.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0609",
+   "at": "2027-01-02T02:01:52Z"
+  },
+  {
+   "title": "Automated Incident‑Communication Process",
+   "kind": "process",
+   "why": "Incident communications scored 3.5★ but only 1 task was logged, suggesting ad‑hoc handling. Formalising a repeatable, automated communication workflow (templates, trigger alerts, status pages) will boost reliability and reduce lost sales from uncommunicated outages.",
+   "by": "cs-gate",
+   "reach": 2500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0610",
+   "at": "2027-01-02T02:01:52Z"
   }
  ]
 }

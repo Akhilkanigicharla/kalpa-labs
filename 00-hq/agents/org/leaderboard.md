@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2027-01-02T01:30:04Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2027-01-02T02:01:50Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -20,8 +20,8 @@ _Updated 2027-01-02T01:30:04Z. Stars from reviewer scores, real outcomes and Sir
 | 14 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 59 (26) | keep |
 | 15 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 16 | Fact checker (`content-fact-checker`) | Content | ★★★½ 3.5 | 11 (6) | keep |
-| 17 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 49 (19) | keep |
-| 18 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 87 (31) | keep |
+| 17 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 87 (31) | keep |
+| 18 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 51 (19) | keep |
 | 19 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 5 (3) | keep |
 | 20 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
 | 21 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 3 (2) | keep |
@@ -39,7 +39,7 @@ _Updated 2027-01-02T01:30:04Z. Stars from reviewer scores, real outcomes and Sir
 | 33 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★ 3.0 | 13 (5) | keep |
 | 34 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 18 (6) | keep |
 | 35 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 9 (3) | keep |
-| 36 | SEO specialist (`mkt-seo`) | Marketing | ★★★ 3.0 | 36 (8) | keep |
+| 36 | SEO specialist (`mkt-seo`) | Marketing | ★★★ 3.0 | 37 (8) | keep |
 | 37 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 29 (6) | keep |
 | 38 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
 | 39 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 17 (4) | keep |

@@ -10513,6 +10513,22 @@
    "rice": 0.0,
    "id": "IDEA0656",
    "at": "2027-01-02T17:23:40Z"
+  },
+  {
+   "title": "Standardized Help Docs Quality Framework",
+   "kind": "content",
+   "why": "The Help docs writer role shows a 33% success rate (2/6 good) with a 3.5-star rating. Establishing a strict quality framework and review checklist for documentation will ensure higher accuracy and usability, directly supporting product reliability and reducing support burden.",
+   "by": "cs-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0657",
+   "at": "2027-01-02T17:53:33Z"
   }
  ]
 }

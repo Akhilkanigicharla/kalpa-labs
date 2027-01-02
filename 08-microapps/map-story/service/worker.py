@@ -300,7 +300,7 @@ def draft(brief, env, world, post=http_post, change=None, prev=None, log=print):
             continue
         errs = validate(story, world) or story_check(story, brief, world)
         if errs:
-            last = f"draft {n}: {len(errs)} story errors"
+            last = f"draft {n}: {len(errs)} story errors: " + "; ".join(errs[:3])[:300]
             msgs.append({"role": "user", "content": "Fix these problems and send the whole JSON again:\n- " + "\n- ".join(errs[:15])})
             continue
         try:

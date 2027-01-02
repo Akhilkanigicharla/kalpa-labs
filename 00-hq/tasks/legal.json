@@ -3652,26 +3652,20 @@
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K009",
   "lane": "oldest",
-  "updated": "2027-01-02T03:34:15Z",
-  "model": "@cf/zai-org/glm-4.7-flash",
+  "updated": "2027-01-02T03:59:20Z",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
   "lint_last": [
-   "price ₹1199 is not in the price files or the repo files given",
-   "line 6: name the checklist rule it breaks (L1-L30)",
-   "line 7: name the checklist rule it breaks (L1-L30)",
-   "line 8: name the checklist rule it breaks (L1-L30)",
-   "line 9: name the checklist rule it breaks (L1-L30)",
-   "line 10: name the checklist rule it breaks (L1-L30)",
-   "line 11: name the checklist rule it breaks (L1-L30)",
-   "line 12: name the checklist rule it breaks (L1-L30)"
+   "price ₹1199 is not in the price files or the repo files given"
   ],
-  "tries": 1,
-  "vigil_notes": "Moved to another model after @cf/zai-org/glm-4.7-flash failed this job three times. Last reason: FIX:\n- price ₹1199 is not in the price files or the repo files given\n- line 6: name the checklist rule it breaks (L1-L30)\n- line 7: name the checklist rule it breaks (L1-L30)\n- line 8: name the checklist rule it breaks (L1-L30)\n- line 9: name the checklist rule it breaks (L1-L30)",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- price ₹1199 is not in the price files or the repo files given",
   "moved": true,
   "avoid_models": [
    "@cf/zai-org/glm-4.7-flash"
   ],
-  "last_error": "no model answered"
+  "draft_prev": "SCORES accuracy=100 usefulness=100 complete=100 rules=100\n\nScope: K009 (b4) · Tab Lifeboat Chrome Web Store listing (English/Hindi)\n\nFindings (max 10, P0 first):\n1. P0 · L3 · \"Pro (one‑time licence) – $12 / ₹499 /year or $29 / ₹1 199 lifetime\" · Rule: Pro is not on sale yet; never state a Pro price. · Fix: Remove price and state \"Pro features opening soon\".\n2. P0 · L3 · \"$12 / ₹499\" / \"$29 / ₹1 199\" · Rule: Pro is not on sale yet; never state a Pro price. · Fix: Remove pricing table.\n3. P0 · L7 · \"Install now\" · Rule: For products with a price, write \"opens soon\". · Fix: \"Coming soon\".\n4. P1 · L26 · MISSING: Privacy notice details (purpose, retention, deletion route, contact). · Rule: Privacy URL must state purpose, retention, deletion route and contact. · Fix: Add privacy link with these details.\n\nFacts check:\n- Pro price: ₹499 / ₹1199 (Draft) vs Not on sale (Company Facts).\n- Sale status: \"Install now\" (Draft) vs \"Opens soon\" (Company Facts).\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - Pro pricing and sale status.",
+  "best_rank": -1
  },
  {
   "id": "L-K011",
@@ -3691,7 +3685,7 @@
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K011",
   "lane": "oldest",
-  "updated": "2027-01-02T03:01:21Z",
+  "updated": "2027-01-02T04:02:06Z",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
@@ -3704,6 +3698,7 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- raise accuracy (scored 2 of 5)\n- raise usefulness (scored 2 of 5)\n- raise rules (scored 2 of 5)",
   "draft_prev": "Scope: 00-hq/knowledge/K011.md · Launch posts for Tab Lifeboat\n\nFindings (max 10, P0 first):\n1. P0 · L3 · \"Pro Yearly $12 / ₹499, Pro Lifetime $29 / ₹1 199\" · Rule: No pricing for products not on sale. · Fix: Remove all Pro pricing.\n2. P0 · L3 · \"Founding Lifetime badge for $19 / ₹899\" · Rule: No pricing for products not on sale. · Fix: Remove this offer.\n3. P1 · L12 · \"daily backups to your own Google Drive\" · Rule: Claims must match product facts. · Fix: Change to \"backup to your own Google Drive every hour\".\n4. P1 · L12 · \"automatic snapshots every 5 minutes, a 90-day history\" · Rule: Claims must match product facts. · Fix: Change to \"longer snapshot history\".\n5. P1 · L12 · \"verified against Dodo Payments\" · Rule: No unverified facts. · Fix: Remove mention of Dodo Payments.\n\nFacts check:\n- Pro pricing: Fails (COMPANY FACTS: \"Nothing is on sale yet\"; \"Never state a Pro price\")\n- Pro features: Fails (Daily vs Hourly; 90-day/5-min not in facts)\n- Free plan: match\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - Pricing structures and payment provider mentions.",
-  "best_rank": 9
+  "best_rank": 9,
+  "last_error": "no model answered"
  }
 ]

@@ -1,0 +1,13 @@
+{
+ "id": "MKT-RESERVE",
+ "title": "Customer reserve fixes from the brain thread's review",
+ "next": [
+  "Brain thread reads PR 477 again; then Sir's yes to merge after 471; MS_LOAD_KEY set by Sir in three places"
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2027-01-02T03:21:47+00:00",
+ "world": "hq",
+ "pr": 477,
+ "at": "2027-01-02T03:21:47+00:00"
+}

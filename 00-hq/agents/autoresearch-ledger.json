@@ -10909,6 +10909,17 @@
    "line": "Strictly cross-verify every single output detail—including exact item counts, communication channels, languages, pricing tiers, and performance claims—against verified COMPANY FACTS to prevent inventing any unsupported data.",
    "baseline_rate": 0.4,
    "baseline_n": 10
+  },
+  {
+   "at": "2027-01-02T18:23:37Z",
+   "event": "gap",
+   "world": "b8",
+   "tasks": [
+    "OW-first-design-illustrator",
+    "OW-first-product-pm-apps",
+    "R02-new-order-checklist-20270102"
+   ],
+   "proposal": "a specialist or a fuller brief for this kind of task"
   }
  ],
  "floor_since": {}

@@ -3546,25 +3546,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-QUEST-b3e",
-  "updated": "2027-01-01T23:54:14Z",
+  "updated": "2027-01-02T00:25:25Z",
   "model": "gemma-4-31b-it",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
-  ],
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
-  "draft_prev": "Scope: W-QUEST-b3e.md · Marketing pack for upcoming exam kits\n\nFindings:\nNone\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": -1,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Scope: W-QUEST-b3e.md · Marketing pack for upcoming exam kits\n\nFindings:\nNo issues found against checks L1-L30\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-   "gemma-4-31b-it"
-  ]
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-QUEST-b3e.md"
  },
  {
   "id": "L-W-SITE-DESIGN-CLEAN",
@@ -3580,16 +3576,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "W-SITE-DESIGN-CLEAN",
-  "updated": "2027-01-01T23:54:59Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Scope: W-SITE-DESIGN-CLEAN.md · Design update log for the HQ site.\n\nFindings:\nNo issues found against checks L1-L30.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2027-01-02T00:26:11Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-SITE-DESIGN-CLEAN.md"
  },
  {
   "id": "L-CEO-b1-20270101-2",

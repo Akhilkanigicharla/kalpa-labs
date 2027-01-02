@@ -30,10 +30,9 @@ jobs:
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > /tmp/inspect.txt <<'REMOTE' || echo "::error::SSH login failed"
-          F="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Files"
-          echo "== A669 now"; date -u
-          echo "== A669 brain files in the live terminal"; sudo -n sh -c 'cd "$0" && ls -la --time-style=full-iso *.bin* 2>/dev/null; sha256sum *.bin* 2>/dev/null' "$F" | cut -c1-200
-          echo "== A669 what each bot says it reads"; for l in gold4_log.csv kalpa_half_log.csv; do echo "-- $l"; sudo -n cat "$F/$l" | tr -d "\000\r" | grep -aE "NEW BRAIN|BRAIN FILE|RESTS|TRADES AGAIN|start" | tail -n 8 | sed -E 's/[0-9]{7,}/#######/g' | cut -c1-260; done
+          L="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5/logs"
+          echo "== A661 how the terminal writes its trades"; sudo -n ls "$L" | tail -n 9
+          for d in 20261223 20261224 20261231; do echo "-- $d"; sudo -n cat "$L/$d.log" 2>/dev/null | tr -d "\000\r" | grep -aE "Trades" | grep -av "modify" | sed -E "s/'[0-9]+'/'(acct)'/" | cut -c1-230 | tail -n 60; done
           REMOTE
           rm -f ~/.ssh/k; wc -l /tmp/inspect.txt; grep -n '^== ' /tmp/inspect.txt; echo '=== FILE START'; cat /tmp/inspect.txt; echo '=== FILE END'
       - uses: actions/upload-artifact@v4

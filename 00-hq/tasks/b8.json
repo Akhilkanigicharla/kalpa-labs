@@ -1845,7 +1845,7 @@
   "recurring": "helpfirst",
   "playbook": "sales-offer-lead-gen-strategist",
   "kind": "mkt_outreach",
-  "updated": "2027-01-02T12:21:45Z",
+  "updated": "2027-01-02T12:52:55Z",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
   "role": "sales-sdr",

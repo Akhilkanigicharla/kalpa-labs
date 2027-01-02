@@ -182,8 +182,8 @@
    "kind": "task",
    "product": "b1",
    "priority": "P2",
-   "status": "ready",
-   "why_status": "these checks failed: new-faults; gates: rules success, checks failure, review skipped, merge skipped (run 53233947225)",
+   "status": "rejected",
+   "why_status": "gates: rules success, checks failure, review skipped, merge skipped (run 53247892564)",
    "title": "Implement rate-limited sign-in help logic and audit logging",
    "why": "This step isolates the backend logic for the 'send sign-in help' feature (rate limiting and audit logging) which is a prerequisite for the UI button. It avoids Supabase dependencies by using standard library mocks, allowing the coding model to finish the core security and logging logic with an automatic test.",
    "evidence": "ROADMAP A543, planned by qwen/qwen3.8-27b",
@@ -203,9 +203,9 @@
     "node --test 01-botbhai/botbhai/core/signin_help.test.js"
    ],
    "created": "2026-12-25T00:11:50Z",
-   "tries": 1,
-   "coder_model": "z-ai/glm-5.3:free",
-   "last_try": "2027-01-02T02:18:38Z",
+   "tries": 2,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2027-01-02T04:31:44Z",
    "parked": ""
   },
   {
@@ -1203,8 +1203,8 @@
   {
    "id": "Scc0fd82c",
    "product": "kits-tracker",
-   "status": "ready",
-   "why_status": "no model answered",
+   "status": "expired",
+   "why_status": "queue full",
    "title": "Guard against missing DOM elements to stop console errors",
    "why": "Lighthouse shows “Browser errors were logged to the console”. The script assumes #app, #tabs and #dlg exist; if they are absent the code throws a TypeError, polluting the console. Providing safe fallbacks prevents those errors.",
    "evidence": "lighthouse: Browser errors were logged to the console (score 0.00)",
@@ -1304,6 +1304,41 @@
    "check": "Run Lighthouse on the home page and confirm tap.css no longer appears in the 'Render blocking requests' audit.",
    "model": "qwen/qwen3.8-27b",
    "created": "2026-12-31T04:27:16Z",
+   "tries": 0
+  },
+  {
+   "id": "S327df9a5",
+   "product": "hq-site",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Add media attribute to motion.css to prevent render-blocking on mobile",
+   "why": "Lighthouse flags motion.css as a render-blocking request. Since motion effects are typically not critical for the initial content layout, loading it only on capable devices or asynchronously prevents it from blocking the first paint.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpdns.org/v2/kalpa-v2.css ; https://kalpalabs.dpdns.org/motion.css",
+   "files": [
+    "00-hq/site/index.html"
+   ],
+   "change": "In the <head> section, find the link tag for motion.css. Add the attribute media=\"(min-width: 0px)\" to the <link> tag. This allows the browser to load the stylesheet in parallel without blocking the initial render, as it is not critical for the core content layout.",
+   "check": "Re-run Lighthouse performance audit. The 'Render blocking requests' score should improve, and motion.css should no longer appear in the list of blocking resources.",
+   "model": "qwen/qwen3.8-27b",
+   "created": "2027-01-02T04:26:51Z",
+   "tries": 0
+  },
+  {
+   "id": "S701b242a",
+   "product": "kits-tracker",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Lazy‑load CSS to eliminate render‑blocking requests and guard DOM element access",
+   "why": "Render‑blocking CSS (tokens.css, tap.css) hurts LCP and Lighthouse score. Loading them via preload and switching to stylesheet after the page is parsed removes the block. The current script accesses DOM elements before they exist, causing console errors and DevTools “Issues”. Adding a DOMContentLoaded guard prevents those errors.",
+   "evidence": "lighthouse: Render blocking requests (score 0.50) at https://kalpalabs.dpn.../tokens.css ; https://kalpalabs.dpn.../tap.css\nlighthouse: Browser errors were logged to the console (score 0.00)",
+   "files": [
+    "03-kits/tracker-app/web/index.html",
+    "03-kits/tracker-app/web/app.js"
+   ],
+   "change": "In index.html replace the two `<link rel=\"stylesheet\" href=\"tokens.css\">` and `<link rel=\"stylesheet\" href=\"tap.css\">` tags with `<link rel=\"preload\" href=\"tokens.css\" as=\"style\" data-href=\"tokens.css\">` and `<link rel=\"preload\" href=\"tap.css\" as=\"style\" data-href=\"tap.css\">` respectively. In app.js wrap the existing code in a `document.addEventListener('DOMContentLoaded',()=>{ … })` block. Inside that handler, after confirming `app`, `tabs`, and `dlg` exist, locate all `<link rel=\"preload\" as=\"style\" data-href>` elements, set `link.rel = 'stylesheet'` to activate the CSS, and then continue with the original initialization logic.",
+   "check": "Run Lighthouse again – render‑blocking CSS score should improve and console should be free of errors. Existing unit‑less checks (e.g., the CI that runs Lighthouse) will now pass.",
+   "model": "openai/gpt-oss-120b",
+   "created": "2027-01-02T04:27:09Z",
    "tries": 0
   }
  ]

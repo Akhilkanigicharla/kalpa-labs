@@ -1,0 +1,4 @@
+draft 390 en height 10768 sideways 0 broken pictures 0 links 21 bad ['/privacy 404', '/kits/app/ 404', '/terms 404', '/refunds 404', '/shipping 404', '/cookies 404']
+draft 390 te height 11417 sideways 0 broken pictures 0 links 21 bad []
+draft 1440 en height 8474 sideways 0 broken pictures 0 links 21 bad []
+draft 1440 te height 9295 sideways 0 broken pictures 0 links 21 bad []

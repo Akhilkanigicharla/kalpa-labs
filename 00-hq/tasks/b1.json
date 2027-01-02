@@ -3072,14 +3072,23 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "BotBhai First-10 Outreach",
   "details": "Draft personalized outreach messages for local salon and gym owners based on the first-10-customers plan. Focus on the specific pain points addressed in the offer to get the first 'yes'. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/PLAN.md"
   ],
   "created": "2027-01-02T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2027-01-02T04:50:27Z",
-  "last_error": "no model answered"
+  "updated": "2027-01-02T05:23:07Z",
+  "kind": "review",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20270102-1.md"
  }
 ]

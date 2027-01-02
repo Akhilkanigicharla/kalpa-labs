@@ -862,6 +862,131 @@
     }
    },
    "busiest_day": 10
+  },
+  "v2.8 weights, 10 a day, his steps on every trade": {
+   "2017-2024 double costs": {
+    "trades": 9996,
+    "profit": -13051,
+    "worst_drop": 13068,
+    "pf": 0.78,
+    "win": 0.624,
+    "winners": 6239,
+    "losers": 3757,
+    "avg_win": 7.3,
+    "avg_loss": -15.6,
+    "worst_trade": -74.35,
+    "worst_day": -214,
+    "losing_years": 7,
+    "reached_half_r_then_lost": 113,
+    "per_day": 4.79,
+    "sharpe": -1.6,
+    "by_year": {
+     "2017": -1004,
+     "2018": -2374,
+     "2019": 385,
+     "2020": -23,
+     "2021": -2528,
+     "2022": -2260,
+     "2023": -2461,
+     "2024": -2786
+    },
+    "skipped": {
+     "10 a day": 977,
+     "day stop": 287,
+     "setup 2 losses": 227,
+     "open risk": 6,
+     "min lot": 3
+    }
+   },
+   "2025-2026 double costs": {
+    "trades": 3030,
+    "profit": -1266,
+    "worst_drop": 1871,
+    "pf": 0.91,
+    "win": 0.649,
+    "winners": 1967,
+    "losers": 1063,
+    "avg_win": 6.92,
+    "avg_loss": -13.99,
+    "worst_trade": -75.56,
+    "worst_day": -167,
+    "losing_years": 2,
+    "reached_half_r_then_lost": 29,
+    "per_day": 5.96,
+    "sharpe": -0.68,
+    "by_year": {
+     "2025": -1006,
+     "2026": -260
+    },
+    "skipped": {
+     "10 a day": 469,
+     "min lot": 182,
+     "setup 2 losses": 57,
+     "day stop": 33
+    }
+   },
+   "2017-2024 normal costs": {
+    "trades": 10017,
+    "profit": -5572,
+    "worst_drop": 6548,
+    "pf": 0.9,
+    "win": 0.638,
+    "winners": 6391,
+    "losers": 3626,
+    "avg_win": 7.89,
+    "avg_loss": -15.44,
+    "worst_trade": -73.35,
+    "worst_day": -206,
+    "losing_years": 5,
+    "reached_half_r_then_lost": 113,
+    "per_day": 4.8,
+    "sharpe": -0.68,
+    "by_year": {
+     "2017": 107,
+     "2018": -1319,
+     "2019": 1335,
+     "2020": 812,
+     "2021": -1646,
+     "2022": -1477,
+     "2023": -1550,
+     "2024": -1836
+    },
+    "skipped": {
+     "10 a day": 1000,
+     "setup 2 losses": 241,
+     "day stop": 229,
+     "open risk": 6,
+     "min lot": 3
+    }
+   },
+   "2025-2026 normal costs": {
+    "trades": 3031,
+    "profit": -359,
+    "worst_drop": 1549,
+    "pf": 0.98,
+    "win": 0.655,
+    "winners": 1986,
+    "losers": 1045,
+    "avg_win": 7.16,
+    "avg_loss": -13.94,
+    "worst_trade": -75.36,
+    "worst_day": -164,
+    "losing_years": 1,
+    "reached_half_r_then_lost": 29,
+    "per_day": 5.97,
+    "sharpe": -0.19,
+    "by_year": {
+     "2025": -472,
+     "2026": 113
+    },
+    "skipped": {
+     "10 a day": 469,
+     "min lot": 182,
+     "setup 2 losses": 56,
+     "day stop": 33
+    }
+   },
+   "busiest_day": 10
   }
  },
  "beats": 98,

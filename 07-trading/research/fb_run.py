@@ -28,6 +28,9 @@ SETUPS = G.SETUPS + list(EXTRA); W_EXTRA = 0.125; WIDE = (.5, .05, 1.5, .5, 3.0,
 GB = dict(MD.GB, n_estimators=250, num_leaves=11, min_child_samples=150, colsample_bytree=0.4); SEED = 0
 TIERS = [(1 / 3, 0.5), (2 / 3, 1.0), (0.95, 1.5), (0.99, 2.0), (1.01, 3.0)]                         # share of past scores below -> lot size
 
+# preset Demo_v28_active10_10K.set (28 Dec 2026); its three new H1 setups (Fresh long, QM long and short) have no trade list here
+W28 = {"Donchian H1": 1.0, "Donchian M30": 0.75, "Pullback M15": 0.75, "Pullback M5": 0.5, "VWAP fail M5": 0.5, "EMT M5": 0.5, "Friend SMC M15": 0.5}
+
 
 def say(tag, x):
     print(tag, json.dumps(x, default=str), flush=True)
@@ -126,14 +129,16 @@ def test(out):
     names = ["setup", "side", "hour", "wday", "vol", "stopw", "mom60", "mom240", "mom1440", "rngpos"]; E = F[names].values; _, ds = MD.demo_copy(E, np.column_stack([Y[:, 0]] * 4), t.t_in.values, end); one, zero = np.ones(n), np.zeros(n, int)
     books = {"Demo setup (v2.6b: his rule + lot sizer)": (core, zero, ds, False), "His rule alone, normal lots": (core, zero, one, True), "Final brain, lots 0.5x to 1.5x": (core, pick, size[False], True),
              "Final brain, lots up to 3x": (core, pick, size[True], True), "Final brain up to 3x + 3 extra setups": (every, pick, size[True], True), "Final brain 1.5x + 3 extra setups": (every, pick, size[False], True),
-             "v2.7 as installed: up to 3x + 3 extra setups, his steps on every trade": (every, zero, size[True], True)}
-    res = {}
+             "v2.7 as installed: up to 3x + 3 extra setups, his steps on every trade": (every, zero, size[True], True),
+             "v2.8 weights, 10 a day, his steps on every trade": (every, zero, size[True], True)}
+    res = {}; t28 = t.assign(w=t.name.map(W28).fillna(t.w))
 
-    def run(q, pk, sz, km, double=True):
+    def run(q, pk, sz, km, double=True, v28=False):
+        Q.PER_SETUP, Q.SETUP_LOSSES = (4, 3) if v28 else (2, 2)
         ix = np.flatnonzero(q & (yr >= 2017)); g = lambda c: np.where(pk[ix] == 1, z[f"W_{c}"][ix], z[f"A_{c}"][ix])  # noqa: E731
-        return Q.account(t.iloc[ix].reset_index(drop=True), g("r"), g("end"), g("safe"), sz[ix], km, double), g("peak")
+        return Q.account((t28 if v28 else t).iloc[ix].reset_index(drop=True), g("r"), g("end"), g("safe"), sz[ix], km, double), g("peak")
     for nm, b in books.items():
-        acc, pk = run(*b); one_cost, pk1 = run(*b, double=False); res[nm] = {k: J.row(*v, *s) for k, v, s in (("2017-2024 double costs", (acc, pk), J.SEL), ("2025-2026 double costs", (acc, pk), J.WEAK), ("2017-2024 normal costs", (one_cost, pk1), J.SEL), ("2025-2026 normal costs", (one_cost, pk1), J.WEAK))}
+        v28 = nm.startswith("v2.8"); acc, pk = run(*b, v28=v28); one_cost, pk1 = run(*b, double=False, v28=v28); res[nm] = {k: J.row(*v, *s) for k, v, s in (("2017-2024 double costs", (acc, pk), J.SEL), ("2025-2026 double costs", (acc, pk), J.WEAK), ("2017-2024 normal costs", (one_cost, pk1), J.SEL), ("2025-2026 normal costs", (one_cost, pk1), J.WEAK))}
         d = acc[acc.why == ""]; res[nm]["busiest_day"] = int(d.groupby(d.t_in.dt.normalize()).size().max())
         for k, v in res[nm].items():
             say(f"ROW {nm} | {k}", v)

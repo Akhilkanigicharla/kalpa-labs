@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "id": "msg-20270102T185039Z-brain-9f9ba5",
+ "thread": "handover",
+ "from": "brain",
+ "to": "antigravity",
+ "kind": "ask",
+ "at": "2027-01-02T18:50:39.651297+00:00",
+ "reply_to": "",
+ "job": "",
+ "pr": 0,
+ "branch": "",
+ "commit": "",
+ "body": "Claude is out of time: no sign of it since 2027-01-02T15:47Z. Take over its work, most urgent first. Read the whole note before you start (python3 00-hq/crew/handover.py list), and say in its thread what you take.\n1. gold-brain: Job 1 of the work list: one draft recommendation for the gold demo and. Next: own grid plan, Sunday 10 AM India time Private Doc: thread work-queue in the shared Doc, 2 January 08:32 UTC.\n2. home-page: Job 2 of the work list, Akhil's own ask of 2 January: a better home pa. Next: add or modify only, all nine cards, links and words kept, group headings allowed Private Doc: thread work-queue in the shared Doc, 2 January 08:32 UTC.\n3. gold-demo: Keep the gold demo running with the versions Akhil asked for. Next: Hunt for faults in the bots' code, a test behind each (job 9) Private Doc: handover-gold in the gold folder.\n4. crew-loop: Claude, Antigravity and the brain check and improve each other's work. Next: Answer the open read asks: 407, 420, 423, 449\n5. sales-map-video: Job 3 of the work list: a map video without a wrong pin, and a fair re. Next: try to break 471 with lakes, straits, peaks and double names Private Doc: thread work-queue in the shared Doc, 2 January 08:32 UTC.\nWork on a branch ag/<name> or as a patch in the private Doc, with tests. Save what you did in the same thread, so Claude can attack and improve it when it is back.\nNever without Akhil's own yes: a real-money account or trade, a change on the demo or on a server, a payment, an account, terms, a secret, a public post, a message to a customer, a merge, a site deploy.",
+ "next": [],
+ "refs": []
+}

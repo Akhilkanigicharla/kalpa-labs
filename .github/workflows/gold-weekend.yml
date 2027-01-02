@@ -42,7 +42,7 @@ jobs:
       # The demo's own closed trades since 31 December 2026, from its terminal's journal. Read, cleaned and used inside this job alone: the lines are never printed, never kept with the run, and gone with the machine.
       # Before any package is installed, so nothing else runs while the key is here. The account number is cut out before a line leaves the server. If the reading fails, the relearn goes on with the trades it has.
       - name: The demo's new trades (read-only; only counts are shown)
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ secrets.ORACLE_HOST || vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
           umask 077; mkdir -p /tmp/demo ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true

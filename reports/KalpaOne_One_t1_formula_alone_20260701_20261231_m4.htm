@@ -1,0 +1,764 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+  <head>
+    <title>Strategy Tester Report</title>
+    <meta name="generator" content="strategy tester">
+    <style type="text/css">
+    <!--
+    @media screen {
+      td { font: 8pt  Tahoma,Arial; }
+      th { font: 10pt Tahoma,Arial; }
+    }
+    @media print {
+      td { font: 7pt Tahoma,Arial; }
+      th { font: 9pt Tahoma,Arial; }
+    }
+    .msdate { mso-number-format:"General Date"; }
+    .mspt   { mso-number-format:\#\,\#\#0\.00;  }
+    body {margin:1px;}
+    //-->
+    </style>
+  </head>
+<body>
+<div align="center">
+<table cellspacing="1" cellpadding="3" border="0">
+   <tr align="center">
+      <td colspan="13"><div style="font: 14pt Tahoma"><b>Strategy Tester Report</b><br></div></td>
+   </tr>
+   <tr align="center">
+      <td colspan="13"><div style="font: 10pt Tahoma"><b>MetaQuotes-Demo (Build 6416)</b><br></div></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+    </tr>
+   <tr>
+      <td colspan="13" align="center"><div style="font: 10pt Tahoma"><b>Settings</b></div></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Expert:</td>
+      <td nowrap colspan="10" align="left"><b>KalpaOne</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Symbol:</td>
+      <td nowrap colspan="10" align="left"><b>XAUUSD</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Period:</td>
+      <td nowrap colspan="10" align="left"><b>M5 (2026.07.01 - 2026.12.31)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Inputs:</td>
+      <td nowrap colspan="10" align="left"><b>InpBrain=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMinLotX=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpWeekendBrain=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpEuropeClock=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>Safety=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpDemoOnly=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMagicBase=771000</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpOpenRiskCapPct=2.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpDayStopPct=1.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpDayEquityPct=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMaxDay=15</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpPartLosers=2</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMaxSpread=1.20</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpCost=0.50</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpNoOpposite=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpFirmFloor=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpFirmDayPct=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMaxMarginPct=50.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>Lot=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpFixedLot=0.0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMaxLot=0.10</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>The grid=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpGridOrders=3</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpGridWay=2</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpGridCapPct=0.5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>Which parts trade=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMode=3</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpFormula=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpGrid=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMartingale=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpHedge=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpRules=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpHalf=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpSetups=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpOff=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>The joined formula=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpFormulaRisk=0.50</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpW_ASIA=0.3886</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpW_H4=0.4822</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpW_MS=1.4649</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpW_FIVE=0.6643</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpMedianAtrPct=0.013588</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpGateFile=gold4_gate.csv</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpGateMaxDays=5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>Rules and half hours=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpRuleRisk=0.25</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpHalfRisk=0.25</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpAsked=30</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpLogInputs=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpBrainRests=true</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>Watching=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpStaleMinutes=5</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpAlerts=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>Profit target=</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpTarget=0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpTargetStep=850</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpTargetClose=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="10" align="left"><b>InpTargetNet=false</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3" >Company:</td>
+      <td nowrap colspan="10" align="left"><b>MetaQuotes Ltd.</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3" >Currency:</td>
+      <td nowrap colspan="10" align="left"><b>USD</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3" >Initial Deposit:</td>
+      <td nowrap colspan="10" align="left"><b>9 777.00</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3" >Leverage:</td>
+      <td nowrap colspan="10" align="left"><b>1:100</b></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+    </tr>
+   <tr>
+      <td colspan="13" align="center"><div style="font: 10pt Tahoma"><b>Results</b></div></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">History Quality:</td>
+      <td nowrap><b>100% real ticks</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Bars:</td>
+      <td nowrap><b>34268</b></td>
+      <td nowrap colspan="3">Ticks:</td>
+      <td nowrap><b>(n)</b></td>
+      <td nowrap colspan="3">Symbols:</td>
+      <td nowrap colspan="2"><b>1</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Total Net Profit:</td>
+      <td nowrap><b>324.89</b></td>
+      <td nowrap colspan="3">Balance Drawdown Absolute:</td>
+      <td nowrap><b>219.47</b></td>
+      <td nowrap colspan="3">Equity Drawdown Absolute:</td>
+      <td nowrap colspan="2"><b>214.56</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Gross Profit:</td>
+      <td nowrap><b>1 868.04</b></td>
+      <td nowrap colspan="3">Balance Drawdown Maximal:</td>
+      <td nowrap><b>584.18 (5.76%)</b></td>
+      <td nowrap colspan="3">Equity Drawdown Maximal:</td>
+      <td nowrap colspan="2"><b>643.00 (6.30%)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Gross Loss:</td>
+      <td nowrap><b>-1 543.15</b></td>
+      <td nowrap colspan="3">Balance Drawdown Relative:</td>
+      <td nowrap><b>5.76% (584.18)</b></td>
+      <td nowrap colspan="3">Equity Drawdown Relative:</td>
+      <td nowrap colspan="2"><b>6.30% (643.00)</b></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+    </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Profit Factor:</td>
+      <td nowrap><b>1.21</b></td>
+      <td nowrap colspan="3">Expected Payoff:</td>
+      <td nowrap><b>5.80</b></td>
+      <td nowrap colspan="3">Margin Level:</td>
+      <td nowrap colspan="2"><b>7788.90%</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Recovery Factor:</td>
+      <td nowrap><b>0.51</b></td>
+      <td nowrap colspan="3">Sharpe Ratio:</td>
+      <td nowrap><b>0.62</b></td>
+      <td nowrap colspan="3">Z-Score:</td>
+      <td nowrap colspan="2"><b>-0.22 (17.41%)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">AHPR:</td>
+      <td nowrap><b>1.0006 (0.06%)</b></td>
+      <td nowrap colspan="3">LR Correlation:</td>
+      <td nowrap><b>0.35</b></td>
+      <td nowrap colspan="3">OnTester result:</td>
+      <td nowrap colspan="2"><b>0</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">GHPR:</td>
+      <td nowrap><b>1.0006 (0.06%)</b></td>
+      <td nowrap colspan="3">LR Standard Error:</td>
+      <td nowrap><b>180.32</b></td>
+      <td nowrap colspan="3"></td>
+      <td nowrap colspan="2"><b></b></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+    </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Total Trades:</td>
+      <td nowrap><b>56</b></td>
+      <td nowrap colspan="3">Short Trades (won %):</td>
+      <td nowrap><b>37 (59.46%)</b></td>
+      <td nowrap colspan="3">Long Trades (won %):</td>
+      <td nowrap colspan="2"><b>19 (68.42%)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Total Deals:</td>
+      <td nowrap><b>112</b></td>
+      <td nowrap colspan="3">Profit Trades (% of total):</td>
+      <td nowrap><b>35 (62.50%)</b></td>
+      <td nowrap colspan="3">Loss Trades (% of total):</td>
+      <td nowrap colspan="2"><b>21 (37.50%)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Largest profit trade:</td>
+      <td nowrap><b>327.80</b></td>
+      <td nowrap colspan="3">Largest loss trade:</td>
+      <td nowrap colspan="2"><b>-179.37</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Average profit trade:</td>
+      <td nowrap><b>53.37</b></td>
+      <td nowrap colspan="3">Average loss trade:</td>
+      <td nowrap colspan="2"><b>-73.48</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Maximum consecutive wins ($):</td>
+      <td nowrap><b>10 (372.86)</b></td>
+      <td nowrap colspan="3">Maximum consecutive losses ($):</td>
+      <td nowrap colspan="2"><b>5 (-438.17)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Maximal consecutive profit (count):</td>
+      <td nowrap><b>647.97 (4)</b></td>
+      <td nowrap colspan="3">Maximal consecutive loss (count):</td>
+      <td nowrap colspan="2"><b>-438.17 (5)</b></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="4"></td>
+      <td nowrap colspan="3">Average consecutive wins:</td>
+      <td nowrap><b>3</b></td>
+      <td nowrap colspan="3">Average consecutive losses:</td>
+      <td nowrap colspan="2"><b>2</b></td>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13"><img src="KalpaOne_One_t1_formula_alone_(n)_(n)_m4.png" title="Balance graph" width=820 height=200 border=0 alt="Graph"></th>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13"><img src="KalpaOne_One_t1_formula_alone_(n)_(n)_m4-hst.png" width=860 height=400 border=0 alt="Graph"></th>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Correlation (Profits,MFE):</td>
+      <td nowrap><b>0.79</b></td>
+      <td nowrap colspan="3">Correlation (Profits,MAE):</td>
+      <td nowrap><b>0.38</b></td>
+      <td nowrap colspan="3">Correlation (MFE,MAE):</td>
+      <td nowrap colspan="2"><b>-0.1027</b></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13"><img src="KalpaOne_One_t1_formula_alone_(n)_(n)_m4-mfemae.png" width=860 height=400 border=0 alt="Graph"></th>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+   <tr align="right">
+      <td nowrap colspan="3">Minimal position holding time:</td>
+      <td nowrap><b>1:23:32</b></td>
+      <td nowrap colspan="3">Maximal position holding time:</td>
+      <td nowrap><b>761:28:05</b></td>
+      <td nowrap colspan="3">Average position holding time:</td>
+      <td nowrap colspan="2"><b>56:01:17</b></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13"><img src="KalpaOne_One_t1_formula_alone_(n)_(n)_m4-holding.png" width=860 height=200 border=0 alt="Graph"></th>
+   </tr>
+   <tr align="right">
+      <td colspan="13" style="height: 10px"></td>
+   </tr>
+</table>
+<table cellspacing="1" cellpadding="3" border="0">
+   <tr>
+      <td style="width: 90px;height: 10px"></td>
+      <td style="width: 40px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 70px;"></td>
+      <td style="width: 70px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 60px;"></td>
+      <td style="width: 100px;"></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13" style="height: 25px"><div style="font: 10pt Tahoma"><b>Orders</b></div></th>
+   </tr>
+   <tr align="center" bgcolor="#E5F0FC">
+      <td nowrap style="height: 30px"><b>Open Time</b></td>
+      <td nowrap><b>Order</b></td>
+      <td nowrap><b>Symbol</b></td>
+      <td nowrap><b>Type</b></td>
+      <td nowrap colspan="2"><b>Volume</b></td>
+      <td nowrap><b>Price</b></td>
+      <td nowrap><b>S / L</b></td>
+      <td nowrap><b>T / P</b></td>
+      <td nowrap colspan="2"><b>Time</b></td>
+      <td nowrap><b>State</b></td>
+      <td nowrap><b>Comment</b></td>
+   </tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.01 08:00:00</td><td>2</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3855.81</td><td></td><td colspan="2">2026.07.01 08:00:00</td><td>filled</td><td>K1 MS</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.01 09:10:00</td><td>3</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4018.55</td><td></td><td colspan="2">2026.07.01 09:10:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.01 14:11:35</td><td>4</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.07.01 14:11:35</td><td>filled</td><td>sl 4018.55</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.01 17:37:00</td><td>5</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3936.87</td><td>4463.46</td><td colspan="2">2026.07.01 17:37:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.01 22:00:00</td><td>6</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.07.01 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.07 22:07:15</td><td>7</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.07.07 22:07:15</td><td>filled</td><td>sl 4112.90</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.08 12:00:00</td><td>8</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4124.12</td><td></td><td colspan="2">2026.07.08 12:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.08 19:44:50</td><td>9</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.07.08 19:44:50</td><td>filled</td><td>sl 4056.26</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.10 10:45:00</td><td>10</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4134.76</td><td></td><td colspan="2">2026.07.10 10:45:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.10 17:21:26</td><td>11</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.07.10 17:21:26</td><td>filled</td><td>sl 4106.26</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.13 17:17:00</td><td>12</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4176.60</td><td>3686.86</td><td colspan="2">2026.07.13 17:17:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.03 12:35:00</td><td>13</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4079.24</td><td></td><td colspan="2">2026.08.03 12:35:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.03 22:00:00</td><td>14</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.03 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.05 09:35:16</td><td>15</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.05 09:35:16</td><td>filled</td><td>sl 4176.60</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.06 02:36:00</td><td>16</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4132.47</td><td>4558.85</td><td colspan="2">2026.08.06 02:36:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.07 08:15:00</td><td>17</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4220.77</td><td></td><td colspan="2">2026.08.07 08:15:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.07 22:00:00</td><td>18</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.07 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.10 09:45:00</td><td>19</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4307.72</td><td></td><td colspan="2">2026.08.10 09:45:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.10 22:00:00</td><td>20</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.10 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.12 12:25:00</td><td>21</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4355.96</td><td></td><td colspan="2">2026.08.12 12:25:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.13 03:16:05</td><td>22</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.13 03:16:05</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.14 08:00:00</td><td>23</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4409.03</td><td></td><td colspan="2">2026.08.14 08:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.14 14:55:00</td><td>24</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4310.73</td><td></td><td colspan="2">2026.08.14 14:55:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.14 22:00:00</td><td>25</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.14 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.17 01:00:01</td><td>26</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.17 01:00:01</td><td>filled</td><td>sl 4409.03</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.19 11:45:00</td><td>27</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4314.80</td><td></td><td colspan="2">2026.08.19 11:45:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.19 22:00:00</td><td>28</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.19 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.21 09:00:00</td><td>29</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4508.30</td><td></td><td colspan="2">2026.08.21 09:00:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.21 09:32:28</td><td>30</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.21 09:32:28</td><td>filled</td><td>tp 4558.85</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.21 22:00:00</td><td>31</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.21 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.24 03:06:00</td><td>32</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4466.50</td><td>4961.18</td><td colspan="2">2026.08.24 03:06:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.28 19:22:38</td><td>33</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.08.28 19:22:38</td><td>filled</td><td>sl 4466.50</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.01 08:00:00</td><td>34</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4341.18</td><td></td><td colspan="2">2026.09.01 08:00:00</td><td>filled</td><td>K1 MS</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.01 12:00:00</td><td>35</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4464.26</td><td></td><td colspan="2">2026.09.01 12:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.01 16:02:51</td><td>36</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.09.01 16:02:51</td><td>filled</td><td>sl 4341.18</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.02 01:00:00</td><td>37</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.09.02 01:00:00</td><td>filled</td><td>sl 4370.08</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.07 09:05:00</td><td>38</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4434.92</td><td></td><td colspan="2">2026.09.07 09:05:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.08 04:23:37</td><td>39</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.09.08 04:23:37</td><td>filled</td><td>sl 4434.92</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.10 15:35:00</td><td>40</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4510.70</td><td>4005.11</td><td colspan="2">2026.09.10 15:35:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.15 10:55:00</td><td>41</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4317.33</td><td></td><td colspan="2">2026.09.15 10:55:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.16 01:00:00</td><td>42</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.09.16 01:00:00</td><td>filled</td><td>sl 4317.33</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.16 13:03:54</td><td>43</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.09.16 13:03:54</td><td>filled</td><td>sl 4341.67</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.16 22:08:00</td><td>44</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4422.56</td><td>3927.56</td><td colspan="2">2026.09.16 22:08:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.28 12:00:00</td><td>45</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4211.78</td><td></td><td colspan="2">2026.09.28 12:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.30 01:00:00</td><td>46</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.09.30 01:00:00</td><td>filled</td><td>sl 4211.78</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.01 08:00:00</td><td>47</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4086.77</td><td></td><td colspan="2">2026.10.01 08:00:00</td><td>filled</td><td>K1 MS</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.02 02:19:19</td><td>48</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.02 02:19:19</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.02 08:00:00</td><td>49</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4126.58</td><td></td><td colspan="2">2026.10.02 08:00:00</td><td>filled</td><td>K1 MS</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.02 16:22:20</td><td>50</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.02 16:22:20</td><td>filled</td><td>sl 4185.81</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.07 08:10:00</td><td>51</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4169.78</td><td></td><td colspan="2">2026.10.07 08:10:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.07 16:00:00</td><td>52</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4160.01</td><td></td><td colspan="2">2026.10.07 16:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.07 20:07:51</td><td>53</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.07 20:07:51</td><td>filled</td><td>sl 4116.38</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.09 04:22:32</td><td>54</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.09 04:22:32</td><td>filled</td><td>sl 4160.01</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.12 09:10:00</td><td>55</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4216.98</td><td></td><td colspan="2">2026.10.12 09:10:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.12 22:00:00</td><td>56</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.12 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.14 11:45:00</td><td>57</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4170.28</td><td></td><td colspan="2">2026.10.14 11:45:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.14 16:00:00</td><td>58</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4148.10</td><td></td><td colspan="2">2026.10.14 16:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.14 22:00:00</td><td>59</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.14 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.15 04:01:16</td><td>60</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.15 04:01:16</td><td>filled</td><td>sl 4148.10</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.20 12:50:00</td><td>61</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4147.16</td><td></td><td colspan="2">2026.10.20 12:50:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.20 17:25:24</td><td>62</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.20 17:25:24</td><td>filled</td><td>sl 4147.16</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.22 08:00:00</td><td>63</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4140.58</td><td></td><td colspan="2">2026.10.22 08:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.22 08:15:00</td><td>64</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4143.08</td><td></td><td colspan="2">2026.10.22 08:15:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.22 15:47:01</td><td>65</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.22 15:47:01</td><td>filled</td><td>sl 4087.07</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.22 15:47:44</td><td>66</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.22 15:47:44</td><td>filled</td><td>sl 4090.95</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.22 20:00:00</td><td>67</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4091.74</td><td></td><td colspan="2">2026.10.22 20:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.27 08:30:00</td><td>68</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4025.41</td><td></td><td colspan="2">2026.10.27 08:30:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.27 11:08:58</td><td>69</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.27 11:08:58</td><td>filled</td><td>sl 4002.45</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.27 16:00:00</td><td>70</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.27 16:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.28 07:25:00</td><td>71</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4070.62</td><td></td><td colspan="2">2026.10.28 07:25:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.28 21:00:00</td><td>72</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.28 21:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.29 07:45:00</td><td>73</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4069.15</td><td></td><td colspan="2">2026.10.29 07:45:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.29 11:08:37</td><td>74</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.29 11:08:37</td><td>filled</td><td>sl 4034.95</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.30 08:40:00</td><td>75</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4026.40</td><td></td><td colspan="2">2026.10.30 08:40:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.30 10:03:32</td><td>76</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.30 10:03:32</td><td>filled</td><td>sl 3986.52</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.30 15:36:05</td><td>77</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.10.30 15:36:05</td><td>filled</td><td>tp 3927.56</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.30 16:00:00</td><td>78</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3982.80</td><td></td><td colspan="2">2026.10.30 16:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.02 08:00:00</td><td>79</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3746.20</td><td></td><td colspan="2">2026.11.02 08:00:00</td><td>filled</td><td>K1 MS</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.02 15:37:58</td><td>80</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.02 15:37:58</td><td>filled</td><td>sl 3919.86</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.02 22:00:00</td><td>81</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.02 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.03 08:00:00</td><td>82</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3805.46</td><td></td><td colspan="2">2026.11.03 08:00:00</td><td>filled</td><td>K1 MS</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.03 09:00:00</td><td>83</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3964.39</td><td></td><td colspan="2">2026.11.03 09:00:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.03 15:30:57</td><td>84</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.03 15:30:57</td><td>filled</td><td>sl 3964.39</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.03 22:00:00</td><td>85</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.03 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.05 01:52:00</td><td>86</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3954.21</td><td>4306.19</td><td colspan="2">2026.11.05 01:52:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.06 01:05:03</td><td>87</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.06 01:05:03</td><td>filled</td><td>sl 4072.04</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.09 22:16:00</td><td>88</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4004.84</td><td>4424.33</td><td colspan="2">2026.11.09 22:16:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.11 17:29:07</td><td>89</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.11 17:29:07</td><td>filled</td><td>sl 4004.84</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.12 08:55:00</td><td>90</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4000.53</td><td></td><td colspan="2">2026.11.12 08:55:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.12 12:00:00</td><td>91</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4011.95</td><td></td><td colspan="2">2026.11.12 12:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.12 22:00:00</td><td>92</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.12 22:00:00</td><td>filled</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.16 07:47:00</td><td>93</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>4004.33</td><td>3550.04</td><td colspan="2">2026.11.16 07:47:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.20 04:06:36</td><td>94</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.20 04:06:36</td><td>filled</td><td>tp 3550.04</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.23 16:22:31</td><td>95</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.23 16:22:31</td><td>filled</td><td>sl 3679.31</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.25 08:05:00</td><td>96</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3575.29</td><td></td><td colspan="2">2026.11.25 08:05:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.25 13:59:00</td><td>97</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3673.62</td><td>3136.09</td><td colspan="2">2026.11.25 13:59:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.25 14:16:15</td><td>98</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.25 14:16:15</td><td>filled</td><td>sl 3520.82</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.27 10:16:08</td><td>99</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.11.27 10:16:08</td><td>filled</td><td>sl 3673.62</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.30 01:26:00</td><td>100</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3518.66</td><td>4070.30</td><td colspan="2">2026.11.30 01:26:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.09 12:05:00</td><td>101</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3736.51</td><td></td><td colspan="2">2026.12.09 12:05:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.09 17:46:26</td><td>102</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.12.09 17:46:26</td><td>filled</td><td>sl 3787.51</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.10 21:40:08</td><td>103</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.12.10 21:40:08</td><td>filled</td><td>sl 3703.04</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.11 04:00:00</td><td>104</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3753.52</td><td></td><td colspan="2">2026.12.11 04:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.17 01:09:23</td><td>105</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.12.17 01:09:23</td><td>filled</td><td>sl 3662.82</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.21 16:32:00</td><td>106</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3777.50</td><td>3290.75</td><td colspan="2">2026.12.21 16:32:00</td><td>filled</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.22 08:50:00</td><td>107</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3629.94</td><td></td><td colspan="2">2026.12.22 08:50:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.22 16:15:04</td><td>108</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.12.22 16:15:04</td><td>filled</td><td>sl 3593.50</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.23 16:00:00</td><td>109</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3612.15</td><td></td><td colspan="2">2026.12.23 16:00:00</td><td>filled</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.23 21:55:00</td><td>110</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.12.23 21:55:00</td><td>filled</td><td>sl 3612.15</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.30 20:00:00</td><td>111</td><td>XAUUSD</td><td>sell</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td>3565.12</td><td></td><td colspan="2">2026.12.30 20:00:00</td><td>filled</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.30 23:59:59</td><td>112</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.12.30 23:59:59</td><td>filled</td><td>end of test</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.30 23:59:59</td><td>113</td><td>XAUUSD</td><td>buy</td><td colspan="2">0.01 / 0.01</td><td>0.00</td><td></td><td></td><td colspan="2">2026.12.30 23:59:59</td><td>filled</td><td>end of test</td></tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+   </tr>
+   <tr align="center">
+      <th colspan="13" style="height: 25px"><div style="font: 10pt Tahoma"><b>Deals</b></div></th>
+   </tr>
+   <tr align="center" bgcolor="#E5F0FC">
+      <td nowrap style="height: 30px"><b>Time</b></td>
+      <td nowrap><b>Deal</b></td>
+      <td nowrap><b>Symbol</b></td>
+      <td nowrap><b>Type</b></td>
+      <td nowrap><b>Direction</b></td>
+      <td nowrap><b>Volume</b></td>
+      <td nowrap><b>Price</b></td>
+      <td nowrap><b>Order</b></td>
+      <td nowrap><b>Commission</b></td>
+      <td nowrap><b>Swap</b></td>
+      <td nowrap><b>Profit</b></td>
+      <td nowrap><b>Balance</b></td>
+      <td nowrap><b>Comment</b></td>
+   </tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.01 00:00:00</td><td>1</td><td></td><td>balance</td><td></td><td></td><td></td><td></td><td>0.00</td><td>0.00</td><td>9 777.00</td><td>9 777.00</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.01 08:00:00</td><td>2</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>3976.81</td><td>2</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 777.00</td><td>K1 MS</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.01 09:10:00</td><td>3</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3966.99</td><td>3</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 777.00</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.01 14:11:35</td><td>4</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4018.59</td><td>4</td><td>0.00</td><td>0.00</td><td>-51.60</td><td>9 725.40</td><td>sl 4018.55</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.01 17:37:00</td><td>5</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4112.40</td><td>5</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 725.40</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.01 22:00:00</td><td>6</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4062.20</td><td>6</td><td>0.00</td><td>0.00</td><td>85.39</td><td>9 810.79</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.07 22:07:15</td><td>7</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4112.90</td><td>7</td><td>0.00</td><td>-0.77</td><td>0.50</td><td>9 810.52</td><td>sl 4112.90</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.08 12:00:00</td><td>8</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4056.76</td><td>8</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 810.52</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.08 19:44:50</td><td>9</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4056.34</td><td>9</td><td>0.00</td><td>0.00</td><td>0.42</td><td>9 810.94</td><td>sl 4056.26</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.10 10:45:00</td><td>10</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4106.76</td><td>10</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 810.94</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.07.10 17:21:26</td><td>11</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4106.28</td><td>11</td><td>0.00</td><td>0.00</td><td>0.48</td><td>9 811.42</td><td>sl 4106.26</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.07.13 17:17:00</td><td>12</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4013.35</td><td>12</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 811.42</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.03 12:35:00</td><td>13</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4047.11</td><td>13</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 811.42</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.03 22:00:00</td><td>14</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4043.66</td><td>14</td><td>0.00</td><td>0.00</td><td>3.45</td><td>9 814.87</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.05 09:35:16</td><td>15</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4176.70</td><td>15</td><td>0.00</td><td>-1.12</td><td>-163.35</td><td>9 650.40</td><td>sl 4176.60</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.06 02:36:00</td><td>16</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4274.60</td><td>16</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 650.40</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.07 08:15:00</td><td>17</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4269.54</td><td>17</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 650.40</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.07 22:00:00</td><td>18</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4335.42</td><td>18</td><td>0.00</td><td>0.00</td><td>65.88</td><td>9 716.28</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.10 09:45:00</td><td>19</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4355.53</td><td>19</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 716.28</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.10 22:00:00</td><td>20</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4378.31</td><td>20</td><td>0.00</td><td>0.00</td><td>22.78</td><td>9 739.06</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.12 12:25:00</td><td>21</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4423.91</td><td>21</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 739.06</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.13 03:16:05</td><td>22</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4424.61</td><td>22</td><td>0.00</td><td>-0.38</td><td>0.70</td><td>9 739.38</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.14 08:00:00</td><td>23</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4326.86</td><td>23</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 739.38</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.14 14:55:00</td><td>24</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4367.33</td><td>24</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 739.38</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.14 22:00:00</td><td>25</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4373.48</td><td>25</td><td>0.00</td><td>0.00</td><td>6.15</td><td>9 745.53</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.17 01:00:01</td><td>26</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4415.62</td><td>26</td><td>0.00</td><td>-0.05</td><td>-88.76</td><td>9 656.72</td><td>sl 4409.03</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.19 11:45:00</td><td>27</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4362.83</td><td>27</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 656.72</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.19 22:00:00</td><td>28</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4494.96</td><td>28</td><td>0.00</td><td>0.00</td><td>132.13</td><td>9 788.85</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.21 09:00:00</td><td>29</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4553.85</td><td>29</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 788.85</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.21 09:32:28</td><td>30</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4558.87</td><td>30</td><td>0.00</td><td>-1.93</td><td>284.27</td><td>10 071.19</td><td>tp 4558.85</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.21 22:00:00</td><td>31</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4624.37</td><td>31</td><td>0.00</td><td>0.00</td><td>70.52</td><td>10 141.71</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.08.24 03:06:00</td><td>32</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4631.39</td><td>32</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 141.71</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.08.28 19:22:38</td><td>33</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4466.09</td><td>33</td><td>0.00</td><td>-0.77</td><td>-165.30</td><td>9 975.64</td><td>sl 4466.50</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.01 08:00:00</td><td>34</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4426.91</td><td>34</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 975.64</td><td>K1 MS</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.01 12:00:00</td><td>35</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4370.58</td><td>35</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 975.64</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.01 16:02:51</td><td>36</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4341.00</td><td>36</td><td>0.00</td><td>0.00</td><td>-85.91</td><td>9 889.73</td><td>sl 4341.18</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.02 01:00:00</td><td>37</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4469.17</td><td>37</td><td>0.00</td><td>-0.05</td><td>-98.59</td><td>9 791.09</td><td>sl 4370.08</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.07 09:05:00</td><td>38</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4387.49</td><td>38</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 791.09</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.08 04:23:37</td><td>39</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4435.17</td><td>39</td><td>0.00</td><td>-0.05</td><td>-47.68</td><td>9 743.36</td><td>sl 4434.92</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.10 15:35:00</td><td>40</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4342.17</td><td>40</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 743.36</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.15 10:55:00</td><td>41</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4277.63</td><td>41</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 743.36</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.16 01:00:00</td><td>42</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4317.40</td><td>42</td><td>0.00</td><td>-0.05</td><td>-39.77</td><td>9 703.54</td><td>sl 4317.33</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.16 13:03:54</td><td>43</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4341.67</td><td>43</td><td>0.00</td><td>-0.20</td><td>0.50</td><td>9 703.84</td><td>sl 4341.67</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.16 22:08:00</td><td>44</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4257.56</td><td>44</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 703.84</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.09.28 12:00:00</td><td>45</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4144.27</td><td>45</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 703.84</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.09.30 01:00:00</td><td>46</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4215.36</td><td>46</td><td>0.00</td><td>-0.10</td><td>-71.09</td><td>9 632.65</td><td>sl 4211.78</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.01 08:00:00</td><td>47</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4180.34</td><td>47</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 632.65</td><td>K1 MS</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.02 02:19:19</td><td>48</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4180.96</td><td>48</td><td>0.00</td><td>-0.13</td><td>0.62</td><td>9 633.14</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.02 08:00:00</td><td>49</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4185.31</td><td>49</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 633.14</td><td>K1 MS</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.02 16:22:20</td><td>50</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4185.53</td><td>50</td><td>0.00</td><td>0.00</td><td>0.22</td><td>9 633.36</td><td>sl 4185.81</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.07 08:10:00</td><td>51</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4134.18</td><td>51</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 633.36</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.07 16:00:00</td><td>52</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4087.40</td><td>52</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 633.36</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.07 20:07:51</td><td>53</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4116.50</td><td>53</td><td>0.00</td><td>0.00</td><td>17.68</td><td>9 651.04</td><td>sl 4116.38</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.09 04:22:32</td><td>54</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4160.05</td><td>54</td><td>0.00</td><td>-0.19</td><td>-72.65</td><td>9 578.20</td><td>sl 4160.01</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.12 09:10:00</td><td>55</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4183.77</td><td>55</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 578.20</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.12 22:00:00</td><td>56</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4168.03</td><td>56</td><td>0.00</td><td>0.00</td><td>15.74</td><td>9 593.94</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.14 11:45:00</td><td>57</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4144.08</td><td>57</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 593.94</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.14 16:00:00</td><td>58</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4097.81</td><td>58</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 593.94</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.14 22:00:00</td><td>59</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4096.83</td><td>59</td><td>0.00</td><td>0.00</td><td>47.25</td><td>9 641.19</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.15 04:01:16</td><td>60</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4148.12</td><td>60</td><td>0.00</td><td>-0.14</td><td>-50.31</td><td>9 590.74</td><td>sl 4148.10</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.20 12:50:00</td><td>61</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4114.07</td><td>61</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 590.74</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.20 17:25:24</td><td>62</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4147.28</td><td>62</td><td>0.00</td><td>0.00</td><td>-33.21</td><td>9 557.53</td><td>sl 4147.16</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.22 08:00:00</td><td>63</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4091.45</td><td>63</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 557.53</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.22 08:15:00</td><td>64</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4087.57</td><td>64</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 557.53</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.22 15:47:01</td><td>65</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4087.07</td><td>65</td><td>0.00</td><td>0.00</td><td>0.50</td><td>9 558.03</td><td>sl 4087.07</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.22 15:47:44</td><td>66</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4090.96</td><td>66</td><td>0.00</td><td>0.00</td><td>0.49</td><td>9 558.52</td><td>sl 4090.95</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.22 20:00:00</td><td>67</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4037.82</td><td>67</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 558.52</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.27 08:30:00</td><td>68</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4002.95</td><td>68</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 558.52</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.27 11:08:58</td><td>69</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4002.51</td><td>69</td><td>0.00</td><td>0.00</td><td>0.44</td><td>9 558.96</td><td>sl 4002.45</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.27 16:00:00</td><td>70</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4029.99</td><td>70</td><td>0.00</td><td>-0.15</td><td>7.83</td><td>9 566.64</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.28 07:25:00</td><td>71</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4035.72</td><td>71</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 566.64</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.28 21:00:00</td><td>72</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4033.33</td><td>72</td><td>0.00</td><td>0.00</td><td>2.39</td><td>9 569.03</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.29 07:45:00</td><td>73</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>4035.45</td><td>73</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 569.03</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.29 11:08:37</td><td>74</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>4035.08</td><td>74</td><td>0.00</td><td>0.00</td><td>0.37</td><td>9 569.40</td><td>sl 4034.95</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.30 08:40:00</td><td>75</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3987.02</td><td>75</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 569.40</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.30 10:03:32</td><td>76</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3986.66</td><td>76</td><td>0.00</td><td>0.00</td><td>0.36</td><td>9 569.76</td><td>sl 3986.52</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.10.30 15:36:05</td><td>77</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3927.53</td><td>77</td><td>0.00</td><td>-2.23</td><td>330.03</td><td>9 897.56</td><td>tp 3927.56</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.10.30 16:00:00</td><td>78</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3920.36</td><td>78</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 897.56</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.02 08:00:00</td><td>79</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>3913.41</td><td>79</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 897.56</td><td>K1 MS</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.02 15:37:58</td><td>80</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3919.94</td><td>80</td><td>0.00</td><td>-0.05</td><td>0.42</td><td>9 897.93</td><td>sl 3919.86</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.02 22:00:00</td><td>81</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>3945.87</td><td>81</td><td>0.00</td><td>0.00</td><td>32.46</td><td>9 930.39</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.03 08:00:00</td><td>82</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>3918.86</td><td>82</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 930.39</td><td>K1 MS</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.03 09:00:00</td><td>83</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3911.57</td><td>83</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 930.39</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.03 15:30:57</td><td>84</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3964.68</td><td>84</td><td>0.00</td><td>0.00</td><td>-53.11</td><td>9 877.28</td><td>sl 3964.39</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.03 22:00:00</td><td>85</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>3921.03</td><td>85</td><td>0.00</td><td>0.00</td><td>2.17</td><td>9 879.45</td><td></td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.05 01:52:00</td><td>86</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4071.54</td><td>86</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 879.45</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.06 01:05:03</td><td>87</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>3914.40</td><td>87</td><td>0.00</td><td>-0.13</td><td>-157.14</td><td>9 722.18</td><td>sl 4072.04</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.09 22:16:00</td><td>88</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>4144.67</td><td>88</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 722.18</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.11 17:29:07</td><td>89</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>4004.79</td><td>89</td><td>0.00</td><td>-0.26</td><td>-139.88</td><td>9 582.04</td><td>sl 4004.84</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.12 08:55:00</td><td>90</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3965.71</td><td>90</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 582.04</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.12 12:00:00</td><td>91</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3943.83</td><td>91</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 582.04</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.12 22:00:00</td><td>92</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3884.72</td><td>92</td><td>0.00</td><td>0.00</td><td>80.99</td><td>9 663.03</td><td></td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.16 07:47:00</td><td>93</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3852.90</td><td>93</td><td>0.00</td><td>0.00</td><td>0.00</td><td>9 663.03</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.20 04:06:36</td><td>94</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3549.96</td><td>94</td><td>0.00</td><td>-0.29</td><td>302.94</td><td>9 965.68</td><td>tp 3550.04</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.23 16:22:31</td><td>95</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3679.43</td><td>95</td><td>0.00</td><td>-0.44</td><td>264.40</td><td>10 229.64</td><td>sl 3679.31</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.25 08:05:00</td><td>96</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3521.32</td><td>96</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 229.64</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.25 13:59:00</td><td>97</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3494.44</td><td>97</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 229.64</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.25 14:16:15</td><td>98</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3520.95</td><td>98</td><td>0.00</td><td>0.00</td><td>0.37</td><td>10 230.01</td><td>sl 3520.82</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.11.27 10:16:08</td><td>99</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3673.62</td><td>99</td><td>0.00</td><td>-0.19</td><td>-179.18</td><td>10 050.64</td><td>sl 3673.62</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.11.30 01:26:00</td><td>100</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>3702.54</td><td>100</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 050.64</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.09 12:05:00</td><td>101</td><td>XAUUSD</td><td>buy</td><td>in</td><td>0.01</td><td>3787.01</td><td>101</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 050.64</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.09 17:46:26</td><td>102</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>3787.27</td><td>102</td><td>0.00</td><td>0.00</td><td>0.26</td><td>10 050.90</td><td>sl 3787.51</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.10 21:40:08</td><td>103</td><td>XAUUSD</td><td>sell</td><td>out</td><td>0.01</td><td>3701.28</td><td>103</td><td>0.00</td><td>-1.54</td><td>-1.26</td><td>10 048.10</td><td>sl 3703.04</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.11 04:00:00</td><td>104</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3663.32</td><td>104</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 048.10</td><td>K1 H4</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.17 01:09:23</td><td>105</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3663.11</td><td>105</td><td>0.00</td><td>-0.29</td><td>0.21</td><td>10 048.02</td><td>sl 3662.82</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.21 16:32:00</td><td>106</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3615.25</td><td>106</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 048.02</td><td>K1 FIVE</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.22 08:50:00</td><td>107</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3594.00</td><td>107</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 048.02</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.22 16:15:04</td><td>108</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3593.68</td><td>108</td><td>0.00</td><td>0.00</td><td>0.32</td><td>10 048.34</td><td>sl 3593.50</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.23 16:00:00</td><td>109</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3578.03</td><td>109</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 048.34</td><td>K1 ASIA</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.23 21:55:00</td><td>110</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3612.21</td><td>110</td><td>0.00</td><td>0.00</td><td>-34.18</td><td>10 014.16</td><td>sl 3612.15</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.30 20:00:00</td><td>111</td><td>XAUUSD</td><td>sell</td><td>in</td><td>0.01</td><td>3516.70</td><td>111</td><td>0.00</td><td>0.00</td><td>0.00</td><td>10 014.16</td><td>K1 H4</td></tr>
+   <tr bgcolor="#F7F7F7" align=right><td>2026.12.30 23:59:59</td><td>112</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3521.89</td><td>112</td><td>0.00</td><td>0.00</td><td>-5.19</td><td>10 008.97</td><td>end of test</td></tr>
+   <tr bgcolor="#FFFFFF" align=right><td>2026.12.30 23:59:59</td><td>113</td><td>XAUUSD</td><td>buy</td><td>out</td><td>0.01</td><td>3521.89</td><td>113</td><td>0.00</td><td>-0.44</td><td>93.36</td><td>10 101.89</td><td>end of test</td></tr>
+   <tr align="right">
+      <td nowrap colspan="8" style="height: 30px"></td>
+      <td nowrap><b>0.00</b></td>
+      <td nowrap><b>-11.94</b></td>
+      <td nowrap><b>336.83</b></td>
+      <td nowrap><b>10 101.89</b></td>
+      <td nowrap></td>
+   </tr>
+   <tr>
+      <td nowrap style="height: 10px"></td>
+   </tr>
+</table>
+</div>
+</body>
+</html>

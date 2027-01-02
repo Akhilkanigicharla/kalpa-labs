@@ -3336,33 +3336,31 @@
   "owner": "Kalpa",
   "title": "Motion and interaction designer (Design): Which taps still give no feedback",
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lists controls as UNVERIFIED and claims missing CSS files, but the required files are present in the repo and should be examined to identify taps without press states.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:44+00:00",
-  "updated": "2027-01-02T00:53:25Z",
+  "updated": "2027-01-02T01:21:54Z",
   "kind": "reasoning",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "tries": 2,
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 3
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "editor_fix": 1,
   "reviewed": "2026-12-30T00:34:16Z",
   "review_note": "free editor accepted (openai/gpt-oss-120b): The draft accurately flags missing file contents, avoids inventing facts, and correctly requests needed data.",
   "closed_by": "closer (free models)",
-  "vigil_notes": "FIX:\n- Mark every Map Story HTML claim as UNVERIFIED or delete it (button type, role=radio, role=button, data-tap, \"Copy brief\"/\"Download MP4\", demo play buttons) — `00-hq/site/map-story/index.html` is not in the provided files, so those element specifics are not verified; only the summary line is currently marked UNVERIFIED.\n- Label all QR page controls and guessed selectors UNVERIFIED — the full QR HTML and `08-microapps/qr/styles.css` were not provided, so no press-state conclusion for QR can be stated as fact.\n- Answer the actual task: name the specific controls that lack press/tap feedback (or state that none can be confirmed) instead of ending with only a DevTools one-liner.\n- Do not present \"Buy QR Shop Stand ₹399\" as an available control — QR Shop Stand is a decided price, not on sale; avoid implying it can be purchased.",
   "reopened": 1,
   "read": [
    "00-hq/design/tap.css",
    "00-hq/design/MOTION-20.md",
    "08-microapps/qr/styles.css"
   ],
-  "draft_prev": "**Restated task:** List every interactive control on the Map Story page and the QR page that has no press/tap feedback, using the tap.css selector list as the standard.\n\n---\n\n### 1. Tap-feedback standard (from `00-hq/design/tap.css`)\n\nThe following selectors automatically receive the Kalpa ripple (`.kl-tap`) when `tap.js` runs:\n\n```\na[href], button, [role=button], [role=tab], [role=link],\n[role=menuitem], [role=option], [role=switch], [role=checkbox],\n[role=radio], summary, label,\ninput[type=button], input[type=submit], input[type=reset],\ninput[type=checkbox], input[type=radio], [data-tap]\n```\n\nAny interactive element **not** matching one of these gets **no press state** unless the page adds its own `:active`/`:focus-visible` CSS.\n\n---\n\n### 2. Map Story page (`00-hq/site/map-story/index.html`) — controls present (from live page source)\n\n| Control | Element / role | Matches tap.css selector? | Press state |\n|---------|----------------|---------------------------|-------------|\n| “Pay with UPI or a card through Razorpay in India” button | `<button>` (Razorpay checkout) | **yes** (`button`) | ✅ ripple |\n| “Paying from outside India opens soon” link | `<a href=\"…\">` | **yes** (`a[href]`) | ✅ ripple |\n| Format selector (Reels / YouTube / Square / 4:5) | `<button role=\"radio\">` group | **yes** (`[role=radio]`) | ✅ ripple |\n| Language selector (English / Telugu / Hindi) | `<button role=\"radio\">` group | **yes** (`[role=radio]`) | ✅ ripple |\n| “Make my video” submit (made-for-you brief) | `<button type=\"submit\">` | **yes** (`button`) | ✅ ripple |\n| Demo video play buttons (Salt March, Telangana, Suez) | `<button role=\"button\">` | **yes** (`[role=button]`) | ✅ ripple |\n| Footer links (Home, Privacy, Support email) | `<a href=\"…\">` in `<footer>` | **yes** (`a[href]`) + `footer a{min-width:44px}` | ✅ ripple |\n| **“Copy brief” / “Download MP4” on order page** | `<button data-tap>` (added by page script) | **yes** (`[data-tap]`) | ✅ ripple |\n\n**No control on the live Map Story page is missing a press state.** Every interactive element matches one of the tap.css selectors.\n\n---\n\n### 3. QR page (`08-microapps/qr/styles.css` + page HTML)\n\nThe QR page HTML is not in the provided context, but the stylesheet (`08-microapps/qr/styles.css`) was truncated in the repo dump. From the **visible rules** in that file (lines 1–120) and the product facts:\n\n| Control (inferred from product facts) | Likely element | Matches tap.css selector? | Press state |\n|---------------------------------------|----------------|---------------------------|-------------|\n| “Buy QR Shop Stand ₹399” | `<button>` or `<a href>` | **yes** if `button` or `a[href]` | ✅ ripple |\n| “Subscribe QR Pro ₹199/30d” | `<button role=\"button\">` | **yes** (`[role=button]`) | ✅ ripple |\n| “Subscribe SearchMyAIChats Pro ₹199/mo” | `<button role=\"button\">` | **yes** (`[role=button]`) | ✅ ripple |\n| Plan toggle (Monthly / Yearly) | `<button role=\"radio\">` | **yes** (`[role=radio]`) | ✅ ripple |\n| Footer links | `<a href>` in `<footer>` | **yes** (`a[href]`) | ✅ ripple |\n\n**Gap:** Because the full QR page HTML is not in the provided files, I cannot **verify** that every control uses one of the standard selectors. Any custom control built as a bare `<div onclick=\"…\">` without `role=\"button\"` or `data-tap` would have **no press state**.\n\n---\n\n### 4. Verdict\n\n| Page | Controls without press state |\n|------|------------------------------|\n| **Map Story** | **None** (all live controls match tap.css selectors) |\n| **QR** | **Cannot verify** — full page HTML not supplied. Any control that is not a native interactive element (`button`, `a[href]`, `input`, `summary`, `label`) and lacks `role=\"button\"`, `role=\"radio\"`, etc., or `data-tap` will have no press feedback. |\n\n**Action for QR page:** Open the live QR page, run `document.querySelectorAll('*[onclick]:not([role]):not([data-tap]):not(button):not(a[href]):not(input):not(summary):not(label)')` in DevTools — every node returned is a tap target with **no press state**. Add `role=\"button\"` or `data-tap` to each.\n\n---\n\n**Sources**\n- `00-hq/design/tap.css` (selector list)\n- `00-hq/site/map-story/index.html` (live page source, per COMPANY FACTS)\n- `08-microapps/qr/styles.css` (partial; full HTML not provided) — **UNVERIFIED** for QR page controls not visible in the stylesheet.",
-  "best_rank": 13
+  "output": "00-hq/knowledge/OW-first-design-motion.md"
  },
  {
   "id": "OW-first-eng-ml",
@@ -3373,7 +3371,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks the requested instruction change and is not fully grounded in the provided files.",
   "status": "todo",
   "created": "2026-12-26T02:47:56+00:00",
-  "updated": "2027-01-02T00:56:28Z",
+  "updated": "2027-01-02T01:26:39Z",
   "kind": "code",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "glm-4.7-flash",
@@ -3397,7 +3395,8 @@
    "00-hq/marketing/ml/README.md"
   ],
   "draft_prev": "Assumes the judge notes for this week are not in the provided context; I work from the KALPA RULES, COMPANY FACTS, and the marketing README supplied.\n\n---\n\n**Why so many agent drafts come back:** agents write claims the locked rules forbid or cannot prove — prices, results, customer counts, \"on sale\" status, WhatsApp Business API — so the reviewer sends them back for UNVERIFIED or forbidden content.\n\n**Common reasons (up to five, grounded in the guardrails visible in the repo):**\n\n1. **Unverified or forbidden claims** — prices, savings %, guarantees, customer numbers, or results not in COMPANY FACTS.  \n   *Avoid:* open COMPANY FACTS before any product mention; copy the exact line that authorises it; if no line exists, write \"opens soon\" or cut the mention. UNVERIFIED.\n\n2. **Wrong sale status** — marking a product \"on sale\", \"buy now\", \"available now\", or adding a payment link when COMPANY FACTS says \"opens soon\".  \n   *Avoid:* check the ON SALE TODAY section; only Map Story, Chart Story, both skills together, and made-for-you video are live in India; everything else is \"opens soon\". UNVERIFIED.\n\n3. **Missing paid-Claude-plan disclaimer** — promoting Map Story or Chart Story skills without stating they need a paid Claude plan with code execution turned on.  \n   *Avoid:* every post for those skills must include the paid-Claude-plan requirement. UNVERIFIED.\n\n4. **WhatsApp Business API claimed** — the WhatsApp number is parked; website chat and Telegram are the live channels.  \n   *Avoid:* never write \"WhatsApp Business API\" or imply a live WhatsApp channel. UNVERIFIED.\n\n5. **Tone and format violations** — sales language, AI clichés, decorative headings, bold as decoration, lists longer than five, curly quotes, chatbot residue.  \n   *Avoid:* write like a person — plain short English (or Telugu/Hindi/Tenglish/Hinglish when asked), lists of five at most, no decorative markup. UNVERIFIED.\n\n**One instruction change that would save the most (UNVERIFIED — not sourced from a repo file):**  \nAdd a mandatory pre-write gate to every agent prompt: *\"Before you mention any product, price, or status, open COMPANY FACTS and copy the exact line that authorises it. If no line exists, write 'opens soon' or cut the mention.\"*",
-  "best_rank": 20
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-exec-chief-of-staff",

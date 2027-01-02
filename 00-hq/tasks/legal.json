@@ -3469,5 +3469,264 @@
   "reviewed": "2027-01-01T11:25:17Z",
   "review_note": "its draft was closed (rejected)",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-legal-sebi-data-20270102",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Raksha",
+  "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
+  "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
+  "status": "review",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "07-trading/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md"
+  ],
+  "created": "2027-01-02T00:00:00Z",
+  "recurring": "sebi-data",
+  "playbook": "sebi-data-guard",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2027-01-01T18:38:45Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sec-compliance",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-sebi-data-20270102.md"
+ },
+ {
+  "id": "L-R-b3-tip-20270101",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b3-tip-20270101 (b3): Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Echo); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b3-tip-20270101.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-02T00:00:00Z",
+  "source_task": "R-b3-tip-20270101",
+  "updated": "2027-01-01T21:01:01Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b3-tip-20270101.md",
+  "reviewed": "2027-01-01T21:05:34Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-W-QUEST-b3e",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-QUEST-b3e (b3): Quest b3e: Exam kits: a week of channel posts and ten picture posts",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-QUEST-b3e.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-02T00:00:00Z",
+  "source_task": "W-QUEST-b3e",
+  "updated": "2027-01-02T00:25:25Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-QUEST-b3e.md",
+  "reviewed": "2027-01-02T00:32:51Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-W-SITE-DESIGN-CLEAN",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of W-SITE-DESIGN-CLEAN (hq): HQ site: design check red on main (badge above headline, spacing, em d",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/W-SITE-DESIGN-CLEAN.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-02T00:00:00Z",
+  "source_task": "W-SITE-DESIGN-CLEAN",
+  "updated": "2027-01-02T00:26:11Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-SITE-DESIGN-CLEAN.md",
+  "reviewed": "2027-01-02T00:32:51Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-CEO-b1-20270101-2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b1-20270101-2 (b1): Social post draft for BotBhai (rotating industry focus)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b1-20270101-2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-02T00:00:00Z",
+  "source_task": "CEO-b1-20270101-2",
+  "updated": "2027-01-02T02:23:26Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "moved": true,
+  "avoid_models": [
+   "@cf/zai-org/glm-4.7-flash"
+  ],
+  "output": "00-hq/knowledge/L-CEO-b1-20270101-2.md",
+  "reviewed": "2027-01-02T02:30:24Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-K009",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of K009 (b4): Tab Lifeboat Chrome Web Store listing: short description (132 chars), ",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lifeboat); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/K009.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "rejected",
+  "created": "2027-01-02T00:00:00Z",
+  "source_task": "K009",
+  "lane": "oldest",
+  "updated": "2027-01-02T07:22:54Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹1,199 is not in the price files or the repo files given"
+  ],
+  "tries": 3,
+  "vigil_notes": "Set aside after @cf/zai-org/glm-4.7-flash, gemma-4-31b-it could not pass it: FIX:",
+  "moved": true,
+  "avoid_models": [
+   "@cf/zai-org/glm-4.7-flash"
+  ]
+ },
+ {
+  "id": "L-K011",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of K011 (b4): Tab Lifeboat launch posts: Product Hunt text, 3 Reddit posts for the r",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lifeboat); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/K011.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2027-01-02T00:00:00Z",
+  "source_task": "K011",
+  "lane": "oldest",
+  "updated": "2027-01-02T08:28:02Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-K011.md",
+  "reviewed": "2027-01-02T08:36:55Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-M-hq-site-2026w53-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-hq-site-2026w53-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-hq-site-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-hq-site-2026w53-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2027-01-02T00:00:00Z",
+  "source_task": "M-hq-site-2026w53-pack-r2",
+  "pack": true,
+  "updated": "2027-01-02T11:51:06Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-hq-site-2026w53-pack-r2.md"
  }
 ]

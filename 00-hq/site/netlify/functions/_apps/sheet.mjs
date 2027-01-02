@@ -1,7 +1,7 @@
 // GET /apps/sheet/:group/ : the pay sheet, shown in a frame over the app (site script /pay/sheet.js), so a buyer never leaves
 // what they are making. One price, one button. India pays with Razorpay's own window, other countries with PayPal's own buttons;
 // both are allowed only in this frame, by this page's own Content-Security-Policy, so the app's page keeps its strict one.
-// EU, EEA and UK buyers go on to the full checkout page, where Dodo Payments sells to them and handles VAT (pay-core.mjs).
+// Buyers abroad whom Dodo Payments sells to go on to the full checkout page, where it handles sales tax and VAT (pay-core.mjs).
 // PayPal's policy and nonce: developer.paypal.com/sdk/js/csp. Razorpay's hosts: the same list as the checkout page.
 import { randomBytes } from "node:crypto";
 import SHEETS from "./sheets.json" with { type: "json" };

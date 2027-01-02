@@ -121,7 +121,7 @@ jobs:
       - run: python3 00-hq/tools/test_oracle_backup.py   # GitHub starts what the Oracle timer missed (18 Dec 2026)
       - run: python3 00-hq/tools/test_ceo_autopilot.py   # daily CEO money job (19 Dec 2026)
       - run: python3 00-hq/tools/test_company_map.py   # role cards for /agent and the company map (25 Dec 2026)
-      - run: python3 00-hq/crew/test_crew.py && python3 00-hq/crew/test_review.py && python3 00-hq/crew/test_open_work.py && python3 00-hq/crew/test_bridge.py && python3 00-hq/crew/test_review_asks.py && python3 00-hq/crew/test_research_desk.py && python3 00-hq/crew/test_answers.py && python3 00-hq/crew/test_handover.py && python3 00-hq/crew/test_agy_jobs.py && python3 00-hq/antigravity/test_agy_worker.py && python3 00-hq/antigravity/test_agy_bridge.py && python3 00-hq/antigravity/test_agy_read.py && python3 00-hq/tools/test_carry_on.py   # A620: one job one builder; the review loop (no network, no model)
+      - run: python3 00-hq/crew/test_crew.py && python3 00-hq/crew/test_review.py && python3 00-hq/crew/test_open_work.py && python3 00-hq/crew/test_bridge.py && python3 00-hq/crew/test_review_asks.py && python3 00-hq/crew/test_research_desk.py && python3 00-hq/crew/test_answers.py && python3 00-hq/crew/test_handover.py && python3 00-hq/crew/test_director.py && python3 00-hq/crew/test_agy_jobs.py && python3 00-hq/antigravity/test_agy_worker.py && python3 00-hq/antigravity/test_agy_bridge.py && python3 00-hq/antigravity/test_agy_read.py && python3 00-hq/tools/test_carry_on.py   # A620: one job one builder; the review loop (no network, no model)
       - run: python3 00-hq/autoship/test_autoship.py && python3 00-hq/autoship/test_build_tasks.py && python3 00-hq/autoship/test_ui_rules.py && python3 00-hq/design/ui155/test_ui155.py && python3 00-hq/autoship/test_second_try.py && python3 00-hq/autoship/test_parked.py && python3 00-hq/tools/test_night_report.py   # the free builder
       - run: python3 00-hq/tools/test_docs_map.py   # A550: docs map (links + roadmap ids), no model, no install (23 Dec 2026)
       - run: python3 00-hq/tools/test_no_claude_runtime.py   # nothing live runs on Claude: Oracle, n8n or GitHub only (Akhil, 19 Dec 2026)
@@ -213,6 +213,8 @@ jobs:
       - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs 00-hq/site/tests/app-tlb.test.mjs
       - run: node --test 00-hq/site/tests/app-dodo.test.mjs  # EU, EEA and UK buyers through Dodo (seller of record): checkout, confirm, restore, webhook, Dodo faked
       - run: node --test 00-hq/site/tests/pay-edges.test.mjs  # kits and stand: a storage fault, a second tap and a bad answer from the payment company (A628)
+      - run: node --test 00-hq/site/tests/app-owed.test.mjs 00-hq/site/tests/restore-box.test.mjs  # A633: the sale line names hand work that is owed; paste-your-payment-ID box on the return pages
+      - run: node --test 00-hq/site/tests/unsaved-purchase.test.mjs  # A633: a browser that will not save never costs a buyer the purchase or a second payment, and the checkout never says Unlocked when nothing was saved
       - run: node --test 00-hq/site/tests/region.test.mjs  # worldwide prices: /api/region + /region.js (rupees in India, dollars elsewhere, EU/UK VAT hold)
       - run: node --test 00-hq/site/tests/pinveil-relay.test.mjs  # PinVeil Phone Veil relay: room/seq/ciphertext checks, replay order, expiry, limits
       - run: node --test 00-hq/site/tests/mapstory.test.mjs 00-hq/site/tests/mapstory-orders.test.mjs  # b8 Map Story: brief, claim after payment, status link, one free change, skill download
@@ -242,6 +244,7 @@ jobs:
       - run: python 00-hq/site/tests/test_legal_pages.py
       - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
       - run: python 00-hq/site/tests/test_form_ux.py
+      - run: python 00-hq/site/tests/test_restore_box.py   # A633 the same in a real browser at 390 px: storage that works, is full, or is switched off
       - run: python 00-hq/site/tests/test_chat_button.py
       - run: node --test 00-hq/site/tests/botbhai-loss.test.mjs  # A632 BotBhai page: the owner's own missed-booking sum, no made-up numbers, nothing removed
       - run: python 00-hq/site/tests/test_botbhai_loss.py --shots /tmp/tap-shots/botbhai-loss   # A632 the same in a real browser at 390 px, light + dark, with pictures

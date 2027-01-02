@@ -1,0 +1,57 @@
+<title>BotBhai sample salon: book a slot, then see the owner's side</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="tap.css">
+<link rel="stylesheet" href="demo.css">
+<script src="tap.js" defer></script>
+<script src="app.js" defer></script>
+<a class="skip" href="#text">Skip to the chat</a>
+<main class="wrap" id="main">
+  <header>
+    <span class="tag">Sample salon · not a real shop</span>
+    <h1>Book a slot like a customer. Then see what the owner sees.</h1>
+    <p class="muted">Type the way you text, in Telugu, English, Hindi or a mix. Everything here is made up, and what you type stays in this browser.</p>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Which side to look at">
+    <button type="button" role="tab" id="tab-chat" aria-controls="pane-chat" aria-selected="true">Customer chat</button>
+    <button type="button" role="tab" id="tab-owner" aria-controls="pane-owner" aria-selected="false">Owner's side<span class="badge" id="badge" hidden></span></button>
+  </div>
+  <div class="grid">
+    <section class="card" id="pane-chat" role="tabpanel" aria-labelledby="tab-chat">
+      <h2>Customer chat</h2>
+      <div id="msgs" role="log" aria-live="polite" aria-label="Chat with Sample Salon" tabindex="0"></div>
+      <div class="chips" id="quick" aria-label="Quick replies"></div>
+      <form class="send" id="send" autocomplete="off">
+        <label class="skip" for="text">Your message</label>
+        <input id="text" name="text" type="text" maxlength="500" placeholder="Type a message" enterkeyhint="send" autocapitalize="sentences">
+        <button class="btn solid" type="submit">Send</button>
+      </form>
+      <p class="count"><span id="count" aria-live="polite"></span> <span id="saved"></span></p>
+    </section>
+    <section class="card" id="pane-owner" role="tabpanel" aria-labelledby="tab-owner" hidden>
+      <h2>Owner's side</h2>
+      <p class="muted">What the salon owner gets on their own phone for the chat beside this.</p>
+      <h3>Alerts</h3>
+      <ul class="plain" id="alerts"></ul>
+      <h3>Bookings</h3>
+      <ul class="plain" id="bookings"></ul>
+      <h3>Reminders</h3>
+      <p class="empty" id="rem-none">Book a slot first. Then you can see the reminders that customer would get.</p>
+      <div class="chips" id="rem-btns" hidden>
+        <button type="button" class="btn" id="rem-day">Show the day-before reminder</button>
+        <button type="button" class="btn" id="rem-2h">Show the 2-hour reminder</button>
+      </div>
+      <h3>Chats that need a person</h3>
+      <ul class="plain" id="needs"></ul>
+    </section>
+  </div>
+  <footer class="foot">
+    <p>This page is a sample. Reminders here are shown on the screen only; a real salon's customers get them on WhatsApp, and only if they agreed to them.</p>
+    <button type="button" class="btn quiet" id="reset">Start again</button>
+    <div class="confirm" id="reset-ask" role="alertdialog" aria-labelledby="reset-q" hidden>
+      <p id="reset-q">Clear this chat and its sample bookings from this browser?</p>
+      <button type="button" class="btn warn" id="reset-yes">Yes, clear it</button>
+      <button type="button" class="btn quiet" id="reset-no">Keep it</button>
+    </div>
+  </footer>
+</main>
+<noscript><p class="wrap">This sample needs JavaScript switched on, because the booking runs inside your browser.</p></noscript>

@@ -12,6 +12,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/agent-team/tokens.css">
 <link rel="stylesheet" href="/agent-team/at.css">
+<link rel="stylesheet" href="/restore-box.css">
 <link rel="stylesheet" href="/tap.css">
 <link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
 <body>
@@ -45,6 +46,14 @@
 </section>
 <section class="card" id="none">
   <p>We couldn't find an Agent Team Template purchase in this browser.</p>
+  <div class="restore-box" id="restoreBox" data-unlocks="agentteam-setup,agentteam" data-support="hustlerlobo29@gmail.com">
+    <h2>Paid, and this page lost it?</h2>
+    <label for="rbPid">Paste your payment ID to bring back your download</label>
+    <input id="rbPid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" maxlength="60" aria-describedby="rbHelp rbMsg">
+    <p class="muted small" id="rbHelp">It is in your receipt email and starts with pay_ (Razorpay), pp_ (PayPal) or dd_ (Dodo). This works on any phone or browser.</p>
+    <button class="btn primary" id="rbGo" type="button">Bring back my purchase</button>
+    <p class="rb-msg" id="rbMsg" role="status" aria-live="polite"></p>
+  </div>
   <p class="muted small">Paid on another phone or cleared your browser? Open the checkout page for what you bought and use <b>Paid already? Restore</b> with the payment ID from your receipt.</p>
   <div class="row"><a class="btn primary" href="/apps/pay/agentteam-in/">Restore (paid in ₹)</a><a class="btn" href="/apps/pay/agentteam-intl/">Restore (paid in $)</a></div>
   <div class="row"><a class="btn" href="/apps/pay/agentteam-setup-in/">Restore with setup call (₹)</a><a class="btn" href="/apps/pay/agentteam-setup-intl/">Restore with setup call ($)</a></div>
@@ -54,6 +63,7 @@
 </main>
 <footer><a href="/agent-team/">Agent Team Template</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy">Privacy notice</a><a href="/cookies">Cookies</a><br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
 <script src="/agent-team/at-download.js" defer></script>
+<script src="/restore-box.js" defer></script>
 <script src="/tap.js" defer></script>
 </body>
 </html>

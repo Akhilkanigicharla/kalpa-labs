@@ -156,7 +156,7 @@ test("PayPal resume: a refused payment is said as refused, and one the browser s
 });
 
 test("the sheet and the full page name the same seller, and both say when it is not open", async () => {
-  const dodo = { APP_DODO_ON: "yes", DODO_API_KEY: "d".repeat(40) }, noPaypal = { ...ENV, PAYPAL_CLIENT_ID: "", PAYPAL_CLIENT_SECRET: "" };
+  const dodo = { APP_DODO_ON: "yes", DODO_API_KEY: "d".repeat(40), APP_DODO_PRODUCT_MAPSTORY_PRO_INTL: "pdt_pro12345" }, noPaypal = { ...ENV, PAYPAL_CLIENT_ID: "", PAYPAL_CLIENT_SECRET: "" };
   for (const env of [ENV, noPaypal, { ...ENV, ...dodo }, { ...noPaypal, ...dodo }]) for (const country of ["IN", "US", "DE"]) {
     const html = await sheetPage("mapstory-pro", { env, ip: ip(), country }).text(), o = JSON.parse(/id="data">(.*?)<\/script>/s.exec(html)[1]).offers[0];
     const s = sellerOf(o.id, country, env), page = await payPage(o.id, { env, ip: ip(), country }).text();
@@ -164,6 +164,8 @@ test("the sheet and the full page name the same seller, and both say when it is 
     assert.equal(/id="off"/.test(page), !o.live, `${o.id} ${country}`);
   }
   assert.equal(sellerOf("mapstory-pro-intl", "DE", ENV).live, false, "no Dodo, no sale to Germany");
+  assert.deepEqual(["US", "DE"].map((c) => sellerOf("mapstory-pro-intl", c, { ...ENV, ...dodo })), [{ via: "dodo", live: true }, { via: "dodo", live: true }], "Dodo first abroad, also beside PayPal");
+  assert.equal(sellerOf("mapstory-pass-intl", "US", { ...ENV, ...dodo }).via, "paypal", "an offer with no Dodo product falls back to PayPal");
 });
 
 test("the same browser asking twice, because the answer got lost, is one use; another browser is not", async () => {

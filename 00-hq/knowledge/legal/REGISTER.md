@@ -2,6 +2,38 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-hq-site-2026w53-pack-r2 · Legal check of M-hq-site-2026w53-pack-r2 (marketing): Marketing pack for legal review: pos
+_2027-01-02T11:51:06Z · `00-hq/knowledge/L-M-hq-site-2026w53-pack-r2.md`_
+- 1. P0 · L12 · "Reply STOP and we won't write again." · Rule: Unsolicited commercial communication must include proper opt-in mechanism under TRAI guidelines · Fix: Add explicit opt-in confirmation reference before sending outreach messages.
+- Lawyer read: NEEDS LAWYER - none needed for these findings
+
+### L-K011 · Legal check of K011 (b4): Tab Lifeboat launch posts: Product Hunt text, 3 Reddit posts for
+_2027-01-02T08:28:02Z · `00-hq/knowledge/L-K011.md`_
+- 1. P0 · L3 · "Pro Yearly $12 / ₹499, Pro Lifetime $29 / ₹1 199" · Rule: Only live items may show a price; Pro is not on sale and forbidden prices must never be stated. · Fix: Cut all Pro prices and write that the extension is free in the Chrome Web Store.
+- 2. P0 · L3 · "Founding Lifetime badge for $19 / ₹899" · Rule: Prices not approved in COMPANY FACTS cannot be quoted or offered for sale. · Fix: Cut the Founding Lifetime badge offer entirely.
+- 3. P0 · L1 · MISSING: Kalpa Labs legal identity and contact details · Rule: Promotional packs must state legal entity name and verified contact once for the pack. · Fix: Add Kalpa Labs, Hyderabad and support contact hustlerlobo29@gmail.com.
+- 4. P0 · L2 · MISSING: Grievance officer contact details · Rule: Consumer protection rules require a clear grievance contact mechanism. · Fix: Add grievance redressal contact to hustlerlobo29@gmail.com.
+- 5. P1 · L12 · "daily backups to your own Google Drive" · Rule: Product features must strictly match product facts. · Fix: Change to "Backup to your own Google Drive every hour".
+- 6. P1 · L12 · "automatic snapshots every 5 minutes, a 90-day history" · Rule: Product claims must match product facts without inventing retention windows. · Fix: Change to "longer snapshot history".
+- 7. P1 · L12 · "verified against Dodo Payments" · Rule: Payment gateway claims must match company operations. · Fix: Remove mention of Dodo Payments.
+- 8. P1 · L12 · "https://github.com/kalpa-labs/tab-lifeboat" · Rule: Internal repository links must never be published. · Fix: Replace GitHub repo link with the public privacy policy or support email.
+- Lawyer read: NEEDS LAWYER - Unapproved pricing structures, payment gateway terms, and third-party merchant integration.
+
+### L-CEO-b1-20270101-2 · Legal check of CEO-b1-20270101-2 (b1): Social post draft for BotBhai (rotating industry fo
+_2027-01-02T02:23:26Z · `00-hq/knowledge/L-CEO-b1-20270101-2.md`_
+- 1. P0 · L7 · "Starter pack: ₹999." · Rule: "Opens soon" or availability claims must be true and dated. · Fix: "Starter pack: ₹999 (opens soon; available from 1 Jan 2027)."
+
+### L-R-b3-tip-20270101 · Legal check of R-b3-tip-20270101 (b3): Daily study tip post for exam-kit students (English
+_2027-01-01T21:01:01Z · `00-hq/knowledge/L-R-b3-tip-20270101.md`_
+- Lawyer read: NEEDS LAWYER - consumer-facing marketing claims
+
+### R-legal-sebi-data-20270102 · SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)
+_2027-01-01T18:38:45Z · `00-hq/knowledge/R-legal-sebi-data-20270102.md`_
+- 1. P0 · L2 · MISSING: <grievance officer name and contact> · Rule: Grievance officer and contact required · Fix: Add a named officer and contact email to the app privacy notice.
+- 2. P0 · L26 · MISSING: <data retention and deletion route> · Rule: Privacy notice must include retention and delete route · Fix: Define and publish data retention periods and a deletion request process.
+- 3. P1 · L28 · "Grown-ups button, behind a parent gate (two-digit × one-digit sum)" · Rule: Verifiable parental consent required for kids · Fix: Replace the math sum gate with a verifiable consent method like email confirmation.
+- Lawyer read: NEEDS LAWYER - Bhasha Kids handles data of children under 10, requiring specific DPDP consent frameworks | none needed for these findings
+
 ### L-K014 · Legal check of K014 (b6): Ledger Peaks free AI-cost X-ray: one-page offer + LinkedIn messa
 _2027-01-01T11:22:14Z · `00-hq/knowledge/L-K014.md`_
 - 1. P0 · L11 · "Free AI-cost X-ray for Indian AI startups." · Rule: Disguised ads: Ads styled as services or organic offers must be clearly identifiable as promotional content · Fix: Label the post clearly as a promotional service offer from Kalpa Labs.
@@ -130,34 +162,3 @@ _2026-12-29T06:52:53Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r3.md
 _2026-12-29T00:56:23Z · `00-hq/knowledge/L-R-b1-post-20261228.md`_
 - 1. P0 · L7 · "We are looking for our first few gym partners to test it out." · Rule: Urgency or scarcity claims must be true and dated. · Fix: Remove "first few" or add a specific date/count if verified; otherwise state "DM us to see a demo."
 - 2. P1 · L27 · "DM us "GYM" to see how it works." · Rule: Marketing and WhatsApp opt-in must be separate; posts asking for personal data (like phone/WhatsApp) need explicit consent mechanism. · Fix: Add a link to a consent form or clarify that DMing "GYM" leads to a separate opt-in step before any Wh
-
-### R-legal-claims-kits-20261229 · Claims and dark-patterns check: exam kits page (Tuesday)
-_2026-12-28T19:55:59Z · `00-hq/knowledge/R-legal-claims-kits-20261229.md`_
-- 1. P0 · L2 · MISSING: Grievance officer name and contact · Rule: Grievance Officer name and contact; 48 h / 1 month · Fix: Add grievance officer name and email to the footer.
-- 2. P0 · L7 · "Payment page opens soon." · Rule: "Limited/ends/opens soon" is true and dated · Fix: Add a specific date or remove "soon".
-- 3. P1 · L5 · MISSING: Delivery method · Rule: How and when the digital item arrives · Fix: Add a line explaining how the kits are delivered (e.g., via email).
-- Lawyer read: NEEDS LAWYER - Missing grievance officer and identity details are regulatory requirements under E-Commerce Rules.
-
-### L-W-first-mkt-email · Legal check of W-first-mkt-email (b8): Email and lifecycle marketer (Marketing): The three
-_2026-12-28T08:23:23Z · `00-hq/knowledge/L-W-first-mkt-email.md`_
-- 1. P0 · L4 · "You have a 7-day window from the day you paid for a full refund if it doesn't work as described." · Rule: Conditions and timeline for refunds must be clear; no discretion allowed. · Fix: State clearly that the 7-day refund is strictly for non-performance as described and no other reaso
-- 2. P0 · L5 · "Your payment receipt is sent by Razorpay." · Rule: Must state how and when the digital item is delivered and receipt is provided. · Fix: Describe explicitly that the digital zip file is delivered via a download link and the payment receipt is sent directly by Razorpay.
-- 3. P0 · L24 · "Your payment receipt is sent by Razorpay." · Rule: Razorpay pages must be live and consistent with the company's account. · Fix: Confirm that the Razorpay checkout page is live and fully aligned with the company's Razorpay merchant account.
-- 4. P1 · L27 · "Don't want these emails? Unsubscribe here: [UNSUBSCRIBE_LINK]" · Rule: Marketing consent must be separate from transactional consent, and unsubscribe links must work. · Fix: Verify the unsubscribe link is fully functional and ensure this email remains strictly transactional rather tha
-- 5. P0 · L26 · "Please never send card numbers or passwords." · Rule: Privacy notice must state data purpose, retention, and deletion route. · Fix: Add a complete data privacy notice covering why the email is stored, how long it is kept, and the deletion route.
-- Lawyer read: NEEDS LAWYER - Consumer lifecycle emails involving refunds and data handling require legal review before sending.
-
-### L-W-mapstory-buyer-page · Legal check of W-mapstory-buyer-page (marketing): Map Story: the words a buyer needs befor
-_2026-12-28T01:27:17Z · `00-hq/knowledge/L-W-mapstory-buyer-page.md`_
-- 1. P0 · L1 · MISSING: Footer with legal name, city, email · Rule: Website footer only (never posts): legal name, city, email · Fix: Add footer with "Kalpa Labs, Hyderabad, contact@kalpalabs.dpdns.org" (no street address)
-- 2. P0 · L2 · MISSING: Grievance officer name and contact (48 h / 1 month) · Rule: Officer name and contact; 48 h / 1 month · Fix: Add grievance officer details (name, designation, email, 48h response time)
-- 3. P0 · L4 · MISSING: Refund conditions and timeline (no "discretion") · Rule: Conditions and timeline; no "discretion" · Fix: Add refund policy (e.g., "Full refund within 7 days if the skill does not work as described")
-- 4. P0 · L5 · MISSING: How and when the digital item arrives · Rule: How and when the digital item arrives · Fix: Add delivery details (e.g., "Access is granted immediately after payment via email")
-- 5. P0 · L26 · MISSING: Data, purpose, retention, delete route, contact · Rule: Data, purpose, retention, delete route, contact · Fix: Add privacy section explaining data collection, usage, retention, and deletion process
-- Lawyer read: NEEDS LAWYER - Missing mandatory consumer protection elements (Identity, Grievance, Refunds, Privacy) required for a buyer-facing page.
-
-### R-legal-pages-privacy-20261228 · Privacy notice and site footer vs company facts (Monday)
-_2026-12-28T00:56:17Z · `00-hq/knowledge/R-legal-pages-privacy-20261228.md`_
-- 1. **P0 · L1** · “© 2026 Kalpa Labs · Hyderabad ·” · Rule: footer must display **legal name, city, email** (§1) · Fix: replace footer text with
-- 2. **P0 · L2** · *Missing grievance‑officer line in footer* · Rule: site‑wide grievance officer name + contact (email/phone) required (§1, 3) · Fix: add to footer
-- 3. **P1 · L27** · “your tick on the consent box” · Rule: marketing opt‑in and WhatsApp opt‑in must be **separate** and never pre‑ticked (§3, 8; also L6) · Fix: add two unchecked boxes after the contact‑form consent, e.g.

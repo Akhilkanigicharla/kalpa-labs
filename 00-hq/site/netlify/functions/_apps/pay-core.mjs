@@ -79,9 +79,9 @@ export const liveFor = (p, env) => (viaPaypal(p) ? paypalReady(env) : ready(env)
 export const dodoReady = (env, id) => !!(dodoKeys(env) && unlockKey(env) && dodoProduct(env, id));
 export const viaDodo = (p, country) => viaPaypal(p) && viaDodoCountry(country);
 // Who sells offer id to a buyer in this country, and whether they can right now: {via: "razorpay"|"paypal"|"dodo", live}.
-// EU, EEA and UK buyers always use Dodo; other buyers abroad use it only while PayPal is not set up.
+// Dodo (seller of record: sales tax and VAT) for all buyers abroad once set up for the offer (Akhil, 1 Jan 2027); EU/EEA/UK wait for it, elsewhere PayPal is the fallback.
 export function sellerOf(id, country, env) {
-  const p = product(id), dodo = viaDodo(p, country) || (viaPaypal(p) && !paypalReady(env) && dodoReady(env, id));
+  const p = product(id), dodo = viaDodo(p, country) || (viaPaypal(p) && dodoReady(env, id));
   return { via: dodo ? "dodo" : viaPaypal(p) ? "paypal" : "razorpay", live: dodo ? dodoReady(env, id) : liveFor(p, env) };
 }
 
@@ -384,7 +384,7 @@ export async function createDodo(req, { env = process.env, fetchImpl = fetch, ip
   if (!p.on_sale) return json(409, { error: offLine(p) });
   if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
   const k = dodoKeys(env), prod = dodoProduct(env, id);
-  if (!k || !prod || !unlockKey(env)) return json(503, { error: "Paying from the EU, EEA or UK opens soon. Nothing was charged." });
+  if (!k || !prod || !unlockKey(env)) return json(503, { error: "Paying from outside India opens soon. Nothing was charged." });
   if (b.age !== "yes" || b.waive !== "yes") return json(400, { error: "Please tick both boxes first." });
   const r = await createDodoCheckout(k, prod, id, { origin, fetchImpl });
   if (!r.ok) {
@@ -555,10 +555,10 @@ ${CHECKOUT_CSS}
 <ul class="ticks">${ticks}</ul></section>
 ${on ? `<div class="step"><p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund and cancellation policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
 <label class="tick"><span class="kl-m-box"><input type="checkbox" id="age"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.</span></label>
-${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="waive"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I want my purchase delivered now, and I understand that I lose my 14-day right to cancel once delivery starts.</span></label>` : ""}
+${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="waive"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I want my purchase delivered now. In the EU, EEA or UK, I understand that I lose my 14-day right to cancel once delivery starts.</span></label>` : ""}
 <button id="pay" class="btn primary" type="button" disabled>Pay ${cost} with ${via}</button>
 <p class="why">Tick ${dd ? "both boxes" : "the box"} above to pay.</p>
-<p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${dd ? "Dodo Payments sells this to buyers in the EU, EEA and UK for us and handles the VAT; its page shows the final price, with any VAT, before you pay. We never see your card." : pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
+<p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${dd ? "Dodo Payments sells this to you for us as the seller of record and handles any sales tax or VAT; its page shows the final price, with any tax, before you pay. We never see your card." : pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
     : `<div class="notice">${ICON.clock}${why}</div><a class="btn" href="${esc(back)}">${gone ? "Kalpa Labs home" : `Back to ${esc(p.app_name)}`}</a>`}
 <p id="msg" role="status" aria-live="polite"></p></div>
 <section class="card done" id="done" hidden aria-labelledby="doneH">
@@ -585,9 +585,9 @@ function say(el,t,cls){el.className=cls||"";el.textContent=t}
 function wait(el){el.className="";var k=document.createElement("span");k.className="skel";k.setAttribute("aria-hidden","true");var w=document.createElement("span");w.className="mute";w.textContent=" Working…";el.replaceChildren(k,w)}
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function fmt(ms){try{return new Date(ms).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch(e){return new Date(ms).toISOString().slice(0,10)}}
-function success(v,fresh){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}${p.extension ? `try{chrome.runtime.sendMessage(${JSON.stringify(p.extension)},{type:"app-unlock",unlock:v.unlock},function(){void chrome.runtime.lastError})}catch(e){}` : ""}
+function success(v,fresh){var kept=${p.extension ? "true" : "false"},k="kalpa-unlock:"+v.unlock.item,t=JSON.stringify(v.unlock);try{localStorage.setItem(k,t);kept=kept||localStorage.getItem(k)===t}catch(e){}${p.extension ? `try{chrome.runtime.sendMessage(${JSON.stringify(p.extension)},{type:"app-unlock",unlock:v.unlock},function(){void chrome.runtime.lastError})}catch(e){}` : ""}
  document.getElementById("buy").hidden=true;var rs=document.getElementById("rs");if(rs)rs.hidden=true;document.getElementById("back").hidden=true;
- document.getElementById("doneWhat").textContent=(v.unlock.exp?${JSON.stringify("Unlocked " + (p.where || "in this browser") + " until ")}+fmt(v.unlock.exp)+".":${JSON.stringify("Unlocked " + (p.where || "in this browser") + ".")})+${JSON.stringify(p.done_note ? " " + p.done_note : "")};
+ document.getElementById("doneWhat").textContent=!kept?${JSON.stringify("Your payment went through, but this browser did not save your purchase (private window, or its storage is full or switched off). Keep the payment ID below and paste it on the next page to open your purchase. If it still does not open, do that in a normal browser window.")}:(v.unlock.exp?${JSON.stringify("Unlocked " + (p.where || "in this browser") + " until ")}+fmt(v.unlock.exp)+".":${JSON.stringify("Unlocked " + (p.where || "in this browser") + ".")})+${JSON.stringify(p.done_note ? " " + p.done_note : "")};
  document.getElementById("donePid").textContent=v.payment_id;var d=document.getElementById("done");d.hidden=false;document.getElementById("doneH").focus();
  var M=window.KlMotion;if(fresh&&M){M.count(document.getElementById("doneAmt"),${p.amount / 100},{prefix:${JSON.stringify(p.currency === "INR" ? "₹" : p.currency === "USD" ? "$" : "")},suffix:${JSON.stringify(p.currency === "INR" || p.currency === "USD" ? "" : " " + p.currency)},decimals:${p.currency === "INR" && p.amount % 100 === 0 ? 0 : 2}});M.confetti(d.querySelector(".mark")||d)}}
 ${on && pp ? `age.addEventListener("change",function(){pay.disabled=!age.checked||busy});

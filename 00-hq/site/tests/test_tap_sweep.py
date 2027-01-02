@@ -18,6 +18,10 @@ TOP_JS = """([x,y])=>{const el=document.elementFromPoint(x,y);
  if(!el) return 'none';
  const c=el.closest('a,button,input,select,textarea,label');
  return c?c.outerHTML.slice(0,90):el.tagName+'.'+el.className}"""
+# Where a finger lands: the middle of the control's widest line. A link that wraps onto two lines has an empty middle
+# between them (Photo Studio's "the official page", false "covered" on every run from 26 Dec 2026).
+POINT_JS = """el=>{const r=[...el.getClientRects()].sort((a,b)=>b.width*b.height-a.width*a.height)[0]||el.getBoundingClientRect();
+ return [r.x+r.width/2,r.y+r.height/2]}"""
 # Same size and place as Netlify's free-plan "Powered by Netlify" frame on a phone.
 FAKE_BADGE = """addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
  if(document.getElementById('nl-badge-frame')) return;
@@ -65,14 +69,13 @@ def sweep(page):
         label = (e.inner_text(timeout=500) or e.get_attribute("aria-label")
                  or e.get_attribute("href") or "").strip().replace("\n", " ")[:40]
         mine = e.evaluate("el=>el.outerHTML.slice(0,90)")
-        top = page.evaluate(TOP_JS, [bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2])
+        top = page.evaluate(TOP_JS, e.evaluate(POINT_JS))
         if top != mine and not top.startswith("<label"):
             # "if needed" leaves a control alone when any part of it is on screen, so it can sit in the strip behind the
             # bottom bar only because of where the last control was. A person scrolls it up; covered means it stays covered.
             e.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
             page.wait_for_timeout(40)
-            bb = e.bounding_box() or bb
-            top = page.evaluate(TOP_JS, [bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2])
+            top = page.evaluate(TOP_JS, e.evaluate(POINT_JS))
         if top != mine and not top.startswith("<label"):
             bad.append(f"covered: {label!r} under {top[:60]}")
         if (bb["height"] < MIN and e.evaluate("el=>['A','BUTTON'].includes(el.tagName)")

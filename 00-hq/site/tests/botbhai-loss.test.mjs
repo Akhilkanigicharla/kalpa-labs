@@ -62,6 +62,40 @@ test('three plain answers are added and the five older ones are still there', ()
   for (const k of ['q6', 'q7', 'q8']) assert.ok(HTML.includes(`data-lk="${k}"`), `${k} added`);
 });
 
+test('two more answers: Meta\'s own helper and message fees, and both say WhatsApp is not on yet or names Meta\'s limit', () => {
+  for (const k of ['q9', 'q10']) assert.ok(HTML.includes(`data-lk="${k}"`), `${k} added`);
+  assert.match(WORDS.en.a9, /not on WhatsApp yet/, 'the Meta answer does not claim WhatsApp');
+  assert.match(WORDS.en.a9, /start there/, 'it says when Meta\'s helper is the right pick');
+  // any line that calls replies free has to carry Meta's limit of 1,000 a month (Meta's price page, in force since 1 Oct 2026)
+  for (const l of ['en', 'te']) for (const [k, v] of Object.entries(WORDS[l])) {
+    if (/repl(y|ies)[^.]*\bfree\b|\bfree\b[^.]*repl(y|ies)|జవాబులు ఉచితం/.test(v)) assert.match(v, /1,000/, `${l}.${k} names the limit`);
+  }
+  assert.match(WORDS.en.a10, /first 1,000 replies a month are free/);
+  assert.match(WORDS.te.a10, /1,000/);
+  const body = HTML.slice(HTML.indexOf('<body'));
+  assert.ok(!/repl(y|ies) (are|is) free(?! )/i.test(body.replace(/first 1,000 replies a month are free/g, '')), 'no bare "replies are free" on the page');
+});
+
+test('the demo salon link has its place and stays hidden until a link is set', () => {
+  const tag = HTML.match(/<p class="demo-salon" id="demoSalon"[^>]*>/);
+  assert.ok(tag, 'the place is there');
+  assert.match(tag[0], /data-href=""/, 'no link yet');
+  assert.match(tag[0], /\bhidden\b/, 'so nothing shows');
+  assert.ok(HTML.indexOf('id="demo"') < HTML.indexOf('id="demoSalon"') && HTML.indexOf('id="demoSalon"') < HTML.indexOf('id="founding"'), 'it sits in the demo part');
+  const run = (href) => {
+    const a = { href: '#demo' }, salon = { hidden: true, dataset: { href }, querySelector: () => a };
+    const none = { value: '', hidden: false, textContent: '', dataset: {}, setAttribute() {}, removeAttribute() {}, addEventListener() {}, replaceChildren() {}, append() {} };
+    const document = { documentElement: { lang: 'en' }, getElementById: (id) => (id === 'demoSalon' ? salon : { ...none }), querySelectorAll: () => [], createElement: () => ({ ...none }) };
+    class MutationObserver { observe() {} }
+    new Function('document', 'MutationObserver', 'module', SRC)(document, MutationObserver, undefined);
+    return { hidden: salon.hidden, href: a.href };
+  };
+  assert.deepEqual(run(''), { hidden: true, href: '#demo' });
+  assert.deepEqual(run('/botbhai/demo-salon/'), { hidden: false, href: '/botbhai/demo-salon/' });
+  assert.deepEqual(run('https://example.com/salon'), { hidden: false, href: 'https://example.com/salon' });
+  for (const bad of ['javascript:alert(1)', '//evil.example', 'http://plain.example', 'data:text/html,x']) assert.equal(run(bad).hidden, true, bad);
+});
+
 test('prices and the free 14-day pilot are untouched', () => {
   assert.ok(HTML.includes('Every plan starts with a free 14-day pilot.'));
   const inr = (n) => '₹' + n.toLocaleString('en-IN');

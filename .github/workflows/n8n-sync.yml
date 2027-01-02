@@ -25,6 +25,7 @@ jobs:
             echo "try $i: api $c"; [ "$c" = "401" ] || [ "$c" = "200" ] && exit 0; sleep 10
           done; echo "n8n API not ready after 4 min"; exit 1
       - run: node 00-hq/n8n-selfhost/test_ceo_update.js
+      - run: python3 00-hq/n8n-selfhost/test_standby.py
       - run: python3 00-hq/n8n-selfhost/sync.py ${{ github.event.inputs.runs_only == 'yes' && '--runs' || '' }}
         env:
           N8N_SELF_URL: ${{ vars.N8N_SELF_URL }}

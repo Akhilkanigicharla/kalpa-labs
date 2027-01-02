@@ -66,14 +66,17 @@ def sync_credentials():
     return ids
 
 
-MAIN_ALIVE = "https://api.github.com/repos/Akhilkanigicharla/kalpa-labs/actions/workflows/agents.yml/runs?event=workflow_dispatch&per_page=1"
+# 2 Jan 2027: GitHub's API answered 403 to Render's shared address every time, so this copy never stood back and the 9 PM note came twice.
+# The money scout's file comes by the raw address, which does answer Render (the task lists come that way too).
+MAIN_ALIVE = "https://raw.githubusercontent.com/Akhilkanigicharla/kalpa-labs/main/00-hq/status/money-scout.json"
 STANDBY_MIN = 12
 
 
 def standby(wf):
     """The Render copy of a daily job (25 Dec 2026, A626). The Oracle copy is the main one, so this one starts 12 minutes later
-    and stops at once when the Oracle server started an agents run in the last 45 minutes (it does so twice an hour).
-    If GitHub can't be asked, the job runs: one note twice is better than none."""
+    and stops at once when the Oracle server started the money scout in the last 45 minutes. Oracle starts it at :15 and :45 sharp;
+    GitHub's own backup fills a missed start at other minutes, so a run at any other minute is no proof that Oracle is up.
+    If the file can't be read, the job runs: one note twice is better than none."""
     wf = json.loads(json.dumps(wf))
     trig = wf["nodes"][0]
     rule = trig["parameters"]["rule"]["interval"][0]
@@ -84,9 +87,9 @@ def standby(wf):
     rule["expression"] = f"{t % 60} {t // 60 % 24} {rest}"
     x, y = trig.get("position", [0, 0])
     ask = {"id": "standby-ask", "name": "Is the Oracle server up?", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [x, y + 200],
-           "parameters": {"url": MAIN_ALIVE, "options": {"timeout": 15000}}, "onError": "continueRegularOutput"}
+           "parameters": {"url": MAIN_ALIVE, "options": {"timeout": 15000, "response": {"response": {"responseFormat": "json"}}}}, "onError": "continueRegularOutput"}
     gate = {"id": "standby-gate", "name": "Go on only if it is down", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [x + 200, y + 200],
-            "parameters": {"jsCode": "const r=($input.first().json.workflow_runs||[])[0];\nconst min=r?(Date.now()-Date.parse(r.created_at))/6e4:Infinity;\nreturn min<45?[]:[{json:{standby:true}}];"}}
+            "parameters": {"jsCode": "const at=Date.parse($input.first().json.at||'');\nconst min=(Date.now()-at)/6e4;\nconst late=new Date(at).getUTCMinutes()%30-15;\nreturn min>=0&&min<45&&late>=0&&late<=7?[]:[{json:{standby:true}}];"}}
     first = wf["connections"][trig["name"]]
     wf["nodes"][1:1] = [ask, gate]
     wf["connections"][gate["name"]] = first
@@ -128,6 +131,22 @@ def sync_workflows(cred_ids):
     return bad
 
 
+def steps_of(run_id):
+    """Which steps a run really took and how many items each handed on: names and counts only, never the content."""
+    st, e = api("GET", f"/executions/{run_id}?includeData=true")
+    if st != 200:
+        return f"not readable (HTTP {st})"
+    data = ((e.get("data") or {}).get("resultData") or {}).get("runData") or {}
+    out = []
+    for name, tries in data.items():
+        main = ((tries[-1].get("data") or {}).get("main") or [[]])
+        items = main[0] or []
+        bad = tries[-1].get("error") or (items and (items[0].get("json") or {}).get("error"))
+        code = f" refused {(bad.get('httpCode') or bad.get('status') or '') if isinstance(bad, dict) else ''}".rstrip() if bad else ""
+        out.append(f"{name}={len(items)}{code}")
+    return ", ".join(out) or "none saved"
+
+
 def show_runs(limit=15):
     """Print the latest executions (workflow, status, start) so a sprint can prove a scheduled run happened."""
     st, wfs = api("GET", "/workflows?limit=250")
@@ -141,6 +160,7 @@ def show_runs(limit=15):
         print(f"no saved runs (successful runs aren't kept; failed runs are kept {os.environ.get('EXECUTIONS_DATA_MAX_AGE', '72')} h)")
     for e in ex.get("data", []):
         print(f"run {names.get(e.get('workflowId'), e.get('workflowId'))} | {e.get('status')} | {e.get('startedAt')}")
+        print(f"    steps: {steps_of(e.get('id'))}")
     return 0
 
 

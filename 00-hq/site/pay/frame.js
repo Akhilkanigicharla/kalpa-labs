@@ -9,7 +9,7 @@
   var tell = function (m) { if (parent !== window) parent.postMessage(m, location.origin); };
   var VIA = { razorpay: "Razorpay", paypal: "PayPal", dodo: "Dodo Payments" };
   var SAFE = { razorpay: "Paid through Razorpay. We never see your card or UPI PIN.", paypal: "Paid through PayPal, with an account or a card. We never see your card.",
-    dodo: "Sold by Dodo Payments in the EU, EEA and UK. Its page shows the final price with VAT." };
+    dodo: "Sold by Dodo Payments for us. Its page shows the final price, with any tax, before you pay." };
 
   function show(name) { ["buy", "wait", "done"].forEach(function (n) { $(n).hidden = n !== name; }); }
   function say(words, bad) { $("msg").textContent = words || ""; $("msg").className = bad ? "bad" : ""; }

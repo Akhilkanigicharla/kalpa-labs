@@ -80,12 +80,16 @@ def run(pg, base, scheme, shots, bad):
     check(pg.locator("#loss-err").is_hidden() and pg.locator("#lossOut").is_visible(), "the result does not come back after the fix")
     check(not sent, f"the page sent something while numbers were typed: {sent[:3]}")
 
-    for k in ("q6", "q7", "q8"):
+    for k in ("q6", "q7", "q8", "q9", "q10"):
         s = pg.locator(f'summary[data-lk="{k}"]')
         s.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
         s.click()
-        check(pg.locator(f'p[data-lk="a{k[1]}"]').is_visible(), f"answer {k} does not open")
+        check(pg.locator(f'p[data-lk="a{k[1:]}"]').is_visible(), f"answer {k} does not open")
     shot('summary[data-lk="q6"]', "5-plain-answers")
+    shot('summary[data-lk="q9"]', "8-meta-and-fees")
+    check("not on WhatsApp yet" in text('p[data-lk="a9"]'), "the Meta answer must say WhatsApp is not on yet")
+    check("1,000" in text('p[data-lk="a10"]'), "the fees answer must name Meta's 1,000 free replies a month")
+    check(pg.locator("#demoSalon").is_hidden(), "the demo salon line shows although no link is set")
 
     pg.locator('.lang button[data-lang="te"]').first.evaluate("el=>el.click()")
     pg.wait_for_timeout(400)
@@ -95,6 +99,8 @@ def run(pg, base, scheme, shots, bad):
     shot("#cost", "6-sum-telugu")
     shot("#loss", "6b-sum-result-telugu")
     shot('summary[data-lk="q6"]', "7-plain-answers-telugu")
+    shot('summary[data-lk="q9"]', "9-meta-and-fees-telugu")
+    check(text('summary[data-lk="q9"]').startswith("WhatsApp Business యాప్"), "the Meta question stays in English under Telugu")
     over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
     check(over <= 1, f"Telugu page runs {over}px past the screen edge")
     pg.locator('.lang button[data-lang="en"]').first.evaluate("el=>el.click()")
@@ -103,7 +109,7 @@ def run(pg, base, scheme, shots, bad):
 
     over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
     check(over <= 1, f"page runs {over}px past the screen edge")
-    for sel in ("#lossMiss", "#lossBook", "#lossWorth", "#loss a.btn", 'summary[data-lk="q6"]', 'summary[data-lk="q7"]', 'summary[data-lk="q8"]'):
+    for sel in ("#lossMiss", "#lossBook", "#lossWorth", "#loss a.btn", 'summary[data-lk="q6"]', 'summary[data-lk="q7"]', 'summary[data-lk="q8"]', 'summary[data-lk="q9"]', 'summary[data-lk="q10"]'):
         tall(sel)
     check(pg.evaluate("document.querySelector('#cost').compareDocumentPosition(document.querySelector('#demo'))&4") == 4, "the sum is not before the demo")
 

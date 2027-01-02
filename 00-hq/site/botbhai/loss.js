@@ -43,7 +43,12 @@
       q7: 'Where is my customers\' data kept, and for how long?',
       a7: 'In a hosted database that no web page can read. Chat messages are kept for 180 days, and bookings while you are our client. When you stop, we send you an export if you ask and delete the rest within 30 days. We never sell it.',
       q8: 'What happens when it breaks?',
-      a8: 'Bookings and prices come from fixed rules and your own details, so they do not depend on the AI. The AI only helps with messages the rules don\'t understand, and a backup AI takes over if the main one fails. If both fail, your customer still gets the normal menu and can ask for a person at any time. You then get an alert, and BotBhai pauses for that chat.'
+      a8: 'Bookings and prices come from fixed rules and your own details, so they do not depend on the AI. The AI only helps with messages the rules don\'t understand, and a backup AI takes over if the main one fails. If both fail, your customer still gets the normal menu and can ask for a person at any time. You then get an alert, and BotBhai pauses for that chat.',
+      q9: "Why not Meta's own AI in the WhatsApp Business app?",
+      a9: "If your customers only write to you on WhatsApp and Meta's Business AI does what you need, start there. It works inside the WhatsApp Business app, and you set it up yourself. With BotBhai a person sets it up with your prices and timings, and you write to the same person when they change. BotBhai also answers on your website and Telegram. It is not on WhatsApp yet: that starts once Meta approves your number.",
+      q10: 'Are there message fees on top?',
+      a10: 'Not today. BotBhai runs on your website and Telegram, and those have no message fees. When WhatsApp starts, Meta bills your own WhatsApp account directly: the first 1,000 replies a month are free, then about ₹0.115 a reply, and about ₹0.115 for each confirmation or reminder, before GST (Meta\'s India rates since 1 October 2026). We add nothing to Meta\'s fees.',
+      d_salon: 'Or book a slot in our demo salon, the way your customer would'
     },
     te: {
       c_h: 'మిస్ అయిన మెసేజ్‌ల వల్ల మీ షాప్‌కు ఎంత నష్టం?',
@@ -66,7 +71,12 @@
       q7: 'నా కస్టమర్ల డేటా ఎక్కడ, ఎంత కాలం ఉంటుంది?',
       a7: 'ఏ వెబ్ పేజీ చదవలేని హోస్టెడ్ డేటాబేస్‌లో ఉంటుంది. చాట్ మెసేజ్‌లు 180 రోజులు, బుకింగ్‌లు మీరు మా క్లయింట్‌గా ఉన్నంత కాలం ఉంటాయి. మీరు ఆపినప్పుడు, అడిగితే ఎగుమతి పంపి, మిగతాది 30 రోజుల్లో తొలగిస్తాం. మేము దాన్ని ఎప్పుడూ అమ్మము.',
       q8: 'ఇది పని చేయకపోతే ఏమవుతుంది?',
-      a8: 'బుకింగ్‌లు, ధరలు స్థిరమైన నియమాలు, మీ సొంత వివరాల నుండి వస్తాయి, కాబట్టి అవి AI మీద ఆధారపడవు. నియమాలకు అర్థం కాని మెసేజ్‌లకు మాత్రమే AI సాయం చేస్తుంది, ప్రధాన AI విఫలమైతే బ్యాకప్ AI పని చేస్తుంది. రెండూ విఫలమైనా మీ కస్టమర్‌కు సాధారణ మెనూ వస్తుంది, ఎప్పుడైనా మనిషిని అడగవచ్చు. అప్పుడు మీకు అలర్ట్ వస్తుంది, ఆ చాట్‌కు BotBhai ఆగుతుంది.'
+      a8: 'బుకింగ్‌లు, ధరలు స్థిరమైన నియమాలు, మీ సొంత వివరాల నుండి వస్తాయి, కాబట్టి అవి AI మీద ఆధారపడవు. నియమాలకు అర్థం కాని మెసేజ్‌లకు మాత్రమే AI సాయం చేస్తుంది, ప్రధాన AI విఫలమైతే బ్యాకప్ AI పని చేస్తుంది. రెండూ విఫలమైనా మీ కస్టమర్‌కు సాధారణ మెనూ వస్తుంది, ఎప్పుడైనా మనిషిని అడగవచ్చు. అప్పుడు మీకు అలర్ట్ వస్తుంది, ఆ చాట్‌కు BotBhai ఆగుతుంది.',
+      q9: 'WhatsApp Business యాప్‌లో Meta సొంత AI ఉండగా BotBhai ఎందుకు?',
+      a9: 'మీ కస్టమర్లు WhatsAppలో మాత్రమే మెసేజ్ చేస్తూ, Meta Business AI మీ అవసరానికి సరిపోతే, దానితోనే మొదలుపెట్టండి. అది WhatsApp Business యాప్‌లో పని చేస్తుంది, సెటప్ మీరే చేసుకోవాలి. BotBhaiలో ఒక మనిషి మీ ధరలు, టైమింగ్స్‌తో సెటప్ చేస్తారు, అవి మారినప్పుడు అదే మనిషికి మీరు రాయవచ్చు. BotBhai మీ వెబ్‌సైట్, Telegramలో కూడా జవాబిస్తుంది. ఇది ఇంకా WhatsAppలో లేదు: Meta మీ నంబర్‌ను ఆమోదించాక మొదలవుతుంది.',
+      q10: 'మెసేజ్‌లకు అదనపు ఫీజులు ఉన్నాయా?',
+      a10: 'ఇప్పుడు లేవు. BotBhai మీ వెబ్‌సైట్, Telegramలో నడుస్తుంది, వాటికి మెసేజ్ ఫీజులు లేవు. WhatsApp మొదలయ్యాక, Meta మీ సొంత WhatsApp ఖాతాకు నేరుగా బిల్ చేస్తుంది: నెలకు మొదటి 1,000 జవాబులు ఉచితం, తర్వాత ఒక్కో జవాబుకు సుమారు ₹0.115, ప్రతి కన్ఫర్మేషన్ లేదా రిమైండర్‌కు సుమారు ₹0.115, GST అదనం (1 అక్టోబర్ 2026 నుండి Meta ఇండియా రేట్లు). Meta ఫీజులపై మేము ఏమీ కలపము.',
+      d_salon: 'లేదా మా డెమో సెలూన్‌లో, మీ కస్టమర్ లాగా, ఒక స్లాట్ బుక్ చేసి చూడండి'
     }
   };
 
@@ -117,5 +127,8 @@
   [inMiss, inBook, inWorth].forEach(function (el) { el.addEventListener('input', render); });
   // app.js sets <html lang> when the language button is pressed; follow it without touching app.js
   new MutationObserver(function () { words(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  // the demo salon link: the place is on the page, and shows only once a link is put in its data-href
+  var salon = $('demoSalon'), to = salon && salon.dataset.href || '';
+  if (salon && /^(\/[^\/]|https:\/\/)/.test(to)) { salon.querySelector('a').href = to; salon.hidden = false; }
   words(); render();
 })();

@@ -1,0 +1,12 @@
+{
+ "id": "reserve-477-second-read",
+ "title": "PR 477 customer reserve: second read",
+ "next": [
+  "Check the 5 repairs; with 3 open orders (56% Groq, 72% Cloudflare kept) can the brain still work and answer Sir? Propose a fairer split with numbers"
+ ],
+ "waits": "antigravity",
+ "status": "open",
+ "touched": "2027-01-02T08:33:16+00:00",
+ "pr": 477,
+ "at": "2027-01-02T08:33:16+00:00"
+}

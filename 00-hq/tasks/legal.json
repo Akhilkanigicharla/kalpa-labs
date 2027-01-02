@@ -3611,25 +3611,25 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2027-01-02T00:00:00Z",
   "source_task": "CEO-b1-20270101-2",
-  "updated": "2027-01-02T01:54:15Z",
-  "model": "@cf/zai-org/glm-4.7-flash",
-  "vmodel": "openai/gpt-oss-20b",
+  "updated": "2027-01-02T02:23:26Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
-   "rules": 4
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "Moved to another model after @cf/zai-org/glm-4.7-flash failed this job three times. Last reason: FIX:  \n- Add a date to the “opens soon” statement to satisfy L7 urgency requirement, e.g., “Starter pack opens soon (available from 1 Jan 2027).”",
   "moved": true,
   "avoid_models": [
    "@cf/zai-org/glm-4.7-flash"
-  ]
+  ],
+  "output": "00-hq/knowledge/L-CEO-b1-20270101-2.md"
  },
  {
   "id": "L-K009",
@@ -3649,7 +3649,7 @@
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K009",
   "lane": "oldest",
-  "updated": "2027-01-02T01:57:14Z",
+  "updated": "2027-01-02T02:29:27Z",
   "model": "@cf/zai-org/glm-4.7-flash",
   "vmodel": "facts_check",
   "lint_last": [

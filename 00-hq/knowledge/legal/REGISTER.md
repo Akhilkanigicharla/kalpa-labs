@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-CEO-b1-20270101-2 · Legal check of CEO-b1-20270101-2 (b1): Social post draft for BotBhai (rotating industry fo
+_2027-01-02T02:23:26Z · `00-hq/knowledge/L-CEO-b1-20270101-2.md`_
+- 1. P0 · L7 · "Starter pack: ₹999." · Rule: "Opens soon" or availability claims must be true and dated. · Fix: "Starter pack: ₹999 (opens soon; available from 1 Jan 2027)."
+
 ### L-R-b3-tip-20270101 · Legal check of R-b3-tip-20270101 (b3): Daily study tip post for exam-kit students (English
 _2027-01-01T21:01:01Z · `00-hq/knowledge/L-R-b3-tip-20270101.md`_
 - Lawyer read: NEEDS LAWYER - consumer-facing marketing claims
@@ -141,10 +145,3 @@ _2026-12-29T06:52:53Z · `00-hq/knowledge/L-M-b4-tab-lifeboat-2026w52-pack-r3.md
 _2026-12-29T00:56:23Z · `00-hq/knowledge/L-R-b1-post-20261228.md`_
 - 1. P0 · L7 · "We are looking for our first few gym partners to test it out." · Rule: Urgency or scarcity claims must be true and dated. · Fix: Remove "first few" or add a specific date/count if verified; otherwise state "DM us to see a demo."
 - 2. P1 · L27 · "DM us "GYM" to see how it works." · Rule: Marketing and WhatsApp opt-in must be separate; posts asking for personal data (like phone/WhatsApp) need explicit consent mechanism. · Fix: Add a link to a consent form or clarify that DMing "GYM" leads to a separate opt-in step before any Wh
-
-### R-legal-claims-kits-20261229 · Claims and dark-patterns check: exam kits page (Tuesday)
-_2026-12-28T19:55:59Z · `00-hq/knowledge/R-legal-claims-kits-20261229.md`_
-- 1. P0 · L2 · MISSING: Grievance officer name and contact · Rule: Grievance Officer name and contact; 48 h / 1 month · Fix: Add grievance officer name and email to the footer.
-- 2. P0 · L7 · "Payment page opens soon." · Rule: "Limited/ends/opens soon" is true and dated · Fix: Add a specific date or remove "soon".
-- 3. P1 · L5 · MISSING: Delivery method · Rule: How and when the digital item arrives · Fix: Add a line explaining how the kits are delivered (e.g., via email).
-- Lawyer read: NEEDS LAWYER - Missing grievance officer and identity details are regulatory requirements under E-Commerce Rules.

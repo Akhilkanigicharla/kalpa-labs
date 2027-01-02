@@ -29,7 +29,7 @@ BRIEF = {"topic": "How the Godavari reaches the sea", "lang": "en", "aspect": "9
 GOOD = {"title": "The Godavari", "scenes": [
     {"duration": 7, "view": {"from": "India", "to": "Maharashtra"}, "pins": [{"place": "Nasik", "label": "Nashik", "at": 1}],
      "subtitle": "The Godavari starts near Nashik."},
-    {"duration": 7, "view": {"fit": ["Maharashtra", "Andhra Pradesh"]}, "pins": [{"place": [81.78, 17.0], "label": "Rajahmundry", "at": 1}],
+    {"duration": 7, "view": {"fit": ["Maharashtra", "Andhra Pradesh"]}, "pins": [{"place": "Rajahmundry", "label": "Rajahmundry", "at": 1}],
      "number": {"value": "1,465 km", "label": "long", "at": 1}, "subtitle": "It flows east for about 1,465 km."},
     {"duration": 7, "view": "Andhra Pradesh", "card": "To the Bay of Bengal", "subtitle": "Then it meets the Bay of Bengal."},
 ]}

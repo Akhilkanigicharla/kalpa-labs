@@ -43,7 +43,8 @@ Fills the region with colour and hatching, fading in at `at`.
 
 ### `pins`
 `{"place": "Mumbai", "label": "Bombay, 1869", "at": 0.5, "color": "accent"}`.
-`place` can be a city, `"City, ISO3"` (e.g. `"Hyderabad, IND"`), a region, or `[lon, lat]`.
+`place` can be a city, `"City, ISO3"` (e.g. `"Hyderabad, IND"`), a region, a named lake, sea, strait, bay, canal,
+mountain or island (`"Gatun Lake"`, `"Strait of Gibraltar"`, `"Mount Kilimanjaro"`), or `[lon, lat]` for an exact spot you were given.
 `label` defaults to the place name; use `""` for no label.
 
 ### `routes`

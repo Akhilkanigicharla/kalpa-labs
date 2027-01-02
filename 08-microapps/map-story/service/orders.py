@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 UNPAID_HOURS = 48
 STUCK = timedelta(minutes=90)   # a run may last 60 minutes; an order still "being drawn" after this lost its run
+FLAG_AFTER = timedelta(hours=18)   # no video this long after payment: a person is told, so the 24-hour promise can still be kept
 
 
 def iso(t):
@@ -24,6 +25,19 @@ def stamp(v):
         return datetime.strptime(str(v), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except ValueError:
         return None
+
+
+def out_of_models(why):
+    """True when a try failed only because every free model had used up its day (all answers HTTP 429). Such a try is not
+    counted: the order waits for the next day's allowance (00:00 UTC) and is never sent out without its fact check."""
+    parts = why.split("no free model answered (", 1)[-1].rstrip(")").split("; ") if "no free model answered (" in why else []
+    return bool(parts) and all("HTTP 429" in p for p in parts)
+
+
+def due_soon(order, now):
+    """A first video still not made FLAG_AFTER after payment."""
+    t = stamp(order.get("at"))
+    return bool(t) and not order.get("ready_at") and now - t > FLAG_AFTER
 
 
 def waiting(order, now):

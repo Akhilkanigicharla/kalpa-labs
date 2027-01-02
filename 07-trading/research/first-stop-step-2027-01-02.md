@@ -53,6 +53,6 @@ No verdict changes: nothing passes the marks for real money, and relearning agai
 
 **Not touched:** the 99% and 98% matches (the same bot code on both sides), MetaTrader's run of the formula, the real demo record, banking, the damage test. The 98% of the old grid proved only that both bots had the same fault (A669).
 
-**Run again with the same verdict (run 53216926335):** the ten self-updating lines (2022 to 2024: as it is -$2,479 becomes -$2,377; every month +$288 becomes +$257; resting while the alarm is on +$1,035 becomes +$1,587; the others move by less than $220) and about 10 trades a day, in the table. The job for the 14 rows also finished, but it read trades stored before the correction, so its figures didn't change. **The 14 rows are NOT run again with the right first step yet**; they need their trades made anew.
+**Run again with the same verdict (run 53216926335):** the ten self-updating lines (2022 to 2024: as it is -$2,479 becomes -$2,377; every month +$288 becomes +$257; resting while the alarm is on +$1,035 becomes +$1,587; the others move by less than $220) and about 10 trades a day, in the table. **The 14 rows, run again with their trades made anew (run 53238141810):** the formula alone +$1,337 becomes +$1,189 (657 losers, drop $811). One verdict changes: the two Quasimodo sells that helped no longer do. No row passes. Table in fourteen-2027-01-01.md.
 
-The weekend relearn of Saturday 7:10 AM still learns with the old step. It is changed after that run, so that nothing moves in the middle of it.
+The weekend relearn of Saturday (8:01 AM) still learned with the old step; the one of 8:46 AM (run 53240547187) and all later ones learn with the right one.

@@ -11654,7 +11654,7 @@
    "00-hq/design/SEO-CHECKS.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2027-01-01T23:24:45Z",
+  "updated": "2027-01-02T00:00:25Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "glm-4.7-flash",
   "tries": 2,
@@ -11667,7 +11667,8 @@
    "usefulness": 5,
    "complete": 5,
    "rules": 5
-  }
+  },
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-map-story-2026w53-outreach",

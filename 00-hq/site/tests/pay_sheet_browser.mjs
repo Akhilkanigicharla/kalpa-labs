@@ -73,7 +73,7 @@ async function visitor(browser, { country = "IN", phone = { width: 390, height: 
     if (kind === "rz-late") setTimeout(() => { p.status = "captured"; }, 5000);
     return r.fulfill({ contentType: "application/json", body: JSON.stringify({ razorpay_order_id: order, razorpay_payment_id: p.id, razorpay_signature: core.signature(order, p.id, ENV.RAZORPAY_KEY_SECRET) }) });
   });
-  await c.route(BASE + "/map-story/trip/", async (r) => { const x = await r.fetch(); await r.fulfill({ response: x, headers: { ...x.headers(), "content-security-policy": CSP } }); });
+  for (const page of ["/map-story/trip/", "/map-story/"]) await c.route(BASE + page, async (r) => { const x = await r.fetch(); await r.fulfill({ response: x, headers: { ...x.headers(), "content-security-policy": CSP } }); });
   const p = await c.newPage();
   p.on("pageerror", (e) => bad.push(e.message)); p.on("console", (m) => { if (/Content Security|Refused/.test(m.text())) bad.push(m.text().slice(0, 200)); });
   const v = { c, p, co, net, seen, bad, taps: 0, frame: () => p.frameLocator("iframe.kp-frame") };
@@ -106,6 +106,13 @@ const CHECKS = {
     const v = await visitor(b, { country: "US" }); await v.load(); const t0 = Date.now(); await v.ask(); await v.frame().locator("#pp-pay").waitFor(); await v.shot("us-sheet");
     await v.tap(v.frame().locator("#ok")); await v.tap(v.frame().locator("#pp-pay")); await v.running();
     note(`${v.taps} taps from Export to the video starting, ${((Date.now() - t0) / 1000).toFixed(1)} s of our own waiting`); assert.equal(orders(v), 1); assert.deepEqual(v.bad, []);
+  },
+  async "The studio, night look at 720p: the button works, and paying starts that video"(b, note) {
+    const v = await visitor(b); await v.load("/map-story/"); await v.p.evaluate(() => document.querySelector("input[name=style][value=night]").click());
+    await v.tap("#ms-export-open"); await v.p.waitForFunction(() => !document.getElementById("x-go").disabled); await v.shot("night-720p"); await v.tap("#x-go");
+    await v.tap(v.frame().locator("#ok")); await v.tap(v.frame().locator("#pay")); await v.tap(v.frame().locator("#rz-pay")); await v.running();
+    await v.shot("night-720p-run");
+    note(`${v.taps} taps`); assert.equal(await v.p.textContent("#ms-tier"), "Pro"); assert.match(await v.p.textContent("#x-plan"), /720 × 1280/); assert.equal(await v.p.isChecked("input[name=style][value=night]"), true); assert.equal(orders(v), 1); assert.deepEqual(v.bad, []);
   },
   async "The tab dies right after paying: the next visit turns Pro on and makes the video"(b) {
     const v = await visitor(b); await v.load(); await v.ask(); await v.tap(v.frame().locator("#ok")); await v.tap(v.frame().locator("#pay")); await v.frame().locator("#rz-gone").click(); await v.p.waitForTimeout(300); await v.p.close();

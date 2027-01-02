@@ -38,8 +38,7 @@ export async function openExport(want) {
     on(b, "click", openPro);
     box.appendChild(b);
   }
-  const night = story().style === "night" && !app.pro.pro;
-  show($("x-night"), night);
+  show($("x-night"), night());
   xs("pick");
   $("d-export").showModal();
   $("x-go").disabled = true;
@@ -49,7 +48,10 @@ export async function openExport(want) {
   show($("x-issues"), !!iss);
   await planNow();
 }
-const needsPro = (p) => !!p && p.kind !== "none" && p.quality !== "720p" && !app.pro.pro;
+// What a free user pays for: a size above 720p, or the night look at any size. The button stays live; pressing it opens the payment.
+const night = () => story().style === "night" && !app.pro.pro;
+const bigSize = (p) => p.quality !== "720p" && !app.pro.pro;
+const needsPro = (p) => !!p && p.kind !== "none" && (bigSize(p) || night());
 // After paying, here or on the next visit: the size that was asked for, straight to the finished file.
 export async function carryOn({ quality }) {
   if (app.exporting || !app.compiled) return;
@@ -68,7 +70,8 @@ export async function planNow() {
   if (mine !== asked) return;
   planned = plan;
   text($("x-plan"), describePlan(planned, app.compiled.total));
-  $("x-go").disabled = planned.kind === "none" || (story().style === "night" && !app.pro.pro && !needsPro(planned));
+  $("x-go").disabled = planned.kind === "none";
+  text($("x-pay"), `${bigSize(planned) ? "This size is part of Pro. " : ""}You pay once, right here, and your video starts.`);
   show($("x-pay"), needsPro(planned));
 }
 export async function runExport() {

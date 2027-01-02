@@ -75,6 +75,7 @@ jobs:
           BRIEF_JSON: ${{ inputs.brief }}
           ALSO_SAMPLE: ${{ inputs.also_sample }}
         run: |
+          python3 08-microapps/map-story/tools/model_check.py || exit 1   # a spent free day stops here, before any draft
           set -- ; if [ -n "$BRIEF_JSON" ]; then printf '%s' "$BRIEF_JSON" > brief.json; set -- --brief brief.json; fi
           t=$(date +%s); python3 08-microapps/map-story/service/worker.py --self-test map-story-self-test "$@"; echo "full video made in $(( $(date +%s) - t )) s"
           if [ "$ALSO_SAMPLE" = "true" ]; then t=$(date +%s); python3 08-microapps/map-story/service/worker.py --self-test map-story-self-test/sample "$@" --sample; echo "sample made in $(( $(date +%s) - t )) s"; fi

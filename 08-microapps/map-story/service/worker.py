@@ -295,12 +295,12 @@ def draft(brief, env, world, post=http_post, change=None, prev=None, log=print):
         try:
             story = shape(extract_json(text), brief)
         except (ValueError, json.JSONDecodeError) as e:
-            last = f"draft {n}: {e}"
+            log(last := f"  draft {n} ({model}): not a JSON story ({e})"[:300])
             msgs.append({"role": "user", "content": f"That was not a usable JSON story ({e}). Answer with the JSON object only."})
             continue
         errs = validate(story, world) or story_check(story, brief, world)
         if errs:
-            last = f"draft {n}: {len(errs)} story errors: " + "; ".join(errs[:3])[:300]
+            log(last := f"  draft {n} ({model}): {len(errs)} story errors: " + " | ".join(errs)[:900])   # which checks failed
             msgs.append({"role": "user", "content": "Fix these problems and send the whole JSON again:\n- " + "\n- ".join(errs[:15])})
             continue
         try:
@@ -308,14 +308,14 @@ def draft(brief, env, world, post=http_post, change=None, prev=None, log=print):
         except (ValueError, json.JSONDecodeError):
             probs = None
         if probs is None:
-            last = f"draft {n}: fact check unreadable"
+            log(last := f"  draft {n} ({model}): fact check unreadable")
             continue
         if probs:
-            last = f"draft {n}: {len(probs)} unsupported lines"
+            log(last := f"  draft {n} ({model}): {len(probs)} unsupported lines: " + " | ".join(probs)[:900])
             msgs.append({"role": "user", "content": "A checker found lines the brief does not support. Remove or fix them "
                          "and send the whole JSON again:\n- " + "\n- ".join(probs)})
             continue
-        log(f"  story ok on draft {n} ({model})")
+        log(f"  story ok on draft {n} ({model}); drafts needed: {n}")
         return story, model
     raise Retry(last)
 

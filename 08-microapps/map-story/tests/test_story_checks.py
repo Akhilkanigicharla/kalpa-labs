@@ -59,6 +59,33 @@ class StoryChecks(unittest.TestCase):
         self.assertIn("one direction", C.CHECK_RULES)
 
 
+class ModelCheck(unittest.TestCase):
+    """tools/model_check.py: a self test stops before drafting when no writing model answers."""
+    def run_check(self, codes):
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
+        import io, contextlib, urllib.error as ue
+        import model_check
+        calls = []
+        def fake(req, timeout=30):
+            calls.append(req.full_url)
+            code = codes.pop(0)
+            if code != 200:
+                raise ue.HTTPError(req.full_url, code, "limit", {}, io.BytesIO(b""))
+            class R:
+                status = 200
+                def __enter__(self): return self
+                def __exit__(self, *a): return False
+            return R()
+        with contextlib.redirect_stdout(io.StringIO()):
+            return model_check.main(env=ENV, open_url=fake), calls
+
+    def test_stops_when_every_writer_says_429(self):
+        self.assertEqual(self.run_check([429, 429, 429, 429])[0], 1)
+
+    def test_goes_on_when_one_writer_answers(self):
+        self.assertEqual(self.run_check([429, 429, 200, 429])[0], 0)
+
+
 class UnknownPlaceStops(unittest.TestCase):
     def test_listed_places_on_the_map_pass(self):
         C.brief_places(PANAMA, W)

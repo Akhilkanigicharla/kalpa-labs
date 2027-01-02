@@ -1593,7 +1593,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Built, tested, decided, and what only Sir can give, in one table.; read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md; proof: one table with an owner on each row; checked by: product-gate; target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific prices (₹199, ₹1499, $5, $39) in row 4, which violates the rule against inventing prices unless explicitly stated in the provided company facts.",
   "status": "todo",
   "created": "2027-01-01T02:47:20+00:00",
-  "updated": "2027-01-02T03:54:37Z",
+  "updated": "2027-01-02T04:24:24Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "glm-4.7-flash",
@@ -1614,7 +1614,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- the answer says it could not do the job (\"not provided in the context\"); use the files given and do the job",
   "draft_prev": "**Kalpa QR Pro: What must be true before it goes on sale**\n\nThe code is built and tested, but the product is not live. The README states clearly that nothing is deployed until Akhil says \"go\". The current status is \"not live\". The prices listed in the README are explicitly marked as \"proposals, not approved\".\n\nHere is the table of what must be true before Kalpa QR Pro goes on sale.\n\n| Item | Owner | Status / Note |\n| :--- | :--- | :--- |\n| Pro prices approved | Akhil | README says prices are proposals, not approved. COMPANY FACTS lists decided prices (₹199/30 days, ₹1,499/year) but marks them \"Not live yet\". Akhil must approve. |\n| Short domain selected | Akhil | README lists \"the short domain\" as waiting on Akhil. |\n| D1 database created | Akhil | README lists \"creating the D1 database\" as waiting on Akhil. |\n| Secrets configured | Akhil | README lists `CLOUDFLARE_*` / `QR_ADMIN_TOKEN` secrets as waiting on Akhil. |\n| Deployment command given | Akhil | README states \"Nothing here is deployed until Akhil says 'go'\". |\n| `dynamic.html` served from kalpalabs.dpdns.org | Akhil | README lists this as waiting on Akhil so it can read the checkout's unlock. |\n| Phishing.Database permission confirmed | Akhil | README lists \"confirming with the Phishing.Database maintainers that their list may be used in a paid product\" as waiting on Akhil. |\n| Payment integration live | Akhil | COMPANY FACTS states \"payment keys and the Terms/Refund/Shipping pages are not live for other products\". QR Pro is \"Not live yet\". |\n| Terms, Refund, Shipping pages live | Akhil | COMPANY FACTS states these pages are not live for other products. |\n| Code deployed and tested in production | Akhil | README states \"Nothing here is deployed until Akhil says 'go'\". |\n\n**RECOMMEND:** Do not go on sale. All critical steps are waiting on Akhil. The product is built and tested, but the commercial and infrastructure steps are not complete.\n\n**DON'T:** Do not write \"buy now\", \"order now\", \"on sale\", or \"available now\" for Kalpa QR Pro. Write \"opens soon\" and offer the early list.\n\n**INSUFFICIENT DATA:** The research file `08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md` was not provided in the context, so market validation details from that file are not included. However, the README and COMPANY FACTS provide sufficient information to determine the current status and requirements.",
-  "best_rank": 20
+  "best_rank": 20,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-qa-exploratory",

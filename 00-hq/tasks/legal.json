@@ -3683,7 +3683,7 @@
   "created": "2027-01-02T00:00:00Z",
   "source_task": "K011",
   "lane": "oldest",
-  "updated": "2027-01-02T07:25:40Z",
+  "updated": "2027-01-02T07:52:49Z",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",

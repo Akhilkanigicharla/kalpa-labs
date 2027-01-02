@@ -1243,7 +1243,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix.; read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md; proof: each miss quotes the tag; checked by: eng-code-reviewer; target: quality; product: Kalpa QR; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific line numbers and code snippets that are not present in the provided context, violating the rule that facts not in the repo files must be marked UNVERIFIED without fabrication.",
   "status": "todo",
   "created": "2026-12-26T02:48:05+00:00",
-  "updated": "2027-01-02T00:52:52Z",
+  "updated": "2027-01-02T01:25:15Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
@@ -1265,7 +1265,8 @@
    "00-hq/design/FORM-CHECKS.md"
   ],
   "draft_prev": "# Accessibility Audit: Kalpa QR\n\n**Assumptions**\n- Review is based on the provided snippet of `index.html`.\n- `FORM-CHECKS.md` was not provided; its contents are UNVERIFIED.\n- JavaScript files were not provided; runtime behavior is UNVERIFIED.\n\n---\n\n## 1. Navigation and Setup\n- **Skip link**: Pass. `<a class=\"skip\" href=\"#main\">Skip to content</a>` allows users to jump past the header.\n- **Page language**: Pass. `<html lang=\"en\">` is declared.\n- **Viewport**: Pass. `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">` allows zooming.\n\n---\n\n## 2. Identified Failures\nThe following issue is present in the provided source:\n\n- **Empty link text**: The privacy link has no text content.\n  - **Tag**: `<a href=\"privacy\" data-t=\"privacy\"></a>`\n  - **Fix**: Add \"Privacy Policy\" inside the anchor tag or add `aria-label=\"Privacy Policy\"`.\n\n---\n\n## 3. UNVERIFIED (Truncated Source)\nThe main form and QR output sections are not in the provided snippet. For a blind user to successfully make a QR code, the following must be implemented:\n\n- **Form Labels**: Every input (URL, UPI ID, Wi-Fi, etc.) must have a `<label for=\"ID\">` linked to the input ID.\n- **Error Handling**: A region with `aria-live=\"polite\"` must exist to announce validation errors (e.g., \"Invalid UPI ID\") without refreshing the page.\n- **QR Result**: When the QR code is generated, the page must announce \"QR code generated\" via a live region and provide a text-based download link.\n- **Heading Hierarchy**: The `#main` section must start with an `<h1>` and follow a logical `<h2>`, `<h3>` sequence.\n- **Canvas Accessibility**: The generated QR canvas needs `role=\"img\"` and an `aria-label` describing the content of the QR.\n\n---\n\n## Summary of Fixes\n\n| Issue | Tag quoted | Fix |\n|---|---|---|\n| Empty link text | `<a href=\"privacy\" data-t=\"privacy\"></a>` | Add \"Privacy Policy\" text |\n| Form labels | UNVERIFIED | Use `<label for=\"...\">` for all inputs |\n| Error alerts | UNVERIFIED | Add `aria-live=\"polite\"` region |\n| Result announcement | UNVERIFIED | Announce \"QR code generated\" via ARIA |\n| Heading order | UNVERIFIED | Ensure `<h1>` starts the main content |",
-  "best_rank": 19
+  "best_rank": 19,
+  "last_error": "no model answered"
  },
  {
   "id": "OW-first-fin-billing",

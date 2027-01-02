@@ -1,0 +1,71 @@
+# BotBhai test deploy (25 Dec 2026). Manual only: nothing here runs by itself, and it never touches the live site.
+# It puts one branch on a Netlify TEST address of the kalpa-botbhai site ("<id>--kalpa-botbhai.netlify.app"),
+# functions included, so the WhatsApp webhook can be tried on real WhatsApp before anything is published.
+# A test deploy is not a production deploy: Netlify charges credits only for successful production deploys
+# (docs.netlify.com "How credits work", read 25 Dec 2026), so this is not written to deploys.csv.
+# This file must never carry the publish flag of the Netlify CLI. Publishing BotBhai stays a separate step on Akhil's go.
+# Run it only on Akhil's go (CLAUDE.md: nothing public until he says so). Needs the secret NETLIFY_AUTH_TOKEN.
+# After the deploy it opens the deploy's own setup check (core/functions/wasetup.js) once and prints the answer,
+# which holds no key. The check allows 4 calls a day.
+name: BotBhai test deploy
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch to put on the test address"
+        required: true
+        default: "main"
+permissions:
+  contents: read
+concurrency: { group: botbhai-test-deploy, cancel-in-progress: false }
+jobs:
+  test-deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SITE_ID: "08069bec-f858-4e46-b04a-0e99365dc429"
+      NETLIFY_CLI: "netlify-cli@27.31.0"
+      REF: ${{ inputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.ref }}", persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Tests first (webhook + provider layer)
+        working-directory: 01-botbhai/botbhai
+        run: |
+          NO_DELAY=1 node core/functions/webhook.test.js
+          NO_DELAY=1 node core/functions/waprovider.test.js
+      - name: Build the pages and stage the site
+        working-directory: 01-botbhai/botbhai
+        run: |
+          python3 build.py
+          stage="$RUNNER_TEMP/bb"; mkdir -p "$stage/web"
+          cp -R core setups "$stage/"; cp -R web/dist "$stage/web/dist"
+          grep -v '^[[:space:]]*base[[:space:]]*=' netlify.toml > "$stage/netlify.toml"   # the staged folder is its own base
+          test -f "$stage/core/functions/whatsapp.js" && test -f "$stage/core/functions/wasetup.js" && test -f "$stage/web/dist/index.html"
+      - name: Netlify key present?
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}" }
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then echo "::error::The GitHub secret NETLIFY_AUTH_TOKEN is not set, so nothing was deployed."; exit 1; fi
+      - name: Test deploy (a test address only; the live site is not changed)
+        id: deploy
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}" }
+        run: |
+          cd "$RUNNER_TEMP/bb"
+          npx -y "$NETLIFY_CLI" deploy --no-build --dir web/dist --functions core/functions --site "$SITE_ID" \
+            --message "BotBhai test deploy of $REF @ $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD)" --json > "$RUNNER_TEMP/deploy.json"
+          url=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['deploy_url'])" "$RUNNER_TEMP/deploy.json")
+          case "$url" in https://*--kalpa-botbhai.netlify.app) ;; *) echo "::error::Unexpected deploy address"; exit 1 ;; esac
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Test address: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Setup check on the test address (no key in the answer)
+        env: { URL: "${{ steps.deploy.outputs.url }}" }
+        run: |
+          sleep 8
+          code=$(curl -sS -m 30 -o "$RUNNER_TEMP/setup.json" -w "%{http_code}" "$URL/.netlify/functions/wasetup" || echo 000)
+          echo "Setup check answered $code" | tee -a "$GITHUB_STEP_SUMMARY"
+          head -c 1200 "$RUNNER_TEMP/setup.json" | tee -a "$GITHUB_STEP_SUMMARY"; echo
+          curl -sS -m 30 -o /dev/null -w "Webhook without a key answers %{http_code} (401 is right)\n" -X POST -H "Content-Type: application/json" -d '{}' "$URL/.netlify/functions/whatsapp" | tee -a "$GITHUB_STEP_SUMMARY"

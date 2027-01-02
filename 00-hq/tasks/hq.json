@@ -3970,5 +3970,21 @@
    "00-hq/status/company-map.json",
    "00-hq/agents/org/roles.json"
   ]
+ },
+ {
+  "id": "TU-team-update-customer-0102",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "cs-support",
+  "role": "cs-support",
+  "checker": "cs-gate",
+  "title": "Team update (customer): what changed since your last job, what is blocked, what is next",
+  "details": "The brain's daily team check found no job from this department in two days. Steps: read your role cards and last jobs in the files; list each job since your last update with its result and proof; name what blocks you and who can unblock it; name your next job. Facts from the files only.",
+  "status": "todo",
+  "created": "2027-01-02T02:31:35+00:00",
+  "read": [
+   "00-hq/status/company-map.json",
+   "00-hq/agents/org/roles.json"
+  ]
  }
 ]

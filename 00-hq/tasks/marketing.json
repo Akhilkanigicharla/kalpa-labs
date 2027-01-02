@@ -11696,7 +11696,7 @@
    "00-hq/knowledge/M-b8-map-story-2026w53-brief.md",
    "00-hq/knowledge/M-b8-map-story-2026w53-proof.md"
   ],
-  "updated": "2027-01-02T05:55:59Z",
+  "updated": "2027-01-02T06:23:48Z",
   "model": "openai/gpt-oss-120b",
   "vmodel": "gate",
   "role": "sales-sdr",
@@ -11717,7 +11717,12 @@
   ],
   "draft_prev": "Subject: Animated vintage‑map videos for reels & YouTube  \n\nMessage:  \nStruggling to create engaging map‑based explainer videos? Kalpa Labs offers two ways:  \n\n1. **Map Story skill for Claude** – add it once, then generate unlimited vintage‑style map videos inside the Claude app (no install) — requires a paid Claude plan with code execution turned on [map-story-facts.md].  \n\n2. **Custom video service** – send a brief and receive a 20‑45 s silent video with English, Telugu or Hindi subtitles, ready in a few hours (max 24 h) [map-story-facts.md].  \n\nBoth are live in India (₹299 / ₹499) and will **open soon** for buyers outside India [map-story-facts.md]. Reply “YES” for the link, or “STOP” to opt‑out.  \n\nWho it suits: creators of reels, YouTube explainers, exam‑content makers, and paid Claude users [map-story-facts.md].",
   "best_rank": -1,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Subject: Animated vintage‑map videos for reels & YouTube  \n\nMessage:  \nCreate eye‑catching map explainer videos with Kalpa Labs. 1️⃣ Add the Map Story skill to Claude – works inside the Claude app, no install, but requires a paid Claude plan with code execution. 2️⃣ Send us a brief and we’ll deliver a 20‑45 s silent video with English, Telugu or Hindi subtitles in a few hours. Reply “YES” for the link, or “STOP” to opt‑out.  \n\nWho it suits: creators of reels, YouTube explainers, exam‑content makers, paid Claude users.",
+   "openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "M-hq-site-2026w53-backcheck-r2",
@@ -11743,7 +11748,7 @@
    "00-hq/knowledge/M-hq-site-2026w53-telugu-r2.md",
    "00-hq/knowledge/M-hq-site-2026w53-hindi-r2.md"
   ],
-  "updated": "2027-01-02T05:29:11Z",
+  "updated": "2027-01-02T06:28:33Z",
   "model": "@cf/zai-org/glm-4.7-flash",
   "vmodel": "openai/gpt-oss-20b",
   "role": "mkt-gate",

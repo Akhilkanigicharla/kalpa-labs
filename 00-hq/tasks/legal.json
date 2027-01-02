@@ -3728,5 +3728,136 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/L-M-hq-site-2026w53-pack-r2.md"
+ },
+ {
+  "id": "R-legal-claims-deals-20270103",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Affiliate and deal-price check: Telugu Deals site (Sunday)",
+  "details": "Follow your SOP. Check affiliate labels (L12, the Amazon Associates sentence), deal-price time stamps (L13) and disguised ads (L11).",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "05-deals/site/src/pages/index.astro",
+   "05-deals/site/src/pages/legal/[page].astro"
+  ],
+  "created": "2027-01-03T00:00:00Z",
+  "recurring": "claims-deals",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000,
+  "updated": "2027-01-02T18:56:49Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "L-CEO-b1-20270102-1",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b1-20270102-1 (b1): BotBhai First-10 Outreach",
+  "details": "Follow your SOP. The first file is the draft to check (written by Doot); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b1-20270102-1.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-03T00:00:00Z",
+  "source_task": "CEO-b1-20270102-1"
+ },
+ {
+  "id": "L-R-b5-post-20270102",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20270102 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20270102.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-03T00:00:00Z",
+  "source_task": "R-b5-post-20270102"
+ },
+ {
+  "id": "L-OW-first-fin-billing",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of OW-first-fin-billing (b8): Billing and refunds (Finance): What must match when the first real sal",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kalpa); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/OW-first-fin-billing.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-03T00:00:00Z",
+  "source_task": "OW-first-fin-billing"
+ },
+ {
+  "id": "L-R-b4-store-listing-20270102",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b4-store-listing-20270102 (b4): Store listing check: Tab Lifeboat on the Chrome Web Store",
+  "details": "Follow your SOP. The first file is the draft to check (written by Dukaan); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b4-store-listing-20270102.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-03T00:00:00Z",
+  "source_task": "R-b4-store-listing-20270102"
+ },
+ {
+  "id": "L-K028",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of K028 (b4): Tab Lifeboat: 5 store screenshot scenes (what to show, caption on each",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lifeboat); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/K028.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-03T00:00:00Z",
+  "source_task": "K028",
+  "lane": "oldest"
+ },
+ {
+  "id": "L-K025",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of K025 (b1): BotBhai 5-language test script: 25 multi-turn salon conversations (5 e",
+  "details": "Follow your SOP. The first file is the draft to check (written by Chitti); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/K025.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2027-01-03T00:00:00Z",
+  "source_task": "K025",
+  "lane": "oldest"
  }
 ]
